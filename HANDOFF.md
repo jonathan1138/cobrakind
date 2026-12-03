@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796332047-8e13`
+  - Latest version: `1796332822-c2b8`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -64,6 +64,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Lists and wording**
   - Lists use one row per item; tap a row to open it.
   - Section names: Blotter (my buys and sells), Deals, Listings, Collections, My markets, Watchlist.
+- **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
 
 ## Files
