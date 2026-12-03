@@ -2908,6 +2908,22 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
  html body .deal.aggdeal{margin:10px 0 12px}
 }
 }
+.gpcur{display:contents}.gpalt{display:none}
+@media(min-width:1000px){
+ html body .ghead>.ctlrow>.gp{display:grid;grid-template-columns:minmax(0,1fr)}
+ html body .ghead>.ctlrow>.gp>.gpcur,html body .ghead>.ctlrow>.gp>.gpalt{grid-area:1/1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;column-gap:12px;row-gap:6px}
+ html body .ghead>.ctlrow>.gp>.gpalt{visibility:hidden;pointer-events:none}
+ html body .ghead>.ctlrow>.gp .gpl{color:var(--smoke);font-weight:500}
+}
+@media(min-width:761px) and (max-width:999px){
+ html body .ghead .ctlrow>.gp{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+ html body .ghead .gp>.gpcur,html body .ghead .gp>.gpalt{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+ html body .ghead .gp>.gpalt{visibility:hidden;pointer-events:none}
+ html body .ghead .gp .gpb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+ html body .ghead .gp .gpb.ghost{visibility:hidden}
+ html body .ghead .gp .psep{display:none}
+}
+@media(min-width:761px){html body .ghead .gp .gpl.ghost,html body .ghead .gp .gpb.ghost{display:none}}
 </style>
 </head>
 <body>
@@ -3370,8 +3386,9 @@ function itemPage(o){
  const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
  const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
   :[(()=>{const a=PRN[0],b=PRN[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales+DPR.length),'','']];
- const pills=rt?(o.eds&&o.eds.length>1?'<span class="gpl ghost" aria-hidden="true">&nbsp;</span><span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpl">Reviews from</span><span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
-  :(o.eds&&o.eds.length>1?`<span class="gpl">${esc(o.edName||'Decade')}</span>`+'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+`<span class="gpl">${esc(o.condName||'Condition')}</span>`+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>';
+ const pillsR=(o.eds&&o.eds.length>1?'<span class="gpl ghost" aria-hidden="true">&nbsp;</span><span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpl">Reviews from</span><span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>',
+  pillsM=(o.eds&&o.eds.length>1?`<span class="gpl">${esc(o.edName||'Decade')}</span>`+'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+`<span class="gpl">${esc(o.condName||'Condition')}</span>`+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>',
+  pills=`<span class="gpcur">${rt?pillsR:pillsM}</span><span class="gpalt" aria-hidden="true">${(rt?pillsM:pillsR).replace(/ data-(c|ed|who)="/g,' data-x="').replace(/<button /g,'<button tabindex="-1" ')}</span>`;
  setTimeout(()=>{try{addBack()}catch(e){}},0);
  const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${fmt(Rr.n)} reviews · ${Rr.like}% like</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>

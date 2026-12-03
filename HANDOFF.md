@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796341286-89b4`
+  - Latest version: `1796341738-9fce`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -30,7 +30,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Item pages** (Dec 3)
   - The info bar (last price, spread, fair value, volume) sits right under the picture. On phones the price change always goes on its own line, so the bar keeps one height for any price.
   - Switching This market / Reviews must not move anything: both modes use the same info-bar layout (`.figs.f4`, plus `.rv` in Reviews) with a reserved second line, chips have a fixed height, Reviews adds a hidden spacer row (`.gpb.ghost`) when the item has editions, and `addBack()` keeps the breadcrumb's back button after redraws. It runs from a MutationObserver on `#app`, so the button is back in the same frame; it used to come back one frame late, which made the page jump on every condition switch (seen on desktop). Checked at 375, 390 and 430 px.
-  - **Desktop control row (Dec 3, layout C).** On wide desktop (1000px and up) the switch and the chips sit in one centered glass capsule (`.ctlrow`, 62px tall): the This market / Reviews switch (360px), a thin divider, then labelled groups of round glass chips (the picked chip glows in its colour). Labels (`.gpl`): Condition (Mileage for cars from 1990 on, `condName`), Decade (`edName`), Reviews from. `.ctlrow` is display:contents on phones and narrow screens, so those are unchanged. Options A, B and the Layout switch were removed. Desktop (761px and up) spacing was trimmed: crumb, item header, book, sections, filter bars, hero. Add to my collection / Watchlist / Share are 34px tall on desktop.
+  - **Desktop control row (Dec 3, layout C).** On wide desktop (1000px and up) the switch and the chips sit in one centered glass capsule (`.ctlrow`, 62px tall): the This market / Reviews switch (360px), a thin divider, then labelled groups of round glass chips (the picked chip glows in its colour). Labels (`.gpl`): Condition (Mileage for cars from 1990 on, `condName`), Decade (`edName`), Reviews from. `.ctlrow` is display:contents on phones and narrow screens, so those are unchanged. No jumping when switching This market / Reviews: the chip area holds both chip sets stacked in one cell (`.gpcur` is the live one, `.gpalt` is a hidden copy of the other mode with its data attributes removed), so it always takes the size of the larger set. On phones `.gpcur` is display:contents and `.gpalt` is hidden. The spacer rows (`.ghost`) are only used on phones now. Group labels use the dim `--smoke` colour. Options A, B and the Layout switch were removed. Desktop (761px and up) spacing was trimmed: crumb, item header, book, sections, filter bars, hero. Add to my collection / Watchlist / Share are 34px tall on desktop.
 - The This market / Reviews switch is two large halves with colour dots and live counts (wants and offers; reviews and like %). Condition and edition filters below it are light outline chips.
 - **Market main pages** (Dec 3)
   - Two groups, kept visually different on purpose:
