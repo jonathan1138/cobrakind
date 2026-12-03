@@ -43,7 +43,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Messages** (`viewMessages`): sleek glass. My bubbles are a faint gold-tinted glass, theirs neutral glass, 14px text. The typing bar (`.cbar`) is one row: an "Offer" chip (`data-mo`), an auto-growing message box, and a round gold send arrow (`.csend`). Quick replies sit under it in a collapsible `<details class="qrd">` (closed by default, open state kept in `st.qrOpen`) and come from `smartQR(th)`: up to 3, skipping anything already asked or answered and moving to next steps. Sample replies come from `sampleReply()`, matched to the question.
 - **Deals need both sides** (Dec 3): nothing reads message text to make a deal. A deal is recorded only when the person confirms. When the other side agrees to a Buy request or offer, or a new want/listing meets someone's price on the board, their message is a proposal (`deal:1, price`) shown with **Confirm deal at $X** (`data-cdeal`) and **Not yet** (`data-ndeal`); only Confirm calls `createDeal()`. Accepting a counteroffer they sent is still an immediate deal, since both named and accepted the price. `settleThread()` no longer creates deals. A deal confirmed in chat starts at step 1 (Confirmed) on the deal page, so nobody confirms twice.
 - **Deal guidance** (Dec 3): the conversation header shows a filled gold **See the deal** (`.seedeal`) once a deal exists. The chip by the message box is **Deal** (`data-dealbtn`): with no deal it opens the "How deals work" sheet (`dealSheet()`, text from `dealHow()`) with Make an offer / Got it; with a deal it opens the deal page. Until a deal exists, a muted note sits at the top of the conversation (`.dealnote`). The deal page has a "How deals work" section (`details.dhow`), open the first time (`st.dealHowSeen`).
-- **Messages grouped by market** (Dec 3): the conversation list is grouped by market (`mktOf()`: Video games, Pinball, Cars and trucks, Funko, m/<handle>, Member additions, Other) in collapsible `<details class="thg">` with counts and an unread dot. The open conversation's group is always open; closed groups are kept in `st.thgClosed`.
+- **Messages grouped by market** (Dec 3): the conversation list is grouped by market (`mktOf()`: Retro video games, Modern video games, Pinball, Cars and trucks, Funko, m/<handle>, Member additions, Other) in collapsible `<details class="thg">` with counts and an unread dot. The open conversation's group is always open; closed groups are kept in `st.thgClosed`.
 - **Deal flow** (Dec 3 review). Steps: Matched, Confirmed, Handoff arranged, Paid, Done.
   - No suggested places or times anywhere. The handoff step says to work it out in Messages and has "We've arranged it". Sample replies no longer name places.
   - "Your turn: ..." (`.dturn`) on the deal page; the Deals list says "Your turn".
@@ -74,7 +74,9 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 index.html               the whole app: inline CSS and JS, hash routing via route()
 data/markets.json        market directory: domains > groups > categories
 data/platforms.json, data/p/*.json, search.json, search_facets.json, franchises.json
-                         video games (about 24,000), by console
+                         video games (about 64,000 on 73 consoles), by console.
+                         platforms.json `mk` is 'retro' or 'modern'
+tools/games/             the scripts that built the new game lists (see Video game markets)
 data/pinball.json, pinball_meta.json   pinball (about 6,300 machines, IPDB)
 data/cars.json           cars and trucks by model
 data/funko.json          Funko Pop! Vinyl: 10,939 Pops in 73 lines
@@ -86,7 +88,9 @@ img/                     a few photos
 
 | Market | Routes |
 |---|---|
-| Video games | `#games`, `#p-<console>`, `#g-<console>-<i>` |
+| Retro video games | `#games`, `#consoles`, `#all-games`, `#makers`, `#maker-<maker>`, `#franchises`, `#fr-<series>` |
+| Modern video games | `#modern`, `#mconsoles`, `#mall-games`, `#mfranchises`, `#mfr-<series>` |
+| Both game markets | `#p-<console>`, `#g-<console>-<i>` (the console decides the market) |
 | Pinball | `#pinball`, `#pinball-all`, `#pm-<id>` |
 | Cars | `#cars`, `#cars-all`, `#car-<slug>` |
 | Funko Pop | `#funko`, `#funko-all`, `#fseries` (by line), `#fs-<line>`, `#funko-ex`, `#fk-<id>` |
@@ -97,6 +101,21 @@ img/                     a few photos
 - The other Funko types are minis, wobblers, pocket, dorbz, action, plush, pint, apparel, hikari, proto, pins, pez, soda and other.
 - `LIVE` maps a category slug to its live route. Categories without one open a preview page at `#cat-<slug>`.
 - `itemPage(o)` draws every item page. Each market supplies `fooMarket()` (wants, offers, prints, fair), `fooRatings()`, `fooBand()` and `fooRated()` for the hub board, a finder for "Post a want", and its own branches in `hrefRef`, `wlCalc` and `collInfo` for the watchlist and collections.
+
+## Video game markets (Dec 3)
+
+Video games are two markets now:
+- **Retro video games** (slug `video-games`, kept so saved watchlists and posts still work; `#games`): everything up to the PS3, Xbox 360 and Wii generation. 64 consoles. Added after Dreamcast: PS2, Game Boy Advance, GameCube, Xbox, Pokémon mini, N-Gage, DS, PSP, Xbox 360, PS3, Wii.
+- **Modern video games** (slug `modern-video-games`, `#modern`): 3DS, PS Vita, Wii U, PS4, Xbox One, Switch, PS5, Xbox Series X|S, Switch 2. Its Search panel has All games, By console and By series (no By maker: only three makers).
+- Code: `GMK` holds each market's name, category slug and routes; `gmOf(p)` gives a console's market; `PM(m)` lists its consoles; `gmCat(key)` gives the category slug. `viewGames`, `viewConsoles`, `viewAllGames`, `viewFranchises` and `viewFranchise` take the market. `st.gm` remembers the last one (the post finder shows modern popular titles there). `MCLASSICS` is the modern "best known" list. Modern prices are lower and flatter (`MULTM`). The launch-year timeline sizes itself from the market's years (`--tlc`).
+- Where the new lists come from (built by `tools/games/`, paths inside the scripts point at a scratch folder):
+  - PS2, GameCube, Xbox, Xbox 360, PS3, Wii, PSP: Redump lists in the libretro database. GBA, DS, 3DS, Vita, Pokémon mini: No-Intro lists there. Release years, publishers and genres from niemasd/GameDB, libretro metadata and the VGChartz 2024 dataset.
+  - Wii U, PS4, Xbox One, N-Gage: VGChartz 2024 dataset (retail-tracked titles, plus established publishers).
+  - PS5 and Xbox Series: VGChartz plus the PlayStation store list (andshrew/PlayStation-Titles, MIT, updated daily) and the Xbox title list (jnetu/XboxAllTitle). Store titles are kept only when an established publisher put them out, so most digital-only filler is left out.
+  - Switch: the Nintendo Revised cart list (via niemasd/GameDB-Switch) plus blawar/titledb for July 2025 on.
+  - Switch 2: Wikipedia's List of Nintendo Switch 2 games (CC BY-SA), released titles through Dec 3, 2026 (`tools/games/switch2_wiki.txt`).
+  - Known gaps: some years are store dates rather than launch dates; a few big third-party PS5 games had to be added by hand; titles can differ slightly between consoles (VGChartz uses colons, No-Intro uses dashes).
+- Series (`franchises.json`): 727 series; new games are tagged by title prefix, and older consoles were tagged only for series the catalog did not have yet (Resident Evil, Halo, Call of Duty and so on).
 
 ## Member features (Reddit model)
 
@@ -114,7 +133,7 @@ img/                     a few photos
 
 ## Data sources and licenses
 
-- **Games:** catalog built earlier in the project.
+- **Games:** see Video game markets below.
 - **Pinball:** Internet Pinball Database (IPDB). Credited on the pages.
 - **Cars:** US Car Models Data (CC BY 4.0) plus hand-added older models.
 - **Funko Star Wars, with box numbers:** funko.fandom.com (CC BY-SA). Credited.
