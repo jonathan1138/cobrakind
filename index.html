@@ -2699,6 +2699,22 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .brbrowse:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
 @media(max-width:760px){.brbar.brtop{margin:0 0 14px}.brbar.brsub{margin:14px 0 4px}.brbar{gap:6px}.brbrowse{width:72px;border-radius:14px;padding:8px 4px}.brbrowse b{font-size:13px}}
 @media(min-width:761px){.brbrowse{width:84px}.brbar .brquick a{padding:9px 10px 10px 26px!important}.brbar .brquick a::before{left:11px}.brbar .brquick b{font-size:14.5px!important;white-space:nowrap}.brbar .brquick small{font-size:12px!important}}
+
+/* tapped-row tip v2: high contrast, red alert, clear next step */
+.fromtip{--tr:#E5484D;display:block!important;width:min(330px,calc(100% - 12px));max-width:none!important;padding:12px 12px 12px 14px!important;border-radius:14px!important;background:#F6F1E8!important;color:#15120E!important;border:2.5px solid var(--tr)!important;box-shadow:0 16px 34px -10px rgba(0,0,0,.95),0 0 0 0 rgba(229,72,77,.55)!important;animation:tipAlert 1.3s ease-in-out infinite!important}
+.fromhd{display:flex;align-items:center;gap:9px}
+.fromico{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tr);color:#fff;font:800 15px/1 Inter,sans-serif}
+.fromhd b{font:700 16px/1.2 Inter,sans-serif;color:#15120E}
+.fromtip p{margin:6px 0 0 33px;font:500 14.5px/1.35 Inter,sans-serif;color:#15120E}
+.fromtip p span{display:block;margin-top:3px;font-size:12.5px;font-weight:500;color:#5B554C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frombtns{display:flex;gap:8px;margin:11px 0 0 33px}
+.fromopen{flex:1;min-height:40px;border:0;border-radius:20px;background:var(--tr);color:#fff;font:700 14.5px Inter,sans-serif;cursor:pointer}
+.fromtip .fromok{flex:none;min-height:40px;padding:0 16px;border:1.5px solid #CFC6B8!important;border-radius:20px;background:transparent!important;color:#3A352E!important;font:600 14px Inter,sans-serif}
+.fromopen:focus-visible,.fromtip .fromok:focus-visible{outline:2px solid #15120E;outline-offset:2px}
+.fromtip .fromarr{background:#F6F1E8!important;border-left:2.5px solid var(--tr)!important;border-top:2.5px solid var(--tr)!important;width:16px;height:16px;top:-10px;left:calc(var(--ax,30px) - 9px)}
+.fromtip.up .fromarr{top:auto;bottom:-10px}
+@keyframes tipAlert{0%,100%{box-shadow:0 16px 34px -10px rgba(0,0,0,.95),0 0 0 0 rgba(229,72,77,.6)}50%{box-shadow:0 16px 34px -10px rgba(0,0,0,.95),0 0 0 9px rgba(229,72,77,0)}}
+@media(prefers-reduced-motion:reduce){.fromtip{animation:none!important}}
 </style>
 </head>
 <body>
@@ -5613,7 +5629,7 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
  const ack=()=>{st.fromAck=k;hit.classList.add('acked');const t=book.querySelector('.fromtip');if(t)t.remove();if(box)box.removeEventListener('scroll',place);removeEventListener('resize',place)};
  if(st.fromAck===k){hit.classList.add('acked');return}
  const nm=P.mine?'Yours':[P.plat,P.d?P.d+' mi away':''].filter(Boolean).join(', ');
- book.insertAdjacentHTML('beforeend',`<div class="fromtip ${want?'a':'b'}" role="status"><i class="fromarr" aria-hidden="true"></i><div class="fromtx"><b>${want?'The want you tapped':'The listing you tapped'}</b><span>${esc(nm)}${nm?' · ':''}${esc(P.pt||pr)}</span></div><button type="button" class="fromok">Got it</button></div>`);
+ book.insertAdjacentHTML('beforeend',`<div class="fromtip ${want?'a':'b'}" role="alertdialog" aria-labelledby="fromtt" aria-describedby="fromtd"><i class="fromarr" aria-hidden="true"></i><div class="fromhd"><span class="fromico" aria-hidden="true">!</span><b id="fromtt">${want?'This is the want you tapped':'This is the listing you tapped'}</b></div><p id="fromtd">Tap it to open the full post.<span>${esc(nm)}${nm?' · ':''}${esc(P.pt||pr)}</span></p><div class="frombtns"><button type="button" class="fromopen">Open post</button><button type="button" class="fromok">Got it</button></div></div>`);
  const tip=book.querySelector('.fromtip');
  function place(){if(!tip.isConnected)return;const B=book.getBoundingClientRect(),R=hit.getBoundingClientRect(),V=(box||book).getBoundingClientRect();
   const vis=R.bottom>V.top+4&&R.top<V.bottom-4;tip.classList.toggle('off',!vis);if(!vis)return;
@@ -5623,6 +5639,7 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
   const ax=Math.max(14,Math.min(w-14,(want?R.left+44:R.right-44)-B.left-x));tip.style.setProperty('--ax',ax+'px')}
  place();requestAnimationFrame(place);if(box)box.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
  tip.querySelector('.fromok').onclick=e=>{e.stopPropagation();ack()};
+ tip.querySelector('.fromopen').onclick=e=>{e.stopPropagation();ack();const t=hit.querySelector('[data-lk],a[href]')||hit;t.click()};
  hit.addEventListener('click',ack,{once:true,capture:true});
 }
 function addBack(h){h=h==null?(location.hash||'#home').slice(1):h;const cr=app.querySelector('.crumb');if(!cr||h==='home'||cr.querySelector('.back'))return;const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
