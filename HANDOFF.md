@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796327340-bf05`
+  - Latest version: `1796327691-0821`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -41,6 +41,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Watchlist** (Dec 3): when empty it shows a "Build your watchlist" heading and one centred "Search markets" button (`.wlsearch`, to `#search`; not `.wlgo`, which is the "Go to market" link on watchlist groups) and white text explaining the star (`ICO_STAR`) watch icon. No market-specific links. The header search placeholder reads "Search every market".
 - **Post pages** (`viewPost`): on phones the top shows only a prominent **Message** button (outlined in the counter side's colour); the main action lives in the sticky bottom bar, filled solid in the counter colour (gold "Buy it" on items for sale, jade "Send an offer" on wants). On desktop, where there is no bottom bar, the top keeps the main button (filled) plus Bid for it / Message.
 - **Messages** (`viewMessages`): sleek glass. My bubbles are a faint gold-tinted glass, theirs neutral glass, 14px text. The typing bar (`.cbar`) is one row: an "Offer" chip (`data-mo`), an auto-growing message box, and a round gold send arrow (`.csend`). Quick replies sit under it in a collapsible `<details class="qrd">` (closed by default, open state kept in `st.qrOpen`) and come from `smartQR(th)`: up to 3, skipping anything already asked or answered and moving to next steps. Sample replies come from `sampleReply()`, matched to the question.
+- **Deals need both sides** (Dec 3): nothing reads message text to make a deal. A deal is recorded only when the person confirms. When the other side agrees to a Buy request or offer, or a new want/listing meets someone's price on the board, their message is a proposal (`deal:1, price`) shown with **Confirm deal at $X** (`data-cdeal`) and **Not yet** (`data-ndeal`); only Confirm calls `createDeal()`. Accepting a counteroffer they sent is still an immediate deal, since both named and accepted the price. `settleThread()` no longer creates deals.
 - **Car posts** (`openPost`): one mileage control. Model years 1990 and later (or no year picked yet) use mileage bands: wants pick bands (Any, Under 30k mi, ...), sells type exact miles and the band is set from it. Before 1990 the chips are condition (Concours, Excellent, Driver, Project) and the miles box shows beside them. `milesBand` only turns off once a pre-1990 year is chosen.
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**
