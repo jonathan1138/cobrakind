@@ -2605,6 +2605,13 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .bandtg{margin-top:18px}.bandtg+#band{margin-top:0}
 .herotg .lmtabs{min-width:320px}
 @media(max-width:760px){.bandtg{margin-top:16px}.herotg .lmtabs{min-width:0}.lmtabs{max-width:none}.lmtabs .pill{min-height:32px;font-size:13.5px}}
+
+/* Search group: one bordered panel around the label and its cards */
+.brgrp{margin-top:18px;padding:10px 12px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 10px 24px -14px rgba(0,0,0,.9);max-width:680px;overflow:hidden}
+.brgrp .brlab{display:flex;align-items:center;gap:6px;margin:0 0 8px;font:600 13px Inter,sans-serif;letter-spacing:.01em;color:var(--bone)}
+.brgrp .brlab svg{color:var(--mist)}
+.brgrp .brquick,.brgrp .brquick.b3{margin:0!important;max-width:none}
+@media(max-width:760px){.brgrp{margin-top:14px;padding:9px 0 10px 10px}.brgrp .brlab{margin-left:2px}.brgrp .brquick,.brgrp .brquick.b3{padding-right:10px!important}}
 </style>
 </head>
 <body>
@@ -2957,7 +2964,7 @@ async function viewGames(){
   return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
  const yrs=[];for(let y=1972;y<=2000;y++)yrs.push(`<span>${y%4===0?y:''}</span>`);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / Classic video games</p></div><div class="w hero" style="padding-top:14px"><div><h1>Every classic game,<br>1972 to Dreamcast.</h1>
- <p class="lede">${fmt(tot)} games on ${P.length} consoles and handhelds, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle.</p><p class="brlab">Search</p><div class="brquick"><a href="#all-games" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#consoles" style="--mc:#E07F5A"><b>By console</b><small>${P.length} systems</small></a><a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(P.map(p=>p.maker)).size} companies</small></a><a href="#franchises" style="--mc:#7CC3BE"><b>By series</b><small>Mario, Sonic and more</small></a></div></div><div class="heroart">${tvScene()}</div></div>
+ <p class="lede">${fmt(tot)} games on ${P.length} consoles and handhelds, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle.</p><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick"><a href="#all-games" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#consoles" style="--mc:#E07F5A"><b>By console</b><small>${P.length} systems</small></a><a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(P.map(p=>p.maker)).size} companies</small></a><a href="#franchises" style="--mc:#7CC3BE"><b>By series</b><small>Mario, Sonic and more</small></a></div></div></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Consoles by launch year</h2><p class="small">Bar length shows library size</p></div>
@@ -3189,7 +3196,7 @@ async function viewPinball(){
  if(f.era!=='all')L=L.filter(m=>m.era===f.era);if(f.mk!=='all')L=L.filter(m=>m.mf===f.mk);if(f.pl!=='all')L=L.filter(m=>f.pl==='4'?m.pl>=4:String(m.pl)===f.pl);
  L=[...L];if(f.sort==='az'){const k=t=>t.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();L.sort((a,b)=>k(a.t).localeCompare(k(b.t)))}else if(f.sort==='new')L.sort((a,b)=>(b.y||0)-(a.y||0));else if(f.sort==='old')L.sort((a,b)=>(a.y||9999)-(b.y||9999));else if(f.sort==='prod')L.sort((a,b)=>(b.pr||0)-(a.pr||0));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><h1>Every pinball machine, 1871 to today.</h1>
- <p class="lede">${fmt(tot)} machines from ${fmt(meta.makers.length)} makers, from parlor bagatelles to this year's Sterns. Big, heavy and local, so the market shows how far away each one is.</p><p class="brlab">Search</p><div class="brquick b3"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a></div></div><div class="heroart">${pinSvg()}</div></div>
+ <p class="lede">${fmt(tot)} machines from ${fmt(meta.makers.length)} makers, from parlor bagatelles to this year's Sterns. Big, heavy and local, so the market shows how far away each one is.</p><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a></div></div></div><div class="heroart">${pinSvg()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Eras</h2><p class="small">Tap an era to filter the list below</p></div>
@@ -3288,7 +3295,7 @@ async function viewFunko(){
  const ex=F.filter(m=>/SDCC|Galactic Convention|NYCC/.test(m.x||'')).slice(0,8);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / Funko Pop</p></div>
  <div class="w hero" style="padding-top:14px"><div><h1>Funko Pop, every line.</h1><p class="lede">${fmt(F.length)} Pops across ${ser.length} lines, from Marvel and Disney to Star Wars and the con exclusives. Each Pop has its own market, with box condition as the filter.</p>
- <p class="brlab">Search</p><div class="brquick b3"><a href="#funko-all" style="--mc:#7CC3BE"><b>All Pops</b><small>Search ${fmt(F.length)}</small></a><a href="#fseries" style="--mc:#C9A64C"><b>By line</b><small>${fmt(ser.length)} lines</small></a><a href="#funko-ex" style="--mc:#E07F5A"><b>Exclusives</b><small>Cons and stores</small></a></div></div><div class="heroart fkhero">${fkObj(grails[0]||F[0],true)}</div></div>
+ <div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#funko-all" style="--mc:#7CC3BE"><b>All Pops</b><small>Search ${fmt(F.length)}</small></a><a href="#fseries" style="--mc:#C9A64C"><b>By line</b><small>${fmt(ser.length)} lines</small></a><a href="#funko-ex" style="--mc:#E07F5A"><b>Exclusives</b><small>Cons and stores</small></a></div></div></div><div class="heroart fkhero">${fkObj(grails[0]||F[0],true)}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The ones people hunt for</p></div><div class="fkshelf">${[...new Set(grails.concat(ex))].slice(0,10).map(fkCard).join('')}</div></section>
@@ -4825,7 +4832,7 @@ async function viewCars(){
  const nb={};CA.forEach(e=>e.bs.forEach(b=>nb[b]=(nb[b]||0)+1));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-vehicles">Vehicles</a> / Cars and trucks</p></div>
  <div class="w hero" style="padding-top:14px"><div><h1>Every car and truck, by model.</h1><p class="lede">${fmt(CA.length)} models from ${fmt(MK.length)} makes, from the Model T to this year's trucks. Each model has its own market, with mileage and model year as the filters.</p>
- <p class="brlab">Search</p><div class="brquick b3"><a href="#cars-all" style="--mc:#7CC3BE"><b>All cars</b><small>Search ${fmt(CA.length)}</small></a><a href="#cmakes" style="--mc:#C9A64C"><b>By make</b><small>${fmt(MK.length)} makes</small></a><a href="#cdecades" style="--mc:#E07F5A"><b>By decade</b><small>1900s to today</small></a></div></div><div class="heroart carhero">${carObj(fav[0]||CA[0],true)}</div></div>
+ <div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#cars-all" style="--mc:#7CC3BE"><b>All cars</b><small>Search ${fmt(CA.length)}</small></a><a href="#cmakes" style="--mc:#C9A64C"><b>By make</b><small>${fmt(MK.length)} makes</small></a><a href="#cdecades" style="--mc:#E07F5A"><b>By decade</b><small>1900s to today</small></a></div></div></div><div class="heroart carhero">${carObj(fav[0]||CA[0],true)}</div></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Collector favorites</h2><p class="small">Cars people hunt for</p></div><div class="shelf carshelf">${fav.map(carCard).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Body styles</h2><p class="small">Tap one to browse</p></div><div class="pchips agdec">${BSORD.filter(b=>nb[b]).map(b=>`<button type="button" class="pill" data-gobs="${esc(b)}">${esc(b)} <small>${fmt(nb[b])}</small></button>`).join('')}</div></section>
