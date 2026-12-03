@@ -2618,6 +2618,29 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 #band>.hotw,#band>.w>.bframe{margin-top:26px}
 @media(max-width:760px){.lmtabs.inband{max-width:none;margin:0 0 12px}#band>.hotw,#band>.w>.bframe{margin-top:22px}}
 @media(max-width:760px){.bframe>.lmtabs.inband{margin:6px 6px 12px;width:auto}}
+
+/* tapped-from-board: strong highlight and a tip that pulses until acknowledged */
+.lvl>div.fromhit{--fc:var(--cobra);position:relative;outline:2px solid var(--fc)!important;outline-offset:-2px;z-index:2}
+.lvl>div.fromhit.fb{--fc:var(--kind)}
+.lvl>div.fromhit .fill{background:color-mix(in srgb,var(--fc) 26%,#1d1c1a)!important;opacity:1!important}
+.lvl>div.fromhit .txt,.lvl>div.fromhit .px{color:var(--bone)!important}
+.lvl>div.fromhit.fa .px{color:var(--cobra)!important}.lvl>div.fromhit.fb .px{color:var(--kind)!important}
+.fromglow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px var(--fc),inset 0 0 22px color-mix(in srgb,var(--fc) 55%,transparent);animation:fromPulse 1.4s ease-in-out infinite;z-index:3}
+.lvl>div.fromhit.acked .fromglow{animation:none;opacity:.35}
+@keyframes fromPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.fromtip{--fc:var(--cobra);position:absolute;z-index:40;display:flex;align-items:center;gap:10px;max-width:min(300px,calc(100% - 12px));padding:9px 9px 9px 12px;border-radius:12px;background:#1b1a17;color:var(--bone);border:1.5px solid var(--fc);box-shadow:0 12px 28px -8px rgba(0,0,0,.9),0 0 0 0 color-mix(in srgb,var(--fc) 60%,transparent);animation:tipPulse 1.4s ease-in-out infinite}
+.fromtip.b{--fc:var(--kind)}
+.fromtip.off{visibility:hidden}
+.fromtx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.fromtx b{font:600 14px/1.2 Inter,sans-serif}
+.fromtx span{font-size:12.5px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fromok{flex:none;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--fc);color:#0B0A08;font:700 13.5px Inter,sans-serif;cursor:pointer}
+.fromok:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.fromarr{position:absolute;left:calc(var(--ax,30px) - 8px);top:-8px;width:14px;height:14px;background:#1b1a17;border-left:1.5px solid var(--fc);border-top:1.5px solid var(--fc);transform:rotate(45deg);border-radius:3px 0 0 0}
+.fromtip.up .fromarr{top:auto;bottom:-8px;transform:rotate(225deg)}
+@keyframes tipPulse{0%,100%{box-shadow:0 12px 28px -8px rgba(0,0,0,.9),0 0 0 0 color-mix(in srgb,var(--fc) 55%,transparent)}50%{box-shadow:0 12px 28px -8px rgba(0,0,0,.9),0 0 0 7px color-mix(in srgb,var(--fc) 0%,transparent)}}
+@media(prefers-reduced-motion:reduce){.fromglow,.fromtip{animation:none}.fromglow{opacity:.8}}
+.fromnote{display:none}
 </style>
 </head>
 <body>
@@ -5522,9 +5545,24 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
  if(st.mode==='ratings'||app.querySelector('.fromhit'))return;const want=P.side==='want';
  const cells=[...app.querySelectorAll('.lvls .lvl>.'+(want?'l':'r'))];const pr=money(P.price),dd=P.d?P.d+' mi':'';
  const hit=cells.find(c=>{const px=c.querySelector('.px'),d=c.querySelector('.txd');return px&&px.textContent.trim()===pr&&(!dd||(d&&d.textContent.trim()===dd))})||cells.find(c=>{const px=c.querySelector('.px');return px&&px.textContent.trim()===pr});
- if(!hit)return;hit.classList.add('fromhit');
- const book=app.querySelector('.book');if(book&&!app.querySelector('.fromnote')){const n=document.createElement('p');n.className='fromnote '+(want?'a':'b');n.innerHTML=`<i aria-hidden="true"></i>Outlined below: the ${want?'want':'listing'} you tapped on the board.`;book.parentNode.insertBefore(n,book)}
- const box=hit.closest('.lvls');if(box){const r=hit.parentNode;box.scrollTop=Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2)}}
+ if(!hit)return;hit.classList.add('fromhit',want?'fa':'fb');hit.insertAdjacentHTML('afterbegin','<span class="fromglow" aria-hidden="true"></span>');
+ const box=hit.closest('.lvls');if(box){const r=hit.parentNode;box.scrollTop=Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2)}
+ const book=app.querySelector('.book');if(!book)return;
+ const ack=()=>{st.fromAck=k;hit.classList.add('acked');const t=book.querySelector('.fromtip');if(t)t.remove();if(box)box.removeEventListener('scroll',place);removeEventListener('resize',place)};
+ if(st.fromAck===k){hit.classList.add('acked');return}
+ const nm=P.mine?'Yours':[P.plat,P.d?P.d+' mi away':''].filter(Boolean).join(', ');
+ book.insertAdjacentHTML('beforeend',`<div class="fromtip ${want?'a':'b'}" role="status"><i class="fromarr" aria-hidden="true"></i><div class="fromtx"><b>${want?'The want you tapped':'The listing you tapped'}</b><span>${esc(nm)}${nm?' · ':''}${esc(P.pt||pr)}</span></div><button type="button" class="fromok">Got it</button></div>`);
+ const tip=book.querySelector('.fromtip');
+ function place(){if(!tip.isConnected)return;const B=book.getBoundingClientRect(),R=hit.getBoundingClientRect(),V=(box||book).getBoundingClientRect();
+  const vis=R.bottom>V.top+4&&R.top<V.bottom-4;tip.classList.toggle('off',!vis);if(!vis)return;
+  const th=tip.offsetHeight,below=R.bottom+th+14<=V.bottom||R.top-th-14<V.top;tip.classList.toggle('up',!below);
+  tip.style.top=(below?R.bottom-B.top+10:R.top-B.top-th-10)+'px';
+  const w=tip.offsetWidth;let x=want?R.left-B.left+6:R.right-B.left-w-6;x=Math.max(6,Math.min(B.width-w-6,x));tip.style.left=x+'px';
+  const ax=Math.max(14,Math.min(w-14,(want?R.left+44:R.right-44)-B.left-x));tip.style.setProperty('--ax',ax+'px')}
+ place();requestAnimationFrame(place);if(box)box.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+ tip.querySelector('.fromok').onclick=e=>{e.stopPropagation();ack()};
+ hit.addEventListener('click',ack,{once:true,capture:true});
+}
 async function route(){
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
