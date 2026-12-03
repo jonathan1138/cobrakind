@@ -2871,18 +2871,17 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 #msgb .abell{right:auto;left:-6px}
 .thr .abell.inrow{top:auto!important;bottom:12px;right:12px}
 @media(min-width:761px){.ghead .gcoll .addcoll,.ghead .gcoll .addwl{min-height:34px;padding:0 14px;font-size:13px;border-radius:8px;gap:6px}.ghead .gcoll .addcoll span,.ghead .gcoll .addwl span{font-size:15px}}
-/* desktop: market/reviews switch and the condition chips share one full-width row */
+.gpl{display:none}
+/* desktop: the market/reviews switch, then a Condition panel with the chips, in one row */
 @media(min-width:1000px){
  .ghead,.w .ghead{grid-template-areas:"art info" "figs figs" "ctl ctl"}
- .ghead>.gc{grid-area:ctl;justify-self:start;align-self:stretch;width:400px;max-width:none}
- .ghead>.gc .modesw{height:100%}
- .ghead>.gp{grid-area:ctl;justify-self:end;align-self:stretch;width:calc(100% - 412px);display:flex;flex-direction:column;gap:6px;margin:0}
+ .ghead>.gc{grid-area:ctl;justify-self:start;align-self:start;width:400px;max-width:none}
+ .ghead>.gp{grid-area:ctl;justify-self:end;align-self:start;width:calc(100% - 412px);min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;row-gap:8px;margin:0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--gline,rgba(255,255,255,.1));box-sizing:border-box}
  .ghead>.gp .psep{display:none}
- .ghead>.gp .gpb{display:flex;flex:1 1 auto;align-items:stretch;width:100%;gap:4px;padding:4px;border:0;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--gline,rgba(255,255,255,.1))}
- .ghead>.gp .gpb .pill{flex:1 1 0;min-width:0;min-height:34px;height:auto;margin:0;padding:4px 10px;border:0;border-radius:10px;background:transparent;color:var(--mist);font:500 14.5px/1.15 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
- .ghead>.gp .gpb .pill:hover{background:rgba(255,255,255,.05);color:var(--bone)}
- .ghead>.gp .gpb .pill.on{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));color:var(--bone);font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
- .ghead>.gp .gpb.eds .pill{font-size:13px}
+ .ghead>.gp .gpl{display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--smoke);white-space:nowrap}
+ .ghead>.gp .gpl.ghost,.ghead>.gp .gpb.ghost{visibility:hidden}
+ .ghead>.gp .gpb{display:flex;flex-wrap:wrap;gap:8px}
+}
 }
 </style>
 </head>
@@ -3346,8 +3345,8 @@ function itemPage(o){
  const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
  const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
   :[(()=>{const a=PRN[0],b=PRN[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales+DPR.length),'','']];
- const pills=rt?(o.eds&&o.eds.length>1?'<span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
-  :(o.eds&&o.eds.length>1?'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>';
+ const pills=rt?(o.eds&&o.eds.length>1?'<span class="gpl ghost" aria-hidden="true">&nbsp;</span><span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpl">Reviews from</span><span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
+  :(o.eds&&o.eds.length>1?`<span class="gpl">${esc(o.edName||'Decade')}</span>`+'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+`<span class="gpl">${esc(o.condName||'Condition')}</span>`+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>';
  setTimeout(()=>{try{addBack()}catch(e){}},0);
  const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${fmt(Rr.n)} reviews · ${Rr.like}% like</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
@@ -5229,7 +5228,7 @@ async function viewCDecades(){const CA=await load('data/cars.json');const by={};
 async function viewCar(s){const CA=await load('data/cars.json');const e=CA.find(x=>x.s===s);if(!e)return notFound();
  const decs=carDecs(e);if(st.ed>=decs.length)st.ed=0;const dec=decs[st.ed],classic=dec<1990,CL=classic?CCLASSIC:CMILES;if(st.cond>=CL.length)st.cond=1;
  const M=carMarket(e,dec,st.cond);
- itemPage({cat:e.col&&dec<1990?'classic-and-collector-cars':'cars-and-trucks',sub:`${e.mk}, ${dec}s`,id:'car'+e.s,crumb:`<a href="#cars">Cars</a> / <a href="#cmk-${slug(e.mk)}">${esc(e.mk)}</a>`,art:userPhoto('car'+e.s)?photoFig(userPhoto('car'+e.s),e.md,'Member photo'):carObj(e,true),title:`${e.mk} ${e.md}`,
+ itemPage({condName:dec<1990?'Condition':'Mileage',cat:e.col&&dec<1990?'classic-and-collector-cars':'cars-and-trucks',sub:`${e.mk}, ${dec}s`,id:'car'+e.s,crumb:`<a href="#cars">Cars</a> / <a href="#cmk-${slug(e.mk)}">${esc(e.mk)}</a>`,art:userPhoto('car'+e.s)?photoFig(userPhoto('car'+e.s),e.md,'Member photo'):carObj(e,true),title:`${e.mk} ${e.md}`,
   lede:`Model years ${esc(carYears(e))}. ${esc(e.bs.join(', '))}.${e.col?' A collector favorite.':''}`,
   facts:[['Make',e.mk],['Years',carYears(e)],['Body',e.bs.join(', ')],['Decades',decs.map(d=>d+'s').join(', ')]],
   rels:`<div class="rels">${photoChip({id:'car'+e.s,title:e.mk+' '+e.md,sub:carYears(e),kind:'cars',href:'#car-'+e.s})}</div>`,

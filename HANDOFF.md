@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796340267-18a5`
+  - Latest version: `1796340626-c628`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -30,7 +30,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Item pages** (Dec 3)
   - The info bar (last price, spread, fair value, volume) sits right under the picture. On phones the price change always goes on its own line, so the bar keeps one height for any price.
   - Switching This market / Reviews must not move anything: both modes use the same info-bar layout (`.figs.f4`, plus `.rv` in Reviews) with a reserved second line, chips have a fixed height, Reviews adds a hidden spacer row (`.gpb.ghost`) when the item has editions, and `addBack()` keeps the breadcrumb's back button after redraws. It runs from a MutationObserver on `#app`, so the button is back in the same frame; it used to come back one frame late, which made the page jump on every condition switch (seen on desktop). Checked at 375, 390 and 430 px.
-  - On desktop (1000px and wider) the This market / Reviews switch (400px) and the condition chips share one full-width row under the info bar; the chips are a segmented bar that fills the rest of the row (two stacked bars when an item also has editions or decades). Between 761 and 999px they are centered and stacked. Add to my collection / Watchlist / Share are 34px tall on desktop.
+  - On desktop (1000px and wider) the This market / Reviews switch (400px) sits on the left and a labelled panel fills the rest of the row: a small uppercase label (`.gpl`) beside the usual round chips. Labels: Condition (Mileage for cars from 1990 on, via `condName`), Decade for car editions (`edName`), and Reviews from in Reviews mode (with a hidden spacer row when the item has editions, so nothing shifts). Labels are hidden under 1000px. Between 761 and 999px the switch and chips are centered and stacked. Add to my collection / Watchlist / Share are 34px tall on desktop.
 - The This market / Reviews switch is two large halves with colour dots and live counts (wants and offers; reviews and like %). Condition and edition filters below it are light outline chips.
 - **Market main pages** (Dec 3)
   - Two groups, kept visually different on purpose:
