@@ -2580,8 +2580,7 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .herotg .modesw{min-width:420px}
 @media(max-width:760px){.herotg .modesw{min-width:0}.bandtg{margin-top:12px}.modesw.ms3 button{min-height:50px;padding:6px 4px 8px}.modesw.ms3 button b{font-size:15px;gap:6px}.modesw.ms3 .msd{width:14px;height:8px}.modesw.ms3 .msd::before,.modesw.ms3 .msd::after{width:8px;height:8px}.modesw.ms3 button small{font-size:11px}}
 @media(max-width:760px){
- .brquick,.brquick.b3{gap:8px!important;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
- .brquick.atend{-webkit-mask-image:none;mask-image:none}
+ .brquick,.brquick.b3{gap:8px!important}
  .brquick a{position:relative;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;min-height:52px;justify-content:center;padding:7px 16px 8px 30px!important;border-radius:14px!important;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 6px 14px -8px rgba(0,0,0,.8)!important}
  .brquick a::before{position:absolute;left:13px;top:50%;margin-top:-5px;width:9px!important;height:9px!important;background:var(--mc)!important;box-shadow:0 0 8px color-mix(in srgb,var(--mc) 60%,transparent)}
  .brquick b{font-size:15px!important;line-height:1.15}
@@ -2660,6 +2659,10 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 }
 .gpb.ghost{visibility:hidden;pointer-events:none}
 .figs.rv .d.ka{color:var(--like)}.figs.rv .d.kb{color:var(--dislike)}
+
+/* shortcut row fade: an overlay on the panel, never a mask on the scroller (iOS tap bug) */
+@media(max-width:760px){.brgrp{position:relative}.brgrp::after{content:'';position:absolute;right:0;top:36px;bottom:8px;width:40px;pointer-events:none;border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(14,13,12,0),rgba(14,13,12,.92));transition:opacity .2s}.brgrp.atend::after{opacity:0}}
+.brquick a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -5142,7 +5145,8 @@ function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;location.hash=prev};
 
 /* remember sideways scroll of rows across re-renders so they never jump */
-document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('brquick'))t.classList.toggle('atend',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)},true);
+const brEnd=t=>{const g=t.closest('.brgrp');if(g)g.classList.toggle('atend',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)};
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('brquick'))brEnd(t)},true);
 (()=>{const SEL=['.ptabs','.mtabs','.stabs','.brnav','.pnav','.brquick','.ghead .gp','.bkdims','.agdec','.aggchips','.srcats','.eras'];const saved={};
  const keyOf=el=>{const i=SEL.findIndex(s=>el.matches(s));return i<0?null:(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'')+'|'+i};
  document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.matches)return;const k=keyOf(t);if(k)saved[k]=t.scrollLeft},true);
@@ -5644,7 +5648,7 @@ async function route(){
   else await viewHub(st.hubTab||'items');
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
- try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}}catch(e){}
+ try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}last=h;
 }
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){location.hash='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search games, pinball, cars':'Search games, pinball, cars and makers'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
