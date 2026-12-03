@@ -155,5 +155,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
    - replace the Twilight Zone placeholder photo
    - collection cards on the profile as one row
    - maybe remove the "Every market, both sides" hero or the "Open now" line
-6. Stage 2: real accounts, a database and sign-in, so member data is shared instead of stored per browser.
+6. Stage 2: real accounts, a database and sign-in, so member data is shared instead of stored per browser. Discussed Dec 3, parked to revisit:
+   - **Backend, not decided:** Supabase (recommended: hosted sign-in, database, permissions, photo storage, backups; standard Postgres, so it can move later) or JD's own new DigitalOcean droplet (api.cobrakind.com, FastAPI + Postgres; JD leans this way). Keep it off the relay VPS, which runs live trading.
+   - **Sign-in:** all four. Email link and email/password first; Google needs a free Google developer console setup; Apple needs an Apple developer account ($99/yr).
+   - **Domain:** stay on github.io for now.
+   - **What is shared:** public = wants and listings on the boards, member ratings, Reviews, member markets, catalog additions. Private to the two people = messages and deals (still stored on the server so the other person receives them and can confirm). Anonymous = finished deal prices feeding item market value. Private to you = watchlist, saved posts, settings.
+   - **First slice when it starts:** sign-in, profiles and shared posts, then member ratings.
 7. Put the site on GitHub (see README.md). It's about 9 MB in 65 files, far under GitHub's limits.
