@@ -2685,6 +2685,7 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .wlic svg{width:17px;height:17px}
 .wlstart .wlgo{align-self:center!important;margin:0 auto!important;width:auto!important;justify-content:center}
 .wlstart p{font-weight:400!important;font-size:15.5px!important;color:var(--bone)!important;text-align:center!important}
+.wlstart .wlhead{margin:0 0 -2px;font:700 24px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:var(--bone);text-align:center}
 </style>
 </head>
 <body>
@@ -5525,7 +5526,7 @@ async function viewWatchlist(){
   <div class="wlgb">${E?'':cols}${L.map((r,j)=>wlRow(r,j,L.length)).join('')}</div></section>`};
  app.innerHTML=`<div class="w wlw"><div class="wlhd"><div><h1>Watchlist</h1><p class="small">${!rows.length?'Follow prices on the items you care about, in any market. Tap <span class="wlic">'+ICO_STAR+'</span> on an item and it shows up here.':E?'Drag the handles to move markets and items. Tap Done when you are finished.':`${rows.length} item${rows.length===1?'':'s'} in ${order.length} market${order.length===1?'':'s'}. Top wants, lowest asks and recent deals for everything you follow. Tap a row to open its market.`}</p></div>
  ${rows.length?`<div class="wltools">${E?'<span></span>':`<div class="sortw"><button type="button" class="wlsort" aria-haspopup="true" aria-expanded="false">${esc(lab)} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${WLSORTS.map(([v,l])=>`<button type="button" data-wls="${v}" aria-selected="${v===k}">${l}</button>`).join('')}</div></div>`}<button type="button" class="wled${E?' on':''}" aria-pressed="${E}">${E?'Done':'Edit'}</button></div>`:''}</div>
- <div class="wllist${E?' editing':''}">${order.length?order.map(grp).join(''):`<div class="wlstart"><a class="wlgo" href="#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search markets</span></a><p>Use search to browse markets and add items to your watchlist by tapping the <span class="wlic" role="img" aria-label="watchlist star">${ICO_STAR}</span> icon so you can track them here.</p></div>`}</div>
+ <div class="wllist${E?' editing':''}">${order.length?order.map(grp).join(''):`<div class="wlstart"><h2 class="wlhead">Build your watchlist</h2><a class="wlgo" href="#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search markets</span></a><p>Use search to browse markets and add items to your watchlist by tapping the <span class="wlic" role="img" aria-label="watchlist star">${ICO_STAR}</span> icon so you can track them here.</p></div>`}</div>
  <p class="note">Prices, people and distances are sample data.</p></div>`;
  const rer=(focus)=>{const y=scrollY;return viewWatchlist().then(()=>{scrollTo(0,y);if(focus){const f=app.querySelector(focus);if(f&&!f.disabled)f.focus()}})};
  const saveOrder=()=>{saveWatch();try{localStorage.setItem('ck-wlsort',JSON.stringify(st.wlSort));localStorage.setItem('ck-wlgorder',JSON.stringify(st.wlGOrder))}catch(e){}};
