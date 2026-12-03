@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796316749-f5ac`
+  - Latest version: `1796321006-af5c`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -38,6 +38,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - The large two-part switch (`.modesw`) is only on item pages (This market / Reviews).
   - Browse pages (All games, By console, By maker, By series; pinball All machines / By maker / By era; cars All cars / By make / By decade) use the same Search panel via `brPanel()` in `gameLinks`, `pinLinks` and `carLinks`. The current page's card is lit in its own colour and scrolled into view on phones. The right-edge fade is an overlay on the panel (`.brgrp::after`, hidden by `.atend`), not a CSS mask on the scroller: masks on scrolling rows break taps in iPhone Safari. Page order everywhere the panel exists: breadcrumb, Search panel, title and lede, then (browse pages) the find field (`BSRCH`) and the list. On market pages the panel is `.brgrp.brtop`, placed above the hero `<h1>`. Counts come from `BRC`, filled by `load()`.
   - Tapping a row on a market board opens the item with that row marked (`fromBanner()`): a solid border in its side's colour, a tinted fill, a pulsing glow (`.fromglow`), and a tip bubble with an arrow (`.fromtip`) that pulses until "Got it" or a tap on the row. Once acknowledged (`st.fromAck`) the tip stays gone and the glow dims. The old "Outlined below" note is hidden; its outline was being overridden by board styles.
+- **Watchlist** (Dec 3): when empty it shows one centred "Search markets" button (to `#search`) and white text explaining the star (`ICO_STAR`) watch icon. No market-specific links. The header search placeholder reads "Search every market".
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**
   - Market tabs are Markets | Listings | Reviews. Listings is the middle tab and the default on every visit.
