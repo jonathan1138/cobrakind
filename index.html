@@ -2549,7 +2549,7 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 
 /* item page: info bar under the picture, Market / Reviews switch */
 .ghead>.figs{grid-area:figs;width:100%;margin:0}
-@media(min-width:761px){.ghead,.w .ghead{grid-template-areas:"art info" "figs figs" "ctl ctl" "gp gp";row-gap:14px}.ghead>.gc{justify-self:start;width:100%;max-width:440px}.ghead>.gp{justify-self:start;justify-content:flex-start}}
+@media(min-width:761px){.ghead,.w .ghead{grid-template-areas:"art info" "figs figs" "ctl ctl" "gp gp";row-gap:14px}.ghead>.gc{justify-self:center;width:100%;max-width:440px}.ghead>.gp{justify-self:center;justify-content:center}}
 @media(max-width:760px){.w .ghead{grid-template-areas:"art info" "figs figs" "seg seg" "gp gp";row-gap:10px}.w .ghead>.figs{margin:2px 0 0}}
 .modesw{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;padding:4px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--gline,rgba(255,255,255,.1))}
 .modesw.giseg{display:none}
@@ -2870,6 +2870,7 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 #tabbar [data-tab=messages].needs>i:not([hidden]){right:auto}
 #msgb .abell{right:auto;left:-6px}
 .thr .abell.inrow{top:auto!important;bottom:12px;right:12px}
+@media(min-width:761px){.ghead .gcoll .addcoll,.ghead .gcoll .addwl{min-height:34px;padding:0 14px;font-size:13px;border-radius:8px;gap:6px}.ghead .gcoll .addcoll span,.ghead .gcoll .addwl span{font-size:15px}}
 </style>
 </head>
 <body>
@@ -3329,8 +3330,9 @@ function itemPage(o){
   const lk=(x,s)=>x&&!rt?` data-lk="${s}${k}" role="link" tabindex="0" aria-label="Open ${s==='l'?'want':'listing'} from ${esc(x.self?'you':x.n)}"`:'';
   lv.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr':''}"${lk(a,'l')}>${a?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${rt?agreeBtn(a,'l'+k):a.open?`<span class="px open">${OPEN_TXT}</span>`:`<span class="px" style="${pxSt(a,RA,'a')}">${money(a.p)}</span>`}`:nE&&!L.length&&k===0?firstP('a'):''}</div>
   <div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr':''}"${lk(b,'r')}>${b?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${rt?agreeBtn(b,'r'+k):b.open?`<span class="px open">${OPEN_SELL}</span>`:`<span class="px" style="${pxSt(b,RB,'b')}">${money(b.p)}</span>`}${who(b,'wr')}`:nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
+ const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
  const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
-  :[(()=>{const a=M.prints&&M.prints[0],b=M.prints&&M.prints[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales),'','']];
+  :[(()=>{const a=PRN[0],b=PRN[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales+DPR.length),'','']];
  const pills=rt?(o.eds&&o.eds.length>1?'<span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
   :(o.eds&&o.eds.length>1?'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>';
  setTimeout(()=>{try{addBack()}catch(e){}},0);
@@ -4942,7 +4944,7 @@ function sendInThread(th,msg){th.msgs.push({from:'me',ts:nowTs(),...msg});th.ts=
 function theyReply(th,msg,delay=1600){setTimeout(()=>{th.msgs.push({from:'them',ts:nowTs(),...msg});th.ts=nowTs();const here=location.hash==='#messages-'+th.id;if(!here)th.unread=(th.unread||0)+1;saveDeals();updMsg();
  if(here){const y=scrollY;viewMessages(th.id);scrollTo(0,y)}else if(/^#messages/.test(location.hash))viewMessages();else toast(`${th.with.n.split(' ')[0]} replied. See Messages`)},delay)}
 function startContact(x,who,mode,text,price,photos){
- const about={t:x.t,href:x.key?'#post-'+x.key:x.href,side:x.side,label:x.label,price:x.open?null:Math.round(x.price),open:!!x.open,itemHref:x.href};
+ const about={t:x.t,href:x.key?'#post-'+x.key:x.href,side:x.side,label:x.label,price:x.open?null:Math.round(x.price),open:!!x.open,itemHref:x.href,cond:x.cond||''};
  let th=findThread(who,about);if(!th){th={id:nowTs(),with:whoMini(who),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}
  const p=Number(price)||0;sendInThread(th,{text,offer:mode==='msg'?null:p||null,kind:mode,photos:photos&&photos.length?photos:undefined});
  const first=who.n.split(' ')[0];const theirs=about.price;const want=x.side==='want';
@@ -4993,10 +4995,10 @@ function viewMessages(sel){
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));
  {const d=app.querySelector('.qrd');if(d)d.addEventListener('toggle',()=>{st.qrOpen=d.open});const ta=$('#cmsg');if(ta){const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};ta.addEventListener('input',fit)}}
- app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
+ app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
  app.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.wd];if(!m)return;m.closed=1;th.msgs.forEach(x=>{if(x.from!=='me'&&x.deal&&!x.dealId)x.declined=1});th.msgs.push({from:'sys',ts:nowTs(),text:`You withdrew your ${m.kind==='buy'?'buy request':m.kind==='sell'?'sell offer':'bid'} of ${money(m.offer)}.`});saveDeals();toast('Request withdrawn. You can send a new one');viewMessages(th.id)});
  app.querySelectorAll('[data-ndeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.ndeal];if(!m)return;m.declined=1;closeReqs(th);sendInThread(th,{text:'Not yet. Let me think about it.'});saveDeals();viewMessages(th.id)});
- app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();location.hash='deal-'+d.id});
+ app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();location.hash='deal-'+d.id});
  app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{th.msgs.forEach(m=>{if(m.counter)m.done=1});closeReqs(th);sendInThread(th,{text:'No thanks, I will pass for now.'});viewMessages(th.id)});
  const mo=()=>{if(reqState(th)==='pending'){toast('Your request is still open. Withdraw it first to send a new one');return}if(reqState(th)==='deal'){toast('You already have a deal in this chat');return}openContactNew({t:th.about.t,side:th.about.side,label:th.about.label,price:th.about.price||0,open:th.about.open,href:th.about.itemHref,key:(th.about.href||'').replace('#post-','')},th.with,th.about.side==='want'?'sell':'offer')};
  app.querySelectorAll('[data-mo]').forEach(b=>b.onclick=mo);
@@ -5023,6 +5025,7 @@ function cancelDeal(d,first,done){let bg=document.getElementById('dsheet');if(bg
  bg.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{why=R[+b.dataset.cr];bg.querySelectorAll('[data-cr]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});bg.querySelector('.dsgo').disabled=false});
  bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;{const t=st.threads.find(x=>x.id===d.thread);if(t)closeReqs(t)}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
 const dealKey=s=>String(s||'').replace(/^#/,'').replace(/-(market|reviews|ratings)$/,'');
+function dealPrints(h,cl){return doneDealsFor(h).filter(d=>!cl||!d.item||!d.item.cond||d.item.cond===cl).sort((a,b)=>(b.doneTs||b.ts)-(a.doneTs||a.ts)).map(d=>({p:d.price,w:'Your deal',mine:1}))}
 function doneDealsFor(h){const k=dealKey(h);return st.deals.filter(d=>d.step===4&&!d.canceled&&dealKey(d.item&&d.item.href)===k)}
 function viewDeal(id){
  const d=st.deals.find(x=>String(x.id)===String(id));if(!d)return notFound();
@@ -5052,7 +5055,7 @@ function viewDeal(id){
   if(a==='confirm'){d.step=1;dealLog(d,`Deal confirmed by both of you at ${money(d.price)}.`)}
   if(a==='meet'){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${first} sees it in your chat`)}
   if(a==='pay'){d.step=3;dealLog(d,buyer?`Payment of ${money(d.price)} sent. Held until the item is marked received.`:'Payment received.');toast(buyer?'Paid. Money is held until you mark it received':'Payment received')}
-  if(a==='done'){d.note=$('#dnote').value;d.step=4;dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
+  if(a==='done'){d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
   re()});
 }
 function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',d.role==='buyer'?'pay':'confirm payment','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
@@ -5718,10 +5721,10 @@ function wlCalc(x,idx,D){
  const Wp=M.wants.filter(y=>!y.open&&y.p!=null),Op=M.offers.filter(y=>!y.open&&y.p!=null);
  const bid=Wp.length?Math.max(...Wp.map(y=>y.p)):null,ask=Op.length?Math.min(...Op.map(y=>y.p)):null;
  const spread=bid!=null&&ask!=null?ask-bid:null,mid=bid!=null&&ask!=null?(bid+ask)/2:(bid||ask||M.fair);
- const last=M.prints[0]?M.prints[0].p:null,prev=M.prints[1]?M.prints[1].p:null,chg=last&&prev?(last-prev)/prev*100:0;
+ const PRN=[...dealPrints(href,CL[c]),...M.prints];const last=PRN[0]?PRN[0].p:null,prev=PRN[1]?PRN[1].p:null,chg=last&&prev?(last-prev)/prev*100:0;
  const others=M.offers.filter(y=>!y.self&&y.d!=null);const near=others.length?Math.min(...others.map(y=>y.d)):null;
  const youBid=Wp.length&&Wp.find(y=>y.p===bid&&y.self),youAsk=Op.length&&Op.find(y=>y.p===ask&&y.self);
- return {x,idx,t,sub,cl:CL[c]+(edl?', '+edl:''),cat,href,h:href.slice(1),c,e,fair:M.fair,bid,ask,spread,spp:spread!=null?spread/mid*100:null,last,lastw:M.prints[0]&&M.prints[0].w,chg,near,nW:M.wants.length,nO:M.offers.length,youBid:!!youBid,youAsk:!!youAsk};
+ return {x,idx,t,sub,cl:CL[c]+(edl?', '+edl:''),cat,href,h:href.slice(1),c,e,fair:M.fair,bid,ask,spread,spp:spread!=null?spread/mid*100:null,last,lastw:PRN[0]&&PRN[0].w,chg,near,nW:M.wants.length,nO:M.offers.length,youBid:!!youBid,youAsk:!!youAsk};
 }
 const wlChg=v=>Math.abs(v)<.05?'<i class="wflat">0.0%</i>':`<i class="${v>0?'wup':'wdn'}">${v>0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</i>`;
 const WLUP='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15 L12 9 L18 15"/></svg>',WLDN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg>';

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796338923-368d`
+  - Latest version: `1796339440-e1a5`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -30,7 +30,8 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Item pages** (Dec 3)
   - The info bar (last price, spread, fair value, volume) sits right under the picture. On phones the price change always goes on its own line, so the bar keeps one height for any price.
   - Switching This market / Reviews must not move anything: both modes use the same info-bar layout (`.figs.f4`, plus `.rv` in Reviews) with a reserved second line, chips have a fixed height, Reviews adds a hidden spacer row (`.gpb.ghost`) when the item has editions, and `addBack()` keeps the breadcrumb's back button after redraws. It runs from a MutationObserver on `#app`, so the button is back in the same frame; it used to come back one frame late, which made the page jump on every condition switch (seen on desktop). Checked at 375, 390 and 430 px.
-  - The This market / Reviews switch is two large halves with colour dots and live counts (wants and offers; reviews and like %). Condition and edition filters below it are light outline chips.
+  - On desktop the This market / Reviews switch and the condition chips are centered under the info bar, and Add to my collection / Watchlist / Share are 34px tall.
+- The This market / Reviews switch is two large halves with colour dots and live counts (wants and offers; reviews and like %). Condition and edition filters below it are light outline chips.
 - **Market main pages** (Dec 3)
   - Two groups, kept visually different on purpose:
     - **Search**: one bordered panel (`.brgrp`) holding a search-icon label (`.brlab`) and the shortcut cards (`.brquick`: All games, By console, ...). Raised cards with colour dots; on phones they scroll sideways and the right edge fades until the end. These go to other pages.
@@ -52,6 +53,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - Only one open deal per conversation; other proposals show "A deal is already open in this chat".
   - Buyer finishes with "Mark done and release payment" (money held until then) and has "Report a problem" (stand-in).
   - Finished deals show on the item's "Recent deals nearby" as "Your deal with ..." (`doneDealsFor()`).
+  - Finished deals also set the item's **Last price** (with the change from the sale before) and add to **Volume**, on the info bar and in watchlist rows. `dealPrints(href, condLabel)` gives your finished deals newest first as sales, matched to the condition the post was in (conversations and deals now store `cond`; deals store `doneTs`). Only your own deals for now, since they live in this browser. In Stage 2 `dealPrints()` reads everyone's finished deals from the server and the rest stays as is. Until then a test deal mixes with the sample prices.
   - Still open, needs a backend: marking the listing "deal pending" for everyone, reminders when a deal stalls, the other side's own confirmations and rating, price changes after a deal, real disputes.
 - **Requests, not purchases** (Dec 3): nothing is bought in one tap. On items for sale the button is **Request to buy** (form: "Request to buy from <name>", note "This is a request, not a purchase..."); on wants it is **Offer to sell** ("Send sell offer"). Chat labels: Buy request / Sell offer / Bid.
 - **No repeat requests** (Dec 3): one open request per listing per person (`reqState()`: 'deal' / 'pending' / ''). With a request pending, the post button reads "Request sent · See your chat" and request buttons go to the chat instead. Message on a post you already talk about opens that chat. A request can be withdrawn in the chat (Withdraw on your request; `closeReqs()` also runs on Not yet, declining a counter, countering, and canceling a deal). The send button disables on first tap. The chat blocks sending the same text twice in a row and more than 3 messages in 30 seconds.
