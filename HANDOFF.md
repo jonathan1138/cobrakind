@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796328734-c085`
+  - Latest version: `1796329185-c5b0`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -43,6 +43,16 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Messages** (`viewMessages`): sleek glass. My bubbles are a faint gold-tinted glass, theirs neutral glass, 14px text. The typing bar (`.cbar`) is one row: an "Offer" chip (`data-mo`), an auto-growing message box, and a round gold send arrow (`.csend`). Quick replies sit under it in a collapsible `<details class="qrd">` (closed by default, open state kept in `st.qrOpen`) and come from `smartQR(th)`: up to 3, skipping anything already asked or answered and moving to next steps. Sample replies come from `sampleReply()`, matched to the question.
 - **Deals need both sides** (Dec 3): nothing reads message text to make a deal. A deal is recorded only when the person confirms. When the other side agrees to a Buy request or offer, or a new want/listing meets someone's price on the board, their message is a proposal (`deal:1, price`) shown with **Confirm deal at $X** (`data-cdeal`) and **Not yet** (`data-ndeal`); only Confirm calls `createDeal()`. Accepting a counteroffer they sent is still an immediate deal, since both named and accepted the price. `settleThread()` no longer creates deals. A deal confirmed in chat starts at step 1 (Confirmed) on the deal page, so nobody confirms twice.
 - **Deal guidance** (Dec 3): the conversation header shows a filled gold **See the deal** (`.seedeal`) once a deal exists. The chip by the message box is **Deal** (`data-dealbtn`): with no deal it opens the "How deals work" sheet (`dealSheet()`, text from `dealHow()`) with Make an offer / Got it; with a deal it opens the deal page. Until a deal exists, a muted note sits at the top of the conversation (`.dealnote`). The deal page has a "How deals work" section (`details.dhow`), open the first time (`st.dealHowSeen`).
+- **Messages grouped by market** (Dec 3): the conversation list is grouped by market (`mktOf()`: Video games, Pinball, Cars and trucks, Funko, m/<handle>, Member additions, Other) in collapsible `<details class="thg">` with counts and an unread dot. The open conversation's group is always open; closed groups are kept in `st.thgClosed`.
+- **Deal flow** (Dec 3 review). Steps: Matched, Confirmed, Handoff arranged, Paid, Done.
+  - No suggested places or times anywhere. The handoff step says to work it out in Messages and has "We've arranged it". Sample replies no longer name places.
+  - "Your turn: ..." (`.dturn`) on the deal page; the Deals list says "Your turn".
+  - Every step posts a status line in the chat (`from:'sys'`, `.sysm`, `dealLog()`): confirmed, handoff arranged, payment sent/received, done, canceled with reason.
+  - Cancel asks first and needs a reason (`cancelDeal()`); the reason goes to the chat.
+  - Only one open deal per conversation; other proposals show "A deal is already open in this chat".
+  - Buyer finishes with "Mark done and release payment" (money held until then) and has "Report a problem" (stand-in).
+  - Finished deals show on the item's "Recent deals nearby" as "Your deal with ..." (`doneDealsFor()`).
+  - Still open, needs a backend: marking the listing "deal pending" for everyone, reminders when a deal stalls, the other side's own confirmations and rating, price changes after a deal, real disputes.
 - **Car posts** (`openPost`): one mileage control. Model years 1990 and later (or no year picked yet) use mileage bands: wants pick bands (Any, Under 30k mi, ...), sells type exact miles and the band is set from it. Before 1990 the chips are condition (Concours, Excellent, Driver, Project) and the miles box shows beside them. `milesBand` only turns off once a pre-1990 year is chosen.
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**

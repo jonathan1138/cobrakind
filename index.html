@@ -2817,6 +2817,26 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .dhow summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 14px Inter,sans-serif;color:var(--bone);list-style:none}
 .dhow summary::-webkit-details-marker{display:none}
 .dhow[open]{padding-bottom:14px}
+
+/* conversations grouped by market */
+.thg{border-bottom:1px solid rgba(255,255,255,.06)}
+.thg summary{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;cursor:pointer;list-style:none;font:600 13px Inter,sans-serif;color:var(--mist)}
+.thg summary::-webkit-details-marker{display:none}
+.thg summary b{color:var(--bone);font-weight:600}
+.thg summary .dot{width:8px;height:8px;border-radius:50%;background:var(--cobra)}
+.thg summary svg{margin-left:auto;transition:transform .2s}
+.thg:not([open]) summary svg{transform:rotate(-90deg)}
+/* deal status lines in the chat */
+.sysm{align-self:center;max-width:90%;margin:6px auto;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14);font:500 12px/1.4 Inter,sans-serif;color:var(--mist);text-align:center}
+.sysm a{color:var(--cobra);white-space:nowrap}
+.dturn{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(217,165,32,.1);border:1px solid rgba(217,165,32,.3);font:500 14px Inter,sans-serif;color:var(--bone)}
+.dturn b{color:var(--cobra)}
+.dsdanger{background:#C8463F!important;color:#fff!important}
+.dsdanger:disabled{opacity:.45;cursor:default}
+.dsheet .pchips{display:flex;flex-wrap:wrap;gap:6px}
+.dsheet .pill.on{border-color:var(--bone);background:rgba(255,255,255,.12);color:var(--bone)}
+.prints .mine{outline:1.5px solid rgba(217,165,32,.5);border-radius:10px}
+.prints .mine b{color:var(--cobra)}
 </style>
 </head>
 <body>
@@ -3287,7 +3307,7 @@ function itemPage(o){
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
  <div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>
- ${rt?'':`<details class="sec rdeals"><summary><h2>Recent deals nearby</h2><span class="small">${M.prints.length} in the last month, ${money(Math.min(...M.prints.map(x=>x.p)))} to ${money(Math.max(...M.prints.map(x=>x.p)))}</span></summary><div class="prints">${M.prints.map(x=>`<div><b>${money(x.p)}</b><p>${esc(o.condLabel)}, ${x.w}, ${x.d} mi</p></div>`).join('')}</div></details>`}
+ ${rt?'':`<details class="sec rdeals"><summary><h2>Recent deals nearby</h2><span class="small">${M.prints.length+doneDealsFor(location.hash).length} in the last month, ${money(Math.min(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))} to ${money(Math.max(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))}</span></summary><div class="prints">${doneDealsFor(location.hash).map(d=>`<div class="mine"><b>${money(d.price)}</b><p>Your deal with ${esc(d.with.n)}, ${tAgo(d.ts)}</p></div>`).join('')}${M.prints.map(x=>`<div><b>${money(x.p)}</b><p>${esc(o.condLabel)}, ${x.w}, ${x.d} mi</p></div>`).join('')}</div></details>`}
  ${(()=>{const ref=hrefRef(location.hash);const O=itemOwners(ref);const mineIn=st.colls.filter(c=>c.items.some(x=>x.ref===ref));if(!O.length&&!mineIn.length)return '';
   return `<details class="sec rdeals cown" open><summary><h2>Collectors who own this</h2><span class="small">${O.length+(mineIn.length?1:0)} on Cobra Kind</span></summary><div class="cownl">${mineIn.length?`<a class="cowc me" href="#coll-${mineIn[0].id}"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>You</b><small>In ${esc(mineIn[0].name)}</small></span></a>`:''}${O.map(x=>{const oo=collOwner(x.n),f=st.follows.includes(x.n);return `<a class="cowc" href="${x.coll?'#coll-'+x.coll.id:'#u-'+uslug(x.n)}"><span class="av" style="--ac:${oo.ac}" aria-hidden="true">${esc(oo.ini)}</span><span><b>${esc(x.n)}${f?' <i class="cowf">Following</i>':''}</b><small>${x.coll?'In '+esc(x.coll.name):'Owns one'}</small></span></a>`}).join('')}</div><p class="small cownote">Owners may be open to offers even when nothing is listed. Message them from their profile.</p></details>`})()}
  ${o.after||''}
@@ -4879,23 +4899,37 @@ function startContact(x,who,mode,text,price,photos){
 // a reply that agrees to a price is only a proposal: the deal is made when the other person confirms it
 function settleThread(th){}
 function createDeal({role,who,item,price,thread}){const d={id:nowTs()+Math.floor(Math.random()*999),role,with:whoMini(who),item,price,step:0,thread:thread||null,ts:nowTs(),meet:null,rated:0};st.deals.unshift(d);saveDeals();return d}
-const DSTEPS=['Matched','Confirmed','Meetup set','Paid','Done'];
+const DSTEPS=['Matched','Confirmed','Handoff arranged','Paid','Done'];
 const SPOTS=['Police station safe trade spot, Main St','Bank lobby, Elm St','Coffee shop, Greenville Ave','Your place (I will pick up)','Ship it instead'];
 const WHENS=['Tomorrow, 6 pm','Saturday, 11 am','Sunday, 2 pm','Next weekday evening'];
+/* which market a link belongs to, for grouping */
+function mktOf(href){const s=String(href||'');let m;
+ if(/^#(g|p)-/.test(s))return {k:'games',n:'Video games',href:'#games'};
+ if(/^#pm-/.test(s)||/^#pinball/.test(s))return {k:'pinball',n:'Pinball',href:'#pinball'};
+ if(/^#car-/.test(s)||/^#cars/.test(s))return {k:'cars',n:'Cars and trucks',href:'#cars'};
+ if(/^#(fk|fs|fxi|fx)-/.test(s)||/^#funko/.test(s))return {k:'funko',n:'Funko',href:'#funko'};
+ if((m=s.match(/^#c-([a-z0-9-]+?)-i/)))return {k:'c-'+m[1],n:'m/'+m[1],href:'#c-'+m[1]};
+ if(/^#cx-/.test(s))return {k:'adds',n:'Member additions',href:'#m-aggregator'};
+ return {k:'other',n:'Other markets',href:'#m-aggregator'}}
 function viewMessages(sel){
  st.threads.forEach(settleThread);
  const T=[...st.threads].sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  if(th){th.unread=0;saveDeals();updMsg()}
  const last=t=>t.msgs[t.msgs.length-1]||{};
- const list=T.length?T.map(t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small></a>`}).join(''):'<p class="small" style="padding:14px">No messages yet. Message a buyer or seller from any post.</p>';
- const deal=th&&st.deals.find(d=>d.thread===th.id);
- const bubble=(m,i)=>`<div class="msg ${m.from==='me'?'mine':'them'}"><p>${esc(m.text)}</p>${m.from!=='me'&&m.deal&&!m.dealId?(m.declined?'<span class="offc">You said not yet</span>':`<span class="msga dprop"><button type="button" class="pbtn dok" data-cdeal="${i}">Confirm deal at ${money(m.price)}</button><button type="button" class="pbtn" data-ndeal="${i}">Not yet</button></span>`):''}${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Offer':'Bid'}: <b>${money(m.offer)}</b></span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
+ const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small></a>`};
+ const G=new Map();T.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
+ if(!st.thgClosed)st.thgClosed=new Set();
+ const list=T.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):'<p class="small" style="padding:14px">No messages yet. Message a buyer or seller from any post.</p>';
+ const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
+ const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
+ const bubble=(m,i)=>m.from==='sys'?`<p class="sysm">${esc(m.text)}${m.dealId?` <a href="#deal-${m.dealId}">Open the deal</a>`:''}</p>`:`<div class="msg ${m.from==='me'?'mine':'them'}"><p>${esc(m.text)}</p>${m.from!=='me'&&m.deal&&!m.dealId?(m.declined?'<span class="offc">You said not yet</span>':openDeal?'<span class="offc">A deal is already open in this chat</span>':`<span class="msga dprop"><button type="button" class="pbtn dok" data-cdeal="${i}">Confirm deal at ${money(m.price)}</button><button type="button" class="pbtn" data-ndeal="${i}">Not yet</button></span>`):''}${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Offer':'Bid'}: <b>${money(m.offer)}</b></span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
  const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal" href="#deal-${deal.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
   <div class="msgs" id="msgs">${deal?'':`<p class="dealnote">When you and ${esc(th.with.n.split(' ')[0])} agree on a price, tap <b>Deal</b> to make it official. You both confirm it, and the price is recorded as what this item really sells for.</p>`}${th.msgs.map(bubble).join('')}</div>
   <form class="compose cbar" id="compose"><button type="button" class="cmo" data-dealbtn="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button><label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
   :`<div class="thpane empty"><p class="lede">Pick a conversation.</p><p class="small">Offers, counters and deals all show up here.</p></div>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>
  <div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${list}</nav>${pane}</div></div>`;
+ app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
  const box=$('#msgs');box.scrollTop=box.scrollHeight;
  const send=t=>{if(!t.trim())return;sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});viewMessages(th.id)};
@@ -4903,9 +4937,9 @@ function viewMessages(sel){
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));
  {const d=app.querySelector('.qrd');if(d)d.addEventListener('toggle',()=>{st.qrOpen=d.open});const ta=$('#cmsg');if(ta){const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};ta.addEventListener('input',fit)}}
- app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId)return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
+ app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
  app.querySelectorAll('[data-ndeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.ndeal];if(!m)return;m.declined=1;sendInThread(th,{text:'Not yet. Let me think about it.'});saveDeals();viewMessages(th.id)});
- app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});saveDeals();location.hash='deal-'+d.id});
+ app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();location.hash='deal-'+d.id});
  app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:'No thanks, I will pass for now.'});viewMessages(th.id)});
  const mo=()=>openContact({t:th.about.t,side:th.about.side,label:th.about.label,price:th.about.price||0,open:th.about.open,href:th.about.itemHref,key:(th.about.href||'').replace('#post-','')},th.with,th.about.side==='want'?'sell':'offer');
  app.querySelectorAll('[data-cnt],[data-mo]').forEach(b=>b.onclick=mo);
@@ -4915,44 +4949,55 @@ function viewMessages(sel){
 function dealHow(name,iSell){const n=esc(name||'the other person');return `<ol class="dhowl">
  <li><b>Agree on a price.</b> ${iSell?`Send ${n} an offer, or answer theirs.`:`Buy at the asking price, or send ${n} an offer.`}</li>
  <li><b>Both confirm.</b> When ${n} agrees, tap <b>Confirm deal</b>. If they send a counter, tap <b>Accept</b>. Nothing is a deal until you both agree.</li>
- <li><b>Meet up and ${iSell?'get paid':'pay'}.</b> Pick a safe public spot. ${iSell?'You get paid':'Pay'} through Cobra Kind once the item is in hand.</li>
+ <li><b>Arrange the handoff and ${iSell?'get paid':'pay'}.</b> Work out the handoff together in Messages. ${iSell?'You get paid':'Pay'} through Cobra Kind, and the money is held until the item is marked received.</li>
  <li><b>Mark it done.</b> Rate each other. The price is recorded as what this item really sells for.</li></ol>`}
 function dealSheet(name,iSell,onOffer){let bg=document.getElementById('dsheet');if(bg)bg.remove();
  document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">How deals work</h2><p class="dslead">A deal is a price you and ${esc(name)} both agree on. Making it official keeps you both covered and tracks what this item is really worth.</p>${dealHow(name,iSell)}<div class="dsbtns"><button type="button" class="dsgo">${iSell?'Send an offer':'Make an offer'}</button><button type="button" class="dsok">Got it</button></div></div></div>`);
  bg=document.getElementById('dsheet');const close=()=>{bg.remove();removeEventListener('keydown',esc_)};const esc_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc_);
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;bg.querySelector('.dsgo').onclick=()=>{close();onOffer&&onOffer()};bg.querySelector('.dsgo').focus()}
+/* deal progress shows in the chat, and canceling asks first */
+function dealLog(d,text){const t=st.threads.find(x=>x.id===d.thread);if(!t)return;t.msgs.push({from:'sys',ts:nowTs(),text});t.ts=nowTs();saveDeals()}
+function cancelDeal(d,first,done){let bg=document.getElementById('dsheet');if(bg)bg.remove();
+ const R=['Changed my mind',`${first} stopped replying`,'Item not as described',"Couldn't agree on the handoff",'Other'];
+ document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">Cancel this deal?</h2><p class="dslead">${esc(first)} is told in your chat. Pick a reason so they know why.</p><div class="pchips">${R.map((r,k)=>`<button type="button" class="pill" data-cr="${k}" aria-pressed="false">${esc(r)}</button>`).join('')}</div><div class="dsbtns"><button type="button" class="dsgo dsdanger" disabled>Cancel deal</button><button type="button" class="dsok">Keep the deal</button></div></div></div>`);
+ bg=document.getElementById('dsheet');let why='';const close=()=>bg.remove();
+ bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;
+ bg.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{why=R[+b.dataset.cr];bg.querySelectorAll('[data-cr]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});bg.querySelector('.dsgo').disabled=false});
+ bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
+const dealKey=s=>String(s||'').replace(/^#/,'').replace(/-(market|reviews|ratings)$/,'');
+function doneDealsFor(h){const k=dealKey(h);return st.deals.filter(d=>d.step===4&&!d.canceled&&dealKey(d.item&&d.item.href)===k)}
 function viewDeal(id){
  const d=st.deals.find(x=>String(x.id)===String(id));if(!d)return notFound();
  const buyer=d.role==='buyer',first=d.with.n.split(' ')[0];
  const step=d.step;const canceled=d.canceled;
  const act=canceled?`<p class="lede">This deal was canceled${d.reason?': '+esc(d.reason):''}.</p>`
  :step===0?`<h3>Confirm the deal</h3><p class="small">You agreed on ${money(d.price)}. Confirm to lock it in. ${esc(first)} confirms on their side too.</p><div class="admact"><button type="button" class="pgo b" data-ds="confirm">Confirm the deal</button></div>`
- :step===1?`<h3>Set the meetup</h3><p class="small">Pick a public place. Police stations and bank lobbies are the safest.</p><p class="plab">Where</p><div class="pchips">${SPOTS.map(s=>`<button type="button" class="pill${d.meetSpot===s?' on':''}" data-spot="${esc(s)}">${esc(s)}</button>`).join('')}</div><p class="plab" style="margin-top:12px">When</p><div class="pchips">${WHENS.map(w=>`<button type="button" class="pill${d.meetWhen===w?' on':''}" data-when="${esc(w)}">${esc(w)}</button>`).join('')}</div><div class="admact"><button type="button" class="pgo b" data-ds="meet"${d.meetSpot&&d.meetWhen?'':' disabled'}>Send meetup to ${esc(first)}</button></div>`
- :step===2?`<h3>${buyer?'Pay':'Get paid'}</h3><p class="small">${buyer?`Pay ${money(d.price)} through Cobra Kind when you have the item in hand. The money is held until you mark it received.`:`${esc(first)} pays through Cobra Kind at the meetup. You get paid once they confirm.`}</p><div class="admact">${buyer?`<button type="button" class="pgo a" data-ds="pay">Pay ${money(d.price)}</button>`:`<button type="button" class="pgo b" data-ds="pay">Mark payment received</button>`}</div><p class="small">Payments are a stand-in in the prototype. No money moves.</p>`
- :step===3?`<h3>Wrap it up</h3><p class="small">All good? Mark it done and rate ${esc(first)}.</p><p class="plab">Your rating</p><div class="rstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${d.stars===n}" data-star="${n}" class="${(d.stars||0)>=n?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea class="pin" id="dnote" rows="2" placeholder="Like: Easy meetup, exactly as described">${esc(d.note||'')}</textarea><div class="admact"><button type="button" class="pgo b" data-ds="done"${d.stars?'':' disabled'}>Mark done and post rating</button></div>`
+ :step===1?`<h3>Arrange the handoff</h3><p class="small">Work out with ${esc(first)} how it changes hands: in person or shipped, where and when. Agree on it in Messages, then mark it arranged.</p><div class="admact">${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}<button type="button" class="pgo b" data-ds="meet">We've arranged it</button></div>`
+ :step===2?`<h3>${buyer?'Pay':'Get paid'}</h3><p class="small">${buyer?`Pay ${money(d.price)} through Cobra Kind when you have the item in hand. The money is held until you mark it received.`:`${esc(first)} pays through Cobra Kind when you hand it over. The money is held until they mark it received.`}</p><div class="admact">${buyer?`<button type="button" class="pgo a" data-ds="pay">Pay ${money(d.price)}</button>`:`<button type="button" class="pgo b" data-ds="pay">Mark payment received</button>`}</div><p class="small">Payments are a stand-in in the prototype. No money moves.</p>`
+ :step===3?`<h3>${buyer?'Got it? Finish the deal':'Wrap it up'}</h3><p class="small">${buyer?`If the item is as described, mark it done. That releases your payment to ${esc(first)}. Then rate them.`:`${esc(first)} marks it received to release your payment. Rate them when you are ready.`}</p><p class="plab">Your rating</p><div class="rstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${d.stars===n}" data-star="${n}" class="${(d.stars||0)>=n?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea class="pin" id="dnote" rows="2" placeholder="Like: Smooth deal, exactly as described">${esc(d.note||'')}</textarea><div class="admact"><button type="button" class="pgo b" data-ds="done"${d.stars?'':' disabled'}>${buyer?'Mark done and release payment':'Mark done and post rating'}</button>${buyer?'<button type="button" class="pbtn danger" data-ds="problem">Report a problem</button>':''}</div>`
  :`<h3>Done</h3><p class="small">Nice deal. You rated ${esc(first)} ${'★'.repeat(d.stars||0)}${d.note?`: "${esc(d.note)}"`:''}.</p>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me-deals">Deals</a> / ${esc(d.item.t)}</p>
  <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside">${buyer?'You are buying':'You are selling'}</span><h1>${esc(d.item.t)}</h1><p class="lede">${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b></p></div>
  <div class="dealwho"><span class="av big" style="--ac:${d.with.ac}" aria-hidden="true">${esc(d.with.ini)}</span><div><b>${esc(d.with.n)}</b>${stars(d.with)}</div>${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}</div></div>
+ ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), buyer?'pay '+money(d.price):'mark the payment received', buyer?'mark it received and rate '+esc(first):'rate '+esc(first)][step]}</p>`}
  <details class="dhow"${st.dealHowSeen?'':' open'}><summary>How deals work</summary>${dealHow(first,!buyer)}</details>
  <ol class="dsteps">${DSTEPS.map((s,k)=>`<li class="${canceled?'x':k<step?'done':k===step?'now':''}"><span>${k<step&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
  <div class="dealgrid"><section class="pcard dact" style="--gt:#141312">${act}</section>
- <section class="pcard" style="--gt:#141312"><h3>Details</h3><dl class="ppfacts one">${[['Price',money(d.price)],['Item',d.item.t],['Meetup',d.meetSpot?d.meetSpot+(d.meetWhen?', '+d.meetWhen:''):'Not set yet'],['Started',tAgo(d.ts)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+ <section class="pcard" style="--gt:#141312"><h3>Details</h3><dl class="ppfacts one">${[['Price',money(d.price)],['Item',d.item.t],['Handoff',canceled?'Not arranged':step>=2?'Arranged in Messages':'Not arranged yet'],['Started',tAgo(d.ts)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
  <div class="admact"><a class="pbtn" href="${d.item.href||'#m-aggregator'}">See the item</a>${!canceled&&step<4?'<button type="button" class="pbtn danger" data-ds="cancel">Cancel deal</button>':''}</div></section></div>
  <p class="small ppsafe">Meet in public, check the item before you pay, and keep payment inside Cobra Kind.</p></div>`;st.dealHowSeen=1;
  const re=()=>{saveDeals();const y=scrollY;viewDeal(id);scrollTo(0,y)};
- app.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{d.meetSpot=b.dataset.spot;re()});
- app.querySelectorAll('[data-when]').forEach(b=>b.onclick=()=>{d.meetWhen=b.dataset.when;re()});
  app.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{d.note=($('#dnote')||{}).value||d.note;d.stars=+b.dataset.star;re()});
  app.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{const a=b.dataset.ds;
-  if(a==='confirm'){d.step=1;toast(`${first} confirmed too`)}
-  if(a==='meet'){d.step=2;toast(`Meetup sent to ${first}`)}
-  if(a==='pay'){d.step=3;toast(buyer?'Paid. Money is held until you mark it done':'Payment received')}
-  if(a==='done'){d.note=$('#dnote').value;d.step=4;toast('Deal done. Rating posted')}
-  if(a==='cancel'){d.canceled=1;d.reason='Canceled by you';toast('Deal canceled')}
+  if(a==='cancel'){cancelDeal(d,first,re);return}
+  if(a==='problem'){toast('Opens a case with Cobra Kind in the real app. Your payment stays held');return}
+  if(a==='confirm'){d.step=1;dealLog(d,`Deal confirmed by both of you at ${money(d.price)}.`)}
+  if(a==='meet'){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${first} sees it in your chat`)}
+  if(a==='pay'){d.step=3;dealLog(d,buyer?`Payment of ${money(d.price)} sent. Held until the item is marked received.`:'Payment received.');toast(buyer?'Paid. Money is held until you mark it received':'Payment received')}
+  if(a==='done'){d.note=$('#dnote').value;d.step=4;dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
   re()});
 }
-function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'next: '+['confirm','meetup','payment','wrap up'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Next: '+['confirm','meetup','payment','wrap up'][d.step]}</span></a>`}
+function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',d.role==='buyer'?'pay':'confirm payment','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
 
 // ---------- pinball browse ----------
 const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A']]);
@@ -5770,11 +5815,11 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
 }
 function addBack(h){h=h==null?(location.hash||'#home').slice(1):h;const cr=app.querySelector('.crumb');if(!cr||h==='home'||cr.querySelector('.back'))return;const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
 /* sample replies that fit the question (prototype only) */
-function sampleReply(t,th){const R=[[/still available|availab/i,"Yes, it's still available."],[/photo|picture/i,"Sure, I'll send a few more tonight."],[/weekend|come see|tomorrow|today/i,'Saturday afternoon works for me.'],[/where.*meet|meet.*where|where should/i,"How about the coffee shop on Main Street? It's public and easy to park."],[/halfway/i,"Halfway works. Let's pick a spot."],[/located|where are you/i,"I'm on the north side of town."],[/lowest|best price|firm|take/i,'I could come down a little if you can pick it up this week. Make me an offer.'],[/work|included|complete|box/i,"It works, and everything shown in the photos is included."],[/have one|great shape/i,'Great, can you send a couple of photos?'],[/time works|what time/i,'Anytime after 5 works for me.'],[/thanks|see you/i,'See you then!']];
+function sampleReply(t,th){const R=[[/still available|availab/i,"Yes, it's still available."],[/photo|picture/i,"Sure, I'll send a few more tonight."],[/weekend|come see|tomorrow|today/i,'That should work. What day and time suit you?'],[/where.*meet|meet.*where|where should/i,"Let's work that out. What's easiest for you?"],[/halfway/i,"Halfway works. Let's pick a spot."],[/located|where are you/i,"Not far. Where are you, roughly?"],[/lowest|best price|firm|take/i,'I could come down a little if you can pick it up this week. Make me an offer.'],[/work|included|complete|box/i,"It works, and everything shown in the photos is included."],[/have one|great shape/i,'Great, can you send a couple of photos?'],[/time works|what time/i,'Tell me what suits you and I will make it work.'],[/thanks|see you/i,'See you then!']];
  for(const [re,a] of R)if(re.test(t))return a;return ['Sounds good.','Okay, that works.','Let me check and get back to you.'][(th.msgs||[]).length%3]}
 /* quick replies that follow the conversation: skip what was already asked or answered, suggest the next step */
 function smartQR(th){
- const M=th.msgs||[],mine=M.filter(m=>m.from==='me'),them=M.filter(m=>m.from!=='me');
+ const M=th.msgs||[],mine=M.filter(m=>m.from==='me'),them=M.filter(m=>m.from==='them');
  const said=(L,re)=>L.some(m=>re.test(m.text||''));
  const anyOffer=M.some(m=>m.offer||m.counter),deal=M.some(m=>m.dealId);
  const avail=said(them,/still available|is available|it'?s (still )?available|have it/i);
