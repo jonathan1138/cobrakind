@@ -2763,24 +2763,32 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .qrrow{display:flex;flex-wrap:wrap;gap:8px}
 .qrrow .pill{min-height:36px}
 
-/* messages: clear contrast between me, them, the typing area and actions */
-.thpane .msgs{background:#0B0A09}
-.thpane .msg p{font-size:15.5px;line-height:1.45;padding:11px 14px}
-.thpane .msg.mine p{background:#ECE4D4!important;color:#14110D!important;box-shadow:none!important;border-radius:16px 16px 4px 16px}
-.thpane .msg.them p{background:#2A2824!important;color:var(--bone)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important;border-radius:16px 16px 16px 4px}
-.thpane .msg small{color:#9C968C}
-.thpane .compose{background:#161513!important;border-top:1px solid rgba(255,255,255,.16)!important}
-.thpane .compose textarea{background:#0B0A09!important;border:1.5px solid rgba(237,230,216,.34)!important;color:var(--bone)!important;font-size:16px!important}
-.thpane .compose textarea::placeholder{color:#8F897F}
-.thpane .compose textarea:focus{border-color:var(--cobra)!important}
-.thpane .compose .pgo.a{background:var(--cobra)!important;color:#0B0A08!important;border:0!important;font-weight:700}
-.thpane .compose .pbtn[data-mo]{background:transparent!important;border:1.5px solid rgba(237,230,216,.45)!important;color:var(--bone)!important}
-.thpane .qrs.qrlow{background:#161513;border-top:1px solid rgba(255,255,255,.1)}
-.thpane .qrlab{color:#B5AEA2}
-.thpane .qrrow .pill{background:rgba(237,230,216,.08)!important;border:1px solid rgba(237,230,216,.32)!important;color:var(--bone)!important}
-.thpane .thhd{background:#161513}
-.thpane .thhd a.small{color:#C9C2B6}
-.thpane .qrs.qrlow{margin:0!important}
+
+/* messages: sleek glass */
+.thpane{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.thpane .thhd{background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08)!important;padding:12px 14px!important}
+.thpane .thhd b{font-size:15px}
+.thpane .thhd a.small{font-size:12.5px;color:var(--mist);text-decoration:none}
+.thpane .msgs{background:transparent!important;padding:14px!important;gap:6px}
+.thpane .msg p{font-size:14px!important;line-height:1.4!important;padding:8px 12px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.thpane .msg.mine p{background:linear-gradient(180deg,rgba(217,165,32,.22),rgba(217,165,32,.12))!important;box-shadow:inset 0 0 0 1px rgba(217,165,32,.32)!important;color:#F3ECDD!important;border-radius:16px 16px 5px 16px!important}
+.thpane .msg.them p{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important;color:var(--bone)!important;border-radius:16px 16px 16px 5px!important}
+.thpane .msg small{font-size:11px;color:var(--smoke);margin-top:3px}
+.cbar{display:flex!important;align-items:flex-end;gap:8px;margin:0!important;padding:10px 12px!important;background:rgba(255,255,255,.025)!important;border-top:1px solid rgba(255,255,255,.08)!important}
+.cbar textarea{flex:1;min-width:0;min-height:38px;max-height:120px;margin:0!important;padding:9px 14px!important;resize:none;border-radius:19px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.14)!important;color:var(--bone)!important;font:400 15px/1.3 Inter,sans-serif!important;box-shadow:none!important}
+.cbar textarea::placeholder{color:var(--smoke)}
+.cbar textarea:focus{outline:0;border-color:rgba(255,255,255,.3)!important}
+.cmo{flex:none;height:38px;padding:0 12px;border-radius:19px;border:1px solid rgba(217,165,32,.4);background:rgba(217,165,32,.1);color:var(--cobra);font:600 13px Inter,sans-serif;cursor:pointer}
+.csend{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;background:var(--cobra);color:#0B0A08;cursor:pointer;box-shadow:0 6px 16px -8px rgba(217,165,32,.8)}
+.cmo:focus-visible,.csend:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.qrd{border-top:1px solid rgba(255,255,255,.06);padding:0 12px}
+.qrd summary{display:flex;align-items:center;gap:8px;min-height:40px;list-style:none;cursor:pointer;font:500 12.5px Inter,sans-serif;color:var(--mist)}
+.qrd summary::-webkit-details-marker{display:none}
+.qrd summary::after{content:'';width:7px;height:7px;margin-left:auto;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.qrd[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.qrd summary span{display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:rgba(255,255,255,.08);font-size:11px;color:var(--bone)}
+.qrd .qrrow{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 12px}
+.qrd .qrrow .pill{min-height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--bone);font:500 13px Inter,sans-serif}
 </style>
 </head>
 <body>
@@ -4857,7 +4865,7 @@ function viewMessages(sel){
  const bubble=m=>`<div class="msg ${m.from==='me'?'mine':'them'}"><p>${esc(m.text)}</p>${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Offer':'Bid'}: <b>${money(m.offer)}</b></span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
  const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="pbtn" href="#deal-${deal.id}">See the deal</a>`:''}</div>
   <div class="msgs" id="msgs">${th.msgs.map(bubble).join('')}</div>
-  <form class="compose" id="compose"><label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="2" placeholder="Write a message"></textarea><button type="button" class="pbtn" data-mo="1">Make an offer</button><button type="submit" class="pgo a">Send</button></form>${(()=>{const S=smartQR(th);return S.length?`<div class="qrs qrlow"><p class="qrlab">Quick replies</p><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`:''})()}</div>`
+  <form class="compose cbar" id="compose"><button type="button" class="cmo" data-mo="1">Offer</button><label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
   :`<div class="thpane empty"><p class="lede">Pick a conversation.</p><p class="small">Offers, counters and deals all show up here.</p></div>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>
  <div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${list}</nav>${pane}</div></div>`;
@@ -4867,6 +4875,7 @@ function viewMessages(sel){
  $('#compose').onsubmit=e=>{e.preventDefault();send($('#cmsg').value)};
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));
+ {const d=app.querySelector('.qrd');if(d)d.addEventListener('toggle',()=>{st.qrOpen=d.open});const ta=$('#cmsg');if(ta){const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};ta.addEventListener('input',fit)}}
  app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href},price:c,thread:th.id});th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});saveDeals();location.hash='deal-'+d.id});
  app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:'No thanks, I will pass for now.'});viewMessages(th.id)});
  const mo=()=>openContact({t:th.about.t,side:th.about.side,label:th.about.label,price:th.about.price||0,open:th.about.open,href:th.about.itemHref,key:(th.about.href||'').replace('#post-','')},th.with,th.about.side==='want'?'sell':'offer');
