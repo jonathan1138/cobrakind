@@ -2845,6 +2845,31 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 /* iPhone zooms into any text box under 16px when it is tapped: keep them at 16px on touch screens */
 .cbar textarea{font-size:16px!important}
 @media (pointer:coarse),(hover:none),(max-width:760px){textarea,input[type=text],input[type=search],input[type=email],input[type=tel],input[type=number],input[type=password],input:not([type]),select,html body .agbar select,html body .agbar.nos select,html body .bar select,html body .clchips select,html body select.srsel{font-size:16px!important}}
+
+/* red bell where the person needs to act */
+.abell{position:absolute;top:-4px;right:-6px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#E5484D;color:#fff;box-shadow:0 0 0 2px #0B0A08;animation:bellPulse 1.6s ease-in-out infinite;z-index:3}
+.abell[hidden]{display:none}
+.abell svg{width:11px;height:11px;animation:bellRing 1.6s ease-in-out infinite;transform-origin:50% 15%}
+#msgb,#tabbar [data-tab=messages]{position:relative}
+#tabbar [data-tab=messages] .abell{top:2px;right:calc(50% - 22px)}
+#tabbar [data-tab=messages].needs>i:not([hidden]){right:calc(50% - 40px)}
+.abell.inrow{position:static;flex:none;margin-left:8px;box-shadow:none}
+.thr{position:relative}
+.thr .abell.inrow{position:absolute;top:10px;right:10px}
+.thg summary .abell.inrow{margin-left:4px}
+.cmo,.seedeal{position:relative}
+.abell.onbtn{top:-7px;right:-7px}
+.cmo.alert{border-color:#E5484D!important;background:rgba(229,72,77,.14)!important;color:#FF8A86!important}
+.seedeal.alert{box-shadow:0 0 0 3px rgba(229,72,77,.55),0 6px 18px -8px rgba(229,72,77,.9)}
+@keyframes bellPulse{0%,100%{box-shadow:0 0 0 2px #0B0A08,0 0 0 2px rgba(229,72,77,.6)}50%{box-shadow:0 0 0 2px #0B0A08,0 0 0 7px rgba(229,72,77,0)}}
+@keyframes bellRing{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-6deg)}}
+.flashme{animation:flashMe 1.2s ease-out 2}
+@keyframes flashMe{0%{background:rgba(229,72,77,.25)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.abell,.abell svg,.flashme{animation:none}}
+#tabbar [data-tab=messages] .abell{right:auto!important;left:calc(50% - 26px)}
+#tabbar [data-tab=messages].needs>i:not([hidden]){right:auto}
+#msgb .abell{right:auto;left:-6px}
+.thr .abell.inrow{top:auto!important;bottom:12px;right:12px}
 </style>
 </head>
 <body>
@@ -4893,9 +4918,15 @@ function bindAdminConds(rer){
 
 // ---------- messages, deals, saved ----------
 function loadDeals(){st.threads=loadJ('ck-threads',[]);st.deals=loadJ('ck-deals',[]);st.savedPosts=loadJ('ck-savedposts',{})}
-function saveDeals(){try{localStorage.setItem('ck-threads',JSON.stringify(st.threads));localStorage.setItem('ck-deals',JSON.stringify(st.deals));localStorage.setItem('ck-savedposts',JSON.stringify(st.savedPosts))}catch(e){}}
+function saveDeals(){setTimeout(()=>{try{updMsg()}catch(e){}},0);try{localStorage.setItem('ck-threads',JSON.stringify(st.threads));localStorage.setItem('ck-deals',JSON.stringify(st.deals));localStorage.setItem('ck-savedposts',JSON.stringify(st.savedPosts))}catch(e){}}
 const unread=()=>st.threads.reduce((s,t)=>s+(t.unread||0),0);
-function updMsg(){const n=unread();const i=$('#msgb i');if(i){i.textContent=n||'';i.hidden=!n}const t=$('#tabbar [data-tab=messages] i');if(t){t.textContent=n||'';t.hidden=!n}updDot()}
+/* does this conversation need the person to act? */
+function needsAction(t){if(!t)return '';const open=st.deals.find(d=>d.thread===t.id&&!d.canceled);if(open)return open.step<4?'deal':'';
+ const M=t.msgs||[];if(M.some(m=>m.from==='them'&&m.counter&&!m.done))return 'counter';if(M.some(m=>m.from==='them'&&m.deal&&!m.dealId&&!m.declined))return 'confirm';return ''}
+const BELL='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.6 16.3c-.4.7.1 1.7 1 1.7h14.8c.9 0 1.4-1 1-1.7L18.5 12.6V9A6.5 6.5 0 0 0 12 2.5Zm0 20a3 3 0 0 0 2.9-2.3H9.1A3 3 0 0 0 12 22.5Z"/></svg>';
+const actionCount=()=>st.threads.filter(t=>needsAction(t)).length;
+const ACTXT={deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
+function updMsg(){const n=unread();{const a=actionCount();[$('#msgb'),$('#tabbar [data-tab=messages]')].forEach(el=>{if(!el)return;let b=el.querySelector('.abell');if(!b){b=document.createElement('b');b.className='abell';b.innerHTML=BELL;el.appendChild(b)}b.hidden=!a;b.title=a?`${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:'';el.classList.toggle('needs',!!a)})}const i=$('#msgb i');if(i){i.textContent=n||'';i.hidden=!n}const t=$('#tabbar [data-tab=messages] i');if(t){t.textContent=n||'';t.hidden=!n}updDot()}
 const whoMini=w=>({n:w.n,ini:w.ini,ac:w.ac,st:w.st||3});
 const nowTs=()=>Date.now();
 const tAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
@@ -4934,16 +4965,16 @@ function viewMessages(sel){
  const T=[...st.threads].sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  if(th){th.unread=0;saveDeals();updMsg()}
  const last=t=>t.msgs[t.msgs.length-1]||{};
- const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small></a>`};
+ const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();T.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
- const list=T.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):'<p class="small" style="padding:14px">No messages yet. Message a buyer or seller from any post.</p>';
+ const list=T.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):'<p class="small" style="padding:14px">No messages yet. Message a buyer or seller from any post.</p>';
  const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  const bubble=(m,i)=>m.from==='sys'?`<p class="sysm">${esc(m.text)}${m.dealId?` <a href="#deal-${m.dealId}">Open the deal</a>`:''}</p>`:`<div class="msg ${m.from==='me'?'mine':'them'}"><p>${esc(m.text)}</p>${m.from!=='me'&&m.deal&&!m.dealId?(m.declined?'<span class="offc">You said not yet</span>':openDeal?'<span class="offc">A deal is already open in this chat</span>':`<span class="msga dprop"><button type="button" class="pbtn dok" data-cdeal="${i}">Confirm deal at ${money(m.price)}</button><button type="button" class="pbtn" data-ndeal="${i}">Not yet</button></span>`):''}${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Sell offer':'Bid'}: <b>${money(m.offer)}</b>${m.from==='me'?(m.closed?' <em class="reqx">closed</em>':openDeal?'':` <button type="button" class="reqw" data-wd="${i}">Withdraw</button>`):''}</span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
- const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal" href="#deal-${deal.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
+ const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
   <div class="msgs" id="msgs">${deal?'':`<p class="dealnote">When you and ${esc(th.with.n.split(' ')[0])} agree on a price, tap <b>Deal</b> to make it official. You both confirm it, and the price is recorded as what this item really sells for.</p>`}${th.msgs.map(bubble).join('')}</div>
-  <form class="compose cbar" id="compose"><button type="button" class="cmo" data-dealbtn="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button><label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
+  <form class="compose cbar" id="compose"><button type="button" class="cmo${needsAction(th)?' alert':''}" data-dealbtn="1"${needsAction(th)?` aria-label="Deal. ${ACTXT[needsAction(th)]}"`:''}>${needsAction(th)?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button><label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
   :`<div class="thpane empty"><p class="lede">Pick a conversation.</p><p class="small">Offers, counters and deals all show up here.</p></div>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>
  <div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${list}</nav>${pane}</div></div>`;
@@ -4963,7 +4994,7 @@ function viewMessages(sel){
  const mo=()=>{if(reqState(th)==='pending'){toast('Your request is still open. Withdraw it first to send a new one');return}if(reqState(th)==='deal'){toast('You already have a deal in this chat');return}openContactNew({t:th.about.t,side:th.about.side,label:th.about.label,price:th.about.price||0,open:th.about.open,href:th.about.itemHref,key:(th.about.href||'').replace('#post-','')},th.with,th.about.side==='want'?'sell':'offer')};
  app.querySelectorAll('[data-mo]').forEach(b=>b.onclick=mo);
  app.querySelectorAll('[data-cnt]').forEach(b=>b.onclick=()=>{closeReqs(th);th.msgs.forEach(m=>{if(m.counter)m.done=1});saveDeals();mo()});
- app.querySelectorAll('[data-dealbtn]').forEach(b=>b.onclick=()=>{if(deal){location.hash='deal-'+deal.id;return}dealSheet(th.with.n.split(' ')[0],th.about.side==='want',mo)});
+ app.querySelectorAll('[data-dealbtn]').forEach(b=>b.onclick=()=>{const na=needsAction(th);if(na==='confirm'||na==='counter'){const el=[...app.querySelectorAll(na==='confirm'?'[data-cdeal]':'[data-acc]')].pop();if(el){const row=el.closest('.msg')||el;row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flashme');void row.offsetWidth;row.classList.add('flashme');toast(ACTXT[na])}return}if(deal&&!deal.canceled&&deal.step<4){location.hash='deal-'+deal.id;return}if(deal){location.hash='deal-'+deal.id;return}dealSheet(th.with.n.split(' ')[0],th.about.side==='want',mo)});
 }
 /* what a deal is and how to make one */
 function dealHow(name,iSell){const n=esc(name||'the other person');return `<ol class="dhowl">

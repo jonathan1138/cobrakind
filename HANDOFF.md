@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796332822-c2b8`
+  - Latest version: `1796333167-3c08`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -55,6 +55,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - Still open, needs a backend: marking the listing "deal pending" for everyone, reminders when a deal stalls, the other side's own confirmations and rating, price changes after a deal, real disputes.
 - **Requests, not purchases** (Dec 3): nothing is bought in one tap. On items for sale the button is **Request to buy** (form: "Request to buy from <name>", note "This is a request, not a purchase..."); on wants it is **Offer to sell** ("Send sell offer"). Chat labels: Buy request / Sell offer / Bid.
 - **No repeat requests** (Dec 3): one open request per listing per person (`reqState()`: 'deal' / 'pending' / ''). With a request pending, the post button reads "Request sent · See your chat" and request buttons go to the chat instead. Message on a post you already talk about opens that chat. A request can be withdrawn in the chat (Withdraw on your request; `closeReqs()` also runs on Not yet, declining a counter, countering, and canceling a deal). The send button disables on first tap. The chat blocks sending the same text twice in a row and more than 3 messages in 30 seconds.
+- **Action needed bell** (Dec 3): a red ringing bell (`.abell`, `BELL`) marks conversations where the person must act (`needsAction()`: a proposal to confirm, a counteroffer to answer, or an open deal not yet done). It shows on the Messages tab and header button (`updMsg()`, refreshed on every `saveDeals()`), on the conversation row and its market group, on the Deal chip (red, `.cmo.alert`; tapping it scrolls to and flashes the proposal or counter, or opens the deal) and on See the deal.
 - **Car posts** (`openPost`): one mileage control. Model years 1990 and later (or no year picked yet) use mileage bands: wants pick bands (Any, Under 30k mi, ...), sells type exact miles and the band is set from it. Before 1990 the chips are condition (Concours, Excellent, Driver, Project) and the miles box shows beside them. `milesBand` only turns off once a pre-1990 year is chosen.
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**
