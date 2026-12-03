@@ -2663,6 +2663,11 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 /* shortcut row fade: an overlay on the panel, never a mask on the scroller (iOS tap bug) */
 @media(max-width:760px){.brgrp{position:relative}.brgrp::after{content:'';position:absolute;right:0;top:36px;bottom:8px;width:40px;pointer-events:none;border-radius:0 16px 16px 0;background:linear-gradient(90deg,rgba(14,13,12,0),rgba(14,13,12,.92));transition:opacity .2s}.brgrp.atend::after{opacity:0}}
 .brquick a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* browse pages: find field sits under the Search panel */
+.brsub+.bsr{margin:0 0 14px!important}
+.brsub{margin-bottom:12px}
+.mkgrid .mkcard[hidden],[hidden].mkcard{display:none!important}
 </style>
 </head>
 <body>
@@ -4576,7 +4581,7 @@ function viewConsoles(){
  const groups=Object.entries(M).sort((a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
  const max=Math.log(Math.max(...P.map(p=>p.games))+1);const q=(st.conQ||'').toLowerCase();
  const card=p=>`<a class="ccard" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'}"><span class="cy">${p.year}</span><b>${esc(p.name)}</b><span class="cn">${fmt(p.games)} games${p.kind==='handheld'?', handheld':''}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i><span class="cgo">Open market${CHEV}</span></a>`;
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / By console</p>${BHEAD('games','Every console',`${P.length} consoles and handhelds from ${groups.length} makers. Pick one to open its market.`,BSRCH('conq','Find a console',st.conQ,'Find a console'))}${gameLinks('consoles')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / By console</p>${BHEAD('games','Every console',`${P.length} consoles and handhelds from ${groups.length} makers. Pick one to open its market.`,'')}${gameLinks('consoles')}${BSRCH('conq','Find a console',st.conQ,'Find a console')}
  <div id="congrid">${conGroups(groups,q,card)}</div></div>`;
  const i=$('#conq');i.oninput=()=>{st.conQ=i.value;$('#congrid').innerHTML=conGroups(groups,i.value.toLowerCase(),card)};
 }
@@ -4585,7 +4590,7 @@ function conGroups(groups,q,card){const G=groups.map(([m,ps])=>[m,ps.filter(p=>!
 async function viewAllGames(){
  const S=await load('data/search.json');const f=st.ag||(st.ag={q:'',con:'all',dec:'all',sort:'pop',shown:100});
  const decs=['1970s','1980s','1990s','2000s'];
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / All games</p>${BHEAD('games','All games',`Search all ${fmt(S.length)} games. Pick one to open its market.`,BSRCH('agq','Title or series, like zelda or mega man',f.q,'Search games'))}${gameLinks('all-games')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / All games</p>${BHEAD('games','All games',`Search all ${fmt(S.length)} games. Pick one to open its market.`,'')}${gameLinks('all-games')}${BSRCH('agq','Title or series, like zelda or mega man',f.q,'Search games')}
  <div class="agbar nos">
  <select id="agcon" aria-label="Console"><option value="all">All consoles</option>${[...P].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.key}"${f.con===p.key?' selected':''}>${esc(p.name)}</option>`).join('')}</select>
  <select id="agsort" aria-label="Sort"><option value="pop"${f.sort==='pop'?' selected':''}>Best known first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option></select></div>
@@ -4605,7 +4610,7 @@ async function viewAllGames(){
 function viewMakers(){
  const M={};P.forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));
  const L=Object.entries(M).sort((a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / By maker</p>${BHEAD('games','Makers',`${L.length} companies built the hardware in this catalog.`,BSRCH('mkq','Find a maker','','Find a maker'))}${gameLinks('makers')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / By maker</p>${BHEAD('games','Makers',`${L.length} companies built the hardware in this catalog.`,'')}${gameLinks('makers')}${BSRCH('mkq','Find a maker','','Find a maker')}
  <div class="mkgrid">${L.map(([m,ps])=>{const y0=Math.min(...ps.map(p=>p.year)),y1=Math.max(...ps.map(p=>p.year));return `<a class="mkcard" href="#maker-${slug(m)}" style="--gt:${mtint(m)};--mc:${MAKERC[m]||'#999'}"><b>${esc(m)}</b><span class="small">${ps.length} system${ps.length>1?'s':''}, ${fmt(ps.reduce((s,p)=>s+p.games,0))} games, ${y0===y1?y0:y0+' to '+y1}</span><span class="mksys">${ps.sort((a,b)=>a.year-b.year).map(p=>`<i>${esc(p.short)}</i>`).join('')}</span></a>`}).join('')}</div></div>`;
  const mq=$('#mkq');if(mq)mq.oninput=()=>{const v=mq.value.trim().toLowerCase();app.querySelectorAll('.mkgrid .mkcard').forEach(a=>{a.hidden=!!v&&!a.textContent.toLowerCase().includes(v)})};
 }
@@ -4622,7 +4627,7 @@ function viewMaker(s){
 async function viewFranchises(){
  const F=await load('data/franchises.json');const E=Object.entries(F);const q=(st.frQ||'').toLowerCase();
  const draw=v=>E.filter(([n])=>!v||n.toLowerCase().includes(v)).map(([n,l],k)=>{const ks=[...new Set(l.map(x=>x[0]))];const mk=PK[ks[0]]?PK[ks[0]].maker:'';return `<a class="mkcard" href="#fr-${slug(n)}" style="--gt:${mtint(mk)};--mc:${MAKERC[mk]||'#999'}"><b>${esc(n)}</b><span class="small">${l.length} games on ${ks.length} console${ks.length>1?'s':''}</span><span class="mksys">${ks.slice(0,6).map(k=>`<i>${esc(PK[k]?PK[k].short:k)}</i>`).join('')}${ks.length>6?`<i>+${ks.length-6}</i>`:''}</span></a>`}).join('')||'<p class="empty">No series matches that.</p>';
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / By series</p>${BHEAD('games','Series',`${E.length} series with three or more games, tagged across consoles.`,BSRCH('frq','Find a series',st.frQ,'Find a series'))}${gameLinks('franchises')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Classic video games</a> / By series</p>${BHEAD('games','Series',`${E.length} series with three or more games, tagged across consoles.`,'')}${gameLinks('franchises')}${BSRCH('frq','Find a series',st.frQ,'Find a series')}
  <div class="mkgrid" id="frgrid">${draw(q)}</div></div>`;
  const i=$('#frq');i.oninput=()=>{st.frQ=i.value;$('#frgrid').innerHTML=draw(i.value.toLowerCase())};
 }
@@ -4802,14 +4807,14 @@ async function viewPMakers(){
  const meta=await load('data/pinball_meta.json');const L=meta.makers.filter(x=>x.n!=='Unknown');
  const srt=st.pmSort||'az';const card=x=>`<a class="mkcard" href="#pmk-${slug(x.n)}" style="--gt:${ptint(x.n)};--mc:${pmc(x.n)}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} machine${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}${x.co?', '+esc(x.co):''}</span></a>`;
  const draw=v=>azGrid(srt==='big'?L.slice(0,v?200:120):L,card,v,srt);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By maker</p>${BHEAD('pinball','Makers',`${fmt(L.length)} companies, from 1930s parlor makers to Stern and Jersey Jack.`,BSRCH('pmq','Find a maker','','Find a maker'))}${pinLinks('pmakers')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By maker</p>${BHEAD('pinball','Makers',`${fmt(L.length)} companies, from 1930s parlor makers to Stern and Jersey Jack.`,'')}${pinLinks('pmakers')}${BSRCH('pmq','Find a maker','','Find a maker')}
  ${azSeg(srt)}<div id="pmgrid">${draw('')}</div></div>`;bindAz();
  app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.pmSort=b.dataset.azs;viewPMakers()});
  const i=$('#pmq');i.oninput=()=>{$('#pmgrid').innerHTML=draw(i.value.trim().toLowerCase());bindAz()};
 }
 async function viewPEras(){
  const PB=await load('data/pinball.json');const by={};PB.forEach(m=>(by[m.era]=by[m.era]||[]).push(m));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By era</p>${BHEAD('pinball','Eras','How pinball changed, from coin-op bagatelles to LCD screens. Open an era to browse its machines.',BSRCH('peq','Search all machines','','Search machines'))}${pinLinks('peras')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By era</p>${BHEAD('pinball','Eras','How pinball changed, from coin-op bagatelles to LCD screens. Open an era to browse its machines.','')}${pinLinks('peras')}${BSRCH('peq','Search all machines','','Search machines')}
  <div class="eragrid">${ERAS.map(([e,d])=>{const L=(by[e]||[]);const top=[...L].sort((a,b)=>(b.pr||0)-(a.pr||0)).slice(0,5);const ys=L.map(m=>m.y).filter(Boolean);return `<section class="mgrp" style="--gt:color-mix(in srgb,${ERAC[e]} 20%,#121110);--mc:${ERAC[e]}"><div class="mgh"><h2>${esc(e)}</h2><span class="small">${fmt(L.length)} machines${ys.length?`, ${Math.min(...ys)} to ${Math.max(...ys)}`:''}</span></div><p class="erad">${esc(d)}</p>
   <div class="eratop">${top.map(m=>`<a href="#pm-${m.i}"><b>${esc(m.t)}</b><small>${esc(m.mf)}${m.y?', '+m.y:''}</small></a>`).join('')}</div>
   <a class="pbtn" href="#pinball-all" data-goera="${esc(e)}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
@@ -4819,7 +4824,7 @@ async function viewPEras(){
 async function viewPinAll(){
  const PB=await load('data/pinball.json'),meta=await load('data/pinball_meta.json');const f=st.pa=Object.assign({q:'',era:'all',mk:'all',sort:'prod',shown:100},st.pa||{});
  const makers=meta.makers.filter(x=>x.n!=='Unknown'&&(x.c>=8||(x.y1||0)>=2015)).sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'}));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / All machines</p>${BHEAD('pinball','All machines',`Search all ${fmt(PB.length)} machines. Pick one to open its market.`,BSRCH('paq','Title, theme or nickname, like TAF or monsters',f.q,'Search machines'))}${pinLinks('pinball-all')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / All machines</p>${BHEAD('pinball','All machines',`Search all ${fmt(PB.length)} machines. Pick one to open its market.`,'')}${pinLinks('pinball-all')}${BSRCH('paq','Title, theme or nickname, like TAF or monsters',f.q,'Search machines')}
  <div class="agbar nos">
  <select id="pamk" aria-label="Maker"><option value="all">All makers</option>${makers.map(x=>`<option${f.mk===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
  <select id="pasort" aria-label="Sort"><option value="prod"${f.sort==='prod'?' selected':''}>Most made first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
@@ -4903,7 +4908,7 @@ async function viewCars(){
 async function viewCarsAll(){
  const CA=await load('data/cars.json'),MK=await carMakes();const f=st.ca=Object.assign({q:'',mk:'all',bs:'all',dec:'all',sort:'col',shown:100},st.ca||{});
  const decs=[...new Set(CA.flatMap(carDecs))].sort((a,b)=>b-a);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / All cars</p>${BHEAD('cars','All cars',`Search all ${fmt(CA.length)} models. Pick one to open its market.`,BSRCH('caq','Make or model, like bronco or 911',f.q,'Search cars'))}${carLinks('cars-all')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / All cars</p>${BHEAD('cars','All cars',`Search all ${fmt(CA.length)} models. Pick one to open its market.`,'')}${carLinks('cars-all')}${BSRCH('caq','Make or model, like bronco or 911',f.q,'Search cars')}
  <div class="agbar nos" style="grid-template-columns:1fr 1fr 1fr"><select id="camk" aria-label="Make"><option value="all">All makes</option>${[...MK].sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'})).map(x=>`<option${f.mk===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
  <select id="cadec" aria-label="Decade"><option value="all">Any year</option>${decs.map(d=>`<option value="${d}"${String(f.dec)===String(d)?' selected':''}>${d}s</option>`).join('')}</select>
  <select id="casort" aria-label="Sort"><option value="col"${f.sort==='col'?' selected':''}>Collector cars first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z by make</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
@@ -4921,7 +4926,7 @@ async function viewCarsAll(){
 async function viewCMakes(){const MK=await carMakes();const srt=st.cmSort||'az';
  const card=x=>`<a class="mkcard" href="#cmk-${slug(x.n)}" style="--gt:color-mix(in srgb,${carC(x.n)} 20%,#121110);--mc:${carC(x.n)}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} model${x.c>1?'s':''}, ${x.y0} to ${x.y1}</span></a>`;
  const draw=v=>azGrid(MK,card,v,srt);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / By make</p>${BHEAD('cars','Makes',`${fmt(MK.length)} makes.`,BSRCH('cmq','Find a make','','Find a make'))}${carLinks('cmakes')}${azSeg(srt)}<div id="cmgrid">${draw('')}</div></div>`;bindAz();
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / By make</p>${BHEAD('cars','Makes',`${fmt(MK.length)} makes.`,'')}${carLinks('cmakes')}${BSRCH('cmq','Find a make','','Find a make')}${azSeg(srt)}<div id="cmgrid">${draw('')}</div></div>`;bindAz();
  app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.cmSort=b.dataset.azs;viewCMakes()});
  const i=$('#cmq');i.oninput=()=>{$('#cmgrid').innerHTML=draw(i.value.trim().toLowerCase());bindAz()};
 }
@@ -4935,7 +4940,7 @@ async function viewCMake(s){const CA=await load('data/cars.json');const L=CA.fil
  app.querySelectorAll('[data-cmb]').forEach(b=>b.onclick=()=>{st.cmkBs=b.dataset.cmb;const y=scrollY;viewCMake(s).then(()=>scrollTo(0,y))});
 }
 async function viewCDecades(){const CA=await load('data/cars.json');const by={};CA.forEach(e=>carDecs(e).forEach(d=>(by[d]=by[d]||[]).push(e)));const ds=Object.keys(by).map(Number).sort((a,b)=>b-a);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / By decade</p>${BHEAD('cars','Decades','Every decade we have models for. Collector cars lead each one.',BSRCH('cdq','Search all cars','','Search cars'))}${carLinks('cdecades')}
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / By decade</p>${BHEAD('cars','Decades','Every decade we have models for. Collector cars lead each one.','')}${carLinks('cdecades')}${BSRCH('cdq','Search all cars','','Search cars')}
  <div class="eragrid">${ds.map(d=>{const L=by[d];const top=[...L].sort((a,b)=>((b.col||0)-(a.col||0))||a.md.localeCompare(b.md)).slice(0,5);const c=CARC[(d/10)%CARC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${d}s</h2><span class="small">${fmt(L.length)} models</span></div><div class="eratop">${top.map(e=>`<a href="#car-${e.s}"><b>${esc(e.mk+' '+e.md)}</b><small>${esc(carBody(e))}</small></a>`).join('')}</div><a class="pbtn" href="#cars-all" data-godec="${d}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
  app.querySelectorAll('[data-godec]').forEach(a=>a.onclick=()=>{st.ca={...(st.ca||{}),dec:a.dataset.godec,shown:100}});
  const q=$('#cdq');if(q)q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.ca={...(st.ca||{}),q:q.value,dec:'all',shown:100};location.hash='cars-all'}};
