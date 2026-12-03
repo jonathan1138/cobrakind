@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796307949-4804`
+  - Latest version: `1796310713-0d9d`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -29,7 +29,10 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - On an item's order book there's a thin centre line. Swiping on it scrolls the page.
 - **Item pages** (Dec 3)
   - The info bar (last price, spread, fair value, volume) sits right under the picture. On phones the price change always goes on its own line, so the bar keeps one height for any price.
-  - The Market / Reviews switch is two large halves with colour dots and live counts (wants and offers; reviews and like %). Condition and edition filters below it are light outline chips.
+  - The This market / Reviews switch is two large halves with colour dots and live counts (wants and offers; reviews and like %). Condition and edition filters below it are light outline chips.
+- **Market main pages** (Dec 3)
+  - The Markets | Listings | Reviews switch uses the same large style (`.modesw.ms3`, built by `MODEBTNS()`), with sublines Most active, Want / have, Like / dislike. Same on the aggregator.
+  - The shortcut row under the hero (`.brquick`: All games, By console, ...) is a row of raised cards with each one's colour dot. On phones it scrolls sideways, and its right edge fades until you reach the end.
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**
   - Market tabs are Markets | Listings | Reviews. Listings is the middle tab and the default on every visit.
