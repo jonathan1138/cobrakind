@@ -2612,6 +2612,12 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .brgrp .brlab svg{color:var(--mist)}
 .brgrp .brquick,.brgrp .brquick.b3{margin:0!important;max-width:none}
 @media(max-width:760px){.brgrp{margin-top:14px;padding:9px 0 10px 10px}.brgrp .brlab{margin-left:2px}.brgrp .brquick,.brgrp .brquick.b3{padding-right:10px!important}}
+
+/* board tabs live inside the board's frame */
+.lmtabs.inband{margin:0 auto 14px;max-width:480px}
+#band>.hotw,#band>.w>.bframe{margin-top:26px}
+@media(max-width:760px){.lmtabs.inband{max-width:none;margin:0 0 12px}#band>.hotw,#band>.w>.bframe{margin-top:22px}}
+@media(max-width:760px){.bframe>.lmtabs.inband{margin:6px 6px 12px;width:auto}}
 </style>
 </head>
 <body>
@@ -2810,7 +2816,12 @@ function half(side,kind,title,rows){
  ${opts.some(o=>o[0]==='interest')?'<button type="button" class="edit" data-edit="1">Edit my interests</button>':''}</span></span></h3>
  <div class="list" tabindex="0" aria-label="${esc(title)}">${R.length?R.map(x=>bandRow(kind,key,x)).join(''):`<p class="bempty">Nothing posted here yet. Be the first.</p>`}</div></div>`;
 }
-async function renderBand(){
+let BANDRER=null;
+function bandTabsIn(el){if(!el||!BAND)return;const f=el.querySelector('.bframe,.hotb');if(!f||f.querySelector('.lmtabs'))return;
+ f.insertAdjacentHTML('afterbegin',`<div class="lmtabs inband" role="tablist" aria-label="Show">${MODEBTNS()}</div>`);
+ f.querySelectorAll('.lmtabs [data-lm]').forEach(b=>b.onclick=()=>{if(st.lmode===b.dataset.lm)return;st.lmode=b.dataset.lm;const y=scrollY;Promise.resolve(BANDRER?BANDRER():renderBand()).then(()=>scrollTo(0,y))})}
+async function renderBand(){await renderBand0();bandTabsIn($('#band'))}
+async function renderBand0(){
  const el=$('#band');if(!el||!BAND)return;
  const r=st.lmode==='rated'&&BAND.rated;
  if(r&&!BAND.rcache)BAND.rcache=await BAND.rated();if(!r&&!BAND.mcache)BAND.mcache=withOpen(await BAND.market());
@@ -2942,14 +2953,14 @@ async function openInterests(){
 function closeInterests(){const box=$('#intm');if(!box||box.hidden)return;box.hidden=true;st.sort.wants==='interest'||st.sort.offers==='interest'||st.sort.best==='interest'||st.sort.worst==='interest'?renderBand():renderBand()}
 
 const MODEBTNS=()=>{const m=st.lmode;return [['hot','Markets'],['market','Listings'],['rated','Reviews']].map(([k,l])=>`<button role="tab" data-lm="${k}" class="pill${m===k?' on':''}" aria-selected="${m===k}">${l}</button>`).join('')};
-function bandToggle(){return `<div class="w bandtg"><div class="lmtabs" role="tablist" aria-label="Show">${MODEBTNS()}</div></div>`}
+function bandToggle(){return ''}
 function ratedBand(best,worst){
  const row=(x,v,lab)=>`<a class="tick" href="${x.href}"><b>${esc(x.t)}</b><span class="px">${v}%</span><small>${esc(x.sub)}, ${fmt(x.n)} reviews</small></a>`;
  return `<div class="split rated"><div class="half a"><h3>Best reviewed <span>Like it</span></h3>${best.map(x=>row(x,x.like)).join('')}</div>
  <div class="half b"><h3>Most disliked <span>Dislike it</span></h3>${worst.map(x=>row(x,100-x.like)).join('')}</div></div>`;
 }
 function rankRated(list){const L=[...list].sort((a,b)=>b.like-a.like||b.n-a.n);return [L.slice(0,6),L.slice(-6).reverse()]}
-function bindBand(rer){app.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{st.lmode=b.dataset.lm;const y=scrollY;Promise.resolve(rer()).then(()=>scrollTo(0,y))})}
+function bindBand(rer){BANDRER=rer;app.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{st.lmode=b.dataset.lm;const y=scrollY;Promise.resolve(rer()).then(()=>scrollTo(0,y))})}
 
 async function viewGames(){
  const tot=P.reduce((s,p)=>s+p.games,0),rel=P.reduce((s,p)=>s+p.releases,0),hw=P.reduce((s,p)=>s+p.hw.length,0);
@@ -3812,7 +3823,7 @@ async function viewAggregator(){
  <div class="aggchips">${chips.map(([k,l])=>`<span class="fchip static">${esc(l)}</span>`).join('')}${chips.length?'':'<span class="small">Nothing picked yet. Use Filter to choose.</span>'}</div>
  <button type="button" class="gear${chips.length?' has':''}" id="aggf" aria-label="Filter: choose markets and categories">${FIL}</button></div>
  ${single?`<div class="fbar"><a class="fopen" href="#${LIVE[single]||'cat-'+single}">Open the ${esc(I.names[single])} market</a></div>`:''}</div>
- ${tabs.length?`<div class="w bandtg aggtg"><div class="lmtabs" role="tablist" aria-label="Show">${MODEBTNS()}</div></div>`:''}
+ 
  <div id="band"></div>
  ${tabs.length?`<div class="w">
  <div class="deal aggdeal${st.lmode==='rated'?' rt':''}"><button class="a" data-act="a"><b>${st.lmode==='rated'?'Post a like':'Post a want'}</b></button><button class="b" data-act="b"><b>${st.lmode==='rated'?'Post a dislike':'Place a sell'}</b></button></div></div>`:''}`;

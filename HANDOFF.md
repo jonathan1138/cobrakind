@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796311782-6707`
+  - Latest version: `1796313083-7790`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -33,7 +33,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Market main pages** (Dec 3)
   - Two groups, kept visually different on purpose:
     - **Search**: one bordered panel (`.brgrp`) holding a search-icon label (`.brlab`) and the shortcut cards (`.brquick`: All games, By console, ...). Raised cards with colour dots; on phones they scroll sideways and the right edge fades until the end. These go to other pages.
-    - **Markets | Listings | Reviews** chip tabs (`.lmtabs`, built by `MODEBTNS()`) sit right above the board and switch what it shows. Styled like the item page's condition chips. Same on the aggregator.
+    - **Markets | Listings | Reviews** chip tabs (`.lmtabs.inband`, built by `MODEBTNS()`) sit inside the top of the board's frame (`.hotb` or `.bframe`) and switch what it shows. `renderBand()` adds them with `bandTabsIn()` after every draw; clicks re-render the page through the function saved by `bindBand()`. Styled like the item page's condition chips. Same on the aggregator. `bandToggle()` now returns nothing.
   - The large two-part switch (`.modesw`) is only on item pages (This market / Reviews).
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**
