@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796321591-9a72`
+  - Latest version: `1796322627-c4cf`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -39,6 +39,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - Browse pages (All games, By console, By maker, By series; pinball All machines / By maker / By era; cars All cars / By make / By decade) use the same Search panel via `brPanel()` in `gameLinks`, `pinLinks` and `carLinks`. The current page's card is lit in its own colour and scrolled into view on phones. The right-edge fade is an overlay on the panel (`.brgrp::after`, hidden by `.atend`), not a CSS mask on the scroller: masks on scrolling rows break taps in iPhone Safari. Page order everywhere the panel exists: breadcrumb, Search panel, title and lede, then (browse pages) the find field (`BSRCH`) and the list. The panel sits in a `.brbar` row (`.brtop` on market pages, above the hero `<h1>`; `.brsub` on browse pages via `brPanel()`) with a small **Browse** box (`.brbrowse`) on its left. Browse links to the market's main page (its board: Markets / Listings / Reviews) and is lit there; on browse pages it is unlit and is the way back to the board. The gold button beside browse-page titles reads "Back to Browse" (in `BHEAD`). Counts come from `BRC`, filled by `load()`.
   - Tapping a row on a market board opens the item with that row marked (`fromBanner()`): a solid border in its side's colour, a tinted fill, a pulsing glow (`.fromglow`), and a tip bubble with an arrow (`.fromtip`) that pulses until "Got it" or a tap on the row. Once acknowledged (`st.fromAck`) the tip stays gone and the glow dims. The old "Outlined below" note is hidden; its outline was being overridden by board styles.
 - **Watchlist** (Dec 3): when empty it shows a "Build your watchlist" heading and one centred "Search markets" button (`.wlsearch`, to `#search`; not `.wlgo`, which is the "Go to market" link on watchlist groups) and white text explaining the star (`ICO_STAR`) watch icon. No market-specific links. The header search placeholder reads "Search every market".
+- **Car posts** (`openPost`): one mileage control. Model years 1990 and later (or no year picked yet) use mileage bands: wants pick bands (Any, Under 30k mi, ...), sells type exact miles and the band is set from it. Before 1990 the chips are condition (Concours, Excellent, Driver, Project) and the miles box shows beside them. `milesBand` only turns off once a pre-1990 year is chosen.
   - Wants only / Offers only was discussed: if added, do it by tapping a column heading to expand that side, not as more switch options.
 - **Navigation**
   - Market tabs are Markets | Listings | Reviews. Listings is the middle tab and the default on every visit.
