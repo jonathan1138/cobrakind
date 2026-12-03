@@ -2727,6 +2727,11 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .frompost p strong{font-weight:800;color:#15120E}
 .frompost .frombtns{margin:10px 0 0 33px}
 .fromtip .fromok{background:#fff!important}
+
+.fromnever{display:flex;align-items:center;gap:9px;min-height:36px;padding:0 2px;font:500 13.5px Inter,sans-serif;color:#3A352E;cursor:pointer;user-select:none}
+.fromnever input{width:18px;height:18px;margin:0;accent-color:#E5484D;cursor:pointer}
+.fromtip:not(.up) .fromnever{order:-1}
+.fromtip{color-scheme:light}.fromnever{justify-content:flex-start;text-align:left;align-self:stretch}
 </style>
 </head>
 <body>
@@ -5640,13 +5645,15 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
  const book=app.querySelector('.book');if(!book)return;
  const ack=()=>{st.fromAck=k;hit.classList.add('acked');const t=book.querySelector('.fromtip');if(t)t.remove();if(box)box.removeEventListener('scroll',place);removeEventListener('resize',place)};
  if(st.fromAck===k){hit.classList.add('acked');return}
+ let noTip=false;try{noTip=localStorage.getItem('ck-notip')==='1'}catch(e){}if(noTip){hit.classList.add('acked');return}
  const nm=P.mine?'Yours':[P.plat,P.d?P.d+' mi away':''].filter(Boolean).join(', ');
  const itn=(app.querySelector('.ghead h1')||{}).textContent||'this item';const who=((hit.innerText||'').match(/\b([A-Z][a-z]+ [A-Z]\.)/)||[])[1]||'';const amt=esc(P.pt||pr);
  book.insertAdjacentHTML('beforeend',`<div class="fromtip ${want?'a':'b'}" role="alertdialog" aria-labelledby="fromtt" aria-describedby="fromtd"><i class="fromarr" aria-hidden="true"></i>
-  <div class="fromwel"><b>Welcome to the ${esc(itn)} market</b><span>Every buyer and seller for this item is here: buyers on the left, sellers on the right.</span></div>
+  <div class="fromwel"><b>Welcome to the ${esc(itn)} Marketplace</b><span>Every buyer and seller for this item is here: buyers on the left, sellers on the right.</span></div>
   <div class="frompost"><div class="fromhd"><span class="fromico" aria-hidden="true">!</span><b id="fromtt">${want?"This is the buyer's post you tapped":'This is the item for sale you tapped'}</b></div>
   <p id="fromtd">${want?`${who?esc(who)+' wants':'A buyer wants'} to buy it for <strong>${amt}</strong>.`:`${who?esc(who)+' is selling':'For sale'} it for <strong>${amt}</strong>.`}<span>${esc(nm)}</span></p>
-  <div class="frombtns"><button type="button" class="fromopen">${want?'See the post':'See the listing'}</button><button type="button" class="fromok">Got it</button></div></div></div>`);
+  <div class="frombtns"><button type="button" class="fromopen">${want?'See the post':'See the listing'}</button><button type="button" class="fromok">Got it</button></div></div>
+  <label class="fromnever"><input type="checkbox"> Don't show me this again</label></div>`);
  const tip=book.querySelector('.fromtip');
  function place(){if(!tip.isConnected)return;const B=book.getBoundingClientRect(),R=hit.getBoundingClientRect(),V=(box||book).getBoundingClientRect();
   const vis=R.bottom>V.top+4&&R.top<V.bottom-4;tip.classList.toggle('off',!vis);if(!vis)return;
@@ -5655,6 +5662,8 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
   const w=tip.offsetWidth;let x=want?R.left-B.left+6:R.right-B.left-w-6;x=Math.max(6,Math.min(B.width-w-6,x));tip.style.left=x+'px';
   const ax=Math.max(14,Math.min(w-14,(want?R.left+44:R.right-44)-B.left-x));tip.style.setProperty('--ax',ax+'px')}
  place();requestAnimationFrame(place);if(box)box.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+ const nv=tip.querySelector('.fromnever input');nv.onchange=()=>{try{nv.checked?localStorage.setItem('ck-notip','1'):localStorage.removeItem('ck-notip')}catch(e){}};
+ tip.querySelector('.fromnever').onclick=e=>e.stopPropagation();
  tip.querySelector('.fromok').onclick=e=>{e.stopPropagation();ack()};
  tip.querySelector('.fromopen').onclick=e=>{e.stopPropagation();ack();const t=hit.querySelector('[data-lk],a[href]')||hit;t.click()};
  hit.addEventListener('click',ack,{once:true,capture:true});
