@@ -1,0 +1,131 @@
+# Cobra Kind — handoff for a new session
+
+This file is the summary to paste or attach when you start a new chat.
+It covers what the site is, how it's built, what's done and what's still open.
+
+## What it is
+
+Cobra Kind is a two-sided marketplace site. It works like "Reddit for markets." Every item has its own market:
+- What people want (bids) sits on the left in gold.
+- What people have (offers) sits on the right in jade.
+- A Ratings mode shows likes (blue) and dislikes (coral).
+
+JD (the owner) works phone-first, sends screenshots, and wants changes tested before they're published.
+
+- Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
+  - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
+  - Latest version: `1796271753-75fc`
+- Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
+
+## Design rules JD has settled on
+
+- **Colors and type**
+  - Black background, Inter and Space Grotesk fonts, a modern sleek glass look.
+  - Gold `--cobra #D9A520` is the want side. Jade `--kind #3FB8A6` is the have side. Both are used in every market. Per-market color pairs were tried and rejected.
+  - Likes are `--like` (blue). Dislikes are `--dislike` (coral).
+- **Market boards**
+  - Boards use grey glass tiles that step down from grey to black by price tier, reaching black at the 5th tier.
+  - Headings and prices are in the side colors.
+  - On an item's order book there's a thin centre line. Swiping on it scrolls the page.
+- **Navigation**
+  - Market tabs are Markets | Listings | Ratings. Listings is the middle tab and the default on every visit.
+  - The mobile header shows the logo and JD only.
+  - The bottom toolbar has Markets, Watchlist, Search, Collections, Messages and Blotter.
+- **Lists and wording**
+  - Lists use one row per item; tap a row to open it.
+  - Section names: Blotter (my buys and sells), Deals, Listings, Collections, My markets, Watchlist.
+- **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
+
+## Files
+
+```
+index.html               the whole app: inline CSS and JS, hash routing via route()
+data/markets.json        market directory: domains > groups > categories
+data/platforms.json, data/p/*.json, search.json, search_facets.json, franchises.json
+                         video games (about 24,000), by console
+data/pinball.json, pinball_meta.json   pinball (about 6,300 machines, IPDB)
+data/cars.json           cars and trucks by model
+data/funko.json          Funko Pop! Vinyl: 10,939 Pops in 73 lines
+data/funko_more.json     other Funko lines: 12,247 items in 14 product-type markets
+img/                     a few photos
+```
+
+## Live markets and routes
+
+| Market | Routes |
+|---|---|
+| Video games | `#games`, `#p-<console>`, `#g-<console>-<i>` |
+| Pinball | `#pinball`, `#pinball-all`, `#pm-<id>` |
+| Cars | `#cars`, `#cars-all`, `#car-<slug>` |
+| Funko Pop | `#funko`, `#funko-all`, `#fseries` (by line), `#fs-<line>`, `#funko-ex`, `#fk-<id>` |
+| Other Funko | `#fx-<type>`, `#fxi-<id>` |
+| Member markets | `#new-market`, `#c-<handle>`, `#c-<handle>-about`, `#c-<handle>-mod`, `#c-<handle>-i<item>` |
+| Hub and other pages | `#m-<tab>`, `#m-aggregator`, `#search`, `#watchlist`, `#collections`, `#me-*`, `#admin` |
+
+- The other Funko types are minis, wobblers, pocket, dorbz, action, plush, pint, apparel, hikari, proto, pins, pez, soda and other.
+- `LIVE` maps a category slug to its live route. Categories without one open a preview page at `#cat-<slug>`.
+- `itemPage(o)` draws every item page. Each market supplies `fooMarket()` (wants, offers, prints, fair), `fooRatings()`, `fooBand()` and `fooRated()` for the hub board, a finder for "Post a want", and its own branches in `hrefRef`, `wlCalc` and `collInfo` for the watchlist and collections.
+
+## Member features (Reddit model)
+
+- **Catalog additions.** Members add missing games, pinball machines and Pops. They go to the admin console (`#admin`) for review, and approved items get `#cx-<id>` pages.
+- **Member markets.** These work like subreddits.
+  - Who can start one: member for 30 days, at least one completed deal, a rating of 3 stars or more.
+  - When starting one, members set a permanent name and address (m/handle), a group, a description, catalog or described, up to 3 item details, a condition scale, Public or Restricted posting, up to 5 rules and first items.
+  - The creator is the moderator. Moderators approve item suggestions and posting requests, edit settings and add moderators.
+  - Our team approves new markets in the admin console's "New markets" tab before they show in the directory.
+  - Preview categories have an "Open this market" button.
+- Seed samples:
+  - "Funko Soda" is a live member market. It overlaps the official Vinyl Soda market and could be removed.
+  - "Vintage Pyrex" is a pending market.
+  - "Grogu with Cookie (Flocked)" is a pending catalog addition.
+
+## Data sources and licenses
+
+- **Games:** catalog built earlier in the project.
+- **Pinball:** Internet Pinball Database (IPDB). Credited on the pages.
+- **Cars:** US Car Models Data (CC BY 4.0) plus hand-added older models.
+- **Funko Star Wars, with box numbers:** funko.fandom.com (CC BY-SA). Credited.
+- **Other Funko:** the open Funko Pop Database, `github.com/kennymkchan/funko-pop-data`.
+  - It is MIT-licensed and was last updated in January 2021.
+  - It was downloaded through the fork `andrewfowl/funko-pop-data`.
+  - The author built it by scraping, and its image links point to hobbyDB. Check the terms with hobbyDB or Funko, or license a data feed, before a public launch. No images from it are used.
+- All prices, people, distances and comments are sample data.
+
+## localStorage keys (browser-only data)
+
+```
+ck-profile ck-interests ck-tabs ck-agg ck-watch ck-wlclosed ck-wlsort ck-wlgorder ck-saved ck-savedposts
+ck-posts ck-rates ck-deals ck-threads ck-follows ck-colls ck-collposts ck-colllikes ck-cplikes ck-lastpost
+ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards
+```
+
+## How to run and test
+
+- The data loads with `fetch`, so serve the folder rather than opening the file directly:
+  ```
+  cd site && python3 -m http.server 8765
+  ```
+  Then open http://localhost:8765.
+- **Testing used Playwright with Chrome** at a 390x844 viewport with mobile and touch turned on.
+  - The app's functions aren't global, so drive it through `location.hash` and localStorage.
+  - `route()` logs errors to the console.
+- **Syntax check:**
+  ```
+  node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');for(const s of h.match(/<script>([\s\S]*?)<\/script>/g)){try{new Function(s.replace(/^<script>|<\/script>$/g,''))}catch(e){console.log('ERR',e.message)}}"
+  ```
+- **Editing pattern:** Python scripts with an "assert the match appears exactly once" replace helper. New CSS goes before the last `</style>`.
+
+## Open items
+
+1. JD still needs to test member markets: start one, suggest an item, moderate it, approve it in admin.
+2. Items in member markets don't show in the main Search yet.
+3. Decide about the "Funko Soda" sample now that Vinyl Soda is an official market.
+4. Funko data stops at January 2021. Newer Pops come from member additions or a licensed feed.
+5. Earlier backlog:
+   - a Rent and Buy split for real estate
+   - replace the Twilight Zone placeholder photo
+   - collection cards on the profile as one row
+   - maybe remove the "Every market, both sides" hero or the "Open now" line
+6. Stage 2: real accounts, a database and sign-in, so member data is shared instead of stored per browser.
+7. Put the site on GitHub (see README.md). It's about 9 MB in 65 files, far under GitHub's limits.
