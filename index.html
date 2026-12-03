@@ -12,7 +12,7 @@
 /* VOICE: a live market for old games. Quick, confident, a little loud where money meets.
    IDEA: the order book's spread. Wants grow in gold from the left, offers in jade from the right, and the gap sits on a center spine.
    PICTURE: home opens on a split gold and jade field of real wants and offers; every game page has a butterfly chart of the book; a 1972 to 2000 timeline places every console on its launch year.
-   COLOUR and TYPE: pure black ground, gold and jade fields that reach the edges; ratings flip to sky and coral. Space Grotesk for titles and prices at scale, Inter for reading.
+   COLOUR and TYPE: pure black ground, gold and jade fields that reach the edges; reviews flip to sky and coral. Space Grotesk for titles and prices at scale, Inter for reading.
    LAYOUT: full-bleed color bands, content to 1240px, objects (cartridges, discs) instead of boxed cards; stacks to one column under 760px. */
 :root{color-scheme:dark;--k:#000;--s1:#141312;--s2:#1E1C1A;--hair:#2E2C28;--bone:#EDE8DD;--smoke:#8F8A80;--mist:#BDB7AB;
 --cobra:#D9A520;--kind:#3FB8A6;--like:#6FB4F2;--dislike:#F2845C;--a:var(--cobra);--b:var(--kind);--ad:#2B2006;--bd:#06302A}
@@ -2700,12 +2700,12 @@ function deviceSvg(p){
 const SORTS={
  wants:[['top','Top want'],['near','Nearest'],['interest','My interests'],['new','Newest'],['most','Most wanted'],['close','Closest to a deal'],['trusted','Top rated buyers']],
  offers:[['low','Lowest ask'],['near','Nearest'],['interest','My interests'],['deal','Best deal vs fair value'],['new','Newest'],['close','Closest to a deal'],['trusted','Top rated sellers'],['deliver','Can deliver']],
- best:[['like','Most liked'],['count','Most ratings'],['interest','My interests'],['rising','Rising this month'],['owners','Owners’ favorites']],
+ best:[['like','Most liked'],['count','Most reviews'],['interest','My interests'],['rising','Rising this month'],['owners','Owners’ favorites']],
  jwants:[['new','Newest'],['near','Nearest'],['interest','My interests'],['low','Lowest rate']],
  joffers:[['pay','Highest pay'],['new','Newest'],['near','Nearest'],['interest','My interests']],
  cwants:[['new','Newest'],['near','Nearest'],['interest','My interests'],['most','Most replies']],
  coffers:[['new','Newest'],['near','Nearest'],['free','Free first'],['interest','My interests']],
- worst:[['dislike','Most disliked'],['debated','Most debated'],['count','Most ratings'],['interest','My interests'],['falling','Falling this month']]};
+ worst:[['dislike','Most disliked'],['debated','Most debated'],['count','Most reviews'],['interest','My interests'],['falling','Falling this month']]};
 const ago=h=>h<24?`${h}h ago`:`${Math.round(h/24)}d ago`;
 const isMine=x=>x.tags.some(t=>st.interests.has(t));
 function sortRows(kind,key,rows){
@@ -2722,8 +2722,8 @@ function bandRow(kind,key,x){
  const rated=kind==='best'||kind==='worst';
  const val=rated?`${kind==='best'?x.like:100-x.like}%`:(x.pt||money(x.price));
  let sub;
- if(rated)sub={count:`${fmt(x.n)} ratings`,rising:`up ${x.trend} points this month`,falling:`down ${-x.trend} points this month`,owners:`${x.own}% of owners like it`,
-  debated:`${x.like} / ${100-x.like} split, ${fmt(x.n)} ratings`,interest:isMine(x)?'Matches your interests':`${fmt(x.n)} ratings`}[key]||`${fmt(x.n)} ratings`;
+ if(rated)sub={count:`${fmt(x.n)} reviews`,rising:`up ${x.trend} points this month`,falling:`down ${-x.trend} points this month`,owners:`${x.own}% of owners like it`,
+  debated:`${x.like} / ${100-x.like} split, ${fmt(x.n)} reviews`,interest:isMine(x)?'Matches your interests':`${fmt(x.n)} reviews`}[key]||`${fmt(x.n)} reviews`;
  else sub={near:`${x.d} mi away`,new:`posted ${ago(x.age)}`,most:kind==='wants'?`${x.n} people want it`:kind==='offers'?`${x.n} for sale`:`${x.n} replies`,free:x.price===0?'Free':`${x.pt}, ${x.d} mi`,close:`${money(x.gapAbs)} from a deal`,
   trusted:`${stars(x)} ${kind==='wants'?'buyer':'seller'}, ${x.d} mi`,deal:x.vs<0?`${Math.round(-x.vs*100)}% under fair value`:`${Math.round(x.vs*100)}% over fair value`,
   deliver:x.dl?`Can deliver, ${x.d} mi`:`Pickup only, ${x.d} mi`,interest:isMine(x)?`Matches your interests, ${x.d} mi`:`${x.d} mi away`}[key]||`${x.d} mi away`;
@@ -2751,7 +2751,7 @@ async function renderBand(){
  if(st.lmode==='hot'&&!r){renderHot(el,BAND.mcache);paintBand();return}
  const d0=r?BAND.rcache:BAND.mcache;const fl=BAND.sel&&BAND.sel.size?L=>L.filter(x=>x.tags.some(t=>BAND.sel.has(t))):L=>L;const d={a:fl(d0.a),b:fl(d0.b)};
  const K=BAND.kinds||['wants','offers'];
- el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}"><div class="split${r?' rated':''}${BAND.kinds?' comm':''}">${half('a',r?'best':K[0],r?'Best rated':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most disliked':BAND.titles[1],d.b)}</div></div></div>`;
+ el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}"><div class="split${r?' rated':''}${BAND.kinds?' comm':''}">${half('a',r?'best':K[0],r?'Best reviewed':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most disliked':BAND.titles[1],d.b)}</div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();location.hash='me-favorites'});
@@ -2772,7 +2772,7 @@ function paintBand(){const el=$('#band');if(!el||!BAND)return;const c=BAND.mk||(
 // ---------- hot markets board ----------
 const HOTSORTS=[['want','Most wanted'],['hot','Hottest'],['sale','Most for sale'],['newest','Newest posts'],['tight','Closest to a deal'],['far','Furthest from a deal'],['rise','Rising this week'],['value','Highest value'],['low','Lowest value']];
 function hotGroups(d){
- const G=new Map();const key=x=>(x.href||'').replace(/-(market|ratings)$/,'');
+ const G=new Map();const key=x=>(x.href||'').replace(/-(market|ratings|reviews)$/,'');
  const add=(x,side)=>{if(x.mine)return;const k=key(x);if(!k)return;let g=G.get(k);if(!g){g={href:k,t:x.t,plat:x.plat,tags:x.tags,w:0,o:0,tw:null,la:null,open:0,age:9999};G.set(k,g)}
   const n=Math.max(1,x.n||1);if(x.age!=null&&x.age<g.age)g.age=x.age;if(side==='a'){g.w+=n;if(!x.open&&(g.tw==null||x.price>g.tw))g.tw=x.price}else{g.o+=n;if(!x.open&&(g.la==null||x.price<g.la))g.la=x.price}if(x.open)g.open++};
  d.a.forEach(x=>add(x,'a'));d.b.forEach(x=>add(x,'b'));
@@ -2804,7 +2804,7 @@ function renderHot(el,d0){
 }
 
 /* sample: a few markets have nobody on one side yet. 'a' = no wants, 'b' = nothing for sale */
-const emptyKey=h=>'#'+String(h||'').replace(/^#/,'').replace(/-(market|ratings)$/,'');
+const emptyKey=h=>'#'+String(h||'').replace(/^#/,'').replace(/-(market|ratings|reviews)$/,'');
 function emptySide(h){const E=rng('empty'+emptyKey(h))();return E<.09?'b':E<.15?'a':''}
 function emptyM(M,h){if(!M)return M;const e=emptySide(h);return e==='a'?{...M,wants:[]}:e==='b'?{...M,offers:[]}:M}
 /* row builders */
@@ -2825,7 +2825,7 @@ async function gameBand(){
 }
 async function gameRated(){
  const ds=await Promise.all(GKEYS.map(k=>load('data/p/'+k+'.json')));const C=[];
- ds.forEach((d,j)=>{const p=PK[GKEYS[j]];d.games.forEach((g,i)=>{if(!g.rel.some(r=>r.rc==='NA'&&!r.unl))return;const r=ratings(p,i,g.t);if(r.n<500)return;C.push(ratedRow(p.key+i,`#g-${p.key}-${i}-ratings`,g.t,`${p.short}${g.y?' '+g.y:''}`,r,[p.key]))})});
+ ds.forEach((d,j)=>{const p=PK[GKEYS[j]];d.games.forEach((g,i)=>{if(!g.rel.some(r=>r.rc==='NA'&&!r.unl))return;const r=ratings(p,i,g.t);if(r.n<500)return;C.push(ratedRow(p.key+i,`#g-${p.key}-${i}-reviews`,g.t,`${p.short}${g.y?' '+g.y:''}`,r,[p.key]))})});
  return {a:C,b:C};
 }
 async function pinBand(){
@@ -2834,7 +2834,7 @@ async function pinBand(){
 }
 async function pinRated(){
  const PB=await load('data/pinball.json');
- const C=PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>ratedRow('p'+m.i,'#pm-'+m.i+'-ratings',m.t,`${m.mf}${m.y?' '+m.y:''}`,pinRatings(m),[m.era,m.mf])).filter(x=>x.n>=150);
+ const C=PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>ratedRow('p'+m.i,'#pm-'+m.i+'-reviews',m.t,`${m.mf}${m.y?' '+m.y:''}`,pinRatings(m),[m.era,m.mf])).filter(x=>x.n>=150);
  return {a:C,b:C};
 }
 const OTHERS=[['2 bed apartment, Uptown','Apartments','apartments-for-rent',1800,1950,'/mo'],['Toyota Tacoma, 2016 to 2020','Trucks','cars-and-trucks',28000,29900,''],
@@ -2875,11 +2875,11 @@ async function openInterests(){
 }
 function closeInterests(){const box=$('#intm');if(!box||box.hidden)return;box.hidden=true;st.sort.wants==='interest'||st.sort.offers==='interest'||st.sort.best==='interest'||st.sort.worst==='interest'?renderBand():renderBand()}
 
-const MODEBTNS=()=>{const m=st.lmode;return `<button role="tab" data-lm="hot" class="${m==='hot'?'on':''}" aria-selected="${m==='hot'}">Markets</button><button role="tab" data-lm="market" class="${m==='market'?'on':''}" aria-selected="${m==='market'}">Listings</button><button role="tab" data-lm="rated" class="${m==='rated'?'on':''}" aria-selected="${m==='rated'}">Ratings</button>`};
+const MODEBTNS=()=>{const m=st.lmode;return `<button role="tab" data-lm="hot" class="${m==='hot'?'on':''}" aria-selected="${m==='hot'}">Markets</button><button role="tab" data-lm="market" class="${m==='market'?'on':''}" aria-selected="${m==='market'}">Listings</button><button role="tab" data-lm="rated" class="${m==='rated'?'on':''}" aria-selected="${m==='rated'}">Reviews</button>`};
 function bandToggle(){return `<div class="w bandtg"><div class="seg seg3" role="tablist" aria-label="Show">${MODEBTNS()}</div></div>`}
 function ratedBand(best,worst){
- const row=(x,v,lab)=>`<a class="tick" href="${x.href}"><b>${esc(x.t)}</b><span class="px">${v}%</span><small>${esc(x.sub)}, ${fmt(x.n)} ratings</small></a>`;
- return `<div class="split rated"><div class="half a"><h3>Best rated <span>Like it</span></h3>${best.map(x=>row(x,x.like)).join('')}</div>
+ const row=(x,v,lab)=>`<a class="tick" href="${x.href}"><b>${esc(x.t)}</b><span class="px">${v}%</span><small>${esc(x.sub)}, ${fmt(x.n)} reviews</small></a>`;
+ return `<div class="split rated"><div class="half a"><h3>Best reviewed <span>Like it</span></h3>${best.map(x=>row(x,x.like)).join('')}</div>
  <div class="half b"><h3>Most disliked <span>Dislike it</span></h3>${worst.map(x=>row(x,100-x.like)).join('')}</div></div>`;
 }
 function rankRated(list){const L=[...list].sort((a,b)=>b.like-a.like||b.n-a.n);return [L.slice(0,6),L.slice(-6).reverse()]}
@@ -2992,15 +2992,15 @@ function itemPage(o){
   const lk=(x,s)=>x&&!rt?` data-lk="${s}${k}" role="link" tabindex="0" aria-label="Open ${s==='l'?'want':'listing'} from ${esc(x.self?'you':x.n)}"`:'';
   lv.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr':''}"${lk(a,'l')}>${a?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${rt?agreeBtn(a,'l'+k):a.open?`<span class="px open">${OPEN_TXT}</span>`:`<span class="px" style="${pxSt(a,RA,'a')}">${money(a.p)}</span>`}`:nE&&!L.length&&k===0?firstP('a'):''}</div>
   <div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr':''}"${lk(b,'r')}>${b?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${rt?agreeBtn(b,'r'+k):b.open?`<span class="px open">${OPEN_SELL}</span>`:`<span class="px" style="${pxSt(b,RB,'b')}">${money(b.p)}</span>`}${who(b,'wr')}`:nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
- const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' ratings',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
+ const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
   :[(()=>{const a=M.prints&&M.prints[0],b=M.prints&&M.prints[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales),'','']];
  const pills=rt?'<span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
   :(o.eds&&o.eds.length>1?'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>';
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
- <div class="ghead">${o.art}<div class="gi"><h1>${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to my collection</em><em class="acs">Collection</em></button>${inC.length?`<a class="incoll" href="#coll-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to my collection"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}<div class="seg giseg" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="${rt?'':'on'}">Market</button><button role="tab" data-mode="ratings" class="${rt?'on':''}">Ratings</button></div>${hrefRef(location.hash)?'</div>':''}
+ <div class="ghead">${o.art}<div class="gi"><h1>${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to my collection</em><em class="acs">Collection</em></button>${inC.length?`<a class="incoll" href="#coll-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to my collection"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}<div class="seg giseg" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="${rt?'':'on'}">Market</button><button role="tab" data-mode="ratings" class="${rt?'on':''}">Reviews</button></div>${hrefRef(location.hash)?'</div>':''}
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
- <div class="gc"><div class="seg" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="${rt?'':'on'}">Market</button><button role="tab" data-mode="ratings" class="${rt?'on':''}">Ratings</button></div></div>
- <div class="gp pills" role="group" aria-label="${rt?'Who is rating':'Edition and condition'}">${pills}</div></div>
+ <div class="gc"><div class="seg" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="${rt?'':'on'}">Market</button><button role="tab" data-mode="ratings" class="${rt?'on':''}">Reviews</button></div></div>
+ <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div>
  <div class="figs${rt?'':' f4'}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh"><div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
  <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread<=0?'Match':money(spread)}</b></div>
@@ -3025,7 +3025,7 @@ function itemPage(o){
   const e={open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),pt:x.open?OT(!want):money(x.p),d:x.self?0:x.d,age:x.self?0:1+(hash(o.id+s+k)%60),n:1,stars:x.st||3,dl:x.dl?1:0,href:location.hash||'#home',tags:[o.cat],mine:x.self?1:0,vs:0,np:x.open?1:0};
   const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:CL[st.cond]||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||''});location.hash='post-'+key};
  app.querySelectorAll('[data-lk]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button,a'))return;openLk(el)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLk(el)}}});
- app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare({title:o.title,text:`${o.title}${o.sub?' ('+o.sub+')':''} on Cobra Kind`,url:location.href.replace(/-(market|ratings)$/,'')}));
+ app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare({title:o.title,text:`${o.title}${o.sub?' ('+o.sub+')':''} on Cobra Kind`,url:location.href.replace(/-(market|ratings|reviews)$/,'')}));
  app.querySelectorAll('[data-first]').forEach(b=>b.onclick=()=>{const t=app.querySelector('.dock [data-act="'+b.dataset.first+'"]')||app.querySelector('[data-act="'+b.dataset.first+'"]');if(t)t.click()});
  app.querySelectorAll('[data-wl]').forEach(b=>b.onclick=()=>{const ref=hrefRef(location.hash);if(!ref)return;const e=o.eds&&o.eds.length>1?st.ed:0,i=wlFind(ref,st.cond,e);if(i>=0){st.watch.splice(i,1);toast('Removed from your watchlist')}else{st.watch.push({ref,c:st.cond,e,at:Date.now(),t:o.title,cat:o.cat});toast('Added to your watchlist')}saveWatch();const on=i<0;app.querySelectorAll('[data-wl]').forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);if(!x.classList.contains('icob'))x.innerHTML=on?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'})});
  app.querySelectorAll('[data-addcoll]').forEach(b=>b.onclick=()=>openAddColl({ref:hrefRef(location.hash),title:o.title,sub:o.sub,conds:CL,kind:o.kindLabel||(o.thumbKind==='pin'?'Pinball':o.thumbKind==='car'?'Cars':o.thumbKind==='fk'?'Funko Pop':'Video games'),thumb:thumb(o.tc,o.thumbKind),after:keep}));
@@ -3220,7 +3220,7 @@ function fkRows(m){const k=fkMarket(m,1),R=rng('bandf'+m.i),w=k.wants[0],o=k.off
  return {a:{...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:k.wants.length,stars:w.st,vs:0,dl:w.dl?1:0},b:{...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:k.offers.length,stars:o.st,vs:(o.p-k.fair)/k.fair,dl:o.dl?1:0}}}
 async function fkBand(){const F=await load('data/funko.json');const top=[...F].sort((a,b)=>fkFair(b)-fkFair(a)).slice(0,40);const pop=F.filter(m=>!m.x&&!m.v).filter((m,k)=>k%97===0).slice(0,40);
  const A=[],B=[];[...new Set([...top,...pop])].forEach(m=>{const x=fkRows(m),e=emptySide('fk-'+m.i);if(e!=='a')A.push(x.a);if(e!=='b')B.push(x.b)});return {a:A,b:B}}
-async function fkRated(){const F=await load('data/funko.json');const C=F.filter((m,k)=>FFAME[m.t]||k%23===0).map(m=>ratedRow('f'+m.i,'#fk-'+m.i+'-ratings',m.t,fkSub(m),fkRatings(m),[m.s,m.l])).filter(x=>x.n>=60).sort((a,b)=>b.n-a.n).slice(0,300);return {a:C,b:C}}
+async function fkRated(){const F=await load('data/funko.json');const C=F.filter((m,k)=>FFAME[m.t]||k%23===0).map(m=>ratedRow('f'+m.i,'#fk-'+m.i+'-reviews',m.t,fkSub(m),fkRatings(m),[m.s,m.l])).filter(x=>x.n>=60).sort((a,b)=>b.n-a.n).slice(0,300);return {a:C,b:C}}
 function fkCtx(m){return {finder:'funko',item:'fk'+m.i,href:'#fk-'+m.i,title:m.t,sub:fkSub(m),cat:'funko-pop',conds:FCL,eds:null,thumb:thumb(fkC(m),'fk'),mk:c=>fkMarket(m,Math.min(c,4))}}
 async function viewFunko(){
  const F=await load('data/funko.json');const S={};F.forEach(m=>S[m.l]=(S[m.l]||0)+1);const ser=Object.entries(S).sort((a,b)=>b[1]-a[1]);
@@ -3273,7 +3273,7 @@ async function viewFk(id){
   note:m.l==='Star Wars'?'Pop names, numbers and exclusives come from the community Funko wiki (CC BY-SA). Prices, people, distances and comments are sample data.':'Pop name and exclusive come from the open Funko Pop Database (MIT, last updated January 2021). Prices, people, distances and comments are sample data.',rerender:()=>viewFk(id)});bindPhotoChip();
 }
 async function openFunkoFinder(side,then,opts){
- const box=$('#intm');const F=await load('data/funko.json');const verb={want:'you want',sell:'you have',like:'you want to rate',dislike:'you want to rate',own:'you own'}[side];
+ const box=$('#intm');const F=await load('data/funko.json');const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
  box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the Pop ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <p class="small">Search ${fmt(F.length)} Pops by name, line or number, like "groot" or "297".</p>${BSRCH('fdq','Name or number','','Search Pops')}<div class="fdres" id="fdres" role="list"></div>
  <div class="fdadd"><span class="small">Not in the catalog?</span><button type="button" class="fdaddb" data-addcat="1"><b>Add your Pop to our catalog</b><small>It will be reviewed before it goes live</small></button><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Or post it in the Funko Pop category now</button></div></div>`;
@@ -3525,7 +3525,7 @@ function fxRatings(m){const R=rng('fxr'+m.i),like=58+Math.floor(R()*38),n=8+Math
  const tags=['owns it','collector','completist'];return {like,n,likes:pick(FLIKES,3).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})),dis:pick(FDISLIKES,2).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})),good:45+Math.floor(R()*40)}}
 async function fxBand(k){const F=(await fxData()).filter(m=>m.k===k);const top=[...F].sort((a,b)=>fxFair(b)-fxFair(a)).slice(0,30);const step=Math.max(1,Math.floor(F.length/30));const pop=F.filter((m,j)=>j%step===0).slice(0,30);
  const A=[],B=[];[...new Set([...top,...pop])].forEach(m=>{const x=fxRows(m),e=emptySide('fxi-'+m.i);if(e!=='a')A.push(x.a);if(e!=='b')B.push(x.b)});return {a:A,b:B}}
-async function fxRated(k){const F=(await fxData()).filter(m=>m.k===k);const step=Math.max(1,Math.floor(F.length/150));const C=F.filter((m,j)=>j%step===0).map(m=>ratedRow('x'+m.i,'#fxi-'+m.i+'-ratings',m.t,fxSub(m),fxRatings(m),[FXT[m.k].s,m.l]));return {a:C,b:C}}
+async function fxRated(k){const F=(await fxData()).filter(m=>m.k===k);const step=Math.max(1,Math.floor(F.length/150));const C=F.filter((m,j)=>j%step===0).map(m=>ratedRow('x'+m.i,'#fxi-'+m.i+'-reviews',m.t,fxSub(m),fxRatings(m),[FXT[m.k].s,m.l]));return {a:C,b:C}}
 function fxCtx(m){return {finder:'fx:'+m.k,item:'fx'+m.i,href:'#fxi-'+m.i,title:m.t,sub:fxSub(m),cat:FXT[m.k].s,conds:fxCL(m.k),eds:null,thumb:thumb(fxC(m),'fk'),mk:c=>fxMarket(m,Math.min(c,fxCL(m.k).length-1))}}
 async function viewFx(k){
  const T=FXT[k];const F=(await fxData()).filter(m=>m.k===k);const f=st.fxf=st.fxf&&st.fxf.k===k?st.fxf:{k,q:'',l:'all',sort:'az',shown:60};
@@ -3559,7 +3559,7 @@ async function viewFxItem(id){
   note:'Name and exclusive come from the open Funko Pop Database (MIT, last updated January 2021). Prices, people, distances and comments are sample data.',rerender:()=>viewFxItem(id)});bindPhotoChip();
 }
 async function openFxFinder(k,side,then,opts){
- const box=$('#intm');const T=FXT[k];const F=(await fxData()).filter(m=>m.k===k);const verb={want:'you want',sell:'you have',like:'you want to rate',dislike:'you want to rate',own:'you own'}[side];
+ const box=$('#intm');const T=FXT[k];const F=(await fxData()).filter(m=>m.k===k);const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
  box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the ${esc(T.one)} ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <p class="small">Search ${fmt(F.length)} ${esc(T.n)} by name or license.</p>${BSRCH('fdq','Name or license','','Search '+T.n)}<div class="fdres" id="fdres" role="list"></div>
  <div class="fdadd"><span class="small">Not in the catalog?</span><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Post it in ${esc(T.n)} now</button></div></div>`;
@@ -4039,7 +4039,7 @@ async function openPost(ctx){
       const d=createDeal({role:bid?'buyer':'seller',who:other,item:{t:ctx.title||f.title,href:ctx.href||''},price,thread:th.id});
       th.msgs.push({from:'them',ts:Date.now(),text:`Matched! ${bid?'Your want met my price':'Your price met my want'}. Let's set it up.`,dealId:d.id,price});saveDeals();updMsg();
       box.hidden=true;toast(`Matched with ${other.n} at ${money(price)}`);location.hash='deal-'+d.id;return}}}
-   const href=ctx.href||(ctx.item?'#'+location.hash.slice(1).replace(/-(ratings|market)$/,''):'');
+   const href=ctx.href||(ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):'');
    const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ctx.item?(f.ptitle.trim()||autoTitle()):f.title.trim(),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:f.note.trim(),deliver:f.deliver,days:f.days,photos:f.photos.length,year:f.year?+f.year:null,miles:f.miles?+f.miles:null,ts:E?E.ts:Date.now()};
    if(E){const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0)st.posts[ix]=NP;else st.posts.unshift(NP)}else st.posts.unshift(NP);
    savePosts();if(BAND){BAND.mcache=null}
@@ -4059,10 +4059,10 @@ async function openRate(ctx){
   box.innerHTML=`<div class="sheet post rate ${like?'islike':'isdis'}" role="dialog" aria-modal="true" aria-labelledby="ra-h"><div class="sheethd"><h2 id="ra-h">${E?(like?'Edit your like':'Edit your dislike'):like?'Post a like':'Post a dislike'} <span class="ptag ${like?'lk':'dk'}">${like?'Like':'Dislike'}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${ctx.item?`<div class="pitem ptop">${ctx.thumb||''}<div><b>${esc(ctx.title)}</b><span class="small">${esc(ctx.sub||'')}</span></div>${ctx.finder?'<button type="button" class="fclear pchg" data-refind="1">Change</button>':''}</div>`:''}
   <div class="pside" role="tablist" aria-label="Like or dislike"><button type="button" role="tab" data-side="like" class="a${like?' on':''}" aria-selected="${like}">Like it<small>What you love</small></button><button type="button" role="tab" data-side="dislike" class="b${like?'':' on'}" aria-selected="${!like}">Dislike it<small>What bugs you</small></button></div>
-  ${ctx.item?'':`<label class="pblk"><span class="plab">What are you rating?</span><input type="text" class="pin" data-f="title" placeholder="A game, a machine, a pro you hired" maxlength="80" value="${esc(E&&!E.item?E.title||'':'')}"></label>`}
+  ${ctx.item?'':`<label class="pblk"><span class="plab">What are you reviewing?</span><input type="text" class="pin" data-f="title" placeholder="A game, a machine, a pro you hired" maxlength="80" value="${esc(E&&!E.item?E.title||'':'')}"></label>`}
   <div class="pblk"><p class="plab">${like?'What do you love about it?':'What bugs you about it?'}</p><div class="pchips">${tags.map(t=>`<button type="button" class="pill${f.tags.has(t)?' on':''}" data-tag="${esc(t)}" aria-pressed="${f.tags.has(t)}">${esc(t)}</button>`).join('')}</div></div>
   <label class="pblk"><span class="plab">Say it in a line</span><textarea class="pin" data-f="text" rows="2" maxlength="140" placeholder="${like?'Like: The music still gets stuck in my head':'Like: The last level is unfair'}">${esc(f.text)}</textarea><small class="small pcount">${f.text.length} of 140</small></label>
-  <label class="pf tg pown"><span>I own it or have owned it<small>Owner ratings get a badge</small></span><input type="checkbox" role="switch" id="rown"${f.own?' checked':''}><i aria-hidden="true"></i></label>
+  <label class="pf tg pown"><span>I own it or have owned it<small>Owner reviews get a badge</small></span><input type="checkbox" role="switch" id="rown"${f.own?' checked':''}><i aria-hidden="true"></i></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${like?'a':'b'}" data-go="1">${E?'Save changes':like?'Post like':'Post dislike'}</button></div></div>`;
   const rf=box.querySelector('[data-refind]');if(rf)rf.onclick=()=>openFinder(ctx.finder,f.side,c=>openRate({...c,side:f.side}));
   box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{f.side=b.dataset.side;draw()});
@@ -4071,7 +4071,7 @@ async function openRate(ctx){
   box.querySelector('#rown').onchange=e=>{f.own=e.target.checked};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('[data-go]').onclick=()=>{const tt=box.querySelector('[data-f="title"]');
-   const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.item?'#'+location.hash.slice(1).replace(/-(ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
+   const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
    if(E){const ix=st.rates.findIndex(r=>r.id===E.id);if(ix>=0)st.rates[ix]=NR;else st.rates.unshift(NR)}else st.rates.unshift(NR);
    savePosts();box.hidden=true;toast(E?'Changes saved':f.side==='like'?'Like posted':'Dislike posted');const y=scrollY;route().then(()=>scrollTo(0,y))};
  };
@@ -4257,7 +4257,7 @@ async function openFinder(kind,side,then,opts){
  if(String(kind).startsWith('fx:'))return openFxFinder(kind.slice(3),side,then,opts);
  const box=$('#intm');const games=kind==='games';
  const [S,PB]=await Promise.all([games?load('data/search.json'):null,games?null:load('data/pinball.json')]);
- const verb={want:'you want',sell:'you have',like:'you want to rate',dislike:'you want to rate',own:'you own'}[side];
+ const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
  box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">${games?'Find the game':'Find the machine'} ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <p class="small">${games?'Search 24,000 games by title, console or year, like "zelda snes" or "sonic 1991".':'Search 6,000 machines by title, maker or year, like "addams" or "williams 1992".'}</p>
  <label class="favsrch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search</span><input type="search" id="fdq" autocomplete="off" placeholder="${games?'Title, console or year':'Title, maker or year'}"></label>
@@ -4830,7 +4830,7 @@ function carRowYear(e,dec,x){const Y=carYearList(e).filter(y=>Math.floor(y/10)*1
 function carRowMiles(e,dec,ci,x){if(dec<1990)return 0;const B=[[4000,29000],[30000,59000],[60000,99000],[100000,190000]][Math.min(ci,3)];return Math.round((B[0]+hash((x.n||'')+(x.p||0))%(B[1]-B[0]))/100)*100}
 function carCtx(e){const decs=carDecs(e);return {finder:'cars',years:carYearList(e),item:'car'+e.s,href:'#car-'+e.s,title:e.mk+' '+e.md,sub:carYears(e),cat:'cars-and-trucks',conds:CMILES,eds:decs.map(d=>d+'s'),thumb:thumb(carC(e.mk),'car'),mk:(c,ed)=>carMarket(e,decs[ed||0],Math.min(c,3))}}
 async function openCarFinder(side,then,opts){
- const box=$('#intm');const CA=await load('data/cars.json');const verb={want:'you want',sell:'you have',like:'you want to rate',dislike:'you want to rate',own:'you own'}[side];
+ const box=$('#intm');const CA=await load('data/cars.json');const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
  box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the car ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <p class="small">Search ${fmt(CA.length)} models by make or model, like "bronco" or "porsche 911".</p>${BSRCH('fdq','Make or model','','Search cars')}<div class="fdres" id="fdres" role="list"></div>
  <div class="fdadd"><span class="small">Not in the catalog?</span><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Post it in the Cars and trucks category now</button></div></div>`;
@@ -4865,7 +4865,7 @@ const PSECS=[
  ['payments','Payments and payouts','<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10 H20.5 M7 14.5 H10"/>'],
  ['following','Following','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 19 C3.3 15.5 5.8 14 9 14 C12.2 14 14.7 15.5 15.5 19 M17 8 V14 M14 11 H20"/>'],
  ['collections','Collections','<path d="M4 5 H8 V19 H4 Z M10 5 H14 V19 H10 Z M16.5 5.5 L20 6.5 L17 19.5 L13.8 18.6"/>'],
- ['reputation','My ratings and reviews','<path d="M4 18.5 V6 H20 V15.5 H8 Z M8 9.5 H16 M8 12.5 H13"/>'],
+ ['reputation','My rating and reviews','<path d="M4 18.5 V6 H20 V15.5 H8 Z M8 9.5 H16 M8 12.5 H13"/>'],
  ['safety','Verification and safety','<path d="M12 3.5 L19.5 6.5 V11.5 C19.5 16 16.3 19.2 12 20.5 C7.7 19.2 4.5 16 4.5 11.5 V6.5 Z M8.8 12 L11.2 14.3 L15.4 9.8"/>'],
  ['help','Help','<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6 C9.8 8.2 10.8 7.4 12.1 7.4 C13.6 7.4 14.6 8.4 14.6 9.6 C14.6 11.4 12.1 11.5 12.1 13.6 M12.1 16.6 V16.7"/>']];
 const fld={
@@ -4883,7 +4883,7 @@ const cardC=(key,title,body,tint,count)=>`<details class="pcard pcol" data-pc="$
 async function favList(){const I=await aggIndex();return [...st.interests].filter(s=>I.catTab[s]).map(s=>({s,n:I.names[s],t:TABS.find(t=>t[0]===I.catTab[s])[1],href:'#'+(LIVE[s]||'cat-'+s),live:!!LIVE[s]}))}
 async function profSection(sec){
  const p=st.prof;
- if(sec==='profile')return card('Public profile',`<div class="pfgrid">${fld.text('name','Display name','Shown on your wants, listings and ratings')}${fld.text('handle','Username','Your profile link: cobrakind.com/@'+(p.handle||''))}${fld.text('zip','Home ZIP code','Used for distances. Others only see miles, never your address')}${fld.sel('radius','Search radius (miles)',['10','25','50','100','250','Nationwide'])}</div>${fld.area('bio','About you','A line or two buyers and sellers see on your profile')}`,GTINT[0])
+ if(sec==='profile')return card('Public profile',`<div class="pfgrid">${fld.text('name','Display name','Shown on your wants, listings and reviews')}${fld.text('handle','Username','Your profile link: cobrakind.com/@'+(p.handle||''))}${fld.text('zip','Home ZIP code','Used for distances. Others only see miles, never your address')}${fld.sel('radius','Search radius (miles)',['10','25','50','100','250','Nationwide'])}</div>${fld.area('bio','About you','A line or two buyers and sellers see on your profile')}`,GTINT[0])
   +card('How others see you',`<div class="pview"><span class="pav">${esc((p.name||'JD').slice(0,2).toUpperCase())}</span><div><b>${esc(p.name||'JD')}</b><span class="small">@${esc(p.handle||'jd')}, Dallas area, member since 2024</span><span class="stars" role="img" aria-label="Member rating 4 of 5">★★★★<i>★</i></span> <span class="small">4.6 from 38 deals</span><p>${esc(p.bio||'')}</p></div></div>`,GTINT[1]);
  if(sec==='favorites'){
   const I=await aggIndex(),cur=st.favTab||'items',doms=I.doms[cur],T=TABS.find(t=>t[0]===cur);let gi=0;
@@ -4923,8 +4923,8 @@ async function profSection(sec){
   const SW=L.filter(([k,x])=>x.side==='want'),SO=L.filter(([k,x])=>x.side!=='want');
   return L.length?cardC('swant','Saved wants',SW.length?byMkt(SW.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved wants.</p>',GTINT[0],SW.length)+cardC('shave','Saved listings for sale',SO.length?byMkt(SO.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved listings for sale.</p>',GTINT[1],SO.length):card('Saved listings','<p class="small">Nothing saved yet. Tap Save on any post to keep it here.</p>',GTINT[4]);}
  if(sec==='account')return card('Sign-in',`${fld.text('email','Email','For sign-in and receipts','you@example.com')}${fld.text('phone','Mobile number','For text alerts and two-step codes','(214) 555-0100')}${fld.act('Password','Last changed 3 months ago','Change password','pw')}${fld.tog('twostep','Two-step sign-in','Ask for a code when you sign in on a new device')}${fld.act('Signed-in devices','This browser and 1 phone','Review devices','dev')}`,GTINT[0])
-  +card('Your data',`${fld.act('Download my data','Wants, listings, ratings and messages as a file','Request download','dl')}${fld.act('Delete account','Removes your profile, posts and ratings. This cannot be undone','Delete account','del',1)}`,GTINT[3]);
- if(sec==='privacy')return card('What others see',`${fld.tog('showdist','Show distance only','Buyers and sellers see miles away, never your address')}${fld.sel('showwants','Who can see my wants',['Everyone','Members with ratings','Only people I deal with'])}${fld.tog('showratings','Show my ratings on my profile','Likes and dislikes you post on games, machines and pros')}${fld.tog('searchable','Let people find me by username')}`,GTINT[1])
+  +card('Your data',`${fld.act('Download my data','Wants, listings, reviews and messages as a file','Request download','dl')}${fld.act('Delete account','Removes your profile, posts and reviews. This cannot be undone','Delete account','del',1)}`,GTINT[3]);
+ if(sec==='privacy')return card('What others see',`${fld.tog('showdist','Show distance only','Buyers and sellers see miles away, never your address')}${fld.sel('showwants','Who can see my wants',['Everyone','Members with ratings','Only people I deal with'])}${fld.tog('showratings','Show my reviews on my profile','Likes and dislikes you post on games, machines and pros')}${fld.tog('searchable','Let people find me by username')}`,GTINT[1])
   +card('Messages and blocking',`${fld.sel('msgfrom','Who can message me',['Anyone','Members with ratings','Only people I deal with'])}${fld.act('Blocked members','None blocked','Manage','blk')}`,GTINT[2]);
  if(sec==='notifications')return card('Tell me when',`${fld.tog('n_match','A new listing matches one of my wants')}${fld.tog('n_price','A price drops on something on my watchlist')}${fld.tog('n_bids','Someone bids on what I listed')}${fld.tog('n_msgs','I get a message')}${fld.tog('n_digest','Weekly digest of my markets and watchlist')}`,GTINT[1])
   +card('How to reach me',`${fld.tog('ch_push','Push notifications')}${fld.tog('ch_email','Email')}${fld.tog('ch_text','Text messages','Needs a mobile number on your account')}${fld.sel('quiet','Quiet hours',['Off','10 pm to 7 am','11 pm to 8 am','9 pm to 9 am'])}`,GTINT[4]);
@@ -4941,11 +4941,11 @@ async function profSection(sec){
   const ini=n=>n.replace('.','').split(' ').map(c=>c[0]).join('').slice(0,2);
   const DT=t=>{const d=new Date(t);return `<time datetime="${d.toISOString()}">${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}<br>${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</time>`};
   const back=(days,seed)=>{const d=new Date();d.setDate(d.getDate()-days);d.setHours(9+hash(seed)%12,hash(seed+'m')%60,0,0);return d.getTime()};
-  const mine=st.rates.map(x=>{const h=rateHref(x);return `<li class="rli rone"><span class="rtag ${x.side==='like'?'lk':'dk'}">${x.side==='like'?'Like':'Dislike'}</span>${h?`<a class="mpt" href="${h}-ratings" title="Open its ratings">`:'<span class="mpt">'}<b>${esc(x.title)}</b><small>${esc(x.text||'No comment')}${x.own?', owner':''}</small>${h?'</a>':'</span>'}<button type="button" class="mpi" data-editrate="${x.id}" aria-label="Edit your rating of ${esc(x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-unrate="${x.id}" aria-label="Remove your rating of ${esc(x.title)}">×</button></li>`}).join('');
+  const mine=st.rates.map(x=>{const h=rateHref(x);return `<li class="rli rone"><span class="rtag ${x.side==='like'?'lk':'dk'}">${x.side==='like'?'Like':'Dislike'}</span>${h?`<a class="mpt" href="${h}-reviews" title="Open its reviews">`:'<span class="mpt">'}<b>${esc(x.title)}</b><small>${esc(x.text||'No comment')}${x.own?', owner':''}</small>${h?'</a>':'</span>'}<button type="button" class="mpi" data-editrate="${x.id}" aria-label="Edit your review of ${esc(x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-unrate="${x.id}" aria-label="Remove your review of ${esc(x.title)}">×</button></li>`}).join('');
   return card('Your rating',`<div class="rep"><b>4.6</b><span class="stars" role="img" aria-label="Member rating 4 of 5">★★★★<i>★</i></span><span class="small">From 38 completed deals: 31 as a seller, 7 as a buyer</span></div>`,GTINT[1])
   +cardC('revs','Reviews of you',`<ul class="rlist">${REV.map(r=>`<li class="rli rone rav rvw" tabindex="0"><span class="av" style="--ac:${AVC[hash(r[0])%AVC.length]}" aria-hidden="true">${esc(ini(r[0]))}</span><span class="mpt"><b>${esc(r[0])}</b><small>${esc(r[2])}: ${esc(r[4])}</small></span>${sr(r[3])}<p class="rfull">${r[1]==='Buyer'?'Bought from you':'Sold to you'}, ${esc(r[2])}. “${esc(r[4])}” ${new Date(back(r[5],r[0])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</p></li>`).join('')}</ul>`,GTINT[4],REV.length)
   +cardC('rothers','Reviews of others',`<ul class="rlist">${OTH.map(r=>`<li class="rli rone rav rvw" tabindex="0"><span class="av" style="--ac:${AVC[hash(r[0])%AVC.length]}" aria-hidden="true">${esc(ini(r[0]))}</span><span class="mpt"><b>${esc(r[0])}</b><small>${esc(r[2])}: ${esc(r[4])}</small></span>${sr(r[3])}<p class="rfull">${r[1]==='Seller'?'You bought from them':'You sold to them'}, ${esc(r[2])}. “${esc(r[4])}” ${new Date(back(r[5],r[0]+'o')).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</p></li>`).join('')}</ul>`,GTINT[6],OTH.length)
-  +cardC('rposted','Market ratings you posted',`<ul class="rlist">${mine}${POSTED.map(r=>`<li class="rli rone"><span class="rtag ${r[0]==='like'?'lk':'dk'}">${r[0]==='like'?'Like':'Dislike'}</span><span class="mpt"><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?', owner':''}</small></span><small class="rdt">${new Date(back(r[4],r[1])).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></li>`).join('')}</ul>`,GTINT[2],st.rates.length+POSTED.length)}
+  +cardC('rposted','Market reviews you posted',`<ul class="rlist">${mine}${POSTED.map(r=>`<li class="rli rone"><span class="rtag ${r[0]==='like'?'lk':'dk'}">${r[0]==='like'?'Like':'Dislike'}</span><span class="mpt"><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?', owner':''}</small></span><small class="rdt">${new Date(back(r[4],r[1])).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></li>`).join('')}</ul>`,GTINT[2],st.rates.length+POSTED.length)}
  if(sec==='safety')return card('Verification',`${fld.act('Phone','Verified','Change','vph')}${fld.act('ID check','Adds a verified badge to your profile','Verify my ID','vid')}${fld.act('Email','Not added yet','Add email','vem')}`,GTINT[4])
   +card('Staying safe',`<p class="small">Meet in public, bring a friend for big deals, and test before you pay. Never pay by gift card or wire. Report a member from their profile or any message.</p>${fld.act('Safe meetup spots near you','Police stations and stores that welcome trades','See spots','spots')}`,GTINT[6]);
  return card('Get help',`${fld.act('Contact support','Usually answers within a day','Message support','sup')}${fld.act('Community rules','What can be posted and how deals work','Read rules','rules')}${fld.act('Fair housing and fair hiring','Posts cannot ask for protected traits like race, religion, sex, age or disability','Learn more','fair')}${fld.act('Report a problem','A post, a member or a bug','Report','rep')}`,GTINT[2]);
@@ -5020,9 +5020,9 @@ const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const 
 
 /* remember sideways scroll of rows across re-renders so they never jump */
 (()=>{const SEL=['.ptabs','.mtabs','.stabs','.brnav','.pnav','.brquick','.ghead .gp','.bkdims','.agdec','.aggchips','.srcats','.eras'];const saved={};
- const keyOf=el=>{const i=SEL.findIndex(s=>el.matches(s));return i<0?null:(location.hash||'#home').replace(/-(market|ratings)$/,'')+'|'+i};
+ const keyOf=el=>{const i=SEL.findIndex(s=>el.matches(s));return i<0?null:(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'')+'|'+i};
  document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.matches)return;const k=keyOf(t);if(k)saved[k]=t.scrollLeft},true);
- const restore=()=>{SEL.forEach((s,i)=>{const k=(location.hash||'#home').replace(/-(market|ratings)$/,'')+'|'+i;if(saved[k]==null)return;document.querySelectorAll(s).forEach(el=>{el.scrollLeft=saved[k]})})};
+ const restore=()=>{SEL.forEach((s,i)=>{const k=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'')+'|'+i;if(saved[k]==null)return;document.querySelectorAll(s).forEach(el=>{el.scrollLeft=saved[k]})})};
  const app0=document.getElementById('app');if(app0)new MutationObserver(()=>requestAnimationFrame(restore)).observe(app0,{childList:true,subtree:true});
 })();
 
@@ -5049,7 +5049,7 @@ const COMMC=[
  {id:'s6',owner:'Maya P.',name:'My first consoles',desc:'NES and N64 games from the family closet.',likes:73,days:20,refs:['g:nes:1705','g:nes:526','g:nes:497','g:nes:1135','g:nes:943','g:n64:413','g:n64:154']},
  {id:'s7',owner:'Priya S.',name:'Genesis does what',desc:'Mostly Sega beat-em-ups and platformers.',likes:64,days:30,refs:['g:genesis:900','g:genesis:954','g:genesis:955','g:genesis:407']}];
 const refHref=r=>{const a=r.split(':');return a[0]==='car'?'#car-'+a[1]:a[0]==='cx'?'#cx-'+a[1]:a[0]==='pm'?'#pm-'+a[1]:'#g-'+a[1]+'-'+a[2]};
-const hrefRef=h=>{let m;if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];return ''};
+const hrefRef=h=>{let m;if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];return ''};
 async function collInfo(refs){
  const out={};const gk=[...new Set(refs.filter(r=>r[0]==='g').map(r=>r.split(':')[1]))];
  const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;
@@ -5289,7 +5289,7 @@ const wlFind=(r,c,e)=>st.watch.findIndex(x=>wlKey(x.ref,x.c,x.e)===wlKey(r,c,e))
 const WLSORTS=[['mine','My order'],['added','Recently added'],['move','Biggest move'],['tight','Closest to a deal'],['value','Highest value'],['wanted','Most wanted'],['name','Name, A to Z']];
 const WLORDER=['video-games','pinball-machines','funko-pop','cars-and-trucks','classic-and-collector-cars'];
 const WLLINK={'funko-pop':['#funko','Pop'],'video-games':['#games','game'],'pinball-machines':['#pinball','pinball machine'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
-function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(market|ratings)$/,'')!==g.h)return;st.cond=g.c;st.ed=g.e;st.mode='market'}
+function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(market|ratings|reviews)$/,'')!==g.h)return;st.cond=g.c;st.ed=g.e;st.mode='market'}
 async function wlData(){
  const W=st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];
  const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;
@@ -5390,7 +5390,7 @@ async function viewWatchlist(){
  app.querySelectorAll('[data-wls]').forEach(b=>b.onclick=()=>{st.wlSort=b.dataset.wls;saveOrder();rer()});
  const ed=app.querySelector('.wled');if(ed)ed.onclick=()=>{st.wlEdit=!st.wlEdit;rer()};
 }
-function autoPost(){const a=st.autoPost;if(!a)return;st.autoPost=null;const h=(location.hash||'').slice(1).replace(/-(market|ratings)$/,'');if(h!==a.h.replace(/-(market|ratings)$/,''))return;const b=app.querySelector('.dock [data-act="'+a.side+'"]')||app.querySelector('[data-act="'+a.side+'"]');if(b)setTimeout(()=>{b.click();setTimeout(()=>{const i=document.querySelector('.sheet.post [data-f="title"]');if(i&&!i.value&&a.t){i.value=a.t;i.dispatchEvent(new Event('input',{bubbles:true}))}},80)},250)}
+function autoPost(){const a=st.autoPost;if(!a)return;st.autoPost=null;const h=(location.hash||'').slice(1).replace(/-(market|ratings|reviews)$/,'');if(h!==a.h.replace(/-(market|ratings|reviews)$/,''))return;const b=app.querySelector('.dock [data-act="'+a.side+'"]')||app.querySelector('[data-act="'+a.side+'"]');if(b)setTimeout(()=>{b.click();setTimeout(()=>{const i=document.querySelector('.sheet.post [data-f="title"]');if(i&&!i.value&&a.t){i.value=a.t;i.dispatchEvent(new Event('input',{bubbles:true}))}},80)},250)}
 {const sc=()=>document.body.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',sc,{passive:true});sc()}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';
@@ -5434,12 +5434,12 @@ const l2Start=hex=>hexRgb(hex).map((v,i)=>Math.round(L2BASE[i]+(v-L2BASE[i])*L2K
 function l2Swatch(hex,n=6){const a=l2Start(hex);return [...Array(n)].map((_,k)=>{const t=k/(n-1);return `rgb(${a.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`})}
 function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
 function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=rateHref(r);
- if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-ratings';if(location.hash==='#'+to)route();else location.hash=to}
+ if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else location.hash=to}
  else openRate({side:r.side,edit:r})}
 function editPost(id){const p=st.posts.find(x=>x.id===+id);if(!p)return;
- if(p.item&&p.href){st.editPost=p.id;st.mode='market';st.wlGo={h:p.href.replace(/^#/,'').replace(/-(market|ratings)$/,''),c:p.cond>=0?p.cond:1,e:p.ed||0};st.autoPost={h:p.href.replace(/^#/,''),side:p.side==='bid'?'a':'b'};const h=p.href.replace(/-(market|ratings)$/,'');if(location.hash===h)route();else location.hash=h.replace(/^#/,'')}
+ if(p.item&&p.href){st.editPost=p.id;st.mode='market';st.wlGo={h:p.href.replace(/^#/,'').replace(/-(market|ratings|reviews)$/,''),c:p.cond>=0?p.cond:1,e:p.ed||0};st.autoPost={h:p.href.replace(/^#/,''),side:p.side==='bid'?'a':'b'};const h=p.href.replace(/-(market|ratings|reviews)$/,'');if(location.hash===h)route();else location.hash=h.replace(/^#/,'')}
  else openPost({side:p.side,cat:p.cat,title:p.title,edit:p})}
-function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const nh=x=>String(x||'').replace(/^#?/,'#').replace(/-(ratings|market)$/,'');if(!P||!P.href||nh(P.href)!==nh(location.hash)){st.fromPost=null;return}
+function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const nh=x=>String(x||'').replace(/^#?/,'#').replace(/-(reviews|ratings|market)$/,'');if(!P||!P.href||nh(P.href)!==nh(location.hash)){st.fromPost=null;return}
  if(st.mode==='ratings'||app.querySelector('.fromhit'))return;const want=P.side==='want';
  const cells=[...app.querySelectorAll('.lvls .lvl>.'+(want?'l':'r'))];const pr=money(P.price),dd=P.d?P.d+' mi':'';
  const hit=cells.find(c=>{const px=c.querySelector('.px'),d=c.querySelector('.txd');return px&&px.textContent.trim()===pr&&(!dd||(d&&d.textContent.trim()===dd))})||cells.find(c=>{const px=c.querySelector('.px');return px&&px.textContent.trim()===pr});
@@ -5454,7 +5454,7 @@ async function route(){
  try{
   boardsInit();let m;
   if((m=h.match(/^p-([a-z0-9_]+)$/))){if(last!==h){st.f={q:'',reg:(PK[m[1]]&&PK[m[1]].na>20)?'NA':'all',gen:'all',sort:'az'};st.shown=72;st.tab='games'}await viewPlatform(m[1])}
-  else if((m=h.match(/^g-([a-z0-9_]+)-(\d+)(?:-(ratings|market))?$/))){if(last!==h)st.cond=1;if(m[3])st.mode=m[3];wlApply(h);await viewGame(m[1],+m[2]);if(m[3]==='ratings'&&last!==h)jump=1}
+  else if((m=h.match(/^g-([a-z0-9_]+)-(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[3])st.mode=m[3]==='market'?'market':'ratings';wlApply(h);await viewGame(m[1],+m[2]);if(m[3]&&m[3]!=='market'&&last!==h)jump=1}
   else if((m=h.match(/^maker-([a-z0-9-]+)$/)))viewMaker(m[1]);
   else if(h==='makers')viewMakers();
   else if(h==='franchises')await viewFranchises();
@@ -5462,7 +5462,7 @@ async function route(){
   else if(h==='search')await viewSearch();
   else if(h==='games')await viewGames();
   else if(h==='pinball'){if(last!==h)st.shown=72;await viewPinball()}
-  else if((m=h.match(/^pm-(\d+)(?:-(ratings|market))?$/))){if(last!==h){st.cond=1;st.ed=0}if(m[2])st.mode=m[2];wlApply(h);await viewMachine(+m[1]);if(m[2]==='ratings'&&last!==h)jump=1}
+  else if((m=h.match(/^pm-(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=1;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewMachine(+m[1]);if(m[2]&&m[2]!=='market'&&last!==h)jump=1}
   else if((m=h.match(/^pmk-([a-z0-9-]+)$/)))await viewPinMaker(m[1]);
   else if((m=h.match(/^cat-([a-z0-9-]+)$/)))await viewCategory(m[1]);
   else if(h==='m-aggregator'||/^agg-/.test(h))await viewAggregator();
@@ -5476,22 +5476,22 @@ async function route(){
   else if(h==='peras')await viewPEras();
   else if(h==='pinball-all')await viewPinAll();
   else if((m=h.match(/^fx-([a-z]+)$/))&&FXT[m[1]])await viewFx(m[1]);
-  else if((m=h.match(/^fxi-(\d+)(?:-(ratings|market))?$/))){if(last!==h)st.cond=1;if(m[2])st.mode=m[2];wlApply(h);await viewFxItem(+m[1]);if(m[2]==='ratings'&&last!==h)jump=1}
+  else if((m=h.match(/^fxi-(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewFxItem(+m[1]);if(m[2]&&m[2]!=='market'&&last!==h)jump=1}
   else if(h==='new-market')await viewNewMarket();
-  else if((m=h.match(/^c-([a-z0-9-]+?)-i(\d+)(?:-(ratings|market))?$/))){if(last!==h)st.cond=1;if(m[3])st.mode=m[3];wlApply(h);await viewBoardItem(m[1],+m[2]);if(m[3]==='ratings'&&last!==h)jump=1}
+  else if((m=h.match(/^c-([a-z0-9-]+?)-i(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[3])st.mode=m[3]==='market'?'market':'ratings';wlApply(h);await viewBoardItem(m[1],+m[2]);if(m[3]&&m[3]!=='market'&&last!==h)jump=1}
   else if((m=h.match(/^c-([a-z0-9-]+?)(?:-(about|mod))?$/))){if(last.replace(/^#/,'').split('-').slice(0,2).join('-')!==h.split('-').slice(0,2).join('-'))st.bq='';await viewBoard(m[1],m[2]||'items')}
   else if(h==='funko'){await viewFunko()}
   else if(h==='funko-all')await viewFunkoAll(last!==h&&!/^fk-/.test(last.replace(/^#/,''))?{}:null);
   else if(h==='funko-ex')await viewFunkoAll({x:'any'});
   else if(h==='fseries')await viewFSeries();
   else if((m=h.match(/^fs-([a-z0-9-]+)$/))){const F=await load('data/funko.json');const ln=(F.find(x=>slug(x.l)===m[1])||{}).l;const sn=ln?null:(F.find(x=>slug(x.s)===m[1])||{});if(ln)await viewFunkoAll({l:ln});else if(sn&&sn.s)await viewFunkoAll({l:sn.l,s:sn.s});else notFound()}
-  else if((m=h.match(/^fk-(\d+)(?:-(ratings|market))?$/))){if(last!==h)st.cond=1;if(m[2])st.mode=m[2];wlApply(h);await viewFk(+m[1]);if(m[2]==='ratings'&&last!==h)jump=1}
+  else if((m=h.match(/^fk-(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewFk(+m[1]);if(m[2]&&m[2]!=='market'&&last!==h)jump=1}
   else if(h==='cars')await viewCars();
   else if(h==='cars-all')await viewCarsAll();
   else if(h==='cmakes')await viewCMakes();
   else if(h==='cdecades')await viewCDecades();
   else if((m=h.match(/^cmk-([a-z0-9-]+)$/)))await viewCMake(m[1]);
-  else if((m=h.match(/^car-([a-z0-9-]+?)(?:-(ratings|market))?$/))){if(last!==h){st.cond=1;st.ed=0}if(m[2])st.mode=m[2];wlApply(h);await viewCar(m[1])}
+  else if((m=h.match(/^car-([a-z0-9-]+?)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=1;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewCar(m[1])}
   else if(h==='all-games')await viewAllGames();
   else if((m=h.match(/^cx-(\d+)$/))){wlApply(h);await viewCustom(m[1])}
   else if(h==='collections')await viewCollections();

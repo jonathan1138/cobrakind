@@ -8,13 +8,13 @@ It covers what the site is, how it's built, what's done and what's still open.
 Cobra Kind is a two-sided marketplace site. It works like "Reddit for markets." Every item has its own market:
 - What people want (bids) sits on the left in gold.
 - What people have (offers) sits on the right in jade.
-- A Ratings mode shows likes (blue) and dislikes (coral).
+- A Reviews mode shows likes (blue) and dislikes (coral). (Renamed from "Ratings" on Dec 3. Code still calls it `ratings`/`rated` internally; item links end in `-reviews`, and old `-ratings` links still open.)
 
 JD (the owner) works phone-first, sends screenshots, and wants changes tested before they're published.
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796271753-75fc`
+  - Latest version: `1796304188-6fe8`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -28,7 +28,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - Headings and prices are in the side colors.
   - On an item's order book there's a thin centre line. Swiping on it scrolls the page.
 - **Navigation**
-  - Market tabs are Markets | Listings | Ratings. Listings is the middle tab and the default on every visit.
+  - Market tabs are Markets | Listings | Reviews. Listings is the middle tab and the default on every visit.
   - The mobile header shows the logo and JD only.
   - The bottom toolbar has Markets, Watchlist, Search, Collections, Messages and Blotter.
 - **Lists and wording**
