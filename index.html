@@ -2641,6 +2641,12 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 @keyframes tipPulse{0%,100%{box-shadow:0 12px 28px -8px rgba(0,0,0,.9),0 0 0 0 color-mix(in srgb,var(--fc) 55%,transparent)}50%{box-shadow:0 12px 28px -8px rgba(0,0,0,.9),0 0 0 7px color-mix(in srgb,var(--fc) 0%,transparent)}}
 @media(prefers-reduced-motion:reduce){.fromglow,.fromtip{animation:none}.fromglow{opacity:.8}}
 .fromnote{display:none}
+
+/* browse pages: same Search panel as the market page, current page lit */
+.brsub{margin-top:14px;margin-bottom:16px}
+.brquick a.on{background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 30%,transparent),color-mix(in srgb,var(--mc) 14%,transparent))!important;box-shadow:inset 0 0 0 1.5px var(--mc),0 6px 14px -8px rgba(0,0,0,.8)!important}
+.brquick a.on b{color:var(--bone)}
+.brquick a.on small{color:var(--bone)!important;opacity:.85}
 </style>
 </head>
 <body>
@@ -2665,7 +2671,8 @@ const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-
 const fmt=n=>n.toLocaleString('en-US');
 const money=n=>'$'+(n>=1000?fmt(Math.round(n/10)*10):fmt(Math.round(n)));
 const cache={};
-const load=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}));
+const BRC={};
+const load=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}));
 const DISC=new Set(['tgcd','cdi','segacd','3do','neogeocd','pcfx','saturn','psx','jaguarcd','dreamcast']);
 const MAKERC={Magnavox:'#A99BE0',Fairchild:'#D29B6C',RCA:'#86A9CF',Atari:'#E07F5A',Bally:'#C9A64C',Interton:'#8FBF93',Mattel:'#CF9E70',VTech:'#7CC3BE',
 Emerson:'#BB98C9',Coleco:'#6FA6E3',GCE:'#B3B3B3',Entex:'#C4B66E',Casio:'#6DBBAA',Philips:'#5E9DE6',Sega:'#4E8FF0',Nintendo:'#E8695F',Epoch:'#D98E6E',
@@ -4545,7 +4552,8 @@ const mtint=m=>`color-mix(in srgb,${MAKERC[m]||'#8F8A80'} 20%,#121110)`;
 const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>Back to Market</a>`;
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
-const gameLinks=cur=>`<div class="brrow"><nav class="brnav" aria-label="Browse classic games">${[['all-games','All games'],['consoles','By console'],['makers','By maker'],['franchises','By series']].map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}"${h===cur?' aria-current="page"':''}>${l}</a>`).join('')}</nav></div>`;
+const brPanel=(label,cur,items)=>`<div class="brgrp brsub"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div>`;
+const gameLinks=cur=>brPanel('Browse classic games',cur,[['all-games','All games','Search '+fmt(P.reduce((s,p)=>s+p.games,0)),'#A99BE0'],['consoles','By console',P.length+' systems','#E07F5A'],['makers','By maker',new Set(P.map(p=>p.maker)).size+' companies','#C9A64C'],['franchises','By series','Mario, Sonic and more','#7CC3BE']]);
 function viewConsoles(){
  const M={};P.forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));
  const groups=Object.entries(M).sort((a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
@@ -4763,7 +4771,7 @@ function viewDeal(id){
 function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'next: '+['confirm','meetup','payment','wrap up'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Next: '+['confirm','meetup','payment','wrap up'][d.step]}</span></a>`}
 
 // ---------- pinball browse ----------
-const pinLinks=cur=>`<div class="brrow"><nav class="brnav" aria-label="Browse pinball">${[['pinball-all','All machines'],['pmakers','By maker'],['peras','By era']].map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}"${h===cur?' aria-current="page"':''}>${l}</a>`).join('')}</nav></div>`;
+const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A']]);
 const pmc=n=>PINC[hash(n)%PINC.length];
 const ptint=n=>`color-mix(in srgb,${pmc(n)} 20%,#121110)`;
 const azKey=n=>n.replace(/^[^A-Za-z0-9]+/,'').toUpperCase();
@@ -4856,7 +4864,7 @@ const CDISLIKES=['Rust in the usual spots','Thirsty on gas','Interior wears fast
 function carRatings(e){const R=rng('cr'+e.s);const like=e.col?84+Math.floor(R()*14):58+Math.floor(R()*34),n=(e.col?300:40)+Math.floor(R()*600);
  const pick=(arr,k)=>{const a=[...arr];const out=[];while(out.length<k&&a.length)out.push(a.splice(Math.floor(R()*a.length),1)[0]);return out};const tags=['owns one','owned two','drove it','mechanic','collector'];
  return {like,n,likes:pick(CLIKES,4).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pick(CDISLIKES,3).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
-const carLinks=cur=>`<div class="brrow"><nav class="brnav" aria-label="Browse cars">${[['cars-all','All cars'],['cmakes','By make'],['cdecades','By decade']].map(([h,l])=>`<a href="#${h}" class="${h===cur?'on':''}"${h===cur?' aria-current="page"':''}>${l}</a>`).join('')}</nav></div>`;
+const carLinks=cur=>brPanel('Browse cars',cur,[['cars-all','All cars',BRC.cars?'Search '+fmt(BRC.cars):'Search them all','#7CC3BE'],['cmakes','By make',BRC.cmk?fmt(BRC.cmk)+' makes':'Every make','#C9A64C'],['cdecades','By decade','1900s to today','#E07F5A']]);
 async function carMakes(){const CA=await load('data/cars.json');const M={};CA.forEach(e=>{const m=M[e.mk]||(M[e.mk]={n:e.mk,c:0,y0:9999,y1:0});m.c++;m.y0=Math.min(m.y0,carY0(e));m.y1=Math.max(m.y1,carY1(e))});return Object.values(M).sort((a,b)=>b.c-a.c)}
 const carRow=e=>`<a href="#car-${e.s}" style="--mc:${carC(e.mk)}"><b>${esc(e.md)}${e.col?' <i class="ccol">Collector</i>':''}</b><span class="agc">${esc(e.mk)}</span><span class="agera">${esc(carBody(e))}</span><span class="agy">${carY0(e)}${carY1(e)!==carY0(e)?'–'+String(carY1(e)).slice(2):''}</span><span class="aggo">Market${CHEV}</span></a>`;
 const carCard=e=>`<a class="it carit" href="#car-${e.s}" aria-label="${esc(e.mk+' '+e.md)}">${carObj(e)}${e.col?'<span class="m"><span class="ccol" style="margin:0">Collector</span></span>':''}</a>`;
@@ -5621,7 +5629,7 @@ async function route(){
   else await viewHub(st.hubTab||'items');
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  const cr=app.querySelector('.crumb');if(cr&&h!=='home'){const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
- try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}
+ try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}last=h;
 }
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){location.hash='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search games, pinball, cars':'Search games, pinball, cars and makers'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
