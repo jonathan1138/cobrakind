@@ -2647,6 +2647,19 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .brquick a.on{background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 30%,transparent),color-mix(in srgb,var(--mc) 14%,transparent))!important;box-shadow:inset 0 0 0 1.5px var(--mc),0 6px 14px -8px rgba(0,0,0,.8)!important}
 .brquick a.on b{color:var(--bone)}
 .brquick a.on small{color:var(--bone)!important;opacity:.85}
+
+/* item page: same height in This market and Reviews, tighter */
+@media(max-width:760px){
+ .w .figs.f4>div{padding:3px 2px 4px!important}
+ .w .figs.f4>div>p{font-size:10.5px;line-height:1.2}
+ .w .figs.f4 .v .d{line-height:1.15}
+ .w .figs.f4 .lch,.w .figs.f4>div:first-child .v:not(:has(.lch))::after{font-size:10.5px!important;line-height:1.05!important}
+ .w .ghead .gp .gpb .pill{height:34px!important;min-height:34px!important;padding:0 6px!important;line-height:1.1!important;display:flex!important;align-items:center;justify-content:center}
+ .w .ghead .gp .gpb.eds .pill{height:30px!important;min-height:30px!important}
+ .w .ghead{row-gap:8px!important}
+}
+.gpb.ghost{visibility:hidden;pointer-events:none}
+.figs.rv .d.ka{color:var(--like)}.figs.rv .d.kb{color:var(--dislike)}
 </style>
 </head>
 <body>
@@ -3101,13 +3114,14 @@ function itemPage(o){
   <div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr':''}"${lk(b,'r')}>${b?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${rt?agreeBtn(b,'r'+k):b.open?`<span class="px open">${OPEN_SELL}</span>`:`<span class="px" style="${pxSt(b,RB,'b')}">${money(b.p)}</span>`}${who(b,'wr')}`:nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
  const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
   :[(()=>{const a=M.prints&&M.prints[0],b=M.prints&&M.prints[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales),'','']];
- const pills=rt?'<span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
+ const pills=rt?(o.eds&&o.eds.length>1?'<span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>'
   :(o.eds&&o.eds.length>1?'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>';
+ setTimeout(()=>{try{addBack()}catch(e){}},0);
  const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${fmt(Rr.n)} reviews · ${Rr.like}% like</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
  <div class="ghead">${o.art}<div class="gi"><h1>${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to my collection</em><em class="acs">Collection</em></button>${inC.length?`<a class="incoll" href="#coll-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to my collection"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}${hrefRef(location.hash)?'</div>':''}
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
- <div class="figs${rt?'':' f4'}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
+ <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div>
  <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh"><div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
@@ -5571,6 +5585,7 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
  tip.querySelector('.fromok').onclick=e=>{e.stopPropagation();ack()};
  hit.addEventListener('click',ack,{once:true,capture:true});
 }
+function addBack(h){h=h==null?(location.hash||'#home').slice(1):h;const cr=app.querySelector('.crumb');if(!cr||h==='home'||cr.querySelector('.back'))return;const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
 async function route(){
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
@@ -5628,7 +5643,7 @@ async function route(){
   else if((m=h.match(/^m-([a-z-]+)$/)))await viewHub(m[1]);
   else await viewHub(st.hubTab||'items');
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
- const cr=app.querySelector('.crumb');if(cr&&h!=='home'){const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
+ addBack(h);
  try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}last=h;
 }
