@@ -21,7 +21,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - **Colors and type**
   - Black background, Inter and Space Grotesk fonts, a modern sleek glass look.
-  - Gold `--cobra #D9A520` is the want side. Jade `--kind #3FB8A6` is the have side. Both are used in every market. Per-market color pairs were tried and rejected.
+  - Marigold `--cobra #F5B82E` is the want side. Cyan `--kind #67E8F9` is the have side (were gold #D9A520 and jade #3FB8A6 until Dec 4). Both are used in every market. Per-market color pairs were tried and rejected.
   - Likes are `--like` (blue). Dislikes are `--dislike` (coral).
 - **Market boards**
   - Boards use grey glass tiles that step down from grey to black by price tier, reaching black at the 5th tier.
