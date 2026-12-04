@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796404984-8a1b`
+  - Latest version: `1796405598-ce13`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -99,6 +99,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Hub board headers (Dec 4):** "Most wanted" sits on the same centre line as its sort menu (its line-height equals the menu button height: 34px desktop, 28px phone). Header sizes one step smaller: Markets title 19px desktop / 15px phone; Listings and Reviews column titles (Wanted near you, For sale near you, Best reviewed, Most disliked) 16px desktop / 15px phone.
 - **Hub board tab alignment (Dec 4):** the Listings and Reviews columns have no top padding and tighter outer padding (5px left / 6px right desktop, 4px phone), so their headers ("Wanted near you", "Best reviewed"...) start at exactly the same top and left as "Most wanted" in Markets, and the cards line up with the Markets cards' edges. On phone the column title line is 28px tall like the Markets title. Measured identical in all three tabs.
 - **Brand colours on navy (Dec 4):** wants / buys and the "cobra" half of the logo are marigold `--cobra:#F5B82E` (was gold #D9A520); offers / sells and the "kind" half are cyan `--kind:#67E8F9` (was jade #3FB8A6); review likes are green `--like:#4ADE80`; dislikes pink `--dislike:#FB7185`. Every hard-coded old gold/jade (hex and rgb) was replaced too. Cyan was chosen because it stands out most on navy (contrast about 12.6 vs 7.5 for jade); marigold brings the buy side up to balance it. Older notes that say gold/jade mean these colours now.
+- **Review action colours (Dec 4):** in review mode every action uses the review colours: Post a like / Like it in green, Post a dislike / Dislike it in pink (hub board buttons, market page buttons and phone dock), and the Like / Dislike tag in the review sheet. The warm near-black `#121110` left in UI backgrounds (deal page headers, sheet footers, collection market chips, market hero) now uses `var(--pg)`; artwork keeps its own dark tones.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
