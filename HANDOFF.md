@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796411729-bbd3`
+  - Latest version: `1796411897-965b`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -104,7 +104,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Saved colour palette (Dec 4, JD's reference):**
   - Page: navy ink `#0E1524` (`--pg`). Text white.
   - Wants / Cobra: marigold `#F5B82E`. Offers / Kind: cyan `#67E8F9`. Likes: green `#4ADE80`. Dislikes: pink `#FB7185`.
-  - Board colours (behind cards): **Abyss `#112233`** (L2 market board and Reviews board, `--board`), **Petrol `#0F1F29`** (market home boards, `--hubboard`, on trial to compare), Lagoon `#0F2630` (tried on the market home boards), Deep teal `#0E2228`. Earlier: jade ink `#101C19`, oxblood `#1C0F10`, espresso `#1A1410`.
+  - Board colours (behind cards): **Abyss `#112233`** (L2 market board and Reviews board, `--board`), **Deep teal `#0E2228`** (market home boards: Markets / Listings / Reviews, `--hubboard`, chosen Dec 4), Petrol `#0F1F29` (tried on the market home boards), Lagoon `#0F2630` (tried on the market home boards). Earlier: jade ink `#101C19`, oxblood `#1C0F10`, espresso `#1A1410`.
 - **Review action colours (Dec 4):** in review mode every action uses the review colours: Post a like / Like it in green, Post a dislike / Dislike it in pink (hub board buttons, market page buttons and phone dock), and the Like / Dislike tag in the review sheet. The warm near-black `#121110` left in UI backgrounds (deal page headers, sheet footers, collection market chips, market hero) now uses `var(--pg)`; artwork keeps its own dark tones.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
