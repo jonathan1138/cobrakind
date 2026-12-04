@@ -2911,7 +2911,7 @@ a.mypost.one:hover .mpt b{text-decoration:underline}
 .gpcur{display:contents}.gpalt{display:none}
 @media(min-width:1000px){
  html body .ghead>.ctlrow>.gp{display:grid;grid-template-columns:minmax(0,1fr)}
- html body .ghead>.ctlrow>.gp>.gpcur,html body .ghead>.ctlrow>.gp>.gpalt{grid-area:1/1;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;align-content:center;column-gap:12px;row-gap:6px}
+ html body .ghead>.ctlrow>.gp>.gpcur,html body .ghead>.ctlrow>.gp>.gpalt{grid-area:1/1;display:grid;grid-template-columns:auto minmax(0,max-content);min-width:0;justify-content:center;align-items:center;align-content:center;column-gap:12px;row-gap:6px}
  html body .ghead>.ctlrow>.gp>.gpalt{visibility:hidden;pointer-events:none}
  html body .ghead>.ctlrow>.gp .gpl{color:var(--smoke);font-weight:500}
 }
@@ -2977,6 +2977,16 @@ h1.clip{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-o
 .ppltitle p{color:var(--bone)!important;font-weight:600}
 .pin.pbadf{border-color:var(--dislike)!important;box-shadow:0 0 0 1px var(--dislike)!important}
 .pbad{margin:6px 0 0;color:var(--dislike);font-size:13px;font-weight:600}
+/* desktop chip rows never wrap: they shrink to fit, then scroll sideways */
+@media(min-width:1000px){
+ html body .ghead>.ctlrow>.gp{min-width:0}
+ html body .ghead>.ctlrow>.gp .gpb{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+ html body .ghead>.ctlrow>.gp .gpb::-webkit-scrollbar{display:none}
+ html body .ghead>.ctlrow>.gp .gpb .pill{flex:none;white-space:nowrap;scroll-snap-align:start}
+ html body .ghead>.ctlrow>.gp .gpb.tight{gap:4px}
+ html body .ghead>.ctlrow>.gp .gpb.tight .pill{min-height:30px;padding:0 10px;font-size:13px}
+ html body .ghead>.ctlrow>.gp .gpb.tighter .pill{padding:0 8px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -6108,7 +6118,12 @@ async function route(){
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){location.hash='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
 $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else location.hash='search'};
 window.addEventListener('hashchange',route);
-new MutationObserver(()=>{try{addBack()}catch(e){}}).observe(app,{childList:true});
+new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
+function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));return}
+ const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
+ G.forEach(g=>{if(g.scrollWidth>g.clientWidth+1){g.classList.add('tight');if(g.scrollWidth>g.clientWidth+1)g.classList.add('tighter')}});
+ const on=app.querySelector('.ghead .ctlrow .gpcur .pill.on');if(on){const g=on.parentElement;if(g.scrollWidth>g.clientWidth+1)g.scrollLeft=Math.max(0,on.offsetLeft-g.offsetLeft-24)}}
+addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
 load('data/platforms.json').then(d=>{P=d;P.forEach(p=>PK[p.key]=p);route()}).catch(()=>{app.innerHTML='<div class="w"><p class="empty">The catalog did not load. Reload the page.</p></div>'});
 }
