@@ -6693,7 +6693,10 @@ addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeou
   let S=T.get(el);if(!S){S=[];T.set(el,S)}S.push([now,y]);while(S.length>2&&now-S[0][0]>90)S.shift();
   const prev=S.length>1?S[S.length-2][1]:y;
   if(y<=0&&prev>0&&S.length>1&&!el._fl){const [t0,y0]=S[0];const v=(y0-y)/Math.max(8,now-t0);/* px per ms, upward */
-   if(v>0.35&&scrollY>0){el._fl=1;setTimeout(()=>{el._fl=0},600);const d=Math.min(scrollY,Math.max(160,Math.min(1600,Math.round(v*520))));window.scrollBy({top:-d,behavior:'smooth'})}}},{capture:true,passive:true})})();
+   if(v>0.35&&scrollY>0){el._fl=1;setTimeout(()=>{el._fl=0},600);const d=Math.min(scrollY,Math.max(160,Math.min(1600,Math.round(v*520))));glide(-d)}}},{capture:true,passive:true});
+ /* slower, momentum-like glide (ease-out); stops as soon as the person touches or scrolls */
+ let raf=0;const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};['touchstart','wheel','keydown','mousedown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
+ function glide(dy){stop();const y0=scrollY,t0=performance.now(),dur=Math.max(650,Math.min(1300,500+Math.abs(dy)*0.6));const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);window.scrollTo(0,y0+dy*e);raf=k<1?requestAnimationFrame(step):0};raf=requestAnimationFrame(step)}})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
