@@ -3455,7 +3455,6 @@ html body #band .split .half.ghd{position:relative}
 html body #band .split .half.ghd>h3{position:absolute;top:0;left:0;right:0;z-index:4;margin:0!important;padding:0 16px 8px 4px;box-sizing:border-box;height:var(--hh);background:transparent;isolation:isolate}
 html body #band .split .half.ghd>h3::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);pointer-events:none}
 html body #band .split .half.ghd>.list{scroll-padding-top:var(--hh)}
-html body #band .half .list,html body #band .hlist,html body .lvls.two .lvcol{overscroll-behavior-y:auto!important}
 
 /* item page board: glass Wants / Offers header over the columns */
 html body .w .book.gbk>.bkh{position:absolute!important;top:0;left:0;right:0;margin:0!important;z-index:4;isolation:isolate;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
@@ -6729,16 +6728,7 @@ function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=
   h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.paddingTop=hh+'px';l.style.maxHeight=(lh+hh)+'px';l.style.height=(lh+hh)+'px'})}
 new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
 addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
-/* side-scrolling lists: flick one fast to its top and the leftover speed carries on into the page, which keeps scrolling up */
-(function(){const SEL='#band .half .list,#band .hlist,.lvls.two .lvcol,.lvls:not(.two)';const T=new WeakMap();
- document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.matches||!el.matches(SEL))return;const now=performance.now(),y=el.scrollTop;
-  let S=T.get(el);if(!S){S=[];T.set(el,S)}S.push([now,y]);while(S.length>2&&now-S[0][0]>90)S.shift();
-  const prev=S.length>1?S[S.length-2][1]:y;
-  if(y<=0&&prev>0&&S.length>1&&!el._fl){const [t0,y0]=S[0];const v=(y0-y)/Math.max(8,now-t0);/* px per ms, upward */
-   if(v>0.35&&scrollY>0){el._fl=1;setTimeout(()=>{el._fl=0},600);const d=Math.min(scrollY,Math.max(160,Math.min(1600,Math.round(v*520))));glide(-d)}}},{capture:true,passive:true});
- /* slower, momentum-like glide (ease-out); stops as soon as the person touches or scrolls */
- let raf=0;const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};['touchstart','wheel','keydown','mousedown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
- function glide(dy){stop();const y0=scrollY,t0=performance.now(),dur=Math.max(650,Math.min(1300,500+Math.abs(dy)*0.6));const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);window.scrollTo(0,y0+dy*e);raf=k<1?requestAnimationFrame(step):0};raf=requestAnimationFrame(step)}})();
+
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
