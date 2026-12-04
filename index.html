@@ -3404,6 +3404,13 @@ html body .fclr[hidden]{display:none}
 html body .fclr:hover{background:rgba(255,255,255,.26)}
 html body input.hasclr{padding-right:40px!important}
 html body textarea.hasclr{padding-right:40px!important}
+
+/* market home: Aggregator is its own centred button above the category tabs, on every tab */
+html body .aggbw{display:flex;justify-content:center;margin-top:4px;margin-bottom:14px}
+html body .aggbtn{width:50%;min-width:180px;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--bone);font:600 14.5px Inter,sans-serif;text-decoration:none}
+html body .aggbtn svg{color:var(--kind)}
+html body .aggbtn:hover{background:rgba(255,255,255,.06)}
+html body .aggbtn.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#fff}
 </style>
 </head>
 <body>
@@ -4562,14 +4569,15 @@ const CHEV='<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="n
 async function hubHead(tab,side){
  const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';
  return `<div class="w hero solo hubhd${side?' hasside':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Mix categories into one board. What people want sits on the left, what they have sits on the right.':'Choose a category to open its market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||''}</div>
- <div class="w"><nav class="ptabs" aria-label="Markets"> <a href="#m-aggregator" class="aggt${agg?' on':''}"${agg?' aria-current="page"':''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H11 M4 12 H11 M4 18 H11 M15 6 L20 12 L15 18"/></svg>Aggregator</a><span class="ptsep" aria-hidden="true"></span>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>`;
+ <div class="w aggbw"><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H11 M4 12 H11 M4 18 H11 M15 6 L20 12 L15 18"/></svg>Aggregator</a></div>
+ <div class="w"><nav class="ptabs" aria-label="Markets">${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>`;
 }
 async function viewHub(tab){
  if(!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
  const doms=await tabDoms(tab);let gi=0;
  const head=await hubHead(tab);
  app.innerHTML=`${head}
- <div class="w"><div class="hubkey"><p class="small"><span class="ld" aria-hidden="true"></span>Open now. Other categories open a preview of what that market will track.</p><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div>
+ <div class="w"><div class="hubkey"><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div>
  ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
   const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
   const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname">${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}<small>${list.length} market${list.length>1?'s':''}</small></h3>
