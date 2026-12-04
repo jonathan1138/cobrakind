@@ -3405,12 +3405,17 @@ html body .fclr:hover{background:rgba(255,255,255,.26)}
 html body input.hasclr{padding-right:40px!important}
 html body textarea.hasclr{padding-right:40px!important}
 
-/* market home: Aggregator is its own centred button above the category tabs, on every tab */
-html body .aggbw{display:flex;justify-content:center;margin-top:4px;margin-bottom:14px}
-html body .aggbtn{width:50%;min-width:180px;display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--bone);font:600 14.5px Inter,sans-serif;text-decoration:none}
-html body .aggbtn svg{color:var(--kind)}
-html body .aggbtn:hover{background:rgba(255,255,255,.06)}
-html body .aggbtn.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#fff}
+
+/* market home: Aggregator and Start a market sit in their own halves under the category tabs, on every tab */
+html body .hubbtns{display:flex;align-items:center;padding-top:18px;padding-bottom:0;margin-bottom:-10px}
+@media(max-width:760px){html body .hubbtns{margin-bottom:-4px}}
+html body .hubbtns>div{flex:1 1 0;display:flex;justify-content:center;min-width:0}
+html body .hubbtns .aggbtn,html body .hubbtns .hubnew{width:60%;min-width:144px;height:38px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:19px;border:1px solid rgba(255,255,255,.14);box-shadow:none;background:transparent;color:var(--bone);font:600 14px Inter,sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+html body .hubbtns .aggbtn svg{color:var(--kind)}
+html body .hubbtns .hubnew b{color:var(--kind);font-size:16px;line-height:1}
+html body .hubbtns .aggbtn:hover,html body .hubbtns .hubnew:hover{background:rgba(255,255,255,.06)}
+html body .hubbtns .aggbtn.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#fff}
+html body .livesep{height:1px;background:rgba(255,255,255,.12);margin:12px 2px}
 </style>
 </head>
 <body>
@@ -4566,18 +4571,30 @@ function saveTabs(){try{localStorage.setItem('ck-tabs',JSON.stringify([...st.tab
 
 const FILTER_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20 M4 17 H20"/><circle cx="9" cy="7" r="2.4" fill="#141312"/><circle cx="15" cy="17" r="2.4" fill="#141312"/></svg>';
 const CHEV='<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';
+/* Live markets tab: every market that is open now; pinball, both video games, cars and Funko Pop first */
+const LIVE_TOP=['pinball-machines','video-games','modern-video-games','cars-and-trucks','funko-pop'];
+async function liveCats(){const all=(await Promise.all(TABS.map(t=>tabDoms(t[0])))).flat().flatMap(d=>d.g.flatMap(g=>g.c)).filter(c=>LIVE[c.s]);
+ const seen=new Set(),top=[];LIVE_TOP.forEach(k=>{const c=all.find(x=>x.s===k);if(c&&!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);top.push(c)}});
+ const rest=[];all.forEach(c=>{if(!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);rest.push(c)}});rest.sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'}));return {top,rest}}
 async function hubHead(tab,side){
- const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';
+ const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';const LC=await liveCats(),liveN=LC.top.length+LC.rest.length;
  return `<div class="w hero solo hubhd${side?' hasside':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Mix categories into one board. What people want sits on the left, what they have sits on the right.':'Choose a category to open its market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||''}</div>
- <div class="w aggbw"><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H11 M4 12 H11 M4 18 H11 M15 6 L20 12 L15 18"/></svg>Aggregator</a></div>
- <div class="w"><nav class="ptabs" aria-label="Markets">${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>`;
+ <div class="w"><nav class="ptabs" aria-label="Markets"><a href="#m-live" class="${tab==='live'?'on':''}"${tab==='live'?' aria-current="page"':''}>Live markets<small>${liveN}</small></a>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>
+ <div class="w hubbtns"><div><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H11 M4 12 H11 M4 18 H11 M15 6 L20 12 L15 18"/></svg>Aggregator</a></div><div><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>`;
 }
 async function viewHub(tab){
- if(!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
- const doms=await tabDoms(tab);let gi=0;
+ if(tab!=='live'&&!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
  const head=await hubHead(tab);
+ const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
+ if(tab==='live'){const {top,rest}=await liveCats(),n=top.length+rest.length;
+  app.innerHTML=`${head}
+ <div class="w"><section class="sec cats-sec livesec"><div class="sechd"><h2>Live markets</h2><p class="small">${n} markets</p></div>
+ <div class="gpanels"><div class="gpanel glive" style="--gt:color-mix(in srgb,var(--kind) 9%,#141413)"><h3 class="gname"><span class="gld" aria-hidden="true"></span>Open now<small>${n} markets</small></h3>
+ <div class="cats">${top.map(catA).join('')}</div>${rest.length?`<div class="livesep" aria-hidden="true"></div><div class="cats">${rest.map(catA).join('')}</div>`:''}</div></div></section></div>`;
+  const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb)tb.scrollLeft=0;return}
+ const doms=await tabDoms(tab);let gi=0;
  app.innerHTML=`${head}
- <div class="w"><div class="hubkey"><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div>
+ <div class="w">
  ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
   const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
   const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname">${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}<small>${list.length} market${list.length>1?'s':''}</small></h3>
