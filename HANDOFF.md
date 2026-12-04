@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796421446-8a55`
+  - Latest version: `1796421597-24d9`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -236,4 +236,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Text fields (Dec 4):** every text field and text box allows selecting, cutting, copying and pasting (`user-select: text`, iOS callout on); selected text shows cyan (`::selection`). Focus is clearly visible: `.pin` fields get a coloured border and soft ring by sheet (want = marigold `.isbid`, sell = cyan `.issell`, like = green `.islike`, dislike = pink `.isdis`, other sheets white 60%); search boxes (`.favsrch`, `.bsr`) get the white 60% ring; the price box keeps its underline in the side colour. A small round clear button (`.fclr`, one shared element moved next to the focused field) sits at the far right of any focused text field or text box that has text; tapping it empties the field and keeps the keyboard up so you can retype (it fires an `input` event so the form state updates). Number-only fields (price, miles) do not get it. The browser's own search clear button is hidden so there is only one.
 - **Item page cards (Dec 4):** Recent deals nearby, Collectors who own this and (pinball) Parts and mods that fit are collapsible cards styled like "About this machine" (`details.rdeals`; Parts and mods is now `details.rdeals.rmods` instead of a plain section): one thin outline round the whole card (`--gline`, 10px radius), title 14px / 15px desktop Space Grotesk bold with its small line under it, chevron at the far right that flips when open, and the content inside the card. Deal rows are a single line (price left, condition / date / distance right) with thin white 10% rules instead of the heavy white lines; parts rows use the same thin rules.
 - **Breadcrumb spacing on phone (Dec 4):** the back button / breadcrumb row (`.crumb`) has 12px above and 10px below on phones, so the back button no longer sits right under the header or against the picture below.
-- **Mode switch height on phone (Dec 4):** the This market / Reviews switch on item pages (`.modesw.giseg`) is 42px tall per button on phones (was 52px), with 3px padding round the pair. Desktop is unchanged (46px).
+- **Mode switch height on phone (Dec 4):** the This market / Reviews switch on item pages (`.modesw.giseg`) is 47px tall per button on phones (was 52px; 42px was too tight), with 3px padding round the pair. Desktop is unchanged (46px).
