@@ -3003,6 +3003,9 @@ html body .gpanel.fold .cats{display:none!important}
 .gpanel.glive .gfold .gfr{margin-left:auto}
 .gpanel.glive .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
 .gpanel.glive.fold .cats{display:none}
+.hubacts{display:flex;align-items:center;gap:8px;flex:none}
+.hubfoldall{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mist);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.hubfoldall:hover{color:var(--bone);background:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -4157,21 +4160,25 @@ async function hubHead(tab,side){
 }
 async function viewHub(tab){
  if(!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
- if(!st.hubFold){try{st.hubFold=new Set(JSON.parse(localStorage.getItem('ck-hubfold')||'[]'))}catch(e){st.hubFold=new Set()}}
+ if(!st.hubFoldM){try{st.hubFoldM=JSON.parse(localStorage.getItem('ck-hubfold2')||'{}')||{}}catch(e){st.hubFoldM={}}}
+ const isFold=k=>k in st.hubFoldM?!!st.hubFoldM[k]:!/:live$/.test(k),saveFold=()=>{try{localStorage.setItem('ck-hubfold2',JSON.stringify(st.hubFoldM))}catch(e){}};
  const doms=await tabDoms(tab);let gi=0;
  const head=await hubHead(tab);
  app.innerHTML=`${head}
- <div class="w"><div class="hubkey"><p class="small"><span class="ld" aria-hidden="true"></span>Open now. Other categories open a preview of what that market will track.</p><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div>
+ <div class="w"><div class="hubkey"><p class="small"><span class="ld" aria-hidden="true"></span>Open now. Other categories open a preview of what that market will track.</p><div class="hubacts"><button type="button" class="hubfoldall" data-foldall>Expand all</button><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>
  ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
   const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
-  const panel=(key,name,list,cls,tint)=>{const f=st.hubFold.has(key);return `<div class="gpanel${cls||''}${f?' fold':''}" style="--gt:${tint}"><h3 class="gname"><button type="button" class="gfold" data-fold="${esc(key)}" aria-expanded="${!f}">${esc(name)}<span class="gfr"><small>${list.length} market${list.length>1?'s':''}</small><svg class="gchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></span></button></h3>
+  const panel=(key,name,list,cls,tint)=>{const f=isFold(key);return `<div class="gpanel${cls||''}${f?' fold':''}" style="--gt:${tint}"><h3 class="gname"><button type="button" class="gfold" data-fold="${esc(key)}" aria-expanded="${!f}">${esc(name)}<span class="gfr"><small>${list.length} market${list.length>1?'s':''}</small><svg class="gchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></span></button></h3>
  <div class="cats">${list.map(catA).join('')}</div></div>`};
   const PRI=['video-games','modern-video-games','pinball-machines'],pri=c=>{const k=PRI.indexOf(c.s);return k<0?99:k};const isCm=c=>c.cm||/^c-/.test(LIVE[c.s]||'')?1:0;
   const live=tab==='items'&&di===0?d.g.flatMap(g=>g.c).filter(c=>LIVE[c.s]).map((c,k)=>[c,k]).sort((a,b)=>pri(a[0])-pri(b[0])||isCm(a[0])-isCm(b[0])||a[1]-b[1]).map(x=>x[0]):[];
   return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
  <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
  </div>`;
- app.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{const k=b.dataset.fold,pn=b.closest('.gpanel'),f=!pn.classList.contains('fold');pn.classList.toggle('fold',f);b.setAttribute('aria-expanded',!f);if(f)st.hubFold.add(k);else st.hubFold.delete(k);try{localStorage.setItem('ck-hubfold',JSON.stringify([...st.hubFold]))}catch(e){}});
+ const fa=app.querySelector('[data-foldall]'),setFold=(b,f)=>{const pn=b.closest('.gpanel');pn.classList.toggle('fold',f);b.setAttribute('aria-expanded',!f);st.hubFoldM[b.dataset.fold]=f};
+ const updAll=()=>{const anyOpen=[...app.querySelectorAll('.gpanel:not(.glive)')].some(pn=>!pn.classList.contains('fold'));fa.textContent=anyOpen?'Collapse all':'Expand all';fa.dataset.mode=anyOpen?'collapse':'expand'};
+ app.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{setFold(b,!b.closest('.gpanel').classList.contains('fold'));saveFold();updAll()});
+ fa.onclick=()=>{const f=fa.dataset.mode==='collapse';app.querySelectorAll('[data-fold]').forEach(b=>setFold(b,f));saveFold();updAll()};updAll();
  const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb&&(on.offsetLeft+on.offsetWidth>tb.clientWidth))tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.clientWidth)/2;
 }
 function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec"><h3>${esc(d.n)}</h3><div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
