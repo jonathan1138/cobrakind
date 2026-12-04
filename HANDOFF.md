@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796389454-b3b4`
+  - Latest version: `1796391819-abb3`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -78,6 +78,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Colour rule (Dec 3):** gold means want and jade means offer (blue/coral for review likes/dislikes), so the rest of the interface is neutral. Browse/Search chips have no coloured dots and a neutral glass active state; era cards, maker lists (pinball, Funko, cars), console/maker cards and the timeline are neutral (CSS block "fewer colours" pins `--mc`/`--gt` to neutral on those). Breakdown bars (BKC, region) and ERAC are warm-grey ramps. Item artwork (cartridges, cabinets, cars, Funko boxes) keeps its colours. Don't add new accent colours to menus or filters.
 - **Black and white (Dec 3):** white text on pure black, no grey panels. `tools/style/mono_sweep.py` rewrote 247 neutral grey/glass backgrounds in the CSS to black (solid) or transparent (see-through), skipping artwork, hover and selected states. A block at the end of the CSS ("black and white") sets `--bone:#fff`, lighter neutral `--mist`/`--smoke`, makes `--s1`/`--glass` transparent and outlines panels with white hairlines. The market board and hub boards have no gold/jade side glow and no tile fills; rows are black with hairlines. Selected controls (condition chip, This market/Reviews, Browse chips, era cards) are a white outline on black. Gold and jade remain only on want/offer prices and headings, rating stars, Live dots and the logo. Keep new UI to this: black surfaces, white text, hairline outlines.
 - **Tile titles (Dec 4):** in market mode, post titles on the market board and item titles on hub Listings tiles are gold on the want side and jade on the offer side, and prices are white (CSS block "tile titles in CK colours"). Scoped with `.w:not(.rt)` and `#band .split:not(.rated)` so Reviews keeps white titles and blue/coral numbers. Option B (coloured titles and coloured prices) was also mocked up; switching is a one-line change.
+- **L2 cards trial (Dec 4):** market board rows in market mode are white cards with black text, grey small text, and deeper gold `#A07400` / jade `#0B7F6E` prices (the brand gold and jade are too light to read on white). The want/offer title colouring from the line above is overridden to black there; it still applies to hub Listings tiles. The phone dock buttons (I want this / I have it) and the tab bar are solid black so white cards don't show through their blur. CSS block "L2 cards". Still being explored with JD.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
 
