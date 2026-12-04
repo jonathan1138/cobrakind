@@ -3348,6 +3348,11 @@ html body #app .prints>div b{font-size:22px!important}
 /* front page title keeps its original size */
 html body #app .w.hero.hubhd>div>h1{font-size:54px!important;line-height:1.02!important}
 @media(max-width:760px){html body #app .w.hero.hubhd>div>h1{font-size:29.64px!important}}
+
+/* post photo: keep the outline on top of the photo so the rounded edge shows all round */
+html body #app .ppcar{box-shadow:none!important;clip-path:inset(0 round 12px);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+html body #app .ppcar::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none;z-index:5}
+@media(min-width:761px){html body #app .ppcar{clip-path:inset(0 round 10px)}}
 </style>
 </head>
 <body>

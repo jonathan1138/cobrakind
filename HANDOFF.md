@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796411897-965b`
+  - Latest version: `1796412068-ecc7`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -227,3 +227,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
    - **What is shared:** public = wants and listings on the boards, member ratings, Reviews, member markets, catalog additions. Private to the two people = messages and deals (still stored on the server so the other person receives them and can confirm). Anonymous = finished deal prices feeding item market value. Private to you = watchlist, saved posts, settings.
    - **First slice when it starts:** sign-in, profiles and shared posts, then member ratings.
 7. Put the site on GitHub (see README.md). It's about 9 MB in 65 files, far under GitHub's limits.
+- **Post photo outline (Dec 4):** the photo carousel (`.ppcar`) draws its 1px outline (white 14%) as a `::after` overlay above the photo, so the rounded edge shows all the way round (it used to be an inset shadow that the photo covered at the corners and top). The box also clips with `clip-path: inset(0 round 12px)` (10px desktop) so iPhone keeps the corners rounded while swiping.
