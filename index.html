@@ -6674,12 +6674,13 @@ function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=
   h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.paddingTop=hh+'px';l.style.maxHeight=(lh+hh)+'px';l.style.height=(lh+hh)+'px'})}
 new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
 addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
-/* side-scrolling lists: flick one fast to its top and the page follows, so the top of that board comes back into view */
+/* side-scrolling lists: flick one fast to its top and the leftover speed carries on into the page, which keeps scrolling up */
 (function(){const SEL='#band .half .list,#band .hlist,.lvls.two .lvcol,.lvls:not(.two)';const T=new WeakMap();
- document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.matches||!el.matches(SEL))return;const now=performance.now(),y=el.scrollTop,o=T.get(el)||{y,t:now,v:0};
-  const dt=Math.max(1,now-o.t),v=(o.y-y)/dt;const sv=o.v*0.6+v*0.4;T.set(el,{y,t:now,v:sv});
-  if(y<=0&&o.y>0&&sv>0.6){const fr=el.closest('.bframe,.hotb,.book')||el;const hd=document.querySelector('header');const hb=hd?hd.getBoundingClientRect().bottom:0;
-   const top=fr.getBoundingClientRect().top-hb-10;if(top<0)window.scrollBy({top:Math.max(top,-Math.round(sv*500)),behavior:'smooth'})}},true)})();
+ document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.matches||!el.matches(SEL))return;const now=performance.now(),y=el.scrollTop;
+  let S=T.get(el);if(!S){S=[];T.set(el,S)}S.push([now,y]);while(S.length>2&&now-S[0][0]>90)S.shift();
+  const prev=S.length>1?S[S.length-2][1]:y;
+  if(y<=0&&prev>0&&S.length>1&&!el._fl){const [t0,y0]=S[0];const v=(y0-y)/Math.max(8,now-t0);/* px per ms, upward */
+   if(v>0.35&&scrollY>0){el._fl=1;setTimeout(()=>{el._fl=0},600);const d=Math.min(scrollY,Math.max(160,Math.min(1600,Math.round(v*520))));window.scrollBy({top:-d,behavior:'smooth'})}}},{capture:true,passive:true})})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
