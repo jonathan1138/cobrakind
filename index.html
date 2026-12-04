@@ -4171,7 +4171,7 @@ async function viewHub(tab){
   const panel=(key,name,list,cls,tint)=>{const f=isFold(key);return `<div class="gpanel${cls||''}${f?' fold':''}" style="--gt:${tint}"><h3 class="gname"><button type="button" class="gfold" data-fold="${esc(key)}" aria-expanded="${!f}">${esc(name)}<span class="gfr"><small>${list.length} market${list.length>1?'s':''}</small><svg class="gchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></span></button></h3>
  <div class="cats">${list.map(catA).join('')}</div></div>`};
   const PRI=['video-games','modern-video-games','pinball-machines'],pri=c=>{const k=PRI.indexOf(c.s);return k<0?99:k};const isCm=c=>c.cm||/^c-/.test(LIVE[c.s]||'')?1:0;
-  const live=tab==='items'&&di===0?d.g.flatMap(g=>g.c).filter(c=>LIVE[c.s]).map((c,k)=>[c,k]).sort((a,b)=>pri(a[0])-pri(b[0])||isCm(a[0])-isCm(b[0])||a[1]-b[1]).map(x=>x[0]):[];
+  const live=tab==='items'&&di===0?d.g.flatMap(g=>g.c).filter(c=>LIVE[c.s]).sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'})):[];
   return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
  <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
  </div>`;
