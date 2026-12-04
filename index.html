@@ -3263,6 +3263,17 @@ html body .brbrowse.on,html body .brquick a.on,html body .modesw button.on,html 
 html body .pill.on *,html body .bkdims button.on *,html body .mk.on *,html body .clchips .pill.on *,html body .gpb .pill.on *,html body .lmtabs .pill.on *,html body .brbrowse.on *,html body .brquick a.on *,html body .modesw button.on *,html body .nmseg button.on *,html body .seg button.on *,html body .seg.azseg button.on *,html body .seg.clseg button.on *{color:inherit}
 html body .pill.on::before{border-color:rgba(255,255,255,.5)!important;box-shadow:none!important}
 html body .w .modesw button.on,html body .w .modesw button.on:hover{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important;color:#fff!important}
+/* hub board: Markets mode matches the Listings frame (padding, tab position, height) */
+html body #band .hotb{display:flex!important;flex-direction:column;height:var(--bandh,562px);padding:8px!important;box-sizing:border-box}
+html body #band .hotb>.hoth,html body #band .hotb>.hlist{margin-left:4px;margin-right:4px}
+html body #band .hotb>.hlist{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto}
+html body #band .hotb>.more{flex:none;margin-top:8px!important;margin-bottom:0!important}
+@media(max-width:760px){
+html body #band .hotb{height:var(--bandh,507px);padding:5px!important}
+html body #band .hotb>.lmtabs{margin:6px 6px 12px!important;width:auto!important;align-self:stretch}
+html body #band .hotb>.hoth,html body #band .hotb>.hlist{margin-left:3px;margin-right:3px}
+}
+html body #band .bframe.rated{min-height:var(--bandh,0px);box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -6407,6 +6418,9 @@ $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm
 $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else location.hash='search'};
 window.addEventListener('hashchange',route);
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
+/* hub board: Markets mode takes the same height as Listings, so switching does not jump */
+function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
+new MutationObserver(()=>requestAnimationFrame(syncBandH)).observe(app,{childList:true,subtree:true});addEventListener('resize',()=>{document.documentElement.style.removeProperty('--bandh');requestAnimationFrame(syncBandH)});
 function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));return}
  const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
  G.forEach(g=>{if(g.scrollWidth>g.clientWidth+1){g.classList.add('tight');if(g.scrollWidth>g.clientWidth+1)g.classList.add('tighter')}});
