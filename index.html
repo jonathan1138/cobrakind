@@ -3460,6 +3460,35 @@ html body #band .half .list,html body #band .hlist,html body .lvls.two .lvcol{ov
 /* item page board: glass Wants / Offers header over the columns */
 html body .w .book.gbk>.bkh{position:absolute!important;top:0;left:0;right:0;margin:0!important;z-index:4;isolation:isolate;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
 html body .w .book.gbk>.bkh::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-radius:inherit;pointer-events:none}
+
+/* search results: watchlist star beside Market */
+html body .srlist .aggo{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;white-space:nowrap}
+html body .srlist .aggot{display:inline-flex;align-items:center;gap:4px}
+html body .srlist .aggot svg{width:11px!important;height:11px!important}
+@media(min-width:761px){html body .srlist a{grid-template-columns:minmax(0,1fr) 150px 60px 120px}}
+@media(max-width:760px){html body .srlist a{grid-template-columns:minmax(0,1fr) auto auto!important}html body .srlist .aggot{display:none}html body .srlist .aggo{gap:0}}
+html body .srstar{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-6px 0;border-radius:50%;color:transparent;cursor:pointer;flex:none}
+html body .srstar svg path{stroke:var(--smoke)}
+html body .srstar:hover svg path{stroke:var(--bone)}
+html body .srstar.on{color:var(--cobra)}
+html body .srstar.on svg path{stroke:var(--cobra)}
+
+/* desktop header: the phone's bottom-bar tabs (Markets, Watchlist, Search, Collections, Messages, Blotter) sit at the top right */
+.dtabs{display:none}
+@media(min-width:761px){
+ html body header .mkw,html body header .favw,html body header #msgb{display:none!important}
+ html body header .dtabs{display:flex;align-items:stretch;gap:2px;margin-left:auto;flex:none}
+ html body header .dtabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;padding:4px 6px;border-radius:10px;color:var(--smoke);text-decoration:none;font:500 11px/1.1 Inter,sans-serif;white-space:nowrap}
+ html body header .dtabs a:hover{color:var(--bone);background:rgba(255,255,255,.06)}
+ html body header .dtabs a.cur,html body header .dtabs a[aria-current]{color:var(--bone);background:transparent;box-shadow:none}
+ html body header .dtabs a.cur svg{color:var(--cobra)}
+ html body header .dtabs a>i{position:absolute;top:0;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--kind);color:#0B0A08;font:700 10px/16px Inter,sans-serif;font-style:normal;text-align:center}
+ html body header .dtabs a>i[hidden]{display:none}
+ html body header .dtabs .abell{position:absolute;top:-2px;left:calc(50% - 26px)}
+ html body header .srch{flex:1 1 auto;min-width:160px;max-width:420px}
+ html body header .mew{margin-left:10px}
+}
+@media(min-width:761px) and (max-width:1000px){html body header .dtabs a{min-width:52px;padding:4px 3px;font-size:10px}html body header .logo span{display:none}}
 </style>
 </head>
 <body>
@@ -3469,6 +3498,7 @@ html body .w .book.gbk>.bkh::before{content:'';position:absolute;inset:0;z-index
 <div class="mkw"><button type="button" class="mk" id="mk" aria-haspopup="true" aria-expanded="false" aria-label="Markets and collections"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span><svg class="mkchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="memenu mkmenu" id="mkm" hidden><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span><b>Markets</b><small>Every market, wants and offers</small></span></a><a href="#watchlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span><b>Watchlist</b><small>Prices on items you follow</small></span></a><a href="#collections"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5 H8 V19 H4 Z M10 5 H14 V19 H10 Z M16.5 5.5 L20 6.5 L17 19.5 L13.8 18.6"/></svg><span><b>Collections</b><small>What members own and love</small></span></a><div id="mkmine"></div></div></div>
 <div class="favw"><button type="button" class="fav" id="fav" aria-label="Your watchlist"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 L14.6 8.7 L20.6 9.4 L16.1 13.5 L17.3 19.4 L12 16.4 L6.7 19.4 L7.9 13.5 L3.4 9.4 L9.4 8.7 Z" fill="currentColor"/></svg><span>Watchlist</span><i hidden></i></button><div class="favm" id="favm" hidden></div></div>
 <a class="msgb" id="msgb" href="#messages" aria-label="Messages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><i hidden></i></a>
+<nav class="dtabs" id="dtabs" aria-label="Main"></nav>
 <div class="mew"><button type="button" class="me" id="me" aria-haspopup="true" aria-expanded="false" aria-label="Your account menu"><span id="mei">JD</span><i class="medot" hidden></i></button><div class="memenu" id="mem" hidden></div></div>
 </div></header>
 <main id="app" aria-live="polite"><div class="w"><p class="empty">Loading the catalog</p></div></main>
@@ -4620,6 +4650,13 @@ const LIVE_TOP=['pinball-machines','video-games','modern-video-games','cars-and-
 async function liveCats(){const all=(await Promise.all(TABS.map(t=>tabDoms(t[0])))).flat().flatMap(d=>d.g.flatMap(g=>g.c)).filter(c=>LIVE[c.s]);
  const seen=new Set(),top=[];LIVE_TOP.forEach(k=>{const c=all.find(x=>x.s===k);if(c&&!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);top.push(c)}});
  const rest=[];all.forEach(c=>{if(!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);rest.push(c)}});rest.sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'}));return {top,rest}}
+const SRSTAR='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 L14.6 8.7 L20.6 9.4 L16.1 13.5 L17.3 19.4 L12 16.4 L6.7 19.4 L7.9 13.5 L3.4 9.4 L9.4 8.7 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+/* search results: the star next to Market adds the item to (or takes it off) the watchlist without opening it */
+function srStarToggle(el){const ref=el.dataset.wref;if(!ref)return;const has=st.watch.some(x=>x.ref===ref);
+ if(has){st.watch=st.watch.filter(x=>x.ref!==ref);toast('Removed from your watchlist')}else{st.watch.push({ref,c:1,e:0,at:Date.now(),t:el.dataset.wt||''});toast('Added to your watchlist')}
+ saveWatch();const on=!has;document.querySelectorAll('[data-wref="'+CSS.escape(ref)+'"]').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove ':'Add ')+(b.dataset.wt||'this')+(on?' from':' to')+' your watchlist')})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wref]');if(!b)return;e.preventDefault();e.stopPropagation();srStarToggle(b)},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-wref]')){e.preventDefault();e.stopPropagation();srStarToggle(e.target)}},true);
 async function hubHead(tab,side){
  const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';const LC=await liveCats(),liveN=LC.top.length+LC.rest.length;
  return `<div class="w hero solo hubhd${side?' hasside':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Mix categories into one board. What people want sits on the left, what they have sits on the right.':'Choose a category to open its market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||''}</div>
@@ -4827,7 +4864,7 @@ async function viewSearch(){
   const mkW=W.length?W:[];const C=Object.keys(I.catTab).filter(c=>(!st.srMk.size||st.srMk.has(c))&&(!mkW.length||mkW.every(w=>X.DA(I.names[c]).includes(w)))&&(mkW.length||st.srMk.size)&&!LIVE[c]).slice(0,16);
   const LIVEsel=[...st.srMk].filter(m=>LIVE[m]);
   const lim=st.srShown||50;
-  const row=it=>`<a href="${it.href}" style="--mc:${it.mc}"><b>${esc(it.t)}</b><span class="agc">${esc(it.sub)}${it.k!=='c'&&it.y?', '+it.y:''}</span><span class="agy">${it.yrs?esc(it.yrs):it.y||''}</span><span class="aggo">Market${CHEV}</span></a>`;
+  const row=it=>{const ref=it.k==='c'?'':hrefRef(it.href),on=ref&&st.watch.some(x=>x.ref===ref);return `<a href="${it.href}" style="--mc:${it.mc}"><b>${esc(it.t)}</b><span class="agc">${esc(it.sub)}${it.k!=='c'&&it.y?', '+it.y:''}</span><span class="agy">${it.yrs?esc(it.yrs):it.y||''}</span><span class="aggo">${ref?`<span class="srstar${on?' on':''}" role="button" tabindex="0" data-wref="${esc(ref)}" data-wt="${esc(it.t)}" aria-pressed="${!!on}" aria-label="${on?'Remove '+esc(it.t)+' from':'Add '+esc(it.t)+' to'} your watchlist">${SRSTAR}</span>`:''}<span class="aggot">Market${CHEV}</span></span></a>`};
   const nOther=[...st.srMk].filter(m=>!LIVE[m]).length;
   sum.innerHTML=L.length?`<b>${fmt(L.length)}</b> item${L.length===1?'':'s'}${q?` for “${esc(st.q.trim())}”`:''}${st.srMk.size?' in '+esc(mkLabel()):''}. ${so==='az'&&!q?'Sorted A to Z.':''}`:(q||Object.values(st.srF).some(S=>S&&S.size)?`Nothing matches${q?` “${esc(st.q.trim())}”`:''}. Try fewer words or clear a filter.`:nOther&&!LIVEsel.length?'These markets are not open yet. Open one below to see its preview.':'');
   out.innerHTML=`${C.length?`<div class="srcats"><span class="small">Markets</span>${C.map(c=>`<a class="cat go" href="#cat-${c}">${esc(I.names[c])}${CHEV}</a>`).join('')}</div>`:''}
@@ -5589,7 +5626,9 @@ function needsAction(t){if(!t)return '';const open=st.deals.find(d=>d.thread===t
 const BELL='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.6 16.3c-.4.7.1 1.7 1 1.7h14.8c.9 0 1.4-1 1-1.7L18.5 12.6V9A6.5 6.5 0 0 0 12 2.5Zm0 20a3 3 0 0 0 2.9-2.3H9.1A3 3 0 0 0 12 22.5Z"/></svg>';
 const actionCount=()=>st.threads.filter(t=>needsAction(t)).length;
 const ACTXT={deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
-function updMsg(){const n=unread();{const a=actionCount();[$('#msgb'),$('#tabbar [data-tab=messages]')].forEach(el=>{if(!el)return;let b=el.querySelector('.abell');if(!b){b=document.createElement('b');b.className='abell';b.innerHTML=BELL;el.appendChild(b)}b.hidden=!a;b.title=a?`${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:'';el.classList.toggle('needs',!!a)})}const i=$('#msgb i');if(i){i.textContent=n||'';i.hidden=!n}const t=$('#tabbar [data-tab=messages] i');if(t){t.textContent=n||'';t.hidden=!n}updDot()}
+/* desktop header: the same six tabs as the phone's bottom bar */
+{const d=document.getElementById('dtabs'),t=document.getElementById('tabbar');if(d&&t){d.innerHTML=t.innerHTML;d.querySelectorAll('svg').forEach(v=>{v.setAttribute('width','20');v.setAttribute('height','20')})}}
+function updMsg(){const n=unread();{const a=actionCount();[$('#msgb'),$('#tabbar [data-tab=messages]'),$('#dtabs [data-tab=messages]')].forEach(el=>{if(!el)return;let b=el.querySelector('.abell');if(!b){b=document.createElement('b');b.className='abell';b.innerHTML=BELL;el.appendChild(b)}b.hidden=!a;b.title=a?`${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:'';el.classList.toggle('needs',!!a)})}const i=$('#msgb i');if(i){i.textContent=n||'';i.hidden=!n}document.querySelectorAll('#tabbar [data-tab=messages]>i,#dtabs [data-tab=messages]>i').forEach(t=>{t.textContent=n||'';t.hidden=!n});updDot()}
 const whoMini=w=>({n:w.n,ini:w.ini,ac:w.ac,st:w.st||3});
 const nowTs=()=>Date.now();
 const tAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
@@ -6567,7 +6606,7 @@ async function route(){
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  const sect=/^(games|modern|p-|g-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras)/.test(h)?'pinball':/^(home|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
- $('#mk').classList.toggle('on',sect==='home'||/^coll/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^coll/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+ $('#mk').classList.toggle('on',sect==='home'||/^coll/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^coll/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
   if((m=h.match(/^[pg]-([a-z0-9_]+)/))&&PK[m[1]])st.gm=gmOf(PK[m[1]]);
