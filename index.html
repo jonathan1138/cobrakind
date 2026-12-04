@@ -6335,9 +6335,9 @@ async function viewMember(slug,tab){
 function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.querySelector(':scope>.bkh'),L=bk.querySelector(':scope>.lvls.two');if(!H||!L||!bk.offsetHeight)return;
   if(bk.classList.contains('gbk')&&bk.dataset.w==String(innerWidth))return;
   bk.classList.remove('gbk');H.style.removeProperty('padding-top');const C=[...L.querySelectorAll(':scope>.lvcol')];C.forEach(c=>{c.style.removeProperty('padding-top');c.style.removeProperty('max-height');c.style.removeProperty('scroll-padding-top')});
-  const pt=parseFloat(getComputedStyle(bk).paddingTop)||0,mb=parseFloat(getComputedStyle(H).marginBottom)||0,hh=Math.round(H.offsetHeight+mb);
+  const pt=parseFloat(getComputedStyle(bk).paddingTop)||0,mb=parseFloat(getComputedStyle(H).marginBottom)||0,EX=2,hh=Math.round(H.offsetHeight+mb)+EX;/* EX: a little breathing room above the header text */
   const M=C.map(c=>{const m=getComputedStyle(c).maxHeight;return m==='none'?null:parseFloat(m)});
-  bk.classList.add('gbk');bk.dataset.w=String(innerWidth);bk.dataset.gh=String(hh);H.style.paddingTop=pt+'px';
+  bk.classList.add('gbk');bk.dataset.w=String(innerWidth);bk.dataset.gh=String(hh);H.style.setProperty('padding-top',(pt+EX)+'px','important');
   C.forEach((c,i)=>{c.style.paddingTop=hh+'px';c.style.scrollPaddingTop=hh+'px';if(M[i]!=null)c.style.maxHeight=(M[i]+hh)+'px'})})}
 addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
 function placeGrab(){app.querySelectorAll('.book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
