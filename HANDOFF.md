@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796412068-ecc7`
+  - Latest version: `1796412848-eb13`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -104,7 +104,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Saved colour palette (Dec 4, JD's reference):**
   - Page: navy ink `#0E1524` (`--pg`). Text white.
   - Wants / Cobra: marigold `#F5B82E`. Offers / Kind: cyan `#67E8F9`. Likes: green `#4ADE80`. Dislikes: pink `#FB7185`.
-  - Board colours (behind cards): **Abyss `#112233`** (L2 market board and Reviews board, `--board`), **Deep teal `#0E2228`** (market home boards: Markets / Listings / Reviews, `--hubboard`, chosen Dec 4), Petrol `#0F1F29` (tried on the market home boards), Lagoon `#0F2630` (tried on the market home boards). Earlier: jade ink `#101C19`, oxblood `#1C0F10`, espresso `#1A1410`.
+  - Board colours (behind cards): **Abyss `#112233`** (L2 market board and Reviews board, `--board`), **Deep teal `#0C2A2D`** (market home boards: Markets / Listings / Reviews, `--hubboard`, chosen Dec 4; the first deep teal `#0E2228` was too close to petrol to see), Petrol `#0F1F29` (tried on the market home boards), Lagoon `#0F2630` (tried on the market home boards). Earlier: jade ink `#101C19`, oxblood `#1C0F10`, espresso `#1A1410`.
 - **Review action colours (Dec 4):** in review mode every action uses the review colours: Post a like / Like it in green, Post a dislike / Dislike it in pink (hub board buttons, market page buttons and phone dock), and the Like / Dislike tag in the review sheet. The warm near-black `#121110` left in UI backgrounds (deal page headers, sheet footers, collection market chips, market hero) now uses `var(--pg)`; artwork keeps its own dark tones.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
@@ -228,3 +228,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
    - **First slice when it starts:** sign-in, profiles and shared posts, then member ratings.
 7. Put the site on GitHub (see README.md). It's about 9 MB in 65 files, far under GitHub's limits.
 - **Post photo outline (Dec 4):** the photo carousel (`.ppcar`) draws its 1px outline (white 14%) as a `::after` overlay above the photo, so the rounded edge shows all the way round (it used to be an inset shadow that the photo covered at the corners and top). The box also clips with `clip-path: inset(0 round 12px)` (10px desktop) so iPhone keeps the corners rounded while swiping.
+- **Glass bottom bars (Dec 4):** the phone tab bar (`.tabbar`) and the post page buttons (`.dock .btn`) are see-through glass: navy ink at 30% (`rgba(14,21,36,.3)`) with a 14px blur, a touch more tint than the scrolled header (fully clear with blur). The filled cyan / marigold primary button on a post stays solid. On post pages the tab bar runs up behind the buttons, so the whole bottom strip is one glass panel.
