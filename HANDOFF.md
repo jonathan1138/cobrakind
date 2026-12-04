@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796359814-c3bf`
+  - Latest version: `1796362649-d3da`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -75,6 +75,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Front page groups (Dec 3):** group panels are plain and always open (a fold feature was tried and reverted). Collectibles starts with a full-width **Live now** panel listing every open market in A to Z order (member-made markets included). Inside each group, open markets are listed first. Open markets are marked only by the green dot and brighter text, never a green border (front page and search page).
 - **Front page tabs (Dec 3):** Aggregator, Collectibles, Electronics, Vehicles, Real estate, Jobs, Services, Community, Everyday goods (last). The Collectibles tab keeps the internal key `items` (routes `#m-items`, saved prefs). Electronics (key `electronics`) shows the `electronics-and-tech` domain in markets.json: Phones and computers (cell-phones, computers-and-parts), TV, audio and gadgets (electronics), and Cameras and vintage tech (moved out of Collectibles). Everyday goods (key `everyday`) shows the `everyday-goods` domain; its first group is now Home and furniture. Each tab has its own TAB_TITLES, TAB_LEDE, TAB_ICON and sample ROWS. On desktop the tab labels are 16px so all nine fit in one row at 1240px and wider; narrower windows scroll them.
 - **Market hero on desktop (Dec 3):** on the game, pinball, car and Funko home pages (761px and wider) the Browse / Search bar sits on its own full-width row above the title, and the art sits beside the title. This stops the chips (All machines, By maker, By era...) from clipping when the window is narrow. The page's hero div uses `display:contents` for this (CSS block "desktop market heroes"). Phones are unchanged.
+- **Colour rule (Dec 3):** gold means want and jade means offer (blue/coral for review likes/dislikes), so the rest of the interface is neutral. Browse/Search chips have no coloured dots and a neutral glass active state; era cards, maker lists (pinball, Funko, cars), console/maker cards and the timeline are neutral (CSS block "fewer colours" pins `--mc`/`--gt` to neutral on those). Breakdown bars (BKC, region) and ERAC are warm-grey ramps. Item artwork (cartridges, cabinets, cars, Funko boxes) keeps its colours. Don't add new accent colours to menus or filters.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
 

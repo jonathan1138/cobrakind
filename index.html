@@ -3020,6 +3020,16 @@ html body .hero .brbar.brtop{grid-row:1;grid-column:1/-1;width:fit-content;max-w
 .hero:has(>div>.brbar.brtop)>.heroart{grid-column:2;grid-row:2/5;align-self:start}
 .brbar .brquick b,.brbar .brquick small{white-space:nowrap}
 }
+/* fewer colours: gold and jade mean want and offer, so menus, filters and lists stay neutral (item artwork keeps its colours) */
+.brquick a,.plt,.ccard,.mkcard,.mgrp,.mkhero{--mc:#A39C90!important}
+.mkcard,.mgrp{--gt:#151413!important}
+.brquick a::before{display:none!important}
+html body .brquick a,html body .brbar .brquick a{padding-left:14px!important}
+@media(min-width:761px) and (max-width:1099px){html body .brbar .brquick a{padding-left:11px!important}}
+@media(max-width:760px){html body .brquick a{padding-left:12px!important}}
+html body .brquick a.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 6px 14px -8px rgba(0,0,0,.8)!important}
+.era span{color:var(--bone)!important}
+.era{border-top-color:color-mix(in srgb,var(--ec) 70%,transparent)!important}
 </style>
 </head>
 <body>
@@ -3395,11 +3405,11 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  bindBand(()=>viewGames(gm));
 }
 
-const BKC=['#D9A520','#3FB8A6','#9C968A','#E07F5A','#6FB4F2','#A99BE0','#7FB069','#C9707D','#5F5A52'];
+const BKC=['#E6E0D4','#8F897E','#C4BDB0','#6B665E','#AAA396','#57534C','#D6D0C4','#7D776D','#B7B0A3'];
 const BKDIMS=[['region','Region'],['year','Year'],['genre','Genre'],['publisher','Publisher'],['developer','Developer']];
 function bkKey(g,dim){if(dim==='year')return g.y?String(g.y):null;if(dim==='genre')return g.g||null;if(dim==='publisher')return g.p||null;if(dim==='developer')return g.d||null;return null}
 function breakdown(G,dim){
- if(dim==='region'){const cnt={NA:0,PAL:0,JP:0};G.forEach(g=>{const S=new Set(g.rel.map(r=>r.rc));['NA','PAL','JP'].forEach(k=>S.has(k)&&cnt[k]++)});return [['NA','var(--cobra)'],['PAL','#9C968A'],['JP','var(--kind)']].map(([k,c])=>({k,label:REG[k],n:cnt[k],c})).filter(x=>x.n)}
+ if(dim==='region'){const cnt={NA:0,PAL:0,JP:0};G.forEach(g=>{const S=new Set(g.rel.map(r=>r.rc));['NA','PAL','JP'].forEach(k=>S.has(k)&&cnt[k]++)});return [['NA','#E6E0D4'],['PAL','#9A9488'],['JP','#5F5A52']].map(([k,c])=>({k,label:REG[k],n:cnt[k],c})).filter(x=>x.n)}
  const C={};let none=0;G.forEach(g=>{const k=bkKey(g,dim);if(k)C[k]=(C[k]||0)+1;else none++});
  let E=Object.entries(C);
  if(dim==='year'){E.sort((a,b)=>a[0]-b[0]);if(E.length>9){const y0=+E[0][0],y1=+E[E.length-1][0],step=Math.ceil((y1-y0+1)/8);const B={};E.forEach(([y,n])=>{const b=y0+Math.floor((y-y0)/step)*step;const k=step>1?`${b}-${Math.min(b+step-1,y1)}`:String(b);B[k]=(B[k]||0)+n});E=Object.entries(B)}}
@@ -3539,7 +3549,7 @@ async function viewGame(key,i){
 /* ---------- pinball ---------- */
 const PINC=['#B98A5E','#6F93B8','#9B7FB5','#6FA78A','#B57B6F','#8A86B5','#B5A46F','#6FA5AD'];
 const ERAS=[['Mechanical','Pure mechanical, before electricity'],['Woodrail','Early electric, before flippers (to 1947)'],['Electro-mechanical','Relays and score reels, 1947 on'],['Early solid state','First electronic boards, 1977 to 1990'],['Dot matrix','DMD displays, 1991 to 2012'],['Modern','LCD and new boards, 2013 on']];
-const ERAC={'Mechanical':'#8C847A','Woodrail':'#A98A5E','Electro-mechanical':'#C9A23A','Early solid state':'#6FA78A','Dot matrix':'#E07F5A','Modern':'#6FB4F2','Unknown':'#5A554C'};
+const ERAC={'Mechanical':'#6E6860','Woodrail':'#837C71','Electro-mechanical':'#989184','Early solid state':'#ADA699','Dot matrix':'#C3BCAF','Modern':'#DAD4C8','Unknown':'#4E4A44'};
 function pinColor(m){return `color-mix(in srgb,${PINC[hash(m.mf)%PINC.length]},${TINT[hash(m.t)%TINT.length]})`}
 function pinObj(m,big){
  return `<div class="pm${big?' big':''}" style="--mc:${pinColor(m)}" role="img" aria-label="${esc(m.t)}, ${esc(m.mf)} pinball machine"><div class="ph"><div class="glass"><small>${esc(m.mf)}${m.y?' '+m.y:''}</small><b>${esc(m.t)}</b></div></div><div class="pn"></div><div class="pc"><span class="door"><i></i><i></i></span>${m.src?'':`<small>IPDB ${m.i}</small>`}</div><div class="legs"><i></i><i></i></div></div>`;
@@ -3626,7 +3636,7 @@ async function viewPinball(){
  <section class="sec"><div class="sechd"><h2>Eras</h2><p class="small">Tap an era to filter the list below</p></div>
  <div class="eras">${ERAS.map(([e,d])=>`<button class="era${f.era===e?' on':''}" data-era="${esc(e)}" style="--ec:${ERAC[e]};flex-grow:${Math.max(4,Math.sqrt(cnt[e]||1))}"><b>${esc(e)}</b><span>${fmt(cnt[e]||0)}</span><small>${esc(d)}</small></button>`).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Makers</h2><p class="small">${fmt(meta.makers.length)} in all</p></div>
- <div class="tiles">${makers.slice(0,12).map(x=>`<a href="#pmk-${slug(x.n)}" style="box-shadow:inset 3px 0 0 ${PINC[hash(x.n)%PINC.length]};padding-left:14px"><b>${esc(x.n)}</b><span>${fmt(x.c)}${x.y1?`, ${x.y0} to ${x.y1}`:''}</span></a>`).join('')}</div></section>
+ <div class="tiles">${makers.slice(0,12).map(x=>`<a href="#pmk-${slug(x.n)}" style="box-shadow:inset 2px 0 0 rgba(255,255,255,.22);padding-left:14px"><b>${esc(x.n)}</b><span>${fmt(x.c)}${x.y1?`, ${x.y0} to ${x.y1}`:''}</span></a>`).join('')}</div></section>
  <section class="sec" id="browse"><div class="sechd"><h2>Browse every machine</h2></div>
  <form class="bar" id="pf"><label style="position:absolute;left:-9999px" for="pq">Search machines</label><input id="pq" type="search" placeholder="Search titles, makers, themes or TAF-style nicknames" value="${esc(f.q)}">
  <select id="pera" aria-label="Era"><option value="all">All eras</option>${ERAS.map(([e])=>`<option${f.era===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
@@ -3724,7 +3734,7 @@ async function viewFunko(){
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The ones people hunt for</p></div><div class="fkshelf">${[...new Set(grails.concat(ex))].slice(0,10).map(fkCard).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>More Funko markets</h2><p class="small">Everything Funko makes besides Pop! Vinyl</p></div><div class="fxmore">${FXK.map(k=>`<a href="#fx-${k}">${esc(FXT[k].n)}</a>`).join('')}</div></section>
- <section class="sec"><div class="sechd"><h2>Lines</h2><p class="small">${fmt(ser.length)} in all</p></div><div class="tiles">${ser.slice(0,12).map(([n,c])=>`<a href="#fs-${slug(n)}" style="box-shadow:inset 3px 0 0 ${FKC[hash(n)%FKC.length]};padding-left:14px"><b>${esc(n)}</b><span>${fmt(c)} Pop${c===1?'':'s'}</span></a>`).join('')}</div><a class="pbtn" href="#fseries" style="margin-top:10px">All ${fmt(ser.length)} lines${CHEV}</a></section>
+ <section class="sec"><div class="sechd"><h2>Lines</h2><p class="small">${fmt(ser.length)} in all</p></div><div class="tiles">${ser.slice(0,12).map(([n,c])=>`<a href="#fs-${slug(n)}" style="box-shadow:inset 2px 0 0 rgba(255,255,255,.22);padding-left:14px"><b>${esc(n)}</b><span>${fmt(c)} Pop${c===1?'':'s'}</span></a>`).join('')}</div><a class="pbtn" href="#fseries" style="margin-top:10px">All ${fmt(ser.length)} lines${CHEV}</a></section>
  <p class="note">Pop names and exclusives come from the open Funko Pop Database (MIT license, last updated January 2021). Star Wars Pops, with box numbers, come from the community Funko wiki (CC BY-SA). Newer Pops are added by members. Artwork is a generic stand-in, not the real box. Prices, people and distances are sample data.</p></div>`;
  mountBand({mk:'funko-pop',titles:['Wanted near you','For sale near you'],market:fkBand,rated:fkRated,deliver:1});bindDeal('funko');bindBand(()=>viewFunko());
 }
@@ -5361,7 +5371,7 @@ async function viewCars(){
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Collector favorites</h2><p class="small">Cars people hunt for</p></div><div class="shelf carshelf">${fav.map(carCard).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Body styles</h2><p class="small">Tap one to browse</p></div><div class="pchips agdec">${BSORD.filter(b=>nb[b]).map(b=>`<button type="button" class="pill" data-gobs="${esc(b)}">${esc(b)} <small>${fmt(nb[b])}</small></button>`).join('')}</div></section>
- <section class="sec"><div class="sechd"><h2>Makes</h2><p class="small">${fmt(MK.length)} in all</p></div><div class="tiles">${MK.slice(0,18).map(x=>`<a href="#cmk-${slug(x.n)}" style="box-shadow:inset 3px 0 0 ${carC(x.n)};padding-left:14px"><b>${esc(x.n)}</b><span>${fmt(x.c)} models, ${x.y0} to ${x.y1}</span></a>`).join('')}</div><a class="pbtn" href="#cmakes" style="margin-top:10px">All ${fmt(MK.length)} makes${CHEV}</a></section>
+ <section class="sec"><div class="sechd"><h2>Makes</h2><p class="small">${fmt(MK.length)} in all</p></div><div class="tiles">${MK.slice(0,18).map(x=>`<a href="#cmk-${slug(x.n)}" style="box-shadow:inset 2px 0 0 rgba(255,255,255,.22);padding-left:14px"><b>${esc(x.n)}</b><span>${fmt(x.c)} models, ${x.y0} to ${x.y1}</span></a>`).join('')}</div><a class="pbtn" href="#cmakes" style="margin-top:10px">All ${fmt(MK.length)} makes${CHEV}</a></section>
  <p class="note">Models from 1992 on come from the open US Car Models Data set (CC BY 4.0). Older models are added by hand and are still filling in. Prices, people and distances are sample data.</p></div>`;
  bindDeal('cars');
  app.querySelectorAll('[data-gobs]').forEach(b=>b.onclick=()=>{st.ca={...(st.ca||{}),bs:b.dataset.gobs,shown:100};location.hash='cars-all'});
