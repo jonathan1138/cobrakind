@@ -3072,6 +3072,13 @@ html body .w:not(.rt) .lvl>.fromhit{outline:2px solid var(--fc)!important;outlin
 html body .w:not(.rt) .lvl>div:hover{background:#EAE6DC!important}
 html body .dock .btn{background:#000!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body .tabbar{background:#000!important}
+/* market board: wants and offers scroll on their own */
+html body .lvls.two{display:grid;grid-template-columns:1fr 1fr;column-gap:0;max-height:none!important;overflow:visible!important}
+.lvls.two .lvcol{max-height:calc(var(--rowh) * 7);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;border-radius:12px}
+.lvls.two .lvcol::-webkit-scrollbar{display:none;width:0;height:0}
+.lvls.two .lvcol:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+html body .lvls.two .lvl{grid-template-columns:minmax(0,1fr)!important}
+html body .w:not(.rt) .lvl>div:has(>.bkfirst){background:transparent!important;box-shadow:none!important;padding:0!important}
 </style>
 </head>
 <body>
@@ -3527,10 +3534,11 @@ function itemPage(o){
  const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(x.t):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
  const lv=[];const nE=!rt&&(!L.length||!Rt.length);const N=nE?Math.max(n,1):n;
  const firstP=s=>`<button type="button" class="bkfirst ${s}" data-first="${s}"><small>${s==='a'?'No wants yet':'Nothing for sale yet'}</small><b><i aria-hidden="true">＋</i> ${s==='a'?'Post the first want':'Be the first to sell'}</b></button>`;
+const la=[],lb=[];
  for(let k=0;k<N;k++){const a=L[k],b=Rt[k];
   const lk=(x,s)=>x&&!rt?` data-lk="${s}${k}" role="link" tabindex="0" aria-label="Open ${s==='l'?'want':'listing'} from ${esc(x.self?'you':x.n)}"`:'';
-  lv.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr':''}"${lk(a,'l')}>${a?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${rt?agreeBtn(a,'l'+k):a.open?`<span class="px open">${OPEN_TXT}</span>`:`<span class="px" style="${pxSt(a,RA,'a')}">${money(a.p)}</span>`}`:nE&&!L.length&&k===0?firstP('a'):''}</div>
-  <div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr':''}"${lk(b,'r')}>${b?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${rt?agreeBtn(b,'r'+k):b.open?`<span class="px open">${OPEN_SELL}</span>`:`<span class="px" style="${pxSt(b,RB,'b')}">${money(b.p)}</span>`}${who(b,'wr')}`:nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
+  if(a||(nE&&!L.length&&k===0))la.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr':''}"${lk(a,'l')}>${a?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${rt?agreeBtn(a,'l'+k):a.open?`<span class="px open">${OPEN_TXT}</span>`:`<span class="px" style="${pxSt(a,RA,'a')}">${money(a.p)}</span>`}`:nE&&!L.length&&k===0?firstP('a'):''}</div></div>`);
+  if(b||(nE&&!Rt.length&&k===0))lb.push(`<div class="lvl"><div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr':''}"${lk(b,'r')}>${b?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${rt?agreeBtn(b,'r'+k):b.open?`<span class="px open">${OPEN_SELL}</span>`:`<span class="px" style="${pxSt(b,RB,'b')}">${money(b.p)}</span>`}${who(b,'wr')}`:nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
  const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
  const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
   :[(()=>{const a=PRN[0],b=PRN[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales+DPR.length),'','']];
@@ -3547,7 +3555,7 @@ function itemPage(o){
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh"><div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
  <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread<=0?'Match':money(spread)}</b></div>
- <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div></div><div class="lvls" tabindex="0" aria-label="${rt?'Likes and dislikes':'Wants and offers'}, scroll for more">${lv.join('')}</div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
+ <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div></div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
  <div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>
@@ -6092,7 +6100,7 @@ function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const 
  const cells=[...app.querySelectorAll('.lvls .lvl>.'+(want?'l':'r'))];const pr=money(P.price),dd=P.d?P.d+' mi':'';
  const hit=cells.find(c=>{const px=c.querySelector('.px'),d=c.querySelector('.txd');return px&&px.textContent.trim()===pr&&(!dd||(d&&d.textContent.trim()===dd))})||cells.find(c=>{const px=c.querySelector('.px');return px&&px.textContent.trim()===pr});
  if(!hit)return;hit.classList.add('fromhit',want?'fa':'fb');hit.insertAdjacentHTML('afterbegin','<span class="fromglow" aria-hidden="true"></span>');
- const box=hit.closest('.lvls');if(box){const r=hit.parentNode;box.scrollTop=Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2)}
+ const box=hit.closest('.lvcol')||hit.closest('.lvls');if(box){const r=hit.parentNode;box.scrollTop=Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2)}
  const book=app.querySelector('.book');if(!book)return;
  const ack=()=>{st.fromAck=k;hit.classList.add('acked');const t=book.querySelector('.fromtip');if(t)t.remove();if(box)box.removeEventListener('scroll',place);removeEventListener('resize',place)};
  if(st.fromAck===k){hit.classList.add('acked');return}
