@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796342199-4aa4`
+  - Latest version: `1796342593-842c`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -67,6 +67,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Lists and wording**
   - Lists use one row per item; tap a row to open it.
   - Section names: Blotter (my buys and sells), Deals, Listings, Collections, My markets, Watchlist.
+- **Desktop button sizes (Dec 3):** JD wants sleek, compact buttons on desktop, nothing big. Scale (761px and up, block "one compact button scale" near the end of the CSS): main actions 40px tall (post page actions, `.pgo`, sheet send buttons), default 34-38px (`.btn`, Show more, filters, chips), small 30-32px (`.pbtn`, Save/Share/Report). On post pages the main action, Bid for it and Message sit in one row. The Search panel's shortcut cards are slimmer too. The want/sell pair under boards is shorter. Phones keep their own sizes. Keep new desktop buttons inside this scale.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
 
