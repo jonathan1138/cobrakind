@@ -3385,6 +3385,25 @@ html body .w .figs.f4>div{height:auto!important;min-height:0!important;padding-t
 html body .w .figs.f4 .v{height:auto!important;min-height:0!important}
 html body .w .figs.f4>div:first-child .v:not(:has(.lch))::after{display:none!important}
 @media(max-width:760px){html body .w .figs.f4{height:52px}}
+
+/* text fields: easy to select, cut and paste; a clear coloured focus ring; a small clear button at the far right */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),html body textarea{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+::selection{background:rgba(103,232,249,.38);color:#fff}
+html body input,html body textarea{caret-color:var(--kind)}
+html body .pin:focus{outline:0!important;border-color:rgba(255,255,255,.6)!important;box-shadow:0 0 0 3px rgba(255,255,255,.12)!important}
+html body .sheet.isbid .pin:focus{border-color:var(--cobra)!important;box-shadow:0 0 0 3px rgba(245,184,46,.18)!important;caret-color:var(--cobra)}
+html body .sheet.issell .pin:focus{border-color:var(--kind)!important;box-shadow:0 0 0 3px rgba(103,232,249,.18)!important}
+html body .sheet.isbid .pprice:focus-within{border-bottom-color:var(--cobra)!important}
+html body .sheet.issell .pprice:focus-within{border-bottom-color:var(--kind)!important}
+html body .sheet.islike .pin:focus{border-color:var(--like)!important;box-shadow:0 0 0 3px rgba(74,222,128,.18)!important;caret-color:var(--like)}
+html body .sheet.isdis .pin:focus{border-color:var(--dislike)!important;box-shadow:0 0 0 3px rgba(251,113,133,.18)!important;caret-color:var(--dislike)}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+html body .favsrch:focus-within,html body .bsr:focus-within{outline:0!important;border-color:rgba(255,255,255,.6)!important;box-shadow:0 0 0 3px rgba(255,255,255,.12)!important}
+html body .fclr{position:absolute;z-index:6;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+html body .fclr[hidden]{display:none}
+html body .fclr:hover{background:rgba(255,255,255,.26)}
+html body input.hasclr{padding-right:40px!important}
+html body textarea.hasclr{padding-right:40px!important}
 </style>
 </head>
 <body>
@@ -6566,6 +6585,21 @@ function wrapChips(){app.querySelectorAll('.ghead .chipdds').forEach(x=>x.remove
  const gp=app.querySelector('.ghead .gp');if(!gp)return;wrapChips.h=wrapChips.h||{};const k=location.hash;gp.style.minHeight='';
  if(matchMedia('(min-width:1000px)').matches)return;
  if(!gp.querySelector('.gpcur .gpb.ghost'))wrapChips.h[k]=Math.max(wrapChips.h[k]||0,gp.getBoundingClientRect().height);if(wrapChips.h[k])gp.style.minHeight=wrapChips.h[k]+'px'}
+
+/* small clear button at the far right of the focused text field (keeps focus, so you can retype straight away) */
+(function(){const b=document.createElement('button');b.type='button';b.className='fclr';b.hidden=true;b.setAttribute('aria-label','Clear this field');b.tabIndex=-1;
+ b.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';let cur=null;
+ const ok=el=>el&&el.matches&&el.matches('input[type=text],input[type=search],input:not([type]),textarea')&&!el.readOnly&&!el.disabled&&!/numeric|decimal/.test(el.getAttribute('inputmode')||'')&&!el.closest('.pmiles,.pprice,.pprow');
+ const place=()=>{if(!cur||!cur.isConnected||document.activeElement!==cur||!cur.value){b.hidden=true;return}
+  if(b.previousElementSibling!==cur)cur.after(b);const p=cur.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative';
+  cur.classList.add('hasclr');const ta=cur.tagName==='TEXTAREA';b.style.top=(cur.offsetTop+(ta?9:(cur.offsetHeight-26)/2))+'px';b.style.left=(cur.offsetLeft+cur.offsetWidth-26-9)+'px';b.hidden=false};
+ document.addEventListener('focusin',e=>{if(e.target===b)return;if(ok(e.target)){cur=e.target;place()}else{cur=null;b.hidden=true}});
+ document.addEventListener('input',e=>{if(e.target===cur)place()},true);
+ document.addEventListener('focusout',e=>{if(e.target===cur)setTimeout(()=>{if(document.activeElement!==cur)b.hidden=true},0)});
+ addEventListener('resize',()=>place());
+ b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+ const clear=()=>{if(!cur)return;cur.value='';cur.dispatchEvent(new Event('input',{bubbles:true}));cur.focus();place()};
+ b.addEventListener('click',clear);b.addEventListener('touchend',e=>{e.preventDefault();clear()});})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
