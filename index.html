@@ -3298,7 +3298,7 @@ html body .deal.rt button.a,html body .deal.rt button.a *,html body .w.rt .deal 
 html body .deal.rt button.b,html body .deal.rt button.b *,html body .w.rt .deal button.b,html body .w.rt .deal button.b b,html body .w.rt .dock .btn.b,html body .w.rt .dock .btn.b b{color:var(--dislike)!important}
 html body .deal.rt button.a span,html body .w.rt .deal button span,html body .w.rt .dock .btn span{color:var(--smoke)!important}
 html body .ptag.lk{color:var(--like)!important}html body .ptag.dk{color:var(--dislike)!important}
-:root{--board:#112233;--hubboard:#0C2A2D}
+:root{--board:#112233;--hubboard:#112233}
 /* market home boards (Markets / Listings / Reviews) use the same board colour as the market page */
 html body #band .bframe,html body #band .hotb,html body #band .bframe.rated{background:var(--hubboard,var(--board))!important}
 html body #band .half .list>*:not(.bempty),html body #band .hrow,html body #band .tickw,html body #band .hlist>*,html body #band .split.rated .half .list>a.tick{background-color:transparent!important}
@@ -3357,6 +3357,17 @@ html body #app .ppcar::after{content:"";position:absolute;inset:0;border-radius:
 /* bottom tab bar and post buttons: see-through glass, a touch more tint than the scrolled header */
 html body .tabbar{background:rgba(14,21,36,.3)!important;-webkit-backdrop-filter:saturate(170%) blur(14px)!important;backdrop-filter:saturate(170%) blur(14px)!important}
 html body .dock .btn{background:rgba(14,21,36,.3)!important;background-image:none!important;-webkit-backdrop-filter:saturate(170%) blur(14px)!important;backdrop-filter:saturate(170%) blur(14px)!important}
+
+/* phone: chip rows that would run off the screen sit in an even grid (set by wrapChips) */
+@media(max-width:999px){html body .ghead .gp .gpb.wrapg{display:grid!important;grid-template-columns:repeat(var(--gc,4),minmax(0,1fr))!important;gap:6px!important;width:100%!important;overflow:visible!important}
+ html body .ghead .gp .gpb.wrapg .pill{width:100%!important;min-width:0!important;justify-content:center!important;padding-left:6px!important;padding-right:6px!important}
+ html body .ghead .gp .gpcur,html body .ghead .gp .gpalt{max-width:100%}
+ html body .ghead .gp .gpcur:has(.gpb.wrapg){display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:6px!important;width:100%}
+ html body .w .ghead .gp.pills[style*="min-height"]{justify-content:flex-start!important}
+ html body .w .ghead .gp.pills[style*="min-height"] .gpb.ghost,html body .w .ghead .gp.pills[style*="min-height"] .gpl.ghost{display:none!important}
+ html body .ghead .gp .gpb.chipm .pill{flex:none!important;width:auto!important;padding-left:12px!important;padding-right:12px!important}}
+/* floating buttons on market and post pages: solid navy ink, not see-through */
+html body .dock .btn{background:var(--pg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
@@ -4403,7 +4414,7 @@ async function openFxFinder(k,side,then,opts){
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:T.s});else openPost({side:side==='want'?'bid':'sell',cat:T.s})};
 }
 /* ---------- markets: chooser, market pages, jobs, filters, tab settings ---------- */
-const TABS=[['items','Collectibles',['collectibles']],['electronics','Electronics',['electronics-and-tech']],['vehicles','Vehicles',['vehicles-and-boats']],['real-estate','Real estate',['real-estate','rentals']],
+const TABS=[['items','Collectibles',['collectibles']],['vehicles','Vehicles',['vehicles-and-boats']],['electronics','Electronics',['electronics-and-tech']],['real-estate','Real estate',['real-estate','rentals']],
  ['jobs','Jobs',[]],['services','Services',['local-services']],['community','Community',[]],['everyday','Everyday goods',['everyday-goods']]];
 const TAB_TITLES={items:['Wanted near you','For sale near you'],electronics:['Wanted near you','For sale near you'],everyday:['Wanted near you','For sale near you'],vehicles:['Wanted near you','For sale near you'],'real-estate':['Looking for a place','Available now'],
  jobs:['Looking for work','Hiring'],services:['Looking for a pro','Pros available'],community:['Looking for','Offering']};
@@ -6504,10 +6515,23 @@ new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).ob
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
 function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
 new MutationObserver(()=>requestAnimationFrame(syncBandH)).observe(app,{childList:true,subtree:true});addEventListener('resize',()=>{document.documentElement.style.removeProperty('--bandh');requestAnimationFrame(syncBandH)});
-function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));return}
+function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));wrapChips();return}
+ app.querySelectorAll('.ghead .gpb.wrapg').forEach(g=>{g.classList.remove('wrapg');g.style.removeProperty('--gc')});
  const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
  G.forEach(g=>{if(g.scrollWidth>g.clientWidth+1){g.classList.add('tight');if(g.scrollWidth>g.clientWidth+1)g.classList.add('tighter')}});
  const on=app.querySelector('.ghead .ctlrow .gpcur .pill.on');if(on){const g=on.parentElement;if(g.scrollWidth>g.clientWidth+1)g.scrollLeft=Math.max(0,on.offsetLeft-g.offsetLeft-24)}}
+/* phone: a chip row too wide for the screen becomes an even grid instead of running off the edge */
+function wrapChips(){app.querySelectorAll('.ghead .gp .gpb').forEach(g=>{g.classList.remove('wrapg');g.style.removeProperty('--gc');const gp=g.closest('.gp');const P=[...g.children];if(!gp||P.length<2)return;
+  const cs=getComputedStyle(gp),avail=gp.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),gap=6;
+  g.classList.add('chipm');const W=P.map(x=>x.getBoundingClientRect().width);g.classList.remove('chipm');
+  if(W.reduce((a,b)=>a+b,0)+gap*(P.length-1)<=avail+1)return;const w=Math.max(...W);
+  let cols=Math.max(1,Math.min(P.length,Math.floor((avail+gap)/(w+gap))));const rows=Math.ceil(P.length/cols);cols=Math.ceil(P.length/rows);
+  g.style.setProperty('--gc',cols);g.classList.add('wrapg')});
+ /* keep the Reviews view as tall as the market view so the board below does not jump */
+ const gp=app.querySelector('.ghead .gp');if(!gp)return;wrapChips.h=wrapChips.h||{};const k=location.hash;gp.style.minHeight='';
+ if(matchMedia('(min-width:1000px)').matches)return;
+ if(!gp.querySelector('.gpcur .gpb.ghost'))wrapChips.h[k]=Math.max(wrapChips.h[k]||0,gp.getBoundingClientRect().height);if(wrapChips.h[k])gp.style.minHeight=wrapChips.h[k]+'px'}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
 load('data/platforms.json').then(d=>{P=d;P.forEach(p=>PK[p.key]=p);route()}).catch(()=>{app.innerHTML='<div class="w"><p class="empty">The catalog did not load. Reload the page.</p></div>'});
