@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796343432-9b89`
+  - Latest version: `1796343714-05b8`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -69,6 +69,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
   - Section names: Blotter (my buys and sells), Deals, Listings, Collections, My markets, Watchlist.
 - **Desktop button sizes (Dec 3):** JD wants sleek, compact buttons on desktop, nothing big. Scale (761px and up, block "one compact button scale" near the end of the CSS): main actions 40px tall (post page actions, `.pgo`, sheet send buttons), default 34-38px (`.btn`, Show more, filters, chips), small 30-32px (`.pbtn`, Save/Share/Report). On post pages the main action, Bid for it and Message sit in one row. The Search panel's shortcut cards are slimmer too. The want/sell pair under boards is shorter. Phones keep their own sizes. Keep new desktop buttons inside this scale.
 - **Width and long titles (Dec 3):** on screens 1240px and wider the page content (`.w`, header included) is 1180px max instead of 1240px. Long titles end with "..." instead of wrapping: item, post and deal page titles use `h1.clip` (one line on desktop, two lines on phones, full title on hover), and ticker titles, series cards, car make tiles, pinball spotlight cards, timeline bars and list rows are single lines. The text on cartridge artwork still wraps on purpose.
+- **Board rows on item pages show the post's description (Dec 3),** not the item's title (which the page already shows), e.g. "Paying cash for complete in box or better. Can pick up within 50 miles." `postDesc(title, want, cond, seed)` makes the text, seeded by member, title, side and price, so the row and the post page ("What they are looking for" / "About this item") always match. Your own posts still show "You" and the title. Boards on market main pages, the hub and the aggregator still show item titles.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
 
