@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796407338-dce1`
+  - Latest version: `1796407711-0ee1`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -98,7 +98,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Hub board modes don't jump (Dec 4):** the Markets frame (`#band .hotb`) now matches the Listings frame (`.bframe`): same padding (8px desktop, 5px phone), same tab-pill position, and the same height. `syncBandH()` (next to the addBack MutationObserver) measures the Listings frame and stores it in `--bandh`; `.hotb` uses that height (fallback 562px desktop / 507px phone) with its list scrolling inside and Show more pinned at the bottom, and the Reviews frame uses it as a minimum.
 - **Hub board headers (Dec 4):** "Most wanted" sits on the same centre line as its sort menu (its line-height equals the menu button height: 34px desktop, 28px phone). Header sizes one step smaller: Markets title 19px desktop / 15px phone; Listings and Reviews column titles (Wanted near you, For sale near you, Best reviewed, Most disliked) 16px desktop / 15px phone.
 - **Hub board tab alignment (Dec 4):** the Listings and Reviews columns have no top padding and tighter outer padding (5px left / 6px right desktop, 4px phone), so their headers ("Wanted near you", "Best reviewed"...) start at exactly the same top and left as "Most wanted" in Markets, and the cards line up with the Markets cards' edges. On phone the column title line is 28px tall like the Markets title. Measured identical in all three tabs.
-- **Hub board header rule (Dec 4):** Listings and Reviews have a thin rule (white 14%) under the column headers, running the full width of the frame; the middle divider now starts at that rule instead of running up beside the headers. `syncBandHd()` measures the header bottom into `--hdh` on each `#band .bframe`; `.split::before` draws the rule and `.split::after` (the divider) starts at it.
+- **Hub board header rule (Dec 4):** Listings and Reviews have a thin rule (white 14%) running the full width of the frame **above** the column headers, centred between the bottom of the Markets / Listings / Reviews pills and the top of the header text (`.split::before`, `top:var(--rl)`, `--rl:-2px`). The middle divider (`.split::after`) starts at that rule and runs down; it no longer runs up beside the pills. Purely drawn lines, so frame heights are unchanged (no jump).
 - **Brand colours on navy (Dec 4):** wants / buys and the "cobra" half of the logo are marigold `--cobra:#F5B82E` (was gold #D9A520); offers / sells and the "kind" half are cyan `--kind:#67E8F9` (was jade #3FB8A6); review likes are green `--like:#4ADE80`; dislikes pink `--dislike:#FB7185`. Every hard-coded old gold/jade (hex and rgb) was replaced too. Cyan was chosen because it stands out most on navy (contrast about 12.6 vs 7.5 for jade); marigold brings the buy side up to balance it. Older notes that say gold/jade mean these colours now.
 - **Saved colour palette (Dec 4, JD's reference):**
   - Page: navy ink `#0E1524` (`--pg`). Text white.
