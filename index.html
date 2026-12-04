@@ -2987,6 +2987,22 @@ h1.clip{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-o
  html body .ghead>.ctlrow>.gp .gpb.tight .pill{min-height:30px;padding:0 10px;font-size:13px}
  html body .ghead>.ctlrow>.gp .gpb.tighter .pill{padding:0 8px;font-size:12px}
 }
+/* front page: collapsible groups, Live now panel */
+.gname .gfold{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer;color:inherit;font:inherit;border-radius:6px}
+.gname .gfold:focus-visible{outline:2px solid var(--cobra);outline-offset:3px}
+.gname .gfr{display:inline-flex;align-items:center;gap:8px;flex:none}
+.gname .gchev{color:var(--smoke);transition:transform .2s}
+.gname .gfold:hover .gchev{color:var(--bone)}
+.gpanel.fold .gchev{transform:rotate(-90deg)}
+html body .gpanel.fold .cats{display:none!important}
+.gpanel.fold{padding-bottom:4px;align-self:start}
+.gpanel.fold .gname{padding-bottom:6px}
+.gpanel.glive{grid-column:1/-1;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kind) 28%,transparent)}
+.gpanel.glive .gfold::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--kind);box-shadow:0 0 0 3px color-mix(in srgb,var(--kind) 22%,transparent);align-self:center;margin-right:-2px}
+.gpanel.glive .gfold{justify-content:flex-start}
+.gpanel.glive .gfold .gfr{margin-left:auto}
+.gpanel.glive .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.gpanel.glive.fold .cats{display:none}
 </style>
 </head>
 <body>
@@ -4141,14 +4157,21 @@ async function hubHead(tab,side){
 }
 async function viewHub(tab){
  if(!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
+ if(!st.hubFold){try{st.hubFold=new Set(JSON.parse(localStorage.getItem('ck-hubfold')||'[]'))}catch(e){st.hubFold=new Set()}}
  const doms=await tabDoms(tab);let gi=0;
  const head=await hubHead(tab);
  app.innerHTML=`${head}
  <div class="w"><div class="hubkey"><p class="small"><span class="ld" aria-hidden="true"></span>Open now. Other categories open a preview of what that market will track.</p><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div>
- ${doms.map(d=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
- <div class="gpanels">${d.g.map(g=>`<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><h3 class="gname">${esc(g.n)}<small>${g.c.length} market${g.c.length>1?'s':''}</small></h3>
- <div class="cats">${g.c.map(c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`).join('')}</div></div>`).join('')}</div></section>`}).join('')}
+ ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
+  const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
+  const panel=(key,name,list,cls,tint)=>{const f=st.hubFold.has(key);return `<div class="gpanel${cls||''}${f?' fold':''}" style="--gt:${tint}"><h3 class="gname"><button type="button" class="gfold" data-fold="${esc(key)}" aria-expanded="${!f}">${esc(name)}<span class="gfr"><small>${list.length} market${list.length>1?'s':''}</small><svg class="gchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></span></button></h3>
+ <div class="cats">${list.map(catA).join('')}</div></div>`};
+  const PRI=['video-games','modern-video-games','pinball-machines'],pri=c=>{const k=PRI.indexOf(c.s);return k<0?99:k};const isCm=c=>c.cm||/^c-/.test(LIVE[c.s]||'')?1:0;
+  const live=tab==='items'&&di===0?d.g.flatMap(g=>g.c).filter(c=>LIVE[c.s]).map((c,k)=>[c,k]).sort((a,b)=>pri(a[0])-pri(b[0])||isCm(a[0])-isCm(b[0])||a[1]-b[1]).map(x=>x[0]):[];
+  return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
+ <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
  </div>`;
+ app.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{const k=b.dataset.fold,pn=b.closest('.gpanel'),f=!pn.classList.contains('fold');pn.classList.toggle('fold',f);b.setAttribute('aria-expanded',!f);if(f)st.hubFold.add(k);else st.hubFold.delete(k);try{localStorage.setItem('ck-hubfold',JSON.stringify([...st.hubFold]))}catch(e){}});
  const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb&&(on.offsetLeft+on.offsetWidth>tb.clientWidth))tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.clientWidth)/2;
 }
 function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec"><h3>${esc(d.n)}</h3><div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
