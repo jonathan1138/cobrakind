@@ -4600,7 +4600,7 @@ async function viewHub(tab){
   const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname">${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}<small>${list.length} market${list.length>1?'s':''}</small></h3>
  <div class="cats">${list.map(catA).join('')}</div></div>`;
   const PRI=['video-games','modern-video-games','pinball-machines'],pri=c=>{const k=PRI.indexOf(c.s);return k<0?99:k};const isCm=c=>c.cm||/^c-/.test(LIVE[c.s]||'')?1:0;
-  const live=tab==='items'&&di===0?d.g.flatMap(g=>g.c).filter(c=>LIVE[c.s]).sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'})):[];
+  const live=[];/* the Live now panel moved to its own Live markets tab */
   return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
  <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
  </div>`;
