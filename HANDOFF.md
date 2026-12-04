@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796401882-a790`
+  - Latest version: `1796402300-db7e`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -93,6 +93,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Post page side label (Dec 4):** the "For sale" / "Wanted" label (`.ppside`) has no side padding, so it lines up with the title's left edge (it kept chip padding after its background was removed).
 - **Hub board cards (Dec 4):** the Listings and Reviews cards on market home pages follow one rule. Titles are white, regular weight; the number (price or %) is the only colour (gold wants, jade offers, blue likes, coral dislikes), regular weight. On phones each card is three lines, left aligned in both columns, each line cut with '…': title 12px, number 13.5px, details 10.5px, with a small grey 'Listing ›' text link on the number line instead of the outlined pill; all cards are the same height. Desktop keeps its row layout: title 14px, number 17px, details 12px. This replaces the gold/jade tile titles from earlier.
 - **L2 dark cards (Dec 4, trial):** the market board and the Reviews board now use the hub card look instead of paper: separate outlined cards (1px white 16% line, 8px radius, 7px phone, 6px gap) on the oxblood board, white regular titles, grey details, translucent initials circles, bright brand colours on the numbers (gold wants, jade offers, blue likes, coral dislikes; best bid/offer still bold). Prices 17px desktop / 13.5px phone; titles 14px / 12px; details 10.5px on phone. CSS block "L2 board, dark cards like the hub boards" overrides the paper styles above it; deleting that block (and the small fix block after it) brings the paper sheet back.
+- **Browse button (Dec 4):** quiet like the This market / Reviews switch: hairline outline (white 14%), 13px medium label, thinner 18px icon, grey when not selected. Selected = faint fill (white 6%) with a slightly brighter outline (white 30%) and white text, no thick white border. The selected Browse/Search chip (e.g. By console) uses the same selected look.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
