@@ -4491,7 +4491,7 @@ async function srIndex(){
  CA.forEach(e=>out.push({t:e.mk+' '+e.md,k:'c',mks:e.col?['cars-and-trucks','classic-and-collector-cars']:['cars-and-trucks'],href:`#car-${e.s}`,sub:carBody(e),y:carY1(e),pop:e.col?50:0,mc:carC(e.mk),yrs:carYears(e),f:{maker:e.mk,decade:carDecs(e).map(d=>d+'s'),body:carBody(e)},s:DA(e.mk+' '+e.md)}));
  FK.forEach(m=>out.push({t:m.t,k:'f',mks:['funko-pop'],href:`#fk-${m.i}`,sub:'Funko Pop, '+m.l+(m.n?' #'+m.n:''),y:m.y||0,pop:m.x?20:0,mc:fkC(m),f:{series:m.l,decade:dec(m.y)},s:DA(m.t+' '+m.n+' '+m.l+' '+m.s+' funko pop '+(m.x||''))}));
  FXM.forEach(m=>out.push({t:m.t,k:'x',mks:[FXT[m.k].s],href:`#fxi-${m.i}`,sub:FXT[m.k].n+(m.l!=='Other'?', '+m.l:''),y:m.y||0,pop:m.x?10:0,mc:fxC(m),f:{series:FXT[m.k].n,decade:dec(m.y)},s:DA(m.t+' '+m.l+' '+FXT[m.k].n+' funko '+(m.x||''))}));
- out.forEach(it=>{it.a=X0(it.t)});return st.srIdx={items:out,DA};
+ out.forEach(it=>{it.a=X0(it.t);it.nl=/^[^\p{L}\p{N}]*[\p{Script=Latin}\p{N}]/u.test(it.t)?0:1});return st.srIdx={items:out,DA};
 }
 async function viewSearch(){
  const X=await srIndex();const I=await aggIndex();
@@ -4523,7 +4523,7 @@ async function viewSearch(){
  const curSort=()=>st.srSort&&(st.srSort!=='match'||st.q.trim())?st.srSort:(st.q.trim()?'match':'az');
  const draw=()=>{
   const W=words(),q=X.DA(st.q).trim();const L=base();const so=curSort();
-  const by={az:(a,b)=>a.a<b.a?-1:a.a>b.a?1:0,za:(a,b)=>a.a<b.a?1:a.a>b.a?-1:0,new:(a,b)=>(b.y||0)-(a.y||0)||a.t.localeCompare(b.t),old:(a,b)=>((a.y||9999)-(b.y||9999))||a.t.localeCompare(b.t),pop:(a,b)=>(b.pop-a.pop)||a.t.localeCompare(b.t),
+  const by={az:(a,b)=>(a.nl-b.nl)||(a.a<b.a?-1:a.a>b.a?1:0),za:(a,b)=>(a.nl-b.nl)||(a.a<b.a?1:a.a>b.a?-1:0),new:(a,b)=>(b.y||0)-(a.y||0)||a.t.localeCompare(b.t),old:(a,b)=>((a.y||9999)-(b.y||9999))||a.t.localeCompare(b.t),pop:(a,b)=>(b.pop-a.pop)||a.t.localeCompare(b.t),
    match:(a,b)=>((X.DA(b.t).startsWith(q))-(X.DA(a.t).startsWith(q)))||(b.pop-a.pop)||a.t.localeCompare(b.t)};
   L.sort(by[so]);
   const mkW=W.length?W:[];const C=Object.keys(I.catTab).filter(c=>(!st.srMk.size||st.srMk.has(c))&&(!mkW.length||mkW.every(w=>X.DA(I.names[c]).includes(w)))&&(mkW.length||st.srMk.size)&&!LIVE[c]).slice(0,16);
