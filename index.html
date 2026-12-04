@@ -2974,6 +2974,7 @@ h1.clip{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-o
 .mkcard>b,.tiles a>b,.ph .glass b{display:block}
 /* wide desktop: content about 5% narrower */
 @media(min-width:1240px){.w{max-width:1180px}}
+.ppltitle p{color:var(--bone)!important;font-weight:600}
 </style>
 </head>
 <body>
@@ -3426,7 +3427,7 @@ function itemPage(o){
  const sh=(x,R)=>{if(rt)return (.12+w(x)/100*.2);if(x.open||x.p==null)return .05;const span=Math.abs(R[1]-R[0]);const t=span?Math.min(1,Math.abs(x.p-R[0])/span):0;return Math.max(.05,.24-.19*Math.pow(t,.75))};
  const agreeBtn=(x,k)=>{const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
  const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${stars(x)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
- const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(x.t):x.self?'<span class="metag">You</span> '+esc(o.rowT?o.rowT(x):o.title):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
+ const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(x.t):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
  const lv=[];const nE=!rt&&(!L.length||!Rt.length);const N=nE?Math.max(n,1):n;
  const firstP=s=>`<button type="button" class="bkfirst ${s}" data-first="${s}"><small>${s==='a'?'No wants yet':'Nothing for sale yet'}</small><b><i aria-hidden="true">＋</i> ${s==='a'?'Post the first want':'Be the first to sell'}</b></button>`;
  for(let k=0;k<N;k++){const a=L[k],b=Rt[k];
@@ -4572,6 +4573,9 @@ function openZoom(SL,start,onClose){
  paint();el.querySelector('.zx').focus();
 }
 /* a post's own short description: the same text on the board row and on the post page */
+function postNotes(t,want,cond,seed){const R=rng('pn'+seed),c=cond?cond.toLowerCase():'',rad=(st.prof&&st.prof.radius)||50;
+ return want?[`Looking for ${t}${c?', '+c+' or better':''}. I can pick up within ${rad} miles and pay on the spot.`,`Hunting for ${t} for my collection. Clean and working matters more than perfect. Happy to meet somewhere public.`][Math.floor(R()*2)]
+  :[`${t}${c?' in '+c+' condition':''}. Kept in a smoke-free home. Happy to show it working before you pay.`,`Selling my ${t}. ${cond?cond+' condition, ':''}no surprises. Ask for more photos and I will send them.`][Math.floor(R()*2)]}
 function postDesc(t,want,cond,seed){const R=rng('pd'+seed),c=cond?cond.toLowerCase():'',rad=(st.prof&&st.prof.radius)||50;
  const W=[`Paying cash${c?' for '+c+' or better':''}. Can pick up within ${rad} miles.`,`Want a clean copy${c?', '+c:''}. Happy to meet somewhere public.`,`Collector here. ${c?c.charAt(0).toUpperCase()+c.slice(1)+' preferred':'Condition matters'}, photos please.`,`Quick deal, can meet this week${c?'. '+cond+' or better':''}.`,`Buying for my collection${c?'. Looking for '+c:''}. Will pay fair value.`,`Ready to buy today${c?', '+c+' or better':''}. Message me with photos.`];
  const O=[`${cond?cond+'. ':''}Smoke-free home, tested and working.`,`${cond?cond+', ':''}clean and well kept. Can ship or meet.`,`${cond?cond+'. ':''}No surprises, ask for more photos.`,`From my collection${cond?', '+c:''}. Happy to show it before you pay.`,`${cond?cond+'. ':''}Priced to sell, can deliver nearby.`,`Well looked after${cond?', '+c:''}. Pickup or shipping.`];
@@ -4593,8 +4597,9 @@ async function viewPost(key){
  const cond=myPost?myPost.condName:x.cond?x.cond:generalTab||tab==='real-estate'?'':conds[Math.floor(R()*conds.length)];
  const deliver=myPost?myPost.deliver:want?(x.dl?'Open to delivery':['Any','Open to pickup','Open to delivery'][Math.floor(R()*3)]):x.dl?'Can deliver':['Pickup only','Can deliver','Can ship'][Math.floor(R()*3)];
  const priceTxt=x.open?OT(!want):(x.pt&&x.pt!==OPEN_TXT&&x.pt!==OPEN_SELL?x.pt:money(x.price));
- const desc=myPost&&myPost.note?myPost.note:x.note?x.note:generalTab?(want?`Looking for ${x.t.toLowerCase()}. Send me a message with details and when you are free.`:`${x.t}. Message me with any questions and a good time to talk.`)
-  :postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
+ const desc=myPost?(myPost.note||''):x.note?x.note:generalTab?(want?`Looking for ${x.t.toLowerCase()}. Send me a message with details and when you are free.`:`${x.t}. Message me with any questions and a good time to talk.`)
+  :postNotes(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
+ const ltitle=myPost&&myPost.ltitle?myPost.ltitle:x.ltitle?x.ltitle:generalTab?x.t:postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const facts=[['Category',cat?I.names[cat]:T[1]],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
  const saved=st.saved.has(key);
  const tint=GTINT[hash(cat||tab)%GTINT.length];
@@ -4638,7 +4643,8 @@ async function viewPost(key){
    </div>
   </div>
  </div>
-   <section class="ppc ppdesc ppwide"><h3>${want?'What they are looking for':'About this item'}</h3><p>${esc(desc)}</p></section>
+   <section class="ppc ppdesc ppltitle ppwide"><h3>Listing title</h3><p>${esc(ltitle)}</p></section>
+   ${desc?`<section class="ppc ppdesc ppwide"><h3>${me?(want?'Your note to sellers':'Your description'):want?'What they are looking for':'About this item'}</h3><p>${esc(desc)}</p></section>`:''}
    ${whoCard}
  ${mkt}
  ${sim.length?`<section class="ppsim"><h3>More like this nearby</h3><div class="simgrid">${sim.map(simRow).join('')}</div></section>`:''}
