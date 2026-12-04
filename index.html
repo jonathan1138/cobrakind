@@ -2975,6 +2975,8 @@ h1.clip{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-o
 /* wide desktop: content about 5% narrower */
 @media(min-width:1240px){.w{max-width:1180px}}
 .ppltitle p{color:var(--bone)!important;font-weight:600}
+.pin.pbadf{border-color:var(--dislike)!important;box-shadow:0 0 0 1px var(--dislike)!important}
+.pbad{margin:6px 0 0;color:var(--dislike);font-size:13px;font-weight:600}
 </style>
 </head>
 <body>
@@ -4477,7 +4479,8 @@ async function openPost(ctx){
   box.querySelectorAll('.pfile').forEach(pf=>pf.onchange=()=>{[...pf.files].slice(0,5-f.photos.length).forEach(fl=>f.photos.push(URL.createObjectURL(fl)));keep()});
   box.querySelectorAll('[data-rmph]').forEach(b=>b.onclick=()=>{f.photos.splice(+b.dataset.rmph,1);keep()});
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
-  const go=box.querySelector('[data-go]');go.onclick=()=>{if(go.disabled)return;{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
+  const go=box.querySelector('[data-go]');go.onclick=()=>{if(go.disabled)return;
+   {const al=ctx.title||'';const chk=[['[data-f="ptitle"]',f.ptitle],['[data-f="title"]',ctx.item?'':f.title],['[data-f="note"]',f.note]];let hit=false;chk.forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
    {const M=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
     if(M&&!f.open){const bid=f.side==='bid';const other=(bid?M.offers:M.wants).find(o=>!o.self&&!o.open);
      if(other&&(bid?p>=other.p:p<=other.p)){const price=Number(money(other.p).replace(/[^\d]/g,''))||Math.round(other.p);
@@ -4516,6 +4519,7 @@ async function openRate(ctx){
   box.querySelector('#rown').onchange=e=>{f.own=e.target.checked};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('[data-go]').onclick=()=>{const tt=box.querySelector('[data-f="title"]');
+   {const al=ctx.title||'';let hit=false;[['[data-f="title"]',tt&&tt.value],['[data-f="text"]',f.text]].forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}
    const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
    if(E){const ix=st.rates.findIndex(r=>r.id===E.id);if(ix>=0)st.rates[ix]=NR;else st.rates.unshift(NR)}else st.rates.unshift(NR);
    savePosts();box.hidden=true;toast(E?'Changes saved':f.side==='like'?'Like posted':'Dislike posted');const y=scrollY;route().then(()=>scrollTo(0,y))};
@@ -4580,6 +4584,26 @@ function postDesc(t,want,cond,seed){const R=rng('pd'+seed),c=cond?cond.toLowerCa
  const W=[`Paying cash${c?' for '+c+' or better':''}. Can pick up within ${rad} miles.`,`Want a clean copy${c?', '+c:''}. Happy to meet somewhere public.`,`Collector here. ${c?c.charAt(0).toUpperCase()+c.slice(1)+' preferred':'Condition matters'}, photos please.`,`Quick deal, can meet this week${c?'. '+cond+' or better':''}.`,`Buying for my collection${c?'. Looking for '+c:''}. Will pay fair value.`,`Ready to buy today${c?', '+c+' or better':''}. Message me with photos.`];
  const O=[`${cond?cond+'. ':''}Smoke-free home, tested and working.`,`${cond?cond+', ':''}clean and well kept. Can ship or meet.`,`${cond?cond+'. ':''}No surprises, ask for more photos.`,`From my collection${cond?', '+c:''}. Happy to show it before you pay.`,`${cond?cond+'. ':''}Priced to sell, can deliver nearby.`,`Well looked after${cond?', '+c:''}. Pickup or shipping.`];
  const L=want?W:O;return L[Math.floor(R()*L.length)]}
+/* bad-language check for public text (listing titles, notes, reviews).
+   Strong words match inside other words (so "dumbf..." is caught), milder ones only as whole words (so Assassin, Cockpit, Dickens and Scunthorpe are fine).
+   Words that are part of the item's own catalog title are allowed. */
+const BADX=['fuck','phuck','motherfuck','nigger','nigga','faggot','shit','bullshit','whore','slut','cocksucker','dickhead','asshole','dumbass','jackass','bitch','wanker','twat'],BADOK=['snigger','shiitake'];
+const BADW=['ass','arse','dick','cock','fag','tits','titty','titties','piss','pissed','prick','bastard','dildo','porn','rape','rapist','cum','jizz','skank','douche','cunt','pussy','retard','retarded','spic','chink','kike','wetback'];
+function badWords(text,allow){if(!text)return [];
+ const norm=t=>String(t).normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[0@4]/g,m=>({0:'o','@':'a',4:'a'})[m]).replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[5$]/g,'s').replace(/7/g,'t');
+ const ok=new Set(String(allow||'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+ const toks=norm(text).split(/[^a-z]+/).filter(Boolean).filter(w=>!ok.has(w));
+ const squash=w=>w.replace(/(.)\1+/g,'$1');const out=new Set();
+ const joined=norm(text).replace(/[^a-z]/g,'');
+ toks.forEach(w=>{const v=[w,squash(w)];
+  if(v.some(x=>BADW.includes(x)||BADW.includes(x.replace(/s$/,''))))out.add(w);
+  else if(!BADOK.includes(w)&&v.some(x=>BADX.some(b=>x.includes(b))))out.add(w)});
+ if(!out.size){const sp=norm(text).replace(/[^a-z ]/g,' ');if(/\b(?:[a-z] ){3,}[a-z]\b/.test(sp)){const j=sp.replace(/\b([a-z]) (?=[a-z]\b)/g,'$1');j.split(/\s+/).forEach(w=>{if(BADX.some(b=>w.includes(b)))out.add(w)})}}
+ (String(text).match(/\b(?:f[\*#\.]+c?k\w*|f[uv][\*#\.]+k\w*|sh[\*#\.]+t\w*|b[\*#\.]+tch\w*|c[\*#\.]+nt\w*)/gi)||[]).forEach(w=>out.add(w));
+ return [...out]}
+const maskBad=w=>w[0]+'*'.repeat(Math.max(2,w.length-1));
+function flagBad(box,sel,words){const el=box.querySelector(sel);if(!el)return;el.classList.add('pbadf');let m=el.parentElement.querySelector('.pbad');if(!m){m=document.createElement('p');m.className='pbad';m.setAttribute('role','alert');el.insertAdjacentElement('afterend',m)}
+ m.textContent=`Please keep it clean. Remove ${words.map(maskBad).join(', ')} to post.`;el.focus();el.addEventListener('input',()=>{el.classList.remove('pbadf');m.remove()},{once:true})}
 async function viewPost(key){
  let x=POSTREG[key];
  if(!x&&st.savedPosts[key])x=st.savedPosts[key];
