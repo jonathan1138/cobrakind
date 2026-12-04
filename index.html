@@ -3079,6 +3079,36 @@ html body .lvls.two{display:grid;grid-template-columns:1fr 1fr;column-gap:0;max-
 .lvls.two .lvcol:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
 html body .lvls.two .lvl{grid-template-columns:minmax(0,1fr)!important}
 html body .w:not(.rt) .lvl>div:has(>.bkfirst){background:transparent!important;box-shadow:none!important;padding:0!important}
+/* L2 cards v2: square corners, two lines (title across the top; price on the line below, toward the centre), board behind in deep ink */
+html body .w:not(.rt) .book{--board:#0F1A19;background:var(--board)!important;--rowh:74px}
+html body .w:not(.rt) .lvls.two .lvcol{border-radius:0!important}
+html body .w:not(.rt) .lvls.two{column-gap:10px}
+@media(max-width:760px){html body .w:not(.rt) .lvls.two{column-gap:6px}}
+html body .w:not(.rt) .lvl>.l,html body .w:not(.rt) .lvl>.r,html body .w:not(.rt) .lvl:first-of-type>.l,html body .w:not(.rt) .lvl:first-of-type>.r,html body .w:not(.rt) .lvl:last-of-type>.l,html body .w:not(.rt) .lvl:last-of-type>.r,html body .w:not(.rt) .lvl:only-of-type>.l,html body .w:not(.rt) .lvl:only-of-type>.r{border-radius:0!important}
+html body .w:not(.rt) .lvl>.l:not(:has(>.bkfirst)),html body .w:not(.rt) .lvl>.r:not(:has(>.bkfirst)){display:grid!important;align-items:center;column-gap:12px;row-gap:3px;padding:12px 14px!important;min-height:var(--rowh)}
+html body .w:not(.rt) .lvl>.l:not(:has(>.bkfirst)){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av title title" "av meta px"}
+html body .w:not(.rt) .lvl>.r:not(:has(>.bkfirst)){grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"title title th" "px meta th"}
+html body .w:not(.rt) .lvl>div .who,html body .w:not(.rt) .lvl>div .tx{display:contents!important}
+html body .w:not(.rt) .lvl>div .fill{display:none!important}
+html body .w:not(.rt) .lvl>div .av{grid-area:av;align-self:center}
+html body .w:not(.rt) .lvl>div .thumb,html body .w:not(.rt) .lvl>div .thumbimg{grid-area:th;align-self:center}
+html body .w:not(.rt) .lvl>div .txt{grid-area:title;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;line-height:1.3}
+html body .w:not(.rt) .lvl>.r .txt{text-align:right}
+html body .w:not(.rt) .lvl>div .tx>small{grid-area:meta;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+html body .w:not(.rt) .lvl>.r .tx>small{text-align:right}
+html body .w:not(.rt) .lvl>div .px{grid-area:px;line-height:1.1}
+html body .w:not(.rt) .lvl>.l .px{justify-self:end;text-align:right}
+html body .w:not(.rt) .lvl>.r .px{justify-self:start;text-align:left}
+@media(max-width:760px){
+ html body .w:not(.rt) .book{--rowh:58px}
+ html body .w:not(.rt) .lvl>.l:not(:has(>.bkfirst)),html body .w:not(.rt) .lvl>.r:not(:has(>.bkfirst)){padding:8px 9px!important;column-gap:7px;row-gap:2px}
+ html body .w:not(.rt) .lvl>.l:not(:has(>.bkfirst)){grid-template-areas:"title title title" "av meta px"}
+ html body .w:not(.rt) .lvl>.r:not(:has(>.bkfirst)){grid-template-areas:"title title title" "px meta meta"}
+ html body .w:not(.rt) .lvl>div .txt{font-size:12.5px}
+ html body .w:not(.rt) .lvl>.r .txt{text-align:left}
+ html body .w:not(.rt) .lvl>.r .tx>small{text-align:right}
+}
+html body .w:not(.rt) .book .bkfirst{background:transparent!important}
 </style>
 </head>
 <body>
@@ -3554,7 +3584,7 @@ const la=[],lb=[];
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh"><div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
- <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread<=0?'Match':money(spread)}</b></div>
+ <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread==null?'–':spread<=0?'Match':money(spread)}</b></div>
  <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div></div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
  <div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
