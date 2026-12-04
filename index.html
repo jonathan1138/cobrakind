@@ -3308,6 +3308,8 @@ html body #band .bframe .split::before{content:'';position:absolute;left:-8px;ri
 html body #band .bframe .split::after{top:var(--rl,-7px)!important;bottom:6px!important;background:rgba(255,255,255,.14)!important}
 @media(max-width:760px){html body #band .bframe .split::before{left:-5px;right:-5px}}
 html body #band .bframe .split{--rl:-2px}
+/* Listings / Reviews: below the rule the board takes the selected-pill tint (white 10% over the board colour) */
+html body #band .bframe,html body #band .bframe.rated{background:linear-gradient(180deg,var(--hubboard,var(--board)) 0,var(--hubboard,var(--board)) var(--cut,56px),color-mix(in srgb,#fff 10%,var(--hubboard,var(--board))) var(--cut,56px))!important}
 </style>
 </head>
 <body>
@@ -6453,7 +6455,8 @@ $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srT
 window.addEventListener('hashchange',route);
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
-function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
+function syncBandCut(){document.querySelectorAll('#band .bframe').forEach(f=>{const sp=f.querySelector('.split');if(!sp)return;const c=Math.round(sp.getBoundingClientRect().top-f.getBoundingClientRect().top-2);if(c>0&&f.style.getPropertyValue('--cut')!==c+'px')f.style.setProperty('--cut',c+'px')})}
+function syncBandH(){try{syncBandCut()}catch(e){}const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
 new MutationObserver(()=>requestAnimationFrame(syncBandH)).observe(app,{childList:true,subtree:true});addEventListener('resize',()=>{document.documentElement.style.removeProperty('--bandh');requestAnimationFrame(syncBandH)});
 function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));return}
  const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
