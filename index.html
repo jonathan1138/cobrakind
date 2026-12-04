@@ -4420,8 +4420,8 @@ async function openPost(ctx){
   if(ctx.item&&!f.ptEdited)f.ptitle=autoTitle();if(!DLS(f.side==='bid').includes(f.deliver))f.deliver='Any';
   const bid=f.side==='bid',p=Number(f.price)||0,M=emptyM(ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M,ctx.item?location.hash:'#none'),R0=v=>Number(money(v).replace(/[^\d]/g,''))||Math.round(v);const TW=M&&M.wants[0]?M.wants[0].p:null,LA=M&&M.offers[0]?M.offers[0].p:null;const stp=M&&(LA!=null?LA:M.fair)<200?1:10;
   let status='';
-  if(M&&p){if(bid){const k=M.wants.filter(x=>x.p>p).length;status=LA!=null&&p>=LA?`<b class="ok">This meets the lowest ask of ${money(LA)}. You would be matched with the seller right away.</b>`:`${M.wants.length?`Your bid would be number ${k+1} of ${M.wants.length+1} wants.`:'You would be the first want here.'} ${LA!=null?`The lowest ask is ${money(LA)}.`:'Nobody is selling yet, so sellers will see your price first.'}`}
-   else{const k=M.offers.filter(x=>x.p<p).length;status=TW!=null&&p<=TW?`<b class="ok">This meets the top want of ${money(TW)}. You would be matched with the buyer right away.</b>`:`${M.offers.length?`Your ask would be number ${k+1} of ${M.offers.length+1}, lowest first.`:'You would be the first one selling here.'} ${TW!=null?`The top want is ${money(TW)}.`:'Nobody has posted a want yet, so buyers will see your listing first.'}`}}
+  if(M&&p){if(bid){if(TW==null||p>TW)status='<b class="ok">You will be the best bid on the board.</b>'}
+   else{if(LA==null||p<LA)status='<b class="ok">You will be the lowest ask on the board.</b>'}}
   const catHits=!ctx.item&&f.catQ?Object.keys(I.catTab).filter(c=>f.catQ.toLowerCase().split(/\s+/).every(w=>I.names[c].toLowerCase().includes(w))).slice(0,12):[];
   const yearOK=!carMode||(ctx.years?!!f.year&&(!f.ptEdited||f.ptitle.includes(String(f.year))):YRX.test(f.title));
   const milesOK=!carMode||f.side!=='sell'||Number(f.miles)>0;
