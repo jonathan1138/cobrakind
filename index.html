@@ -3009,6 +3009,17 @@ html body .gpanel.fold .cats{display:none!important}
 .gpanel.glive .gname{justify-content:flex-start;align-items:center;gap:8px}.gpanel.glive .gname small{margin-left:auto}
 .gpanel.glive .gld{width:7px;height:7px;border-radius:50%;background:var(--kind);box-shadow:0 0 0 3px color-mix(in srgb,var(--kind) 22%,transparent);flex:none}
 @media(min-width:1000px){html body .ptabs a{padding:12px 9px 13px;font-size:16px;gap:5px}}
+/* desktop market heroes: the Browse/Search bar gets its own full-width row so its chips never clip; art sits beside the title */
+@media(min-width:761px){
+.hero:has(>div>.brbar.brtop){grid-template-rows:auto auto auto minmax(0,1fr);row-gap:0;align-items:start}
+.hero>div:has(>.brbar.brtop){display:contents}
+.hero>div:has(>.brbar.brtop)>*{grid-column:1}
+html body .hero .brbar.brtop{grid-row:1;grid-column:1/-1;width:fit-content;max-width:100%;margin:2px 0 14px}
+.hero>div:has(>.brbar.brtop)>h1{grid-row:2;margin-top:clamp(4px,2vw,28px)}
+.hero>div:has(>.brbar.brtop)>.lede{grid-row:3}
+.hero:has(>div>.brbar.brtop)>.heroart{grid-column:2;grid-row:2/5;align-self:start}
+.brbar .brquick b,.brbar .brquick small{white-space:nowrap}
+}
 </style>
 </head>
 <body>
