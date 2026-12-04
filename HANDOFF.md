@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796357930-ab53`
+  - Latest version: `1796358555-e87c`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -72,7 +72,8 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Listing titles (Dec 3):** every post has a short listing title and longer notes. Board rows on item pages show the listing title, not the item's name: your own posts show "You" plus the title you typed (`ltitle` in `st.posts`); sample posts get one from `postDesc()`, seeded by member, title, side and price, so the row and the post always match. Post pages show a "Listing title" card above the notes ("What they are looking for" / "About this item", or "Your note to sellers" / "Your description" on your own posts). Sample notes come from `postNotes()`. Your own post shows no notes card if you left notes empty. Boards on market main pages, the hub and the aggregator still show item titles.
 - **Post ticket price note (Dec 3):** the line under the price (`#pstat`) only says "You will be the best bid on the board." (a want priced above the top want, or no wants yet) or "You will be the lowest ask on the board." (a sell priced below the lowest ask, or nothing for sale yet). Otherwise it stays empty (it keeps its height, so nothing moves). The old "This meets the lowest ask... matched right away" and "Your bid would be number N" lines are gone.
 - **Bad language filter (Dec 3):** posting a want or sell (listing title, notes, and the "what are you selling" title for uncatalogued items) and posting a like/dislike review are blocked when the text has offensive words. The field gets a red outline and a note with the word masked ("Remove s*** to post"); it clears when you type. `badWords(text, allow)`: strong words (`BADX`) are caught inside other words, milder ones (`BADW`) only as whole words, so Assassin, cockpit, Scunthorpe, spicy, flame retardant and car "tranny" are fine. Also catches number swaps (sh1t), repeated letters (fuuuck), spaced letters (F U C K) and starred spellings (f*ck). Words in the item's own catalog title are allowed (Dick Tracy, Jackass). Not yet on chat messages, member market names or catalog additions; in Stage 2 the same check should also run on the server.
-- **Front page groups (Dec 3):** every group panel on the front page (all tabs) folds and unfolds from its header (chevron). Groups start folded; the Live now panel starts open. An **Expand all / Collapse all** button sits next to Start a market (it says Collapse all when any group is open). Choices are remembered in localStorage `ck-hubfold2` (a map of key to folded, keys like `items:Toys`, `items:live`). Collectibles (Items tab) starts with a full-width **Live now** panel listing every open market in A to Z order (member-made markets included). Inside each group, open markets are listed first in the same order. Open markets are marked only by the green dot and brighter text, never a green border (front page and search page).
+- **Front page groups (Dec 3):** group panels are plain and always open (a fold feature was tried and reverted). Collectibles starts with a full-width **Live now** panel listing every open market in A to Z order (member-made markets included). Inside each group, open markets are listed first. Open markets are marked only by the green dot and brighter text, never a green border (front page and search page).
+- **Front page tabs (Dec 3):** Aggregator, Collectibles, Electronics, Vehicles, Real estate, Jobs, Services, Community, Everyday goods (last). The Collectibles tab keeps the internal key `items` (routes `#m-items`, saved prefs). Electronics (key `electronics`) shows the `electronics-and-tech` domain in markets.json: Phones and computers (cell-phones, computers-and-parts), TV, audio and gadgets (electronics), and Cameras and vintage tech (moved out of Collectibles). Everyday goods (key `everyday`) shows the `everyday-goods` domain; its first group is now Home and furniture. Each tab has its own TAB_TITLES, TAB_LEDE, TAB_ICON and sample ROWS. On desktop the tab labels are 16px so all nine fit in one row at 1240px and wider; narrower windows scroll them.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
 
@@ -156,7 +157,7 @@ Video games are two markets now:
 ```
 ck-profile ck-interests ck-tabs ck-agg ck-watch ck-wlclosed ck-wlsort ck-wlgorder ck-saved ck-savedposts
 ck-posts ck-rates ck-deals ck-threads ck-follows ck-colls ck-collposts ck-colllikes ck-cplikes ck-lastpost
-ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip ck-hubfold2
+ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ```
 
 ## How to run and test

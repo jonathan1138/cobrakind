@@ -3006,6 +3006,9 @@ html body .gpanel.fold .cats{display:none!important}
 .hubacts{display:flex;align-items:center;gap:8px;flex:none}
 .hubfoldall{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mist);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .hubfoldall:hover{color:var(--bone);background:rgba(255,255,255,.08)}
+.gpanel.glive .gname{justify-content:flex-start;align-items:center;gap:8px}.gpanel.glive .gname small{margin-left:auto}
+.gpanel.glive .gld{width:7px;height:7px;border-radius:50%;background:var(--kind);box-shadow:0 0 0 3px color-mix(in srgb,var(--kind) 22%,transparent);flex:none}
+@media(min-width:1000px){html body .ptabs a{padding:12px 9px 13px;font-size:16px;gap:5px}}
 </style>
 </head>
 <body>
@@ -3370,7 +3373,7 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const lane=[...PL].sort((a,b)=>a.year-b.year||b.games-a.games).map(p=>{const c=Math.max(1,p.year-Y0+1);
   return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
  const yrs=[];for(let y=Y0;y<Y0+TC;y++)yrs.push(`<span>${(y-Y0)%yev===0&&y<=2026?y:''}</span>`);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b3':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?'':`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}<a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a></div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b3':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?'':`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}<a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a></div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle.</p></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -3605,7 +3608,7 @@ async function viewPinball(){
  let L=PB;if(f.q){const q=f.q.toLowerCase();L=L.filter(m=>m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||(m.ab||'').toLowerCase()===q||(m.th||'').toLowerCase().includes(q))}
  if(f.era!=='all')L=L.filter(m=>m.era===f.era);if(f.mk!=='all')L=L.filter(m=>m.mf===f.mk);if(f.pl!=='all')L=L.filter(m=>f.pl==='4'?m.pl>=4:String(m.pl)===f.pl);
  L=[...L];if(f.sort==='az'){const k=t=>t.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();L.sort((a,b)=>k(a.t).localeCompare(k(b.t)))}else if(f.sort==='new')L.sort((a,b)=>(b.y||0)-(a.y||0));else if(f.sort==='old')L.sort((a,b)=>(a.y||9999)-(b.y||9999));else if(f.sort==='prod')L.sort((a,b)=>(b.pr||0)-(a.pr||0));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
  <p class="lede">${fmt(tot)} machines from ${fmt(meta.makers.length)} makers, from parlor bagatelles to this year's Sterns. Big, heavy and local, so the market shows how far away each one is.</p></div><div class="heroart">${pinSvg()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -3703,7 +3706,7 @@ async function viewFunko(){
  const F=await load('data/funko.json');const S={};F.forEach(m=>S[m.l]=(S[m.l]||0)+1);const ser=Object.entries(S).sort((a,b)=>b[1]-a[1]);
  const grails=['Freddy Funko (Boba Fett) (Green Hair)','Clockwork Orange (Glow in the Dark)','Ned Stark (Headless)','Spider-Man (Metallic)','Freddy Funko (Clone Trooper) (Blue Hair)','Shadow Trooper','Boba Fett (Gold Chrome)'].map(t=>F.find(m=>m.t===t)).filter(Boolean);
  const ex=F.filter(m=>/SDCC|Galactic Convention|NYCC/.test(m.x||'')).slice(0,8);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / Funko Pop</p></div>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Funko Pop</p></div>
  <div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#funko" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#funko-all" style="--mc:#7CC3BE"><b>All Pops</b><small>Search ${fmt(F.length)}</small></a><a href="#fseries" style="--mc:#C9A64C"><b>By line</b><small>${fmt(ser.length)} lines</small></a><a href="#funko-ex" style="--mc:#E07F5A"><b>Exclusives</b><small>Cons and stores</small></a></div></div></div><h1>Funko Pop, every line.</h1><p class="lede">${fmt(F.length)} Pops across ${ser.length} lines, from Marvel and Disney to Star Wars and the con exclusives. Each Pop has its own market, with box condition as the filter.</p>
  </div><div class="heroart fkhero">${fkObj(grails[0]||F[0],true)}</div></div>
  ${bandToggle()}<div id="band"></div>
@@ -4009,7 +4012,7 @@ async function viewFx(k){
  const Ls=Object.entries(F.reduce((o,m)=>(o[m.l]=(o[m.l]||0)+1,o),{})).sort((a,b)=>a[0]==='Other'?1:b[0]==='Other'?-1:b[1]-a[1]);
  const hero=[...F].sort((a,b)=>fxFair(b)-fxFair(a))[0]||F[0];
  const others=FXK.filter(x=>x!==k).map(x=>`<a href="#fx-${x}">${esc(FXT[x].n)}</a>`).join('');
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Items</a> / <a href="#funko">Funko</a> / ${esc(T.n)}</p></div>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / <a href="#funko">Funko</a> / ${esc(T.n)}</p></div>
  <div class="w hero" style="padding-top:14px"><div><h1>${esc(T.n)}</h1><p class="lede">${esc(T.lede)} ${fmt(F.length)} in the catalog, each with its own market.</p></div><div class="heroart fkhero">${fxObj(hero,true)}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -4051,17 +4054,17 @@ async function openFxFinder(k,side,then,opts){
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:T.s});else openPost({side:side==='want'?'bid':'sell',cat:T.s})};
 }
 /* ---------- markets: chooser, market pages, jobs, filters, tab settings ---------- */
-const TABS=[['items','Items',['collectibles','everyday-goods']],['vehicles','Vehicles',['vehicles-and-boats']],['real-estate','Real estate',['real-estate','rentals']],
- ['jobs','Jobs',[]],['services','Services',['local-services']],['community','Community',[]]];
-const TAB_TITLES={items:['Wanted near you','For sale near you'],vehicles:['Wanted near you','For sale near you'],'real-estate':['Looking for a place','Available now'],
+const TABS=[['items','Collectibles',['collectibles']],['electronics','Electronics',['electronics-and-tech']],['vehicles','Vehicles',['vehicles-and-boats']],['real-estate','Real estate',['real-estate','rentals']],
+ ['jobs','Jobs',[]],['services','Services',['local-services']],['community','Community',[]],['everyday','Everyday goods',['everyday-goods']]];
+const TAB_TITLES={items:['Wanted near you','For sale near you'],electronics:['Wanted near you','For sale near you'],everyday:['Wanted near you','For sale near you'],vehicles:['Wanted near you','For sale near you'],'real-estate':['Looking for a place','Available now'],
  jobs:['Looking for work','Hiring'],services:['Looking for a pro','Pros available'],community:['Looking for','Offering']};
-const TAB_LEDE={items:'Collectibles and everyday things, from a SNES cartridge to a pinball machine to a desk chair.',
+const TAB_LEDE={items:'Collectibles, from a SNES cartridge to a pinball machine to a Funko Pop.',electronics:'Phones, computers, TVs, cameras and vintage tech.',everyday:'Everyday things for the home, yard and family, from a desk chair to a lawn mower.',
  vehicles:'Cars, trucks, bikes, boats, RVs and the parts that fit them.',
  'real-estate':'Renters and buyers post what they need. Owners and agents post what they have.',
  jobs:'People looking for work on one side, people hiring on the other, with the pay up front.',
  services:'People post the job they need done and their budget. Local pros post their price for your ZIP code.',
  community:'Leagues, swap meets, rides, volunteers, lost and found and free stuff. Most posts are free.'};
-const TAB_ICON={items:'<path d="M4 8 L12 4 L20 8 V16 L12 20 L4 16 Z M4 8 L12 12 L20 8 M12 12 V20"/>',
+const TAB_ICON={items:'<path d="M4 8 L12 4 L20 8 V16 L12 20 L4 16 Z M4 8 L12 12 L20 8 M12 12 V20"/>',electronics:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21 H16 M12 17 V21"/>',everyday:'<path d="M4 10 L12 4 L20 10 V20 H4 Z M9 20 V14 H15 V20"/>',
  vehicles:'<path d="M3 15 V11 L6 6 H18 L21 11 V15 Z M3 11 H21"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',
  'real-estate':'<path d="M3 11 L12 4 L21 11 M5 10 V20 H19 V10 M10 20 V14 H14 V20"/>',
  jobs:'<path d="M3 8 H21 V19 H3 Z M8 8 V5 H16 V8 M3 13 H21"/>',
@@ -4069,9 +4072,16 @@ const TAB_ICON={items:'<path d="M4 8 L12 4 L20 8 V16 L12 20 L4 16 Z M4 8 L12 12 
  community:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 19 C2 15 5 13 8 13 C11 13 14 15 14 19 M14 13 C17 13 22 14 22 19"/>'};
 const TAB_TINT={items:'#C9A23A','vehicles':'#6FA5AD','real-estate':'#6FA78A',jobs:'#9B7FB5',services:'#B98A5E',community:'#6F93B8'};
 const ROWS={
+ electronics:[['iPhone 15 Pro, 256 GB','iPhone 15 Pro, 256 GB, unlocked','Cell phones','cell-phones',600,680,''],['MacBook Air M2, 16 GB','MacBook Air M2, 16 GB, 512 GB','Computers','computers-and-parts',750,860,''],
+  ['Samsung 65 inch OLED TV','Samsung S90C 65 inch OLED','TVs','electronics',900,1050,''],['AirPods Pro, 2nd gen','AirPods Pro 2, sealed','Audio','electronics',150,185,''],
+  ['Sony A7 III body','Sony A7 III, low shutter count','Cameras','cameras-and-lenses',950,1150,''],['Canon AE-1 Program','Canon AE-1 Program with 50mm f/1.8','Film cameras','cameras-and-lenses',180,240,''],
+  ['Commodore 64, working','Commodore 64 with 1541 drive','Retro computers','retro-computers',160,220,''],['RTX 4080 graphics card','NVIDIA RTX 4080 Founders Edition','Computer parts','computers-and-parts',800,920,'']],
+ everyday:[['Herman Miller Aeron chair','Herman Miller Aeron, size B','Furniture','furniture-and-home-goods',450,550,''],['KitchenAid stand mixer','KitchenAid Artisan 5 qt','Appliances','appliances',180,230,''],
+  ['DeWalt 20V drill set','DeWalt 20V drill and impact kit','Tools','tools-and-equipment',120,160,''],['Weber gas grill','Weber Spirit II E-310','Outdoor','sporting-and-outdoor-gear',250,320,''],
+  ['Double stroller','UPPAbaby Vista V2 with rumble seat','Baby and kids','baby-and-kids-gear',350,450,''],['Patio set, 4 chairs','Patio set, table and 4 chairs','Furniture','furniture-and-home-goods',200,280,''],
+  ['Dyson cordless vacuum','Dyson V15 Detect','Appliances','appliances',300,380,''],['Concert tickets, pair','Two floor tickets, Saturday show','Tickets','event-tickets',120,180,'']],
  items:[['Rolex Submariner','Rolex Submariner 16610','Watches','watches',9500,11200,''],['Air Jordan 1 Chicago, size 10','Air Jordan 1 Chicago, size 10','Sneakers','sneakers',1400,1650,''],
   ['LEGO Millennium Falcon 10179, sealed','LEGO Millennium Falcon 10179, sealed','LEGO','lego-sets-and-minifigures',4200,4900,''],['Charizard, Base Set, PSA 9','Charizard, Base Set, PSA 9','Pokemon cards','pokemon-tcg',4000,4800,''],
-  ['Herman Miller Aeron chair','Herman Miller Aeron, size B','Furniture','furniture-and-home-goods',450,550,''],['iPhone 15 Pro, 256 GB','iPhone 15 Pro, 256 GB, unlocked','Cell phones','cell-phones',600,680,''],
   ['Gibson Les Paul Standard','Gibson Les Paul Standard, 2019','Musical instruments','musical-instruments',1900,2300,''],['Led Zeppelin IV, first press','Led Zeppelin IV, first press','Vinyl records','vinyl-records',150,220,'']],
  vehicles:[['Toyota Tacoma, 2016 to 2020','Toyota Tacoma TRD, 2018','Trucks','cars-and-trucks',28000,29900,''],['Ford F-150, 2018 to 2021','Ford F-150 XLT, 2019','Trucks','cars-and-trucks',30000,32500,''],
   ['Honda Civic, under 60k miles','Honda Civic EX, 2019, 48k mi','Cars','cars-and-trucks',17000,18900,''],['1967 Mustang fastback','1967 Mustang fastback, restored','Classic cars','classic-and-collector-cars',75000,89000,''],
@@ -4160,25 +4170,19 @@ async function hubHead(tab,side){
 }
 async function viewHub(tab){
  if(!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
- if(!st.hubFoldM){try{st.hubFoldM=JSON.parse(localStorage.getItem('ck-hubfold2')||'{}')||{}}catch(e){st.hubFoldM={}}}
- const isFold=k=>k in st.hubFoldM?!!st.hubFoldM[k]:!/:live$/.test(k),saveFold=()=>{try{localStorage.setItem('ck-hubfold2',JSON.stringify(st.hubFoldM))}catch(e){}};
  const doms=await tabDoms(tab);let gi=0;
  const head=await hubHead(tab);
  app.innerHTML=`${head}
- <div class="w"><div class="hubkey"><p class="small"><span class="ld" aria-hidden="true"></span>Open now. Other categories open a preview of what that market will track.</p><div class="hubacts"><button type="button" class="hubfoldall" data-foldall>Expand all</button><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>
+ <div class="w"><div class="hubkey"><p class="small"><span class="ld" aria-hidden="true"></span>Open now. Other categories open a preview of what that market will track.</p><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div>
  ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
   const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
-  const panel=(key,name,list,cls,tint)=>{const f=isFold(key);return `<div class="gpanel${cls||''}${f?' fold':''}" style="--gt:${tint}"><h3 class="gname"><button type="button" class="gfold" data-fold="${esc(key)}" aria-expanded="${!f}">${esc(name)}<span class="gfr"><small>${list.length} market${list.length>1?'s':''}</small><svg class="gchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></span></button></h3>
- <div class="cats">${list.map(catA).join('')}</div></div>`};
+  const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname">${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}<small>${list.length} market${list.length>1?'s':''}</small></h3>
+ <div class="cats">${list.map(catA).join('')}</div></div>`;
   const PRI=['video-games','modern-video-games','pinball-machines'],pri=c=>{const k=PRI.indexOf(c.s);return k<0?99:k};const isCm=c=>c.cm||/^c-/.test(LIVE[c.s]||'')?1:0;
   const live=tab==='items'&&di===0?d.g.flatMap(g=>g.c).filter(c=>LIVE[c.s]).sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'})):[];
   return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
  <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
  </div>`;
- const fa=app.querySelector('[data-foldall]'),setFold=(b,f)=>{const pn=b.closest('.gpanel');pn.classList.toggle('fold',f);b.setAttribute('aria-expanded',!f);st.hubFoldM[b.dataset.fold]=f};
- const updAll=()=>{const anyOpen=[...app.querySelectorAll('.gpanel:not(.glive)')].some(pn=>!pn.classList.contains('fold'));fa.textContent=anyOpen?'Collapse all':'Expand all';fa.dataset.mode=anyOpen?'collapse':'expand'};
- app.querySelectorAll('[data-fold]').forEach(b=>b.onclick=()=>{setFold(b,!b.closest('.gpanel').classList.contains('fold'));saveFold();updAll()});
- fa.onclick=()=>{const f=fa.dataset.mode==='collapse';app.querySelectorAll('[data-fold]').forEach(b=>setFold(b,f));saveFold();updAll()};updAll();
  const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb&&(on.offsetLeft+on.offsetWidth>tb.clientWidth))tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.clientWidth)/2;
 }
 function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec"><h3>${esc(d.n)}</h3><div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
