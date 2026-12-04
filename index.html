@@ -3302,6 +3302,12 @@ html body .ptag.lk{color:var(--like)!important}html body .ptag.dk{color:var(--di
 /* market home boards (Markets / Listings / Reviews) use the same board colour as the market page */
 html body #band .bframe,html body #band .hotb,html body #band .bframe.rated{background:var(--hubboard,var(--board))!important}
 html body #band .half .list>*:not(.bempty),html body #band .hrow,html body #band .tickw,html body #band .hlist>*,html body #band .split.rated .half .list>a.tick{background-color:transparent!important}
+/* Listings / Reviews: a full-width rule under the column headers; the middle divider starts at that rule */
+html body #band .bframe .split{overflow:visible!important;position:relative}
+html body #band .bframe .split::before{content:'';position:absolute;left:-8px;right:-8px;top:var(--hdh,60px);height:1px;background:rgba(255,255,255,.14);pointer-events:none}
+html body #band .bframe .split::after{top:var(--hdh,60px)!important;bottom:6px!important;background:rgba(255,255,255,.14)!important}
+html body #band .bframe .split .half h3{margin-bottom:11px!important}
+@media(max-width:760px){html body #band .bframe .split::before{left:-5px;right:-5px}}
 </style>
 </head>
 <body>
@@ -6447,7 +6453,8 @@ $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srT
 window.addEventListener('hashchange',route);
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
-function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
+function syncBandHd(){document.querySelectorAll('#band .bframe').forEach(f=>{const sp=f.querySelector('.split'),h=sp&&sp.querySelector('.half h3');if(!h)return;const t=Math.round(h.getBoundingClientRect().bottom-sp.getBoundingClientRect().top+5);if(t>0&&f.style.getPropertyValue('--hdh')!==t+'px')f.style.setProperty('--hdh',t+'px')})}
+function syncBandH(){try{syncBandHd()}catch(e){}const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
 new MutationObserver(()=>requestAnimationFrame(syncBandH)).observe(app,{childList:true,subtree:true});addEventListener('resize',()=>{document.documentElement.style.removeProperty('--bandh');requestAnimationFrame(syncBandH)});
 function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));return}
  const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
