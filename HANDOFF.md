@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796421597-24d9`
+  - Latest version: `1796422111-13e1`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -237,3 +237,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Item page cards (Dec 4):** Recent deals nearby, Collectors who own this and (pinball) Parts and mods that fit are collapsible cards styled like "About this machine" (`details.rdeals`; Parts and mods is now `details.rdeals.rmods` instead of a plain section): one thin outline round the whole card (`--gline`, 10px radius), title 14px / 15px desktop Space Grotesk bold with its small line under it, chevron at the far right that flips when open, and the content inside the card. Deal rows are a single line (price left, condition / date / distance right) with thin white 10% rules instead of the heavy white lines; parts rows use the same thin rules.
 - **Breadcrumb spacing on phone (Dec 4):** the back button / breadcrumb row (`.crumb`) has 12px above and 10px below on phones, so the back button no longer sits right under the header or against the picture below.
 - **Mode switch height on phone (Dec 4):** the This market / Reviews switch on item pages (`.modesw.giseg`) is 47px tall per button on phones (was 52px; 42px was too tight), with 3px padding round the pair. Desktop is unchanged (46px).
+- **Glass column headers (Dec 4):** on the market home Listings and Reviews boards, each column's header (title + sort menu, `#band .split .half>h3`) floats over its list on light glass (abyss at 50% with a 5px blur, drawn on `h3::before` so the sort menu's own glass still works). `glassHeads()` measures the header, then gives the list that much top padding and the same extra height, so the frame keeps its height (no jump) and cards scroll up under the header instead of being cut off at it. Re-measured on resize.
+- **Page follows a fast flick (Dec 4):** flicking a side-scrolling list (market home lists, the L2 market board columns) quickly to its top now scrolls the page up too, until the top of that board sits just under the header (smooth, capped by how fast the flick was). Slow scrolling does nothing extra. The lists also let a second swipe at the top carry on into the page (`overscroll-behavior-y: auto`).

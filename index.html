@@ -3449,6 +3449,13 @@ html body #app details.rdeals .mods small{font-size:12px}
 /* phone: This market / Reviews switch a bit shorter (less padding above and below the text) */
 @media(max-width:760px){html body #app .modesw.giseg{padding:3px!important}
  html body #app .modesw.giseg .msm,html body #app .modesw.giseg button{height:47px!important;min-height:47px!important;padding-top:4px!important;padding-bottom:6px!important}}
+
+/* market home boards: glass column headers over the scrolling lists */
+html body #band .split .half.ghd{position:relative}
+html body #band .split .half.ghd>h3{position:absolute;top:0;left:0;right:0;z-index:4;margin:0!important;padding:0 16px 8px 4px;box-sizing:border-box;height:var(--hh);background:transparent;isolation:isolate}
+html body #band .split .half.ghd>h3::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);pointer-events:none}
+html body #band .split .half.ghd>.list{scroll-padding-top:var(--hh)}
+html body #band .half .list,html body #band .hlist,html body .lvls.two .lvcol{overscroll-behavior-y:auto!important}
 </style>
 </head>
 <body>
@@ -6658,6 +6665,21 @@ function wrapChips(){app.querySelectorAll('.ghead .chipdds').forEach(x=>x.remove
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
  const clear=()=>{if(!cur)return;cur.value='';cur.dispatchEvent(new Event('input',{bubbles:true}));cur.focus();place()};
  b.addEventListener('click',clear);b.addEventListener('touchend',e=>{e.preventDefault();clear()});})();
+
+/* market home boards: the column header (title + sort menu) floats over its list on light glass, so cards scroll up under it */
+function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=>{const h3=h.querySelector(':scope>h3'),l=h.querySelector(':scope>.list');if(!h3||!l)return;
+  if(h.classList.contains('ghd')&&h.dataset.w==String(innerWidth))return;
+  h.classList.remove('ghd');l.style.removeProperty('padding-top');l.style.removeProperty('max-height');l.style.removeProperty('height');
+  const mb=parseFloat(getComputedStyle(h3).marginBottom)||0,hh=Math.round(h3.offsetHeight+mb),lh=l.clientHeight;if(!lh)return;
+  h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.paddingTop=hh+'px';l.style.maxHeight=(lh+hh)+'px';l.style.height=(lh+hh)+'px'})}
+new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
+addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
+/* side-scrolling lists: flick one fast to its top and the page follows, so the top of that board comes back into view */
+(function(){const SEL='#band .half .list,#band .hlist,.lvls.two .lvcol,.lvls:not(.two)';const T=new WeakMap();
+ document.addEventListener('scroll',e=>{const el=e.target;if(!el||el===document||!el.matches||!el.matches(SEL))return;const now=performance.now(),y=el.scrollTop,o=T.get(el)||{y,t:now,v:0};
+  const dt=Math.max(1,now-o.t),v=(o.y-y)/dt;const sv=o.v*0.6+v*0.4;T.set(el,{y,t:now,v:sv});
+  if(y<=0&&o.y>0&&sv>0.6){const fr=el.closest('.bframe,.hotb,.book')||el;const hd=document.querySelector('header');const hb=hd?hd.getBoundingClientRect().bottom:0;
+   const top=fr.getBoundingClientRect().top-hb-10;if(top<0)window.scrollBy({top:Math.max(top,-Math.round(sv*500)),behavior:'smooth'})}},true)})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
