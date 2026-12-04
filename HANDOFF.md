@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796414336-6131`
+  - Latest version: `1796414705-b94d`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -231,4 +231,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Bottom bars (Dec 4):** the phone tab bar (`.tabbar`) is see-through glass: navy ink at 30% (`rgba(14,21,36,.3)`) with a 14px blur, a touch more tint than the scrolled header. The floating buttons on market and post pages (`.dock .btn`, e.g. I want this / I have it) are solid navy ink `#0E1524` (`--pg`), not see-through; a filled cyan / marigold primary button on a post stays filled.
 - **Phone chip grid (Dec 4):** on phones (under 1000px) a chip row on an item page (decades, mileage, conditions) that would run off the screen becomes an even grid instead (`wrapChips()`, class `.wrapg`, columns in `--gc`; e.g. Corvette decades 4 x 2, mileage 2 x 2). Rows that fit stay one line. It measures chips at a comfortable padding (`.chipm`) and re-runs after fonts load. To stop the board jumping, the chip area keeps the tallest height seen on that page (`min-height` on `.ghead .gp`); in Reviews mode the ghost row is hidden and the Everyone / Owners / Collectors row sits at the top of that space.
 - **Main market tabs order (Dec 4):** Collectibles, Vehicles, Electronics, then the rest (`TABS`).
-- **Info bar spacing (Dec 4):** the four-figure info bar on item pages (`.figs.f4`: Last price / Spread / Fair value / Volume, or Like it / Top like / Top dislike / Good buy?) sizes each column to its text and spreads them with `justify-content: space-evenly`, so the gaps between the figures and at both ends are equal and the group sits centred. (Equal-width columns left uneven gaps because the labels differ in length.)
+- **Info bar (Dec 4):** the four-figure info bar on item pages (`.figs.f4`: Last price / Spread / Fair value / Volume, or Like it / Top like / Top dislike / Good buy?) keeps four equal columns and a fixed height (52px phone, 56px desktop), and its figures sit centred between the two rules (`align-content: center`, cells top-aligned so the labels line up). In Reviews view the figures used to hug the top rule because an empty placeholder line (the space for the Last price change) still took room; it is hidden now. A short try at spreading the columns by their text width was undone: JD meant the up-and-down centring.

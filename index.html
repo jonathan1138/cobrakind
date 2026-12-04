@@ -3369,8 +3369,13 @@ html body .dock .btn{background:rgba(14,21,36,.3)!important;background-image:non
 /* floating buttons on market and post pages: solid navy ink, not see-through */
 html body .dock .btn{background:var(--pg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
-/* info bar (Last price / Spread / ... and Like it / Top like / ...): even space between and around the four figures */
-html body .w .figs.f4{grid-template-columns:repeat(4,max-content)!important;justify-content:space-evenly!important}
+/* info bar (Last price / Spread / ... and Like it / Top like / ...): four equal columns, and the figures sit
+   centred between the two rules in both views (the bar keeps one height so nothing jumps) */
+html body .w .figs.f4{height:56px;align-content:center!important;align-items:start!important}
+html body .w .figs.f4>div{height:auto!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+html body .w .figs.f4 .v{height:auto!important;min-height:0!important}
+html body .w .figs.f4>div:first-child .v:not(:has(.lch))::after{display:none!important}
+@media(max-width:760px){html body .w .figs.f4{height:52px}}
 </style>
 </head>
 <body>
