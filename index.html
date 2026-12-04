@@ -3456,6 +3456,10 @@ html body #band .split .half.ghd>h3{position:absolute;top:0;left:0;right:0;z-ind
 html body #band .split .half.ghd>h3::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);pointer-events:none}
 html body #band .split .half.ghd>.list{scroll-padding-top:var(--hh)}
 html body #band .half .list,html body #band .hlist,html body .lvls.two .lvcol{overscroll-behavior-y:auto!important}
+
+/* item page board: glass Wants / Offers header over the columns */
+html body .w .book.gbk>.bkh{position:absolute!important;top:0;left:0;right:0;margin:0!important;z-index:4;isolation:isolate;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+html body .w .book.gbk>.bkh::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-radius:inherit;pointer-events:none}
 </style>
 </head>
 <body>
@@ -6327,9 +6331,18 @@ async function viewMember(slug,tab){
  app.querySelector('[data-mrep]').onclick=()=>toast('Thanks. Our team will take a look');
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.like;st.collLikes.has(k)?st.collLikes.delete(k):st.collLikes.add(k);saveColls();viewMember(slug,tab)});
 }
-function placeGrab(){app.querySelectorAll('.book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect();G.style.top=(r.top-b.top)+'px';G.style.height=r.height+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
+/* item page board: the Wants / Offers (Likes / Dislikes) header floats over both columns on light glass, so cards scroll up under it */
+function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.querySelector(':scope>.bkh'),L=bk.querySelector(':scope>.lvls.two');if(!H||!L||!bk.offsetHeight)return;
+  if(bk.classList.contains('gbk')&&bk.dataset.w==String(innerWidth))return;
+  bk.classList.remove('gbk');H.style.removeProperty('padding-top');const C=[...L.querySelectorAll(':scope>.lvcol')];C.forEach(c=>{c.style.removeProperty('padding-top');c.style.removeProperty('max-height');c.style.removeProperty('scroll-padding-top')});
+  const pt=parseFloat(getComputedStyle(bk).paddingTop)||0,mb=parseFloat(getComputedStyle(H).marginBottom)||0,hh=Math.round(H.offsetHeight+mb);
+  const M=C.map(c=>{const m=getComputedStyle(c).maxHeight;return m==='none'?null:parseFloat(m)});
+  bk.classList.add('gbk');bk.dataset.w=String(innerWidth);bk.dataset.gh=String(hh);H.style.paddingTop=pt+'px';
+  C.forEach((c,i)=>{c.style.paddingTop=hh+'px';c.style.scrollPaddingTop=hh+'px';if(M[i]!=null)c.style.maxHeight=(M[i]+hh)+'px'})})}
+addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
+function placeGrab(){app.querySelectorAll('.book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
 addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
-{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{placeGrab();requestAnimationFrame(placeGrab)}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}try{fromBanner()}catch(e){}return r}}
+{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}try{fromBanner()}catch(e){}return r}}
 
 /* ---------- watchlist ---------- */
 const ICO_STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/></svg>';
