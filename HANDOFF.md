@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796399729-e314`
+  - Latest version: `1796400598-3966`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -91,6 +91,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **L2 prices (Dec 4):** market board prices are regular weight and the same size and font as the card title (Inter 14px, 12.5px on phone). Every price is deep gold (wants) or deep jade (offers); only the first card in each column (best want, lowest ask) is bold.
 - **Post page Message button (Dec 4):** on phones it is 42px tall (was 52px) with 15.5px text, 6px below the price block and 14px above the Save / Share / Report row so the visible gaps above and below it match (the big price has extra space under its digits); desktop unchanged.
 - **Post page side label (Dec 4):** the "For sale" / "Wanted" label (`.ppside`) has no side padding, so it lines up with the title's left edge (it kept chip padding after its background was removed).
+- **Hub board cards (Dec 4):** the Listings and Reviews cards on market home pages follow one rule. Titles are white, regular weight; the number (price or %) is the only colour (gold wants, jade offers, blue likes, coral dislikes), regular weight. On phones each card is three lines, left aligned in both columns, each line cut with '…': title 13px, number 14.5px, details 11.5px, with a small grey 'Listing ›' text link on the number line instead of the outlined pill; all cards are the same height. Desktop keeps its row layout with the number at 20px. This replaces the gold/jade tile titles from earlier.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
