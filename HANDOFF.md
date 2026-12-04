@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796397368-9c6f`
+  - Latest version: `1796397654-4465`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -86,6 +86,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **Sheet corners and Reviews board (Dec 4):** each board column uses `clip-path:inset(0 round 8px)` (7px phone) so the top corners stay rounded while scrolling, including on iPhone Safari. Reviews mode (`.w.rt`) now matches the market board: oxblood board, paper sheets with ruled rows, black avatars, review text across the top (up to 2 lines, regular weight), member line and the agree button on the second line toward the centre. Agree counts are deep blue `#1F64B0` (likes) and deep coral `#B94B26` (dislikes) on paper; a pressed agree button fills with that colour and white text.
 - **iPhone board fixes (Dec 4):** the first and last card in each column carry their own rounded corners (8px, 7px phone), because iPhone's bounce scroll pulled the cards away from the column's rounded top and showed square card corners. Columns use `overscroll-behavior:none` (no bounce on iOS 16+), and the paper hover tint only applies on devices that hover, so a tapped card doesn't stay darker on iPhone.
 - **Post page photos (Dec 4):** the note under the photo carousel ("Swipe for more. Tap a photo to zoom. Photos are stand-ins..." / "Tap the picture to zoom.") is removed on both want and listing pages.
+- **Watchlist empty state (Dec 4):** the Search markets button is an outlined pill (hairline white outline, white text, 44px tall, medium weight) instead of a solid white button.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
