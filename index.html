@@ -3130,6 +3130,42 @@ html body .w .modesw button small{font-size:11px!important;font-weight:400!impor
 html body .w .modesw button.on,html body .w .modesw button.on:hover{background:rgba(255,255,255,.09)!important;color:#fff!important;box-shadow:none!important}
 html body .w .modesw button.on small{color:var(--mist)!important;opacity:1}
 html body .w .modesw button:not(.on):hover{color:var(--mist)!important;background:rgba(255,255,255,.04)!important}
+/* rounded sheet corners stay rounded while scrolling (Safari clips scrolled content only with clip-path) */
+html body .lvls.two .lvcol{clip-path:inset(0 round 8px);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+@media(max-width:760px){html body .lvls.two .lvcol{clip-path:inset(0 round 7px)}}
+/* Reviews board matches the market board: oxblood board, paper sheets, ruled rows, two-line cards */
+html body .w.rt .book{background:var(--board,#1C0F10)!important;--board:#1C0F10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
+html body .w.rt .lvls.two{column-gap:10px}
+html body .w.rt .lvls.two .lvcol{border-radius:8px!important;background:transparent}
+html body .w.rt .lvl>.l,html body .w.rt .lvl>.r{background:#F4F1EA!important;background-image:none!important;border-radius:0!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)!important;margin:0!important;color:#000!important}
+html body .w.rt .lvl:last-of-type>.l,html body .w.rt .lvl:last-of-type>.r{box-shadow:none!important}
+html body .w.rt .lvl>div .fill{display:none!important}
+html body .w.rt .lvl>div .who,html body .w.rt .lvl>div .tx{display:contents!important}
+html body .w.rt .lvl>.l,html body .w.rt .lvl>.r{display:grid!important;align-items:center;column-gap:12px;row-gap:3px;padding:12px 14px!important}
+html body .w.rt .lvl>.l{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av title title" "av meta ag"}
+html body .w.rt .lvl>.r{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"title title av" "ag meta av"}
+html body .w.rt .lvl>div .av{grid-area:av;display:flex!important;align-items:center;justify-content:center;width:28px!important;height:28px!important;min-width:28px;margin:0!important;font-size:10px!important;border-radius:50%!important;background:#111!important;color:#fff!important;box-shadow:none!important;position:static!important;transform:none!important}
+html body .w.rt .lvl>div .txt{grid-area:title;min-width:0;color:#000!important;font-weight:400!important;font-size:14px;line-height:1.3;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .w.rt .lvl>.r .txt{text-align:right}
+html body .w.rt .lvl>div .tx>small{grid-area:meta;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;color:#5A5650!important}
+html body .w.rt .lvl>.r .tx>small{text-align:right}
+html body .w.rt .lvl>div small .stars{color:#A57800!important}html body .w.rt .lvl>div small .stars i{color:#CFCAC0!important}
+html body .w.rt .lvl>div .agree{grid-area:ag;padding:2px 6px!important;min-width:0!important}
+html body .w.rt .lvl>.l .agree{justify-self:end}html body .w.rt .lvl>.r .agree{justify-self:start}
+html body .w.rt .lvl>.l .agree b{color:#1F64B0!important}html body .w.rt .lvl>.r .agree b{color:#B94B26!important}
+html body .w.rt .lvl>div .agree small{color:#5A5650!important}
+html body .w.rt .lvl>div .agree:hover{background:rgba(0,0,0,.05)!important;border-color:transparent!important}
+html body .w.rt .lvl>.l .agree.on{background:#1F64B0!important}html body .w.rt .lvl>.r .agree.on{background:#B94B26!important}
+html body .w.rt .lvl>div .agree.on b,html body .w.rt .lvl>div .agree.on small{color:#fff!important}
+html body .w.rt .lvl>div:hover{background:#EAE6DC!important}
+@media(max-width:760px){
+ html body .w.rt .lvls.two{column-gap:6px}
+ html body .w.rt .lvl>.l,html body .w.rt .lvl>.r{padding:8px 9px!important;column-gap:7px;row-gap:3px}
+ html body .w.rt .lvl>.l{grid-template-areas:"title title title" "av meta ag"}
+ html body .w.rt .lvl>.r{grid-template-areas:"title title title" "ag meta av"}
+ html body .w.rt .lvl>div .txt{font-size:12.5px;text-align:left!important}
+ html body .w.rt .lvl>div .av{width:20px!important;height:20px!important;font-size:8.5px!important}
+}
 </style>
 </head>
 <body>

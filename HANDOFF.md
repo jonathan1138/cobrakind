@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796396575-d6cf`
+  - Latest version: `1796396989-a00e`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -83,6 +83,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 - **L2 cards v2 (Dec 4):** square corners (no radius on cards or columns). Each card is a two-line grid: the title runs across the top in regular weight (not bold); the second line holds the member line and the price, with the price toward the centre (wants: price right, offers: price left). Desktop rows 74px (`--rowh`), phone 58px; on phone the avatar sits on line 2 and the offer thumbnail is hidden. `.who`/`.tx` are `display:contents` so their children join the grid. The board behind the cards is oxblood `--board:#1C0F10` (JD chose it over jade ink #0F1A19, navy ink #0E1524 and espresso #1A1410). A 10px (phone 6px) gap separates the two sides. The board's middle figure now shows '–' instead of 'Match' when one side is empty.
 - **L2 card rounding (Dec 4):** cards are joined again into one sheet per side with thin rules between rows, and the sheet has 8px rounded corners (7px on phone). Separate cards with gaps were tried and dropped.
 - **This market / Reviews toggle (Dec 4):** a quiet segmented control: hairline track, 13.5px medium labels in `--smoke`, the selected side a faint white fill (9%) with white text, no outline. Same size in both modes (jump test passes).
+- **Sheet corners and Reviews board (Dec 4):** each board column uses `clip-path:inset(0 round 8px)` (7px phone) so the top corners stay rounded while scrolling, including on iPhone Safari. Reviews mode (`.w.rt`) now matches the market board: oxblood board, paper sheets with ruled rows, black avatars, review text across the top (up to 2 lines, regular weight), member line and the agree button on the second line toward the centre. Agree counts are deep blue `#1F64B0` (likes) and deep coral `#B94B26` (dislikes) on paper; a pressed agree button fills with that colour and white text.
 - **Page colour (Dec 4):** the page ground is a variable, `--pg` (set in `:root` at the end of the CSS), now navy ink `#0E1524`; theme-color meta matches. Every solid black background in the CSS (90 declarations: body, header, panels, buttons, dock, tab bar, sticky filter bar) now uses `var(--pg)`, so changing that one value recolours the whole site. Text stays white. JD was shown black, navy ink and jade ink side by side; navy was picked because it pairs with the oxblood market board (jade plus oxblood read red/green). Use `var(--pg)`, never `#000`, for new solid backgrounds.
 - **Text boxes and dropdowns are 16px on phones.** iPhone Safari zooms into any field under 16px when it is tapped (this broke the chat box). A rule near the end of the CSS enforces it; keep new fields at 16px or more.
 - **Never use** real box art, logos or character likenesses. Artwork is a generic stand-in.
