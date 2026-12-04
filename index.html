@@ -4812,7 +4812,15 @@ function postRow(x,I){
  return {plat:(x.side==='bid'?'Your want, ':'Your listing, ')+cond+(I.names[x.cat]||''),href:x.href||'#me-posts',gap:x.open?9:0,gapAbs:0,vs:x.open?9:0,tags:[x.cat,'m:'+tab],np:x.open?1:0,open:x.open?1:0,t:x.title,price:x.open?0:x.price,pt:x.open?OT(x.side!=='bid'):'$'+fmt(x.price),d:0,age:0,n:1,stars:4,dl:0,mine:1};
 }
 const GEN_CONDS=['New','Like new','Good','Fair','For parts or repair'];
-const RATE_TAGS={'video-games':['Gameplay','Music','Graphics','Replay value','Difficulty','Worth the price'],'modern-video-games':['Gameplay','Story','Graphics','Replay value','Difficulty','Worth the price'],'pinball-machines':['Fun to play','Rules depth','Art and theme','Music and callouts','Reliability','Worth the price'],'funko-pop':['Sculpt','Paint','Box art','Rarity','Worth the price'],_:['Quality','Worth the price','Reliability','Service','Would buy again']};
+/* review chips: what people love on the Like side, what bugs them on the Dislike side, per kind of thing; pl = sample lines */
+const CARTAGS={like:['Fun to drive','Comfortable ride','Reliable','Good on gas','Looks great','Holds its value'],dis:['Rough ride','Costly repairs','Poor gas mileage','Rust','Cramped inside','Overpriced'],pl:['Still pulls hard after 100k miles','The transmission went at 80k']};
+const RATE_TAGS={
+ 'video-games':{like:['Fun gameplay','Great music','Great graphics','Lots of replay value','Just the right challenge','Worth the price'],dis:['Clunky controls','Too hard','Too short','Slowdown or glitches','Dated graphics','Overpriced'],pl:['The music still gets stuck in my head','The last level is unfair']},
+ 'modern-video-games':{like:['Fun gameplay','Great story','Stunning graphics','Lots to do','Well paced','Worth the price'],dis:['Bugs and crashes','Weak story','Too short','Grindy','Pay to win extras','Overpriced'],pl:['The open world never gets old','Crashed twice in the first hour']},
+ 'pinball-machines':{like:['Fun to play','Deep rules','Great art and theme','Great music and callouts','Rock-solid reliable','Holds its value'],dis:['Shallow rules','Gets repetitive','Weak art or theme','Annoying callouts','Breaks down often','Hard to find parts','Overpriced'],pl:['Every game plays out differently','The ramps break all the time']},
+ 'funko-pop':{like:['Great sculpt','Clean paint','Nice box art','Hard to find','Holds its value'],dis:['Off-model sculpt','Sloppy paint','Boxes arrive damaged','Easy to find anywhere','Overpriced'],pl:['The paint is spot on','The face looks nothing like the character']},
+ 'cars-and-trucks':CARTAGS,'classic-and-collector-cars':{like:['Fun to drive','Turns heads','Parts are easy to find','Simple to work on','Holds its value'],dis:['Hard to find parts','Rust','Costly to restore','Unreliable','Overpriced'],pl:['Everything is easy to fix in the driveway','Trim pieces are impossible to find']},
+ _:{like:['Well made','Great value','Reliable','Good service','Would buy again'],dis:['Poorly made','Overpriced','Breaks easily','Poor service','Would not buy again'],pl:['Built to last','Fell apart in a month']}};
 function KM(v){v=Math.round(v);if(v<1000)return '$'+v;const k=v/1000;return '$'+(k>=100?Math.round(k):k.toFixed(1).replace(/\.0$/,''))+'k'}
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 async function openPost(ctx){
@@ -4914,18 +4922,18 @@ async function openRate(ctx){
  const box=$('#intm');const f={side:ctx.side||'like',text:'',tags:new Set(),own:true};
  const E=ctx.edit||(st.editRate&&st.rates.find(r=>r.id===st.editRate&&(!ctx.item||r.item===ctx.item)))||null;st.editRate=null;
  if(E){f.side=E.side;f.text=(E.tags&&E.tags.length&&E.text===E.tags.join(', '))?'':(E.text||'');f.tags=new Set(E.tags||[]);f.own=E.own!==false}
- const tags=RATE_TAGS[ctx.cat]||RATE_TAGS._;
- const draw=()=>{const like=f.side==='like';
+ const RT=RATE_TAGS[ctx.cat]||RATE_TAGS._;
+ const draw=()=>{const like=f.side==='like';const base=like?RT.like:RT.dis,tags=base.concat([...f.tags].filter(t=>!base.includes(t)));
   box.innerHTML=`<div class="sheet post rate ${like?'islike':'isdis'}" role="dialog" aria-modal="true" aria-labelledby="ra-h"><div class="sheethd"><h2 id="ra-h">${E?(like?'Edit your like':'Edit your dislike'):like?'Post a like':'Post a dislike'} <span class="ptag ${like?'lk':'dk'}">${like?'Like':'Dislike'}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${ctx.item?`<div class="pitem ptop">${ctx.thumb||''}<div><b>${esc(ctx.title)}</b><span class="small">${esc(ctx.sub||'')}</span></div>${ctx.finder?'<button type="button" class="fclear pchg" data-refind="1">Change</button>':''}</div>`:''}
   <div class="pside" role="tablist" aria-label="Like or dislike"><button type="button" role="tab" data-side="like" class="a${like?' on':''}" aria-selected="${like}">Like it<small>What you love</small></button><button type="button" role="tab" data-side="dislike" class="b${like?'':' on'}" aria-selected="${!like}">Dislike it<small>What bugs you</small></button></div>
   ${ctx.item?'':`<label class="pblk"><span class="plab">What are you reviewing?</span><input type="text" class="pin" data-f="title" placeholder="A game, a machine, a pro you hired" maxlength="80" value="${esc(E&&!E.item?E.title||'':'')}"></label>`}
   <div class="pblk"><p class="plab">${like?'What do you love about it?':'What bugs you about it?'}</p><div class="pchips">${tags.map(t=>`<button type="button" class="pill${f.tags.has(t)?' on':''}" data-tag="${esc(t)}" aria-pressed="${f.tags.has(t)}">${esc(t)}</button>`).join('')}</div></div>
-  <label class="pblk"><span class="plab">Say it in a line</span><textarea class="pin" data-f="text" rows="2" maxlength="140" placeholder="${like?'Like: The music still gets stuck in my head':'Like: The last level is unfair'}">${esc(f.text)}</textarea><small class="small pcount">${f.text.length} of 140</small></label>
+  <label class="pblk"><span class="plab">Say it in a line</span><textarea class="pin" data-f="text" rows="2" maxlength="140" placeholder="${esc(RT.pl[like?0:1])}">${esc(f.text)}</textarea><small class="small pcount">${f.text.length} of 140</small></label>
   <label class="pf tg pown"><span>I own it or have owned it<small>Owner reviews get a badge</small></span><input type="checkbox" role="switch" id="rown"${f.own?' checked':''}><i aria-hidden="true"></i></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${like?'a':'b'}" data-go="1">${E?'Save changes':like?'Post like':'Post dislike'}</button></div></div>`;
   const rf=box.querySelector('[data-refind]');if(rf)rf.onclick=()=>openFinder(ctx.finder,f.side,c=>openRate({...c,side:f.side}));
-  box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{f.side=b.dataset.side;draw()});
+  box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{if(f.side!==b.dataset.side)f.tags.clear();f.side=b.dataset.side;draw()});
   box.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{const t=b.dataset.tag;f.tags.has(t)?f.tags.delete(t):f.tags.add(t);b.classList.toggle('on');b.setAttribute('aria-pressed',f.tags.has(t))});
   const ta=box.querySelector('[data-f="text"]');ta.oninput=()=>{f.text=ta.value;box.querySelector('.pcount').textContent=f.text.length+' of 140'};
   box.querySelector('#rown').onchange=e=>{f.own=e.target.checked};

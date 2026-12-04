@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796414705-b94d`
+  - Latest version: `1796415189-d967`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -232,3 +232,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Phone chip grid (Dec 4):** on phones (under 1000px) a chip row on an item page (decades, mileage, conditions) that would run off the screen becomes an even grid instead (`wrapChips()`, class `.wrapg`, columns in `--gc`; e.g. Corvette decades 4 x 2, mileage 2 x 2). Rows that fit stay one line. It measures chips at a comfortable padding (`.chipm`) and re-runs after fonts load. To stop the board jumping, the chip area keeps the tallest height seen on that page (`min-height` on `.ghead .gp`); in Reviews mode the ghost row is hidden and the Everyone / Owners / Collectors row sits at the top of that space.
 - **Main market tabs order (Dec 4):** Collectibles, Vehicles, Electronics, then the rest (`TABS`).
 - **Info bar (Dec 4):** the four-figure info bar on item pages (`.figs.f4`: Last price / Spread / Fair value / Volume, or Like it / Top like / Top dislike / Good buy?) keeps four equal columns and a fixed height (52px phone, 56px desktop), and its figures sit centred between the two rules (`align-content: center`, cells top-aligned so the labels line up). In Reviews view the figures used to hug the top rule because an empty placeholder line (the space for the Last price change) still took room; it is hidden now. A short try at spreading the columns by their text width was undone: JD meant the up-and-down centring.
+- **Review chips per side (Dec 4):** the Post a like / Post a dislike sheet (`openRate`) takes its chips from `RATE_TAGS[cat].like` or `.dis`, so a dislike never offers praise like "Fun to play". Sets exist for video games, modern video games, pinball, Funko Pop, cars and trucks, classic cars, and a general fallback (`_`); each also carries its own sample line for the text box (`pl`). Switching between Like it and Dislike it clears the picked chips. When editing an older review, any picked chip that is no longer in the list still shows so it is not lost.
