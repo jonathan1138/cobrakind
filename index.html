@@ -4418,6 +4418,30 @@ html body .hmend h2{margin:0;font:800 44px/1.1 Inter,sans-serif;letter-spacing:-
 html body .clfrow{align-items:center}
 html body .clfrow .bsr{margin:0!important}
 html body .clfrow .clfbtn{height:40px;min-height:40px;align-self:center}
+/* market picker when adding to a basket */
+html body .sheet.post.mkpick{max-width:780px;width:min(780px,calc(100vw - 24px))}
+.mkpick .bsr{margin:4px 0 12px!important}
+.mkcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mkcols.one{grid-template-columns:1fr}
+.mkpane{display:flex;flex-direction:column;min-width:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:rgba(255,255,255,.02);overflow:hidden}
+.mkpane.sg{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cobra) 35%,transparent);background:color-mix(in srgb,var(--cobra) 4%,transparent)}
+.mkph{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.07);font:600 13px Inter,sans-serif;color:var(--bone)}
+.mkpane.sg .mkph{color:var(--cobra)}
+.mkback{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:-6px;border:0;border-radius:50%;background:transparent;color:var(--bone);cursor:pointer}
+.mkback:hover{background:rgba(255,255,255,.08)}
+.mklist{display:flex;flex-direction:column;max-height:min(46vh,380px);overflow:auto;padding:4px}
+.mkrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:var(--mist);text-align:left;cursor:pointer;font:inherit}
+.mkrow:hover,.mkrow:focus-visible{background:rgba(255,255,255,.06)}
+.mkrow>span{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+.mkrow b{font:600 14px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkrow small{font-size:12px;color:var(--smoke)}
+.mkrow.all b{color:var(--kind)}
+.mkk{font-style:normal;font:600 10.5px Inter,sans-serif;color:var(--smoke);padding:2px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);flex:none}
+.mkgl{margin:10px 10px 4px;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--smoke)}
+.mkwhy{margin:0;padding:8px 14px 12px}
+.mknone{padding:10px}
+.mkfoot{margin:10px 2px 0}
+@media (max-width:760px){.mkcols{grid-template-columns:1fr}.mklist{max-height:32vh}.mkpane.sg .mkk{display:none}}
 /* basket workflow: three steps joined by arrows, cyan for have, marigold for want */
 @media (max-width:760px){html body .bkhow{display:none!important}html body .seg.clseg{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}html body .seg.clseg::-webkit-scrollbar{display:none}html body .seg.clseg button{white-space:nowrap;flex:none}}
 html body .bkhow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);gap:0;margin:4px 0 18px;padding:0;list-style:none;--fl:var(--kind)}
@@ -7943,16 +7967,55 @@ function openBkOffer(c,cc,who){const box=$('#intm');const W=bkWant(c);
  box.hidden=false;const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
  $('#bogo').onclick=()=>{const p=Math.max(1,Math.round(+$('#bop').value||0));close();const th=startContact({t:'Basket: '+c.name,href:'#basket-'+c.id,side:'sell',price:cc.ask,label:'Basket'},who,'offer',`I'd like to buy your whole basket "${c.name}" for ${money(p)}.`,p);location.hash='messages-'+th.id};
 }
-function openCollAddItem(coll,done){
- const box=$('#intm');
- box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
- <p class="small" style="margin:0 0 10px">Pick a market. You can search the catalog, or add it for review if it is not there yet. Any item page also has Add to a basket.</p>
- <div class="clpick">${[['games','Video games and consoles','Games, consoles, controllers and accessories'],['pinball','Pinball machine','Machines from every maker and era'],['cars','Car or truck','Every make and model'],['funko','Funko Pop','Every Pop in the catalog']].map(([k,l,d])=>`<button type="button" data-kind="${k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
- <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button></div></div>`;
- box.hidden=false;box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
- box.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const kind=b.dataset.kind;
-  openFinder(kind,'own',ctx=>openAddColl({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,kind:kind==='pinball'?'Pinball':kind==='cars'?'Cars':kind==='funko'?'Funko Pop':'Video games',thumb:ctx.thumb,coll:coll.id,after:done}),
-   {noGen:1,onCat:req=>{coll.items.unshift({ref:'cx:'+req.id,cond:'',note:'',added:Date.now()});saveColls();done&&done()}})});
+/* ---------- choosing a market when adding to a basket: suggestions from the basket's name, and every market in a drill-in panel ---------- */
+const MKALIAS={snes:'super famicom sfc',genesis:'mega drive megadrive',tg16:'pc engine pce',nes:'famicom',psx:'ps1 psone playstation1',ps2:'ps2',gc:'gamecube ngc',gba:'gba',gbc:'gbc',n64:'n64',xsx:'series x xbox series',x360:'360',sms:'master system',segacd:'mega cd',nds:'nds',vita:'vita'};
+const MKSTOP=new Set(['the','and','of','for','my','a','an','to','in','on','all','every','game','games','collection','collections','basket','lot','list','set','sets','stuff','still','need','needed','want','wanted','missing','boxed','loose','cib','complete','sealed','new','old','i','am','im','one','ones','some','more','misc','extra','extras','shelf','box','boxes','from','with','only','next','garage','machines','machine','cars','car','truck','trucks','pops','pop','funko','pinball','console','consoles','accessories','video','retro','vintage','classic','classics','first','favorite','favorites','years']);
+function mkLev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function mkSim(t,w){if(t===w)return 1;if(t.length>=3&&w.startsWith(t))return .9;if(w.length>=3&&t.startsWith(w))return .85;if(t.length>=4&&w.includes(t))return .75;if(w.length>=4&&t.includes(w))return .7;const d=mkLev(t,w);if(t.length>=5&&d===1)return .8;if(t.length>=7&&d===2)return .6;return 0}
+const mkToks=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9²]+/).filter(Boolean);
+async function mkIndex(){if(mkIndex.c)return mkIndex.c;
+ const [PM,CA,FK]=await Promise.all([load('data/pinball_meta.json').catch(()=>null),load('data/cars.json').catch(()=>[]),load('data/funko.json').catch(()=>[])]);
+ const L=[];
+ P.forEach(p=>L.push({k:'games',id:'p:'+p.key,n:p.name,sub:`${p.maker}${p.year?', '+p.year:''}. ${fmt(p.games)} games${p.hw.length?`, ${p.hw.length} hardware`:''}`,q:p.short,grp:p.maker,pop:p.games,words:mkToks([p.name,p.short,p.maker,p.key,MKALIAS[p.key]||''].join(' ')),pk:p.key,yr:p.year||0}));
+ (PM&&PM.makers||[]).filter(m=>m.n&&m.n!=='Unknown').forEach(m=>L.push({k:'pinball',id:'m:'+m.n,n:m.n+' pinball',sub:`${fmt(m.c)} machine${m.c===1?'':'s'}`,q:m.n,grp:'Pinball makers',pop:m.c,words:mkToks(m.n)}));
+ const cm=new Map();CA.forEach(c=>cm.set(c.mk,(cm.get(c.mk)||0)+1));[...cm].forEach(([n,c])=>L.push({k:'cars',id:'c:'+n,n,sub:`${fmt(c)} model${c===1?'':'s'}`,q:n,grp:'Makes',pop:c,words:mkToks(n)}));
+ const fm=new Map();FK.forEach(f=>fm.set(f.l,(fm.get(f.l)||0)+1));[...fm].forEach(([n,c])=>L.push({k:'funko',id:'f:'+n,n:n+' Pops',sub:`${fmt(c)} Pops`,q:n,grp:'Lines',pop:c,words:mkToks(n)}));
+ return mkIndex.c=L}
+const MKKINDS=[['games','Video games and consoles','Games, consoles, controllers and accessories'],['pinball','Pinball machines','Machines from every maker and era'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog']];
+function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|consoles?|controllers?|carts?|cartridges?|video|retro|nintendo|sega|playstation|xbox)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w))}}
+function mkScore(c,T,H,boost){let s=0;T.forEach(t=>{let b=0;c.words.forEach(w=>{const v=mkSim(t,w);if(v>b)b=v});s+=b});if(!s&&!boost)return 0;const anyH=Object.values(H).some(Boolean);if(anyH)s=H[c.k]?s+.5:s*.5;return s+(boost||0)}
+async function openCollAddItem(coll,done){
+ const box=$('#intm');const W=bkWant(coll),side=W?'want':'own';const I=await mkIndex();
+ const T=mkToks(coll.name+' '+(coll.desc||'')).filter(w=>!MKSTOP.has(w)&&w.length>=3),H=mkHints(coll.name+' '+(coll.desc||''));
+ const inB=new Set((coll.items||[]).map(x=>x.ref).filter(r=>/^(g|hw):/.test(r)).map(r=>'p:'+r.split(':')[1]));
+ const sugg=I.map(c=>({c,s:mkScore(c,T,H,inB.has(c.id)?.6:0)})).filter(x=>x.s>=.7).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,12).map(x=>x.c);
+ const f={view:'kinds',q:''};
+ const row=(c,tag)=>`<button type="button" class="mkrow" data-mk="${esc(c.id)}"><span><b>${esc(c.n)}</b><small>${esc(c.sub)}</small></span>${tag?`<i class="mkk">${esc(tag)}</i>`:''}${CHEV}</button>`;
+ const KL={games:'Video games',pinball:'Pinball',cars:'Cars',funko:'Funko'};
+ const right=()=>{const v=f.q.trim();
+  if(v){const Q=mkToks(v);const R=I.map(c=>({c,s:Q.reduce((a,t)=>{let b=0;c.words.forEach(w=>{const x=mkSim(t,w);if(x>b)b=x});return a+(b||-5)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,24);
+   return `<div class="mkph"><span>Markets matching "${esc(v)}"</span></div><div class="mklist">${R.length?R.map(x=>row(x.c,KL[x.c.k])).join(''):'<p class="small mknone">No market matches. Try a shorter word, or search a whole kind below.</p>'}</div>`}
+  if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${MKKINDS.map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
+  const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
+  let groups;if(f.view==='games'){const G=new Map();[...L].sort((a,b)=>a.yr-b.yr).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>b[1].reduce((s,c)=>s+c.pop,0)-a[1].reduce((s,c)=>s+c.pop,0))}
+  else groups=[[f.view==='pinball'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',[...L].sort((a,b)=>f.view==='cars'?a.n.localeCompare(b.n):b.pop-a.pop).slice(0,f.view==='cars'?200:30)]];
+  return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist"><button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
+ const draw=()=>{box.innerHTML=`<div class="sheet post mkpick" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  ${BSRCH('mkq','Search markets, like snes or stern',f.q,'Search markets')}
+  <div class="mkcols${sugg.length?'':' one'}">${sugg.length?`<section class="mkpane sg"><div class="mkph"><span>Suggested for this basket</span></div><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">From the name ${esc(coll.name)}${inB.size?' and what is already in it':''}.</p></section>`:''}<section class="mkpane" id="mkright">${right()}</section></div>
+  <p class="small mkfoot">Not in the catalog? Pick its market, then add it for review from the search.</p>
+  <div class="sheetft"><button type="button" class="fclear" data-close="1">Cancel</button></div></div>`;bind()};
+ const go=(kind,q)=>{openFinder(kind,side,ctx=>openAddColl({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,kind:kind==='pinball'?'Pinball':kind==='cars'?'Cars':kind==='funko'?'Funko Pop':'Video games',thumb:ctx.thumb,coll:coll.id,after:done}),
+   {noGen:1,onCat:req=>{coll.items.unshift({ref:'cx:'+req.id,cond:'',note:'',added:Date.now()});saveColls();done&&done()}}).then(()=>{if(!q)return;const i=$('#fdq');if(i){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()}})};
+ const bindRight=()=>{const r=$('#mkright');
+  r.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{f.view=b.dataset.kind;r.innerHTML=right();bindRight();r.scrollTop=0});
+  r.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{f.view='kinds';r.innerHTML=right();bindRight()});
+  r.querySelectorAll('[data-kind-all]').forEach(b=>b.onclick=()=>go(b.dataset.kindAll,''));
+  bindRows(r)};
+ const bindRows=el=>el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const c=I.find(x=>x.id===b.dataset.mk);if(c)go(c.k,c.q)});
+ const bind=()=>{box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});bindRows(box.querySelector('.mkpane.sg')||document.createElement('div'));bindRight();
+  const q=$('#mkq');q.oninput=()=>{f.q=q.value;const r=$('#mkright');r.innerHTML=right();bindRight()}};
+ box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
 }
 function openNewColl(done,preset,opts){
  const box=$('#intm');const f={name:preset||'',side:(opts&&opts.side)||'have',vis:(opts&&opts.vis)||((opts&&opts.side)==='want'?'private':'show')};

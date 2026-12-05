@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796505614-5101`
+  - Latest version: `1796505971-466e`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -379,3 +379,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Home: community up front.** Hero lede now names the community side (jobs, local services, leagues, swap meets, rides, free stuff). The Jobs tile became **Community** (links to #m-community); the old Community markets tile is now **Start a market** (links to #new-market).
 
 - **Home:** the hero button "Start a basket" is now "Create a Basket".
+
+- **Market picker for "Add an item" on a basket** (`openCollAddItem`, replaces the flat list of four kinds). Search box on top ("snes", "stern", "mustang"), then two half panels:
+  - **Suggested for this basket** (marigold): fuzzy matches of the basket name and description against every market (`mkIndex`: 73 game systems with aliases like super famicom / mega drive, ~690 pinball makers, 77 car makes, 73 Funko lines). `mkSim` handles typos and fragments (prefix, substring, one edit at 5+ letters, two at 7+), so "Super Nitendo" finds the SNES first, then the other "Super" systems and the Nintendo ones. Word hints (games, pinball, cars, pops) favour that kind; systems already in the basket get a boost; common words (games, my, collection…) are ignored. Up to 12.
+  - **All markets**: the four kinds, each drilling into a sub panel (game systems grouped by maker, biggest pinball makers, every car make, biggest Funko lines) with a back arrow and "Search all …" at the top. Typing in the search replaces this panel with matching markets.
+  - Picking a market opens that kind's finder already searched to it (e.g. "SNES"), so games and hardware for that system show. Want baskets open the finder as "you want".
