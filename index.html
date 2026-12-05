@@ -6076,7 +6076,7 @@ const tAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<
 function findThread(who,about){return st.threads.find(t=>t.with.n===who.n&&t.about.t===about.t&&t.about.side===about.side&&!t.closed)}
 function sendInThread(th,msg){th.msgs.push({from:'me',ts:nowTs(),...msg});th.ts=nowTs();saveDeals()}
 function theyReply(th,msg,delay=1600){setTimeout(()=>{th.msgs.push({from:'them',ts:nowTs(),...msg});th.ts=nowTs();const here=location.hash==='#messages-'+th.id;if(!here)th.unread=(th.unread||0)+1;saveDeals();updMsg();
- if(here){const y=scrollY;viewMessages(th.id);scrollTo(0,y)}else if(/^#messages/.test(location.hash))viewMessages();else toast(`${th.with.n.split(' ')[0]} replied. See Messages`)},delay)}
+ if(here){const y=scrollY;viewMessages(th.id,true);scrollTo(0,y)}else if(/^#messages/.test(location.hash))viewMessages();else toast(`${th.with.n.split(' ')[0]} replied. See Messages`)},delay)}
 function startContact(x,who,mode,text,price,photos){
  const about={t:x.t,d:x.d||null,href:x.key?'#post-'+x.key:x.href,side:x.side,label:x.label,price:x.open?null:Math.round(x.price),open:!!x.open,itemHref:x.href,cond:x.cond||''};
  let th=findThread(who,about);if(!th){th={id:nowTs(),with:whoMini(who),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}
@@ -6103,7 +6103,7 @@ function mktOf(href){const s=String(href||'');let m;
  if((m=s.match(/^#c-([a-z0-9-]+?)-i/)))return {k:'c-'+m[1],n:'m/'+m[1],href:'#c-'+m[1]};
  if(/^#cx-/.test(s))return {k:'adds',n:'Member additions',href:'#m-aggregator'};
  return {k:'other',n:'Other markets',href:'#m-aggregator'}}
-function viewMessages(sel){
+function viewMessages(sel,soft){
  st.threads.forEach(settleThread);
  const T=[...st.threads].sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  if(th){th.unread=0;saveDeals();updMsg()}
@@ -6124,17 +6124,23 @@ function viewMessages(sel){
   <h1 class="clip" title="${esc(th.about.t)}"><a href="${th.about.itemHref||th.about.href}">${esc(th.about.t)}</a></h1>
   <p class="rmwho"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
   ${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}See the deal</a>`:''}</div>`})():'';
- app.innerHTML=`<div class="w${th?' inroom':''}">${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / ${esc(th.with.n)}</p>${room}`:`<p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
+ const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
+ const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / ${esc(th.with.n)}</p>${room}`:`<p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
  <div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${list}</nav>${pane}</div></div>`;
+ if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
+  const sw=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);if(a&&b)a.replaceWith(b);else if(a&&!b)a.remove()};
+  sw('.roomhd');sw('nav.thl');sw('#msgs');sw('[data-dealbtn]');
+  {const a=app.querySelector('.thpane .qrd'),b=tmp.querySelector('.thpane .qrd');if(a&&b)a.replaceWith(b);else if(a)a.remove();else if(b)app.querySelector('#compose').after(b)}}
+ else app.innerHTML=html;
  {const tb=app.querySelector('[data-toinbox]');if(tb)tb.onclick=()=>{location.hash='messages'}}
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
  const box=$('#msgs');box.scrollTop=box.scrollHeight;
- const send=t=>{if(!t.trim())return;const mineL=th.msgs.filter(m=>m.from==='me');const lastMine=mineL[mineL.length-1];if(lastMine&&(lastMine.text||'').trim().toLowerCase()===t.trim().toLowerCase()){toast('You just sent that');return}if(mineL.filter(m=>nowTs()-m.ts<30000).length>=5){toast('Slow down a little. Give them a moment to reply');return}sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});viewMessages(th.id)};
+ const send=t=>{if(!t.trim())return;const mineL=th.msgs.filter(m=>m.from==='me');const lastMine=mineL[mineL.length-1];if(lastMine&&(lastMine.text||'').trim().toLowerCase()===t.trim().toLowerCase()){toast('You just sent that');return}if(mineL.filter(m=>nowTs()-m.ts<30000).length>=5){toast('Slow down a little. Give them a moment to reply');return}sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});const ta=$('#cmsg');if(ta){ta.value='';ta.style.height=''}viewMessages(th.id,true)};
  $('#compose').onsubmit=e=>{e.preventDefault();send($('#cmsg').value)};
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));
- {const d=app.querySelector('.qrd');if(d)d.addEventListener('toggle',()=>{st.qrOpen=d.open});const ta=$('#cmsg');if(ta){const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};ta.addEventListener('input',fit)}}
+ {const d=app.querySelector('.qrd');if(d)d.addEventListener('toggle',()=>{st.qrOpen=d.open});const ta=$('#cmsg');if(ta&&!ta.dataset.fit){ta.dataset.fit=1;const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};ta.addEventListener('input',fit)}const cs=app.querySelector('.csend');if(cs&&!cs.dataset.kf){cs.dataset.kf=1;cs.addEventListener('mousedown',e=>{if(document.activeElement===ta)e.preventDefault()});cs.addEventListener('touchend',e=>{if(document.activeElement!==ta)return;e.preventDefault();const f=$('#compose');if(f)f.requestSubmit()},{passive:false})}}
  app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
  app.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.wd];if(!m)return;m.closed=1;th.msgs.forEach(x=>{if(x.from!=='me'&&x.deal&&!x.dealId)x.declined=1});th.msgs.push({from:'sys',ts:nowTs(),text:`You withdrew your ${m.kind==='buy'?'buy request':m.kind==='sell'?'sell offer':'bid'} of ${money(m.offer)}.`});saveDeals();toast('Request withdrawn. You can send a new one');viewMessages(th.id)});
  app.querySelectorAll('[data-ndeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.ndeal];if(!m)return;m.declined=1;closeReqs(th);sendInThread(th,{text:'Not yet. Let me think about it.'});saveDeals();viewMessages(th.id)});
