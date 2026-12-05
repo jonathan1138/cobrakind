@@ -5618,7 +5618,9 @@ async function celebratePost(x,cross){cross=cross||[];
  const C=cross.map((o,k)=>{const about={t:x.title,d:o.d||null,href:x.href,itemHref:x.href,side:want?'offer':'want',label:want?'For sale':'Wanted',price:Math.round(o.p),open:false,cond:x.condName||''};
   let th=findThread(o,about);if(!th){th={id:nowTs()+k,with:whoMini(o),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}
   th.msgs.push({from:'sys',ts:nowTs(),text:`Heads up: your ${want?'want':'ask'} of ${money(x.price)} crosses ${o.n.split(' ')[0]}'s ${want?'ask':'want'} of ${money(o.p)}. We let ${o.n.split(' ')[0]} know too. Talk it through. Nothing is a deal until you both confirm.`});th.ts=nowTs();
-  if(k===0)theyReply(th,{text:want?`Hi! Got a heads-up that you're after this. Mine's still available at ${money(o.p)}. Want to talk?`:`Hi! I hear you have one at ${money(x.price)}. I'm still looking. Can we work something out?`},3200);
+  {const RW=[`Hi! Got a heads-up that you're after this. Mine's still available at ${money(o.p)}. Want to talk?`,`Saw your want come in. I have one at ${money(o.p)} if you're interested.`,`Hey, I'm selling one at ${money(o.p)}. Happy to answer questions or send photos.`],
+    RS=[`Hi! I hear you have one at ${money(x.price)}. I'm still looking. Can we work something out?`,`Saw your listing at ${money(x.price)}. Is it still available?`,`Hey, I've been after one of these. Could I come take a look?`];
+   theyReply(th,{text:(want?RW:RS)[k%3]},3200+k*2600)}
   return {o,th}});if(C.length){saveDeals();updMsg()}
  const h=H[Math.floor(Math.random()*H.length)];
  const line=cross.length?`Your ${want?'want':'listing'} for <b>${t}</b> is on the board at ${pr}, and it crosses the other side of the market.`:want?`Your want for <b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Sellers nearby can see it now, and anyone who has one can reach you in Messages.`
