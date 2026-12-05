@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796498623-8606`
+  - Latest version: `1796498944-39eb`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -327,3 +327,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Board scope as quiet text tabs.** Games / Consoles / Accessories / Baskets on the games board are no longer pills: they are text tabs (`.bsc`, deliberately not `.pill`, so the global pill rules do not apply) sitting on the divider under Markets / Listings / Reviews. The selected tab is white, semi-bold and underlined. Baskets is dimmed in Reviews. The tabs sit in the same spot in every mode on desktop and phone (checked with `meas.py`). This is the first use of the "secondary filter" style in the Minimal first rule.
 
 - **Scope tabs centred vertically.** Each `.bsc` tab now fills the whole gap from the bottom of Markets / Listings / Reviews to the divider (48px on desktop, 44px on phone). A negative top margin cancels the view switch's bottom margin, so the words sit exactly halfway between the two and the underline still lands on the divider. The total height is the same as before, so nothing below moves (checked in every mode with `meas3.py`).
+
+- **By series moved up; console cards open the console's own market.** The games Search links (hero `.brquick` and `gameLinks`) now run All games, By series, By console, By maker, on both retro and current games.
+  - On By console (`viewConsoles`, retro and current), the console cards on a maker page (`viewMaker`) and that page's hardware list (`.hwl` rows are now links), a console opens the market for the console itself: `conHref(p)` points to the first console or handhelds entry in `p.hw` (`conIdx`), or the add-on for add-on systems. The console's page links on to its games ("Plays N games").
+  - Each card shows the console's fair value (loose), e.g. "About $98, 2,159 games".
+  - 7 small retro systems have no console in the hardware list (Videopac+, Arcadia 2001, VC 4000, Super Cassette Vision, PV-1000, CreatiVision, Adventure Vision), so their cards still open the games list.
+  - Trading cards will work the same way later: set and card instead of console and games.
