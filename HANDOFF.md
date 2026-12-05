@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796507677-6634`
+  - Latest version: `1796508595-32b2`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -393,3 +393,11 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 - **Home:** section descriptions use the full width (no 640px cap), so the Baskets line fits on one line on desktop.
 - **Jobs: distance.** Job role pages have a distance row under the schedule pills (Any distance, Within 5, 10, 25, 50 mi; remote posts always show) and a sort (Best pay or Closest to me), as underlined text tabs; column notes follow the sort. Every board sort menu now says "Closest to me" instead of "Nearest".
+
+## Maps (phase 1)
+- **Data** `data/dfw.json` (53 KB) is real geography for Dallas–Fort Worth, built from public datasets (see `tools/maps/README.md`): major highways, rivers and lakes and urban areas from Natural Earth 10m (public domain), county outlines from US Census via `us-atlas` (ISC), and 62 city points (Natural Earth for the big five, otherwise the median of each city's ZIP points in the US Cities Database, MIT).
+- **Library**: Leaflet 1.9.4 is shipped with the artifact (`lib/leaflet.js`, `lib/leaflet.css`, BSD-2 licence in `lib/leaflet-LICENSE.txt`) because artifact pages cannot load map tiles or anything from outside hosts (CSP: no remote images, no fetch to other hosts). No tile server: every layer is drawn from our own JSON in our colours. Loaded on first use (`loadLeaflet`).
+- **Privacy**: posts never get coordinates of their own. `mapPlace(home, miles, seed)` puts a post at a fixed, seeded bearing at its stated distance from your home area, snapped to a ~0.7 mile grid with a little jitter, and draws it as a soft ~1 km area plus a dot. "near <city>" uses the nearest of the 62 city points.
+- **Where**: item pages (desktop: Map button under the spread; phone: a map icon in the glass icon row) and job role pages (Map button by the distance tabs). `openMap(ctx)` opens a sheet: list on the left (All / Wants / Offers, distance tabs, sorted by distance, tap to fly to it) and the map on the right; on phone the map is on top. Your home area is a white dot with your search radius as a dashed ring. Remote jobs are counted, not drawn.
+- **Profile**: new "Home area" select (the 62 cities) next to the ZIP; the search radius setting draws the ring. (ZIP to location needs a ZIP centroid dataset we could not fetch here.)
+- **Next**: map card on each listing, Map on the market home boards, meetup spots in the deal steps, "Wanted near you" heat map, real street tiles for production (MapLibre + a hosted tile service).

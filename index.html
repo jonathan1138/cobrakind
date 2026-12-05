@@ -4428,6 +4428,39 @@ html body .clfrow .clfbtn{height:40px;min-height:40px;align-self:center}
 .jobmi button.on,.jobso button.on{color:#fff;font-weight:600;border-bottom-color:rgba(255,255,255,.7)}
 .jobmi button:hover,.jobso button:hover{color:var(--bone)}
 @media (max-width:760px){.jobnear{justify-content:flex-start;gap:6px}.jobmi{overflow-x:auto;scrollbar-width:none;max-width:100%}.jobmi button{flex:none}}
+/* maps */
+.mapbtn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;margin-top:6px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--bone);font:600 12px Inter,sans-serif;cursor:pointer}
+.mapbtn:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
+.jobnear .mapbtn{margin-top:0}
+html body .sheet.mapsheet{max-width:1100px;width:min(1100px,calc(100vw - 24px))}
+.mapsub{margin:0 0 10px}
+.mapwrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:12px;height:min(68vh,620px)}
+.maplist{display:flex;flex-direction:column;min-height:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:rgba(255,255,255,.02);overflow:hidden}
+.mapctl{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mapsd,.mapmi{display:flex;gap:2px;flex-wrap:wrap}
+.mapsd button,.mapmi button{border:0;background:transparent;color:var(--mist);font:500 13px Inter,sans-serif;padding:5px 8px;border-bottom:2px solid transparent;cursor:pointer}
+.mapsd button.on,.mapmi button.on{color:#fff;font-weight:600;border-bottom-color:rgba(255,255,255,.7)}
+.maprows{flex:1;overflow:auto;padding:4px}
+.maprow{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;text-align:left;color:var(--mist);cursor:pointer;font:inherit}
+.maprow:hover,.maprow.on{background:rgba(255,255,255,.06)}
+.maprow b,.mappop b{font:500 17px 'Space Grotesk',sans-serif;grid-row:1/3}
+.maprow b.a,.mappop b.a{color:var(--cobra)}.maprow b.b,.mappop b.b{color:var(--kind)}
+.maprow span,.mappop span{font:600 13px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maprow small,.mappop small{font-size:12px;color:var(--smoke)}
+.mapbox{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:#0b1220}
+.mapbox.leaflet-container{background:#0b1220;font-family:Inter,sans-serif}
+.mapnote{margin:10px 2px 0}
+.leaflet-tooltip.mapcity{background:transparent;border:0;box-shadow:none;color:rgba(237,232,221,.62);font:500 11px Inter,sans-serif;letter-spacing:.02em;padding:0;text-shadow:0 1px 3px #0b1220,0 0 6px #0b1220}
+.leaflet-tooltip.mapcity::before{display:none}
+.leaflet-tooltip.mapcity.r0{color:rgba(255,255,255,.88);font:700 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.leaflet-tooltip.mapcity.r1{color:rgba(237,232,221,.75);font-size:12px}
+.leaflet-tooltip.mapyou{background:#0E1524;color:#fff;border:1px solid rgba(255,255,255,.3);font:600 12px Inter,sans-serif;box-shadow:none}
+.leaflet-popup-content-wrapper{background:#111a2b;color:var(--bone);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
+.leaflet-popup-tip{background:#111a2b}
+.mappop{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;min-width:200px}
+.leaflet-control-zoom a{background:#111a2b!important;color:var(--bone)!important;border-color:rgba(255,255,255,.12)!important}
+.leaflet-control-attribution{background:rgba(11,18,32,.75)!important;color:var(--smoke)!important;font-size:10px}
+@media (max-width:760px){.mapwrap{grid-template-columns:1fr;grid-template-rows:46vh auto;height:auto}.mapbox{order:-1;height:46vh}.maplist{max-height:38vh}}
 /* adding several items to one basket */
 html body .sheet .sheethd .mkback+h2{flex:1;min-width:0;text-align:left;margin-left:4px}
 html body .sheet .sheethd:has(.mkback){display:flex;align-items:center;gap:4px}
@@ -5018,6 +5051,7 @@ function itemPage(o){
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
  const TWp=(M.wants.find(x=>x.p!=null)||{}).p,LAp=(M.offers.find(x=>x.p!=null)||{}).p,spread=TWp!=null&&LAp!=null?LAp-TWp:null;
  const L=rt?Rr.likes:M.wants,Rt=rt?Rr.dis:M.offers,n=Math.max(L.length,Rt.length);
+ if(!rt){const mr=x=>({p:x.p,pt:x.open?'Open':money(x.p),who:x.self?'You':x.n,d:x.self?0.6:x.d,k:(x.n||'')+'|'+Math.round(x.p||0),t:x.self?'Your post':''});st.mapCtx={title:o.title,sub:`${o.sub||''}${o.sub?'. ':''}${o.condLabel||''}. Wants and offers near you.`,seed:o.id||location.hash,wants:M.wants.map(mr),offers:M.offers.map(mr)}}
  const top=Math.max(...L.map(x=>x.p||0),...Rt.map(x=>x.p||0));
  const w=x=>rt?(x.p/top*100):x.open?18:(Math.max(.25,1-(Math.abs(x.p-M.fair)/M.fair))*100);
  const rng2=Lx=>{const P=Lx.filter(x=>!x.open&&x.p!=null).map(x=>x.p);return P.length?[P[0],P[P.length-1]]:[0,0]};const RA=rng2(L),RB=rng2(Rt);
@@ -5061,13 +5095,13 @@ const la=[],lb=[];
  setTimeout(()=>{try{addBack()}catch(e){}},0);
  const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${Rr.likes.length} recommend · ${Rr.dis.length} don't</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
- <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
+ <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button>${rt?'':`<button type="button" class="icob mapico" data-mapit="1" aria-label="See wants and offers on a map"><span class="icoc">${MAPIC.replace('width="14" height="14"','width="20" height="20"')}</span></button>`}</div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>
- <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?PN+' / '+NN:spread==null?'–':spread<=0?'Match':money(spread)}</b></div>
+ <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?PN+' / '+NN:spread==null?'–':spread<=0?'Match':money(spread)}</b>${rt?'':`<button type="button" class="mapbtn" data-mapit="1" aria-label="See wants and offers on a map">${MAPIC}Map</button>`}</div>
  <div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>
@@ -5869,12 +5903,13 @@ async function viewJobRole(s){
   <div class="jobrow2"><div class="jobtags"><span>${esc(x.sch)}</span>${x.where!=='On site'?`<span>${esc(x.where)}</span>`:''}${side==='a'?`<span>${esc(JOBEXP[x.exp])}</span>`:x.exp?`<span>${esc(JOBEXP[x.exp])} wanted</span>`:''}${(x.perks||[]).map(p=>`<span>${esc(p)}</span>`).join('')}</div>
   <div class="jobca">${x.mine?`<button type="button" class="pbtn sm danger" data-jrm="${x.id}">Remove</button>`:`<button type="button" class="pbtn sm ${side==='a'?'ca':'cb'}" data-jc="${side}:${x.id}">${side==='a'?'Message':'Apply'}</button>`}</div></div>
   ${x.note?`<p class="jobnote">${esc(x.note)}</p>`:''}</div></div>`;
+ {const mr=x=>({p:x.pay,pt:jobPay(x.pay,x.u),who:x.mine?'You':(x.n||x.co),d:x.d||1,remote:x.where==='Remote',k:String(x.id),t:x.head});st.mapCtx={title:r.n,sub:`${jobCatName(r.cat)}. People looking for work and employers hiring near you.`,seed:'job'+r.slug,labA:'Looking',labB:'Hiring',wants:P.seek.map(mr),offers:P.hire.map(mr)}}
  const gapTxt=S.gap==null?'–':S.gap>=0?`+${jobPay(S.gap,r.u)}`:`${jobPay(-S.gap,r.u)} apart`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#jobs">Jobs</a> / <a href="#jobs-${r.cat}">${esc(jobCatName(r.cat))}</a> / ${esc(r.n)}</p>
  <div class="jobhd">${jobArt(r)}<div><h1>${esc(r.n)}</h1><p class="lede">${esc(jobCatName(r.cat))}. Typical pay around ${jobPay(S.mid,r.u)} near you. ${pct}% of people in this line of work recommend it.</p></div></div>
  <div class="figs f4 jobfigs"><div><p>Typical pay</p><div class="v"><span class="d">${jobPay(S.mid,r.u)}</span></div></div><div><p>Looking for work</p><div class="v"><span class="d ka">${P.seek.length}</span></div></div><div><p>Hiring</p><div class="v"><span class="d kb">${P.hire.length}</span></div></div><div><p>${S.gap!=null&&S.gap>=0?'Pay overlap':'Pay gap'}</p><div class="v"><span class="d">${esc(gapTxt)}</span></div></div></div>
  <div class="jobsch" role="group" aria-label="Schedule">${[['any','Any schedule'],...JOBSCH.map(x=>[x,x])].map(([k,l])=>`<button type="button" class="pill${f.sch===k?' on':''}" data-jsch="${esc(k)}" aria-pressed="${f.sch===k}">${esc(l)}</button>`).join('')}</div>
- <div class="jobnear"><div class="jobmi" role="group" aria-label="Distance">${[[0,'Any distance'],[5,'Within 5 mi'],[10,'10 mi'],[25,'25 mi'],[50,'50 mi']].map(([k,l])=>`<button type="button" class="${f.mi===k?'on':''}" data-jmi="${k}" aria-pressed="${f.mi===k}">${l}</button>`).join('')}</div><div class="jobso" role="group" aria-label="Sort"><span>Sort</span>${[['pay','Best pay'],['near','Closest to me']].map(([k,l])=>`<button type="button" class="${f.sort===k?'on':''}" data-jso="${k}" aria-pressed="${f.sort===k}">${l}</button>`).join('')}</div></div>
+ <div class="jobnear"><button type="button" class="mapbtn" data-mapit="1">${MAPIC}Map</button><div class="jobmi" role="group" aria-label="Distance">${[[0,'Any distance'],[5,'Within 5 mi'],[10,'10 mi'],[25,'25 mi'],[50,'50 mi']].map(([k,l])=>`<button type="button" class="${f.mi===k?'on':''}" data-jmi="${k}" aria-pressed="${f.mi===k}">${l}</button>`).join('')}</div><div class="jobso" role="group" aria-label="Sort"><span>Sort</span>${[['pay','Best pay'],['near','Closest to me']].map(([k,l])=>`<button type="button" class="${f.sort===k?'on':''}" data-jso="${k}" aria-pressed="${f.sort===k}">${l}</button>`).join('')}</div></div>
  <div class="seg jobswitch" role="tablist" aria-label="Show"><button role="tab" data-jsw="a" class="${f.side!=='b'?'on':''}" aria-selected="${f.side!=='b'}">Looking for work <small>${seek.length}</small></button><button role="tab" data-jsw="b" class="${f.side==='b'?'on':''}" aria-selected="${f.side==='b'}">Hiring <small>${hire.length}</small></button></div>
  <div class="jobbook show-${f.side==='b'?'b':'a'}"><div class="jobcol a"><div class="jobcolh"><b>Looking for work</b><small>${f.sort==='near'?'Closest first':'Lowest rate first'}</small></div>${seek.length?seek.map(x=>card(x,'a')).join(''):`<p class="bempty">Nobody ${f.mi?'within '+f.mi+' miles':'with this schedule'} yet.</p>`}</div>
  <div class="jobcol b"><div class="jobcolh"><b>Hiring</b><small>${f.sort==='near'?'Closest first':'Highest pay first'}</small></div>${hire.length?hire.map(x=>card(x,'b')).join(''):`<p class="bempty">Nobody hiring ${f.mi?'within '+f.mi+' miles':'with this schedule'} yet.</p>`}</div></div>
@@ -7389,7 +7424,7 @@ async function openCarFinder(side,then,opts){
 // ---------- profile ----------
 const PIN_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg>';
 const STAR_SVG='<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 L14.6 8.7 L20.6 9.4 L16.1 13.5 L17.3 19.4 L12 16.4 L6.7 19.4 L7.9 13.5 L3.4 9.4 L9.4 8.7 Z" fill="currentColor"/></svg>';
-const PROF_DEF={name:'JD',handle:'jd',zip:'75201',radius:'50',bio:'Collector in Dallas. Classic consoles, pinball and old cars.',email:'',phone:'',contact:'In-app messages',meet:'Public meetup spots only',ship:'Local pickup or delivery',
+const PROF_DEF={name:'JD',handle:'jd',zip:'75201',home:'Dallas',radius:'50',bio:'Collector in Dallas. Classic consoles, pinball and old cars.',email:'',phone:'',contact:'In-app messages',meet:'Public meetup spots only',ship:'Local pickup or delivery',
  twostep:true,showdist:true,showwants:'Everyone',showratings:true,searchable:true,msgfrom:'Members with ratings',
  n_match:true,n_price:true,n_bids:true,n_msgs:true,n_digest:false,ch_push:true,ch_email:true,ch_text:false,quiet:'10 pm to 7 am'};
 function loadProf(){try{return {...PROF_DEF,...JSON.parse(localStorage.getItem('ck-profile')||'{}')}}catch(e){return {...PROF_DEF}}}
@@ -7425,8 +7460,8 @@ const cardC=(key,title,body,tint,count)=>`<details class="pcard pcol" data-pc="$
 async function favList(){const I=await aggIndex();return [...st.interests].filter(s=>I.catTab[s]).map(s=>({s,n:I.names[s],t:TABS.find(t=>t[0]===I.catTab[s])[1],href:'#'+(LIVE[s]||'cat-'+s),live:!!LIVE[s]}))}
 async function profSection(sec){
  const p=st.prof;
- if(sec==='profile')return card('Public profile',`<div class="pfgrid">${fld.text('name','Display name','Shown on your wants, listings and reviews')}${fld.text('handle','Username','Your profile link: cobrakind.com/@'+(p.handle||''))}${fld.text('zip','Home ZIP code','Used for distances. Others only see miles, never your address')}${fld.sel('radius','Search radius (miles)',['10','25','50','100','250','Nationwide'])}</div>${fld.area('bio','About you','A line or two buyers and sellers see on your profile')}`,GTINT[0])
-  +card('How others see you',`<div class="pview"><span class="pav">${esc((p.name||'JD').slice(0,2).toUpperCase())}</span><div><b>${esc(p.name||'JD')}</b><span class="small">@${esc(p.handle||'jd')}, Dallas area, member since 2024</span><span class="stars" role="img" aria-label="Member rating 4 of 5">★★★★<i>★</i></span> <span class="small">4.6 from 38 deals</span><p>${esc(p.bio||'')}</p></div></div>`,GTINT[1]);
+ if(sec==='profile'){const DFW=await load('data/dfw.json').catch(()=>null);const homes=DFW?DFW.cities.map(c=>c.n).sort():['Dallas'];return card('Public profile',`<div class="pfgrid">${fld.text('name','Display name','Shown on your wants, listings and reviews')}${fld.text('handle','Username','Your profile link: cobrakind.com/@'+(p.handle||''))}${fld.text('zip','Home ZIP code','Used for distances. Others only see miles, never your address')}${fld.sel('home','Home area',homes,'Where your map is centred. Others only see the area, never your address')}${fld.sel('radius','Search radius (miles)',['10','25','50','100','250','Nationwide'])}</div>${fld.area('bio','About you','A line or two buyers and sellers see on your profile')}`,GTINT[0])
+  +card('How others see you',`<div class="pview"><span class="pav">${esc((p.name||'JD').slice(0,2).toUpperCase())}</span><div><b>${esc(p.name||'JD')}</b><span class="small">@${esc(p.handle||'jd')}, ${esc(p.home||'Dallas')} area, member since 2024</span><span class="stars" role="img" aria-label="Member rating 4 of 5">★★★★<i>★</i></span> <span class="small">4.6 from 38 deals</span><p>${esc(p.bio||'')}</p></div></div>`,GTINT[1]);}
  if(sec==='favorites'){
   const I=await aggIndex(),cur=st.favTab||'items',doms=I.doms[cur],T=TABS.find(t=>t[0]===cur);let gi=0;
   const meta=await load('data/pinball_meta.json');const L=await favList();
@@ -7502,6 +7537,57 @@ async function profSection(sec){
   +card('Staying safe',`<p class="small">Meet in public, bring a friend for big deals, and test before you pay. Never pay by gift card or wire. Report a member from their profile or any message.</p>${fld.act('Safe meetup spots near you','Police stations and stores that welcome trades','See spots','spots')}`,GTINT[6]);
  return card('Get help',`${fld.act('Contact support','Usually answers within a day','Message support','sup')}${fld.act('Community rules','What can be posted and how deals work','Read rules','rules')}${fld.act('Fair housing and fair hiring','Posts cannot ask for protected traits like race, religion, sex, age or disability','Learn more','fair')}${fld.act('Report a problem','A post, a member or a bug','Report','rep')}`,GTINT[2]);
 }
+const MAPIC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L3 6.5 V20 L9 17.5 L15 20 L21 17.5 V4 L15 6.5 Z M9 4 V17.5 M15 6.5 V20"/></svg>';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mapit]');if(b&&st.mapCtx){e.preventDefault();openMap(st.mapCtx)}});
+/* ---------- maps: real Dallas–Fort Worth geography (Natural Earth, US Census), drawn in our colours with Leaflet.
+   Posts show as an approximate area, never an address: each sits at a fixed, seeded spot about its distance from you, rounded to a ~0.7 mile grid. ---------- */
+const MAPRAD=[0,5,10,25,50];
+function homeCity(D){const n=st.prof.home||'Dallas';return D.cities.find(c=>c.n===n)||D.cities.find(c=>c.n==='Dallas')}
+function loadLeaflet(){if(window.L)return Promise.resolve(window.L);if(loadLeaflet.p)return loadLeaflet.p;
+ return loadLeaflet.p=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='lib/leaflet.css';document.head.appendChild(l);
+  const s=document.createElement('script');s.src='lib/leaflet.js';s.onload=()=>ok(window.L);s.onerror=()=>{loadLeaflet.p=null;no(new Error('map library'))};document.head.appendChild(s)})}
+function mapPlace(home,d,seed){const R=rng('map'+seed),a=R()*Math.PI*2,dd=Math.max(.6,d||1);let lat=home[1]+Math.sin(a)*dd/69,lon=home[0]+Math.cos(a)*dd/(69*Math.cos(home[1]*Math.PI/180));
+ lat=Math.round(lat/.01)*.01+(R()-.5)*.004;lon=Math.round(lon/.01)*.01+(R()-.5)*.004;return [lat,lon]}
+function nearCity(D,ll){let b=null,bd=1e9;D.cities.forEach(c=>{const dy=(c.c[1]-ll[0])*69,dx=(c.c[0]-ll[1])*69*Math.cos(ll[0]*Math.PI/180),dd=dx*dx+dy*dy;if(dd<bd){bd=dd;b=c}});return b?b.n:''}
+async function drawBase(L,el,D,opts){const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,preferCanvas:true,zoomSnap:.25,maxBounds:[[D.bbox[1]-.3,D.bbox[0]-.4],[D.bbox[3]+.3,D.bbox[2]+.4]]});
+ if(!opts.mini)m.attributionControl.setPrefix('').addAttribution('Map data: Natural Earth, US Census');
+ const ll=r=>r.map(p=>[p[1],p[0]]);
+ D.urban.forEach(u=>L.polygon(u.p.map(P=>P.map(ll)),{stroke:false,fillColor:'#1d2840',fillOpacity:.75,interactive:false}).addTo(m));
+ D.counties.forEach(c=>L.polygon(c.p.map(ll),{color:'#ffffff',opacity:.09,weight:1,dashArray:'4 5',fill:false,interactive:false}).addTo(m));
+ D.lakes.forEach(k=>L.polygon(k.p.map(P=>P.map(ll)),{stroke:false,fillColor:'#1b4466',fillOpacity:.9,interactive:false}).addTo(m));
+ D.rivers.forEach(r=>L.polyline(ll(r.c),{color:'#1b4466',weight:1.6,opacity:.9,interactive:false}).addTo(m));
+ D.roads.forEach(r=>L.polyline(ll(r.c),{color:r.t==='i'?'#4a5672':'#36405a',weight:r.t==='i'?2.2:1.4,opacity:.95,interactive:false}).addTo(m));
+ const labs=D.cities.map(c=>({c,t:L.tooltip({permanent:true,direction:'center',className:'mapcity r'+c.r,interactive:false}).setLatLng([c.c[1],c.c[0]]).setContent(esc(c.n))}));
+ const showLabs=()=>{const z=m.getZoom();labs.forEach(({c,t})=>{const on=c.r===0||(c.r===1&&z>=9)||(c.r===2&&z>=10.25);if(on&&!m.hasLayer(t))t.addTo(m);if(!on&&m.hasLayer(t))m.removeLayer(t)})};
+ m.on('zoomend',showLabs);setTimeout(showLabs,0);return m}
+/* a whole board on a map, with a list beside it */
+async function openMap(o){const box=$('#intm');const f={side:'all',mi:0};
+ box.innerHTML=`<div class="sheet mapsheet" role="dialog" aria-modal="true" aria-labelledby="mp-h"><div class="sheethd"><h2 id="mp-h">${esc(o.title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><p class="small mapsub">${esc(o.sub||'')}</p><div class="mapwrap"><div class="maplist" id="mplist"><p class="small" style="padding:14px">Loading the map</p></div><div class="mapbox" id="mpbox"></div></div><p class="small mapnote">Areas are approximate: each post shows within about a mile of where it is, never an address. Map data: Natural Earth and US Census. People and posts are sample data.</p></div>`;
+ box.hidden=false;const close=()=>{box.hidden=true;if(map)map.remove()};box.querySelector('[data-close]').onclick=close;box.onclick=e=>{if(e.target===box)close()};
+ let map=null,L,D;try{[L,D]=await Promise.all([loadLeaflet(),load('data/dfw.json')])}catch(e){$('#mplist').innerHTML='<p class="small" style="padding:14px">The map did not load. Check your connection and try again.</p>';return}
+ if(box.hidden)return;
+ const home=homeCity(D),hc=home.c,R0=+st.prof.radius||25;
+ const P=[...o.wants.map(x=>({...x,s:'a'})),...o.offers.map(x=>({...x,s:'b'}))].filter(x=>!x.remote).map(x=>{const ll=mapPlace(hc,x.d,o.seed+'|'+x.s+'|'+(x.k||x.who+x.p));return {...x,ll,near:nearCity(D,ll)}});
+ const remote=[...o.wants,...o.offers].filter(x=>x.remote).length;
+ map=await drawBase(L,$('#mpbox'),D,{});
+ L.circle([hc[1],hc[0]],{radius:R0*1609,color:'#ffffff',opacity:.35,weight:1,dashArray:'5 6',fill:false,interactive:false}).addTo(map);
+ map.createPane('you').style.zIndex=640;
+ L.circleMarker([hc[1],hc[0]],{pane:'you',radius:6,color:'#0E1524',weight:2,fillColor:'#ffffff',fillOpacity:1}).bindTooltip(`You, ${esc(home.n)} area`,{direction:'top',className:'mapyou'}).addTo(map);
+ const lay=L.layerGroup().addTo(map);let marks=[];
+ const vis=()=>P.filter(x=>(f.side==='all'||x.s===f.side)&&(!f.mi||(x.d||0)<=f.mi)).sort((a,b)=>(a.d||0)-(b.d||0));
+ const card=x=>`<b class="${x.s}">${esc(x.pt||money(x.p))}</b><span>${esc(x.t||'')}</span><small>${esc(x.who)} · about ${x.d||1} mi, near ${esc(x.near)}</small>`;
+ const draw=()=>{lay.clearLayers();marks=[];const V=vis();
+  V.forEach((x,i)=>{const col=x.s==='a'?'#F5B82E':'#67E8F9';L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
+   const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(`<div class="mappop">${card(x)}</div>`,{closeButton:false,offset:[0,-4]}).addTo(lay);mk.on('click',()=>hl(i));marks.push(mk)});
+  $('#mplist').innerHTML=`<div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
+   <div class="mapmi" role="group" aria-label="Distance">${MAPRAD.map(k=>`<button type="button" class="${f.mi===k?'on':''}" data-mm="${k}" aria-pressed="${f.mi===k}">${k?k+' mi':'Any'}</button>`).join('')}</div></div>
+   <div class="maprows">${V.length?V.map((x,i)=>`<button type="button" class="maprow ${x.s}" data-mr="${i}">${card(x)}</button>`).join(''):'<p class="small" style="padding:10px 14px">Nothing within that distance.</p>'}${remote?`<p class="small" style="padding:8px 14px">${remote} remote post${remote===1?'':'s'} not on the map.</p>`:''}</div>`;
+  $('#mplist').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ms;draw()});
+  $('#mplist').querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{f.mi=+b.dataset.mm;draw()});
+  $('#mplist').querySelectorAll('[data-mr]').forEach(b=>{const i=+b.dataset.mr;b.onclick=()=>{hl(i);map.flyTo(V[i].ll,Math.max(map.getZoom(),11),{duration:.6});marks[i].openPopup()}})};
+ const hl=i=>{$('#mplist').querySelectorAll('.maprow').forEach((b,j)=>b.classList.toggle('on',j===i));const b=$('#mplist').querySelector(`[data-mr="${i}"]`);if(b)b.scrollIntoView({block:'nearest'})};
+ draw();
+ const pts=[[hc[1],hc[0]],...P.map(x=>x.ll)];map.fitBounds(L.latLngBounds(pts).pad(.15),{maxZoom:11});setTimeout(()=>map.invalidateSize(),60)}
 /* ---------- Home: what Cobra Kind is, in one page ---------- */
 const WLI=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 async function viewWelcome(){
