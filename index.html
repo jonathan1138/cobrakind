@@ -3634,6 +3634,35 @@ html body #band .rth,html body #band .rby,html body #band .r4{display:none}
  html body #app .w.hero:not(.hubhd)>div>h1,html body #app .w.hero:not(.hubhd)>div>.lede,html body #app .w.hero:not(.hubhd)>div:not(.heroart){position:relative;z-index:1}
  html body #app .w.hero:not(.hubhd)>div>.lede{padding-bottom:4px}
 }
+
+/* general post sheet: quiet category chip, live catalog matches, find-exact-title row */
+html body .sheet .pchosen{gap:8px 10px}
+html body .sheet .pchosen .fchip{background:rgba(255,255,255,.10)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important;border:0!important;border-radius:8px!important;padding:5px 9px 5px 11px!important;font:500 13px Inter,sans-serif!important;display:inline-flex;align-items:center;gap:6px}
+html body .sheet .pchosen .fchip span{opacity:.6;font-size:15px;line-height:1}
+html body .sheet .pchosen .fchip:hover span{opacity:1}
+html body .sheet .pchosen .small{color:var(--smoke);font-size:12.5px;flex:1 1 220px}
+html body .psug{display:flex;flex-direction:column;gap:1px;margin:8px 0 0;padding:4px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html body .psug .plab{margin:4px 10px 4px!important;font:500 11.5px Inter,sans-serif!important;color:var(--smoke)!important;letter-spacing:.02em}
+html body .psug>.small{margin:6px 10px;color:var(--smoke)}
+html body .psug button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-items:center;text-align:left;border:0;background:transparent;color:var(--bone);padding:7px 10px;border-radius:7px;cursor:pointer;font:inherit}
+html body .psug button:hover,html body .psug button:focus-visible{background:rgba(255,255,255,.07)}
+html body .psug button b{font:600 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .psug button span{grid-row:2;color:var(--smoke);font-size:12px}
+html body .psug button .chev{grid-row:1/3;grid-column:2;opacity:.45}
+html body .pfind{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:center;width:100%;margin:8px 0 0;padding:9px 12px;border:0;border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:var(--bone);text-align:left;cursor:pointer;font:400 13.5px Inter,sans-serif}
+html body .pfind:hover,html body .pfind:focus-visible{background:rgba(255,255,255,.06)}
+html body .pfind svg{grid-row:1/3;color:var(--smoke)}
+html body .pfind span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .pfind span b{font-weight:600}
+html body .pfind small{grid-column:2;color:var(--smoke);font-size:11.5px}
+
+/* desktop: want / sell buttons in the board's top corners when there is room beside the tabs */
+html body #band .hascorner>.bcorner{position:absolute;left:0;right:0;top:0;height:0;z-index:6;display:block;padding:0}
+html body #band .bcorner>div{position:absolute;top:var(--ct);height:var(--ch);width:var(--cw);display:flex}
+html body #band .bcorner>div:first-child{left:9px}html body #band .bcorner>div:last-child{right:9px}
+html body #band .bcorner button{width:100%!important;height:100%!important;padding:0 10px!important;font-size:13.5px!important;background:var(--board,#112233)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:8px}
+html body #band .bcorner button b{font-size:13.5px!important;white-space:nowrap}
+html body #band .bcorner button:hover{background:#18304a!important}
 </style>
 </head>
 <body>
@@ -5121,6 +5150,20 @@ async function openPost(ctx){
  const f={year:'',miles:'',side:ctx.side||'bid',cat:ctx.cat||'',title:ctx.title||'',cond:ctx.cond??(ctx.item&&!ctx.finder?st.cond:Math.min(1,(ctx.conds||GEN_CONDS).length-1)),ed:ctx.ed??st.ed,price:'',note:'',deliver:'Any',days:'30 days',photos:[],inc:0,open:false,ptitle:'',ptEdited:false};
  const E=ctx.edit||(st.editPost&&st.posts.find(p=>p.id===st.editPost&&(!ctx.item||p.item===ctx.item)))||null;st.editPost=null;
  if(E)Object.assign(f,{side:E.side,cond:E.cond,ed:E.ed??f.ed,price:E.open?'':String(E.price||''),note:E.note||'',deliver:E.deliver||'Any',days:E.days||'30 days',open:!!E.open,ptitle:E.ltitle||'',ptEdited:!!ctx.item&&!!E.ltitle,title:ctx.item?f.title:(E.title||''),cat:E.cat||f.cat,year:E.year?String(E.year):'',miles:E.miles?String(E.miles):''});
+ if(ctx.carry&&!E)Object.assign(f,ctx.carry);
+ /* live catalog matches for the free-text title, so a general post can land in an item's own market */
+ const psug=()=>{const k=catFinder(f.cat),v=f.title.trim().toLowerCase();if(ctx.item||!k||v.length<2||(k!=='games'&&k!=='pinball'))return '';
+  const D=openPost._d=openPost._d||{};if(!D[k]){if(!D['_'+k]){D['_'+k]=1;load(k==='games'?'data/search.json':'data/pinball.json').then(j=>{D[k]=j;const t=box.querySelector('[data-f="title"]');if(t&&document.activeElement===t)keep('[data-f="title"]');else if(t)keep()}).catch(()=>{})}return ''}
+  const W=v.split(/\s+/).filter(Boolean);let L;
+  if(k==='games'){const hay=r=>(r[0]+' '+(PK[r[1]]?PK[r[1]].short+' '+PK[r[1]].name:'')+' '+(r[3]||'')).toLowerCase();
+   const POPK=['nes','snes','n64','genesis','gameboy','gbc','gba','psx','ps2','gc','dreamcast','saturn','switch','ps5','ps4','xsx','switch2'];const rx=new RegExp('\\b'+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+   const sc=r=>{const t=r[0].toLowerCase();return (t===v?1000:0)+(t.startsWith(v)?30:0)+(rx.test(t)?20:0)+(POPK.includes(r[1])?25:0)+(MCLASSICS.has(r[0])?40:0)-t.length*.5};
+   let M=D[k].filter(r=>PK[r[1]]&&W.every(w=>hay(r).includes(w)));const inCat=M.filter(r=>gmCat(r[1])===f.cat);if(inCat.length)M=inCat;
+   L=M.map(r=>[sc(r),r]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).slice(0,5).map(r=>({ref:JSON.stringify([r[1],r[2]]),t:r[0],s:PK[r[1]].short+(r[3]?', '+r[3]:'')}))}
+  else{const hay=m=>(m.t+' '+m.mf+' '+(m.y||'')).toLowerCase();
+   L=D[k].filter(m=>W.every(w=>hay(m).includes(w))).sort((a,b)=>(b.t.toLowerCase().startsWith(v)-a.t.toLowerCase().startsWith(v))||((b.pr||0)-(a.pr||0))).slice(0,5).map(m=>({ref:String(m.i),t:m.t,s:m.mf+(m.y?', '+m.y:'')}))}
+  return `<div class="psug" role="list" aria-label="Matching titles">${L.length?`<p class="plab">In the catalog</p>`+L.map(x=>`<button type="button" role="listitem" data-psug='${esc(x.ref)}'><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${CHEV}</button>`).join(''):`<p class="small">No exact title matches yet. You can still post this as a general want.</p>`}</div>`};
+ const toItem=async c=>{if(!c)return;openPost({...c,side:f.side,carry:{price:f.price,note:f.note,deliver:f.deliver,days:f.days,open:f.open}})};
  const shortName=t=>{let x=String(t||'').split(/ - |: | \(/)[0].trim();return x.length>40?x.slice(0,39).trim()+'…':x};
  const autoTitle=()=>(f.side==='bid'?'Wanted: ':'For sale: ')+(ctx.years&&f.year?f.year+' ':'')+shortName(ctx.title);
  const YRX=/\b(19\d{2}|20[0-2]\d)\b/;
@@ -5148,9 +5191,9 @@ async function openPost(ctx){
   <div class="pexp ${bid?'a':'b'}"><b>${bid?'This is a bid to buy.':'This is an offer to sell.'}</b><span>${bid?'You name the most you will pay. If a seller meets your price, match up and agree with them to buy at that price.':'You name the least you will take. If a buyer meets your price, agree with them to sell at that price.'}</span></div>
   <div class="pside" role="tablist" aria-label="Want or sell"><button type="button" role="tab" data-side="bid" class="a${bid?' on':''}" aria-selected="${bid}">Post a want<small>I want this</small></button><button type="button" role="tab" data-side="sell" class="b${bid?'':' on'}" aria-selected="${!bid}">Place a sell<small>I have it</small></button></div>
   ${ctx.item?`<label class="pblk"><span class="plab">Listing title</span><input type="text" class="pin" data-f="ptitle" value="${esc(f.ptitle)}" maxlength="80"></label>`
-   :`<div class="pblk"><p class="plab">Category</p>${f.cat?`<div class="pchosen"><button type="button" class="fchip" data-uncat="1" aria-label="Change category">${esc(I.names[f.cat])} <span aria-hidden="true">×</span></button><span class="small">${esc(TABS.find(t=>t[0]===I.catTab[f.cat])[1])}${LIVE[f.cat]?'. For one specific title, post from its own page so it lands in that order book.':''}</span></div>`
+   :`<div class="pblk"><p class="plab">Category</p>${f.cat?`<div class="pchosen"><button type="button" class="fchip" data-uncat="1" aria-label="Change category">${esc(I.names[f.cat])} <span aria-hidden="true">×</span></button><span class="small">${esc(TABS.find(t=>t[0]===I.catTab[f.cat])[1])}${catFinder(f.cat)?'. Search below for one exact title, or post a general want here.':''}</span></div>`
     :`<label class="favsrch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Find a category</span><input type="search" id="pcq" placeholder="Find a category, like watches or boats" value="${esc(f.catQ||'')}" autocomplete="off"></label><div class="cats favhits">${catHits.map(c=>`<button type="button" class="cat" data-pcat="${c}">${esc(I.names[c])}<small>${esc(TABS.find(t=>t[0]===I.catTab[c])[1])}</small></button>`).join('')}</div>`}</div>
-    <label class="pblk"><span class="plab">${bid?'What are you looking for?':'What are you selling?'}</span><input type="text" class="pin" data-f="title" value="${esc(f.title)}" placeholder="${isCar()?(bid?'Like: 2002 Honda Civic EX':'Like: 2002 Honda Civic EX, one owner'):bid?'Like: Rolex Submariner, 2010s, box and papers':'Like: Shimano 105 groupset, lightly used'}" maxlength="80"></label>`}
+    <label class="pblk"><span class="plab">${bid?'What are you looking for?':'What are you selling?'}</span><input type="text" class="pin" data-f="title" value="${esc(f.title)}" placeholder="${isCar()?(bid?'Like: 2002 Honda Civic EX':'Like: 2002 Honda Civic EX, one owner'):bid?'Like: Rolex Submariner, 2010s, box and papers':'Like: Shimano 105 groupset, lightly used'}" maxlength="80"></label>${psug()}${catFinder(f.cat)?`<button type="button" class="pfind" data-pfind="1"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>${f.title.trim()?`Find <b>${esc(f.title.trim())}</b> in ${esc(I.names[f.cat])}`:`Find the exact title in ${esc(I.names[f.cat])}`}</span><small>So it lands in that item's own market</small></button>`:''}`}
   ${carMode?`<div class="pgrid2 carreq">${ctx.years?`<label class="pblk"><span class="plab">Model year <i class="req">Required</i></span><select class="pin" data-cy="1"><option value="">${bid?'Pick the year you want':'Pick the year'}</option>${ctx.years.map(y=>`<option${String(y)===String(f.year)?' selected':''}>${y}</option>`).join('')}</select></label>`:''}
    ${bid&&milesBand?'':`<label class="pblk"><span class="plab">${bid?'Most miles you will accept':'Mileage'}${bid?'':' <i class="req">Required</i>'}</span><div class="pmiles"><input type="text" class="pin" inputmode="numeric" data-f="miles" value="${f.miles?fmt(+f.miles):''}" placeholder="${bid?'Optional, like 80,000':'Like 84,500'}" autocomplete="off"><span>miles</span></div>${!bid&&milesBand&&Number(f.miles)>0?`<small class="small">Shows in the ${esc(CMILES[f.cond])} market.</small>`:''}</label>`}</div>
    ${carMsg?`<p class="carmsg" role="status">${esc(carMsg)}</p>`:''}`:''}
@@ -5166,7 +5209,7 @@ async function openPost(ctx){
   <div class="pblk"><p class="plab">Keep it up for</p><div class="pchips">${['7 days','30 days','Until I cancel'].map(d=>`<button type="button" class="pill${f.days===d?' on':''}" data-days="${d}" aria-pressed="${f.days===d}">${d}</button>`).join('')}</div></div></div>
   ${bid?PH():''}
   <div class="ppre"><p class="plab">On the board it shows as</p><div class="prow ${bid?'a':'b'}"><span><b>${esc(ctx.item?(f.ptitle||ctx.title):(f.title||(bid?'What you want':'What you are selling')))}</b><small>${bid?'Your want':'Your listing'}, ${esc(f.cond<0?'Any condition':conds[f.cond]||'')}${ctx.item?'':f.cat?', '+esc(I.names[f.cat]):''}, ${esc(st.prof.zip?'Dallas area':'near you')}</small></span><b class="pv">${f.open?OT(!bid):p?money(p):'$0'}</b></div></div>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${bid?'a':'b'}" data-go="1"${ready?'':' disabled'}>${E?'Save changes':bid?'Post want':'Place sell'}${f.open?', open to price':p?' '+money(p):''}</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${bid?'a':'b'}" data-go="1"${ready?'':' disabled'}>${ready||E?`${E?'Save changes':bid?'Post want':'Place sell'}${f.open?', open to price':p?' '+money(p):''}`:!ctx.item&&!f.cat?'Pick a category':!ctx.item&&!f.title.trim()?(bid?'Say what you want':'Say what you are selling'):!(f.open||p>0)?(bid?'Set your bid to post':'Set your ask to post'):!yearOK?'Pick the model year':'Add the mileage'}</button></div></div>`;
   bind();
  };
  const keep=(sel)=>{const sh=box.querySelector('.sheet'),y=sh?sh.scrollTop:0;draw();box.querySelector('.sheet').scrollTop=y;if(sel){const n=box.querySelector(sel);if(n){n.focus({preventScroll:true});const L=n.value.length;try{n.setSelectionRange(L,L)}catch(e){}}}};
@@ -5184,6 +5227,8 @@ async function openPost(ctx){
   box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const d=+b.dataset.step;step(d);keep(Number(f.price)>0||d>0?'[data-step="'+d+'"]':'[data-step="1"]')});
   const pi=box.querySelector('#pprice');if(pi)pi.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();step(e.key==='ArrowUp'?1:-1);keep('#pprice')}};
   box.querySelectorAll('[data-pcat]').forEach(b=>b.onclick=()=>{f.cat=b.dataset.pcat;f.catQ='';keep('[data-f="title"]')});
+  box.querySelectorAll('[data-psug]').forEach(b=>b.onclick=async()=>{const k=catFinder(f.cat),r=b.dataset.psug;toItem(await itemCtx(k,k==='games'?JSON.parse(r):+r))});
+  {const pf=box.querySelector('[data-pfind]');if(pf)pf.onclick=()=>findPrefilled(catFinder(f.cat),f.side==='bid'?'want':'sell',toItem,f.title.trim())}
   const uc=box.querySelector('[data-uncat]');if(uc)uc.onclick=()=>{f.cat='';keep('#pcq')};
   const cq=box.querySelector('#pcq');if(cq)cq.oninput=()=>{f.catQ=cq.value;keep('#pcq')};
   box.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{let v=i.value;if(i.dataset.f==='price'){v=v.replace(/[^\d]/g,'').slice(0,8);i.value=v}if(i.dataset.f==='miles'){v=v.replace(/[^\d]/g,'').slice(0,7);i.value=v?fmt(+v):''}f[i.dataset.f]=v;if(i.dataset.f==='ptitle')f.ptEdited=true;if(i.dataset.f!=='note')keep('[data-f="'+i.dataset.f+'"]')});
@@ -5450,6 +5495,10 @@ async function itemCtx(kind,ref){
  return {finder:'pinball',item:'pm'+m.i,href:`#pm-${m.i}`,title:m.t,sub:m.mf+(m.y?' '+m.y:''),cat:'pinball-machines',conds:CL,eds:eds.length>1?eds:null,thumb:thumb(pinColor(m),'pin'),
   mk:(c,e)=>pinMarket(m,modern?c:c+1,e||0)};
 }
+/* which catalog search (finder) serves a category, if any */
+function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='funko-pop')return 'funko';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
+ const k=typeof FXT!=='undefined'&&Object.keys(FXT).find(k=>FXT[k].s===c);return k?'fx:'+k:''}
+async function findPrefilled(kind,side,then,q){await openFinder(kind,side,then,{noGen:true});const inp=document.querySelector('#intm #fdq');if(inp&&q){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));if(inp.oninput)inp.oninput()}}
 async function openFinder(kind,side,then,opts){
  if(kind==='cars')return openCarFinder(side,then,opts);
  if(kind==='funko')return openFunkoFinder(side,then,opts);
@@ -6890,15 +6939,22 @@ addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeou
    The real buttons stay where the page drew them (hidden); the docked copies click them. */
 function dockDeal(){const band=document.getElementById('band');if(!band)return;const f=band.querySelector(':scope .bframe, :scope .hotb');
  let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');
- if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock')}return}
- const key=src.innerHTML;let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
- d=document.createElement('div');d.className='bdock'+(src.classList.contains('rt')?' rt':'');d.dataset.k=key;
+ if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock','hascorner')}return}
+ /* desktop with room beside the centred tabs: the two buttons sit in the board's top corners instead of a bottom strip */
+ const tb=f.querySelector(':scope>.lmtabs');let room=0;if(tb&&matchMedia('(min-width:761px)').matches){room=Math.round(tb.getBoundingClientRect().left-f.getBoundingClientRect().left)}
+ const corner=room>=140,cw=Math.min(150,room-40);
+ const key=src.innerHTML+(corner?'|c'+cw+'|'+tb.offsetTop:'');let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
+ d=document.createElement('div');d.className='bdock'+(corner?' bcorner':'')+(src.classList.contains('rt')?' rt':'');d.dataset.k=key;
  src.querySelectorAll('button').forEach(b=>{const w=document.createElement('div');const c=document.createElement('button');c.type='button';c.className=b.className;c.innerHTML=b.innerHTML;c.addEventListener('click',e=>{e.preventDefault();b.click()});w.appendChild(c);d.appendChild(w)});
+ if(corner){d.style.setProperty('--ct',tb.offsetTop+'px');d.style.setProperty('--ch',tb.offsetHeight+'px');d.style.setProperty('--cw',cw+'px');f.appendChild(d);f.classList.remove('hasdock');f.classList.add('hascorner');
+  {const mo=f.querySelector(':scope>.hlist>.more.inlist');if(mo){f.querySelector(':scope>.hlist').after(mo);mo.classList.remove('inlist')}}
+  const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');f.style.setProperty('--dk','0px');return}
+ f.classList.remove('hascorner');
  f.appendChild(d);f.classList.add('hasdock');{const mo=f.querySelector(':scope>.more'),hl=f.querySelector(':scope>.hlist');if(mo&&hl){hl.appendChild(mo);mo.classList.add('inlist')}}const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');
  f.style.setProperty('--dk',Math.round(d.offsetHeight)+'px')}
 new MutationObserver(()=>requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})).observe(app,{childList:true,subtree:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
-addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
+addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}try{dockDeal()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
 load('data/platforms.json').then(d=>{P=d;P.forEach(p=>PK[p.key]=p);route()}).catch(()=>{app.innerHTML='<div class="w"><p class="empty">The catalog did not load. Reload the page.</p></div>'});
 }
