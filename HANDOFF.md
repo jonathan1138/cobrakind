@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796438807-f6b8`
+  - Latest version: `1796439208-d5f5`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -269,3 +269,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Hero mark removed; Aggre-gator wording (Dec 4):** JD dropped the Cobra Kind mark from the main page hero (the `.herologo` markup is gone; its CSS is inert). The empty Aggre-gator box now reads "Feed the Aggre-gator: Combine whole markets, like Collectibles or Vehicles, with single categories, like Retro video games or Apartments for rent. Tap here or use Filter to pick your favorites." The Aggre-gator page intro reads "Combine markets and categories into one view. ..."
 - **Item control bar (Dec 4):** the item page bar with This market / Reviews and the condition chips (`.ghead>.ctlrow`, and its `.modesw`) is solid navy ink (`--pg`) with no blur, so it no longer picks up a blue tint from what is behind it.
 - **L2 photo cards (Dec 4):** the item market view (L2, This market mode) uses photo cards like the MC rows. `itemPage` gets a row-art thunk `o.th` (games `obj(g,p,false,i)`, pinball `pinObj(m)`, Funko `fkObj(m)`, other Funko lines `fxObj(m)`, cars `carObj(e)`); `l2card(x,side,k)` builds each card (`.l2p`): a picture on the outer side (`.l2ph`, 64 x 80 desktop, 44 x 60 phone; the listing's own photo when it has one), then four lines: the note (`.l2t`), condition (" or better" on wants) and distance (`.l2s`, distance in `.txd` so the from-post highlight still finds it), "Wanted by / Posted by" with avatar, name and stars (`.l2by`), and "Posted Xh/d ago · Can deliver / Pickup only" (`.l2r4`, the same seeded age the post page shows). Prices stay toward the spread (wants right, offers left) and keep the depth fill. Wants show the catalog art on a dark tile; offers look like seller photos: a seeded surface colour (`L2SURF`), slight tilt and scale, top-left sheen, vignette and a contact shadow. On phones the note runs full width on top, the condition text, "Wanted by" label and delivery are hidden, and wants prices sit left. Reviews mode is unchanged.
+- **AggreGator spelling (Dec 4):** "Aggre-gator" is now spelled "AggreGator" everywhere (button, crumbs, hints, empty box, settings). Earlier notes in this file that say "Aggre-gator" mean the same thing.
