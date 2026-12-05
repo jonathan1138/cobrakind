@@ -3594,6 +3594,23 @@ html body #band .rth,html body #band .rby,html body #band .r4{display:none}
  html body #band .split:not(.rated) .rthi>.pm,html body #band .split:not(.rated) .rthi>.obj{width:200px!important;max-width:200px!important;margin:0!important}
  html body #band .split:not(.rated) .rgen{display:grid;place-items:center;width:200px;height:260px;background:var(--gt);font:700 80px 'Space Grotesk',sans-serif;color:rgba(255,255,255,.55)}
 }
+
+/* MC fills the screen height: phones down to just above the tab bar, desktop down to the bottom edge */
+@media(max-width:760px){
+ html body #band .split .half .list{max-height:max(360px,calc(100svh - 200px))!important}
+ /* phone cards: picture a bit bigger and one more line (when posted) */
+ html body #band .split:not(.rated) .half .list .tick{grid-template-columns:minmax(0,1fr) 50px!important;column-gap:6px!important;grid-template-areas:"t t" "px th" "s th" "by th" "r4 th"!important}
+ html body #band .split:not(.rated) .half .list .tick>.rth{width:50px!important;height:76px!important;border-radius:6px}
+ html body #band .split:not(.rated) .half .list .tick>.rby{font-size:10.5px!important;gap:4px!important}
+ html body #band .split:not(.rated) .rthi{zoom:.25!important;height:300px!important}
+ html body #band .split:not(.rated) .rthi:has(>.fkob){zoom:.34!important;height:224px!important}
+ html body #band .split:not(.rated) .r4 .r4d{display:none}
+ html body #band .split:not(.rated) .half .list .tick>.r4{grid-area:r4;grid-column:1;max-width:100%;display:block!important;font:400 10.5px/1.3 Inter,sans-serif;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
+@media(min-width:761px){
+ html body #band .split .half .list{max-height:max(560px,calc(100vh - 152px))!important}
+ html body #band .rthi:has(>.fkob){zoom:.4}
+}
 </style>
 </head>
 <body>
@@ -3785,8 +3802,8 @@ function rowBy(x,pk,kind){let w;
  else if(x.nm)w={n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3};
  else{const R=rng('post'+pk);const n=PEOPLE[Math.floor(R()*PEOPLE.length)];w={n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}}
  const want=['wants','jwants','cwants'].includes(kind);
- const l4=[x.age!=null?`Posted ${ago(x.age)}`:'',x.dl?'Can deliver':(want?'':'Pickup only')].filter(Boolean).join(' · ');
- return `<span class="rby"><span class="rbyl">${want?'Wanted by':'Posted by'}</span><i class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</i><span class="rbyn">${esc(w.n)}</span><span class="rbys">★${w.st}</span></span>${l4?`<span class="r4">${esc(l4)}</span>`:''}`}
+ const l4a=x.age!=null?`Posted ${ago(x.age)}`:'',l4b=x.dl?'Can deliver':(want?'':'Pickup only');const l4=l4a||l4b?`${esc(l4a)}${l4b?`<span class="r4d">${l4a?' · ':''}${esc(l4b)}</span>`:''}`:'';
+ return `<span class="rby"><span class="rbyl">${want?'Wanted by':'Posted by'}</span><i class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</i><span class="rbyn">${esc(w.n)}</span><span class="rbys">★${w.st}</span></span>${l4?`<span class="r4">${l4}</span>`:''}`}
 function bandRow(kind,key,x){
  const rated=kind==='best'||kind==='worst';
  const val=rated?`${kind==='best'?x.like:100-x.like}%`:(x.pt||money(x.price));

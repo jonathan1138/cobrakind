@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796432735-b539`
+  - Latest version: `1796433442-ea55`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -249,9 +249,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Market component, "MC" (Dec 4):** JD's name for the market home board (Markets / Listings / Reviews tabs with the two columns).
 - **Desktop market homes (Dec 4, 761px and wider; phones unchanged):**
   - Hero art sits at the top right beside the browse bar and is capped at 300px wide, so the hero is about as tall as its text and the MC moves up (pinball MC top went from ~676px to ~444px).
-  - The MC is taller: lists up to 752px, so the board is 818px (was 538px) and shows about six rows a side.
+  - The MC fills the screen height: list max-height `max(560px, 100vh - 152px)`, so with the board scrolled up under the header its bottom sits about 10px above the window edge (814px tall on a 900px window).
   - Listing rows (`bandRow`) carry the item's own picture on the left (`rowThumb()`: the catalog art thunk `x.th` set in `pinRows` / `gameRows` / `fkRows` / `fxRows`, drawn at 200px and zoomed to .38 into a 76 x 84 tile; rows without art get a tinted initials tile), then four lines: title, maker / year and distance, "Wanted by" or "Posted by" with avatar, name and stars (`rowBy()`, the same seeded person the listing page shows), and "Posted 3d ago · Can deliver / Pickup only". Price top right, Listing button bottom right.
   - Reviews rows get a 52px picture (`ratedRow` now takes the art thunk); Markets rows get a 46px picture after the rank (copied through the group builder).
   - The docked want / sell strip is solid (board colour, no blur) and the buttons are filled abyss `#112233` with a light outline, so they read as part of the MC.
   - Phones: see the phone listing cards note below; Reviews and Markets rows on phones have no picture.
 - **Phone listing cards (Dec 4):** on the MC Listings tab, each phone card is five lines with a small picture on the right (40 x 52, the same catalog art zoomed to .2): title on its own row, price, maker / year, distance, and who (avatar, name, stars; no "Posted by" label). Tighter padding (7px 8px). The small Listing button is gone on phones; tapping the picture opens the listing (on desktop too), tapping the rest of the card opens the market as before. The phone dock is now solid like desktop (board colour strip, abyss buttons).
+- **Phone MC height and cards v2 (Dec 4):** on phones the MC fills the screen too: list max-height `max(360px, 100svh - 200px)`, so scrolled up under the header its bottom sits about 10px above the tab bar (704px tall on an 844px phone). Phone listing cards are now six lines: title, price, maker / year, distance, who, "Posted 3d ago" (the delivery note is desktop only), with a bigger picture on the right (50 x 76; pinball and game art zoomed .25, Funko .34).
