@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796433442-ea55`
+  - Latest version: `1796433759-fda8`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -256,3 +256,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Phones: see the phone listing cards note below; Reviews and Markets rows on phones have no picture.
 - **Phone listing cards (Dec 4):** on the MC Listings tab, each phone card is five lines with a small picture on the right (40 x 52, the same catalog art zoomed to .2): title on its own row, price, maker / year, distance, and who (avatar, name, stars; no "Posted by" label). Tighter padding (7px 8px). The small Listing button is gone on phones; tapping the picture opens the listing (on desktop too), tapping the rest of the card opens the market as before. The phone dock is now solid like desktop (board colour strip, abyss buttons).
 - **Phone MC height and cards v2 (Dec 4):** on phones the MC fills the screen too: list max-height `max(360px, 100svh - 200px)`, so scrolled up under the header its bottom sits about 10px above the tab bar (704px tall on an 844px phone). Phone listing cards are now six lines: title, price, maker / year, distance, who, "Posted 3d ago" (the delivery note is desktop only), with a bigger picture on the right (50 x 76; pinball and game art zoomed .25, Funko .34).
+- **Desktop page bottom (Dec 4):** on 761px and wider, `main` has 16px bottom padding instead of 110px (the 110px is room for the phone tab bar, which desktop does not have), so at the bottom of a market home the MC ends 16px above the window edge instead of leaving a ~110px empty band. Phones keep 110px.
