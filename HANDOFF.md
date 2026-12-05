@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796504577-e285`
+  - Latest version: `1796505135-dcc3`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -371,3 +371,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Sample want baskets: w1 Every Zelda (Dana K.), w2 Castlevania (Luis G., whole only), w3 garage pinball wish list (Noah P., shared).
 
 - **Home page (`#welcome`, `viewWelcome`)** — a Home tab sits left of Markets in the desktop toolbar (prepended to `#dtabs`; the phone bottom bar is unchanged, and the logo now goes to Home on both). The page shows what Cobra Kind does: hero "Every market, both sides." (gradient marigold to cyan) with an example two-sided market card (labelled Example); real catalog counts (markets from `markets.json`, games and systems from `platforms.json`, pinball from `pinball_meta.json`, 1,557 car models, 23,186 Funko items); "From want to deal" in four steps joined by marigold-to-cyan arrows; both basket flows (`bkFlow`, have and want, shown stacked on phones too); eight feature cards linking into the app; three trust points; closing CTA. The default landing page is still Markets (`#home`).
+
+- **Home example market redone:** the hero card is now a real catalog item (the SNES classic with the fullest sample book among a few candidates, so the board is always full; today A Link to the Past) using the same `market()` sample data its own page shows, and it links there. Wants and offers meet in the middle with depth bars that grow from the centre, the best row on each side outlined, member initials, a spread pill, a last-deal sparkline (marigold to cyan, fair value dashed) and a gradient glass border. Home classes are now `hm*` (the old `wl*` names clashed with the watchlist's `.wlr`).
