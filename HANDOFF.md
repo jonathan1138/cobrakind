@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796500930-261c`
+  - Latest version: `1796501018-39ae`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -338,3 +338,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Hardware pages pass `dropLabel` (used as the button's aria-label) and `dropMore`. The menu lists: N games for that console, the sibling consoles or accessories, then "All <console> consoles and accessories".
   - Desktop is unchanged: `.gdrop` is hidden there and the links show as before.
   - Pages whose `.rels` has no in-app links (games, Funko, sets today) get no menu.
+
+- **Browse / Search bar on market heroes is more see-through:** still navy ink, now at 36% (was 62%), with a 5px blur (was 12px), so the hero art shows through while the colour stays the same.
