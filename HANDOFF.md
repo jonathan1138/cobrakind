@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796442560-4181`
+  - Latest version: `1796442742-ad37`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -280,3 +280,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Messages chat room (Dec 4):** inside a conversation (`#messages-<id>`) the page is the room: the crumb reads "Messages / <name>" and its back button always goes to the inbox (`#messages`); the "Messages / N conversations" heading is replaced by `.roomhd`: market › post (label and price, linked) on a small line, the item name as the title (linked to the item), then avatar, name, stars and "N mi away", with "See the deal" on the right when there is one. The old header inside the chat pane (`.thhd`) is hidden there. New threads keep the post's distance (`about.d`); older ones get a seeded distance. On phones the message list is capped (`100svh - 360px`) so the compose bar sits above the tab bar like a chat app. Offer messages with no text no longer draw an empty bubble (`.msg.notext`).
 - **Message rate (Dec 4):** the "Slow down a little" nudge now kicks in only after 5 of your messages in 30 seconds (was 3). The "You just sent that" check for an identical repeat stays.
 - **Messages keep the keyboard (Dec 4):** sending a message, and a reply arriving, no longer rebuild the whole page: `viewMessages(id, true)` swaps only the room header, the thread list, the message list, the Deal button and the quick replies, and leaves the compose box (and its focus) alone. Tapping send keeps focus in the box (mousedown prevented; on touch the tap submits the form itself), so the phone keyboard stays up while you chat.
+- **Chat no longer jumps (Dec 4):** on phones the message list in a chat room has a fixed height (`flex:none; height:max(260px, 100svh - 360px)`), so the compose bar stays in one place while messages arrive. Soft updates keep the `#msgs` element (and its scroll), append only the new bubbles and glide to the bottom; the room header, thread list and Deal button are only swapped when they actually changed.
