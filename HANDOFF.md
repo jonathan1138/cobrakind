@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796507155-5881`
+  - Latest version: `1796507402-4f34`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -389,3 +389,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Toolbar order and header widths:** Search is now right after Markets in both bars (top: Home, Markets, Search, Watchlist, Baskets, Messages, Blotter; bottom: Markets, Search, Watchlist, Baskets, Messages, Blotter). On desktop the cobrakind wordmark always shows (it used to hide from 761 to 1000px); the header search bar takes what space is left and is hidden below 880px, where the Search tab takes over.
 - **Home:** the small "COBRA KIND" line above the headline is gone (the logo already says it).
 - **Cars search by model year** (`carHit`): a four-digit year (1800s to 2000s) matches any car built that year, so "2021 Terrain" finds the GMC Terrain (2010 to 2024). Used by All cars, the car finder and the site search; the site search also matches a typed year against game and pinball release years.
+- **Stock photos off by default in baskets** (`bkStock`, basket field `stock`): in a have basket an item without the owner's own photos shows its drawing, never a catalog or member stock photo (today that means pinball machines with a catalog photo, like Twilight Zone, and member-added catalog items). A "Use stock photos" switch sits on the new-basket sheet (off) and in "How this basket is used" on the basket page. Want baskets always may use stock photos, since nothing is being sold from them. `collInfo` now keeps a `draw` alongside any `ph`.

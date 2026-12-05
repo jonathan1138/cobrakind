@@ -7692,9 +7692,9 @@ async function collInfo(refs){
    const sub=cxSub({...F,kind});const ph=c?userPhoto('cx'+c.id):(q&&q.photo);
    const status=c?'live':q.status==='rejected'?'rejected':'pending';
    out[r]={t:F.title,sub,grp:games?(p?p.name:'Other video games'):kind==='funko'?(F.license||'Other')+' Pops':(F.maker||'Other')+' pinball',href:c?'#cx-'+c.id:'',kind:KN[kind][1],status,reason:q&&q.reason,
-    art:ph?`<div class="clph"><img src="${ph}" alt="${esc(F.title)}"></div>`:`<div class="clpend ${status}"><b>${esc(F.title)}</b><small>${status==='live'?'Member added':status==='rejected'?'Not accepted':'Pending review'}</small></div>`,fair:c?customM(c,1,kind).fair:0};return}
+    ph:ph||'',draw:`<div class="clpend ${status}"><b>${esc(F.title)}</b><small>${status==='live'?'Member added':status==='rejected'?'Not accepted':'Pending review'}</small></div>`,art:ph?`<div class="clph"><img src="${ph}" alt="${esc(F.title)}"></div>`:`<div class="clpend ${status}"><b>${esc(F.title)}</b><small>${status==='live'?'Member added':status==='rejected'?'Not accepted':'Pending review'}</small></div>`,fair:c?customM(c,1,kind).fair:0};return}
   if(a[0]==='hw'){const p=PK[a[1]],j=+a[2],h=p&&p.hw[j];if(!h)return;out[r]={t:h.n,sub:hwSub(p,h),grp:p.name,href:'#hw-'+p.key+'-'+j,kind:'Video games',hw:1,art:hwObj(p,j),fair:hwMarket(p,j,1).fair};return}
-  if(a[0]==='pm'){const m=PB&&PB.find(x=>x.i===+a[1]);if(!m)return;const ph=PHOTOS[m.i];out[r]={t:m.t,sub:m.mf+(m.y?' '+m.y:''),grp:m.mf+' pinball',href:'#pm-'+m.i,kind:'Pinball',ph:ph||'',art:ph?`<div class="clph"><img src="${ph}" alt="${esc(m.t)}" loading="lazy"></div>`:pinObj(m),fair:pinMarket(m,2,0).fair}}
+  if(a[0]==='pm'){const m=PB&&PB.find(x=>x.i===+a[1]);if(!m)return;const ph=PHOTOS[m.i];out[r]={t:m.t,sub:m.mf+(m.y?' '+m.y:''),grp:m.mf+' pinball',href:'#pm-'+m.i,kind:'Pinball',ph:ph||'',draw:pinObj(m),art:ph?`<div class="clph"><img src="${ph}" alt="${esc(m.t)}" loading="lazy"></div>`:pinObj(m),fair:pinMarket(m,2,0).fair}}
   else{const d=G[a[1]],p=PK[a[1]],i=+a[2],g=d&&d.games[i];if(!g||!p)return;out[r]={t:g.t,sub:p.short+(g.y?' '+g.y:''),grp:p.name,href:'#g-'+p.key+'-'+i,kind:'Video games',art:obj(g,p,false,i),fair:market(p,i,g,1).fair}}});
  return out}
 const collOwner=n=>{const w=n.replace('.','').split(' ').filter(Boolean);return {n,ini:(w.length>1?w.map(c=>c[0]).join(''):n).slice(0,2).toUpperCase(),ac:AVC[hash(n)%AVC.length]}};
@@ -7762,11 +7762,13 @@ const bkOnMkt=c=>c.vis==='sale'||c.vis==='want';
 const bkVis=c=>{const v=c.vis||(c.pub===false?'private':'show');return bkWant(c)?(v==='sale'?'want':v):(v==='want'?'sale':v)};
 const BKDISC=.9,BKCOMM=.88;
 const roundP=x=>x>200?Math.round(x/5)*5:Math.round(x);
-function myBaskets(){return st.colls.map(c=>({id:c.id,mine:1,side:c.side||'have',owner:st.prof.name||'JD',name:c.name,desc:c.desc,likes:0,ts:c.created,days:0,vis:bkVis(c),sale:c.sale||{},set:c.set||'',photos:c.photos||[],refs:c.items.map(x=>x.ref),items:c.items}))}
+/* stock photos: off unless the owner turns them on, so a basket for sale only shows the seller's own photos. Want baskets may always use them */
+const bkStock=c=>bkWant(c)||!!c.stock;
+function myBaskets(){return st.colls.map(c=>({id:c.id,mine:1,side:c.side||'have',stock:!!c.stock,owner:st.prof.name||'JD',name:c.name,desc:c.desc,likes:0,ts:c.created,days:0,vis:bkVis(c),sale:c.sale||{},set:c.set||'',photos:c.photos||[],refs:c.items.map(x=>x.ref),items:c.items}))}
 function commBaskets(){return COMMC.map(c=>({...c,mine:0,vis:c.vis||'show',sale:c.sale||{},items:c.refs.map((ref,k)=>({ref,sold:(c.sold||[]).includes(k)?{p:0,ts:Date.now()-(c.days||3)*864e5+k*36e5,where:'here',seed:1}:null}))}))}
 const myCollsAsBoard=myBaskets;
 function bkCalc(c,I){
- const its=c.refs.map((r,k)=>{const x=I[r];if(!x)return null;const mi=c.items&&c.items[k]||{};return {r,k,...itPh(x,mi),mi,sold:mi.sold||null}}).filter(Boolean);
+ const stock=bkStock(c);const its=c.refs.map((r,k)=>{let x=I[r];if(!x)return null;const mi=c.items&&c.items[k]||{};if(!stock&&x.ph&&!itPhotos(mi).length)x={...x,ph:'',art:x.draw||x.art,stockOff:1};return {r,k,...itPh(x,mi),mi,sold:mi.sold||null}}).filter(Boolean);
  its.forEach(x=>{if(x.sold&&x.sold.seed)x.sold={...x.sold,p:roundP((x.fair||0)*.95)};x.ask=x.mi.ask||roundP(x.fair||0)});
  const live=its.filter(x=>!x.sold),sold=its.filter(x=>x.sold);
  const fairLive=live.reduce((a,x)=>a+(x.fair||0),0),fairAll=its.reduce((a,x)=>a+(x.fair||0),0);
@@ -7855,6 +7857,7 @@ async function viewColl(id){
   ${x.sold?'':mineC?`<span class="bkacts">${W?'':`<button type="button" class="pbtn sm" data-itph="${x.k}">${x.phs?'Photos '+x.phs.length:'＋ Photos'}</button>`}${open||W?`<button type="button" class="pbtn sm" data-sold="${x.k}">${W?'Found it':'Sold it'}</button>`:''}<button type="button" class="pbtn danger sm" data-rmit="${x.k}">Remove</button></span>`:(open&&cc.pieces)||(W&&c.vis==='show')?`<button type="button" class="pbtn sm cy" data-askpc="${x.k}">${W?'I have this one':'Ask about this piece'}</button>`:x.href?`<a class="pbtn sm" href="${x.href}">See market</a>`:''}</div></div></div>`;
  const salePanel=mineC?`<section class="bkuse"><div class="bkuseh"><h2>How this basket is used</h2></div>
   <div class="bkvis${W?' wb':''}" role="radiogroup" aria-label="How this basket is used">${Object.entries(bkVOpts(c)).map(([k,[l,d]])=>`<button type="button" role="radio" data-vis="${k}" aria-checked="${c.vis===k}" class="${c.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
+  ${W?'':`<label class="pf tg bkstk"><span>Use stock photos<small>Off: only your own photos show. Items without one show a drawing, so nobody mistakes a stock photo for your copy.</small></span><input type="checkbox" role="switch" id="bkstock"${mineC.stock?' checked':''}><i aria-hidden="true"></i></label>`}
   ${sale?(cc.done?`<p class="bkdone">${W?'Bought as a whole':'Sold as a whole'}${c.sale.done.p?' for '+money(c.sale.done.p):''}, ${tAgo(c.sale.done.ts)}. <button type="button" class="fclear" data-relist="1">${W?'Post the want again':'Put it back up for sale'}</button></p>`:`<div class="bkset2"><div class="bkaskrow"><label class="pblk"><span class="plab">${W?'Your bid for the lot':'Basket price'}</span><span class="bkaskin"><i>$</i><input type="number" inputmode="numeric" min="1" id="bkask" value="${cc.ask}"></span></label>
    <div class="bksug"><small>Fair value of ${W?'what you still want':'what is left'}</small><b>${money(cc.fairLive)}</b>${cc.ask!==sugg?`<button type="button" class="fclear" data-usesug="1">Use ${money(sugg)}, 10% under</button>`:`<span class="small">${W?'Bid':'Priced'} 10% under</span>`}</div></div>
    <label class="pf tg"><span>${W?'Take single pieces too<small>Sellers can offer you one item. When you find one, your bid drops by that piece\'s share of what is left.</small>':'Sell single pieces too<small>Buyers can ask for one item. When a piece sells, the basket price drops by that piece\'s share of what is left.</small>'}</span><input type="checkbox" role="switch" id="bkpcs"${cc.pieces?' checked':''}><i aria-hidden="true"></i></label>
@@ -7887,6 +7890,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{if(b.dataset.vis!==c.vis)setVis(b.dataset.vis)});
   const ai=$('#bkask');if(ai)ai.onchange=()=>{const v=Math.max(1,Math.round(+ai.value||0));mineC.sale.ask=v;saveColls();toast('Basket price set to '+money(v));re()};
   const us=app.querySelector('[data-usesug]');if(us)us.onclick=()=>{mineC.sale.ask=sugg;saveColls();re()};
+  const sk=$('#bkstock');if(sk)sk.onchange=()=>{mineC.stock=sk.checked;saveColls();toast(sk.checked?'Stock photos on where you have none':'Only your own photos show');re()};
   const pc=$('#bkpcs');if(pc)pc.onchange=()=>{mineC.sale.pieces=pc.checked;saveColls();toast(pc.checked?'Single pieces can be sold too':'Sold as a whole only');re()};
   const sa=app.querySelector('[data-soldall]');if(sa)sa.onclick=()=>openBkSoldAll(mineC,cc,re);
   const rl=app.querySelector('[data-relist]');if(rl)rl.onclick=()=>{delete mineC.sale.done;mineC.items.forEach(x=>{if(x.sold&&x.sold.whole)delete x.sold});saveColls();re()};
@@ -8090,13 +8094,14 @@ function openNewColl(done,preset,opts){
  <label class="pblk"><span class="plab">Name</span><input type="text" class="pin" id="ncn" maxlength="60" placeholder="" value="${esc(f.name)}"></label>
  <label class="pblk"><span class="plab">About it (optional)</span><textarea class="pin" id="ncd" rows="2" maxlength="200" placeholder="What ties it together"></textarea></label>
  <div class="pblk"><p class="plab">How it is used</p><div class="bkvis sm" role="radiogroup" aria-label="How it is used" id="ncvis"></div><p class="small" id="ncvn"></p></div>
+ <label class="pf tg" id="ncstk"><span>Use stock photos<small>Off: buyers only see your own photos. Items without one show a drawing, never a stock photo of someone else's copy.</small></span><input type="checkbox" role="switch" id="ncstock"><i aria-hidden="true"></i></label>
  <div class="pblk" id="ncphb"><p class="plab">Photos (optional)</p><div class="pphotos p5" id="ncph"></div><p class="small">Up to 5. The first one is the cover.</p></div>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="ncgo" disabled>Create basket</button></div></div>`;
  box.hidden=false;const n=$('#ncn');n.focus();const ph=[];
  const drawVis=()=>{const W=f.side==='want',O=W?BKVW:BKV;if(!O[f.vis])f.vis=W?'private':'show';const g=$('#ncvis');g.classList.toggle('wb',W);
   g.innerHTML=Object.entries(O).map(([k,[l,d]])=>`<button type="button" role="radio" data-nv="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('');
   $('#ncvn').textContent=W?'You can change this any time. Set your bid once the items are in.':'You can change this any time. Set a price once the items are in.';
-  n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncgo').textContent=W?'Create want basket':'Create basket';
+  n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncstk').style.display=W?'none':'';$('#ncgo').textContent=W?'Create want basket':'Create basket';
   g.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{f.vis=b.dataset.nv;drawVis()})};
  box.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ns;f.vis=f.side==='want'?'private':'show';box.querySelectorAll('[data-ns]').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-checked',y===b)});drawVis()});
  const drawPh=()=>{const g=$('#ncph');g.innerHTML=ph.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}">${k===0?'<i class="pmain">Cover</i>':''}<button type="button" data-nrm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')+Array.from({length:5-ph.length},(_,j)=>`<label class="pph add"><input type="file" accept="image/*" multiple class="ncfile"><span aria-hidden="true">+</span><small>${ph.length+j===0?'Cover':'Photo '+(ph.length+j+1)}</small></label>`).join('');
@@ -8104,7 +8109,7 @@ function openNewColl(done,preset,opts){
   g.querySelectorAll('[data-nrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.nrm,1);drawPh()})};drawPh();
  const go=$('#ncgo');drawVis();n.oninput=()=>{go.disabled=!n.value.trim()};go.disabled=!n.value.trim();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
- go.onclick=()=>{const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Want basket created':'Basket created');done&&done(c.id)};
+ go.onclick=()=>{const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Want basket created':'Basket created');done&&done(c.id)};
 }
 function openAddColl(it){
  const box=$('#intm');const f={sel:it.coll||(st.colls[0]||{}).id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
