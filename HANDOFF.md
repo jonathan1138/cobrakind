@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796506598-e4f7`
+  - Latest version: `1796506989-a4e3`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -386,3 +386,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Picking a market opens that kind's finder already searched to it (e.g. "SNES"), so games and hardware for that system show. Want baskets open the finder as "you want".
 - **Consoles and accessories in the basket market picker.** Each game system with hardware has its own market entry (`k:'hw'`, e.g. "SNES consoles and accessories"). Suggestions put a system's hardware right under it for the top suggested systems (or rank hardware first when the basket name says consoles, controllers, accessories…). "All markets" has a new **Consoles and accessories** kind next to Video games, grouped by maker. Picking one opens `openHwPick`: every console, handheld, controller and add-on of that system with its drawing, grouped by type, with a back arrow to the picker; tapping one goes straight to the usual add sheet. Searching "snes controller" finds the hardware market.
 - **Adding several items to one basket** (from the basket page's "Add an item"): no basket choice and no "New basket" there any more. Flow: market picker → search → `openAddStage` (condition, photos, description or note, back arrow to the picker, **Add**) → `openBkSession`: the list of items added so far (each removable), **＋ Add another** (back to the picker), **Cancel** (asks before dropping unsaved items) and **Save basket** (writes them all to the basket at once). The pending list lives in `st.bkSess` for that basket, so closing a sheet by accident keeps it: "Add an item" reopens the list, and the picker's footer reads "Back to your list (N)". "Add to a basket" from an item page is unchanged (still picks a basket or starts one).
+- **Toolbar order and header widths:** Search is now right after Markets in both bars (top: Home, Markets, Search, Watchlist, Baskets, Messages, Blotter; bottom: Markets, Search, Watchlist, Baskets, Messages, Blotter). On desktop the cobrakind wordmark always shows (it used to hide from 761 to 1000px); the header search bar takes what space is left and is hidden below 880px, where the Search tab takes over.
