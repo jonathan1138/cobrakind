@@ -4418,6 +4418,17 @@ html body .hmend h2{margin:0;font:800 44px/1.1 Inter,sans-serif;letter-spacing:-
 html body .clfrow{align-items:center}
 html body .clfrow .bsr{margin:0!important}
 html body .clfrow .clfbtn{height:40px;min-height:40px;align-self:center}
+/* adding several items to one basket */
+html body .sheet .sheethd .mkback+h2{flex:1;min-width:0;text-align:left;margin-left:4px}
+html body .sheet .sheethd:has(.mkback){display:flex;align-items:center;gap:4px}
+.bksl{display:flex;flex-direction:column;gap:6px;max-height:min(46vh,420px);overflow:auto}
+.bksr{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.bksth{flex:none;display:flex}
+.bkst2{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px}
+.bkst2 b{font:600 14px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkst2 small{font-size:12px;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkmore{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:10px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:transparent;color:var(--bone);font:600 14px Inter,sans-serif;cursor:pointer}
+.bkmore:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)}
 /* market picker when adding to a basket */
 html body .sheet.post.mkpick{max-width:780px;width:min(780px,calc(100vw - 24px))}
 .mkpick .bsr{margin:4px 0 12px!important}
@@ -7991,6 +8002,36 @@ async function mkIndex(){if(mkIndex.c)return mkIndex.c;
 const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog']];
 function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w))}}
 function mkScore(c,T,H,boost){let s=0;T.forEach(t=>{let b=0;c.words.forEach(w=>{const v=mkSim(t,w);if(v>b)b=v});s+=b});if(!s&&!boost)return 0;const anyH=Object.values(H).some(Boolean);if(anyH)s=H[c.k]?s+.5:s*.5;return s+(boost||0)}
+/* adding to one basket: pick, set condition, note and photos, Add, then a list of what is ready with Add another and Save basket */
+function bkSess(coll){if(!st.bkSess||st.bkSess.id!==coll.id)st.bkSess={id:coll.id,items:[]};return st.bkSess}
+function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess(coll);
+ const f={cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',photos:[]};
+ const keep=()=>{const t=$('#asnote');if(t)f.note=t.value};
+ const draw=()=>{box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="as-h"><div class="sheethd"><button type="button" class="mkback" data-asback="1" aria-label="Back to markets">${ICHEV(-1)}</button><h2 id="as-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
+  ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  ${W?'':`<div class="pblk"><p class="plab">Photos of yours (optional)</p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
+  <label class="pblk"><span class="plab">${W?'Note (optional)':'Description (optional)'}</span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
+  <div class="sheetft"><button type="button" class="fclear" data-asback="1">Back</button><button type="button" class="pgo a" id="asgo">Add</button></div></div>`;
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  box.querySelectorAll('[data-asback]').forEach(b=>b.onclick=()=>openCollAddItem(coll,done,1));
+  box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keep();f.cond=+b.dataset.cd;draw()});
+  bindPhSlots($('#asph'),f.photos,ITMAXPH,'asf',()=>{keep();draw()});
+  $('#asgo').onclick=()=>{keep();const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!confirm(`${coll.name} already has ${it.title}. Add another one?`))return;
+   S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});openBkSession(coll,done)}};
+ box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
+function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(coll),n=S.items.length;
+ box.innerHTML=`<div class="sheet post bksess" role="dialog" aria-modal="true" aria-labelledby="bs2-h"><div class="sheethd"><h2 id="bs2-h">${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <p class="small" style="margin:0 0 10px">${n?`${n} item${n===1?'':'s'} ready to ${W?'add to your want list':'add'}. Save the basket to keep ${n===1?'it':'them'}.`:'Nothing added yet.'}</p>
+ <div class="bksl">${S.items.map((x,k)=>`<div class="bksr"><span class="bksth">${x.thumb}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond&&(W?x.cond+' or better':x.cond),x.photos.length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join('')}</div>
+ <button type="button" class="bkmore" data-more="1">＋ Add another</button>
+ <div class="sheetft"><button type="button" class="fclear" data-scancel="1">Cancel</button><button type="button" class="pgo a" id="ssave"${n?'':' disabled'}>Save basket</button></div></div>`;
+ box.hidden=false;box.onclick=e=>{if(e.target===box)box.hidden=true};
+ box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+ box.querySelectorAll('[data-srm]').forEach(b=>b.onclick=()=>{S.items.splice(+b.dataset.srm,1);openBkSession(coll,done)});
+ box.querySelector('[data-more]').onclick=()=>openCollAddItem(coll,done,1);
+ box.querySelector('[data-scancel]').onclick=()=>{if(n&&!confirm(`Leave without saving? The ${n} item${n===1?'':'s'} you added will not be kept.`))return;st.bkSess=null;box.hidden=true};
+ $('#ssave').onclick=()=>{S.items.forEach(x=>coll.items.unshift({ref:x.ref,cond:x.cond,note:x.note,photos:x.photos,added:x.added}));saveColls();st.bkSess=null;box.hidden=true;toast(`${n} item${n===1?'':'s'} saved to ${coll.name}`);done&&done()}}
 /* every console, handheld, controller and add-on of one system, to pick from directly */
 function openHwPick(p,side,coll,done){const box=$('#intm');const order=['console','handheld','controller','add-on','accessory'];
  const G=order.map(k=>[k,p.hw.map((h,j)=>({h,j})).filter(x=>x.h.k===k)]).filter(g=>g[1].length);
@@ -7999,10 +8040,11 @@ function openHwPick(p,side,coll,done){const box=$('#intm');const order=['console
  <div class="hwpl">${G.map(([k,L])=>`<p class="mkgl">${esc(HWK[k])}${L.length>1&&k!=='add-on'?'s':''}</p>${L.map(({h,j})=>`<button type="button" class="mkrow hwr" data-hw="${j}"><span class="hwth" aria-hidden="true">${hwObj(p,j)}</span><span><b>${esc(h.n)}</b><small>${esc(HWK[h.k])}${h.y?', '+h.y:''}</small></span>${CHEV}</button>`).join('')}`).join('')}</div>
  <div class="sheetft"><button type="button" class="fclear" data-close="1">Cancel</button></div></div>`;
  box.hidden=false;box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
- box.querySelector('[data-hpback]').onclick=()=>openCollAddItem(coll,done);
- box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const ctx=hwCtx(p,+b.dataset.hw);openAddColl({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,kind:'Video games',thumb:ctx.thumb,coll:coll.id,after:done})})}
-async function openCollAddItem(coll,done){
- const box=$('#intm');const W=bkWant(coll),side=W?'want':'own';const I=await mkIndex();
+ box.querySelector('[data-hpback]').onclick=()=>openCollAddItem(coll,done,1);
+ box.querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>{const ctx=hwCtx(p,+b.dataset.hw);openAddStage({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,thumb:ctx.thumb},coll,done)})}
+async function openCollAddItem(coll,done,fromSess){
+ if(!fromSess&&st.bkSess&&st.bkSess.id===coll.id&&st.bkSess.items.length)return openBkSession(coll,done);
+ const box=$('#intm');const nS=st.bkSess&&st.bkSess.id===coll.id?st.bkSess.items.length:0;const W=bkWant(coll),side=W?'want':'own';const I=await mkIndex();
  const T=mkToks(coll.name+' '+(coll.desc||'')).filter(w=>!MKSTOP.has(w)&&w.length>=3),H=mkHints(coll.name+' '+(coll.desc||''));
  const inB=new Set((coll.items||[]).map(x=>x.ref).filter(r=>/^(g|hw):/.test(r)).map(r=>'p:'+r.split(':')[1]));
  const inH=new Set((coll.items||[]).map(x=>x.ref).filter(r=>/^hw:/.test(r)).map(r=>'h:'+r.split(':')[1]));
@@ -8024,8 +8066,8 @@ async function openCollAddItem(coll,done){
   ${BSRCH('mkq','Search markets, like snes or stern',f.q,'Search markets')}
   <div class="mkcols${sugg.length?'':' one'}">${sugg.length?`<section class="mkpane sg"><div class="mkph"><span>Suggested for this basket</span></div><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">From the name ${esc(coll.name)}${inB.size?' and what is already in it':''}.</p></section>`:''}<section class="mkpane" id="mkright">${right()}</section></div>
   <p class="small mkfoot">Not in the catalog? Pick its market, then add it for review from the search.</p>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1">Cancel</button></div></div>`;bind()};
- const go=(kind,q)=>{if(kind==='hw'){const p=P.find(x=>x.short===q);if(p)openHwPick(p,side,coll,done);return}openFinder(kind,side,ctx=>openAddColl({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,kind:kind==='pinball'?'Pinball':kind==='cars'?'Cars':kind==='funko'?'Funko Pop':'Video games',thumb:ctx.thumb,coll:coll.id,after:done}),
+  <div class="sheetft">${nS?`<button type="button" class="fclear" data-tosess="1">Back to your list (${nS})</button>`:'<button type="button" class="fclear" data-close="1">Cancel</button>'}</div></div>`;bind()};
+ const go=(kind,q)=>{if(kind==='hw'){const p=P.find(x=>x.short===q);if(p)openHwPick(p,side,coll,done);return}openFinder(kind,side,ctx=>openAddStage({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,thumb:ctx.thumb},coll,done),
    {noGen:1,onCat:req=>{coll.items.unshift({ref:'cx:'+req.id,cond:'',note:'',added:Date.now()});saveColls();done&&done()}}).then(()=>{if(!q)return;const i=$('#fdq');if(i){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()}})};
  const bindRight=()=>{const r=$('#mkright');
   r.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{f.view=b.dataset.kind;r.innerHTML=right();bindRight();r.scrollTop=0});
@@ -8033,7 +8075,7 @@ async function openCollAddItem(coll,done){
   r.querySelectorAll('[data-kind-all]').forEach(b=>b.onclick=()=>go(b.dataset.kindAll,''));
   bindRows(r)};
  const bindRows=el=>el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const c=I.find(x=>x.id===b.dataset.mk);if(c)go(c.k,c.q)});
- const bind=()=>{box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});bindRows(box.querySelector('.mkpane.sg')||document.createElement('div'));bindRight();
+ const bind=()=>{box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.querySelectorAll('[data-tosess]').forEach(b=>b.onclick=()=>openBkSession(coll,done));bindRows(box.querySelector('.mkpane.sg')||document.createElement('div'));bindRight();
   const q=$('#mkq');q.oninput=()=>{f.q=q.value;const r=$('#mkright');r.innerHTML=right();bindRight()}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
 }
