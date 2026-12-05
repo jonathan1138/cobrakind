@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796436470-2b58`
+  - Latest version: `1796437301-0017`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -263,3 +263,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Corner buttons v2 (Dec 4):** the desktop MC corner buttons are tighter (124px max, 13px text) and navy ink (`--pg`) like the floating buttons.
 - **Main page mark (Dec 4):** on desktop the hub hero (every Markets tab and the Aggre-gator page) has a glass panel on the right (`.herologo`, `min(300px,30%)` column) holding the Cobra Kind mark with navy-ink face and cyan chevrons. The header logo is unchanged. Hidden on phones.
 - **Aggre-gator (Dec 4):** the Aggregator is now "Aggre-gator" everywhere people see it, with an original filled alligator icon (`.gator`, cyan) in place of the arrow icon. The saved pick now starts empty (`loadAgg` default `[]`), so a first visit shows the grey hint "Aggre-gator combines all markets and shows them here" in the bar. Under the bar, a tip row (`.fbar.aggtip`) has a grey description on the left and "Open ..." links on the right (one link per picked market or category; a single pick keeps "Open the X market"). It sits centred between the bar and the board (12px each side). `fitAggTip()` drops the description when the row won't fit on one line, then the whole row (the board moves back to its usual 26px gap). The filter sheet is titled "Combine / filter Markets" and its button reads "Filter my Markets".
+- **Main page mark v2 (Dec 4):** JD dropped the glass panel and the cyan: `.herologo` has no background, outline or blur, the chevrons are navy ink like the face, and the mark fills the hero height (`height:min(230px,104%)`) with a soft yellow glow.
