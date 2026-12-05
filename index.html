@@ -4420,6 +4420,14 @@ html body .clfrow .bsr{margin:0!important}
 html body .clfrow .clfbtn{height:40px;min-height:40px;align-self:center}
 /* header: the logo always shows on desktop; the search bar gives way first, and below 880px it goes (the Search tab, second after Markets, covers it) */
 @media(min-width:761px) and (max-width:879px){html body header .srch{display:none!important}html body header .dtabs{margin-left:auto}}
+/* job role: distance and sort, text tabs under the schedule pills */
+.jobnear{display:flex;align-items:center;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin:-4px 0 14px}
+.jobmi,.jobso{display:flex;align-items:center;gap:2px}
+.jobso>span{font:500 12.5px Inter,sans-serif;color:var(--smoke);margin-right:6px}
+.jobmi button,.jobso button{border:0;background:transparent;color:var(--mist);font:500 13px Inter,sans-serif;padding:6px 8px;border-bottom:2px solid transparent;cursor:pointer}
+.jobmi button.on,.jobso button.on{color:#fff;font-weight:600;border-bottom-color:rgba(255,255,255,.7)}
+.jobmi button:hover,.jobso button:hover{color:var(--bone)}
+@media (max-width:760px){.jobnear{justify-content:flex-start;gap:6px}.jobmi{overflow-x:auto;scrollbar-width:none;max-width:100%}.jobmi button{flex:none}}
 /* adding several items to one basket */
 html body .sheet .sheethd .mkback+h2{flex:1;min-width:0;text-align:left;margin-left:4px}
 html body .sheet .sheethd:has(.mkback){display:flex;align-items:center;gap:4px}
@@ -4704,13 +4712,13 @@ function deviceSvg(p){
 
 /* ---------- two-sided band: scrollable, sortable ---------- */
 const SORTS={
- wants:[['top','Top want'],['near','Nearest'],['interest','My interests'],['new','Newest'],['most','Most wanted'],['close','Closest to a deal'],['trusted','Top rated buyers']],
- offers:[['low','Lowest ask'],['near','Nearest'],['interest','My interests'],['deal','Best deal vs fair value'],['new','Newest'],['close','Closest to a deal'],['trusted','Top rated sellers'],['deliver','Can deliver']],
+ wants:[['top','Top want'],['near','Closest to me'],['interest','My interests'],['new','Newest'],['most','Most wanted'],['close','Closest to a deal'],['trusted','Top rated buyers']],
+ offers:[['low','Lowest ask'],['near','Closest to me'],['interest','My interests'],['deal','Best deal vs fair value'],['new','Newest'],['close','Closest to a deal'],['trusted','Top rated sellers'],['deliver','Can deliver']],
  best:[['like','Most positives'],['count','Most reviews'],['agreed','Most agreed'],['interest','My interests'],['rising','Rising this month'],['owners','Owners’ favorites']],
- jwants:[['new','Newest'],['near','Nearest'],['interest','My interests'],['low','Lowest rate']],
- joffers:[['pay','Highest pay'],['new','Newest'],['near','Nearest'],['interest','My interests']],
- cwants:[['new','Newest'],['near','Nearest'],['interest','My interests'],['most','Most replies']],
- coffers:[['new','Newest'],['near','Nearest'],['free','Free first'],['interest','My interests']],
+ jwants:[['new','Newest'],['near','Closest to me'],['interest','My interests'],['low','Lowest rate']],
+ joffers:[['pay','Highest pay'],['new','Newest'],['near','Closest to me'],['interest','My interests']],
+ cwants:[['new','Newest'],['near','Closest to me'],['interest','My interests'],['most','Most replies']],
+ coffers:[['new','Newest'],['near','Closest to me'],['free','Free first'],['interest','My interests']],
  worst:[['dislike','Most negatives'],['debated','Most debated'],['count','Most reviews'],['agreed','Most agreed'],['interest','My interests'],['falling','Falling this month']]};
 const ago=h=>h<24?`${h}h ago`:`${Math.round(h/24)}d ago`;
 const isMine=x=>x.tags.some(t=>st.interests.has(t));
@@ -5849,9 +5857,11 @@ async function viewJobs(cat){
  bindBand(()=>viewJobs(cat));bindJobDeal(null,cat);
 }
 async function viewJobRole(s){
- const r=jobRole(s);if(!r)return notFound();const f=st.jf=st.jf&&st.jf.s===s?st.jf:{s,sch:'any'};
- const S=jobStats(r),P=S.P;const ok=x=>f.sch==='any'||x.sch===f.sch;
- const seek=P.seek.filter(ok).sort((a,b)=>(b.mine||0)-(a.mine||0)||a.pay-b.pay),hire=P.hire.filter(ok).sort((a,b)=>(b.mine||0)-(a.mine||0)||b.pay-a.pay);
+ const r=jobRole(s);if(!r)return notFound();const f=st.jf=st.jf&&st.jf.s===s?st.jf:{s,sch:'any',mi:0,sort:'pay'};if(f.mi==null)f.mi=0;if(!f.sort)f.sort='pay';
+ const S=jobStats(r),P=S.P;const far=x=>x.where==='Remote'||x.d==null?0:x.d;
+ const ok=x=>(f.sch==='any'||x.sch===f.sch)&&(!f.mi||x.where==='Remote'||(x.d||0)<=f.mi);
+ const near=(a,b)=>far(a)-far(b);
+ const seek=P.seek.filter(ok).sort((a,b)=>(b.mine||0)-(a.mine||0)||(f.sort==='near'?near(a,b)||a.pay-b.pay:a.pay-b.pay)),hire=P.hire.filter(ok).sort((a,b)=>(b.mine||0)-(a.mine||0)||(f.sort==='near'?near(a,b)||b.pay-a.pay:b.pay-a.pay));
  const Rr=jobRatings(r);const pct=Math.round(Rr.like);
  const card=(x,side)=>`<div class="jobc ${side}${x.mine?' mine':''}"><span class="av${side==='b'?' co':''}" style="--ac:${x.ac}" aria-hidden="true">${esc(x.ini)}</span>
   <div class="jobcb"><div class="jobch"><b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.head)}</b><span class="jobpay">${jobPay(x.pay,x.u)}</span></div>
@@ -5864,14 +5874,17 @@ async function viewJobRole(s){
  <div class="jobhd">${jobArt(r)}<div><h1>${esc(r.n)}</h1><p class="lede">${esc(jobCatName(r.cat))}. Typical pay around ${jobPay(S.mid,r.u)} near you. ${pct}% of people in this line of work recommend it.</p></div></div>
  <div class="figs f4 jobfigs"><div><p>Typical pay</p><div class="v"><span class="d">${jobPay(S.mid,r.u)}</span></div></div><div><p>Looking for work</p><div class="v"><span class="d ka">${P.seek.length}</span></div></div><div><p>Hiring</p><div class="v"><span class="d kb">${P.hire.length}</span></div></div><div><p>${S.gap!=null&&S.gap>=0?'Pay overlap':'Pay gap'}</p><div class="v"><span class="d">${esc(gapTxt)}</span></div></div></div>
  <div class="jobsch" role="group" aria-label="Schedule">${[['any','Any schedule'],...JOBSCH.map(x=>[x,x])].map(([k,l])=>`<button type="button" class="pill${f.sch===k?' on':''}" data-jsch="${esc(k)}" aria-pressed="${f.sch===k}">${esc(l)}</button>`).join('')}</div>
+ <div class="jobnear"><div class="jobmi" role="group" aria-label="Distance">${[[0,'Any distance'],[5,'Within 5 mi'],[10,'10 mi'],[25,'25 mi'],[50,'50 mi']].map(([k,l])=>`<button type="button" class="${f.mi===k?'on':''}" data-jmi="${k}" aria-pressed="${f.mi===k}">${l}</button>`).join('')}</div><div class="jobso" role="group" aria-label="Sort"><span>Sort</span>${[['pay','Best pay'],['near','Closest to me']].map(([k,l])=>`<button type="button" class="${f.sort===k?'on':''}" data-jso="${k}" aria-pressed="${f.sort===k}">${l}</button>`).join('')}</div></div>
  <div class="seg jobswitch" role="tablist" aria-label="Show"><button role="tab" data-jsw="a" class="${f.side!=='b'?'on':''}" aria-selected="${f.side!=='b'}">Looking for work <small>${seek.length}</small></button><button role="tab" data-jsw="b" class="${f.side==='b'?'on':''}" aria-selected="${f.side==='b'}">Hiring <small>${hire.length}</small></button></div>
- <div class="jobbook show-${f.side==='b'?'b':'a'}"><div class="jobcol a"><div class="jobcolh"><b>Looking for work</b><small>Lowest rate first</small></div>${seek.length?seek.map(x=>card(x,'a')).join(''):'<p class="bempty">Nobody with this schedule yet.</p>'}</div>
- <div class="jobcol b"><div class="jobcolh"><b>Hiring</b><small>Highest pay first</small></div>${hire.length?hire.map(x=>card(x,'b')).join(''):'<p class="bempty">Nobody hiring with this schedule yet.</p>'}</div></div>
+ <div class="jobbook show-${f.side==='b'?'b':'a'}"><div class="jobcol a"><div class="jobcolh"><b>Looking for work</b><small>${f.sort==='near'?'Closest first':'Lowest rate first'}</small></div>${seek.length?seek.map(x=>card(x,'a')).join(''):`<p class="bempty">Nobody ${f.mi?'within '+f.mi+' miles':'with this schedule'} yet.</p>`}</div>
+ <div class="jobcol b"><div class="jobcolh"><b>Hiring</b><small>${f.sort==='near'?'Closest first':'Highest pay first'}</small></div>${hire.length?hire.map(x=>card(x,'b')).join(''):`<p class="bempty">Nobody hiring ${f.mi?'within '+f.mi+' miles':'with this schedule'} yet.</p>`}</div></div>
  ${jobDealBar()}
  <details class="sec rdeals jobsay"><summary><h2>What people in this line of work say</h2><span class="small">${pct}% recommend it, ${fmt(Rr.n)} reviews</span></summary><div class="jobsayl"><div><b class="ka">Good Stuff</b>${Rr.likes.slice(0,3).map(x=>`<p>${esc(x.t)}<small>${esc(x.n)}, ${esc(x.w)}</small></p>`).join('')}</div><div><b class="kb">Not Great</b>${Rr.dis.slice(0,3).map(x=>`<p>${esc(x.t)}<small>${esc(x.n)}, ${esc(x.w)}</small></p>`).join('')}</div></div></details>
  <p class="note">${JOBNOTE} Pay, people and businesses are sample data.</p></div>`;
  const re=()=>{const y=scrollY;return viewJobRole(s).then(()=>scrollTo(0,y))};
  app.querySelectorAll('[data-jsch]').forEach(b=>b.onclick=()=>{f.sch=b.dataset.jsch;re()});
+ app.querySelectorAll('[data-jmi]').forEach(b=>b.onclick=()=>{f.mi=+b.dataset.jmi;re()});
+ app.querySelectorAll('[data-jso]').forEach(b=>b.onclick=()=>{f.sort=b.dataset.jso;re()});
  app.querySelectorAll('[data-jsw]').forEach(b=>b.onclick=()=>{f.side=b.dataset.jsw;app.querySelectorAll('[data-jsw]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});const bk=app.querySelector('.jobbook');bk.classList.toggle('show-a',f.side==='a');bk.classList.toggle('show-b',f.side==='b')});
  app.querySelectorAll('[data-jrm]').forEach(b=>b.onclick=()=>{if(!confirm('Remove your post?'))return;st.jobPosts=st.jobPosts.filter(p=>p.id!==b.dataset.jrm);saveJobs();toast('Post removed');re()});
  app.querySelectorAll('[data-jc]').forEach(b=>b.onclick=()=>{const [side,id]=b.dataset.jc.split(':');const x=(side==='a'?P.seek:P.hire).find(y=>y.id===id);if(!x)return;

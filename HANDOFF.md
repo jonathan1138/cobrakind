@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796507468-ba3d`
+  - Latest version: `1796507677-6634`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -392,3 +392,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Stock photos off by default in baskets** (`bkStock`, basket field `stock`): in a have basket an item without the owner's own photos shows its drawing, never a catalog or member stock photo (today that means pinball machines with a catalog photo, like Twilight Zone, and member-added catalog items). A "Use stock photos" switch sits on the new-basket sheet (off) and in "How this basket is used" on the basket page. Want baskets always may use stock photos, since nothing is being sold from them. `collInfo` now keeps a `draw` alongside any `ph`.
 
 - **Home:** section descriptions use the full width (no 640px cap), so the Baskets line fits on one line on desktop.
+- **Jobs: distance.** Job role pages have a distance row under the schedule pills (Any distance, Within 5, 10, 25, 50 mi; remote posts always show) and a sort (Best pay or Closest to me), as underlined text tabs; column notes follow the sort. Every board sort menu now says "Closest to me" instead of "Nearest".
