@@ -3613,7 +3613,9 @@ html body #band .rth,html body #band .rby,html body #band .r4{display:none}
 }
 
 /* desktop: no big empty band under the last thing on the page (the 110px was room for the phone tab bar) */
-@media(min-width:761px){html body main#app{padding-bottom:16px!important}}
+@media(min-width:761px){html body main#app{padding-bottom:16px!important}html body main#app:has(>#band){padding-bottom:60px!important}}
+/* phones, market homes: the page ends with a small gap above the tab bar (body already pads for the bar itself) */
+@media(max-width:760px){html body:not(.hasdock) main#app:has(>#band){padding-bottom:14px!important}}
 
 /* ===== desktop market homes: the art fills a glass panel on the right, from the top down to the end of the intro;
    the browse controls sit over it on frosted glass, so there is no empty space beside the title ===== */
