@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796437821-58c1`
+  - Latest version: `1796438020-3449`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -266,3 +266,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Main page mark v2 (Dec 4):** JD dropped the glass panel and the cyan: `.herologo` has no background, outline or blur, the chevrons are navy ink like the face, and the mark fills the hero height (`height:min(230px,104%)`) with a soft yellow glow.
 - **Main page mark v3 (Dec 4):** the mark is centred between the middle of the board and its right edge (75% across the content): `.herologo` is absolute in the hero, `left:50%; right:24px`, and the hero is one column again. The intro line is capped at `min(60ch, 75% - 120px)` so it never runs under the mark on narrower windows.
 - **Aggre-gator v2 (Dec 4):** the grey description in the tip row is gone (JD: "drop it"); the row is now just the Open links on the right. The alligator is green (`--like`) and a little bigger (34 x 17). On desktop the right-hand list header ("For sale near you" / "Offered near you") has 16px left padding so it lines up with its cards; phones unchanged.
+- **Hero mark removed; Aggre-gator wording (Dec 4):** JD dropped the Cobra Kind mark from the main page hero (the `.herologo` markup is gone; its CSS is inert). The empty Aggre-gator box now reads "Feed the Aggre-gator: Combine whole markets, like Collectibles or Vehicles, with single categories, like Retro video games or Apartments for rent. Tap here or use Filter to pick your favorites." The Aggre-gator page intro reads "Combine markets and categories into one view. ..."
