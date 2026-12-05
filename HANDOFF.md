@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796497966-405e`
+  - Latest version: `1796498623-8606`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -325,3 +325,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Slideshow dots** are plain round dots now; the current one is white, not a wider pill (JD's request).
 
 - **Board scope as quiet text tabs.** Games / Consoles / Accessories / Baskets on the games board are no longer pills: they are text tabs (`.bsc`, deliberately not `.pill`, so the global pill rules do not apply) sitting on the divider under Markets / Listings / Reviews. The selected tab is white, semi-bold and underlined. Baskets is dimmed in Reviews. The tabs sit in the same spot in every mode on desktop and phone (checked with `meas.py`). This is the first use of the "secondary filter" style in the Minimal first rule.
+
+- **Scope tabs centred vertically.** Each `.bsc` tab now fills the whole gap from the bottom of Markets / Listings / Reviews to the divider (48px on desktop, 44px on phone). A negative top margin cancels the view switch's bottom margin, so the words sit exactly halfway between the two and the underline still lands on the divider. The total height is the same as before, so nothing below moves (checked in every mode with `meas3.py`).
