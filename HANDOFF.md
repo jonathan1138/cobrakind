@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796503309-6210`
+  - Latest version: `1796504190-fcdd`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -359,3 +359,13 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Messages: the chat's deal is done or canceled and nothing was said after, or no messages for 30 days (`threadEnd`, `ARCDAYS`). A new message makes it active again. Archived chats open normally; inside a chat the switch sits at the top of the conversation list.
   - Listings (saved posts): you made a deal on it, or 30 days after you saved it (`savedEnd`). Created there is the day you saved it (noted under the table).
   - Baskets: sold whole (`sale.done`) or every piece sold (`bkEnd`). On the Baskets page the switch shows on the My baskets tab (next to the count); the profile Baskets section has it too. Archived baskets no longer show under For sale or Showcases.
+
+- **Basket workflow strip has arrows** (`bkFlow(want)`): three numbered steps joined by arrow icons, cyan for have baskets (Keep it → Show it → Sell it) and marigold on the Wanted tab (List it → Share it → Bid on it). Still hidden on phones. Markets button now lines up with the basket search box (`.clfrow` centred, the search's 10px top margin removed).
+- **Want baskets (wish lists).** A basket now has `side: 'have' | 'want'` (`bkWant`). Want baskets mirror have baskets step for step:
+  - Uses (`BKVW`): Wish list (private), Shared (members see it and can offer pieces), Wanted (`vis:'want'`: one bid for the lot, posted in every item's market; "Take single pieces too" works like selling pieces, so the bid drops by a found piece's share of what is left). `bkOnMkt` covers sale and want; `bkWanted` is the want twin of `bkForSale`.
+  - New basket sheet starts with "It holds: Things I have / Things I want"; the add-to-basket sheet has the same choice for a new basket and asks "Condition you want, or better" (no photos) for want baskets.
+  - Basket page: "Still wanted", "Found it" per item (works even while private), "Bought the whole lot", "Bid changes", "Found so far". Other members see "Offer to fill it" (whole lot, starts a sell-side chat) and, where pieces are allowed or the list is shared, "I have this one".
+  - Baskets page: new **Wanted** tab (posted wants and shared wish lists, sorted by bid closest to fair value by default). Tabs scroll sideways on phone.
+  - Item pages: "Wanted in baskets" (bid for the lot and this piece's bid, marigold) above "In baskets for sale". Want baskets are not counted as owning an item ("Collectors who own this").
+  - Archive: a want basket goes inactive when bought whole or every piece is found.
+  - Sample want baskets: w1 Every Zelda (Dana K.), w2 Castlevania (Luis G., whole only), w3 garage pinball wish list (Noah P., shared).
