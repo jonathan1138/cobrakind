@@ -6148,7 +6148,7 @@ async function srIndex(){
  S.forEach((r,j)=>{const p=PK[r[1]];if(!p)return;const fr=F.r[j]||[-1,-1];const g=fr[0]>=0?F.g[fr[0]]:'',pub=fr[1]>=0?F.p[fr[1]]:'';
   out.push({t:r[0],k:'g',mks:[GMK[gmOf(p)].cat],href:`#g-${r[1]}-${r[2]}`,sub:p.short,y:r[3]||0,pop:r[4]||0,mc:MAKERC[p.maker]||'#999',f:{genre:g,maker:pub,platform:p.short,decade:dec(r[3])},s:DA(r[0]+' '+p.short+' '+pub)})});
  PB.forEach(m=>out.push({t:m.t,k:'p',mks:['pinball-machines'],href:`#pm-${m.i}`,sub:m.mf,y:m.y||0,pop:m.pr?3000-m.pr:0,mc:PINC[hash(m.mf)%PINC.length],f:{maker:m.mf,decade:dec(m.y),era:m.era||''},s:DA(m.t+' '+m.mf+' '+(m.ab||''))}));
- CA.forEach(e=>out.push({t:e.mk+' '+e.md,k:'c',mks:e.col?['cars-and-trucks','classic-and-collector-cars']:['cars-and-trucks'],href:`#car-${e.s}`,sub:carBody(e),y:carY1(e),pop:e.col?50:0,mc:carC(e.mk),yrs:carYears(e),f:{maker:e.mk,decade:carDecs(e).map(d=>d+'s'),body:carBody(e)},s:DA(e.mk+' '+e.md)}));
+ CA.forEach(e=>out.push({t:e.mk+' '+e.md,k:'c',mks:e.col?['cars-and-trucks','classic-and-collector-cars']:['cars-and-trucks'],href:`#car-${e.s}`,sub:carBody(e),y:carY1(e),pop:e.col?50:0,mc:carC(e.mk),yrs:carYears(e),cy:e.y,f:{maker:e.mk,decade:carDecs(e).map(d=>d+'s'),body:carBody(e)},s:DA(e.mk+' '+e.md)}));
  FK.forEach(m=>out.push({t:m.t,k:'f',mks:['funko-pop'],href:`#fk-${m.i}`,sub:'Funko Pop, '+m.l+(m.n?' #'+m.n:''),y:m.y||0,pop:m.x?20:0,mc:fkC(m),f:{series:m.l,decade:dec(m.y)},s:DA(m.t+' '+m.n+' '+m.l+' '+m.s+' funko pop '+(m.x||''))}));
  FXM.forEach(m=>out.push({t:m.t,k:'x',mks:[FXT[m.k].s],href:`#fxi-${m.i}`,sub:FXT[m.k].n+(m.l!=='Other'?', '+m.l:''),y:m.y||0,pop:m.x?10:0,mc:fxC(m),f:{series:FXT[m.k].n,decade:dec(m.y)},s:DA(m.t+' '+m.l+' '+FXT[m.k].n+' funko '+(m.x||''))}));
  out.forEach(it=>{it.a=X0(it.t);it.nl=/^[^\p{L}\p{N}]*[\p{Script=Latin}\p{N}]/u.test(it.t)?0:1});return st.srIdx={items:out,DA};
@@ -6163,7 +6163,7 @@ async function viewSearch(){
  const liveOf=k=>k==='g'?'video-games':k==='p'?'pinball-machines':k==='f'?'funko-pop':'cars-and-trucks';
  const mkOn=it=>!st.srMk.size||it.mks.some(m=>st.srMk.has(m));
  const words=()=>X.DA(st.q).split(/\s+/).filter(Boolean);
- const qOn=(it,W)=>W.every(w=>it.s.includes(w));
+ const qOn=(it,W)=>W.every(w=>it.s.includes(w)||(/^(18|19|20)\d\d$/.test(w)&&(it.cy?it.cy.some(r=>+w>=r[0]&&+w<=r[1]):String(it.y)===w)));
  const fOn=(it,skip)=>Object.entries(st.srF).every(([k,S])=>{if(k===skip||!S||!S.size)return true;const v=it.f[k];return Array.isArray(v)?v.some(x=>S.has(x)):S.has(v)});
  const base=skip=>{const W=words();return X.items.filter(it=>mkOn(it)&&qOn(it,W)&&fOn(it,skip))};
  const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s));
@@ -7310,7 +7310,7 @@ async function viewCarsAll(){
  <select id="casort" aria-label="Sort"><option value="col"${f.sort==='col'?' selected':''}>Collector cars first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z by make</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Body style">${[['all','Any body'],...BSORD.map(b=>[b,b])].map(([v,l])=>`<button type="button" class="pill${f.bs===v?' on':''}" data-cbs="${esc(v)}" aria-pressed="${f.bs===v}">${esc(l)}</button>`).join('')}</div><div id="cares"></div></div>`;
  const draw=()=>{const W=f.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let L=CA.filter(e=>(f.mk==='all'||e.mk===f.mk)&&(f.bs==='all'||e.bs.includes(f.bs))&&(f.dec==='all'||carDecs(e).includes(+f.dec))&&(!W.length||W.every(w=>(e.mk+' '+e.md).toLowerCase().includes(w))));
+  let L=CA.filter(e=>(f.mk==='all'||e.mk===f.mk)&&(f.bs==='all'||e.bs.includes(f.bs))&&(f.dec==='all'||carDecs(e).includes(+f.dec))&&(!W.length||W.every(w=>carHit(e,w))));
   const by={col:(a,b)=>((b.col||0)-(a.col||0))||a.mk.localeCompare(b.mk)||a.md.localeCompare(b.md),az:(a,b)=>a.mk.localeCompare(b.mk)||a.md.localeCompare(b.md),new:(a,b)=>carY1(b)-carY1(a)||a.md.localeCompare(b.md),old:(a,b)=>carY0(a)-carY0(b)||a.md.localeCompare(b.md)};L.sort(by[f.sort]);
   $('#cares').innerHTML=`<p class="small agn">${fmt(L.length)} model${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist pal carl">${L.slice(0,f.shown).map(carRow).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="camore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or Any body.</p>'}`;
   const mo=$('#camore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
@@ -7356,6 +7356,8 @@ function carYearList(e){const Y=[];e.y.forEach(([a,b])=>{for(let y=a;y<=b;y++)Y.
 function carRowYear(e,dec,x){const Y=carYearList(e).filter(y=>Math.floor(y/10)*10===dec);return Y.length?Y[hash((x.n||'')+(x.p||0)+(x.d||0))%Y.length]:dec}
 function carRowMiles(e,dec,ci,x){if(dec<1990)return 0;const B=[[4000,29000],[30000,59000],[60000,99000],[100000,190000]][Math.min(ci,3)];return Math.round((B[0]+hash((x.n||'')+(x.p||0))%(B[1]-B[0]))/100)*100}
 function carCtx(e){const decs=carDecs(e);return {finder:'cars',years:carYearList(e),item:'car'+e.s,href:'#car-'+e.s,title:e.mk+' '+e.md,sub:carYears(e),cat:'cars-and-trucks',conds:CMILES,eds:decs.map(d=>d+'s'),thumb:thumb(carC(e.mk),'car'),mk:(c,ed)=>carMarket(e,decs[ed||0],Math.min(c,3))}}
+/* a car matches a word by make, model or body, or by a model year it was built in ("2021 terrain") */
+function carHit(e,w){if(/^(18|19|20)\d\d$/.test(w)){const y=+w;return e.y.some(r=>y>=r[0]&&y<=r[1])}return (e.mk+' '+e.md+' '+(e.bs||[]).join(' ')).toLowerCase().includes(w)}
 async function openCarFinder(side,then,opts){
  const box=$('#intm');const CA=await load('data/cars.json');const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
  box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the car ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -7363,7 +7365,7 @@ async function openCarFinder(side,then,opts){
  <div class="fdadd"><span class="small">Not in the catalog?</span><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Post it in the Cars and trucks category now</button></div></div>`;
  const res=box.querySelector('#fdres'),q=box.querySelector('#fdq');const pop=['ford-mustang','chevrolet-corvette','porsche-911','toyota-tacoma','ford-f-150','jeep-wrangler','mazda-mx-5-miata','honda-civic'];
  const show=()=>{const v=q.value.trim().toLowerCase();const W=v.split(/\s+/).filter(Boolean);
-  let L=W.length?CA.filter(e=>W.every(w=>(e.mk+' '+e.md).toLowerCase().includes(w))):pop.map(s=>CA.find(e=>e.s===s)).filter(Boolean);
+  let L=W.length?CA.filter(e=>W.every(w=>carHit(e,w))):pop.map(s=>CA.find(e=>e.s===s)).filter(Boolean);
   L=L.sort((a,b)=>(b.md.toLowerCase().startsWith(v)-a.md.toLowerCase().startsWith(v))||((b.col||0)-(a.col||0))||a.mk.localeCompare(b.mk)).slice(0,14);
   res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(e=>`<button type="button" role="listitem" data-cs="${e.s}"><b>${esc(e.mk+' '+e.md)}</b><span>${esc(carYears(e))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>then(carCtx(CA.find(e=>e.s===b.dataset.cs))))};
@@ -7524,7 +7526,7 @@ async function viewWelcome(){
  const stats=[[fmt(nMk),'markets'],[fmt(nG),`games on ${nSys} systems`],[nPin?fmt(nPin):'','pinball machines'],['1,557','car models'],['23,186','Funko items']].filter(x=>x[0]);
  app.innerHTML=`<div class="w hm">
  <section class="hmhero">
-  <div class="hmht"><p class="hmeye">Cobra Kind</p><h1>Every market,<br><span>both sides.</span></h1>
+  <div class="hmht"><h1>Every market,<br><span>both sides.</span></h1>
    <p class="hmlede">See what people want and what people have, side by side. Collectibles like games, pinball, cars and Funko, and your community too: jobs, local services, leagues, swap meets, rides and free stuff. Post a want or place a sell, watch the spread close, and make the deal when you both agree.</p>
    <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn" href="#baskets">Create a Basket</a></div></div>
   ${book}
