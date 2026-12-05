@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796485388-9d73`
+  - Latest version: `1796485573-b0a9`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -298,3 +298,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Reviews info bar alignment (Dec 5):** in Reviews mode every figure stacks label, value and note, centred, so the four columns line up at any width; the bar is 64px on desktop in both modes (no jump switching modes). On phones the notes stay hidden, labels are 11px and the verdict is one 12px line.
 
 - **Gentler wording in people markets; review counts in the price font.** `negWord(cat)` returns "Not Great" for categories in jobs, services, community and real-estate (`PPL_TABS`) and "Ugh" everywhere else. It resolves the tab from the category, then the hash (`m-<tab>`, `cat-<slug>`), and in the AggreGator says "Not Great" only when every selected market is a people market. It is used in the item column header, deal buttons and dock, the MC and AggreGator deal bars, the rate sheet (tag, side tab, prior note, post button) and the review stamp ("NOT GREAT"). `openRate` now awaits `aggIndex()` so the category lookup is warm. The sample blotter posts are all collectibles, so they keep "Ugh". The MC Reviews rows now render the count as `<span class="px rvn"><b>25</b><small>positive</small></span>`: the number uses the listing price face (Space Grotesk 17px) and the word sits inline in small Inter, so the row heights stay the same.
+
+- **Rate sheet post button** now reads "Post a Positive Review" / "Post a Negative Review" (any market). The side tabs, tag and stamp keep Good Stuff / Ugh (Not Great in people markets). Fits on one line at 390px.
