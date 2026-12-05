@@ -4273,6 +4273,16 @@ html body .clart.icar{padding:0!important;aspect-ratio:4/3;display:block}
 .pphotos.p6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 @media(max-width:760px){.pphotos.p6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pph .pphmain{position:absolute;left:4px;bottom:4px;border:0;border-radius:6px;background:rgba(14,21,36,.85);color:#fff;font:600 10px Inter,sans-serif;padding:2px 6px;cursor:pointer}
+
+/* what the board shows (games, consoles, accessories, baskets): quiet text tabs on the divider, so they never read as a second Markets / Listings / Reviews switch */
+html body #band .bscope{gap:26px;max-width:none;width:auto;justify-content:center;flex-wrap:nowrap;margin:0 auto -1px;position:relative;z-index:1}
+html body #band .bscope .bsc,html body #band .bscope .bsc:hover{flex:none;min-width:0;min-height:0;height:34px;padding:0 2px;border:0;border-radius:0;background:transparent;color:var(--mist);font:500 13.5px Inter,sans-serif;box-shadow:inset 0 -2px 0 transparent;transition:color .2s,box-shadow .2s}
+html body #band .bscope .bsc:hover{color:var(--bone)}
+html body #band .bscope .bsc.on{background:transparent;border:0;color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 #fff}
+html body #band .bscope .bsc.off,html body #band .bscope .bsc.off:hover{color:var(--mist);opacity:.35}
+html body #band .lmtabs.inband+.bscope{margin-top:4px}
+html body #band .hotb>.lmtabs.inband+.bscope{margin-top:0}
+@media(max-width:760px){html body #band .bscope{gap:18px;margin:0 auto -1px}html body #band .hotb>.bscope{margin:0 auto -1px}html body #band .bscope .bsc,html body #band .bscope .bsc:hover{font-size:13px;height:32px}}
 </style>
 </head>
 <body>
@@ -4516,7 +4526,7 @@ function bandTabsIn(el){if(!el||!BAND)return;const f=el.querySelector('.bframe,.
 async function renderBand(){await renderBand0();bandTabsIn($('#band'))}
 /* market home board: which part of the market it shows (games, consoles, accessories, baskets) */
 function scopeRow(){if(!BAND||!BAND.scopes)return '';const r=st.lmode==='rated';const cur=BAND.scope();const on=r&&cur==='baskets'?'games':cur;
- return `<div class="bscope" role="group" aria-label="Show in this market">${BAND.scopes.map(([k,l])=>{const off=r&&k==='baskets';return `<button type="button" class="pill${on===k?' on':''}${off?' off':''}" data-bscope="${k}" aria-pressed="${on===k}"${off?' disabled title="Baskets have no reviews"':''}>${l}</button>`}).join('')}</div>`}
+ return `<div class="bscope" role="group" aria-label="Show in this market">${BAND.scopes.map(([k,l])=>{const off=r&&k==='baskets';return `<button type="button" class="bsc${on===k?' on':''}${off?' off':''}" data-bscope="${k}" aria-pressed="${on===k}"${off?' disabled title="Baskets have no reviews"':''}>${l}</button>`}).join('')}</div>`}
 function bindScope(el){el.querySelectorAll('[data-bscope]').forEach(b=>b.onclick=()=>{const k=b.dataset.bscope;if(k===BAND.scope()&&!(st.lmode==='rated'))return;BAND.setScope(k);BAND.mcache=null;BAND.rcache=null;BAND.bcache=null;const y=scrollY;renderBand().then(()=>scrollTo(0,y))})}
 async function renderBand0(){
  const el=$('#band');if(!el||!BAND)return;

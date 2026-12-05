@@ -14,13 +14,17 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796497505-12c3`
+  - Latest version: `1796497966-405e`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
 
 - **Colors and type**
   - Black background, Inter and Space Grotesk fonts, a modern sleek glass look.
+  - **Minimal first (core rule, Dec 5).** Aim for as little on screen as possible: glass, sleek, toned down. Solve with styling and placement before adding elements. When two controls sit near each other, tell them apart by their style and their rank, never by adding labels, frames or extra rows:
+    - *Primary switch* (what kind of view, e.g. Markets / Listings / Reviews): outlined pills, with the selected one in the uniform selected style.
+    - *Secondary filter* (what is shown inside that view, e.g. Games / Consoles / Accessories / Baskets): plain text tabs sitting on the divider line, the selected one white and bold with a 2px white underline, no pill, no fill.
+    - *Chips* (narrowing a list): the uniform selected style (white 10% fill, 50% white outline, white text).
   - Marigold `--cobra #F5B82E` is the want side. Cyan `--kind #67E8F9` is the have side (were gold #D9A520 and jade #3FB8A6 until Dec 4). Both are used in every market. Per-market color pairs were tried and rejected.
   - Likes are `--like` (blue). Dislikes are `--dislike` (coral).
 - **Market boards**
@@ -319,3 +323,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - *Item level (optional).* Each item in a basket can hold up to 6 photos (`ITMAXPH`; `items[k].photos`, and an old single `photo` still reads through `itPhotos`). The item card shows them as a small carousel (`icarHTML` / `bindIcars`: fade, arrows on hover, dots, a 2 / 3 count, swipe, click to open the viewer). The owner adds photos when adding to a basket (`openAddColl` photo slots) or later with the item's Photos button (`openItemPhotos`). Shared slot helpers are `phSlots` and `bindPhSlots`. If a basket has no photos of its own, its card on the Baskets page uses the first item photo as the cover.
 
 - **Slideshow dots** are plain round dots now; the current one is white, not a wider pill (JD's request).
+
+- **Board scope as quiet text tabs.** Games / Consoles / Accessories / Baskets on the games board are no longer pills: they are text tabs (`.bsc`, deliberately not `.pill`, so the global pill rules do not apply) sitting on the divider under Markets / Listings / Reviews. The selected tab is white, semi-bold and underlined. Baskets is dimmed in Reviews. The tabs sit in the same spot in every mode on desktop and phone (checked with `meas.py`). This is the first use of the "secondary filter" style in the Minimal first rule.
