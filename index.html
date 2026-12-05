@@ -3880,6 +3880,32 @@ html body .msg.notext{padding:0!important;background:none!important;border:0!imp
 /* phone chat room: the message list has a fixed height, so the compose bar never moves while messages come in */
 @media(max-width:760px){html body .w.inroom #msgs{flex:none!important;height:max(260px,calc(100svh - 360px))!important;max-height:none!important;overscroll-behavior:contain}}
 html body .sheet.wide:has(>.sheetft.afft){padding-bottom:0!important}
+
+/* post celebration */
+html body .celebg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(6,10,18,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:celIn .2s ease-out}
+html body .celebg.out{opacity:0;transition:opacity .18s}
+html body .celeb{position:relative;width:min(420px,100%);padding:30px 26px 18px;border-radius:18px;background:var(--pg,#0E1524);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.8);text-align:center;animation:celPop .38s cubic-bezier(.2,1.4,.4,1)}
+html body .celeb .celx{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:transparent;color:var(--smoke);font-size:22px;cursor:pointer;border-radius:8px}
+html body .celeb .celx:hover{color:#fff;background:rgba(255,255,255,.06)}
+html body .celburst{position:relative;width:76px;height:76px;margin:0 auto 14px}
+html body .celmark{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 55%,transparent),0 0 34px color-mix(in srgb,var(--sc) 30%,transparent)}
+html body .celeb.a{--sc:var(--cobra,#F5B82E)}html body .celeb.b{--sc:var(--kind,#67E8F9)}
+html body .celburst i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--c);opacity:0;animation:celDot .9s var(--t) ease-out forwards}
+html body .celeb h2{margin:0 0 8px;font:700 26px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#fff}
+html body .celeb p{margin:0 auto 20px;max-width:34ch;font:400 14.5px/1.5 Inter,sans-serif;color:var(--mist)}
+html body .celeb p b{color:#fff;font-weight:600}
+html body .celbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+html body .celbtns a{flex:1 1 150px;max-width:190px;height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font:600 14.5px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+html body .celgo{background:var(--pg,#0E1524);color:var(--sc)!important;border:1px solid rgba(255,255,255,.22)}
+html body .celgo:hover{background:#162035}
+html body .celsee{color:var(--bone)!important;border:1px solid rgba(255,255,255,.14)}
+html body .celsee:hover{background:rgba(255,255,255,.06)}
+html body .celstay{margin-top:12px;border:0;background:transparent;color:var(--smoke);font:500 13px Inter,sans-serif;cursor:pointer;padding:6px 10px}
+html body .celstay:hover{color:var(--bone)}
+@keyframes celIn{from{opacity:0}to{opacity:1}}
+@keyframes celPop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes celDot{0%{opacity:0;transform:rotate(var(--a)) translateX(10px)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
+@media(prefers-reduced-motion:reduce){html body .celebg,html body .celeb,html body .celburst i{animation:none}}
 </style>
 </head>
 <body>
@@ -5487,7 +5513,7 @@ async function openPost(ctx){
    if(E){const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0)st.posts[ix]=NP;else st.posts.unshift(NP)}else st.posts.unshift(NP);
    savePosts();if(BAND){BAND.mcache=null}
    if(ctx.item&&!ctx.finder&&f.cond>=0&&f.cond!==st.cond)st.cond=f.cond;if(ctx.item&&!ctx.finder&&ctx.eds)st.ed=f.ed;
-   box.hidden=true;toast(E?'Changes saved':f.side==='bid'?'Want posted. Find it in your Blotter':'Sell placed. Find it in your Blotter');const y=scrollY;route().then(()=>scrollTo(0,y))};
+   box.hidden=true;if(E)toast('Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebratePost(NP)})};
  };
  const close=()=>{box.hidden=true};
  box.onclick=e=>{if(e.target===box)close()};
@@ -5525,6 +5551,26 @@ async function openRate(ctx){
 
 // ---------- post page ----------
 const POSTREG={};
+/* after a new post: a centred celebration with the two places to go next */
+async function celebratePost(x){
+ let bg=document.getElementById('celeb');if(bg)bg.remove();
+ const want=x.side==='bid',I=await aggIndex();let pk='';try{pk=regPost(want?'wants':'offers',postRow(x,I))}catch(e){}
+ const mkt=x.href||(x.cat?(LIVE[x.cat]?'#'+LIVE[x.cat]:'#cat-'+x.cat):'#m-aggregator');
+ const t=esc(x.item?x.title:(x.ltitle||x.title)),pr=x.open?(want?'open to offers':'open to offers'):money(x.price);
+ const H=want?['The hunt is on.','Flag planted.','Word is out.']:['It\'s on the shelf.','Open for business.','Out in the wild.'];
+ const h=H[Math.floor(Math.random()*H.length)];
+ const line=want?`Your want for <b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Sellers nearby can see it now, and anyone who has one can reach you in Messages.`
+  :`<b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Buyers nearby can see it now, and anyone who wants it can reach you in Messages.`;
+ const dots=Array.from({length:18},(_,i)=>`<i style="--a:${i*20}deg;--d:${60+(i%3)*22}px;--c:${['var(--cobra)','var(--kind)','#fff'][i%3]};--t:${(i%4)*40}ms"></i>`).join('');
+ document.body.insertAdjacentHTML('beforeend',`<div class="celebg" id="celeb"><div class="celeb ${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="celh"><button type="button" class="celx" aria-label="Close">×</button>
+  <div class="celburst" aria-hidden="true"><span class="celmark">${want?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L21 21"/></svg>':'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 L12 3 H20 V11 L11 20 Z"/><circle cx="16" cy="7.5" r="1.4"/></svg>'}</span>${dots}</div>
+  <h2 id="celh">${h}</h2><p>${line}</p>
+  <div class="celbtns"><a class="celgo" href="${mkt}">Go to the market</a>${pk?`<a class="celsee" href="#post-${pk}">See your listing</a>`:''}</div>
+  <button type="button" class="celstay">Stay here</button></div></div>`);
+ bg=document.getElementById('celeb');const close=()=>{bg.classList.add('out');setTimeout(()=>bg.remove(),180);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
+ bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.celx').onclick=close;bg.querySelector('.celstay').onclick=close;bg.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.remove();removeEventListener('keydown',k)}));
+ bg.querySelector('.celgo').focus();
+}
 function regPost(kind,x){
  const side=['wants','cwants','jwants'].includes(kind)?'want':'offer';
  const key=(x.mine?'m':'')+(x.open?'o':'')+hash(side+'|'+x.t+'|'+x.plat+'|'+x.price+'|'+x.d).toString(36);
