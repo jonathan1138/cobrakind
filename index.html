@@ -3943,6 +3943,15 @@ html body .rvtear::before{left:-8px}html body .rvtear::after{right:-8px}
 html body .rvtk .celgo{color:var(--rc)!important}
 @keyframes rvStamp{0%{opacity:0;transform:rotate(-28deg) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){html body .rvstamp,html body .rvtk{animation:none}}
+
+/* reviews: own review shows its agrees but cannot be agreed with; verdict text in the info bar; one-review note */
+html body .agree.own{opacity:.55;cursor:default;pointer-events:none}
+html body .figs.rv .d.vtxt{font-size:clamp(15px,1.7vw,20px)!important;white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:760px){html body .figs.rv .d.vtxt{font-size:13px!important;white-space:normal;line-height:1.15}}
+html body .pnote.rvone{margin:8px 0 0;padding:8px 12px;border-radius:8px;font:400 12.5px/1.45 Inter,sans-serif;color:var(--mist);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+@media(max-width:760px){html body .w .figs.f4.rv .d.vtxt{font-size:13px!important;line-height:1.15!important;white-space:normal!important;display:block;max-width:100%}}
+html body #app .figs.rv .v .d.vtxt{font-size:17px!important;white-space:nowrap}
+@media(max-width:760px){html body #app .figs.rv .v .d.vtxt{font-size:12.5px!important;line-height:1.2!important;white-space:normal!important}}
 </style>
 </head>
 <body>
@@ -4031,12 +4040,21 @@ const DISLIKES=['Complete copies are getting pricey.','Some parts have not aged 
 const DISCD=['Discs scratch easily. Check before you pay.','Cases crack in the mail. Ask how it ships.'];
 const CLASSICS=new Set(['Super Mario Bros. 3','Super Mario World','The Legend of Zelda - A Link to the Past','Chrono Trigger','EarthBound','Super Metroid','Mega Man 2','Castlevania','Contra','Super Mario Kart','Sonic the Hedgehog 2','Street Fighter II Turbo','F-Zero','GoldenEye 007','Super Mario 64','The Legend of Zelda - Ocarina of Time','Donkey Kong Country','Final Fantasy III','Tetris',"Mike Tyson's Punch-Out!!","Kirby's Adventure",'Metroid','Super Mario Bros.','Mario Kart 64','Banjo-Kazooie','Phantasy Star II','Streets of Rage 2','Gunstar Heroes','Super Punch-Out!!','Secret of Mana','The Legend of Zelda','Castlevania - Symphony of the Night','Panzer Dragoon Saga','Shenmue','Grand Theft Auto - San Andreas','Metal Gear Solid 3 - Snake Eater','Shadow of the Colossus','Halo - Combat Evolved','Super Smash Bros. Melee','The Legend of Zelda - The Wind Waker','Metroid Prime','Pokemon - Emerald Version','Final Fantasy X','Kingdom Hearts','Super Mario Galaxy','The Legend of Zelda - Twilight Princess','Halo 3','Red Dead Redemption','The Last of Us','Pokemon - HeartGold Version','Okami','Resident Evil 4','God of War','Mario Kart Wii','Super Mario Galaxy 2','Pokemon - SoulSilver Version','Xenoblade Chronicles','The Legend of Zelda - The Minish Cap','Mother 3','Castlevania - Aria of Sorrow','Golden Sun','Ico','Silent Hill 2','Gears of War','Uncharted 2 - Among Thieves',"Demon's Souls",'Pikmin',"Luigi's Mansion",'Paper Mario - The Thousand-Year Door','Super Mario Sunshine','Pokemon - Platinum Version','New Super Mario Bros.','Mario Kart DS']);
 const MCLASSICS=new Set(['Mario Kart World','Donkey Kong Bananza','Elden Ring','Astro Bot',"Marvel's Spider-Man 2",'God of War: Ragnarök','The Legend of Zelda: Tears of the Kingdom','The Legend of Zelda: Breath of the Wild','Animal Crossing: New Horizons','Super Mario Odyssey','Halo Infinite','Forza Horizon 5','Starfield',"Baldur's Gate III",'Hogwarts Legacy','Final Fantasy VII Rebirth','Ghost of Tsushima','Ghost of Yōtei','Death Stranding 2: On The Beach','Metroid Prime 4: Beyond – Nintendo Switch 2 Edition','Pokémon Legends: Z-A – Nintendo Switch 2 Edition','Kirby Air Riders','Hollow Knight: Silksong','Clair Obscur: Expedition 33','Monster Hunter Wilds','Resident Evil Requiem','Split Fiction','It Takes Two','Red Dead Redemption 2','The Last of Us Part II','Horizon: Forbidden West',"Demon's Souls",'Returnal','Super Mario Bros. Wonder','Xenoblade Chronicles 3','Splatoon 3','Super Smash Bros. Ultimate','Mario Kart 8 Deluxe','Pokemon Scarlet','Call of Duty: Black Ops 6','Indiana Jones and the Great Circle','Bloodborne','Persona 5 Royal','Metroid Dread','Hades','Black Myth: Wukong','Stellar Blade','Final Fantasy XVI','Lies of P','Sekiro: Shadows Die Twice','The Witcher 3: Wild Hunt','Uncharted 4: A Thief\'s End','Cyberpunk 2077','Drag x Drive','Hyrule Warriors: Age of Imprisonment','Pokémon Pokopia','Mario Tennis Fever','Star Fox','Splatoon Raiders']);
+/* written reviews on each side. Busier items have more of them, and the positive share follows how well regarded the item is.
+   Reviews drive the boards; the ▲ agree taps are a separate, lighter signal. */
+function revSplit(like,n,mp=40,mn=40){const j=.7+((Math.imul(n+7,2654435761)>>>0)%1000)/1666;const T=Math.max(3,Math.round((1+Math.log2(1+n)*1.9)*j));let p=Math.round(T*like/100);if(T>=6&&p>=T)p=T-1;if(p<1&&like>=40)p=1;let q=Math.max(0,T-p);p=Math.min(p,mp);q=Math.min(q,mn);if(p+q===0)p=1;return [p,q]}
+/* review lines: the hand-written ones first, then short ones built from the review chips for that kind of thing */
+function pickMore(arr,k,R,tg){const a=[...arr],o=[];while(o.length<k&&a.length)o.push(a.splice(Math.floor(R()*a.length),1)[0]);
+ if(o.length<k&&tg&&tg.length){const C=[];tg.forEach((x,i)=>{C.push(x+'.');tg.forEach((y,j)=>{if(j>i)C.push(`${x}, and ${y.charAt(0).toLowerCase()+y.slice(1)}.`)})});
+  while(o.length<k&&C.length)o.push(C.splice(Math.floor(R()*C.length),1)[0])}return o}
+function verdictOf(p,q){const T=p+q;if(T<3)return ['Too early','',''];const s=p/T;
+ return s>=.85?['Very positive','ka']:s>=.67?['Mostly positive','ka']:s>.55?['Leans positive','ka']:s>=.45?['Split','']:s>=.33?['Leans negative','kb']:s>=.15?['Mostly negative','kb']:['Very negative','kb']}
 function ratings(p,i,t){
  const R=rng('r'+p.key+i),cl=CLASSICS.has(t)||MCLASSICS.has(t),like=cl?92+Math.floor(R()*7):58+Math.floor(R()*34),n=(cl?900:40)+Math.floor(R()*900);
  const pick=(arr,k)=>{const a=[...arr];const out=[];while(out.length<k&&a.length)out.push(a.splice(Math.floor(R()*a.length),1)[0]);return out};
  const tags=['owns it','owns it','collector','player','owns 2','bought it'];
- const likes=pick(LIKES,4).map((t,k)=>({p:Math.round(n*.18/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
- const dis=pick(DISC.has(p.key)?DISCD.concat(DISLIKES):DISLIKES,3).map((t,k)=>({p:Math.round(n*.07/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
+ const TG=RATE_TAGS['video-games'],[P,Q]=revSplit(like,n);const likes=pickMore(LIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.18/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
+ const dis=pickMore(DISC.has(p.key)?DISCD.concat(DISLIKES):DISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.07/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
  return {like,n,likes,dis,good:45+Math.floor(R()*45)};
 }
 
@@ -4105,19 +4123,19 @@ function deviceSvg(p){
 const SORTS={
  wants:[['top','Top want'],['near','Nearest'],['interest','My interests'],['new','Newest'],['most','Most wanted'],['close','Closest to a deal'],['trusted','Top rated buyers']],
  offers:[['low','Lowest ask'],['near','Nearest'],['interest','My interests'],['deal','Best deal vs fair value'],['new','Newest'],['close','Closest to a deal'],['trusted','Top rated sellers'],['deliver','Can deliver']],
- best:[['like','Most liked'],['count','Most reviews'],['interest','My interests'],['rising','Rising this month'],['owners','Owners’ favorites']],
+ best:[['like','Most positive'],['count','Most reviews'],['agreed','Most agreed'],['interest','My interests'],['rising','Rising this month'],['owners','Owners’ favorites']],
  jwants:[['new','Newest'],['near','Nearest'],['interest','My interests'],['low','Lowest rate']],
  joffers:[['pay','Highest pay'],['new','Newest'],['near','Nearest'],['interest','My interests']],
  cwants:[['new','Newest'],['near','Nearest'],['interest','My interests'],['most','Most replies']],
  coffers:[['new','Newest'],['near','Nearest'],['free','Free first'],['interest','My interests']],
- worst:[['dislike','Most disliked'],['debated','Most debated'],['count','Most reviews'],['interest','My interests'],['falling','Falling this month']]};
+ worst:[['dislike','Most negative'],['debated','Most debated'],['count','Most reviews'],['agreed','Most agreed'],['interest','My interests'],['falling','Falling this month']]};
 const ago=h=>h<24?`${h}h ago`:`${Math.round(h/24)}d ago`;
 const isMine=x=>x.tags.some(t=>st.interests.has(t));
 function sortRows(kind,key,rows){
  const by={top:(a,b)=>(a.np||0)-(b.np||0)||b.price-a.price,low:(a,b)=>(a.np||0)-(b.np||0)||a.price-b.price,near:(a,b)=>a.d-b.d,new:(a,b)=>a.age-b.age,most:(a,b)=>b.n-a.n,close:(a,b)=>a.gap-b.gap,
   trusted:(a,b)=>b.stars-a.stars||a.d-b.d,deal:(a,b)=>a.vs-b.vs,deliver:(a,b)=>(b.dl-a.dl)||a.d-b.d,
-  like:(a,b)=>b.like-a.like||b.n-a.n,dislike:(a,b)=>a.like-b.like||b.n-a.n,count:(a,b)=>b.n-a.n,rising:(a,b)=>b.trend-a.trend,falling:(a,b)=>a.trend-b.trend,
-  owners:(a,b)=>b.own-a.own,free:(a,b)=>a.price-b.price||a.age-b.age,pay:(a,b)=>(a.np||0)-(b.np||0)||b.price-a.price,debated:(a,b)=>Math.abs(a.like-50)-Math.abs(b.like-50)||b.n-a.n};
+  like:(a,b)=>(b.pos-a.pos)||(b.pos/b.rv-a.pos/a.rv)||b.n-a.n,dislike:(a,b)=>(b.neg-a.neg)||(b.neg/b.rv-a.neg/a.rv)||b.n-a.n,count:(a,b)=>(b.rv-a.rv)||b.n-a.n,agreed:(a,b)=>b.n-a.n,rising:(a,b)=>b.trend-a.trend,falling:(a,b)=>a.trend-b.trend,
+  owners:(a,b)=>b.own-a.own,free:(a,b)=>a.price-b.price||a.age-b.age,pay:(a,b)=>(a.np||0)-(b.np||0)||b.price-a.price,debated:(a,b)=>Math.abs(a.pos-a.neg)-Math.abs(b.pos-b.neg)||b.rv-a.rv};
  const R=[...rows];
  if(key==='interest'){const base=by[{wants:'top',offers:'low',best:'like',worst:'dislike',cwants:'new',coffers:'new',jwants:'new',joffers:'pay'}[kind]];R.sort((a,b)=>isMine(b)-isMine(a)||base(a,b))}
  else R.sort(by[key]);
@@ -4138,10 +4156,10 @@ function rowBy(x,pk,kind){let w;
  return `<span class="rby"><span class="rbyl">${want?'Wanted by':'Posted by'}</span><i class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</i><span class="rbyn">${esc(w.n)}</span><span class="rbys">★${w.st}</span></span>${l4?`<span class="r4">${l4}</span>`:''}`}
 function bandRow(kind,key,x){
  const rated=kind==='best'||kind==='worst';
- const val=rated?`${kind==='best'?x.like:100-x.like}%`:(x.pt||money(x.price));
+ const val=rated?`${kind==='best'?x.pos:x.neg} ${kind==='best'?'positive':'negative'}`:(x.pt||money(x.price));
  let sub;
- if(rated)sub={count:`${fmt(x.n)} reviews`,rising:`up ${x.trend} points this month`,falling:`down ${-x.trend} points this month`,owners:`${x.own}% of owners like it`,
-  debated:`${x.like} / ${100-x.like} split, ${fmt(x.n)} reviews`,interest:isMine(x)?'Matches your interests':`${fmt(x.n)} reviews`}[key]||`${fmt(x.n)} reviews`;
+ if(rated){const rv=`${x.rv} reviews, ${Math.round(x.pos/x.rv*100)}% positive`;sub={count:rv,agreed:`▲ ${fmt(x.n)} agrees, ${x.rv} reviews`,rising:`up ${x.trend} points this month`,falling:`down ${-x.trend} points this month`,owners:`${x.own}% of owners rate it positive`,
+  debated:`${x.pos} / ${x.neg} split`,interest:isMine(x)?'Matches your interests':rv}[key]||rv}
  else sub={near:`${x.d} mi away`,new:`posted ${ago(x.age)}`,most:kind==='wants'?`${x.n} people want it`:kind==='offers'?`${x.n} for sale`:`${x.n} replies`,free:x.price===0?'Free':`${x.pt}, ${x.d} mi`,close:`${money(x.gapAbs)} from a deal`,
   trusted:`${stars(x)} ${kind==='wants'?'buyer':'seller'}, ${x.d} mi`,deal:x.vs<0?`${Math.round(-x.vs*100)}% under fair value`:`${Math.round(x.vs*100)}% over fair value`,
   deliver:x.dl?`Can deliver, ${x.d} mi`:`Pickup only, ${x.d} mi`,interest:isMine(x)?`Matches your interests, ${x.d} mi`:`${x.d} mi away`}[key]||`${x.d} mi away`;
@@ -4174,7 +4192,7 @@ async function renderBand0(){
  if(st.lmode==='hot'&&!r){renderHot(el,BAND.mcache);paintBand();return}
  const d0=r?BAND.rcache:BAND.mcache;const fl=BAND.sel&&BAND.sel.size?L=>L.filter(x=>x.tags.some(t=>BAND.sel.has(t))):L=>L;const d={a:fl(d0.a),b:fl(d0.b)};
  const K=BAND.kinds||['wants','offers'];
- el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}"><div class="split${r?' rated':''}${BAND.kinds?' comm':''}">${half('a',r?'best':K[0],r?'Best reviewed':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most disliked':BAND.titles[1],d.b)}</div></div></div>`;
+ el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}"><div class="split${r?' rated':''}${BAND.kinds?' comm':''}">${half('a',r?'best':K[0],r?'Most positive':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most negative':BAND.titles[1],d.b)}</div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();location.hash='me-favorites'});
@@ -4239,7 +4257,7 @@ function pinRows(m){
  const k=pinMarket(m,2,0),R=rng('bandp'+m.i),w=k.wants[0],o=k.offers[0],gapAbs=o.p-w.p,base={t:m.t,plat:`${m.mf}${m.y?' '+m.y:''}`,href:`#pm-${m.i}-market`,gap:gapAbs/k.fair,gapAbs,tags:[m.era,m.mf],th:()=>pinObj(m)};
  return {a:{...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:k.wants.length,stars:w.st,vs:0,dl:w.dl?1:0},b:{...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:k.offers.length,stars:o.st,vs:(o.p-k.fair)/k.fair,dl:o.dl?1:0}};
 }
-function ratedRow(seed,href,t,plat,r,tags,th){const R=rng('rr'+seed);return {href,t,plat,like:r.like,n:r.n,trend:Math.round((R()-.45)*14),own:Math.min(99,r.like+Math.round((R()-.3)*8)),tags,th}}
+function ratedRow(seed,href,t,plat,r,tags,th){const R=rng('rr'+seed);const [pos,neg]=r.likes?[r.likes.length,r.dis.length]:revSplit(r.like,r.n);return {href,t,plat,like:r.like,n:r.n,pos,neg,rv:pos+neg,trend:Math.round((R()-.45)*14),own:Math.min(99,r.like+Math.round((R()-.3)*8)),tags,th}}
 const GKEYS=['nes','snes','genesis','n64','gameboy','sms'],GKEYSM=['switch2','ps5','switch','xsx'];
 async function gameBand(gm){const KS=gm==='modern'?GKEYSM:GKEYS,CS=gm==='modern'?MCLASSICS:CLASSICS,rr=gm==='modern'?0:.02;
  const ds=await Promise.all(KS.map(k=>load('data/p/'+k+'.json')));const A=[],B=[];
@@ -4302,11 +4320,11 @@ function closeInterests(){const box=$('#intm');if(!box||box.hidden)return;box.hi
 const MODEBTNS=()=>{const m=st.lmode;return [['hot','Markets'],['market','Listings'],['rated','Reviews']].map(([k,l])=>`<button role="tab" data-lm="${k}" class="pill${m===k?' on':''}" aria-selected="${m===k}">${l}</button>`).join('')};
 function bandToggle(){return ''}
 function ratedBand(best,worst){
- const row=(x,v,lab)=>`<a class="tick" href="${x.href}"><b>${esc(x.t)}</b><span class="px">${v}%</span><small>${esc(x.sub)}, ${fmt(x.n)} reviews</small></a>`;
- return `<div class="split rated"><div class="half a"><h3>Best reviewed <span>Like it</span></h3>${best.map(x=>row(x,x.like)).join('')}</div>
- <div class="half b"><h3>Most disliked <span>Dislike it</span></h3>${worst.map(x=>row(x,100-x.like)).join('')}</div></div>`;
+ const row=(x,v,lab)=>`<a class="tick" href="${x.href}"><b>${esc(x.t)}</b><span class="px">${v}</span><small>${esc(x.sub)}, ${x.rv} reviews</small></a>`;
+ return `<div class="split rated"><div class="half a"><h3>Most positive <span>Positive</span></h3>${best.map(x=>row(x,x.pos+' positive')).join('')}</div>
+ <div class="half b"><h3>Most negative <span>Negative</span></h3>${worst.map(x=>row(x,x.neg+' negative')).join('')}</div></div>`;
 }
-function rankRated(list){const L=[...list].sort((a,b)=>b.like-a.like||b.n-a.n);return [L.slice(0,6),L.slice(-6).reverse()]}
+function rankRated(list){const L=[...list].sort((a,b)=>(b.pos/b.rv-a.pos/a.rv)||b.rv-a.rv);return [L.slice(0,6),L.slice(-6).reverse()]}
 function bindBand(rer){BANDRER=rer;app.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{st.lmode=b.dataset.lm;const y=scrollY;Promise.resolve(rer()).then(()=>scrollTo(0,y))})}
 
 async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
@@ -4409,7 +4427,7 @@ function itemPage(o){
  const fillSt=(x,R,side)=>rt?`opacity:${sh(x,R).toFixed(2)}`:`opacity:1;background:rgb(${mixc(side==='a'?MKS[0]:MKS[1],L2END,l2T(x,R,side==='a'?L:Rt))})`;
  const pxSt=(x,R,side)=>{if(rt)return '';const c=hexRgb(side==='a'?MK[0]:MK[1]);return `color:rgb(${mixc(c,c.map(v=>Math.round(v*.55+40)),l2T(x,R,side==='a'?L:Rt)*.7)})`};
  const sh=(x,R)=>{if(rt)return (.12+w(x)/100*.2);if(x.open||x.p==null)return .05;const span=Math.abs(R[1]-R[0]);const t=span?Math.min(1,Math.abs(x.p-R[0])/span):0;return Math.max(.05,.24-.19*Math.pow(t,.75))};
- const agreeBtn=(x,k)=>{const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
+ const agreeBtn=(x,k)=>{if(x.self)return `<span class="agree own" title="You can't agree with your own review"><b>▲ ${fmt(x.p)}</b><small>your review</small></span>`;const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
  const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${stars(x)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
  const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(x.t):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
  /* L2 photo cards (market mode): a picture of the copy on the outer side, four lines like the MC rows, price toward the spread */
@@ -4434,31 +4452,32 @@ const la=[],lb=[];
   if(a||(nE&&!L.length&&k===0))la.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr l2p':''}"${lk(a,'l')}>${a?(rt?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${agreeBtn(a,'l'+k)}`:l2card(a,'l',k)):nE&&!L.length&&k===0?firstP('a'):''}</div></div>`);
   if(b||(nE&&!Rt.length&&k===0))lb.push(`<div class="lvl"><div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr l2p':''}"${lk(b,'r')}>${b?(rt?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${agreeBtn(b,'r'+k)}${who(b,'wr')}`:l2card(b,'r',k)):nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
  const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
- const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
+ const PN=Rr.likes.length,NN=Rr.dis.length,TT=PN+NN,AP=Rr.likes.reduce((t,x)=>t+(x.p||0),0),AN=Rr.dis.reduce((t,x)=>t+(x.p||0),0),VD=verdictOf(PN,NN);
+ const figs=rt?[['Reviews',fmt(TT),TT?`${PN} positive, ${NN} negative`:'none yet',''],['Positive',fmt(PN),TT?Math.round(PN/TT*100)+'% of reviews':'none yet','ka'],['Negative',fmt(NN),TT?(100-Math.round(PN/TT*100))+'% of reviews':'none yet','kb'],['Verdict',VD[0],TT<3?'needs a few more reviews':`agrees ▲ ${fmt(AP)} to ▲ ${fmt(AN)}`,VD[1]+' vtxt']]
   :[(()=>{const a=PRN[0],b=PRN[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales+DPR.length),'','']];
  const pillsR=(o.eds&&o.eds.length>1?'<span class="gpl ghost" aria-hidden="true">&nbsp;</span><span class="gpb eds ghost" aria-hidden="true"><button class="pill ed" tabindex="-1">&nbsp;</button></span>':'')+'<span class="gpl">Reviews from</span><span class="gpb">'+['Everyone','Owners','Collectors'].map((c,k)=>`<button class="pill${k===0?' on':''}" data-who="${k}">${c}</button>`).join('')+'</span>',
   pillsM=(o.eds&&o.eds.length>1?`<span class="gpl">${esc(o.edName||'Decade')}</span>`+'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+`<span class="gpl">${esc(o.condName||'Condition')}</span>`+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>',
   pills=`<span class="gpcur">${rt?pillsR:pillsM}</span><span class="gpalt" aria-hidden="true">${(rt?pillsM:pillsR).replace(/ data-(c|ed|who)="/g,' data-x="').replace(/<button /g,'<button tabindex="-1" ')}</span>`;
  setTimeout(()=>{try{addBack()}catch(e){}},0);
- const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${fmt(Rr.n)} reviews · ${Rr.like}% like</small></button></div>`;
+ const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${Rr.likes.length} positive · ${Rr.dis.length} negative</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
  <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to my collection</em><em class="acs">Collection</em></button>${inC.length?`<a class="incoll" href="#coll-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to my collection"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}${hrefRef(location.hash)?'</div>':''}
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
- <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Like it':'I want this'}</button>`:''}<div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
- <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread==null?'–':spread<=0?'Match':money(spread)}</b></div>
- <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?'Dislike it':'Post an Offer'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
+ <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Positive review':'I want this'}</button>`:''}<div class="ka">${rt?'Positive':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>
+ <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?PN+' / '+NN:spread==null?'–':spread<=0?'Match':money(spread)}</b></div>
+ <div class="r kb">${rt?'Negative':'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?'Negative review':'Post an Offer'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Positive reviews':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Negative reviews':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} positive, ${Rt.length} negative reviews`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
-${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
- <button class="b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>`}
+${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Positive review':'I want this'}</b><span>${rt?'Say what is good':'Post a want'}</span></button>
+ <button class="b" data-act="b"><b>${rt?'Negative review':'I have it'}</b><span>${rt?'Say what is not':'Place a sell'}</span></button></div>`}
  ${rt?'':`<details class="sec rdeals"><summary><h2>Recent deals nearby</h2><span class="small">${M.prints.length+doneDealsFor(location.hash).length} in the last month, ${money(Math.min(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))} to ${money(Math.max(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))}</span></summary><div class="prints">${doneDealsFor(location.hash).map(d=>`<div class="mine"><b>${money(d.price)}</b><p>Your deal with ${esc(d.with.n)}, ${tAgo(d.ts)}</p></div>`).join('')}${M.prints.map(x=>`<div><b>${money(x.p)}</b><p>${esc(o.condLabel)}, ${x.w}, ${x.d} mi</p></div>`).join('')}</div></details>`}
  ${(()=>{const ref=hrefRef(location.hash);const O=itemOwners(ref);const mineIn=st.colls.filter(c=>c.items.some(x=>x.ref===ref));if(!O.length&&!mineIn.length)return '';
   return `<details class="sec rdeals cown" open><summary><h2>Collectors who own this</h2><span class="small">${O.length+(mineIn.length?1:0)} on Cobra Kind</span></summary><div class="cownl">${mineIn.length?`<a class="cowc me" href="#coll-${mineIn[0].id}"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>You</b><small>In ${esc(mineIn[0].name)}</small></span></a>`:''}${O.map(x=>{const oo=collOwner(x.n),f=st.follows.includes(x.n);return `<a class="cowc" href="${x.coll?'#coll-'+x.coll.id:'#u-'+uslug(x.n)}"><span class="av" style="--ac:${oo.ac}" aria-hidden="true">${esc(oo.ini)}</span><span><b>${esc(x.n)}${f?' <i class="cowf">Following</i>':''}</b><small>${x.coll?'In '+esc(x.coll.name):'Owns one'}</small></span></a>`}).join('')}</div><p class="small cownote">Owners may be open to offers even when nothing is listed. Message them from their profile.</p></details>`})()}
  ${o.after||''}
  <p class="note">${o.note}</p></div>
-${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>`}`;
+${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Positive review':'I want this'}</b><span>${rt?'Say what is good':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?'Negative review':'I have it'}</b><span>${rt?'Say what is not':'Place a sell'}</span></button></div>`}`;
  const keep=()=>{const y=scrollY;return Promise.resolve(o.rerender()).then(()=>scrollTo(0,y))};
  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;keep()});
  app.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{const k=id+b.dataset.ag;st.agreed.has(k)?st.agreed.delete(k):st.agreed.add(k);keep()});
@@ -4530,8 +4549,8 @@ function pinRatings(m){
  const R=rng('pr'+m.i),fm=!!PFAME[m.t+'|'+m.mf],like=fm?92+Math.floor(R()*7):58+Math.floor(R()*34),n=(fm?400:20)+Math.floor(R()*500);
  const pick=(arr,k)=>{const a=[...arr];const out=[];while(out.length<k&&a.length)out.push(a.splice(Math.floor(R()*a.length),1)[0]);return out};
  const tags=['owns it','owns 2','operator','played it','collector'];
- const likes=pick(PLIKES,4).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
- const dis=pick(PDISLIKES,3).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
+ const TG=RATE_TAGS['pinball-machines']||RATE_TAGS._,[P,Q]=revSplit(like,n);const likes=pickMore(PLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
+ const dis=pickMore(PDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p);
  return {like,n,likes,dis,good:40+Math.floor(R()*45)};
 }
 function pinMods(m){
@@ -4656,7 +4675,7 @@ const FDISLIKES=['Box corners crush easily in the mail.','Paint lines are rough 
 function fkRatings(m){const R=rng('fkr'+m.i),fm=!!FFAME[m.t]||!!m.x,like=fm?86+Math.floor(R()*12):60+Math.floor(R()*32),n=(fm?120:15)+Math.floor(R()*260);
  const pick=(arr,k)=>{const a=[...arr];const o=[];while(o.length<k&&a.length)o.push(a.splice(Math.floor(R()*a.length),1)[0]);return o};
  const tags=['owns it','owns 3','box collector','out of box','completist'];
- return {like,n,likes:pick(FLIKES,4).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pick(FDISLIKES,3).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:45+Math.floor(R()*40)}}
+ const TG=RATE_TAGS['funko-pop']||RATE_TAGS._,[P,Q]=revSplit(like,n);return {like,n,likes:pickMore(FLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(FDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:45+Math.floor(R()*40)}}
 const fkNum=m=>!m.n?'':/^\d/.test(m.n)?'#'+m.n:m.n;
 const fkSub=m=>[fkNum(m),m.l,m.x?m.x+' exclusive':''].filter(Boolean).join(', ');
 function fkObj(m,big){const c=fkC(m);return `<div class="fkob${big?' big':''}" style="--mc:${c}" role="img" aria-label="${esc(m.t)}, ${esc(fkSub(m))}"><div class="fkbox"><div class="fktop"><span>${esc(m.l)}</span><b>${esc(fkNum(m)||'Pop!')}</b></div><div class="fkwin"><svg viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="112" rx="30" ry="5" fill="rgba(0,0,0,.35)"/><rect x="34" y="66" width="32" height="42" rx="10" fill="rgba(255,255,255,.16)"/><rect x="18" y="14" width="64" height="56" rx="22" fill="rgba(255,255,255,.22)"/></svg>${m.v?`<i>${esc(m.v.split(',')[0])}</i>`:''}</div><div class="fkname">${esc(m.t)}</div></div>${m.x?`<span class="fkstk">${esc(m.x)}</span>`:''}</div>`}
@@ -4967,7 +4986,7 @@ const fxData=()=>load('data/funko_more.json');
 function fxRows(m){const k=fxMarket(m,0),R=rng('bandx'+m.i),w=k.wants[0],o=k.offers[0],gapAbs=o.p-w.p,base={t:m.t,plat:fxSub(m),href:`#fxi-${m.i}-market`,gap:gapAbs/k.fair,gapAbs,tags:[FXT[m.k].s,m.l],th:()=>fxObj(m)};
  return {a:{...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:k.wants.length,stars:w.st,vs:0,dl:w.dl?1:0},b:{...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:k.offers.length,stars:o.st,vs:(o.p-k.fair)/k.fair,dl:o.dl?1:0}}}
 function fxRatings(m){const R=rng('fxr'+m.i),like=58+Math.floor(R()*38),n=8+Math.floor(R()*160);const pick=(arr,k)=>{const a=[...arr];const o=[];while(o.length<k&&a.length)o.push(a.splice(Math.floor(R()*a.length),1)[0]);return o};
- const tags=['owns it','collector','completist'];return {like,n,likes:pick(FLIKES,3).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})),dis:pick(FDISLIKES,2).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})),good:45+Math.floor(R()*40)}}
+ const tags=['owns it','collector','completist'];const TG=RATE_TAGS['funko-pop']||RATE_TAGS._,[P,Q]=revSplit(like,n);return {like,n,likes:pickMore(FLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})),dis:pickMore(FDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})),good:45+Math.floor(R()*40)}}
 async function fxBand(k){const F=(await fxData()).filter(m=>m.k===k);const top=[...F].sort((a,b)=>fxFair(b)-fxFair(a)).slice(0,30);const step=Math.max(1,Math.floor(F.length/30));const pop=F.filter((m,j)=>j%step===0).slice(0,30);
  const A=[],B=[];[...new Set([...top,...pop])].forEach(m=>{const x=fxRows(m),e=emptySide('fxi-'+m.i);if(e!=='a')A.push(x.a);if(e!=='b')B.push(x.b)});return {a:A,b:B}}
 async function fxRated(k){const F=(await fxData()).filter(m=>m.k===k);const step=Math.max(1,Math.floor(F.length/150));const C=F.filter((m,j)=>j%step===0).map(m=>ratedRow('x'+m.i,'#fxi-'+m.i+'-reviews',m.t,fxSub(m),fxRatings(m),[FXT[m.k].s,m.l],()=>fxObj(m)));return {a:C,b:C}}
@@ -5229,7 +5248,7 @@ async function viewAggregator(){
  
  <div id="band"></div>
  ${tabs.length?`<div class="w">
- <div class="deal aggdeal${st.lmode==='rated'?' rt':''}"><button class="a" data-act="a"><b>${st.lmode==='rated'?'Post a like':'Post a want'}</b></button><button class="b" data-act="b"><b>${st.lmode==='rated'?'Post a dislike':'Place a sell'}</b></button></div></div>`:''}`;
+ <div class="deal aggdeal${st.lmode==='rated'?' rt':''}"><button class="a" data-act="a"><b>${st.lmode==='rated'?'Positive review':'Post a want'}</b></button><button class="b" data-act="b"><b>${st.lmode==='rated'?'Negative review':'Place a sell'}</b></button></div></div>`:''}`;
  fitAggTip();
  const rer=()=>{const y=scrollY;viewAggregator().then(()=>scrollTo(0,y))};
  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;if(k.startsWith('g:'))I.cats[k.slice(2)].forEach(c=>sel.delete(c));else sel.delete(k);saveAgg();rer()});
@@ -5426,7 +5445,7 @@ function mergeMine2(o){
 }
 function mergeRates(o){
  const R=o.Rr,mine=st.rates.filter(x=>x.item===o.id);if(!mine.length)return R;
- const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),p:1,t:x.text||(s==='like'?'Liked it':'Disliked it'),w:'you, just now'}));
+ const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),p:0,t:x.text||(s==='like'?'Positive review':'Negative review'),w:'you, just now'}));
  return {...R,likes:[...R.likes,...r('like')],dis:[...R.dis,...r('dislike')]};
 }
 function postRow(x,I){
@@ -5555,18 +5574,20 @@ async function openPost(ctx){
 }
 async function openRate(ctx){
  const box=$('#intm');const f={side:ctx.side||'like',text:'',tags:new Set(),own:true};
- const E=ctx.edit||(st.editRate&&st.rates.find(r=>r.id===st.editRate&&(!ctx.item||r.item===ctx.item)))||null;st.editRate=null;
- if(E){f.side=E.side;f.text=(E.tags&&E.tags.length&&E.text===E.tags.join(', '))?'':(E.text||'');f.tags=new Set(E.tags||[]);f.own=E.own!==false}
+ let E=ctx.edit||(st.editRate&&st.rates.find(r=>r.id===st.editRate&&(!ctx.item||r.item===ctx.item)))||null;st.editRate=null;
+ /* one review per person per item: a second try opens the one you already wrote */
+ const prior=!E&&ctx.item?st.rates.find(r=>r.item===ctx.item)||null:null;if(prior)E=prior;
+ if(E){f.side=prior&&ctx.side?ctx.side:E.side;f.text=(E.tags&&E.tags.length&&E.text===E.tags.join(', '))?'':(E.text||'');f.tags=new Set(E.tags||[]);f.own=E.own!==false}
  const RT=RATE_TAGS[ctx.cat]||RATE_TAGS._;
  const draw=()=>{const like=f.side==='like';const base=like?RT.like:RT.dis,tags=base.concat([...f.tags].filter(t=>!base.includes(t)));
-  box.innerHTML=`<div class="sheet post rate ${like?'islike':'isdis'}" role="dialog" aria-modal="true" aria-labelledby="ra-h"><div class="sheethd"><h2 id="ra-h">${E?(like?'Edit your like':'Edit your dislike'):like?'Post a like':'Post a dislike'} <span class="ptag ${like?'lk':'dk'}">${like?'Like':'Dislike'}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="sheet post rate ${like?'islike':'isdis'}" role="dialog" aria-modal="true" aria-labelledby="ra-h"><div class="sheethd"><h2 id="ra-h">${E?'Edit your review':'Write a review'} <span class="ptag ${like?'lk':'dk'}">${like?'Positive':'Negative'}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${ctx.item?`<div class="pitem ptop">${ctx.thumb||''}<div><b>${esc(ctx.title)}</b><span class="small">${esc(ctx.sub||'')}</span></div>${ctx.finder?'<button type="button" class="fclear pchg" data-refind="1">Change</button>':''}</div>`:''}
-  <div class="pside" role="tablist" aria-label="Like or dislike"><button type="button" role="tab" data-side="like" class="a${like?' on':''}" aria-selected="${like}">Like it<small>What you love</small></button><button type="button" role="tab" data-side="dislike" class="b${like?'':' on'}" aria-selected="${!like}">Dislike it<small>What bugs you</small></button></div>
+  <div class="pside" role="tablist" aria-label="Positive or negative"><button type="button" role="tab" data-side="like" class="a${like?' on':''}" aria-selected="${like}">Positive<small>It is good</small></button><button type="button" role="tab" data-side="dislike" class="b${like?'':' on'}" aria-selected="${!like}">Negative<small>It is not good</small></button></div>${prior?`<p class="pnote rvone">You already reviewed this. It's one review per person, so you can change yours here${prior.side!==f.side?', including switching it to '+(f.side==='like'?'positive':'negative'):''}.</p>`:''}
   ${ctx.item?'':`<label class="pblk"><span class="plab">What are you reviewing?</span><input type="text" class="pin" data-f="title" placeholder="A game, a machine, a pro you hired" maxlength="80" value="${esc(E&&!E.item?E.title||'':'')}"></label>`}
   <div class="pblk"><p class="plab">${like?'What do you love about it?':'What bugs you about it?'}</p><div class="pchips">${tags.map(t=>`<button type="button" class="pill${f.tags.has(t)?' on':''}" data-tag="${esc(t)}" aria-pressed="${f.tags.has(t)}">${esc(t)}</button>`).join('')}</div></div>
   <label class="pblk"><span class="plab">Say it in a line</span><textarea class="pin" data-f="text" rows="2" maxlength="140" placeholder="${esc(RT.pl[like?0:1])}">${esc(f.text)}</textarea><small class="small pcount">${f.text.length} of 140</small></label>
   <label class="pf tg pown"><span>I own it or have owned it<small>Owner reviews get a badge</small></span><input type="checkbox" role="switch" id="rown"${f.own?' checked':''}><i aria-hidden="true"></i></label>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${like?'a':'b'}" data-go="1">${E?'Save changes':like?'Post like':'Post dislike'}</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${like?'a':'b'}" data-go="1">${E?(prior?'Update my review':'Save changes'):like?'Post positive review':'Post negative review'}</button></div></div>`;
   const rf=box.querySelector('[data-refind]');if(rf)rf.onclick=()=>openFinder(ctx.finder,f.side,c=>openRate({...c,side:f.side}));
   box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{if(f.side!==b.dataset.side)f.tags.clear();f.side=b.dataset.side;draw()});
   box.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{const t=b.dataset.tag;f.tags.has(t)?f.tags.delete(t):f.tags.add(t);b.classList.toggle('on');b.setAttribute('aria-pressed',f.tags.has(t))});
@@ -5575,9 +5596,9 @@ async function openRate(ctx){
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('[data-go]').onclick=()=>{const tt=box.querySelector('[data-f="title"]');
    {const al=ctx.title||'';let hit=false;[['[data-f="title"]',tt&&tt.value],['[data-f="text"]',f.text]].forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}
-   const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
+   const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.href?ctx.href.replace(/-(reviews|ratings|market)$/,''):ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
    if(E){const ix=st.rates.findIndex(r=>r.id===E.id);if(ix>=0)st.rates[ix]=NR;else st.rates.unshift(NR)}else st.rates.unshift(NR);
-   savePosts();box.hidden=true;if(E)toast('Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebrateReview(NR,ctx)})};
+   savePosts();box.hidden=true;if(E)toast(prior?'Your review is updated':'Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebrateReview(NR,ctx)})};
  };
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  draw();box.hidden=false;box.querySelector('.x').focus();
@@ -5593,11 +5614,11 @@ function celebrateReview(r,ctx){
  const mkt=base||(r.cat?(LIVE[r.cat]?'#'+LIVE[r.cat]:'#cat-'+r.cat):'#m-aggregator');
  const H=like?['Love, logged.','Hype received.','Thumbs up, on the record.']:['Fair warning, filed.','Heard you, loud and clear.','Honesty, on the record.'];
  const h=H[Math.floor(Math.random()*H.length)];
- const line=like?`Your like of <b>${t}</b> is on the Reviews board. It helps the next collector say yes.`:`Your take on <b>${t}</b> is on the Reviews board. Straight talk keeps the market honest.`;
+ const line=like?`Your positive review of <b>${t}</b> is on the Reviews board. It helps the next collector say yes.`:`Your negative review of <b>${t}</b> is on the Reviews board. Straight talk keeps the market honest.`;
  const ico=like?'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10z"/><path d="M7 10l4-7c1.7 0 2.6 1.2 2.3 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>':'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3h4v11z"/><path d="M17 14l-4 7c-1.7 0-2.6-1.2-2.3-2.8l.7-3.2H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/></svg>';
  const tags=(r.tags||[]).slice(0,4);
  document.body.insertAdjacentHTML('beforeend',`<div class="celebg" id="celeb"><div class="rvtk ${like?'lk':'dk'}" role="dialog" aria-modal="true" aria-labelledby="celh"><button type="button" class="celx" aria-label="Close">×</button>
-  <div class="rvstamp" aria-hidden="true"><span>${ico}</span><em>${like?'LIKED':'NOTED'}</em></div>
+  <div class="rvstamp" aria-hidden="true"><span>${ico}</span><em>${like?'POSITIVE':'NEGATIVE'}</em></div>
   <h2 id="celh">${h}</h2><p>${line}</p>
   ${tags.length||r.own?`<div class="rvtags">${r.own?'<span class="own">Owner</span>':''}${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
   <div class="rvtear" aria-hidden="true"></div>
@@ -5882,7 +5903,7 @@ async function openFinder(kind,side,then,opts){
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  box.hidden=false;q.focus();
 }
-function dealBar(){const r=st.lmode==='rated';return `<div class="deal aggdeal${r?' rt':''}"><button class="a" data-deal="a"><b>${r?'Post a like':'Post a want'}</b></button><button class="b" data-deal="b"><b>${r?'Post a dislike':'Place a sell'}</b></button></div>`}
+function dealBar(){const r=st.lmode==='rated';return `<div class="deal aggdeal${r?' rt':''}"><button class="a" data-deal="a"><b>${r?'Positive review':'Post a want'}</b></button><button class="b" data-deal="b"><b>${r?'Negative review':'Place a sell'}</b></button></div>`}
 function bindDeal(kind){app.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>{const a=b.dataset.deal==='a',r=st.lmode==='rated';
  const side=r?(a?'like':'dislike'):(a?'want':'sell');
  openFinder(kind,side,c=>{if(r)openRate({...c,side});else openPost({...c,side:a?'bid':'sell'})})})}
@@ -6421,7 +6442,7 @@ const CLIKES=['Still fun on a back road','Parts are cheap and easy','Holds its v
 const CDISLIKES=['Rust in the usual spots','Thirsty on gas','Interior wears fast','Hard to find a clean one','Electrical gremlins','Pricey to insure'];
 function carRatings(e){const R=rng('cr'+e.s);const like=e.col?84+Math.floor(R()*14):58+Math.floor(R()*34),n=(e.col?300:40)+Math.floor(R()*600);
  const pick=(arr,k)=>{const a=[...arr];const out=[];while(out.length<k&&a.length)out.push(a.splice(Math.floor(R()*a.length),1)[0]);return out};const tags=['owns one','owned two','drove it','mechanic','collector'];
- return {like,n,likes:pick(CLIKES,4).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pick(CDISLIKES,3).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
+ const TG=CARTAGS,[P,Q]=revSplit(like,n);return {like,n,likes:pickMore(CLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(CDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
 const carLinks=cur=>brPanel('Browse cars',cur,[['cars-all','All cars',BRC.cars?'Search '+fmt(BRC.cars):'Search them all','#7CC3BE'],['cmakes','By make',BRC.cmk?fmt(BRC.cmk)+' makes':'Every make','#C9A64C'],['cdecades','By decade','1900s to today','#E07F5A']]);
 async function carMakes(){const CA=await load('data/cars.json');const M={};CA.forEach(e=>{const m=M[e.mk]||(M[e.mk]={n:e.mk,c:0,y0:9999,y1:0});m.c++;m.y0=Math.min(m.y0,carY0(e));m.y1=Math.max(m.y1,carY1(e))});return Object.values(M).sort((a,b)=>b.c-a.c)}
 const carRow=e=>`<a href="#car-${e.s}" style="--mc:${carC(e.mk)}"><b>${esc(e.md)}${e.col?' <i class="ccol">Collector</i>':''}</b><span class="agc">${esc(e.mk)}</span><span class="agera">${esc(carBody(e))}</span><span class="agy">${carY0(e)}${carY1(e)!==carY0(e)?'–'+String(carY1(e)).slice(2):''}</span><span class="aggo">Market${CHEV}</span></a>`;
@@ -6591,7 +6612,7 @@ async function profSection(sec){
   return L.length?cardC('swant','Saved wants',SW.length?byMkt(SW.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved wants.</p>',GTINT[0],SW.length)+cardC('shave','Saved listings for sale',SO.length?byMkt(SO.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved listings for sale.</p>',GTINT[1],SO.length):card('Saved listings','<p class="small">Nothing saved yet. Tap Save on any post to keep it here.</p>',GTINT[4]);}
  if(sec==='account')return card('Sign-in',`${fld.text('email','Email','For sign-in and receipts','you@example.com')}${fld.text('phone','Mobile number','For text alerts and two-step codes','(214) 555-0100')}${fld.act('Password','Last changed 3 months ago','Change password','pw')}${fld.tog('twostep','Two-step sign-in','Ask for a code when you sign in on a new device')}${fld.act('Signed-in devices','This browser and 1 phone','Review devices','dev')}`,GTINT[0])
   +card('Your data',`${fld.act('Download my data','Wants, listings, reviews and messages as a file','Request download','dl')}${fld.act('Delete account','Removes your profile, posts and reviews. This cannot be undone','Delete account','del',1)}`,GTINT[3]);
- if(sec==='privacy')return card('What others see',`${fld.tog('showdist','Show distance only','Buyers and sellers see miles away, never your address')}${fld.sel('showwants','Who can see my wants',['Everyone','Members with ratings','Only people I deal with'])}${fld.tog('showratings','Show my reviews on my profile','Likes and dislikes you post on games, machines and pros')}${fld.tog('searchable','Let people find me by username')}`,GTINT[1])
+ if(sec==='privacy')return card('What others see',`${fld.tog('showdist','Show distance only','Buyers and sellers see miles away, never your address')}${fld.sel('showwants','Who can see my wants',['Everyone','Members with ratings','Only people I deal with'])}${fld.tog('showratings','Show my reviews on my profile','Positive and negative reviews you post on games, machines and pros')}${fld.tog('searchable','Let people find me by username')}`,GTINT[1])
   +card('Messages and blocking',`${fld.sel('msgfrom','Who can message me',['Anyone','Members with ratings','Only people I deal with'])}${fld.act('Blocked members','None blocked','Manage','blk')}`,GTINT[2]);
  if(sec==='notifications')return card('Tell me when',`${fld.tog('n_match','A new listing matches one of my wants')}${fld.tog('n_price','A price drops on something on my watchlist')}${fld.tog('n_bids','Someone bids on what I listed')}${fld.tog('n_msgs','I get a message')}${fld.tog('n_digest','Weekly digest of my markets and watchlist')}`,GTINT[1])
   +card('How to reach me',`${fld.tog('ch_push','Push notifications')}${fld.tog('ch_email','Email')}${fld.tog('ch_text','Text messages','Needs a mobile number on your account')}${fld.sel('quiet','Quiet hours',['Off','10 pm to 7 am','11 pm to 8 am','9 pm to 9 am'])}`,GTINT[4])
@@ -6609,11 +6630,11 @@ async function profSection(sec){
   const ini=n=>n.replace('.','').split(' ').map(c=>c[0]).join('').slice(0,2);
   const DT=t=>{const d=new Date(t);return `<time datetime="${d.toISOString()}">${d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}<br>${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</time>`};
   const back=(days,seed)=>{const d=new Date();d.setDate(d.getDate()-days);d.setHours(9+hash(seed)%12,hash(seed+'m')%60,0,0);return d.getTime()};
-  const mine=st.rates.map(x=>{const h=rateHref(x);return `<li class="rli rone"><span class="rtag ${x.side==='like'?'lk':'dk'}">${x.side==='like'?'Like':'Dislike'}</span>${h?`<a class="mpt" href="${h}-reviews" title="Open its reviews">`:'<span class="mpt">'}<b>${esc(x.title)}</b><small>${esc(x.text||'No comment')}${x.own?', owner':''}</small>${h?'</a>':'</span>'}<button type="button" class="mpi" data-editrate="${x.id}" aria-label="Edit your review of ${esc(x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-unrate="${x.id}" aria-label="Remove your review of ${esc(x.title)}">×</button></li>`}).join('');
+  const mine=st.rates.map(x=>{const h=rateHref(x);return `<li class="rli rone"><span class="rtag ${x.side==='like'?'lk':'dk'}">${x.side==='like'?'Positive':'Negative'}</span>${h?`<a class="mpt" href="${h}-reviews" title="Open its reviews">`:'<span class="mpt">'}<b>${esc(x.title)}</b><small>${esc(x.text||'No comment')}${x.own?', owner':''}</small>${h?'</a>':'</span>'}<button type="button" class="mpi" data-editrate="${x.id}" aria-label="Edit your review of ${esc(x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-unrate="${x.id}" aria-label="Remove your review of ${esc(x.title)}">×</button></li>`}).join('');
   return card('Your rating',`<div class="rep"><b>4.6</b><span class="stars" role="img" aria-label="Member rating 4 of 5">★★★★<i>★</i></span><span class="small">From 38 completed deals: 31 as a seller, 7 as a buyer</span></div>`,GTINT[1])
   +cardC('revs','Reviews of you',`<ul class="rlist">${REV.map(r=>`<li class="rli rone rav rvw" tabindex="0"><span class="av" style="--ac:${AVC[hash(r[0])%AVC.length]}" aria-hidden="true">${esc(ini(r[0]))}</span><span class="mpt"><b>${esc(r[0])}</b><small>${esc(r[2])}: ${esc(r[4])}</small></span>${sr(r[3])}<p class="rfull">${r[1]==='Buyer'?'Bought from you':'Sold to you'}, ${esc(r[2])}. “${esc(r[4])}” ${new Date(back(r[5],r[0])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</p></li>`).join('')}</ul>`,GTINT[4],REV.length)
   +cardC('rothers','Reviews of others',`<ul class="rlist">${OTH.map(r=>`<li class="rli rone rav rvw" tabindex="0"><span class="av" style="--ac:${AVC[hash(r[0])%AVC.length]}" aria-hidden="true">${esc(ini(r[0]))}</span><span class="mpt"><b>${esc(r[0])}</b><small>${esc(r[2])}: ${esc(r[4])}</small></span>${sr(r[3])}<p class="rfull">${r[1]==='Seller'?'You bought from them':'You sold to them'}, ${esc(r[2])}. “${esc(r[4])}” ${new Date(back(r[5],r[0]+'o')).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</p></li>`).join('')}</ul>`,GTINT[6],OTH.length)
-  +cardC('rposted','Market reviews you posted',`<ul class="rlist">${mine}${POSTED.map(r=>`<li class="rli rone"><span class="rtag ${r[0]==='like'?'lk':'dk'}">${r[0]==='like'?'Like':'Dislike'}</span><span class="mpt"><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?', owner':''}</small></span><small class="rdt">${new Date(back(r[4],r[1])).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></li>`).join('')}</ul>`,GTINT[2],st.rates.length+POSTED.length)}
+  +cardC('rposted','Market reviews you posted',`<ul class="rlist">${mine}${POSTED.map(r=>`<li class="rli rone"><span class="rtag ${r[0]==='like'?'lk':'dk'}">${r[0]==='like'?'Positive':'Negative'}</span><span class="mpt"><b>${esc(r[1])}</b><small>${esc(r[2])}${r[3]?', owner':''}</small></span><small class="rdt">${new Date(back(r[4],r[1])).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></li>`).join('')}</ul>`,GTINT[2],st.rates.length+POSTED.length)}
  if(sec==='safety')return card('Verification',`${fld.act('Phone','Verified','Change','vph')}${fld.act('ID check','Adds a verified badge to your profile','Verify my ID','vid')}${fld.act('Email','Not added yet','Add email','vem')}`,GTINT[4])
   +card('Staying safe',`<p class="small">Meet in public, bring a friend for big deals, and test before you pay. Never pay by gift card or wire. Report a member from their profile or any message.</p>${fld.act('Safe meetup spots near you','Police stations and stores that welcome trades','See spots','spots')}`,GTINT[6]);
  return card('Get help',`${fld.act('Contact support','Usually answers within a day','Message support','sup')}${fld.act('Community rules','What can be posted and how deals work','Read rules','rules')}${fld.act('Fair housing and fair hiring','Posts cannot ask for protected traits like race, religion, sex, age or disability','Learn more','fair')}${fld.act('Report a problem','A post, a member or a bug','Report','rep')}`,GTINT[2]);
