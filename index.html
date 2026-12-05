@@ -3713,6 +3713,56 @@ html body .hubbtns .aggbtn svg.gator{color:var(--like,#4ADE80)!important}
 /* item page control bar (This market / Reviews + condition): solid navy ink like the rest */
 html body .ghead>.ctlrow{background:var(--pg,#0E1524)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body .ghead .ctlrow .gc .modesw{background:var(--pg,#0E1524)!important}
+
+/* ===== L2 photo cards (item market view): picture on the outer side, four lines like the MC rows, price toward the spread ===== */
+html body .w:not(.rt) .lvl>.l2p.lkr{display:grid!important;align-items:center!important;column-gap:12px!important;row-gap:2px!important;padding:10px 12px!important;min-height:0!important;position:relative;text-align:left!important;overflow:hidden}
+html body .w:not(.rt) .lvl>.l.l2p.lkr{grid-template-columns:64px minmax(0,1fr) auto!important;grid-template-areas:"ph t px" "ph s px" "ph by px" "ph r4 px"!important}
+html body .w:not(.rt) .lvl>.r.l2p.lkr{grid-template-columns:auto minmax(0,1fr) 64px!important;grid-template-areas:"px t ph" "px s ph" "px by ph" "px r4 ph"!important;text-align:right!important}
+html body .l2p>*:not(.fill):not(.fromglow){position:relative;z-index:1}
+html body .l2p .l2ph{grid-area:ph;align-self:center;width:64px;height:80px;border-radius:8px;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+html body .l2p .l2ph.w{background:radial-gradient(90% 70% at 50% 35%,rgba(255,255,255,.07),rgba(255,255,255,.015) 70%),#0B1220;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html body .l2p .l2ph.o{background:radial-gradient(130% 95% at var(--lx,40%) -5%,var(--s2),var(--s1) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 6px 14px -6px rgba(0,0,0,.7)}
+html body .l2p .l2ph.o::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%),radial-gradient(110% 95% at 50% 45%,transparent 55%,rgba(0,0,0,.38))}
+html body .l2p .l2ph.o::before{content:'';position:absolute;left:14%;right:14%;bottom:7%;height:10%;z-index:0;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(4px)}
+html body .l2p .l2pi{display:flex;justify-content:center;align-items:center;width:200px;height:250px;zoom:.3;pointer-events:none;transform:rotate(var(--rot,0deg)) scale(var(--sc,1));position:relative;z-index:1}
+html body .l2p .l2pi>*{flex:none;margin:0!important}
+html body .l2p .l2pi>.obj,html body .l2p .l2pi>.pm{width:200px!important;max-width:200px!important}
+html body .l2p .l2ph.up .l2pi{zoom:1;width:100%;height:100%;transform:none}
+html body .l2p .l2ph.up .l2img{width:100%;height:100%;object-fit:cover;display:block}
+html body .l2p .l2pi>.thumb{zoom:3;width:44px;height:56px}
+html body .l2p .l2t{grid-area:t;min-width:0;font:500 14px/1.35 Inter,sans-serif!important;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .l2p .l2s{grid-area:s;min-width:0;font:400 12.5px/1.35 Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .l2p .l2s .txd{display:inline!important;font:inherit!important;color:inherit!important}
+html body .l2p .l2by{grid-area:by;min-width:0;display:flex;align-items:center;gap:6px;font:400 12.5px/1.35 Inter,sans-serif;color:var(--smoke);white-space:nowrap;overflow:hidden}
+html body .l2p.r .l2by{justify-content:flex-end}
+html body .l2p .l2by .av{flex:none;width:20px!important;height:20px!important;font-size:8.5px!important;border-radius:50%!important;display:grid!important;place-items:center}
+html body .l2p .l2by b{font-weight:500;color:var(--bone);overflow:hidden;text-overflow:ellipsis}
+html body .l2p .l2st{color:var(--mist);flex:none}
+html body .l2p .l2r4{grid-area:r4;min-width:0;font:400 11.5px/1.35 Inter,sans-serif;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .w:not(.rt) .lvcol .lvl>.l2p .px{grid-area:px;align-self:start;font-size:19px!important;line-height:1.2!important;padding-top:1px;white-space:nowrap}
+html body .w:not(.rt) .lvcol .lvl>.l2p .px.open{font-size:12.5px!important;white-space:normal;max-width:90px}
+html body .l2p .metag{margin-right:4px}
+@media(max-width:760px){
+ html body .w:not(.rt) .lvl>.l2p.lkr{column-gap:8px!important;row-gap:1px!important;padding:8px!important}
+ html body .w:not(.rt) .lvl>.l.l2p.lkr{grid-template-columns:44px minmax(0,1fr)!important;grid-template-areas:"t t" "ph px" "ph s" "ph by" "ph r4"!important}
+ html body .w:not(.rt) .lvl>.r.l2p.lkr{grid-template-columns:minmax(0,1fr) 44px!important;grid-template-areas:"t t" "px ph" "s ph" "by ph" "r4 ph"!important;text-align:left!important}
+ html body .l2p .l2ph{width:44px;height:60px;border-radius:6px;align-self:start;margin-top:3px}
+ html body .l2p .l2pi{zoom:.22}
+ html body .l2p .l2t{font-size:12px!important;margin-bottom:2px}
+ html body .l2p .l2s{font-size:10.5px}
+ html body .l2p .l2s .l2c{display:none}
+ html body .l2p .l2by{font-size:10.5px;gap:4px}
+ html body .l2p.r .l2by{justify-content:flex-start}
+ html body .l2p .l2bl,html body .l2p .l2dl{display:none}
+ html body .l2p .l2by .av{width:16px!important;height:16px!important;font-size:7px!important}
+ html body .l2p .l2r4{font-size:10px}
+ html body .w:not(.rt) .lvcol .lvl>.l2p .px{font-size:14px!important;align-self:center;padding-top:0}
+}
+
+html body .l2p .l2pi>.carob{zoom:.63}
+html body .l2p .l2pi>.fkob{zoom:1.12}
+@media(max-width:760px){html body .w:not(.rt) .lvcol .lvl>.l.l2p .px{justify-self:start!important;text-align:left!important}}
+html body .l2p .l2ph{padding:0!important;margin-left:0;margin-right:0}
 </style>
 </head>
 <body>
@@ -4180,13 +4230,27 @@ function itemPage(o){
  const agreeBtn=(x,k)=>{const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
  const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${stars(x)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
  const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(x.t):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
+ /* L2 photo cards (market mode): a picture of the copy on the outer side, four lines like the MC rows, price toward the spread */
+ const L2SURF=[['#3a2a1f','#5b4332'],['#1d2a37','#344a60'],['#1c3226','#2f4f3d'],['#29233f','#433a66'],['#37332d','#5a544b'],['#2e1e25','#4d323d'],['#203235','#36575b']];
+ const l2ph=(x,side,k)=>{const sell=side==='r';let a='';if(x.photo)a=`<img class="l2img" src="${x.photo}" alt="">`;else{try{a=o.th?o.th():''}catch(e){a=''}if(!a)a=thumb(o.tc,o.thumbKind)}
+  const h=hash((x.self?'me':x.n||'')+side+k+o.id),S=L2SURF[h%L2SURF.length];
+  return `<span class="l2ph ${sell?'o':'w'} k-${o.thumbKind||'game'}${x.photo?' up':''}" style="--s1:${S[0]};--s2:${S[1]};--rot:${sell?((h>>>4)%9)-4:0}deg;--sc:${sell?(.86+((h>>>8)%9)/100).toFixed(2):.9};--lx:${20+(h>>>12)%60}%" aria-hidden="true"><span class="l2pi">${a}</span></span>`};
+ const l2card=(x,side,k)=>{const want=side==='l',rk=o.rowT?o.rowT(x):o.title,cond=CL[st.cond]||'';
+  const mp=x.self?st.posts.find(q=>q.item===o.id&&q.side===(want?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p))):null;
+  const t=x.self?esc((mp&&mp.ltitle)||rk):esc(postDesc(rk,want,cond,`${x.n}|${rk}|${want?'w':'o'}|${x.open?0:Math.round(x.p)}`));
+  const me={ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E'};
+  const sub=x.self?(want?'Your want':'Your listing')+(cond?' · '+esc(cond):''):`<span class="l2c">${esc(cond)}${cond&&want?' or better':''}${cond?' · ':''}</span><span class="txd">${x.d} mi</span>`;
+  const by=x.self?`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(me)}<b>You</b>`:`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(x)}<b>${esc(x.n)}</b><span class="l2st">★${x.st||3}</span>`;
+  const r4=x.self?'Posted just now':`Posted ${ago(1+(hash(o.id+(want?'l':'r')+k)%60))}<span class="l2dl"> · ${x.dl?'Can deliver':'Pickup only'}</span>`;
+  const px=x.open?`<span class="px open">${want?OPEN_TXT:OPEN_SELL}</span>`:`<span class="px" style="${pxSt(x,want?RA:RB,want?'a':'b')}">${money(x.p)}</span>`;
+  return `<span class="fill" style="${fillSt(x,want?RA:RB,want?'a':'b')}"></span>${l2ph(x,side,k)}<b class="l2t">${x.self?'<span class="metag">You</span> ':''}${t}</b><span class="l2s">${sub}</span><span class="l2by">${by}</span><span class="l2r4">${r4}</span>${px}`};
  const lv=[];const nE=!rt&&(!L.length||!Rt.length);const N=nE?Math.max(n,1):n;
  const firstP=s=>`<button type="button" class="bkfirst ${s}" data-first="${s}"><small>${s==='a'?'No wants yet':'Nothing for sale yet'}</small><b><i aria-hidden="true">＋</i> ${s==='a'?'Post the first want':'Be the first to sell'}</b></button>`;
 const la=[],lb=[];
  for(let k=0;k<N;k++){const a=L[k],b=Rt[k];
   const lk=(x,s)=>x&&!rt?` data-lk="${s}${k}" role="link" tabindex="0" aria-label="Open ${s==='l'?'want':'listing'} from ${esc(x.self?'you':x.n)}"`:'';
-  if(a||(nE&&!L.length&&k===0))la.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr':''}"${lk(a,'l')}>${a?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${rt?agreeBtn(a,'l'+k):a.open?`<span class="px open">${OPEN_TXT}</span>`:`<span class="px" style="${pxSt(a,RA,'a')}">${money(a.p)}</span>`}`:nE&&!L.length&&k===0?firstP('a'):''}</div></div>`);
-  if(b||(nE&&!Rt.length&&k===0))lb.push(`<div class="lvl"><div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr':''}"${lk(b,'r')}>${b?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${rt?agreeBtn(b,'r'+k):b.open?`<span class="px open">${OPEN_SELL}</span>`:`<span class="px" style="${pxSt(b,RB,'b')}">${money(b.p)}</span>`}${who(b,'wr')}`:nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
+  if(a||(nE&&!L.length&&k===0))la.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr l2p':''}"${lk(a,'l')}>${a?(rt?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${agreeBtn(a,'l'+k)}`:l2card(a,'l',k)):nE&&!L.length&&k===0?firstP('a'):''}</div></div>`);
+  if(b||(nE&&!Rt.length&&k===0))lb.push(`<div class="lvl"><div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr l2p':''}"${lk(b,'r')}>${b?(rt?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${agreeBtn(b,'r'+k)}${who(b,'wr')}`:l2card(b,'r',k)):nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
  const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
  const figs=rt?[['Like it',Rr.like+'%',fmt(Rr.n)+' reviews',''],['Top like','▲ '+Rr.likes[0].p,'agree with it','ka'],['Top dislike','▲ '+Rr.dis[0].p,'agree with it','kb'],['Good buy?',Rr.good+'%','say yes at fair value','']]
   :[(()=>{const a=PRN[0],b=PRN[1];if(!a)return ['Last price','---','','lpx'];const ch=b?(a.p-b.p)/b.p*100:0;const c=Math.abs(ch)<.05?'flat':ch>0?'up':'dn';return ['Last price',money(a.p),b?`<i class="lch ${c}">${ch>0?'▲':ch<0?'▼':''}${Math.abs(ch).toFixed(1)}%</i>`:'','lpx']})(),['Spread',spread==null?'–':spread<=0?'Match':money(spread),'',''],['Fair value',money(M.fair),'',''],['Volume',fmt(M.sales+DPR.length),'','']];
@@ -4236,7 +4300,7 @@ async function viewGame(key,i){
  const d=await load('data/p/'+key+'.json');const g=d.games[i];if(!g)return notFound();
  const kind=key==='odyssey'?'card':DISC.has(key)?'disc':'cart',CL=CONDS[kind];if(st.cond>=CL.length)st.cond=CL.length-1;
  const cond=kind==='card'?[1,3][st.cond]:st.cond;
- itemPage({cat:gmCat(key),sub:p.short+(g.y?' '+g.y:''),id:key+i,crumb:`<a href="#${GMK[gmOf(p)].home}">${GMK[gmOf(p)].short}</a> / <a href="#p-${p.key}">${esc(p.name)}</a>`,art:userPhoto(key+i)?photoFig(userPhoto(key+i),g.t,'Member photo'):obj(g,p,true,i),title:g.t,
+ itemPage({cat:gmCat(key),sub:p.short+(g.y?' '+g.y:''),id:key+i,crumb:`<a href="#${GMK[gmOf(p)].home}">${GMK[gmOf(p)].short}</a> / <a href="#p-${p.key}">${esc(p.name)}</a>`,art:userPhoto(key+i)?photoFig(userPhoto(key+i),g.t,'Member photo'):obj(g,p,true,i),th:()=>obj(g,p,false,i),title:g.t,
   lede:`${esc(p.name)}${g.y?', '+g.y:''}${g.fr?`. Part of the <a href="#${GMK[gmOf(p)].frp}${slug(g.fr)}">${esc(g.fr)}</a> series.`:''}`,
   facts:[['Publisher',g.p],['Developer',g.d],['Released',g.y],['Genre',g.g],['Players',g.u]].filter(x=>x[1]),
   rels:`<div class="rels">${g.rel.map(r=>`<span><b>${esc(r.r)}</b>${r.s?' '+esc(r.s):''}${r.dc?`, ${r.dc} discs`:''}${r.unl?', unlicensed':''}</span>`).join('')}${userPhoto(key+i)?'':photoChip({id:key+i,title:g.t,sub:p.short+(g.y?' '+g.y:''),kind:'games',href:'#g-'+key+'-'+i})}</div>`,
@@ -4376,7 +4440,7 @@ async function viewMachine(id){
  const ci=modern?st.cond:st.cond+1;const eds=(m.ed||[]).map(e=>e.n);if(st.ed>=Math.max(1,eds.length))st.ed=0;
  const mods=pinMods(m);const M=pinMarket(m,ci,st.ed),ph=PHOTOS[id],uph=ph?null:userPhoto('pm'+id);
  if(ph){const o=M.offers[0];M.offers[0]={...o,n:'You',ini:'JD',ac:'#9C7A2E',st:4,self:1,photo:ph,p:Math.round(M.fair*1.04/50)*50};M.offers.sort((a,b)=>a.p-b.p)}
- itemPage({cat:'pinball-machines',sub:m.mf+(m.y?' '+m.y:''),id:'pm'+id,crumb:`<a href="#pinball">Pinball</a> / <a href="#pmk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):ph?`<figure class="photo"><div class="pframe"><img src="${ph}" alt="${esc(m.t)} pinball machine, from your listing"></div><figcaption>Photo from your listing</figcaption></figure>`:pinObj(m,true),title:m.t,
+ itemPage({cat:'pinball-machines',sub:m.mf+(m.y?' '+m.y:''),id:'pm'+id,crumb:`<a href="#pinball">Pinball</a> / <a href="#pmk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):ph?`<figure class="photo"><div class="pframe"><img src="${ph}" alt="${esc(m.t)} pinball machine, from your listing"></div><figcaption>Photo from your listing</figcaption></figure>`:pinObj(m,true),th:()=>pinObj(m),title:m.t,
   lede:`${esc(m.mf)}${m.y?', '+m.y:''}. ${esc(m.era)}${m.pl?`, ${m.pl} player${m.pl>1?'s':''}`:''}.${m.ab?` Known as ${esc(m.ab)}.`:''}`,
   facts:[['Made',m.pr?fmt(m.pr):''],['Design',m.d],['Art',m.a],['Board',m.mpu],['Theme',m.th]].filter(x=>x[1]),
   rels:`<div class="rels">${m.src?'<span><b>Source</b> Added by Cobra Kind, not yet in IPDB</span>':`<span><b>IPDB</b> <a href="https://www.ipdb.org/machine.cgi?id=${m.i}" target="_blank" rel="noopener">${m.i}</a></span>`}${eds.length?`<span><b>Editions</b> ${eds.map(esc).join(', ')}</span>`:''}${ph||uph?'':photoChip({id:'pm'+id,title:m.t,sub:m.mf+(m.y?' '+m.y:''),kind:'pinball',href:'#pm-'+id})}</div>`,
@@ -4464,7 +4528,7 @@ async function viewFSeries(){const F=await load('data/funko.json');const S={};F.
  $('#fsq').oninput=e=>{st.fsQ=e.target.value;draw()};app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.fsSort=b.dataset.azs;viewFSeries()});draw()}
 async function viewFk(id){
  const F=await load('data/funko.json');const m=F.find(x=>x.i===id);if(!m)return notFound();if(st.cond>=FCL.length)st.cond=1;const M=fkMarket(m,st.cond);const uph=userPhoto('fk'+id);
- itemPage({cat:'funko-pop',sub:fkSub(m),id:'fk'+id,crumb:`<a href="#funko">Funko Pop</a> / <a href="#fs-${slug(m.l)}">${esc(m.l)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):fkObj(m,true),title:m.t,
+ itemPage({cat:'funko-pop',sub:fkSub(m),id:'fk'+id,crumb:`<a href="#funko">Funko Pop</a> / <a href="#fs-${slug(m.l)}">${esc(m.l)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):fkObj(m,true),th:()=>fkObj(m),title:m.t,
   lede:`${esc(m.l)} Pop!${m.n?' '+esc(fkNum(m)):''}${m.y?', '+m.y:''}.${m.s!==m.l?' '+esc(m.s)+'.':''}${m.x?` ${esc(m.x)} exclusive.`:''}${m.v?` ${esc(m.v)}.`:''}`,
   facts:[['Number',fkNum(m)],['Line',m.l],['Series',m.s!==m.l?m.s:''],['Exclusive',m.x],['Variant',m.v],['Released',m.y||'']].filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Line</b> ${esc(m.l)}</span>${m.pk?'<span><b>Multi-pack</b></span>':''}${uph?'':photoChip({id:'fk'+id,title:m.t,sub:fkSub(m),kind:'funko',href:'#fk-'+id})}</div>`,
@@ -4750,7 +4814,7 @@ async function viewFx(k){
 }
 async function viewFxItem(id){
  const m=(await fxData()).find(x=>x.i===id);if(!m)return notFound();const T=FXT[m.k],CL=fxCL(m.k);if(st.cond>=CL.length)st.cond=Math.min(1,CL.length-1);const uph=userPhoto('fx'+id);
- itemPage({cat:T.s,sub:fxSub(m),id:'fx'+id,crumb:`<a href="#funko">Funko</a> / <a href="#fx-${m.k}">${esc(T.n)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):fxObj(m,true),title:m.t,
+ itemPage({cat:T.s,sub:fxSub(m),id:'fx'+id,crumb:`<a href="#funko">Funko</a> / <a href="#fx-${m.k}">${esc(T.n)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):fxObj(m,true),th:()=>fxObj(m),title:m.t,
   lede:`${esc(T.n)}${m.l!=='Other'?', '+esc(m.l):''}${m.y?', '+m.y:''}.${m.x?` ${esc(m.x)} exclusive.`:''}`,
   facts:[['Line',T.n],['License',m.l!=='Other'?m.l:''],['Exclusive',m.x],['Variant',m.v],['Year',m.y||'']].filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Market</b> <a href="#fx-${m.k}">${esc(T.n)}</a></span>${uph?'':photoChip({id:'fx'+id,title:m.t,sub:fxSub(m),kind:'funko',href:'#fxi-'+id})}</div>`,
@@ -6171,7 +6235,7 @@ async function viewCDecades(){const CA=await load('data/cars.json');const by={};
 async function viewCar(s){const CA=await load('data/cars.json');const e=CA.find(x=>x.s===s);if(!e)return notFound();
  const decs=carDecs(e);if(st.ed>=decs.length)st.ed=0;const dec=decs[st.ed],classic=dec<1990,CL=classic?CCLASSIC:CMILES;if(st.cond>=CL.length)st.cond=1;
  const M=carMarket(e,dec,st.cond);
- itemPage({condName:dec<1990?'Condition':'Mileage',cat:e.col&&dec<1990?'classic-and-collector-cars':'cars-and-trucks',sub:`${e.mk}, ${dec}s`,id:'car'+e.s,crumb:`<a href="#cars">Cars</a> / <a href="#cmk-${slug(e.mk)}">${esc(e.mk)}</a>`,art:userPhoto('car'+e.s)?photoFig(userPhoto('car'+e.s),e.md,'Member photo'):carObj(e,true),title:`${e.mk} ${e.md}`,
+ itemPage({condName:dec<1990?'Condition':'Mileage',cat:e.col&&dec<1990?'classic-and-collector-cars':'cars-and-trucks',sub:`${e.mk}, ${dec}s`,id:'car'+e.s,crumb:`<a href="#cars">Cars</a> / <a href="#cmk-${slug(e.mk)}">${esc(e.mk)}</a>`,art:userPhoto('car'+e.s)?photoFig(userPhoto('car'+e.s),e.md,'Member photo'):carObj(e,true),th:()=>carObj(e),title:`${e.mk} ${e.md}`,
   lede:`Model years ${esc(carYears(e))}. ${esc(e.bs.join(', '))}.${e.col?' A collector favorite.':''}`,
   facts:[['Make',e.mk],['Years',carYears(e)],['Body',e.bs.join(', ')],['Decades',decs.map(d=>d+'s').join(', ')]],
   rels:`<div class="rels">${photoChip({id:'car'+e.s,title:e.mk+' '+e.md,sub:carYears(e),kind:'cars',href:'#car-'+e.s})}</div>`,
