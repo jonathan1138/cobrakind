@@ -3360,6 +3360,8 @@ html body .dock .btn{background:rgba(14,21,36,.3)!important;background-image:non
 
 /* phone: filter rows that would run off the screen become dropdowns (set by wrapChips) */
 @media(max-width:999px){html body .ghead .gp .gpb.ddhide{display:none!important}
+.chipdds.dsk .chipddb b{max-width:320px}
+.chipdds.dsk .menu{min-width:240px}
  html body .ghead .chipdds{display:flex;gap:8px;width:100%}
  html body .ghead .chipdd{position:relative;flex:1 1 0;min-width:0;display:block}
  html body .ghead .chipddb{width:100%;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--bone);font:500 14px Inter,sans-serif;cursor:pointer}
@@ -4305,6 +4307,17 @@ html body #band .bscope .bsc,html body #band .bscope .bsc:hover{height:48px}
  html body .gdrop .menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--bone);text-decoration:none;font-size:14px;line-height:1.3;white-space:normal}
  html body .gdrop .menu a:first-child{font-weight:600}
  html body .gdrop .menu a:hover,html body .gdrop .menu a:focus{background:rgba(255,255,255,.08)}}
+/* desktop: a long edition row becomes one dropdown (deskDD) */
+@media (min-width:1000px){
+html body #app .ghead .gpb.asdd{overflow:visible!important}
+html body #app .ghead .gpb.asdd>:not(.chipdd){display:none!important}
+html body .gpb.asdd>.chipdds.dsk{display:inline-flex;width:auto;position:relative;flex:none}
+html body .gpb.asdd .chipdds.dsk .chipddb{width:auto;height:30px;padding:0 10px 0 14px;font:500 13px Inter,sans-serif;border-radius:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.5);color:#fff;gap:8px}
+html body #app .ghead .gp:has(.gpb.asdd),html body #app .ghead .gpcur:has(.gpb.asdd){overflow:visible!important}
+html body .gpb.asdd .chipdds.dsk .menu{z-index:40}
+html body .gpb.asdd .chipdds.dsk .menu{left:0!important;right:auto!important}
+html body .gpb.asdd .chipdds.dsk .chipddb b{flex:none}
+}
 </style>
 </head>
 <body>
@@ -4918,7 +4931,7 @@ function hwGroups(p){const G=[['Consoles',k=>hwIsCon(k)],['Controllers',k=>k==='
 /* phones hide the related links under an item's title; this puts them back as one small glass menu in the free space there */
 function gDrop(o){const rl=app.querySelector('.ghead .rels'),le=app.querySelector('.ghead .gicons')||app.querySelector('.ghead .gi .lede');if(!rl||!le)return;const inRow=le.classList.contains('gicons');
  const A=[...rl.querySelectorAll('a[href^="#"]')].map(a=>[a.getAttribute('href'),a.textContent.trim()]).concat(o.dropMore||[]).filter(x=>x[1]);if(!A.length)return;
- le.insertAdjacentHTML(inRow?'beforeend':'afterend',`<div class="gdrop sortw"><button type="button" class="sortb gdb" aria-haspopup="true" aria-expanded="false" aria-label="${esc(o.dropLabel||'Related links')}">Browse <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${A.map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join('')}</div></div>`);
+ le.insertAdjacentHTML(inRow?'beforeend':'afterend',`<div class="gdrop sortw"><button type="button" class="sortb gdb" aria-haspopup="true" aria-expanded="false" aria-label="${esc(o.dropLabel||'Related links')}">${esc(o.dropBtn||'Browse')} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${A.map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join('')}</div></div>`);
  const b=app.querySelector('.gdrop .gdb');b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)}}
 async function viewHw(key,j){
  const p=PK[key],h=p&&p.hw[j];if(!h)return notFound();if(st.cond>=HWCL.length)st.cond=1;const X=GMK[gmOf(p)],uph=userPhoto('hw'+key+j);
@@ -4929,7 +4942,7 @@ async function viewHw(key,j){
   facts:[['Type',HWK[h.k]],['System',p.name],['Maker',p.maker],['Released',h.y||'']].filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Plays</b> <a href="#p-${p.key}">${fmt(p.games)} ${esc(p.short)} games</a></span>${sib.map(([x,k])=>`<span><a href="#hw-${p.key}-${k}">${esc(x.n)}</a></span>`).join('')}${uph?'':photoChip({id:'hw'+key+j,title:h.n,sub:hwSub(p,h),kind:'games',href:'#hw-'+key+'-'+j})}</div>`,
   CL:HWCL,condLabel:HWCL[st.cond],M:hwMarket(p,j,st.cond),Rr:hwRatings(p,j),tc:MAKERC[p.maker]||'#999',thumbKind:'gen',kindLabel:'Video game hardware',aboutLabel:HWK[h.k].toLowerCase(),
-  dropLabel:`${p.short} games and hardware`,dropMore:[[`#p-${p.key}-hw`,`All ${p.short} consoles and accessories`]],
+  dropLabel:`${p.short} games and hardware`,dropBtn:'Games',dropMore:[[`#p-${p.key}-hw`,`All ${p.short} consoles and accessories`]],
   note:'The hardware list is real. Illustrations are stand-ins. Prices, people, distances and comments are sample data.',rerender:()=>viewHw(key,j)});bindPhotoChip();
 }
 
@@ -4950,7 +4963,7 @@ const PFAME={'The Addams Family|Bally':9000,'Twilight Zone|Bally':9500,'Attack f
 const ERAB={'Mechanical':450,'Woodrail':900,'Electro-mechanical':1700,'Early solid state':2300,'Dot matrix':5200,'Modern':7000,'Unknown':1200};
 const PCL=['New','Restored','Excellent','Working','Needs work'],PMULT=[1.3,1.2,1,.8,.45];
 const PSHOPS=[['Pinball Pros DFW','PP'],['Lone Star Arcade','LA'],['Silverball Shop','SS']];
-function pinEdMult(n){n=(n||'').toLowerCase();return /limited|le$/.test(n)?1.7:/premium|collector|special|platinum|gold/.test(n)?1.3:1}
+function pinEdMult(n){n=(n||'').toLowerCase();return /anniversary/.test(n)?1.5:/limited|le$/.test(n)?1.7:/premium|collector|special|platinum|gold/.test(n)?1.3:1}
 function pinMarket(m,condIdx,edIdx){
  const R=rng('pin'+m.i);
  let base=PFAME[m.t+'|'+m.mf]||ERAB[m.era||'Unknown']*(.65+R()*.9);
@@ -5060,7 +5073,7 @@ async function viewPinMaker(s){
 }
 
 async function viewMachine(id){
- const PB=await load('data/pinball.json');const m=PB.find(x=>x.i===id);if(!m)return notFound();
+ const PB=await load('data/pinball.json');const m=PB.find(x=>x.i===id);if(!m){const b=PB.find(x=>(x.ed||[]).some(e=>e.id===id));if(b){st.ed=b.ed.findIndex(e=>e.id===id);history.replaceState(null,'','#pm-'+b.i);last='pm-'+b.i;return viewMachine(b.i)}return notFound()}
  const modern=m.era==='Modern';const CL=modern?PCL:PCL.slice(1);if(st.cond>=CL.length)st.cond=Math.min(1,CL.length-1);
  const ci=modern?st.cond:st.cond+1;const eds=(m.ed||[]).map(e=>e.n);if(st.ed>=Math.max(1,eds.length))st.ed=0;
  const mods=pinMods(m);const M=pinMarket(m,ci,st.ed),ph=PHOTOS[id],uph=ph?null:userPhoto('pm'+id);
@@ -5069,7 +5082,7 @@ async function viewMachine(id){
   lede:`${esc(m.mf)}${m.y?', '+m.y:''}. ${esc(m.era)}${m.pl?`, ${m.pl} player${m.pl>1?'s':''}`:''}.${m.ab?` Known as ${esc(m.ab)}.`:''}`,
   facts:[['Made',m.pr?fmt(m.pr):''],['Design',m.d],['Art',m.a],['Board',m.mpu],['Theme',m.th]].filter(x=>x[1]),
   rels:`<div class="rels">${m.src?'<span><b>Source</b> Added by Cobra Kind, not yet in IPDB</span>':`<span><b>IPDB</b> <a href="https://www.ipdb.org/machine.cgi?id=${m.i}" target="_blank" rel="noopener">${m.i}</a></span>`}${eds.length?`<span><b>Editions</b> ${eds.map(esc).join(', ')}</span>`:''}${ph||uph?'':photoChip({id:'pm'+id,title:m.t,sub:m.mf+(m.y?' '+m.y:''),kind:'pinball',href:'#pm-'+id})}</div>`,
-  CL,condLabel:(eds.length>1?eds[st.ed]+', ':'')+CL[st.cond],eds,M,Rr:pinRatings(m),tc:pinColor(m),thumbKind:'pin',
+  CL,condLabel:(eds.length>1?eds[st.ed]+', ':'')+CL[st.cond],eds,edName:'Edition',M,Rr:pinRatings(m),tc:pinColor(m),thumbKind:'pin',
   after:`<details class="sec rdeals rmods"><summary><h2>Parts and mods that fit</h2><span class="small">Picked for ${esc(m.era.toLowerCase())} machines</span></summary><div class="mods">${mods.map(x=>`<div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('')}</div></details>`,
   note:'Machine facts from the Internet Pinball Database. Prices, people, distances and comments are sample data.',rerender:()=>viewMachine(id)});bindPhotoChip();
 }
@@ -8130,10 +8143,21 @@ new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).ob
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
 function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
 new MutationObserver(()=>requestAnimationFrame(syncBandH)).observe(app,{childList:true,subtree:true});addEventListener('resize',()=>{document.documentElement.style.removeProperty('--bandh');requestAnimationFrame(syncBandH)});
+/* desktop: a chip row still too long after tightening (a machine with many editions) becomes one glass dropdown in the same spot */
+function deskDD(g){
+   const P=[...g.children],on=P.find(x=>x.classList.contains('on'))||P[0],lab=(g.previousElementSibling&&g.previousElementSibling.classList.contains('gpl')?g.previousElementSibling.textContent:'').trim();
+   const w=document.createElement('span');w.className='sortw chipdd chipdds dsk';
+   w.innerHTML=`<button type="button" class="chipddb" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(lab||'Choose')}: ${esc(on.textContent.trim())}"><b>${esc(on.textContent.trim())}</b><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button><span class="menu" role="listbox" aria-label="${esc(lab||'Choose')}" hidden>${P.map((x,i)=>`<button type="button" role="option" data-ddi="${i}" aria-selected="${x===on}">${esc(x.textContent.trim())}</button>`).join('')}</span>`;
+   const btn=w.firstElementChild,menu=w.lastElementChild;
+   btn.onclick=e=>{e.stopPropagation();const open=menu.hidden;closeMenus();menu.hidden=!open;btn.setAttribute('aria-expanded',open)};
+   menu.querySelectorAll('[data-ddi]').forEach(o=>o.onclick=()=>{closeMenus();const t=P[+o.dataset.ddi];if(t&&t!==on)t.click()});
+   g.appendChild(w);g.classList.add('asdd')}
 function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelectorAll('.ctlrow .gpb.tight').forEach(g=>g.classList.remove('tight','tighter'));wrapChips();return}
  app.querySelectorAll('.ghead .gpb.wrapg').forEach(g=>{g.classList.remove('wrapg');g.style.removeProperty('--gc')});
+ app.querySelectorAll('.ghead .chipdds.dsk').forEach(x=>x.remove());app.querySelectorAll('.ghead .gpb.asdd').forEach(g=>g.classList.remove('asdd'));
  const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
  G.forEach(g=>{if(g.scrollWidth>g.clientWidth+1){g.classList.add('tight');if(g.scrollWidth>g.clientWidth+1)g.classList.add('tighter')}});
+ G.filter(g=>!g.classList.contains('ghost')&&g.closest('.gpcur')&&g.children.length>1&&g.scrollWidth>g.clientWidth+1).forEach(g=>{g.classList.remove('tight','tighter');deskDD(g)});
  const on=app.querySelector('.ghead .ctlrow .gpcur .pill.on');if(on){const g=on.parentElement;if(g.scrollWidth>g.clientWidth+1)g.scrollLeft=Math.max(0,on.offsetLeft-g.offsetLeft-24)}}
 /* phone: a chip row too wide for the screen becomes an even grid instead of running off the edge */
 function wrapChips(){app.querySelectorAll('.ghead .chipdds').forEach(x=>x.remove());app.querySelectorAll('.ghead .gpb.ddhide').forEach(g=>g.classList.remove('ddhide'));

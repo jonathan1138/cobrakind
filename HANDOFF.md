@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796501018-39ae`
+  - Latest version: `1796501959-41ca`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -340,3 +340,14 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Pages whose `.rels` has no in-app links (games, Funko, sets today) get no menu.
 
 - **Browse / Search bar on market heroes is more see-through:** still navy ink, now at 36% (was 62%), with a 5px blur (was 12px), so the hero art shows through while the colour stays the same.
+
+- **Phone glass menu on hardware pages now reads "Games"** (was "Browse"): `gDrop` takes `o.dropBtn` (default "Browse"); `viewHw` passes `dropBtn:'Games'`. The menu still lists the games first, then the other consoles and accessories.
+- **Pinball editions, labelled "Edition"** (the chip row was falling back to `itemPage`'s default label "Decade"): `viewMachine` passes `edName:'Edition'`.
+- **Stern editions fixed in the data** (`tools/pinball/fix_editions.py`, idempotent; also recounts `pinball_meta.json`). Why they were missing:
+  1. IPDB lists every edition as its own record. Our import only grouped the records IPDB links (usually Pro / Premium / LE), so Vault, Home, named LEs (Back in Black, Magneto…), Comic Art and the like stood as separate machines with no editions. 41 of those are now folded into their machine as editions (curated mapping, Stern 2006+). Base titles renamed where IPDB used an edition name: 6354 "Batman 66" (a different game from Batman 2008), 6896 "James Bond 007", 6044 "Star Trek".
+  2. Some grouped lists left out the machine's own record (TRON listed only its LE), so the base edition never showed. Every list now includes the machine itself (labelled Pro for Stern 2011+, else Standard).
+  3. Machines added by Cobra Kind after the IPDB snapshot (src 'n') had no editions, and anniversary runs after the snapshot were absent. Set from Stern's own announcements (Dec 2026): Jaws = Pro, Premium, LE, 50th Anniversary Premium; Godzilla += 70th Anniversary Premium; John Wick, D&D Tyrant's Eye, King Kong, Fall of the Empire, Pokémon, Transformers MTMTE, Fallout = Pro/Premium/LE; Metallica, Walking Dead and AC/DC Remastered = Premium/LE only. Editions with no IPDB record have no `id`.
+  - Old links to a merged record (`#pm-6355` etc.) redirect to the machine with that edition selected (`viewMachine` looks the id up in every `ed` list, `history.replaceState`).
+  - `pinEdMult`: anniversary editions price at 1.5x.
+  - Still separate on purpose: Stern titles that only had one model (24, CSI, Family Guy…).
+- **Desktop: a chip row still too long after tightening becomes one glass dropdown in place** (`deskDD`, called from `fitChips`; e.g. AC/DC's 9 editions). The chips stay in the DOM, hidden (`.gpb.asdd`), and the menu clicks them, so nothing else changes. Phone keeps its own `wrapChips` dropdowns.
