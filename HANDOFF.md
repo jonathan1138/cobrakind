@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796501959-41ca`
+  - Latest version: `1796503309-6210`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -351,3 +351,11 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - `pinEdMult`: anniversary editions price at 1.5x.
   - Still separate on purpose: Stern titles that only had one model (24, CSI, Family Guy…).
 - **Desktop: a chip row still too long after tightening becomes one glass dropdown in place** (`deskDD`, called from `fitChips`; e.g. AC/DC's 9 editions). The chips stay in the DOM, hidden (`.gpb.asdd`), and the menu clicks them, so nothing else changes. Phone keeps its own `wrapChips` dropdowns.
+
+- **Search clear (x) button centred:** header rules like `.srch svg{position:absolute;left:15px;top:13px}` (meant for the magnifier) were also moving the x inside `.fclr`. `html body .fclr svg` now resets position, offsets and transform.
+- **Active / Archived on Deals, Blotter, Messages, Listings and Baskets.** Each has a pill switch at its top left (`arcSw(key,nActive,nArchived)`, `bindArc(rerender)`, mode in `st.arcv[key]`, per session). Archived is a table (`arcTable(rows,empty,note,head)`) with Item, Why, Price, **Created** and **Inactive** dates, newest inactive first; on phone each row stacks with "Created …" and "Inactive …" on one line. Items move there on their own:
+  - Blotter: canceled posts (the × and the post page's Cancel now call `endPost`, no longer delete) and 7- or 30-day posts that ran out. `sweepPosts()` (at load and at the top of every `route()`) moves them from `st.posts` to `st.postsArc` (`ck-postsarc`), so boards never see them.
+  - Deals: done (`doneTs`) or canceled (cancel now stamps `d.endTs`). Deals stay in `st.deals`; only the profile view splits them (`dealEnd`).
+  - Messages: the chat's deal is done or canceled and nothing was said after, or no messages for 30 days (`threadEnd`, `ARCDAYS`). A new message makes it active again. Archived chats open normally; inside a chat the switch sits at the top of the conversation list.
+  - Listings (saved posts): you made a deal on it, or 30 days after you saved it (`savedEnd`). Created there is the day you saved it (noted under the table).
+  - Baskets: sold whole (`sale.done`) or every piece sold (`bkEnd`). On the Baskets page the switch shows on the My baskets tab (next to the count); the profile Baskets section has it too. Archived baskets no longer show under For sale or Showcases.

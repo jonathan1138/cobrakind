@@ -3403,6 +3403,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 html body .favsrch:focus-within,html body .bsr:focus-within{outline:0!important;border-color:rgba(255,255,255,.6)!important;box-shadow:0 0 0 3px rgba(255,255,255,.12)!important}
 html body .fclr{position:absolute;z-index:6;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 html body .fclr[hidden]{display:none}
+html body .fclr svg{position:static!important;left:auto!important;top:auto!important;right:auto!important;transform:none!important;margin:0!important;flex:none;pointer-events:none}
 html body .fclr:hover{background:rgba(255,255,255,.26)}
 html body input.hasclr{padding-right:40px!important}
 html body textarea.hasclr{padding-right:40px!important}
@@ -4307,6 +4308,39 @@ html body #band .bscope .bsc,html body #band .bscope .bsc:hover{height:48px}
  html body .gdrop .menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--bone);text-decoration:none;font-size:14px;line-height:1.3;white-space:normal}
  html body .gdrop .menu a:first-child{font-weight:600}
  html body .gdrop .menu a:hover,html body .gdrop .menu a:focus{background:rgba(255,255,255,.08)}}
+/* Active / Archived switch (top left of Deals, Blotter, Messages, Listings, Baskets) and the archive table */
+html body .seg.arcsw{display:inline-flex;margin:0 0 14px;padding:3px}
+html body .seg.arcsw button{min-height:32px;padding:4px 16px;font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.arcsw small{font-size:12px;color:var(--smoke);font-variant-numeric:tabular-nums}
+html body .seg.arcsw button.on small{color:inherit;opacity:.7}
+html body .clres .seg.arcsw{margin:0 12px 0 0}
+.thlsw{padding:10px 12px 4px}
+html body .thlsw .seg.arcsw{margin:0}
+.arct{border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+.arcr{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.5fr) 92px 108px 108px;gap:14px;align-items:center;padding:11px 16px;border-top:1px solid rgba(255,255,255,.07);color:var(--bone);text-decoration:none}
+.arcr.arch{border-top:0;font-size:12px;color:var(--smoke);padding:9px 16px}
+a.arcr:hover{background:rgba(255,255,255,.04)}
+.arci{display:flex;align-items:center;gap:10px;min-width:0}
+.arck{font:600 10.5px Inter,sans-serif;font-style:normal;color:var(--bone);flex:none;width:44px}
+.arck.a{color:var(--cobra)}.arck.b{color:var(--kind)}
+.arct2{display:flex;flex-direction:column;min-width:0;gap:1px}
+.arct2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:14.5px}
+.arct2 small{color:var(--smoke);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arcw{color:var(--mist);font-size:13.5px}
+.arcp{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.arcr.arch .arcp{font-weight:400}
+.arcd{font-size:13.5px;color:var(--mist);font-variant-numeric:tabular-nums;white-space:nowrap}
+.arcnote,.arcempty{margin:10px 2px}
+@media (max-width:999px){
+ .arcr{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 14px}
+ .arcr.arch{display:none}
+ .arcp{grid-column:2;grid-row:1}
+ .arcw{grid-column:1/-1;font-size:13px}
+ .arcd{font-size:12.5px}
+ .arcd+.arcd{text-align:right}
+ .arcd::before{content:attr(data-l) ' ';color:var(--smoke)}
+ .arck{width:auto;min-width:0}
+}
 /* desktop: a long edition row becomes one dropdown (deskDD) */
 @media (min-width:1000px){
 html body #app .ghead .gpb.asdd{overflow:visible!important}
@@ -6034,7 +6068,7 @@ function notFound(){app.innerHTML='<div class="w" style="padding-top:40px"><h1>T
 
 // ---------- posting ----------
 function loadPosts(k){try{const v=JSON.parse((localStorage.getItem(k)||'[]').replace(/"New in box"/g,'"New"'));return Array.isArray(v)?v:[]}catch(e){return []}}
-function savePosts(){try{localStorage.setItem('ck-posts',JSON.stringify(st.posts));localStorage.setItem('ck-rates',JSON.stringify(st.rates))}catch(e){}}
+function savePosts(){try{localStorage.setItem('ck-posts',JSON.stringify(st.posts));localStorage.setItem('ck-postsarc',JSON.stringify(st.postsArc||[]));localStorage.setItem('ck-rates',JSON.stringify(st.rates))}catch(e){}}
 const meRow=()=>({n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4,self:1,d:0});
 function openSamples(o){const R=rng('ol'+o.id+'-'+st.cond);const out={w:[],o:[]};const nw=R()<.75?1+Math.floor(R()*2):0,no=R()<.45?1:0;
  for(let k=0;k<nw;k++)out.w.push({...person(R,['collector']),open:1,d:2+Math.floor(R()*70),dl:0});for(let k=0;k<no;k++)out.o.push({...person(R,['seller']),open:1,d:2+Math.floor(R()*70),dl:R()<.3?1:0});return out}
@@ -6424,7 +6458,7 @@ async function viewPost(key){
   if(a==='share'){openShare({title:x.t||'Listing',text:`${x.t||'A listing'} on Cobra Kind`,url:location.href});return}
   if(a==='report'){toast('Thanks. Our team will take a look');return}
   if(a==='edit'){if(myPost)editPost(myPost.id);return}
-  if(a==='cancel'){if(myPost){st.posts=st.posts.filter(p=>p.id!==myPost.id);savePosts();if(BAND)BAND.mcache=null}toast('Post canceled');location.hash='me-posts';return}
+  if(a==='cancel'){if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Archived');location.hash='me-posts';return}
   openContact(x,who,a);
  });
 }
@@ -6871,11 +6905,13 @@ function viewMessages(sel,soft){
  st.threads.forEach(settleThread);
  const T=[...st.threads].sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  if(th){th.unread=0;saveDeals();updMsg()}
+ const TX=T.filter(t=>threadEnd(t)),TA=T.filter(t=>!threadEnd(t));if(th){st.arcv=st.arcv||{};st.arcv.msgs=threadEnd(th)?'arc':'act'}
+ const amode=arcMode('msgs'),TL=amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length);
  const last=t=>t.msgs[t.msgs.length-1]||{};
  const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
- const G=new Map();T.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
+ const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
- const list=T.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):'<p class="small" style="padding:14px">No messages yet. Message a buyer or seller from any post.</p>';
+ const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='arc'?'Nothing archived yet.':T.length?'No active conversations. Older ones are in Archived.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
  const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  const bubble=(m,i)=>m.from==='sys'?`<p class="sysm">${esc(m.text)}${m.dealId?` <a href="#deal-${m.dealId}">Open the deal</a>`:''}</p>`:`<div class="msg ${m.from==='me'?'mine':'them'}${m.text?'':' notext'}">${m.text?`<p>${esc(m.text)}</p>`:''}${m.from!=='me'&&m.deal&&!m.dealId?(m.declined?'<span class="offc">You said not yet</span>':openDeal?'<span class="offc">A deal is already open in this chat</span>':`<span class="msga dprop"><button type="button" class="pbtn dok" data-cdeal="${i}">Confirm deal at ${money(m.price)}</button><button type="button" class="pbtn" data-ndeal="${i}">Not yet</button></span>`):''}${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Sell offer':'Bid'}: <b>${money(m.offer)}</b>${m.from==='me'?(m.closed?' <em class="reqx">closed</em>':openDeal?'':` <button type="button" class="reqw" data-wd="${i}">Withdraw</button>`):''}</span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
@@ -6890,7 +6926,7 @@ function viewMessages(sel,soft){
   ${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}See the deal</a>`:''}</div>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
  const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / ${esc(th.with.n)}</p>${room}`:`<p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
- <div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${list}</nav>${pane}</div></div>`;
+${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`Nothing archived yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>`}</div>`;
  if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
   const sw=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);if(a&&b)a.replaceWith(b);else if(a&&!b)a.remove()};
   const same=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);return a&&b&&a.outerHTML===b.outerHTML};
@@ -6903,6 +6939,7 @@ function viewMessages(sel,soft){
   {const a=app.querySelector('.thpane .qrd'),b=tmp.querySelector('.thpane .qrd');if(a&&b)a.replaceWith(b);else if(a)a.remove();else if(b)app.querySelector('#compose').after(b)}}
  else app.innerHTML=html;
  {const tb=app.querySelector('[data-toinbox]');if(tb)tb.onclick=()=>{location.hash='messages'}}
+ bindArc(()=>{if(th)location.hash='messages';else viewMessages()});
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
  const box=$('#msgs');if(!keepC)box.scrollTop=box.scrollHeight;
@@ -6939,7 +6976,7 @@ function cancelDeal(d,first,done){let bg=document.getElementById('dsheet');if(bg
  bg=document.getElementById('dsheet');let why='';const close=()=>bg.remove();
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;
  bg.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{why=R[+b.dataset.cr];bg.querySelectorAll('[data-cr]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});bg.querySelector('.dsgo').disabled=false});
- bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;{const t=st.threads.find(x=>x.id===d.thread);if(t)closeReqs(t)}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
+ bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;d.endTs=nowTs();{const t=st.threads.find(x=>x.id===d.thread);if(t)closeReqs(t)}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
 const dealKey=s=>String(s||'').replace(/^#/,'').replace(/-(market|reviews|ratings)$/,'');
 function dealPrints(h,cl){return doneDealsFor(h).filter(d=>!cl||!d.item||!d.item.cond||d.item.cond===cl).sort((a,b)=>(b.doneTs||b.ts)-(a.doneTs||a.ts)).map(d=>({p:d.price,w:'Your deal',mine:1}))}
 function doneDealsFor(h){const k=dealKey(h);return st.deals.filter(d=>d.step===4&&!d.canceled&&dealKey(d.item&&d.item.href)===k)}
@@ -7221,22 +7258,29 @@ async function profSection(sec){
  }
  if(sec==='posts'){
   const I=await aggIndex();const row=x=>{const pk=regPost(x.side==='bid'?'wants':'offers',postRow(x,I));const meta=[x.edName,x.condName,x.days==='Until I cancel'?'until you cancel':x.days].filter(Boolean).join(', ');return `<div class="mypost one ${x.side==='bid'?'a':'b'}"><span class="mpk">${x.side==='bid'?'Bid':'Sell'}</span><a class="mpt" href="#post-${pk}" title="Open your listing"><b>${esc(x.ltitle||x.title)}</b><small>${esc(meta)}</small></a><b class="mpp${x.open?' open':''}">${x.open?(x.side!=='bid'?'Open':'Open'):money(x.price)}</b><button type="button" class="mpi" data-editpost="${x.id}" aria-label="Edit ${esc(x.ltitle||x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-cancel="${x.id}" aria-label="Cancel ${esc(x.ltitle||x.title)}">×</button></div>`};
+  const XA=st.postsArc||[],sw=arcSw('posts',st.posts.length,XA.length);
+  if(arcMode('posts')==='arc')return sw+arcTable(XA.map(x=>({href:x.href||'',kind:x.side==='bid'?'Bid':'Sell',kc:x.side==='bid'?'a':'b',t:x.ltitle||x.title,sub:[x.edName,x.condName].filter(Boolean).join(', '),why:x.endWhy||'Canceled',price:x.open?'Open':x.price,created:x.ts||x.id,ended:x.endTs})),'Nothing archived yet. Posts you cancel, and posts that run out (7 or 30 days), move here on their own.');
   const B=st.posts.filter(x=>x.side==='bid'),S=st.posts.filter(x=>x.side==='sell');
   const mine=st.reqs.filter(r=>r.mine);
   const subs=mine.length?cardC('subs','Catalog, market and photo submissions',mine.map(r=>{const bb=r.type==='market'?bFind(r.board):null;if(r.type==='market'&&!bb)return '';const t=esc(r.type==='market'?bb.name:r.type==='catalog'?r.fields.title:r.item.title),m=`${r.type==='market'?'New market, m/'+esc(bb.h):r.type==='catalog'?'New '+KN[r.kind][0]:'Photo, '+esc(r.label)}, sent ${agoTs(r.ts)}${r.reason?'. '+esc(r.reason):''}`;return `<div class="mypost one sub"><span class="stp ${r.status}">${r.status==='pending'?'In review':r.status==='accepted'?'Accepted':'Not accepted'}</span>${r.status==='accepted'||r.type==='market'?`<a class="mpt" href="${r.type==='market'?'#c-'+bb.h:r.type==='catalog'?'#cx-'+r.id:r.item.href}"><b>${t}</b><small>${m}</small></a>`:`<span class="mpt"><b>${t}</b><small>${m}</small></span>`}<span></span></div>`}).join(''),GTINT[2],mine.length):'';
   const pm=x=>MKT(x.item?x.href:'',x.title,x.cat,I);
-  return cardC('bids','My wants (bids)',B.length?byMkt(B.map(x=>[pm(x),row(x)])):'<p class="small">No bids yet. Use Post a want on any game, machine or market.</p>',GTINT[0],B.length)+cardC('sells','My haves (sells)',S.length?byMkt(S.map(x=>[pm(x),row(x)])):'<p class="small">Nothing for sale yet. Use Place a sell on anything you have.</p>',GTINT[1],S.length)+subs;
+  return sw+cardC('bids','My wants (bids)',B.length?byMkt(B.map(x=>[pm(x),row(x)])):'<p class="small">No bids yet. Use Post a want on any game, machine or market.</p>',GTINT[0],B.length)+cardC('sells','My haves (sells)',S.length?byMkt(S.map(x=>[pm(x),row(x)])):'<p class="small">Nothing for sale yet. Use Place a sell on anything you have.</p>',GTINT[1],S.length)+subs;
  }
  if(sec==='deals'){const I=await aggIndex();
-  const part=(role,empty)=>{const L=st.deals.filter(d=>d.role===role).sort((a,b)=>((a.canceled||a.step===4)-(b.canceled||b.step===4))||(b.ts-a.ts));
+  const DA=st.deals.filter(d=>!dealEnd(d)),DX=st.deals.filter(d=>dealEnd(d)),sw=arcSw('deals',DA.length,DX.length);
+  if(arcMode('deals')==='arc')return sw+arcTable(DX.map(d=>{const e=dealEnd(d);return {href:'#deal-'+d.id,kind:d.role==='buyer'?'Bought':'Sold',kc:d.role==='buyer'?'a':'b',t:d.item.t,sub:(d.role==='buyer'?'From ':'To ')+d.with.n,why:e[1],price:d.price,created:d.ts,ended:e[0]}}),'Nothing archived yet. Deals move here on their own once they are done or canceled.');
+  const part=(role,empty)=>{const L=DA.filter(d=>d.role===role).sort((a,b)=>b.ts-a.ts);
    return [L.length,L.length?byMkt(L.map(d=>[MKT(d.item.href,d.item.t,'',I),dealRow(d)])):`<p class="small">${empty}</p>`]};
   const W=part('buyer','No deals on your wants yet. When a seller meets your price, or accepts your offer, it shows up here.'),H=part('seller','No deals on your haves yet. When a buyer meets your ask, or you accept an offer, it shows up here.');
-  return cardC('dwants','Wants (bought)',W[1],GTINT[0],W[0])+cardC('dhaves','Haves (sold)',H[1],GTINT[1],H[0]);}
- if(sec==='saved'){const I=await aggIndex();const L=Object.entries(st.savedPosts).sort((a,b)=>(b[1].savedAt||0)-(a[1].savedAt||0));
+  return sw+cardC('dwants','Wants (bought)',W[1],GTINT[0],W[0])+cardC('dhaves','Haves (sold)',H[1],GTINT[1],H[0]);}
+ if(sec==='saved'){const I=await aggIndex();let L=Object.entries(st.savedPosts).sort((a,b)=>(b[1].savedAt||0)-(a[1].savedAt||0));
   const srow=([k,x])=>`<div class="mypost one ${x.side==='want'?'a':'b'}"><span class="mpk">${x.side==='want'?'Want':'Sale'}</span><a class="mpt" href="#post-${k}"><b>${esc(x.t)}</b><small>${esc(x.plat||'')}${x.d?`, ${x.d} mi`:''}</small></a><b class="mpp${x.open?' open':''}">${x.open?'Open':esc(x.pt||money(x.price))}</b><button type="button" class="mpi x" data-unsave="${k}" aria-label="Remove ${esc(x.t)} from saved">×</button></div>`;
   const sm=x=>MKT(/^#(g-|pm-|cx-)/.test(x.href||'')?x.href:'',x.t,(x.tags||[]).find(t=>I.names[t])||'',I);
+  const LX=L.filter(([k,x])=>savedEnd(k,x)),sw=arcSw('saved',L.length-LX.length,LX.length);
+  if(arcMode('saved')==='arc')return sw+arcTable(LX.map(([k,x])=>{const e=savedEnd(k,x);return {href:'#post-'+k,kind:x.side==='want'?'Want':'Sale',kc:x.side==='want'?'a':'b',t:x.t,sub:x.plat||'',why:e[1],price:x.open?'Open':(x.pt||x.price),created:x.savedAt,ended:e[0]}}),`Nothing archived yet. A saved listing moves here once you make a deal on it, or ${ARCDAYS} days after you saved it.`,'Created is the day you saved it.');
+  L=L.filter(([k,x])=>!savedEnd(k,x));
   const SW=L.filter(([k,x])=>x.side==='want'),SO=L.filter(([k,x])=>x.side!=='want');
-  return L.length?cardC('swant','Saved wants',SW.length?byMkt(SW.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved wants.</p>',GTINT[0],SW.length)+cardC('shave','Saved listings for sale',SO.length?byMkt(SO.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved listings for sale.</p>',GTINT[1],SO.length):card('Saved listings','<p class="small">Nothing saved yet. Tap Save on any post to keep it here.</p>',GTINT[4]);}
+  return sw+(L.length?cardC('swant','Saved wants',SW.length?byMkt(SW.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved wants.</p>',GTINT[0],SW.length)+cardC('shave','Saved listings for sale',SO.length?byMkt(SO.map(e=>[sm(e[1]),srow(e)])):'<p class="small">No saved listings for sale.</p>',GTINT[1],SO.length):card('Saved listings',`<p class="small">${LX.length?'No active saved listings. Older ones are in Archived.':'Nothing saved yet. Tap Save on any post to keep it here.'}</p>`,GTINT[4]));}
  if(sec==='account')return card('Sign-in',`${fld.text('email','Email','For sign-in and receipts','you@example.com')}${fld.text('phone','Mobile number','For text alerts and two-step codes','(214) 555-0100')}${fld.act('Password','Last changed 3 months ago','Change password','pw')}${fld.tog('twostep','Two-step sign-in','Ask for a code when you sign in on a new device')}${fld.act('Signed-in devices','This browser and 1 phone','Review devices','dev')}`,GTINT[0])
   +card('Your data',`${fld.act('Download my data','Wants, listings, reviews and messages as a file','Request download','dl')}${fld.act('Delete account','Removes your profile, posts and reviews. This cannot be undone','Delete account','del',1)}`,GTINT[3]);
  if(sec==='privacy')return card('What others see',`${fld.tog('showdist','Show distance only','Buyers and sellers see miles away, never your address')}${fld.sel('showwants','Who can see my wants',['Everyone','Members with ratings','Only people I deal with'])}${fld.tog('showratings','Show my reviews on my profile','Reviews you post on games, machines and pros')}${fld.tog('searchable','Let people find me by username')}`,GTINT[1])
@@ -7247,8 +7291,10 @@ async function profSection(sec){
  if(sec==='contact')return card('Contact and meetups',`${fld.sel('contact','How people reach me',['In-app messages','In-app messages and text','In-app messages and email'])}${fld.sel('meet','Where I meet',['Public meetup spots only','Public spots or my driveway','Anywhere we agree on'])}${fld.sel('ship','Delivery',['Local pickup only','Local pickup or delivery','Pickup, delivery or shipping'])}${fld.act('Shipping address','Only shared with a buyer after a deal is confirmed','Add address','addr')}`,GTINT[5]);
  if(sec==='payments')return card('Payments and payouts',`<p class="small">Payments run through a secure payments provider. Cobra Kind never stores card or bank numbers.</p>${fld.act('Payout account','Where money from your sales goes','Connect payout account','pay')}${fld.act('Payment method','How you pay for things you win','Add payment method','card')}${fld.act('Payment history','Bids paid, sales received and refunds','View history','hist')}`,GTINT[0]);
  if(sec==='following'){const F=st.follows;return F.length?`<ul class="rlist">${F.map(n=>{const o=collOwner(n),S=memberStats(n),c=COMMC.filter(x=>x.owner===n).length;return `<li class="rli rone rav"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><a class="mpt" href="#u-${uslug(n)}"><b>${esc(n)}</b><small>${S.deals} deals, ${c} basket${c===1?'':'s'}</small></a><button type="button" class="pbtn sm" data-unfol="${esc(n)}">Unfollow</button></li>`}).join('')}</ul>`:card('Not following anyone yet','<p class="small">Open a member profile from a listing, a basket, or Collectors who own this, and tap Follow.</p>',GTINT[2]);}
- if(sec==='collections'){const L=myCollsAsBoard();const I=await collInfo([...new Set(L.flatMap(c=>c.refs))]);
-  return (L.length?`<div class="clgrid prof">${L.map(c=>collCard(c,I)).join('')}</div>`:card('No baskets yet','<p class="small">Open any item and tap Add to a basket, or start one now.</p>',GTINT[2]))+`<div class="clprofft"><button type="button" class="pa a" data-newcoll="1">New basket</button><a class="pa ghost" href="#baskets">All baskets</a><a class="pa ghost" href="#sets">Sets</a></div>`;}
+ if(sec==='collections'){const L0=myCollsAsBoard(),LX=L0.filter(c=>bkEnd(c)),L=L0.filter(c=>!bkEnd(c)),sw=arcSw('bk',L.length,LX.length);
+  if(arcMode('bk')==='arc')return sw+arcTable(bkArcRows(LX),'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.');
+  const I=await collInfo([...new Set(L.flatMap(c=>c.refs))]);
+  return sw+(L.length?`<div class="clgrid prof">${L.map(c=>collCard(c,I)).join('')}</div>`:card('No baskets yet','<p class="small">Open any item and tap Add to a basket, or start one now.</p>',GTINT[2]))+`<div class="clprofft"><button type="button" class="pa a" data-newcoll="1">New basket</button><a class="pa ghost" href="#baskets">All baskets</a><a class="pa ghost" href="#sets">Sets</a></div>`;}
  if(sec==='reputation'){
   const REV=[['Priya S.','Buyer','SNES console',5,'Exactly as described and on time.',3],['Sam T.','Seller','Pinball playfield',5,'Paid fast, easy pickup.',9],['Luis G.','Buyer','Chrono Trigger',5,'Great packing. Would deal again.',16],['Kim L.','Buyer','Game Boy Color',4,'Small scuff not in the photos, but fair about it.',24],['Retro Corner','Seller','NES lot',5,'Showed up when he said he would.',33],['Ava R.','Buyer','Super Metroid',5,'Smooth deal, quick replies.',41],['Ben K.','Buyer','Twilight Zone topper',4,'Took a few days to ship. Item was perfect.',58],['Maya P.','Seller','Sega Saturn',5,'Fair offer, no haggling games.',77]];
   const POSTED=[['like','Medieval Madness','The castle never gets old',1,6],['like','Chrono Trigger','Music still gets stuck in my head',1,12],['dislike','Godzilla','Code updates came slow',1,19],['like','Super Metroid','Perfect pacing',0,28],['dislike','Virtual Boy','Headache in ten minutes',1,45],['like','Pinball Pros DFW, repair visit','Fixed my flippers the same day',0,61]];
@@ -7266,13 +7312,39 @@ async function profSection(sec){
   +card('Staying safe',`<p class="small">Meet in public, bring a friend for big deals, and test before you pay. Never pay by gift card or wire. Report a member from their profile or any message.</p>${fld.act('Safe meetup spots near you','Police stations and stores that welcome trades','See spots','spots')}`,GTINT[6]);
  return card('Get help',`${fld.act('Contact support','Usually answers within a day','Message support','sup')}${fld.act('Community rules','What can be posted and how deals work','Read rules','rules')}${fld.act('Fair housing and fair hiring','Posts cannot ask for protected traits like race, religion, sex, age or disability','Learn more','fair')}${fld.act('Report a problem','A post, a member or a bug','Report','rep')}`,GTINT[2]);
 }
+/* Archived: what is no longer active moves here on its own (canceled, expired, done, sold, gone quiet).
+   Deals, Blotter, Messages, Listings and Baskets each get an Active / Archived switch at their top left,
+   and the archive is a table with the date each item was created and the date it went inactive. */
+const ARCDAYS=30,DAYMS=864e5;
+function arcMode(k){return (st.arcv||{})[k]==='arc'?'arc':'act'}
+const dShort=ts=>ts?new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+function arcSw(k,nA,nX){const m=arcMode(k);return `<div class="seg arcsw" role="tablist" aria-label="Active or archived">${[['act','Active',nA],['arc','Archived',nX]].map(([v,l,n])=>`<button type="button" role="tab" data-arc="${k}:${v}" class="${m===v?'on':''}" aria-selected="${m===v}">${l}<small>${n}</small></button>`).join('')}</div>`}
+function bindArc(rer){app.querySelectorAll('[data-arc]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.arc.split(':');st.arcv=st.arcv||{};if(arcMode(k)===v)return;st.arcv[k]=v;rer()})}
+function arcTable(rows,empty,note,head){if(!rows.length)return `<p class="small arcempty">${empty}</p>`;rows=[...rows].sort((a,b)=>(b.ended||0)-(a.ended||0));
+ const cell=r=>`<span class="arci" role="cell">${r.kind?`<i class="arck ${r.kc||''}">${esc(r.kind)}</i>`:''}<span class="arct2"><b>${esc(r.t)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span></span><span class="arcw" role="cell">${esc(r.why)}</span><span class="arcp" role="cell">${r.price!=null&&r.price!==''?esc(typeof r.price==='number'?money(r.price):r.price):''}</span><span class="arcd" role="cell" data-l="Created">${dShort(r.created)}</span><span class="arcd" role="cell" data-l="Inactive">${dShort(r.ended)}</span>`;
+ return `<div class="arct" role="table" aria-label="Archived"><div class="arcr arch" role="row"><span role="columnheader">${head||'Item'}</span><span role="columnheader">Why</span><span role="columnheader" class="arcp">Price</span><span role="columnheader">Created</span><span role="columnheader">Inactive</span></div>${rows.map(r=>r.href?`<a class="arcr" role="row" href="${r.href}">${cell(r)}</a>`:`<div class="arcr" role="row">${cell(r)}</div>`).join('')}</div>${note?`<p class="small arcnote">${note}</p>`:''}`}
+/* Blotter: a canceled or expired post leaves st.posts (so no board shows it) and is kept in st.postsArc */
+function postEnd(x){if(x.endTs)return x;const n=x.days==='7 days'?7:x.days==='30 days'?30:0;return n&&x.ts&&Date.now()>x.ts+n*DAYMS?{...x,endTs:x.ts+n*DAYMS,endWhy:'Expired'}:null}
+function sweepPosts(){if(!st.posts)return;const keep=[],gone=[];st.posts.forEach(x=>{const e=postEnd(x);e?gone.push(e):keep.push(x)});if(gone.length){st.posts=keep;st.postsArc=[...gone,...(st.postsArc||[])];savePosts();if(typeof BAND!=='undefined'&&BAND)BAND.mcache=null}}
+function endPost(id,why){const x=st.posts.find(p=>String(p.id)===String(id));if(x){x.endTs=Date.now();x.endWhy=why||'Canceled'}sweepPosts()}
+/* Deals: done or canceled */
+const dealEnd=d=>d.canceled?[d.endTs||d.ts,'Canceled'+(d.reason?': '+d.reason:'')]:d.step===4?[d.doneTs||d.ts,'Done']:null;
+/* Listings (saved posts): you made a deal on it, or it ran out (ARCDAYS after you saved it) */
+function savedEnd(k,x){const ths=st.threads.filter(t=>t.about&&t.about.href==='#post-'+k);const d=st.deals.find(d=>ths.some(t=>t.id===d.thread)&&!d.canceled);if(d)return [d.ts,'You made a deal'];return x.savedAt&&Date.now()>x.savedAt+ARCDAYS*DAYMS?[x.savedAt+ARCDAYS*DAYMS,'Expired']:null}
+/* Messages: the chat's deal is done or canceled and nothing was said after, or no messages for ARCDAYS. A new message brings it back. */
+function threadEnd(t){const D=st.deals.filter(x=>x.thread===t.id);if(D.some(x=>!x.canceled&&x.step<4))return null;const last=t.ts||t.id||0;
+ const f=D.find(x=>!x.canceled&&x.step===4),c=D.find(x=>x.canceled),e=f?[f.doneTs||f.ts,'Deal done']:c?[c.endTs||c.ts,'Deal canceled']:null;
+ if(e&&last<=e[0]+6e4)return e;return Date.now()>last+ARCDAYS*DAYMS?[last+ARCDAYS*DAYMS,`No messages for ${ARCDAYS} days`]:null}
+/* Baskets: sold whole, or every piece sold */
+function bkEnd(c){const raw=st.colls.find(x=>x.id===c.id)||c;if(raw.sale&&raw.sale.done)return [raw.sale.done.ts,'Sold whole',raw.sale.done.p];const it=raw.items||[];if(it.length&&it.every(x=>x.sold))return [Math.max(...it.map(x=>x.sold.ts||0)),'Every piece sold',it.reduce((a,x)=>a+(x.sold.p||0),0)];return null}
+function bkArcRows(L){return L.map(c=>{const e=bkEnd(c);return {href:'#basket-'+c.id,t:c.name,sub:`${(c.items||c.refs||[]).length} item${(c.items||c.refs||[]).length===1?'':'s'}`,why:e[1],price:e[2]||null,created:c.ts||c.created,ended:e[0]}})}
 async function viewProfile(sec){
  if(!PSECS.some(s=>s[0]===sec))sec='profile';
  const p=st.prof,S=PSECS.find(s=>s[0]===sec);
  app.innerHTML=`<div class="w"><div class="phd"><span class="pav big">${esc((p.name||'JD').slice(0,2).toUpperCase())}</span><div><h1>${esc(p.name||'JD')}</h1><p class="small">@${esc(p.handle||'jd')}, Dallas area. Settings save in this browser.</p></div></div>
  <div class="prof"><nav class="pnav" aria-label="Settings">${(()=>{const L=k=>{const S0=PSECS.find(x=>x[0]===k);return `<a href="#me-${k}" class="${k===sec?'on':''}"${k===sec?' aria-current="page"':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${S0[2]}</svg>${esc(S0[1])}</a>`};return [`<a href="#messages" class="msglink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg>Messages</a>`,['favorites','posts','deals','saved','collections','following','reputation'].map(L).join(''),['profile','account','privacy','notifications','contact'].map(L).join(''),['payments','safety','help'].map(L).join(''),`<a href="#admin" class="admlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5 H20 V15 H4 Z M9 19 H15 M12 15 V19 M7.5 10 L10 12 L15.5 8"/></svg>Admin console<i data-admcount hidden></i></a>`].map(g=>`<div class="pngrp">${g}</div>`).join('<span class="pnsep" aria-hidden="true"></span>')})()}</nav>
  <div class="pbody"><h2>${esc(S[1])}</h2>${await profSection(sec)}</div></div></div>`;
- const rer=()=>{const y=scrollY;viewProfile(sec).then(()=>scrollTo(0,y));updFav()};
+ const rer=()=>{const y=scrollY;viewProfile(sec).then(()=>scrollTo(0,y));updFav()};bindArc(rer);
  app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{location.hash='coll-'+id}));
  app.querySelectorAll('[data-unfol]').forEach(b=>b.onclick=()=>{toggleFollow(b.dataset.unfol);rer()});
  app.querySelectorAll('details[data-pc]').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.pcolClosed.delete(d.dataset.pc):st.pcolClosed.add(d.dataset.pc)}));
@@ -7282,7 +7354,7 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{st.favTab=b.dataset.ft;rer()});
  app.querySelectorAll('[data-unsave]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}const k=b.dataset.unsave;delete st.savedPosts[k];st.saved.delete(k);saveSaved();saveDeals();toast('Removed');rer()});
  app.querySelectorAll('[data-editpost]').forEach(b=>b.onclick=()=>editPost(b.dataset.editpost));
- app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Cancel post';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}st.posts=st.posts.filter(x=>String(x.id)!==b.dataset.cancel);savePosts();if(BAND)BAND.mcache=null;toast('Canceled');rer()});
+ app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Cancel post';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}endPost(b.dataset.cancel,'Canceled');toast('Canceled. It is in Archived');rer()});
  app.querySelectorAll('.rvw').forEach(li=>{const t=()=>li.classList.toggle('open');li.onclick=t;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  app.querySelectorAll('[data-editrate]').forEach(b=>b.onclick=()=>editRate(b.dataset.editrate));
  app.querySelectorAll('[data-unrate]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}st.rates=st.rates.filter(x=>String(x.id)!==b.dataset.unrate);savePosts();toast('Removed');rer()});
@@ -7478,10 +7550,10 @@ const collCard=basketCard;
 
 async function viewCollections(){
  const f=st.cf||(st.cf={who:'sale',kind:'all',sort:'deal'});if(!['sale','show','fol','mine'].includes(f.who))f.who='sale';if(!f.mk)f.mk=[];if(!f.mode)f.mode='any';if(f.q==null)f.q='';
- const mine=myBaskets(),comm=commBaskets(),all=[...mine.filter(c=>c.vis!=='private'),...comm];
+ const mine=myBaskets(),mineA=mine.filter(c=>!bkEnd(c)),mineX=mine.filter(c=>bkEnd(c)),bkArc=f.who==='mine'&&arcMode('bk')==='arc',comm=commBaskets(),all=[...mineA.filter(c=>c.vis!=='private'),...comm];
  const I=await collInfo([...new Set([...all,...mine].flatMap(c=>c.refs))]);const CC=new Map([...all,...mine].map(c=>[c.id,bkCalc(c,I)]));
  const nSale=all.filter(c=>bkForSale(c,CC.get(c.id))).length;
- const base=f.who==='mine'?mine:f.who==='fol'?all.filter(c=>!c.mine&&st.follows.includes(c.owner)):f.who==='sale'?all.filter(c=>bkForSale(c,CC.get(c.id))):all.filter(c=>c.vis==='show');
+ const base=f.who==='mine'?(bkArc?mineX:mineA):f.who==='fol'?all.filter(c=>!c.mine&&st.follows.includes(c.owner)):f.who==='sale'?all.filter(c=>bkForSale(c,CC.get(c.id))):all.filter(c=>c.vis==='show');
  const MO=new Map();base.forEach(c=>{const seen=new Set();c.refs.forEach(r=>{const x=I[r];if(!x)return;[['i:'+r,x.t,x.sub,'Item'],['g:'+x.grp,x.grp,'Every '+x.grp+' item','Group']].forEach(([k,l,sub,ty])=>{if(seen.has(k))return;seen.add(k);const o=MO.get(k)||{k,l,sub,ty,n:0};o.n++;MO.set(k,o)})})});
  const hasMk=(c,k)=>k.startsWith('i:')?c.refs.includes(k.slice(2)):c.refs.some(r=>I[r]&&I[r].grp===k.slice(2));
  let L=base;
@@ -7500,14 +7572,14 @@ async function viewCollections(){
  const empty=f.who==='fol'?[st.follows.length?'The people you follow have no baskets out yet.':'You are not following anyone yet.','Open a member profile from a listing or a basket and tap Follow.']:f.who==='mine'?['No baskets yet.','Start one here, or tap Add to a basket on any item page.']:f.who==='sale'?['No baskets for sale yet.','Put one of yours up for sale from its page.']:['Nothing here yet.','Showcases are baskets members show off but are not selling.'];
  app.innerHTML=`<div class="w"><div class="clhead"><div><h1>Baskets</h1><p class="lede">A basket groups items from one market or many. Keep it to yourself, show it off, or sell it whole and piece by piece.</p></div><span class="bkhb"><a class="pa ghost" href="#sets">Sets</a><button type="button" class="pa a" data-newcoll="1">New basket</button></span></div>
  <div class="bkhow"><div><b>Keep it</b><span>A private list of what you own, with its value as the markets move.</span></div><div><b>Show it</b><span>Put it on the board for members to like and talk about.</span></div><div><b>Sell it</b><span>One price for the lot. Allow single pieces too, and the basket price drops as they sell.</span></div></div>
- <div class="clbar">${seg('who',[['sale',`For sale${nSale?' ('+nSale+')':''}`],['show','Showcases'],['fol',`Following${st.follows.length?' ('+st.follows.length+')':''}`],['mine',`My baskets${mine.length?' ('+mine.length+')':''}`]])}<div class="clchips">${[['all','All'],['Video games','Games'],['hw','Consoles'],['Pinball','Pinball'],['Cars','Cars'],['Funko Pop','Funko']].map(([v,l])=>`<button type="button" class="pill${f.kind===v?' on':''}" data-cf="kind:${v}">${l}</button>`).join('')}<select id="clsort" aria-label="Sort">${SO.map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select></div></div>
+ <div class="clbar">${seg('who',[['sale',`For sale${nSale?' ('+nSale+')':''}`],['show','Showcases'],['fol',`Following${st.follows.length?' ('+st.follows.length+')':''}`],['mine',`My baskets${mineA.length?' ('+mineA.length+')':''}`]])}<div class="clchips">${[['all','All'],['Video games','Games'],['hw','Consoles'],['Pinball','Pinball'],['Cars','Cars'],['Funko Pop','Funko']].map(([v,l])=>`<button type="button" class="pill${f.kind===v?' on':''}" data-cf="kind:${v}">${l}</button>`).join('')}<select id="clsort" aria-label="Sort">${SO.map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select></div></div>
  <div class="clfilt"><div class="clfrow">${BSRCH('clq','Search baskets, members or items',f.q,'Search baskets')}<button type="button" class="clfbtn${f.mk.length?' on':''}" data-mkopen="1" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>Markets${f.mk.length?`<i>${f.mk.length}</i>`:''}</button></div>
   ${f.mk.length?`<div class="clmkbar"><span class="clmklab">Has</span>${f.mk.map(chip).join('')}${f.mk.length>1?`<div class="seg clmode" role="group" aria-label="Match"><button type="button" data-mode="any" class="${f.mode==='any'?'on':''}" aria-pressed="${f.mode==='any'}">Any</button><button type="button" data-mode="all" class="${f.mode==='all'?'on':''}" aria-pressed="${f.mode==='all'}">All</button></div>`:''}</div>`:''}
-  <div class="clres"><span>${L.length} basket${L.length===1?'':'s'}</span>${active?'<button type="button" class="fclear" data-clclear="1">Clear filters</button>':''}</div></div>
- ${L.length?`<div class="clgrid">${L.map(c=>basketCard(c,I)).join('')}</div>`:active?`<div class="clnone"><p><b>No baskets match.</b></p><p class="small">Try fewer markets, switch to Any of these, or clear the search.</p><button type="button" class="pa ghost" data-clclear="1">Clear filters</button></div>`:`<div class="clnone"><p><b>${empty[0]}</b></p><p class="small">${empty[1]}</p>${f.who==='mine'||f.who==='sale'?'<button type="button" class="pa a" data-newcoll="1">New basket</button>':''}</div>`}
+  <div class="clres">${f.who==='mine'?arcSw('bk',mineA.length,mineX.length):''}<span>${L.length} basket${L.length===1?'':'s'}</span>${active?'<button type="button" class="fclear" data-clclear="1">Clear filters</button>':''}</div></div>
+ ${bkArc?arcTable(bkArcRows(L),active?'No archived baskets match.':'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.'):L.length?`<div class="clgrid">${L.map(c=>basketCard(c,I)).join('')}</div>`:active?`<div class="clnone"><p><b>No baskets match.</b></p><p class="small">Try fewer markets, switch to Any of these, or clear the search.</p><button type="button" class="pa ghost" data-clclear="1">Clear filters</button></div>`:`<div class="clnone"><p><b>${empty[0]}</b></p><p class="small">${empty[1]}</p>${f.who==='mine'||f.who==='sale'?'<button type="button" class="pa a" data-newcoll="1">New basket</button>':''}</div>`}
  <p class="note">Sample members and baskets. Values use each item's fair value in its market.</p></div>`;
  const rer=(focusId)=>{const y=scrollY;return viewCollections().then(()=>{scrollTo(0,y);if(focusId){const i=$('#'+focusId);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}})};
- app.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.cf.split(':');f[k]=v;if(k==='who')f.mk=[];rer()});
+ app.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.cf.split(':');f[k]=v;if(k==='who')f.mk=[];rer()});bindArc(()=>rer());
  $('#clsort').onchange=e=>{f.sort=e.target.value;rer()};
  const q=$('#clq');q.oninput=()=>{f.q=q.value;clearTimeout(viewCollections.t);viewCollections.t=setTimeout(()=>rer('clq'),220)};
  app.querySelectorAll('[data-mkx]').forEach(b=>b.onclick=()=>{f.mk=f.mk.filter(k=>k!==b.dataset.mkx);rer()});
@@ -8062,7 +8134,7 @@ function smartQR(th){
  add('Does it work and is everything included?',!said(mine,/work|included|complete|box/i));
  add('What is the lowest you would take?',!anyOffer&&!said(mine,/lowest|best price|take|firm/i));
  return Q}
-async function route(){
+async function route(){try{sweepPosts()}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
@@ -8226,7 +8298,7 @@ function dockDeal(){const band=document.getElementById('band');if(!band)return;c
 new MutationObserver(()=>requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})).observe(app,{childList:true,subtree:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}try{dockDeal()}catch(e){}},120)});
-st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();loadJobs();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
+st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();loadJobs();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.postsArc=loadPosts('ck-postsarc');st.rates=loadPosts('ck-rates');sweepPosts();updMe();updFav();updAdmin();updMsg();
 load('data/platforms.json').then(d=>{P=d;P.forEach(p=>PK[p.key]=p);route()}).catch(()=>{app.innerHTML='<div class="w"><p class="empty">The catalog did not load. Reload the page.</p></div>'});
 }
 </script>
