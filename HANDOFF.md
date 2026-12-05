@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796442742-ad37`
+  - Latest version: `1796481218-6410`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -281,3 +281,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Message rate (Dec 4):** the "Slow down a little" nudge now kicks in only after 5 of your messages in 30 seconds (was 3). The "You just sent that" check for an identical repeat stays.
 - **Messages keep the keyboard (Dec 4):** sending a message, and a reply arriving, no longer rebuild the whole page: `viewMessages(id, true)` swaps only the room header, the thread list, the message list, the Deal button and the quick replies, and leaves the compose box (and its focus) alone. Tapping send keeps focus in the box (mousedown prevented; on touch the tap submits the form itself), so the phone keyboard stays up while you chat.
 - **Chat no longer jumps (Dec 4):** on phones the message list in a chat room has a fixed height (`flex:none; height:max(260px, 100svh - 360px)`), so the compose bar stays in one place while messages arrive. Soft updates keep the `#msgs` element (and its scroll), append only the new bubbles and glide to the bottom; the room header, thread list and Deal button are only swapped when they actually changed.
+- **AggreGator note and Add all / Remove all (Dec 5):** the grey note "AggreGator lets you build your own market view. Combine your favorites!" is back on the left of the tip row (it still drops first when the row runs out of room, as on phones). In the Combine / filter Markets sheet the footer's secondary button is a toggle (`[data-allt]`): "Remove all" when anything is picked (clears the pick), "Add all" when nothing is (adds every market whole, `m:<tab>`). It replaces "Clear all". The wide sheet has no bottom padding now, so the sticky footer sits flush at the bottom with nothing peeking out below it.

@@ -3879,6 +3879,7 @@ html body .msg.notext{padding:0!important;background:none!important;border:0!imp
 
 /* phone chat room: the message list has a fixed height, so the compose bar never moves while messages come in */
 @media(max-width:760px){html body .w.inroom #msgs{flex:none!important;height:max(260px,calc(100svh - 360px))!important;max-height:none!important;overscroll-behavior:contain}}
+html body .sheet.wide:has(>.sheetft.afft){padding-bottom:0!important}
 </style>
 </head>
 <body>
@@ -5161,7 +5162,7 @@ async function viewAggregator(){
  <div class="aggchips">${chips.map(([k,l])=>`<span class="fchip static">${esc(l)}</span>`).join('')}${chips.length?'':'<span class="small aggph">AggreGator combines all markets and shows them here</span>'}</div>
  <button type="button" class="gear${chips.length?' has':''}" id="aggf" aria-label="Filter: choose markets and categories">${FIL}</button></div>
  ${sel.size?(()=>{const L=[...sel].map(k=>k.startsWith('m:')?[`#m-${k.slice(2)}`,(TABS.find(t=>t[0]===k.slice(2))||[0,''])[1]]:[`#${LIVE[k]||'cat-'+k}`,I.names[k]]).filter(x=>x[1]);
-  return `<div class="fbar aggtip"><span class="fopens">${single?`<a class="fopen" href="${L[0][0]}">Open the ${esc(L[0][1])} market</a>`:`<span class="fol">Open</span>${L.map(x=>`<a class="fopen" href="${x[0]}">${esc(x[1])}</a>`).join('<i aria-hidden="true">·</i>')}`}</span></div>`})():''}</div>
+  return `<div class="fbar aggtip"><span class="aggdesc">AggreGator lets you build your own market view. Combine your favorites!</span><span class="fopens">${single?`<a class="fopen" href="${L[0][0]}">Open the ${esc(L[0][1])} market</a>`:`<span class="fol">Open</span>${L.map(x=>`<a class="fopen" href="${x[0]}">${esc(x[1])}</a>`).join('<i aria-hidden="true">·</i>')}`}</span></div>`})():''}</div>
  
  <div id="band"></div>
  ${tabs.length?`<div class="w">
@@ -5195,12 +5196,12 @@ async function openAggFilter(tab){
   <nav class="stabs" aria-label="Markets">${TABS.map(t=>{const c=cnt(t[0]);return `<button type="button" data-st="${t[0]}" class="${t[0]===cur?'on':''}" aria-pressed="${t[0]===cur}">${esc(t[1])}${c?`<i>${c}</i>`:''}</button>`}).join('')}</nav>
   <div class="mrow"><h3>${esc(T[1])}</h3><button type="button" class="wholem${whole?' on':''}" data-whole="1" aria-pressed="${whole}">${whole?`All ${esc(T[1])} included <span aria-hidden="true">×</span>`:`Include all ${esc(T[1])}`}</button></div>
   ${aggPanels(view,I.doms[cur])}
-  <div class="sheetft afft">${sel.size?'<button type="button" class="fclear" data-clear="1">Clear all</button>':''}<button type="button" class="afgo" data-close="1">${sel.size?'Filter my Markets':'Close'}</button></div></div>`;
+  <div class="sheetft afft"><button type="button" class="fclear aftog" data-allt="1" aria-pressed="${sel.size>0}">${sel.size?'Remove all':'Add all'}</button><button type="button" class="afgo" data-close="1">${sel.size?'Filter my Markets':'Close'}</button></div></div>`;
   box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{cur=b.dataset.st;draw();box.querySelector('.sheet').scrollTop=0});
   box.querySelector('[data-whole]').onclick=()=>{if(sel.has('m:'+cur))sel.delete('m:'+cur);else{I.cats[cur].forEach(c=>sel.delete(c));sel.add('m:'+cur)}saveAgg();keepScroll()};
   box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{aggToggle(I,cur,[b.dataset.cat]);keepScroll()});
   box.querySelectorAll('[data-grp]').forEach(b=>b.onclick=()=>{aggToggle(I,cur,b.dataset.grp.split(','));keepScroll()});
-  const cl=box.querySelector('[data-clear]');if(cl)cl.onclick=()=>{sel.clear();saveAgg();keepScroll()};
+  {const tg=box.querySelector('[data-allt]');if(tg)tg.onclick=()=>{if(sel.size)sel.clear();else TABS.forEach(t=>{if(I.cats[t[0]])sel.add('m:'+t[0])});saveAgg();keepScroll()}}
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
  };
  const keepScroll=()=>{const sh=box.querySelector('.sheet'),y=sh?sh.scrollTop:0;draw();box.querySelector('.sheet').scrollTop=y};
