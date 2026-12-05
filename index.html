@@ -3906,6 +3906,43 @@ html body .celstay:hover{color:var(--bone)}
 @keyframes celPop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes celDot{0%{opacity:0;transform:rotate(var(--a)) translateX(10px)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
 @media(prefers-reduced-motion:reduce){html body .celebg,html body .celeb,html body .celburst i{animation:none}}
+
+/* crossed market: match candidates under the celebration */
+html body .celeb{max-height:calc(100svh - 40px);overflow-y:auto}
+html body .celmx{margin:18px -26px 0;padding:14px 18px 4px;border-top:1px solid rgba(255,255,255,.1);text-align:left}
+html body .celmxh{margin:0 0 8px!important;max-width:none!important;display:flex;flex-direction:column;gap:2px}
+html body .celmxh b{font:600 14px Inter,sans-serif;color:#fff}
+html body .celmxh span{font:400 12.5px/1.4 Inter,sans-serif;color:var(--smoke)}
+html body .celmx ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+html body .celmx li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html body .celmx li .av{width:28px;height:28px;font-size:10px}
+html body .celmx .cmw{display:flex;flex-direction:column;min-width:0}
+html body .celmx .cmw b{font:600 13.5px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .celmx .cmw small{font:400 11.5px Inter,sans-serif;color:var(--smoke)}
+html body .celmx .cmp{font:600 15px Inter,sans-serif}
+html body .celmx.a .cmp{color:var(--cobra)}html body .celmx.b .cmp{color:var(--kind)}
+html body .celmx .cmgo{height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:var(--pg,#0E1524);color:#fff;font:600 13px Inter,sans-serif;text-decoration:none}
+html body .celmx .cmgo:hover{background:#162035}
+
+/* review celebration: a stamped ticket */
+html body .rvtk{--rc:var(--like,#4ADE80);position:relative;width:min(400px,100%);padding:30px 24px 16px;border-radius:16px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--rc) 10%,transparent),transparent 60%),var(--pg,#0E1524);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.8);animation:celPop .3s ease-out;max-height:calc(100svh - 40px);overflow-y:auto}
+html body .rvtk.dk{--rc:var(--dislike,#FB7185)}
+html body .rvtk .celx{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:transparent;color:var(--smoke);font-size:22px;cursor:pointer;border-radius:8px}
+html body .rvstamp{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;align-content:center;gap:2px;color:var(--rc);border:2.5px solid var(--rc);box-shadow:inset 0 0 0 5px var(--pg,#0E1524),inset 0 0 0 6.5px color-mix(in srgb,var(--rc) 60%,transparent);transform:rotate(-12deg);animation:rvStamp .5s cubic-bezier(.3,1.6,.5,1) .05s both}
+html body .rvstamp span{display:grid;place-items:center;line-height:0}
+html body .rvstamp em{font:800 10px/1 Inter,sans-serif;letter-spacing:.18em;font-style:normal}
+html body .rvtk h2{margin:0 0 8px;font:700 25px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#fff}
+html body .rvtk p{margin:0 auto 14px;max-width:32ch;font:400 14.5px/1.5 Inter,sans-serif;color:var(--mist)}
+html body .rvtk p b{color:#fff;font-weight:600}
+html body .rvtags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 16px}
+html body .rvtags span{padding:4px 10px;border-radius:999px;font:500 12px Inter,sans-serif;color:#fff;background:color-mix(in srgb,var(--rc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 60%,transparent)}
+html body .rvtags span.own{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+html body .rvtear{height:0;margin:0 -24px 16px;border-top:1.5px dashed rgba(255,255,255,.16);position:relative}
+html body .rvtear::before,html body .rvtear::after{content:'';position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:rgba(6,10,18,.9)}
+html body .rvtear::before{left:-8px}html body .rvtear::after{right:-8px}
+html body .rvtk .celgo{color:var(--rc)!important}
+@keyframes rvStamp{0%{opacity:0;transform:rotate(-28deg) scale(1.9)}60%{opacity:1}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){html body .rvstamp,html body .rvtk{animation:none}}
 </style>
 </head>
 <body>
@@ -5502,18 +5539,15 @@ async function openPost(ctx){
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
   const go=box.querySelector('[data-go]');go.onclick=()=>{if(go.disabled)return;
    {const al=ctx.title||'';const chk=[['[data-f="ptitle"]',f.ptitle],['[data-f="title"]',ctx.item?'':f.title],['[data-f="note"]',f.note]];let hit=false;chk.forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
-   {const M=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
-    if(M&&!f.open){const bid=f.side==='bid';const other=(bid?M.offers:M.wants).find(o=>!o.self&&!o.open);
-     if(other&&(bid?p>=other.p:p<=other.p)){const price=Number(money(other.p).replace(/[^\d]/g,''))||Math.round(other.p);
-      const th={id:Date.now(),with:whoMini(other),about:{t:ctx.title||f.title,href:ctx.href||'',itemHref:ctx.href||'',side:bid?'offer':'want',label:bid?'For sale':'Wanted',price},msgs:[],unread:1,ts:Date.now()};st.threads.unshift(th);
-      th.msgs.push({from:'them',ts:Date.now(),text:`Your ${bid?'want':'price'} meets mine at ${money(price)}. Want to make it a deal?`,deal:1,price});saveDeals();updMsg();
-      box.hidden=true;toast(`${other.n.split(' ')[0]} matches your price. Confirm the deal in Messages`);location.hash='messages-'+th.id;return}}}
+   /* a crossed market (my bid at or above an ask, or my ask at or below a bid): the post still goes up, and the people on the other side become match candidates */
+   let cross=[];{const M=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
+    if(M&&!f.open&&!E){const bid=f.side==='bid';cross=(bid?M.offers:M.wants).filter(o=>!o.self&&!o.open&&(bid?p>=o.p:p<=o.p)).sort((a,b)=>bid?a.p-b.p:b.p-a.p).slice(0,3)}}
    const href=ctx.href||(ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):'');
    const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ctx.item?(f.ptitle.trim()||autoTitle()):f.title.trim(),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:f.note.trim(),deliver:f.deliver,days:f.days,photos:f.photos.length,year:f.year?+f.year:null,miles:f.miles?+f.miles:null,ts:E?E.ts:Date.now()};
    if(E){const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0)st.posts[ix]=NP;else st.posts.unshift(NP)}else st.posts.unshift(NP);
    savePosts();if(BAND){BAND.mcache=null}
    if(ctx.item&&!ctx.finder&&f.cond>=0&&f.cond!==st.cond)st.cond=f.cond;if(ctx.item&&!ctx.finder&&ctx.eds)st.ed=f.ed;
-   box.hidden=true;if(E)toast('Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebratePost(NP)})};
+   box.hidden=true;if(E)toast('Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebratePost(NP,cross)})};
  };
  const close=()=>{box.hidden=true};
  box.onclick=e=>{if(e.target===box)close()};
@@ -5543,7 +5577,7 @@ async function openRate(ctx){
    {const al=ctx.title||'';let hit=false;[['[data-f="title"]',tt&&tt.value],['[data-f="text"]',f.text]].forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}
    const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
    if(E){const ix=st.rates.findIndex(r=>r.id===E.id);if(ix>=0)st.rates[ix]=NR;else st.rates.unshift(NR)}else st.rates.unshift(NR);
-   savePosts();box.hidden=true;toast(E?'Changes saved':f.side==='like'?'Like posted':'Dislike posted');const y=scrollY;route().then(()=>scrollTo(0,y))};
+   savePosts();box.hidden=true;if(E)toast('Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebrateReview(NR,ctx)})};
  };
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  draw();box.hidden=false;box.querySelector('.x').focus();
@@ -5551,21 +5585,51 @@ async function openRate(ctx){
 
 // ---------- post page ----------
 const POSTREG={};
+/* after a new like or dislike: a stamped review ticket */
+function celebrateReview(r,ctx){
+ let bg=document.getElementById('celeb');if(bg)bg.remove();
+ const like=r.side==='like',base=(ctx&&ctx.href)||r.href||'',t=esc(r.title);
+ const revs=base?base+'-reviews':(r.cat?(LIVE[r.cat]?'#'+LIVE[r.cat]:'#cat-'+r.cat):'#m-aggregator');
+ const mkt=base||(r.cat?(LIVE[r.cat]?'#'+LIVE[r.cat]:'#cat-'+r.cat):'#m-aggregator');
+ const H=like?['Love, logged.','Hype received.','Thumbs up, on the record.']:['Fair warning, filed.','Heard you, loud and clear.','Honesty, on the record.'];
+ const h=H[Math.floor(Math.random()*H.length)];
+ const line=like?`Your like of <b>${t}</b> is on the Reviews board. It helps the next collector say yes.`:`Your take on <b>${t}</b> is on the Reviews board. Straight talk keeps the market honest.`;
+ const ico=like?'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10z"/><path d="M7 10l4-7c1.7 0 2.6 1.2 2.3 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>':'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3h4v11z"/><path d="M17 14l-4 7c-1.7 0-2.6-1.2-2.3-2.8l.7-3.2H5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.2 4H17"/></svg>';
+ const tags=(r.tags||[]).slice(0,4);
+ document.body.insertAdjacentHTML('beforeend',`<div class="celebg" id="celeb"><div class="rvtk ${like?'lk':'dk'}" role="dialog" aria-modal="true" aria-labelledby="celh"><button type="button" class="celx" aria-label="Close">×</button>
+  <div class="rvstamp" aria-hidden="true"><span>${ico}</span><em>${like?'LIKED':'NOTED'}</em></div>
+  <h2 id="celh">${h}</h2><p>${line}</p>
+  ${tags.length||r.own?`<div class="rvtags">${r.own?'<span class="own">Owner</span>':''}${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+  <div class="rvtear" aria-hidden="true"></div>
+  <div class="celbtns"><a class="celgo" href="${revs}">See the reviews</a><a class="celsee" href="${mkt}">Go to the market</a></div>
+  <button type="button" class="celstay">Stay here</button></div></div>`);
+ bg=document.getElementById('celeb');const close=()=>{bg.classList.add('out');setTimeout(()=>bg.remove(),180);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
+ bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.celx').onclick=close;bg.querySelector('.celstay').onclick=close;bg.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.remove();removeEventListener('keydown',k)}));
+ bg.querySelector('.celgo').focus();
+}
 /* after a new post: a centred celebration with the two places to go next */
-async function celebratePost(x){
+async function celebratePost(x,cross){cross=cross||[];
  let bg=document.getElementById('celeb');if(bg)bg.remove();
  const want=x.side==='bid',I=await aggIndex();let pk='';try{pk=regPost(want?'wants':'offers',postRow(x,I))}catch(e){}
  const mkt=x.href||(x.cat?(LIVE[x.cat]?'#'+LIVE[x.cat]:'#cat-'+x.cat):'#m-aggregator');
  const t=esc(x.item?x.title:(x.ltitle||x.title)),pr=x.open?(want?'open to offers':'open to offers'):money(x.price);
- const H=want?['The hunt is on.','Flag planted.','Word is out.']:['It\'s on the shelf.','Open for business.','Out in the wild.'];
+ const H=cross.length?['Prices crossed.','Sparks are flying.','You two should talk.']:want?['The hunt is on.','Flag planted.','Word is out.']:['It\'s on the shelf.','Open for business.','Out in the wild.'];
+ /* each match candidate gets a heads-up in Messages; nothing is agreed until both people say so */
+ const C=cross.map((o,k)=>{const about={t:x.title,d:o.d||null,href:x.href,itemHref:x.href,side:want?'offer':'want',label:want?'For sale':'Wanted',price:Math.round(o.p),open:false,cond:x.condName||''};
+  let th=findThread(o,about);if(!th){th={id:nowTs()+k,with:whoMini(o),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}
+  th.msgs.push({from:'sys',ts:nowTs(),text:`Heads up: your ${want?'want':'ask'} of ${money(x.price)} crosses ${o.n.split(' ')[0]}'s ${want?'ask':'want'} of ${money(o.p)}. We let ${o.n.split(' ')[0]} know too. Talk it through. Nothing is a deal until you both confirm.`});th.ts=nowTs();
+  if(k===0)theyReply(th,{text:want?`Hi! Got a heads-up that you're after this. Mine's still available at ${money(o.p)}. Want to talk?`:`Hi! I hear you have one at ${money(x.price)}. I'm still looking. Can we work something out?`},3200);
+  return {o,th}});if(C.length){saveDeals();updMsg()}
  const h=H[Math.floor(Math.random()*H.length)];
- const line=want?`Your want for <b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Sellers nearby can see it now, and anyone who has one can reach you in Messages.`
+ const line=cross.length?`Your ${want?'want':'listing'} for <b>${t}</b> is on the board at ${pr}, and it crosses the other side of the market.`:want?`Your want for <b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Sellers nearby can see it now, and anyone who has one can reach you in Messages.`
   :`<b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Buyers nearby can see it now, and anyone who wants it can reach you in Messages.`;
  const dots=Array.from({length:18},(_,i)=>`<i style="--a:${i*20}deg;--d:${60+(i%3)*22}px;--c:${['var(--cobra)','var(--kind)','#fff'][i%3]};--t:${(i%4)*40}ms"></i>`).join('');
  document.body.insertAdjacentHTML('beforeend',`<div class="celebg" id="celeb"><div class="celeb ${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="celh"><button type="button" class="celx" aria-label="Close">×</button>
   <div class="celburst" aria-hidden="true"><span class="celmark">${want?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L21 21"/></svg>':'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 L12 3 H20 V11 L11 20 Z"/><circle cx="16" cy="7.5" r="1.4"/></svg>'}</span>${dots}</div>
   <h2 id="celh">${h}</h2><p>${line}</p>
   <div class="celbtns"><a class="celgo" href="${mkt}">Go to the market</a>${pk?`<a class="celsee" href="#post-${pk}">See your listing</a>`:''}</div>
+  ${C.length?`<div class="celmx ${want?'b':'a'}"><p class="celmxh"><b>Match candidates</b><span>Your price crosses ${C.length===1?'1 '+(want?'seller':'buyer'):C.length+' '+(want?'sellers':'buyers')}. We gave ${C.length===1?'them':'each of them'} a heads-up. Say hi to agree on a deal.</span></p>
+  <ul>${C.map(({o,th})=>`<li><span class="av" style="--ac:${o.ac||'#3a4560'}" aria-hidden="true">${esc(o.ini||o.n.slice(0,2))}</span><span class="cmw"><b>${esc(o.n)}</b><small>★${o.st||3}${o.d?` · ${o.d} mi away`:''}</small></span><b class="cmp">${money(o.p)}</b><a class="cmgo" href="#messages-${th.id}">Message</a></li>`).join('')}</ul></div>`:''}
   <button type="button" class="celstay">Stay here</button></div></div>`);
  bg=document.getElementById('celeb');const close=()=>{bg.classList.add('out');setTimeout(()=>bg.remove(),180);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.celx').onclick=close;bg.querySelector('.celstay').onclick=close;bg.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.remove();removeEventListener('keydown',k)}));
