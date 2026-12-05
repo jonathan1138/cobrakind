@@ -3804,6 +3804,13 @@ html body .w .book .lvmore{margin:6px 0 2px!important}
 /* chips: the quiet selected style everywhere (white 10% fill, 50% outline, white text) */
 html body .fchip:not(.static){background:rgba(255,255,255,.10)!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important;font-weight:500!important}
 html body .fchip:not(.static):hover{background:rgba(255,255,255,.16)!important}
+
+/* hub buttons: a little smaller; the AggreGator button keeps the usual border when it is the current page */
+html body .hubbtns .aggbtn,html body .hubbtns .hubnew{width:50%!important;min-width:132px!important;height:34px!important;font-size:13.5px!important;border-radius:17px!important}
+html body .hubbtns .aggbtn .gator{width:30px!important;height:15px!important}
+html body .hubbtns .aggbtn.on{border-color:rgba(255,255,255,.14)!important}
+/* with the phone dock back, the L2 board stops above it */
+@media(max-width:760px){html body.hasdock .w:not(.rt) .book .lvls.two .lvcol{max-height:max(330px,calc(100svh - 360px))}}
 </style>
 </head>
 <body>
@@ -4255,7 +4262,7 @@ async function viewPlatform(key){
 
 /* ---------- shared item page (games and pinball) ---------- */
 /* L2HB: the want / sell buttons sit in the order book header instead of under the board and in the phone dock. Set false to go back. */
-const L2HB=true;
+const L2HB=false;
 function itemPage(o){
  const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
