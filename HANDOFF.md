@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796498944-39eb`
+  - Latest version: `1796500930-261c`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -333,3 +333,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Each card shows the console's fair value (loose), e.g. "About $98, 2,159 games".
   - 7 small retro systems have no console in the hardware list (Videopac+, Arcadia 2001, VC 4000, Super Cassette Vision, PV-1000, CreatiVision, Adventure Vision), so their cards still open the games list.
   - Trading cards will work the same way later: set and card instead of console and games.
+
+- **Phone Browse menu on item pages.** Phones hide the related links (`.rels`) under an item's title. `gDrop(o)`, run at the end of `itemPage`, gathers that page's in-app `.rels` links (plus `o.dropMore`) into a small glass "Browse ▾" pill. The pill sits in the phone icon row (`.gicons`, after basket / watchlist / share), so the header does not get taller. Its menu (`.menu`, navy ink at 94%) drops down across the info column. The first link is in bold.
+  - Hardware pages pass `dropLabel` (used as the button's aria-label) and `dropMore`. The menu lists: N games for that console, the sibling consoles or accessories, then "All <console> consoles and accessories".
+  - Desktop is unchanged: `.gdrop` is hidden there and the links show as before.
+  - Pages whose `.rels` has no in-app links (games, Funko, sets today) get no menu.

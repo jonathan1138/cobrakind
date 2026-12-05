@@ -4291,6 +4291,20 @@ html body #band .bscope .bsc,html body #band .bscope .bsc:hover{height:48px}
 
 .hwl a{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:14px;color:var(--bone);text-decoration:none}
 .hwl a:first-child{border-top:0}.hwl a:hover b{text-decoration:underline}
+
+/* related links menu under an item title: phones only (desktop shows the links themselves) */
+.gdrop{display:none}
+@media(max-width:760px){html body .w .ghead .gi .gdrop{display:block;position:relative;margin:10px 0 0;text-align:left}
+ html body .w .ghead .gicons .gdrop{display:flex!important;align-items:center;margin:0!important;flex:none;order:99!important;position:static}
+ html body .w .ghead .gicons:has(.gdrop){column-gap:12px!important}
+ html body .gdrop .menu{background:rgba(14,21,36,.94)!important}
+ html body .w .ghead .gicons .gdrop .gdb{padding:0 10px;gap:4px}
+ html body .gdrop .gdb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(17,34,51,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--bone);font:500 13px Inter,sans-serif;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .w .ghead .gi{position:relative}html body .w .ghead .gi .gdrop{position:static}
+ html body .gdrop .menu{left:0;right:0;top:100%;bottom:auto;margin-top:6px;min-width:0;max-width:none;z-index:30}
+ html body .gdrop .menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--bone);text-decoration:none;font-size:14px;line-height:1.3;white-space:normal}
+ html body .gdrop .menu a:first-child{font-weight:600}
+ html body .gdrop .menu a:hover,html body .gdrop .menu a:focus{background:rgba(255,255,255,.08)}}
 </style>
 </head>
 <body>
@@ -4837,6 +4851,7 @@ ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff'
 ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}`;
  const keep=()=>{const y=scrollY;return Promise.resolve(o.rerender()).then(()=>scrollTo(0,y))};
  {const r=hrefRef(location.hash);if(r&&!rt)fillBkHold(r)}
+ gDrop(o);
  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;keep()});
  app.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{const k=id+b.dataset.ag;st.agreed.has(k)?st.agreed.delete(k):st.agreed.add(k);keep()});
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.cond=+b.dataset.c;keep()});
@@ -4900,6 +4915,11 @@ function hwCtx(p,j){const h=p.hw[j];return {finder:'games',item:'hw'+p.key+j,hre
 function hwRow(p,j,extra){const h=p.hw[j],m=hwMarket(p,j,1);const lo=m.offers[0];return `<a class="hwr" href="#hw-${p.key}-${j}"><span class="hwth">${hwObj(p,j)}</span><span class="hwt"><b>${esc(h.n)}</b><small>${esc(extra||HWK[h.k])}${h.y?', '+h.y:''}</small></span><span class="hwp"><small>Fair, loose</small><b>${money(m.fair)}</b></span><span class="hwp b"><small>${m.offers.length} for sale from</small><b>${money(lo.p)}</b></span>${CHEV}</a>`}
 function hwGroups(p){const G=[['Consoles',k=>hwIsCon(k)],['Controllers',k=>k==='controller'],['Add-ons and accessories',k=>k==='add-on'||k==='accessory']];
  return G.map(([t,f])=>{const L=p.hw.map((h,j)=>j).filter(j=>f(p.hw[j].k));return L.length?`<section class="hwsec"><h3>${t} <span class="pcn">${L.length}</span></h3><div class="hwlist">${L.map(j=>hwRow(p,j)).join('')}</div></section>`:''}).join('')}
+/* phones hide the related links under an item's title; this puts them back as one small glass menu in the free space there */
+function gDrop(o){const rl=app.querySelector('.ghead .rels'),le=app.querySelector('.ghead .gicons')||app.querySelector('.ghead .gi .lede');if(!rl||!le)return;const inRow=le.classList.contains('gicons');
+ const A=[...rl.querySelectorAll('a[href^="#"]')].map(a=>[a.getAttribute('href'),a.textContent.trim()]).concat(o.dropMore||[]).filter(x=>x[1]);if(!A.length)return;
+ le.insertAdjacentHTML(inRow?'beforeend':'afterend',`<div class="gdrop sortw"><button type="button" class="sortb gdb" aria-haspopup="true" aria-expanded="false" aria-label="${esc(o.dropLabel||'Related links')}">Browse <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${A.map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join('')}</div></div>`);
+ const b=app.querySelector('.gdrop .gdb');b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)}}
 async function viewHw(key,j){
  const p=PK[key],h=p&&p.hw[j];if(!h)return notFound();if(st.cond>=HWCL.length)st.cond=1;const X=GMK[gmOf(p)],uph=userPhoto('hw'+key+j);
  const sib=p.hw.map((x,k)=>[x,k]).filter(([x,k])=>k!==j&&hwIsCon(x.k)===hwIsCon(h.k)).slice(0,6);
@@ -4909,6 +4929,7 @@ async function viewHw(key,j){
   facts:[['Type',HWK[h.k]],['System',p.name],['Maker',p.maker],['Released',h.y||'']].filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Plays</b> <a href="#p-${p.key}">${fmt(p.games)} ${esc(p.short)} games</a></span>${sib.map(([x,k])=>`<span><a href="#hw-${p.key}-${k}">${esc(x.n)}</a></span>`).join('')}${uph?'':photoChip({id:'hw'+key+j,title:h.n,sub:hwSub(p,h),kind:'games',href:'#hw-'+key+'-'+j})}</div>`,
   CL:HWCL,condLabel:HWCL[st.cond],M:hwMarket(p,j,st.cond),Rr:hwRatings(p,j),tc:MAKERC[p.maker]||'#999',thumbKind:'gen',kindLabel:'Video game hardware',aboutLabel:HWK[h.k].toLowerCase(),
+  dropLabel:`${p.short} games and hardware`,dropMore:[[`#p-${p.key}-hw`,`All ${p.short} consoles and accessories`]],
   note:'The hardware list is real. Illustrations are stand-ins. Prices, people, distances and comments are sample data.',rerender:()=>viewHw(key,j)});bindPhotoChip();
 }
 
