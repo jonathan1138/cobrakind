@@ -3570,6 +3570,30 @@ html body #band .rth,html body #band .rby,html body #band .r4{display:none}
  html body #band .bdock button{background:var(--board,#112233)!important;border-color:rgba(255,255,255,.22)!important}
  html body #band .bdock button:hover{background:#18304a!important}
 }
+
+/* desktop: one more row in the MC */
+@media(min-width:761px){html body #band .split .half .list{max-height:752px!important}}
+/* phones: solid bottom bar like desktop */
+@media(max-width:760px){
+ html body #band .hasdock>.bdock::before{background:var(--hubboard,#112233)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html body #band .bdock button{background:var(--board,#112233)!important;border-color:rgba(255,255,255,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ /* phone listing cards: title / price / maker / distance / who, small picture on the right, no Listing button (tap the picture for the listing) */
+ html body #band .split:not(.rated) .half .list .tickw .tlist{display:none!important}
+ html body #band .split:not(.rated) .half .list .tick{display:grid!important;grid-template-columns:minmax(0,1fr) 40px!important;grid-template-areas:"t t" "px th" "s th" "by th"!important;column-gap:8px!important;row-gap:1px!important;align-items:center!important;padding:7px 8px!important;min-height:0!important}
+ html body #band .split:not(.rated) .half .list .tick>b{grid-area:t;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body #band .split:not(.rated) .half .list .tick>.px{grid-area:px;margin:0!important;text-align:left!important;justify-self:start}
+ html body #band .split:not(.rated) .half .list .tick>small{grid-area:s;display:flex!important;flex-direction:column;min-width:0;white-space:normal!important}
+ html body #band .split:not(.rated) .half .list .tick>small>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body #band .split:not(.rated) .half .list .tick>small>.ssep{display:none}
+ html body #band .split:not(.rated) .half .list .tick>.rby{grid-area:by;display:flex;align-items:center;gap:5px;min-width:0;font:400 11px/1.3 Inter,sans-serif;color:var(--smoke);white-space:nowrap;overflow:hidden;margin-top:2px}
+ html body #band .split:not(.rated) .rby .rbyl{display:none}
+ html body #band .split:not(.rated) .rby .av{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:var(--ac);color:#fff;font:700 7.5px/1 Inter,sans-serif;font-style:normal}
+ html body #band .split:not(.rated) .rby .rbyn{color:var(--mist);overflow:hidden;text-overflow:ellipsis}
+ html body #band .split:not(.rated) .half .list .tick>.rth{grid-area:th;display:grid;align-self:center;justify-self:end;width:40px;height:52px;border-radius:5px;overflow:hidden;place-items:center;background:rgba(0,0,0,.22)}
+ html body #band .split:not(.rated) .rthi{display:flex;justify-content:center;align-items:center;width:200px;height:260px;zoom:.2;pointer-events:none}
+ html body #band .split:not(.rated) .rthi>.pm,html body #band .split:not(.rated) .rthi>.obj{width:200px!important;max-width:200px!important;margin:0!important}
+ html body #band .split:not(.rated) .rgen{display:grid;place-items:center;width:200px;height:260px;background:var(--gt);font:700 80px 'Space Grotesk',sans-serif;color:rgba(255,255,255,.55)}
+}
 </style>
 </head>
 <body>
@@ -3755,6 +3779,7 @@ function sortRows(kind,key,rows){
 function rowThumb(x){let a='';try{a=x.th?x.th():''}catch(e){a=''}
  if(!a){const c=GTINT[hash(x.t||'')%GTINT.length];a=`<span class="rgen" style="--gt:${c}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`}
  return `<span class="rth" aria-hidden="true"><span class="rthi">${a}</span></span>`}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#band .tick .rth');if(!t)return;const a=t.closest('.tick');const pk=a&&a.dataset.from;if(!pk)return;e.preventDefault();e.stopPropagation();location.hash='post-'+pk},true);
 function rowBy(x,pk,kind){let w;
  if(x.mine)w={n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4};
  else if(x.nm)w={n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3};
@@ -3771,7 +3796,7 @@ function bandRow(kind,key,x){
  else sub={near:`${x.d} mi away`,new:`posted ${ago(x.age)}`,most:kind==='wants'?`${x.n} people want it`:kind==='offers'?`${x.n} for sale`:`${x.n} replies`,free:x.price===0?'Free':`${x.pt}, ${x.d} mi`,close:`${money(x.gapAbs)} from a deal`,
   trusted:`${stars(x)} ${kind==='wants'?'buyer':'seller'}, ${x.d} mi`,deal:x.vs<0?`${Math.round(-x.vs*100)}% under fair value`:`${Math.round(x.vs*100)}% over fair value`,
   deliver:x.dl?`Can deliver, ${x.d} mi`:`Pickup only, ${x.d} mi`,interest:isMine(x)?`Matches your interests, ${x.d} mi`:`${x.d} mi away`}[key]||`${x.d} mi away`;
- if(!rated&&x.href){const pk=regPost(kind,x);return `<div class="tickw${x.mine?' mine':''}"><a class="tick" href="${x.href}" data-from="${pk}" aria-label="${esc(x.t)} market, ${esc(val)}">${rowThumb(x)}${rowBy(x,pk,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b><span class="px${x.open?' open':''}">${esc(val)}</span><small>${esc(x.plat)}, ${sub.includes('<span')?sub:esc(sub)}</small></a><a class="tlist" href="#post-${pk}" aria-label="See this listing">Listing<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 L15 12 L9 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`}
+ if(!rated&&x.href){const pk=regPost(kind,x);return `<div class="tickw${x.mine?' mine':''}"><a class="tick" href="${x.href}" data-from="${pk}" aria-label="${esc(x.t)} market, ${esc(val)}">${rowThumb(x)}${rowBy(x,pk,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b><span class="px${x.open?' open':''}">${esc(val)}</span><small><span class="smk">${esc(x.plat)}</span><span class="ssep">, </span><span class="ssub">${sub.includes('<span')?sub:esc(sub)}</span></small></a><a class="tlist" href="#post-${pk}" aria-label="See this listing">Listing<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 L15 12 L9 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`}
  const pk2=rated?'':regPost(kind,x);return `<a class="tick${x.mine?' mine':''}" href="${rated?x.href:'#post-'+pk2}">${rowThumb(x)}${rated?'':rowBy(x,pk2,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b><span class="px${x.open?' open':''}">${esc(val)}</span><small>${esc(x.plat)}, ${sub.includes('<span')?sub:esc(sub)}</small></a>`;
 }
 let BAND=null;
