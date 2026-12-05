@@ -4213,6 +4213,66 @@ html body #band .rthi>.jobart{width:200px;height:200px;border-radius:40px}html b
 @media(max-width:760px){.jobswitch{display:flex;margin:0 0 10px}.jobswitch button{flex:1}.jobswitch small{opacity:.6;margin-left:4px}.jobbook.show-a .jobcol.b,.jobbook.show-b .jobcol.a{display:none}.jobcol.b{margin-top:0}}
 
 html body #band .rby{min-width:0;max-width:100%;overflow:hidden}html body #band .rby .rbyn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* basket slideshow: prints fanned on a table, the front one rotates to the back */
+.bkstage{position:relative;height:460px;margin:6px 0 18px;outline:none;user-select:none;-webkit-user-select:none;touch-action:pan-y;overflow:hidden;border-radius:18px}
+.bkstage:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.bkst-track{position:absolute;inset:0}
+.bkst-sl{position:absolute;top:26px;bottom:60px;left:50%;width:min(600px,50%);margin:0;border-radius:14px;overflow:hidden;background:#0b111c;box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);transform:translateX(-50%) scale(.55);opacity:0;transition:transform .65s cubic-bezier(.22,.8,.3,1),opacity .65s,filter .65s;cursor:pointer;z-index:0;pointer-events:none}
+.bkst-sl img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.bkst-sl.art .bkst-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 35%,#1b2536,#0b111c 72%);overflow:hidden}
+.bkst-sl.art .bkst-art>*{zoom:1.15;width:200px!important;max-width:none!important;flex:none;margin:0!important}
+.bkst-sl.art .bkst-art .hwo b{display:none}
+.bkst-sl figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(5,9,16,.85));color:#fff;font:500 14px Inter,sans-serif;opacity:0;transition:opacity .4s}
+.bkst-sl figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkst-sl figcaption i{font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16)}
+.bkst-sl[data-p="0"]{transform:translateX(-50%) rotate(0deg) scale(1);opacity:1;z-index:4;cursor:zoom-in;pointer-events:auto}
+.bkst-sl[data-p="0"] figcaption{opacity:1}
+.bkst-sl.art[data-p="0"]{cursor:pointer}
+.bkst-sl[data-p="1"]{transform:translateX(-50%) translateX(44%) rotate(5deg) scale(.76);opacity:.9;filter:brightness(.5);z-index:3;pointer-events:auto}
+.bkst-sl[data-p="-1"]{transform:translateX(-50%) translateX(-44%) rotate(-5deg) scale(.76);opacity:.9;filter:brightness(.5);z-index:3;pointer-events:auto}
+.bkst-sl[data-p="2"]{transform:translateX(-50%) translateX(78%) rotate(10deg) scale(.6);opacity:.5;filter:brightness(.35);z-index:2}
+.bkst-sl[data-p="-2"]{transform:translateX(-50%) translateX(-78%) rotate(-10deg) scale(.6);opacity:.5;filter:brightness(.35);z-index:2}
+.bkst-sl[data-p="3"]{transform:translateX(-50%) translateX(100%) rotate(12deg) scale(.5)}
+.bkst-sl[data-p="-3"]{transform:translateX(-50%) translateX(-100%) rotate(-12deg) scale(.5)}
+.bkstage.one .bkst-sl{width:min(760px,70%)}
+.bkst-nav{position:absolute;top:calc(50% - 38px);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);background:rgba(14,21,36,.82);color:#fff;cursor:pointer;z-index:6;backdrop-filter:blur(6px)}
+.bkst-nav:hover{background:var(--pg);border-color:rgba(255,255,255,.4)}
+.bkst-nav.prev{left:14px}.bkst-nav.next{right:14px}
+.bkst-dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:6}
+.bkst-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:width .3s,background .3s}
+.bkst-dots button.on{width:22px;border-radius:4px;background:#fff}
+@media(max-width:760px){.bkstage{height:320px;margin:4px -16px 14px;border-radius:0}.bkst-sl{top:10px;bottom:44px;width:76%}.bkstage.one .bkst-sl{width:88%}
+ .bkst-sl[data-p="1"]{transform:translateX(-50%) translateX(78%) rotate(3deg) scale(.86)}.bkst-sl[data-p="-1"]{transform:translateX(-50%) translateX(-78%) rotate(-3deg) scale(.86)}
+ .bkst-sl[data-p="2"],.bkst-sl[data-p="-2"]{opacity:0}.bkst-nav{display:none}.bkst-dots{bottom:14px}.bkst-sl figcaption{font-size:13px;padding:24px 12px 10px}}
+/* owner's basket photos */
+.bkphm{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:10px 12px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bkphml{display:flex;flex-direction:column;gap:2px;font:600 14px Inter,sans-serif;color:var(--bone);flex:0 0 200px}.bkphml small{font:400 12px Inter,sans-serif;color:var(--mist);line-height:1.35}
+.bkphs{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.bkph{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.bkph img{width:100%;height:100%;object-fit:cover;display:block}
+.bkphact{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:3px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.bkphact i{font:600 10px Inter,sans-serif;font-style:normal;color:#fff;padding:1px 6px}
+.bkphact button{border:0;border-radius:6px;background:rgba(14,21,36,.85);color:#fff;font:600 10px Inter,sans-serif;padding:2px 6px;cursor:pointer}
+.bkph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--mist);border:1px dashed rgba(255,255,255,.22);box-shadow:none}
+.bkph.add input{position:absolute;opacity:0;width:1px;height:1px}.bkph.add span{font-size:22px;line-height:1}.bkph.add small{font-size:11px}
+.bkph.add:hover{color:var(--bone);border-color:rgba(255,255,255,.45)}
+@media(max-width:760px){.bkphm{flex-direction:column;align-items:stretch;gap:8px}.bkphml{flex:none}.bkph{width:64px;height:64px}}
+/* item photo slideshow */
+.clart.icar{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;background:#0b111c}
+.icar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;cursor:zoom-in;-webkit-user-drag:none}
+.icar img.on{opacity:1;z-index:1}
+html body .clart.icar{padding:0!important;aspect-ratio:4/3;display:block}
+.icar-nav{position:absolute;top:calc(50% - 16px);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);background:rgba(14,21,36,.82);color:#fff;cursor:pointer;z-index:3;opacity:0;transition:opacity .2s}
+.icar-nav svg{width:15px;height:15px}.icar-nav.prev{left:8px}.icar-nav.next{right:8px}
+.icar:hover .icar-nav,.icar:focus-within .icar-nav{opacity:1}
+.icar-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;z-index:3;pointer-events:none}
+.icar-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.icar-dots i.on{background:#fff}
+.icar-n{position:absolute;top:8px;right:8px;z-index:3;font:600 11px Inter,sans-serif;color:#fff;padding:2px 8px;border-radius:999px;background:rgba(14,21,36,.75)}
+@media(hover:none){.icar-nav{display:none}}
+.pphotos.p6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.pphotos.p6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pph .pphmain{position:absolute;left:4px;bottom:4px;border:0;border-radius:6px;background:rgba(14,21,36,.85);color:#fff;font:600 10px Inter,sans-serif;padding:2px 6px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -7271,11 +7331,13 @@ async function collInfo(refs){
    out[r]={t:F.title,sub,grp:games?(p?p.name:'Other video games'):kind==='funko'?(F.license||'Other')+' Pops':(F.maker||'Other')+' pinball',href:c?'#cx-'+c.id:'',kind:KN[kind][1],status,reason:q&&q.reason,
     art:ph?`<div class="clph"><img src="${ph}" alt="${esc(F.title)}"></div>`:`<div class="clpend ${status}"><b>${esc(F.title)}</b><small>${status==='live'?'Member added':status==='rejected'?'Not accepted':'Pending review'}</small></div>`,fair:c?customM(c,1,kind).fair:0};return}
   if(a[0]==='hw'){const p=PK[a[1]],j=+a[2],h=p&&p.hw[j];if(!h)return;out[r]={t:h.n,sub:hwSub(p,h),grp:p.name,href:'#hw-'+p.key+'-'+j,kind:'Video games',hw:1,art:hwObj(p,j),fair:hwMarket(p,j,1).fair};return}
-  if(a[0]==='pm'){const m=PB&&PB.find(x=>x.i===+a[1]);if(!m)return;const ph=PHOTOS[m.i];out[r]={t:m.t,sub:m.mf+(m.y?' '+m.y:''),grp:m.mf+' pinball',href:'#pm-'+m.i,kind:'Pinball',art:ph?`<div class="clph"><img src="${ph}" alt="${esc(m.t)}" loading="lazy"></div>`:pinObj(m),fair:pinMarket(m,2,0).fair}}
+  if(a[0]==='pm'){const m=PB&&PB.find(x=>x.i===+a[1]);if(!m)return;const ph=PHOTOS[m.i];out[r]={t:m.t,sub:m.mf+(m.y?' '+m.y:''),grp:m.mf+' pinball',href:'#pm-'+m.i,kind:'Pinball',ph:ph||'',art:ph?`<div class="clph"><img src="${ph}" alt="${esc(m.t)}" loading="lazy"></div>`:pinObj(m),fair:pinMarket(m,2,0).fair}}
   else{const d=G[a[1]],p=PK[a[1]],i=+a[2],g=d&&d.games[i];if(!g||!p)return;out[r]={t:g.t,sub:p.short+(g.y?' '+g.y:''),grp:p.name,href:'#g-'+p.key+'-'+i,kind:'Video games',art:obj(g,p,false,i),fair:market(p,i,g,1).fair}}});
  return out}
 const collOwner=n=>{const w=n.replace('.','').split(' ').filter(Boolean);return {n,ini:(w.length>1?w.map(c=>c[0]).join(''):n).slice(0,2).toUpperCase(),ac:AVC[hash(n)%AVC.length]}};
-const itPh=(x,mi)=>mi&&mi.photo?{...x,art:`<div class="clph"><img src="${mi.photo}" alt="Member photo of ${esc(x.t)}"></div>`,own:1}:x;
+const BKMAXPH=8,ITMAXPH=6;
+const itPhotos=mi=>mi?(mi.photos&&mi.photos.length?mi.photos:mi.photo?[mi.photo]:[]):[];
+const itPh=(x,mi)=>{const P=itPhotos(mi);return P.length?{...x,art:`<div class="clph"><img src="${P[0]}" alt="Member photo of ${esc(x.t)}"></div>`,own:1,phs:P}:x};
 function openCollMarkets(all,cur,apply){
  const box=$('#intm');const sel=new Set(cur);let q='',more={Group:false,Item:false};
  const draw=()=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -7336,7 +7398,7 @@ function myBaskets(){return st.colls.map(c=>({id:c.id,mine:1,owner:st.prof.name|
 function commBaskets(){return COMMC.map(c=>({...c,mine:0,vis:c.vis||'show',sale:c.sale||{},items:c.refs.map((ref,k)=>({ref,sold:(c.sold||[]).includes(k)?{p:0,ts:Date.now()-(c.days||3)*864e5+k*36e5,where:'here',seed:1}:null}))}))}
 const myCollsAsBoard=myBaskets;
 function bkCalc(c,I){
- const its=c.refs.map((r,k)=>{const x=I[r];if(!x)return null;const mi=c.items&&c.items[k]||{};return {r,k,...itPh(x,mi.photo?mi:null),mi,sold:mi.sold||null}}).filter(Boolean);
+ const its=c.refs.map((r,k)=>{const x=I[r];if(!x)return null;const mi=c.items&&c.items[k]||{};return {r,k,...itPh(x,mi),mi,sold:mi.sold||null}}).filter(Boolean);
  its.forEach(x=>{if(x.sold&&x.sold.seed)x.sold={...x.sold,p:roundP((x.fair||0)*.95)};x.ask=x.mi.ask||roundP(x.fair||0)});
  const live=its.filter(x=>!x.sold),sold=its.filter(x=>x.sold);
  const fairLive=live.reduce((a,x)=>a+(x.fair||0),0),fairAll=its.reduce((a,x)=>a+(x.fair||0),0);
@@ -7349,7 +7411,7 @@ function bkCalc(c,I){
 const bkForSale=(c,cc)=>c.vis==='sale'&&!cc.done&&cc.live.length>0;
 function bkStatus(c,cc){if(c.vis==='sale')return cc&&cc.done?['done','Sold']:['sale',cc&&cc.pieces?'For sale, whole or by the piece':'For sale as a whole'];return c.vis==='show'?['show','Showcase']:['private','Private']}
 const bkKinds=its=>[...new Set(its.map(x=>x.hw?'Consoles and accessories':x.kind))];
-function basketCard(c,I){const cc=bkCalc(c,I);const its=cc.its;const cov=(c.photos||[])[0];const o=c.mine?collOwner(st.prof.name||'JD'):collOwner(c.owner);const liked=st.collLikes.has(c.id);
+function basketCard(c,I){const cc=bkCalc(c,I);const its=cc.its;const cov=(c.photos||[])[0]||((cc.live.find(x=>x.phs)||{}).phs||[])[0];const o=c.mine?collOwner(st.prof.name||'JD'):collOwner(c.owner);const liked=st.collLikes.has(c.id);
  const [sk,sl]=bkStatus(c,cc);const S=c.set?SETS.find(x=>x.id===c.set):null;
  const price=c.vis==='sale'&&!cc.done?`<div class="bkprice"><span><small>Basket</small><b>${money(cc.ask)}</b></span><span class="bkfv"><small>Fair value ${money(cc.fairLive)}</small>${cc.save>0?`<i>${cc.save}% under</i>`:''}</span></div>`:`<div class="bkprice q"><span><small>${cc.done?'Sold':'Worth about'}</small><b>${money(cc.fairLive||cc.fairAll)}</b></span></div>`;
  return `<article class="clcard bkcard ${sk}">${cov?`<a class="clcov" href="#basket-${c.id}" aria-label="Open ${esc(c.name)}"><img src="${cov}" alt="Photo of ${esc(c.name)}" loading="lazy"><span class="clcount">${cc.live.length} item${cc.live.length===1?'':'s'}</span></a>`:`<a class="clstrip" href="#basket-${c.id}" aria-label="Open ${esc(c.name)}">${cc.live.slice(0,4).map(x=>`<span class="clcell">${x.art}</span>`).join('')||'<span class="clempty">No items yet</span>'}${cc.live.length>4?`<span class="clmore">+${cc.live.length-4}</span>`:''}</a>`}
@@ -7411,9 +7473,9 @@ async function viewColl(id){
  const sc=(r,k)=>{const L=/^(g|hw):/.test(r)?['Complete in box','Game and box','Loose','Complete in box']:/^pm:/.test(r)?['Restored','Excellent','Working']:/^car:/.test(r)?['Excellent','Good','Restored']:['Mint in box','Box wear','Loose'];if(r.startsWith('hw:'))return ['Complete in box','Loose, tested','Loose, tested'][hash(r+k)%3];return L[hash(r+k)%L.length]};
  const cond=x=>x.mi&&x.mi.cond?x.mi.cond:mineC?'Condition not set':sc(x.r,x.k);
  const sugg=roundP(cc.fairLive*BKDISC);
- const row=x=>`<div class="clit${x.sold?' sold':''}">${x.href?`<a href="${x.href}" class="clart">${x.art}</a>`:`<div class="clart">${x.art}</div>`}<div class="clitb">${x.href?`<a href="${x.href}"><b>${esc(x.t)}</b></a>`:`<b>${esc(x.t)}</b>`}<span class="small">${esc(x.sub)}</span><span class="clcond">${esc(cond(x))}</span>${x.mi&&x.mi.note?`<p>${esc(x.mi.note)}</p>`:''}
+ const row=x=>`<div class="clit${x.sold?' sold':''}">${x.phs?icarHTML(x):x.href?`<a href="${x.href}" class="clart">${x.art}</a>`:`<div class="clart">${x.art}</div>`}<div class="clitb">${x.href?`<a href="${x.href}"><b>${esc(x.t)}</b></a>`:`<b>${esc(x.t)}</b>`}<span class="small">${esc(x.sub)}</span><span class="clcond">${esc(cond(x))}</span>${x.mi&&x.mi.note?`<p>${esc(x.mi.note)}</p>`:''}
   <div class="clitf"><span>${x.status==='pending'?'<span class="clst pend">Pending review</span>':x.status==='rejected'?`<span class="clst rej">Not accepted</span>`:x.sold?`<span class="bksold">Sold${x.sold.p?' for '+money(x.sold.p):''}${x.sold.where==='else'?' elsewhere':''}</span>`:`Fair value <b>${money(x.fair)}</b>${open&&cc.pieces?`<span class="bkpc">Single piece <b>${money(x.ask)}</b></span>`:''}`}</span>
-  ${x.sold?'':mineC?`<span class="bkacts">${open?`<button type="button" class="pbtn sm" data-sold="${x.k}">Sold it</button>`:''}<button type="button" class="pbtn danger sm" data-rmit="${x.k}">Remove</button></span>`:open&&cc.pieces?`<button type="button" class="pbtn sm cy" data-askpc="${x.k}">Ask about this piece</button>`:x.href?`<a class="pbtn sm" href="${x.href}">See market</a>`:''}</div></div></div>`;
+  ${x.sold?'':mineC?`<span class="bkacts"><button type="button" class="pbtn sm" data-itph="${x.k}">${x.phs?'Photos '+x.phs.length:'＋ Photos'}</button>${open?`<button type="button" class="pbtn sm" data-sold="${x.k}">Sold it</button>`:''}<button type="button" class="pbtn danger sm" data-rmit="${x.k}">Remove</button></span>`:open&&cc.pieces?`<button type="button" class="pbtn sm cy" data-askpc="${x.k}">Ask about this piece</button>`:x.href?`<a class="pbtn sm" href="${x.href}">See market</a>`:''}</div></div></div>`;
  const salePanel=mineC?`<section class="bkuse"><div class="bkuseh"><h2>How this basket is used</h2></div>
   <div class="bkvis" role="radiogroup" aria-label="How this basket is used">${Object.entries(BKV).map(([k,[l,d]])=>`<button type="button" role="radio" data-vis="${k}" aria-checked="${c.vis===k}" class="${c.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
   ${sale?(cc.done?`<p class="bkdone">Sold as a whole${c.sale.done.p?' for '+money(c.sale.done.p):''}, ${tAgo(c.sale.done.ts)}. <button type="button" class="fclear" data-relist="1">Put it back up for sale</button></p>`:`<div class="bkset2"><div class="bkaskrow"><label class="pblk"><span class="plab">Basket price</span><span class="bkaskin"><i>$</i><input type="number" inputmode="numeric" min="1" id="bkask" value="${cc.ask}"></span></label>
@@ -7426,7 +7488,8 @@ async function viewColl(id){
  <div class="clhd2"><div><span class="bkst ${sk}">${esc(sl)}</span><h1>${esc(c.name)}</h1>${c.desc?`<p class="lede">${esc(c.desc)}</p>`:''}<div class="clmeta big"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span>${mineC?`<span>${esc(o.n)} <span class="metag">You</span></span>`:`<a class="clown2" href="#u-${uslug(o.n)}">${esc(o.n)}</a>`}${SET?`<a class="bksetl" href="#set-${SET.id}">Built on a set: ${esc(SET.n)}</a>`:''}</div></div>
  <div class="clstats"><div><small>Items</small><b>${cc.live.length}</b>${cc.sold.length?`<em>${cc.sold.length} sold</em>`:''}</div><div><small>Fair value</small><b>${money(cc.fairLive||cc.fairAll)}</b></div>${open?`<div class="bkpx"><small>Basket price</small><b>${money(cc.ask)}</b>${cc.save>0?`<em>${cc.save}% under fair</em>`:''}</div>`:''}${mineC?'':`<div><small>Likes</small><button type="button" class="cllike big${liked?' on':''}" data-like="${id}" aria-pressed="${liked}">♥ ${fmt(c.likes+(liked?1:0))}</button></div>`}</div></div>
  ${open&&!mineC?`<div class="bkbuy"><div><b>${cc.pieces?'Buy it whole, or ask for a single piece':'Sold as a whole'}</b><small>${cc.pieces?`Pieces are priced at fair value. When one sells, the basket price drops by its share.`:`The seller wants to sell everything together.`} Nothing is final until you both agree.</small></div><button type="button" class="pgo b" data-offerbk="1">Make an offer on the basket</button></div>`:''}
- ${PH.length||mineC?`<div class="clgal${PH.length?'':' none'}">${PH.map((u,k)=>`<div class="clg${k===0?' cov':''}"><button type="button" class="clgimg" data-zph="${k}" aria-label="Open photo ${k+1} full screen"><img src="${u}" alt="Photo ${k+1} of ${esc(c.name)}"></button>${k===0?'<span class="clgtag">Cover</span>':''}${mineC?`<div class="clgact">${k?`<button type="button" data-phcov="${k}">Make cover</button>`:''}<button type="button" data-phrm="${k}" aria-label="Remove photo ${k+1}">×</button></div>`:''}</div>`).join('')}${mineC&&PH.length<5?`<label class="clg add"><input type="file" accept="image/*" multiple id="clphin"><span aria-hidden="true">+</span><small>${PH.length?'Add photos':'Add photos of your basket'}</small><small class="clgh">Up to 5. The first one is the cover.</small></label>`:''}</div>`:''}
+ ${bkStageHTML(bkSlides(c,PH,cc.live),c.name)}
+ ${mineC?`<div class="bkphm"><span class="bkphml">Basket photos <small>${PH.length} of ${BKMAXPH}. The first one is the cover. Item photos join the slideshow too.</small></span><div class="bkphs">${PH.map((u,k)=>`<div class="bkph"><img src="${u}" alt="Basket photo ${k+1}"><span class="bkphact">${k?`<button type="button" data-phcov="${k}" aria-label="Make photo ${k+1} the cover">Set cover</button>`:'<i>Cover</i>'}<button type="button" data-phrm="${k}" aria-label="Remove photo ${k+1}">×</button></span></div>`).join('')}${PH.length<BKMAXPH?`<label class="bkph add"><input type="file" accept="image/*" multiple id="clphin"><span aria-hidden="true">+</span><small>Add photos</small></label>`:''}</div></div>`:''}
  ${salePanel}
  ${mineC?`<div class="clown"><button type="button" class="pbtn a" data-additem="1">＋ Add an item</button><button type="button" class="pbtn" data-rename="1">Rename</button><button type="button" class="pbtn danger" data-delcoll="1">Delete basket</button></div>`:''}
  ${setH}
@@ -7438,7 +7501,7 @@ async function viewColl(id){
  const re=()=>{const y=scrollY;return viewColl(id).then(()=>scrollTo(0,y))};
  bindBoard(c,re);bindSetChecklist(SET,SM,mineC,re);
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{st.collLikes.has(id)?st.collLikes.delete(id):st.collLikes.add(id);saveColls();re()});
- app.querySelectorAll('[data-zph]').forEach(b=>b.onclick=()=>openZoom(PH.map((u,k)=>({bg:'#1a1916',html:`<img class="ppuph" src="${u}" alt="">`,cap:`${c.name}, photo ${k+1} of ${PH.length}`})),+b.dataset.zph));
+ bindStage(app.querySelector('.bkstage'),bkSlides(c,PH,cc.live));bindIcars(cc.its);
  const who={n:c.owner,ini:o.ini,ac:o.ac,st:4};
  const ob=app.querySelector('[data-offerbk]');if(ob)ob.onclick=()=>openBkOffer(c,cc,who);
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);location.hash='messages-'+th.id});
@@ -7451,15 +7514,65 @@ async function viewColl(id){
   const sa=app.querySelector('[data-soldall]');if(sa)sa.onclick=()=>openBkSoldAll(mineC,cc,re);
   const rl=app.querySelector('[data-relist]');if(rl)rl.onclick=()=>{delete mineC.sale.done;mineC.items.forEach(x=>{if(x.sold&&x.sold.whole)delete x.sold});saveColls();re()};
   app.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.sold,re));
+  app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
   app.querySelector('[data-rename]').onclick=()=>{const n=prompt('Basket name',mineC.name);if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
   app.querySelector('[data-delcoll]').onclick=()=>{if(confirm(`Delete "${mineC.name}"? The items stay in the catalog.`)){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');location.hash='baskets'}};
   app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=()=>{mineC.items.splice(+b.dataset.rmit,1);saveColls();toast('Removed from the basket');re()});
-  const fi=$('#clphin');if(fi)fi.onchange=async()=>{mineC.photos=mineC.photos||[];for(const fl of [...fi.files].slice(0,5-mineC.photos.length))mineC.photos.push(await shrinkImage(fl,1000));saveColls();toast('Photos added');re()};
+  const fi=$('#clphin');if(fi)fi.onchange=async()=>{mineC.photos=mineC.photos||[];for(const fl of [...fi.files].slice(0,BKMAXPH-mineC.photos.length))mineC.photos.push(await shrinkImage(fl,1000));saveColls();toast('Photos added');re()};
   app.querySelectorAll('[data-phrm]').forEach(b=>b.onclick=()=>{mineC.photos.splice(+b.dataset.phrm,1);saveColls();re()});
   app.querySelectorAll('[data-phcov]').forEach(b=>b.onclick=()=>{const k=+b.dataset.phcov;mineC.photos.unshift(mineC.photos.splice(k,1)[0]);saveColls();toast('Cover updated');re()});
  }
 }
+
+
+/* photo slots used by the add sheet and the item photos sheet */
+const phSlots=(P,max,key)=>P.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}">${k===0?'<i class="pmain">Main</i>':`<button type="button" class="pphmain" data-${key}main="${k}">Main</button>`}<button type="button" data-${key}rm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')+(P.length<max?`<label class="pph add"><input type="file" accept="image/*" multiple data-${key}in="1"><span aria-hidden="true">+</span><small>${P.length?'Add more':'Add photos'}</small></label>`:'');
+function bindPhSlots(g,P,max,key,redraw){if(!g)return;
+ g.querySelectorAll(`[data-${key}in]`).forEach(i=>i.onchange=async()=>{for(const fl of [...i.files].slice(0,max-P.length))P.push(await shrinkImage(fl,900));redraw()});
+ g.querySelectorAll(`[data-${key}rm]`).forEach(b=>b.onclick=()=>{P.splice(+b.getAttribute(`data-${key}rm`),1);redraw()});
+ g.querySelectorAll(`[data-${key}main]`).forEach(b=>b.onclick=()=>{const k=+b.getAttribute(`data-${key}main`);P.unshift(P.splice(k,1)[0]);redraw()})}
+function openItemPhotos(bk,k,title,done){const it=bk.items[k];const P=itPhotos(it).slice();const box=$('#intm');
+ const draw=()=>{box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="ip-h"><div class="sheethd"><h2 id="ip-h">Photos of your ${esc(title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="small" style="margin:0 0 10px">Up to ${ITMAXPH}. The main one leads the slideshow on this item and can show in the basket's photos.</p>
+  <div class="pphotos p6" id="ipph">${phSlots(P,ITMAXPH,'ipf')}</div>
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="ipgo">Save photos</button></div></div>`;
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  bindPhSlots($('#ipph'),P,ITMAXPH,'ipf',draw);
+  $('#ipgo').onclick=()=>{it.photos=P.slice(0,ITMAXPH);delete it.photo;saveColls();box.hidden=true;toast('Photos saved');done&&done()}};
+ box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
+/* basket slideshow: basket photos first, then members' item photos, then catalog photos; drawings fill in so there is always a spread */
+function bkSlides(c,PH,its){const seen=new Set(),S=[];const add=o=>{if(o.src){if(seen.has(o.src))return;seen.add(o.src)}S.push(o)};
+ PH.forEach((u,k)=>add({src:u,cap:c.name,tag:k===0?'Cover':''}));
+ its.forEach(x=>(x.phs||[]).forEach(u=>add({src:u,cap:x.t,href:x.href})));
+ its.forEach(x=>{if(x.ph&&!x.phs)add({src:x.ph,cap:x.t,href:x.href})});
+ if(S.length<5)its.filter(x=>!x.phs&&!x.ph).slice(0,5-S.length).forEach(x=>add({art:x.art,cap:x.t,href:x.href}));
+ return S}
+const ICHEV=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?'M15 5 L8 12 L15 19':'M9 5 L16 12 L9 19'}"/></svg>`;
+function bkStageHTML(S,name){if(!S.length)return '';const N=S.length;
+ return `<section class="bkstage${N===1?' one':''}" tabindex="0" aria-roledescription="carousel" aria-label="Photos of ${esc(name)}. Use the arrow keys to move."><div class="bkst-track">${S.map((x,k)=>`<figure class="bkst-sl${x.src?'':' art'}" data-k="${k}" data-p="${k===0?0:9}" aria-roledescription="slide" aria-label="${k+1} of ${N}: ${esc(x.cap)}">${x.src?`<img src="${x.src}" alt="${esc(x.cap)}" draggable="false"${k>2?' loading="lazy"':''}>`:`<div class="bkst-art">${x.art}</div>`}<figcaption>${x.tag?`<i>${x.tag}</i>`:''}<span>${esc(x.cap)}</span></figcaption></figure>`).join('')}</div>
+ ${N>1?`<button type="button" class="bkst-nav prev" aria-label="Previous photo">${ICHEV(-1)}</button><button type="button" class="bkst-nav next" aria-label="Next photo">${ICHEV(1)}</button><div class="bkst-dots" role="tablist" aria-label="Photos">${S.map((x,k)=>`<button type="button" role="tab" data-dot="${k}" aria-label="Photo ${k+1}"></button>`).join('')}</div>`:''}</section>`}
+function bindStage(el,S){if(!el)return;const N=S.length;let i=0,t=null;const sl=[...el.querySelectorAll('.bkst-sl')],dots=[...el.querySelectorAll('[data-dot]')];
+ const pos=()=>{sl.forEach((f,k)=>{let d=k-i;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(N===2&&d!==0)d=1;d=Math.max(-3,Math.min(3,d));f.dataset.p=d;f.setAttribute('aria-hidden',d!==0)});dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)})};
+ const go=k=>{i=(k+N)%N;pos()};
+ const open=()=>{const x=S[i];if(!x.src){if(x.href)location.hash=x.href.slice(1);return}const P=S.filter(y=>y.src);openZoom(P.map(y=>({bg:'#0b111c',html:`<img class="ppuph" src="${y.src}" alt="">`,cap:y.cap})),P.indexOf(x))};
+ if(N>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>{if(!el.isConnected){clearInterval(t);return}if(document.hidden||el.matches(':hover')||el.contains(document.activeElement)||document.querySelector('.zbox'))return;go(i+1)},5500);
+ el.querySelectorAll('.bkst-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();go(i+(b.classList.contains('next')?1:-1))});
+ dots.forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.dot)});
+ el.onkeydown=e=>{if(e.key==='ArrowRight'){go(i+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(i-1);e.preventDefault()}else if(e.key==='Enter'&&e.target===el){open();e.preventDefault()}};
+ let x0=null,y0=0;
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;y0=e.clientY});
+ el.addEventListener('pointercancel',()=>{x0=null});
+ el.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){if(N>1)go(i+(dx<0?1:-1));return}const f=e.target.closest('.bkst-sl');if(!f)return;const k=+f.dataset.k;if(k===i)open();else go(k)});
+ pos()}
+/* a member's own photos of one item: a small slideshow inside the item card */
+function icarHTML(x){const P=x.phs,N=P.length;return `<div class="clart icar" data-icar="${x.k}" aria-roledescription="carousel" aria-label="Photos of ${esc(x.t)}">${P.map((u,j)=>`<img class="${j===0?'on':''}" src="${u}" alt="Photo ${j+1} of ${N} of ${esc(x.t)}" draggable="false" loading="lazy">`).join('')}${N>1?`<button type="button" class="icar-nav prev" aria-label="Previous photo">${ICHEV(-1)}</button><button type="button" class="icar-nav next" aria-label="Next photo">${ICHEV(1)}</button><span class="icar-dots" aria-hidden="true">${P.map((u,j)=>`<i class="${j===0?'on':''}"></i>`).join('')}</span>`:''}<span class="icar-n">${N>1?`1 / ${N}`:'Member photo'}</span></div>`}
+function bindIcars(its){app.querySelectorAll('[data-icar]').forEach(el=>{const x=its.find(y=>y.k===+el.dataset.icar);if(!x)return;const P=x.phs,N=P.length;let i=0;const im=[...el.querySelectorAll('img')],dt=[...el.querySelectorAll('.icar-dots i')],n=el.querySelector('.icar-n');
+ const go=k=>{i=(k+N)%N;im.forEach((m,j)=>m.classList.toggle('on',j===i));dt.forEach((d,j)=>d.classList.toggle('on',j===i));if(n&&N>1)n.textContent=`${i+1} / ${N}`};
+ el.querySelectorAll('.icar-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();go(i+(b.classList.contains('next')?1:-1))});
+ let x0=null,y0=0;el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;y0=e.clientY});el.addEventListener('pointercancel',()=>{x0=null});
+ el.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){go(i+(dx<0?1:-1));return}if(e.target.tagName==='IMG')openZoom(P.map((u,j)=>({bg:'#0b111c',html:`<img class="ppuph" src="${u}" alt="">`,cap:`${x.t}, photo ${j+1} of ${N}`})),i)})})}
+
 /* a piece sold: record it and drop the basket price by that piece's share of the fair value that was left */
 function openBkSold(bk,cc,k,done){const x=cc.its.find(y=>y.k===k);if(!x)return;const box=$('#intm');let where='here';
  const a0=cc.ask,left=cc.fairLive-(x.fair||0),a1=left>0?roundP(a0*left/cc.fairLive):0;
@@ -7520,23 +7633,25 @@ function openNewColl(done,preset,opts){
  go.onclick=()=>{const c={id:'m'+Date.now().toString(36),name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'?{pieces:true}:{},created:Date.now(),items:[],photos:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast('Basket created');done&&done(c.id)};
 }
 function openAddColl(it){
- const box=$('#intm');const f={sel:it.coll||(st.colls[0]||{}).id||'new',name:'',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show'};
+ const box=$('#intm');const f={sel:it.coll||(st.colls[0]||{}).id||'new',name:'',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
  const draw=()=>{const has=st.colls.filter(c=>c.items.some(x=>x.ref===it.ref)).map(c=>c.id);
   box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="ac-h"><div class="sheethd"><h2 id="ac-h">Add to a basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
   <div class="pblk"><p class="plab">Basket</p><div class="clpick" role="radiogroup" aria-label="Basket">${st.colls.map(c=>{const v=bkVis(c);return `<button type="button" role="radio" data-sel="${c.id}" aria-checked="${f.sel===c.id}" class="${f.sel===c.id?'on':''}"><b>${esc(c.name)}</b><small>${(n=>`${n} item${n===1?'':'s'}`)(c.items.filter(x=>!x.sold).length)}, ${BKV[v][0].toLowerCase()}${has.includes(c.id)?', already has this':''}</small></button>`}).join('')}<button type="button" role="radio" data-sel="new" aria-checked="${f.sel==='new'}" class="${f.sel==='new'?'on':''}"><b>＋ New basket</b><small>Start a new one</small></button></div>
   ${f.sel==='new'?`<input type="text" class="pin" id="acn" maxlength="60" placeholder="Name it, like: ${esc(it.kind==='Pinball'?'Garage machines':'Super Nintendo and games')}" value="${esc(f.name)}" style="margin-top:8px"><div class="bkvis sm" role="radiogroup" aria-label="How it is used" style="margin-top:8px">${Object.entries(BKV).map(([k,[l]])=>`<button type="button" role="radio" data-av="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b></button>`).join('')}</div>`:''}</div>
   ${it.conds?`<div class="pblk"><p class="plab">Condition of yours</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  <div class="pblk"><p class="plab">Photos of yours (optional)</p><div class="pphotos p6" id="acph">${phSlots(f.photos,ITMAXPH,'acf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>
   <label class="pblk"><span class="plab">Note (optional)</span><input type="text" class="pin" id="acnote" maxlength="120" placeholder="Like: Bought at a garage sale in 1999" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="acgo">Add to basket</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{keepF();f.sel=b.dataset.sel;draw();const n=$('#acn');if(n)n.focus()});
   box.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{keepF();f.vis=b.dataset.av;draw()});
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keepF();f.cond=+b.dataset.cd;draw()});
+  bindPhSlots($('#acph'),f.photos,ITMAXPH,'acf',()=>{keepF();draw()});
   $('#acgo').onclick=()=>{keepF();let c;
    if(f.sel==='new'){if(!f.name.trim()){const n=$('#acn');n.focus();n.classList.add('bad');return}c={id:'m'+Date.now().toString(36),name:f.name.trim(),desc:'',vis:f.vis,sale:f.vis==='sale'?{pieces:true}:{},created:Date.now(),items:[],photos:[]};st.colls.unshift(c)}else c=st.colls.find(x=>x.id===f.sel);
    if(c.items.some(x=>x.ref===it.ref&&!x.sold)&&!confirm(`${c.name} already has this. Add another one?`))return;
-   c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photo:f.photo||'',added:Date.now()});saveColls();box.hidden=true;toast(`Added to ${c.name}`);it.after&&it.after()};
+   c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:f.photos.slice(0,ITMAXPH),added:Date.now()});saveColls();box.hidden=true;toast(`Added to ${c.name}`);it.after&&it.after()};
  };
  const keepF=()=>{const n=$('#acn');if(n)f.name=n.value;const t=$('#acnote');if(t)f.note=t.value};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
