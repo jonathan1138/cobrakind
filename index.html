@@ -3695,6 +3695,14 @@ html body #band .aggempty{margin-top:14px}
  html body #app .w.hero.hubhd>.herologo{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible;min-height:0}
  html body #app .w.hero.hubhd>.herologo svg{height:min(230px,104%)!important;filter:drop-shadow(0 12px 30px rgba(245,184,46,.16))!important}
 }
+
+/* main page mark v3: centred between the middle of the board and its right edge (75% across the content) */
+@media(min-width:761px){
+ html body #app .w.hero.hubhd:has(>.herologo){grid-template-columns:minmax(0,1fr)!important;position:relative}
+ html body #app .w.hero.hubhd>.herologo{position:absolute!important;top:var(--hpt,18px);bottom:0;left:50%;right:24px;grid-column:auto;grid-row:auto;pointer-events:none;z-index:0}
+ html body #app .w.hero.hubhd>div:not(.herologo){position:relative;z-index:1}
+ html body #app .w.hero.hubhd:has(>.herologo)>div>.lede{max-width:min(60ch,calc(75% - 120px))}
+}
 </style>
 </head>
 <body>
