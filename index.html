@@ -3703,6 +3703,12 @@ html body #band .aggempty{margin-top:14px}
  html body #app .w.hero.hubhd>div:not(.herologo){position:relative;z-index:1}
  html body #app .w.hero.hubhd:has(>.herologo)>div>.lede{max-width:min(60ch,calc(75% - 120px))}
 }
+
+/* Aggre-gator mark: green, a little bigger */
+html body .aggbtn .gator{width:34px!important;height:17px!important;color:var(--like,#4ADE80)!important}
+html body .hubbtns .aggbtn svg.gator{color:var(--like,#4ADE80)!important}
+/* desktop: right-hand list header lines up with its cards (16px in from the centre line) */
+@media(min-width:761px){html body #band .split .half.b>h3{padding-left:16px!important}}
 </style>
 </head>
 <body>
@@ -4969,7 +4975,7 @@ async function viewAggregator(){
  <div class="aggchips">${chips.map(([k,l])=>`<span class="fchip static">${esc(l)}</span>`).join('')}${chips.length?'':'<span class="small aggph">Aggre-gator combines all markets and shows them here</span>'}</div>
  <button type="button" class="gear${chips.length?' has':''}" id="aggf" aria-label="Filter: choose markets and categories">${FIL}</button></div>
  ${sel.size?(()=>{const L=[...sel].map(k=>k.startsWith('m:')?[`#m-${k.slice(2)}`,(TABS.find(t=>t[0]===k.slice(2))||[0,''])[1]]:[`#${LIVE[k]||'cat-'+k}`,I.names[k]]).filter(x=>x[1]);
-  return `<div class="fbar aggtip"><span class="aggdesc">Aggre-gator lets you build your own market view. Combine your favorites!</span><span class="fopens">${single?`<a class="fopen" href="${L[0][0]}">Open the ${esc(L[0][1])} market</a>`:`<span class="fol">Open</span>${L.map(x=>`<a class="fopen" href="${x[0]}">${esc(x[1])}</a>`).join('<i aria-hidden="true">·</i>')}`}</span></div>`})():''}</div>
+  return `<div class="fbar aggtip"><span class="fopens">${single?`<a class="fopen" href="${L[0][0]}">Open the ${esc(L[0][1])} market</a>`:`<span class="fol">Open</span>${L.map(x=>`<a class="fopen" href="${x[0]}">${esc(x[1])}</a>`).join('<i aria-hidden="true">·</i>')}`}</span></div>`})():''}</div>
  
  <div id="band"></div>
  ${tabs.length?`<div class="w">

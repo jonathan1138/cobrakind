@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796437577-24e7`
+  - Latest version: `1796437821-58c1`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -265,3 +265,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Aggre-gator (Dec 4):** the Aggregator is now "Aggre-gator" everywhere people see it, with an original filled alligator icon (`.gator`, cyan) in place of the arrow icon. The saved pick now starts empty (`loadAgg` default `[]`), so a first visit shows the grey hint "Aggre-gator combines all markets and shows them here" in the bar. Under the bar, a tip row (`.fbar.aggtip`) has a grey description on the left and "Open ..." links on the right (one link per picked market or category; a single pick keeps "Open the X market"). It sits centred between the bar and the board (12px each side). `fitAggTip()` drops the description when the row won't fit on one line, then the whole row (the board moves back to its usual 26px gap). The filter sheet is titled "Combine / filter Markets" and its button reads "Filter my Markets".
 - **Main page mark v2 (Dec 4):** JD dropped the glass panel and the cyan: `.herologo` has no background, outline or blur, the chevrons are navy ink like the face, and the mark fills the hero height (`height:min(230px,104%)`) with a soft yellow glow.
 - **Main page mark v3 (Dec 4):** the mark is centred between the middle of the board and its right edge (75% across the content): `.herologo` is absolute in the hero, `left:50%; right:24px`, and the hero is one column again. The intro line is capped at `min(60ch, 75% - 120px)` so it never runs under the mark on narrower windows.
+- **Aggre-gator v2 (Dec 4):** the grey description in the tip row is gone (JD: "drop it"); the row is now just the Open links on the right. The alligator is green (`--like`) and a little bigger (34 x 17). On desktop the right-hand list header ("For sale near you" / "Offered near you") has 16px left padding so it lines up with its cards; phones unchanged.
