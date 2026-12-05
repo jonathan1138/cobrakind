@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796483800-88ec`
+  - Latest version: `1796484123-fa9b`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -292,3 +292,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - **MC Reviews tab:** halves "Most positive" / "Most negative", rows show "N positive" / "N negative" with "R reviews, P% positive". Sorts: Most positive / Most negative (by count, then share), Most reviews, Most agreed (taps), Most debated (closest counts), My interests, Rising / Falling, Owners' favorites.
   - **Rules:** you can't ▲ your own review (it shows its count, greyed, "your review"). One review per person per item: trying again opens the one you wrote ("You already reviewed this. ... you can change yours here, including switching it to negative"), saves as an update ("Your review is updated").
   - **Wording:** buttons "Positive review / Say what is good" and "Negative review / Say what is not"; sheet "Write a review" with a Positive / Negative switch and "Post positive review / Post negative review"; celebration stamp "POSITIVE" / "NEGATIVE"; blotter tags Positive / Negative; privacy setting text.
+- **Recommend / Don't recommend (Dec 5):** JD picked Recommend / Don't recommend over Positive / Negative. Columns, info bar ("Reviews: 18 / 16 recommend, 2 don't", "Recommend", "Don't recommend", Verdict), the mode switch ("16 recommend · 2 don't"), buttons ("Recommend / Say what is good", "Don't recommend / Say what is not"), the review sheet switch and button ("Post: I recommend it"), the MC Reviews tab ("Most recommended" / "Most not recommended", rows "25 recommend" / "10 don't", "27 reviews, 93% recommend"), blotter tags and the celebration stamp ("RECOMMEND" / "DON'T RECOMMEND", "You recommend X, and your review is on the Reviews board.") all use it. The Verdict words stay Very / Mostly / Leans positive ... negative.
+- **Add Stock Photo (Dec 5):** the item page chip reads "Add Stock Photo"; its sheet is titled "Add a Stock Photo for this Market" and says "Thank you for helping out! This market doesn't have a photo yet, so yours could be the first. Every stock photo is reviewed before it shows. Once it's approved, it becomes the picture for <item> across Cobra Kind." Sending toasts "Thank you. Your stock photo is in review".
