@@ -3811,6 +3811,16 @@ html body .hubbtns .aggbtn .gator{width:30px!important;height:15px!important}
 html body .hubbtns .aggbtn.on{border-color:rgba(255,255,255,.14)!important}
 /* with the phone dock back, the L2 board stops above it */
 @media(max-width:760px){html body.hasdock .w:not(.rt) .book .lvls.two .lvcol{max-height:max(330px,calc(100svh - 360px))}}
+
+/* Combine / filter Markets sheet footer: one centred navy ink button, Clear all as a quiet link at the left */
+html body .sheet.wide .sheetft.afft{position:sticky;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-content:normal;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom))!important;margin-top:14px;background:linear-gradient(180deg,rgba(14,21,36,0),var(--pg) 28%)!important}
+html body .sheet.wide .sheetft.afft .fclear{grid-column:1;justify-self:start;margin:0!important;padding:8px 4px;font:500 14px Inter,sans-serif;color:var(--smoke)}
+html body .sheet.wide .sheetft.afft .fclear:hover{color:var(--bone)}
+html body .sheet.wide .sheetft.afft .afgo{grid-column:2;min-width:200px;height:42px;padding:0 22px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:var(--pg,#0E1524);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 22px -10px rgba(0,0,0,.8)}
+html body .sheet.wide .sheetft.afft .afgo:hover{background:#162035}
+@media(max-width:760px){html body .sheet.wide .sheetft.afft .afgo{min-width:0;width:min(240px,58vw)}}
+html body .sheet.wide .sheetft.afft .fclear{white-space:nowrap}
+@media(max-width:760px){html body .sheet.wide .sheetft.afft .afgo{width:min(220px,54vw)}}
 </style>
 </head>
 <body>
@@ -5038,7 +5048,7 @@ async function viewHub(tab){
  </div>`;
  const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb&&(on.offsetLeft+on.offsetWidth>tb.clientWidth))tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.clientWidth)/2;
 }
-function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec"><h3>${esc(d.n)}</h3><div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
+function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec">${doms.length>1?`<h3>${esc(d.n)}</h3>`:''}<div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
  <div class="cats">${g.c.map(c=>`<button type="button" class="cat${sel.has(c.s)?' sel':''}${LIVE[c.s]?' on':''}" data-cat="${c.s}" aria-pressed="${sel.has(c.s)}"${sel.has(c.s)?` aria-label="Remove ${esc(c.n)}"`:''}>${esc(c.n)}${sel.has(c.s)?'<span class="cx" aria-hidden="true">×</span>':''}</button>`).join('')}</div></div>`}).join('')}</div></section>`).join('')}
 async function tabRated(t){
  const fromRows=(list,seed)=>list.map((o,k)=>{const R=rng('ar'+seed+k);const like=Math.round(52+R()*45);return ratedRow(seed+k,'#cat-'+o[3],o[1],o[2],{like,n:20+Math.floor(R()*880)},[o[3]])});
@@ -5127,7 +5137,7 @@ async function openAggFilter(tab){
   <nav class="stabs" aria-label="Markets">${TABS.map(t=>{const c=cnt(t[0]);return `<button type="button" data-st="${t[0]}" class="${t[0]===cur?'on':''}" aria-pressed="${t[0]===cur}">${esc(t[1])}${c?`<i>${c}</i>`:''}</button>`}).join('')}</nav>
   <div class="mrow"><h3>${esc(T[1])}</h3><button type="button" class="wholem${whole?' on':''}" data-whole="1" aria-pressed="${whole}">${whole?`All ${esc(T[1])} included <span aria-hidden="true">×</span>`:`Include all ${esc(T[1])}`}</button></div>
   ${aggPanels(view,I.doms[cur])}
-  <div class="sheetft">${sel.size?'<button type="button" class="fclear" data-clear="1" style="margin-right:auto">Clear all</button>':''}<button type="button" class="btn a" data-close="1">${sel.size?'Filter my Markets':'Close'}</button></div></div>`;
+  <div class="sheetft afft">${sel.size?'<button type="button" class="fclear" data-clear="1">Clear all</button>':''}<button type="button" class="afgo" data-close="1">${sel.size?'Filter my Markets':'Close'}</button></div></div>`;
   box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{cur=b.dataset.st;draw();box.querySelector('.sheet').scrollTop=0});
   box.querySelector('[data-whole]').onclick=()=>{if(sel.has('m:'+cur))sel.delete('m:'+cur);else{I.cats[cur].forEach(c=>sel.delete(c));sel.add('m:'+cur)}saveAgg();keepScroll()};
   box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{aggToggle(I,cur,[b.dataset.cat]);keepScroll()});
