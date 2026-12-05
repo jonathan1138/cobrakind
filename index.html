@@ -3491,6 +3491,23 @@ html body .srstar.on svg path{stroke:var(--cobra)}
 
 /* market home boards: the middle line runs from the rule under the tabs to the bottom, drawn above the glass column headers */
 html body #band .bframe .split::after{z-index:5!important}
+
+/* market home boards: docked want / sell buttons inside the board */
+html body .dealdocked{display:none!important}
+html body #band .hasdock>.bdock{position:absolute;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8px 0 10px;border-radius:0 0 inherit inherit;border-bottom-left-radius:inherit;border-bottom-right-radius:inherit;isolation:isolate}
+html body #band .hasdock>.bdock::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border-radius:inherit;border-top:1px solid rgba(255,255,255,.1);pointer-events:none}
+html body #band .bdock>div{display:flex;justify-content:center}
+html body #band .bdock button{width:70%;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(255,255,255,.16)!important;background:rgba(17,34,51,.3)!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;font:600 14px Inter,sans-serif;padding:0 8px}
+html body #band .bdock button b{font-weight:600;font-size:14px}
+html body #band .bdock button.a{color:var(--cobra)}html body #band .bdock button.b{color:var(--kind)}
+html body #band .bdock button.a b{color:var(--cobra)}html body #band .bdock button.b b{color:var(--kind)}
+html body #band .bdock.rt button.a,html body #band .bdock.rt button.a b{color:var(--like)}html body #band .bdock.rt button.b,html body #band .bdock.rt button.b b{color:var(--dislike)}
+html body #band .bdock button:hover{background:rgba(255,255,255,.08)!important}
+html body #band .hasdock .half .list,html body #band .hasdock .hlist{padding-bottom:calc(var(--dk,54px) + 8px)!important;-webkit-mask-image:none!important;mask-image:none!important}
+html body #band .hasdock .split .half .list{margin-bottom:-12px!important}
+html body #band .hasdock .hlist>.more.inlist{display:flex;margin:4px auto 0;width:auto;align-self:center}
+html body #band .hasdock>.bdock{left:1px;right:1px;bottom:1px}
+html body #band .hasdock .split::after{bottom:calc(var(--dk,54px) - 2px)!important}
 </style>
 </head>
 <body>
@@ -6729,6 +6746,18 @@ function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=
 new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
 addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
 
+
+/* market home boards: Post a want / Place a sell (or Post a like / dislike) sit locked at the bottom of the bordered board on glass.
+   The real buttons stay where the page drew them (hidden); the docked copies click them. */
+function dockDeal(){const band=document.getElementById('band');if(!band)return;const f=band.querySelector(':scope .bframe, :scope .hotb');
+ let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');
+ if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock')}return}
+ const key=src.innerHTML;let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
+ d=document.createElement('div');d.className='bdock'+(src.classList.contains('rt')?' rt':'');d.dataset.k=key;
+ src.querySelectorAll('button').forEach(b=>{const w=document.createElement('div');const c=document.createElement('button');c.type='button';c.className=b.className;c.innerHTML=b.innerHTML;c.addEventListener('click',e=>{e.preventDefault();b.click()});w.appendChild(c);d.appendChild(w)});
+ f.appendChild(d);f.classList.add('hasdock');{const mo=f.querySelector(':scope>.more'),hl=f.querySelector(':scope>.hlist');if(mo&&hl){hl.appendChild(mo);mo.classList.add('inlist')}}const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');
+ f.style.setProperty('--dk',Math.round(d.offsetHeight)+'px')}
+new MutationObserver(()=>requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})).observe(app,{childList:true,subtree:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.rates=loadPosts('ck-rates');updMe();updFav();updAdmin();updMsg();
