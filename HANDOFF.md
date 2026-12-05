@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796484972-868f`
+  - Latest version: `1796485388-9d73`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -296,3 +296,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Add Stock Photo (Dec 5):** the item page chip reads "Add Stock Photo"; its sheet is titled "Add a Stock Photo for this Market" and says "Thank you for helping out! This market doesn't have a photo yet, so yours could be the first. Every stock photo is reviewed before it shows. Once it's approved, it becomes the picture for <item> across Cobra Kind." Sending toasts "Thank you. Your stock photo is in review".
 - **Good Stuff / Ugh (Dec 5):** the two sides of a review are **Good Stuff** and **Ugh** (item columns, buttons "Good Stuff · Like something? Say so" and "Ugh · Something bug you? Say so", MC corner buttons, review sheet switch with "I recommend it" / "I don't recommend it" under each, "Post Good Stuff" / "Post Ugh", blotter tags, stamp "GOOD STUFF" / "UGH"). The info bar and mode switch keep the analytic words: Reviews, Recommend, Don't recommend, Verdict (Very / Mostly / Leans positive ...). The MC Reviews tab reads **Most Positives / Most Negatives**, rows "25 positive" / "10 negative" with "27 reviews, 93% positive" on one line (ellipsis, never wraps).
 - **Reviews info bar alignment (Dec 5):** in Reviews mode every figure stacks label, value and note, centred, so the four columns line up at any width; the bar is 64px on desktop in both modes (no jump switching modes). On phones the notes stay hidden, labels are 11px and the verdict is one 12px line.
+
+- **Gentler wording in people markets; review counts in the price font.** `negWord(cat)` returns "Not Great" for categories in jobs, services, community and real-estate (`PPL_TABS`) and "Ugh" everywhere else. It resolves the tab from the category, then the hash (`m-<tab>`, `cat-<slug>`), and in the AggreGator says "Not Great" only when every selected market is a people market. It is used in the item column header, deal buttons and dock, the MC and AggreGator deal bars, the rate sheet (tag, side tab, prior note, post button) and the review stamp ("NOT GREAT"). `openRate` now awaits `aggIndex()` so the category lookup is warm. The sample blotter posts are all collectibles, so they keep "Ugh". The MC Reviews rows now render the count as `<span class="px rvn"><b>25</b><small>positive</small></span>`: the number uses the listing price face (Space Grotesk 17px) and the word sits inline in small Inter, so the row heights stay the same.
