@@ -6130,7 +6130,7 @@ function viewMessages(sel){
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
  const box=$('#msgs');box.scrollTop=box.scrollHeight;
- const send=t=>{if(!t.trim())return;const mineL=th.msgs.filter(m=>m.from==='me');const lastMine=mineL[mineL.length-1];if(lastMine&&(lastMine.text||'').trim().toLowerCase()===t.trim().toLowerCase()){toast('You just sent that');return}if(mineL.filter(m=>nowTs()-m.ts<30000).length>=3){toast('Slow down a little. Give them a moment to reply');return}sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});viewMessages(th.id)};
+ const send=t=>{if(!t.trim())return;const mineL=th.msgs.filter(m=>m.from==='me');const lastMine=mineL[mineL.length-1];if(lastMine&&(lastMine.text||'').trim().toLowerCase()===t.trim().toLowerCase()){toast('You just sent that');return}if(mineL.filter(m=>nowTs()-m.ts<30000).length>=5){toast('Slow down a little. Give them a moment to reply');return}sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});viewMessages(th.id)};
  $('#compose').onsubmit=e=>{e.preventDefault();send($('#cmsg').value)};
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));

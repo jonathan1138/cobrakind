@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796442223-1f3e`
+  - Latest version: `1796442404-b5ca`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -278,3 +278,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Review sheet colours (Dec 4):** the Like it / Dislike it switch, the main button, the picked reason chips and the text box focus ring use green (`--like`) for likes and pink (`--dislike`) for dislikes wherever the sheet is opened from (before, a market home could paint them marigold / cyan through `--a` / `--b`).
 - **Uniform selected chips (Dec 4):** selected `.pchips` / `.agdec` pills (decade filters on All games pages, and condition, delivery and duration in the post sheet) use the uniform selected style (white 10% fill, 1px 50% outline, white text) instead of the heavy white ring. The review sheet keeps its green / pink picked reasons.
 - **Messages chat room (Dec 4):** inside a conversation (`#messages-<id>`) the page is the room: the crumb reads "Messages / <name>" and its back button always goes to the inbox (`#messages`); the "Messages / N conversations" heading is replaced by `.roomhd`: market › post (label and price, linked) on a small line, the item name as the title (linked to the item), then avatar, name, stars and "N mi away", with "See the deal" on the right when there is one. The old header inside the chat pane (`.thhd`) is hidden there. New threads keep the post's distance (`about.d`); older ones get a seeded distance. On phones the message list is capped (`100svh - 360px`) so the compose bar sits above the tab bar like a chat app. Offer messages with no text no longer draw an empty bubble (`.msg.notext`).
+- **Message rate (Dec 4):** the "Slow down a little" nudge now kicks in only after 5 of your messages in 30 seconds (was 3). The "You just sent that" check for an identical repeat stays.
