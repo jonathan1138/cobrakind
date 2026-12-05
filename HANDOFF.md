@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796497216-d058`
+  - Latest version: `1796497505-12c3`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -317,3 +317,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Basket photos: a slideshow for the basket and a carousel for each item.**
   - *Basket level (optional).* Up to 8 photos (`BKMAXPH`, was 5); the first one is the cover. The old grid (`.clgal`) is gone from the basket page. In its place is a stage (`bkStageHTML` / `bindStage`) that fans the photos like prints on a table: the front photo is straight and full size, its neighbours sit behind it turned ±5° and dimmed, and the next ones further back. It moves on by itself every 5.5 s, pausing on hover, on focus, when the tab is hidden or while the photo viewer is open, and never with reduced motion. Arrows, dots, the arrow keys and swiping all move it. Clicking the front photo opens the viewer; clicking a side photo brings it to the front. Slides come from `bkSlides`: basket photos, then members' item photos, then catalog photos (pinball `PHOTOS`, exposed as `ph` by `collInfo`), with duplicates dropped. Item drawings fill in up to 5 so a basket always has a spread. On phone the stage is 320 px, full width, with one neighbour peeking on each side and no arrows. The owner manages photos in a strip under the stage (`.bkphm`: Set cover, ×, Add photos).
   - *Item level (optional).* Each item in a basket can hold up to 6 photos (`ITMAXPH`; `items[k].photos`, and an old single `photo` still reads through `itPhotos`). The item card shows them as a small carousel (`icarHTML` / `bindIcars`: fade, arrows on hover, dots, a 2 / 3 count, swipe, click to open the viewer). The owner adds photos when adding to a basket (`openAddColl` photo slots) or later with the item's Photos button (`openItemPhotos`). Shared slot helpers are `phSlots` and `bindPhSlots`. If a basket has no photos of its own, its card on the Baskets page uses the first item photo as the cover.
+
+- **Slideshow dots** are plain round dots now; the current one is white, not a wider pill (JD's request).
