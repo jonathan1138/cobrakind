@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796505277-545b`
+  - Latest version: `1796505478-1654`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -375,3 +375,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Home example market redone:** the hero card is now a real catalog item (the SNES classic with the fullest sample book among a few candidates, so the board is always full; today A Link to the Past) using the same `market()` sample data its own page shows, and it links there. Wants and offers meet in the middle with depth bars that grow from the centre, the best row on each side outlined, member initials, a spread pill, a last-deal sparkline (marigold to cyan, fair value dashed) and a gradient glass border. Home classes are now `hm*` (the old `wl*` names clashed with the watchlist's `.wlr`).
 
 - **Home wording:** step 2 now reads "Best want against best offer. When they meet, ready to make a deal."
+
+- **Home: community up front.** Hero lede now names the community side (jobs, local services, leagues, swap meets, rides, free stuff). The Jobs tile became **Community** (links to #m-community); the old Community markets tile is now **Start a market** (links to #new-market).
