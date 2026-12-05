@@ -3763,6 +3763,30 @@ html body .l2p .l2pi>.carob{zoom:.63}
 html body .l2p .l2pi>.fkob{zoom:1.12}
 @media(max-width:760px){html body .w:not(.rt) .lvcol .lvl>.l.l2p .px{justify-self:start!important;text-align:left!important}}
 html body .l2p .l2ph{padding:0!important;margin-left:0;margin-right:0}
+
+/* ===== L2 header: navy ink, want / sell buttons in the outer corners, labels clustered round the spread (L2HB) ===== */
+html body .w .book.gbk>.bkh.hb::before{background:var(--pg,#0E1524)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .w .book>.bkh.hb{background:var(--pg,#0E1524)}
+html body .w .book>.bkh.hb .bkb{height:34px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:var(--pg,#0E1524);font:600 14px/1 Inter,sans-serif;letter-spacing:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+html body .w .book>.bkh.hb .bkb:hover{background:#162035}
+html body .w .book>.bkh.hb .bkb.a{grid-area:ba;color:var(--a,var(--cobra))}
+html body .w .book>.bkh.hb .bkb.b{grid-area:bb;color:var(--b,var(--kind))}
+html body .w .book>.bkh.hb .ka{grid-area:ka}html body .w .book>.bkh.hb .kb{grid-area:kb}html body .w .book>.bkh.hb .spine{grid-area:sp}
+@media(min-width:761px){
+ html body .w .book>.bkh.hb{display:grid!important;grid-template-columns:minmax(124px,auto) minmax(0,1fr) auto minmax(0,1fr) minmax(124px,auto)!important;grid-template-areas:"ba ka sp kb bb"!important;align-items:center!important;column-gap:18px;padding-top:12px!important;padding-bottom:12px!important}
+ html body .w .book>.bkh.hb .bkb.a{justify-self:start}html body .w .book>.bkh.hb .bkb.b{justify-self:end}
+ html body .w .book>.bkh.hb .ka{text-align:right!important;justify-self:end}
+ html body .w .book>.bkh.hb .kb{text-align:left!important;justify-self:start}
+ html body .w .book>.bkh.hb .spine{display:block!important;text-align:center;min-width:110px}
+}
+@media(max-width:760px){
+ html body .w .book>.bkh.hb{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"ba bb" "ka kb"!important;column-gap:6px!important;row-gap:8px!important;align-items:baseline!important;padding-top:8px!important}
+ html body .w .book>.bkh.hb .bkb{width:100%;height:34px;font-size:13px;padding:0 8px}
+ html body .w .book>.bkh.hb .spine{display:none!important}
+ html body .w .book>.bkh.hb .kb{justify-content:flex-end}
+}
+html body .w .book.gbk>.bkh.hb::before{inset:1px 1px 0 1px!important}
+html body .w .book>.bkh.hb{background:transparent!important}
 </style>
 </head>
 <body>
@@ -4213,6 +4237,8 @@ async function viewPlatform(key){
 
 
 /* ---------- shared item page (games and pinball) ---------- */
+/* L2HB: the want / sell buttons sit in the order book header instead of under the board and in the phone dock. Set false to go back. */
+const L2HB=true;
 function itemPage(o){
  const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
@@ -4265,18 +4291,18 @@ const la=[],lb=[];
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
- <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh"><div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
+ <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Like it':'I want this'}</button>`:''}<div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
  <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread==null?'–':spread<=0?'Match':money(spread)}</b></div>
- <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div></div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
+ <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?'Dislike it':'I have it'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
- <div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
- <button class="b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>
+${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
+ <button class="b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>`}
  ${rt?'':`<details class="sec rdeals"><summary><h2>Recent deals nearby</h2><span class="small">${M.prints.length+doneDealsFor(location.hash).length} in the last month, ${money(Math.min(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))} to ${money(Math.max(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))}</span></summary><div class="prints">${doneDealsFor(location.hash).map(d=>`<div class="mine"><b>${money(d.price)}</b><p>Your deal with ${esc(d.with.n)}, ${tAgo(d.ts)}</p></div>`).join('')}${M.prints.map(x=>`<div><b>${money(x.p)}</b><p>${esc(o.condLabel)}, ${x.w}, ${x.d} mi</p></div>`).join('')}</div></details>`}
  ${(()=>{const ref=hrefRef(location.hash);const O=itemOwners(ref);const mineIn=st.colls.filter(c=>c.items.some(x=>x.ref===ref));if(!O.length&&!mineIn.length)return '';
   return `<details class="sec rdeals cown" open><summary><h2>Collectors who own this</h2><span class="small">${O.length+(mineIn.length?1:0)} on Cobra Kind</span></summary><div class="cownl">${mineIn.length?`<a class="cowc me" href="#coll-${mineIn[0].id}"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>You</b><small>In ${esc(mineIn[0].name)}</small></span></a>`:''}${O.map(x=>{const oo=collOwner(x.n),f=st.follows.includes(x.n);return `<a class="cowc" href="${x.coll?'#coll-'+x.coll.id:'#u-'+uslug(x.n)}"><span class="av" style="--ac:${oo.ac}" aria-hidden="true">${esc(oo.ini)}</span><span><b>${esc(x.n)}${f?' <i class="cowf">Following</i>':''}</b><small>${x.coll?'In '+esc(x.coll.name):'Owns one'}</small></span></a>`}).join('')}</div><p class="small cownote">Owners may be open to offers even when nothing is listed. Message them from their profile.</p></details>`})()}
  ${o.after||''}
  <p class="note">${o.note}</p></div>
- <div class="dock"><button class="btn a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>`;
+${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>`}`;
  const keep=()=>{const y=scrollY;return Promise.resolve(o.rerender()).then(()=>scrollTo(0,y))};
  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;keep()});
  app.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{const k=id+b.dataset.ag;st.agreed.has(k)?st.agreed.delete(k):st.agreed.add(k);keep()});
