@@ -3787,6 +3787,23 @@ html body .w .book>.bkh.hb .ka{grid-area:ka}html body .w .book>.bkh.hb .kb{grid-
 }
 html body .w .book.gbk>.bkh.hb::before{inset:1px 1px 0 1px!important}
 html body .w .book>.bkh.hb{background:transparent!important}
+
+/* L2 header on phones: one row, button + label in each column, no sort hint */
+@media(max-width:760px){
+ html body .w .book>.bkh.hb{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto!important;grid-template-areas:"ba ka kb bb"!important;align-items:center!important;column-gap:8px!important;row-gap:0!important;padding-top:8px!important;padding-bottom:8px!important}
+ html body .w .book>.bkh.hb .bkb{width:auto;padding:0 10px;font-size:12.5px}
+ html body .w .book>.bkh.hb .ka,html body .w .book>.bkh.hb .kb{font-size:15px!important;white-space:nowrap}
+ html body .w .book>.bkh.hb .ka{justify-self:start}html body .w .book>.bkh.hb .kb{justify-self:end}
+ html body .w .book>.bkh.hb small{display:none!important}
+}
+/* L2 board: fills the screen like the MC, and the last card fades out instead of a hard cut */
+html body .w .book .lvls.two .lvcol{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);padding-bottom:18px}
+@media(min-width:761px){html body .w:not(.rt) .book .lvls.two .lvcol{max-height:max(440px,calc(100vh - 250px))}}
+@media(max-width:760px){html body .w:not(.rt) .book .lvls.two .lvcol{max-height:max(330px,calc(100svh - 300px))}}
+html body .w .book .lvmore{margin:6px 0 2px!important}
+/* chips: the quiet selected style everywhere (white 10% fill, 50% outline, white text) */
+html body .fchip:not(.static){background:rgba(255,255,255,.10)!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)!important;font-weight:500!important}
+html body .fchip:not(.static):hover{background:rgba(255,255,255,.16)!important}
 </style>
 </head>
 <body>
@@ -4293,7 +4310,7 @@ const la=[],lb=[];
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Like it':'I want this'}</button>`:''}<div class="ka">${rt?'Likes':'Wants'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Highest first'}</small></div>
  <div class="spine"><small>${rt?'Split':'Spread'}</small><b>${rt?Rr.like+' / '+(100-Rr.like):spread==null?'–':spread<=0?'Match':money(spread)}</b></div>
- <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?'Dislike it':'I have it'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
+ <div class="r kb">${rt?'Dislikes':'Offers'}<small>${rt?'Most agreed first<span class="hint">. Tap ▲ to agree</span>':'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?'Dislike it':'Post an Offer'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Likes':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Dislikes':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} likes, ${Rt.length} dislikes`:`${L.length} wants, ${Rt.length} offers`}. Scroll the board for more</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Like it':'I want this'}</b><span>${rt?'Add what you love':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?'Dislike it':'I have it'}</b><span>${rt?'Add what bugs you':'Place a sell'}</span></button></div>`}
