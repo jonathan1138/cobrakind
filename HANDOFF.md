@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796441450-ed18`
+  - Latest version: `1796441609-6ee7`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -275,3 +275,4 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **L2 header reverted; hub buttons smaller (Dec 4):** JD reverted the L2 header experiment: `L2HB=false`, so the header is the glass one again (with Highest / Lowest first) and the "I want this / I have it" buttons are back under the board and in the phone dock (the `.hb` CSS stays but is inert). The L2 photo cards, the screen-filling lists and the bottom fade stay; on phones with the dock the lists stop 60px higher (`100svh - 360px`) so the last card clears it. The AggreGator / Start a market buttons are a little smaller (50% of their half, 34px tall, 13.5px text, gator 30 x 15), and the AggreGator button keeps the usual .14 border when it is the current page.
 - **Combine / filter Markets footer (Dec 4):** the sheet footer (`.sheetft.afft`) is a three-column grid: "Clear all" as a quiet grey link on the left, and the main button (`.afgo`, "Filter my Markets" or "Close") centred, navy ink with a .22 outline and white text, 42px tall, 200px+ wide (about 54% of the width on phones). The footer has 16px plus the safe-area inset below it. `aggPanels` no longer repeats the market name as a heading when a market has a single section (the "Collectibles / Collectibles" double heading here and on My markets).
 - **Sheet footer bars (Dec 4):** the post sheet, the review sheet and the Combine / filter Markets sheet all end in their own solid navy-ink bar (sticky at the bottom, edge to edge, thin top line, 14px plus safe-area below). Two buttons sit centred side by side, both 42px tall: a quiet outlined secondary ("Cancel" / "Clear all", 96 to 150px) and the main button (navy ink, .22 outline, up to 340px; side colour on post and review, cyan "Filter my Markets" on the filter sheet).
+- **Review sheet colours (Dec 4):** the Like it / Dislike it switch, the main button, the picked reason chips and the text box focus ring use green (`--like`) for likes and pink (`--dislike`) for dislikes wherever the sheet is opened from (before, a market home could paint them marigold / cyan through `--a` / `--b`).
