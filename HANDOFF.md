@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796504190-fcdd`
+  - Latest version: `1796504577-e285`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -369,3 +369,5 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - Item pages: "Wanted in baskets" (bid for the lot and this piece's bid, marigold) above "In baskets for sale". Want baskets are not counted as owning an item ("Collectors who own this").
   - Archive: a want basket goes inactive when bought whole or every piece is found.
   - Sample want baskets: w1 Every Zelda (Dana K.), w2 Castlevania (Luis G., whole only), w3 garage pinball wish list (Noah P., shared).
+
+- **Home page (`#welcome`, `viewWelcome`)** — a Home tab sits left of Markets in the desktop toolbar (prepended to `#dtabs`; the phone bottom bar is unchanged, and the logo now goes to Home on both). The page shows what Cobra Kind does: hero "Every market, both sides." (gradient marigold to cyan) with an example two-sided market card (labelled Example); real catalog counts (markets from `markets.json`, games and systems from `platforms.json`, pinball from `pinball_meta.json`, 1,557 car models, 23,186 Funko items); "From want to deal" in four steps joined by marigold-to-cyan arrows; both basket flows (`bkFlow`, have and want, shown stacked on phones too); eight feature cards linking into the app; three trust points; closing CTA. The default landing page is still Markets (`#home`).
