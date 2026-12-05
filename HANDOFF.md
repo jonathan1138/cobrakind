@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796430886-215a`
+  - Latest version: `1796431866-1de8`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -246,3 +246,11 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Market intros (Dec 4):** desktop keeps the full original intro line under each market's big title. On phones only the opening count shows (the rest sits in `.ldx` spans hidden under 761px), e.g. "6,322 machines from 695 makers.", "48,150 games on 64 consoles and handhelds.", "2,549 in the catalog." (JD wanted fewer words and more room on phone).
 - **Combine / filter categories sheet (Dec 4):** chips and the Include all button use the one quiet selected look (white 10% fill, 50% white outline, white text, small ×) instead of marigold fills with black text; live markets keep a cyan dot. The header row no longer clashes with the market-list `.mrow` grid (the title was being cut to "Collect" behind a wide yellow bar). "Selected" labels are grey.
 - **Blotter rows (Dec 4):** My wants / My haves rows (`.mypost`) are dark outlined cards like the boards (transparent fill, white 14% outline) instead of the old warm brown gradient; titles regular weight.
+- **Market component, "MC" (Dec 4):** JD's name for the market home board (Markets / Listings / Reviews tabs with the two columns).
+- **Desktop market homes (Dec 4, 761px and wider; phones unchanged):**
+  - Hero art sits at the top right beside the browse bar and is capped at 300px wide, so the hero is about as tall as its text and the MC moves up (pinball MC top went from ~676px to ~444px).
+  - The MC is taller: lists up to 640px, so the board is 706px (was 538px) and shows about five rows a side.
+  - Listing rows (`bandRow`) carry the item's own picture on the left (`rowThumb()`: the catalog art thunk `x.th` set in `pinRows` / `gameRows` / `fkRows` / `fxRows`, drawn at 200px and zoomed to .38 into a 76 x 84 tile; rows without art get a tinted initials tile), then four lines: title, maker / year and distance, "Wanted by" or "Posted by" with avatar, name and stars (`rowBy()`, the same seeded person the listing page shows), and "Posted 3d ago · Can deliver / Pickup only". Price top right, Listing button bottom right.
+  - Reviews rows get a 52px picture (`ratedRow` now takes the art thunk); Markets rows get a 46px picture after the rank (copied through the group builder).
+  - The docked want / sell strip is solid (board colour, no blur) and the buttons are filled abyss `#112233` with a light outline, so they read as part of the MC.
+  - Phones hide `.rth`, `.rby`, `.r4` and keep the earlier layout and glass dock.
