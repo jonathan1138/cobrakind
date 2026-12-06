@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796508595-32b2`
+  - Latest version: `1796521427-f78f`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -401,3 +401,11 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Where**: item pages (desktop: Map button under the spread; phone: a map icon in the glass icon row) and job role pages (Map button by the distance tabs). `openMap(ctx)` opens a sheet: list on the left (All / Wants / Offers, distance tabs, sorted by distance, tap to fly to it) and the map on the right; on phone the map is on top. Your home area is a white dot with your search radius as a dashed ring. Remote jobs are counted, not drawn.
 - **Profile**: new "Home area" select (the 62 cities) next to the ZIP; the search radius setting draws the ring. (ZIP to location needs a ZIP centroid dataset we could not fetch here.)
 - **Next**: map card on each listing, Map on the market home boards, meetup spots in the deal steps, "Wanted near you" heat map, real street tiles for production (MapLibre + a hosted tile service).
+
+## Maps: Milwaukee default (1796521427-f78f)
+- Home is Milwaukee, WI 53202 by default. `PROF_DEF` zip 53202 / home "Milwaukee, WI"; `loadProf` moves an old saved 75201 default over.
+- Regions live in `GEOREG` (mke, dfw). `homeReg()` picks one from the ", WI"/", TX" suffix or the ZIP prefix; `homeName()`, `loadGeo()`, `geoHomes()`, `homeCity()`.
+- Geo data moved to `data/geo/<key>.json` (old `data/dfw.json` removed). Rebuild with `python3 tools/maps/build_region.py <srcdir> <key>` — larger boxes, ferry routes dropped, lakes and urban areas clipped to the box.
+- `mapPlace(home,d,seed,D)` turns the bearing until the spot is on land (`onLand`, `inRing`) and inside the box. Map can't zoom out past the data edge (`fitIn`), and opens framed on posts within the radius.
+- Sample shop names, job places and community posts are Milwaukee-local.
+- Known limits: no street-level detail; a ZIP maps to the region's centre city, not its own point.
