@@ -1015,6 +1015,7 @@ body.ckanim .dock,body.ckanim header,body.ckanim .tabbar,body.ckanim .ckunder>.u
 body.ckanim .ckshade,body.ckanim .ckscrim{transition:opacity .26s}
 .ckunder{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--pg);pointer-events:none}
 .ckunder>.ulapp{position:absolute;left:0;right:0}
+html body .ckunder>#app.ulapp{position:absolute!important;left:0!important;right:0;z-index:auto!important;box-shadow:none!important;min-height:0!important}
 .ckshade{position:absolute;inset:0;background:#04070D;opacity:.55;z-index:3}
 .ckdrawer{position:fixed;left:0;top:0;bottom:0;z-index:1;width:var(--dw,80vw);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#131C30,#0A101D);padding:calc(16px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)) 14px;scrollbar-width:none}
 .ckdrawer::-webkit-scrollbar{display:none}
@@ -7803,9 +7804,9 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
 })();
 
 /* ---------- edge pull ----------
-   From the left edge, the page follows your finger. With a back button it slides off to the right over
-   the page before (past halfway it goes back, short of it snaps home). On a top page (no back button)
-   it slides right to show the menu underneath and docks at 80%, the strip left showing greyed. */
+   From the left edge, the page follows your finger. On Home and the all-markets page it slides right to show
+   the menu underneath and docks at 80%, the strip left showing greyed. Anywhere else it slides off to the right
+   over the page before (past halfway it goes back, short of it snaps home). What lies underneath stays still. */
 const DW=()=>Math.min(Math.round(innerWidth*.8),420);
 let drawerOn=false;
 const ckEase=(fn)=>{document.body.classList.add('ckanim');let done=false;const end=()=>{if(done)return;done=true;document.body.classList.remove('ckanim');fn&&fn()};setTimeout(end,300)};
@@ -7843,7 +7844,7 @@ function drawerHTML(){
  ${row('#me',/^me$|^me-profile$/,'<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>','Profile and settings','')}
  </div>`}
 async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML='<p class="dkcap">My markets</p>'+F.slice(0,6).map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}catch(e){}}
-function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);d.style.transform=`translateX(${(p/W-1)*28}%)`;sc.style.opacity=Math.max(0,Math.min(1,p/W))}
+function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
 function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}document.body.classList.add('ckdraw')}
 function openDrawer(){prepDrawer();drawerPos(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{ckEase(()=>{});drawerPos(DW());dockDrawer(true)}))}
 function dockDrawer(on){const [d,sc]=drawerEls();drawerOn=on;sc.classList.toggle('on',on);const b=document.getElementById('hamb');if(b)b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const f=d.querySelector('a');if(f&&document.activeElement===b)f.focus({preventScroll:true})},280)}
@@ -7856,13 +7857,13 @@ function updHamb(){const b=document.getElementById('hamb');if(!b)return;const i=
 function underlay(){const U=document.createElement('div');U.className='ckunder';U.setAttribute('aria-hidden','true');const sn=SNAP.get(prevHash());
  if(sn){const n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
  const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);return U}
-function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);const n=U.querySelector('.ulapp');if(n)n.style.transform=`translateX(${(f-1)*30}%)`;U.querySelector('.ckshade').style.opacity=.55*(1-f)}
+function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);U.querySelector('.ckshade').style.opacity=.55*(1-f)}
 (()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[];const EDGE=30;
  const blocked=()=>{const m=document.getElementById('intm');if(m&&!m.hidden)return true;if(document.querySelector('.shov,.dsbg,.celebg,.zbox'))return true;const q=document.getElementById('q');return q&&document.activeElement===q};
  const vel=()=>{if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1];return (b.x-a.x)/Math.max(1,b.t-a.t)};
  addEventListener('touchstart',e=>{mode=null;lock=false;if(e.touches.length!==1||document.body.classList.contains('ckanim'))return;const t=e.touches[0];
   if(drawerOn){if(t.clientX<DW()-10)return;mode='close'}
-  else{if(t.clientX>EDGE||blocked())return;mode=app.querySelector('.crumb .back')?'back':innerWidth<=760?'menu':null;if(!mode)return}
+  else{if(t.clientX>EDGE||blocked())return;const top=/^(welcome|home)$/.test((location.hash||'#home').slice(1));mode=!top?'back':innerWidth<=760?'menu':null;if(!mode)return}
   sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}]},{passive:true});
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;return}lock=true;
@@ -7873,9 +7874,9 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}},{passive:true});
  const finish=()=>{if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
   if(m==='back'){const W=innerWidth,u=U;U=null;
-   if(p>W/2||(v>.6&&p>70)){ckEase(()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});underPos(u,W)}
+   if(p>W/2){ckEase(()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});underPos(u,W)}
    else{ckEase(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()});underPos(u,0)}}
-  else if(m==='menu'){const W=DW();if(p>W/2||(v>.5&&p>40)){ckEase(()=>{});drawerPos(W);dockDrawer(true)}else closeDrawer()}
+  else if(m==='menu'){const W=DW();if(p>W/2){ckEase(()=>{});drawerPos(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W/2||v<-.5)closeDrawer();else{ckEase(()=>{});drawerPos(W)}}};
  addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
 })();

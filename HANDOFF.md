@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796598046-997e`
+  - Latest version: `1796598409-fcfd`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -416,3 +416,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - `goBack()` sets `backY` from the snapshot so `route()` returns to the old scroll position; this applies to the back button too.
 - Menu: `.ckdrawer` sits under the page; header, `#app`, tab bar and dock slide to `DW()` = min(80vw, 420px) and dock there. `.ckscrim` greys the 20% strip; tap it, Escape, or swipe left to close. Contents from `drawerHTML()`: profile, a marigold "needs you" callout when `actionCount()`, Yours (with My markets), Explore, Account; current row uses the standard selected style.
 - `#hamb` sits left of the logo on phones; `updHamb()` (called from `updMsg`) shows a count, marigold when a deal needs you, cyan for unread.
+
+### Edge pull fixes (1796598409-fcfd)
+- Menu mode only on `#welcome` and `#home`; every other page pulls back (goBack always has a target via `parent()`).
+- What lies underneath stays still: no parallax on the underlay or the drawer. The cloned page carries `id="app"`, so `html body .ckunder>#app.ulapp` pins it at `left:0` (it was picking up the moving `left:var(--pull)`).
+- Finishing needs a release past halfway; the quick-flick shortcut is gone.
