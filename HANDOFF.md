@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796599371-97fe`
+  - Latest version: `1796599682-92bd`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -434,3 +434,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ### Menu: My markets collapsible; links go straight there (1796599371-97fe)
 - "My markets" is a collapsed row with a count and chevron (`[data-dkmine]`, state in `dkMineOpen`), listing all pinned markets plus "Edit my markets".
 - A menu link sets `navFromDrawer`; `route()` then leaves the menu docked while it renders the new page, and `ck:routed` slides that new page in over the menu (1.5 s fallback). A link to the current page just closes the menu.
+
+### Slower settle (1796599682-92bd)
+- Release animations are .7s (were .45s); `ckEase` waits 730 ms. Applies to back, menu open/close and the menu-link slide-in.
