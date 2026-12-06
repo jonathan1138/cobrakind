@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796521427-f78f`
+  - Latest version: `1796598046-997e`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -409,3 +409,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - `mapPlace(home,d,seed,D)` turns the bearing until the spot is on land (`onLand`, `inRing`) and inside the box. Map can't zoom out past the data edge (`fitIn`), and opens framed on posts within the radius.
 - Sample shop names, job places and community posts are Milwaukee-local.
 - Known limits: no street-level detail; a ZIP maps to the region's centre city, not its own point.
+
+## Edge pull and menu drawer (1796598046-997e)
+- Replaces the old `.swipeback` arrow. A left-edge touch (30px) picks a mode: `back` when the page has `.crumb .back`, else `menu` (phone ≤760 only). Drawer open: a drag that starts on the greyed strip closes it.
+- Back: `#app` (relative `left:var(--pull)`) and `.dock` (transform) slide right; header and tab bar stay. Under it, `.ckunder` shows the copy of the page before from `SNAP` (`snapPut` in `route()` when the hash changes; last 6 kept). Past halfway, or a quick flick, finishes: `goBack()`, then cleanup on the `ck:routed` event (`route()` now fires it). Short of halfway it snaps home.
+- `goBack()` sets `backY` from the snapshot so `route()` returns to the old scroll position; this applies to the back button too.
+- Menu: `.ckdrawer` sits under the page; header, `#app`, tab bar and dock slide to `DW()` = min(80vw, 420px) and dock there. `.ckscrim` greys the 20% strip; tap it, Escape, or swipe left to close. Contents from `drawerHTML()`: profile, a marigold "needs you" callout when `actionCount()`, Yours (with My markets), Explore, Account; current row uses the standard selected style.
+- `#hamb` sits left of the logo on phones; `updHamb()` (called from `updMsg`) shows a count, marigold when a deal needs you, cyan for unread.

@@ -1001,6 +1001,41 @@ details.rdeals .prints{margin-top:16px}
 .swipeback{position:fixed;left:0;top:50%;z-index:60;width:44px;height:44px;margin-top:-22px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--cobra) 85%,#000);color:#0B0A08;box-shadow:0 6px 20px rgba(0,0,0,.5);transform:translateX(-60px);opacity:0;pointer-events:none;transition:opacity .1s}
 .swipeback.go{background:var(--cobra)}
 @media(prefers-reduced-motion:reduce){.swipeback{transition:none}}
+/* ---------- edge pull: back slides the page off over the one before; on a top page it opens the menu ---------- */
+.hamb{display:none;position:relative;width:34px;height:34px;margin:0 2px 0 -6px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--bone);place-items:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.hamb:active{background:rgba(255,255,255,.08)}.hamb:focus-visible{outline:2px solid var(--cobra);outline-offset:2px}
+.hamb .hbadge{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--kind);color:#062028;font:700 10px/16px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--pg)}
+.hamb .hbadge.act{background:var(--cobra);color:#1A1204}
+@media(max-width:760px){.hamb{display:grid}}
+body.ckback #app,body.ckdraw #app{position:relative;z-index:2;left:var(--pull,0px);background:var(--pg);min-height:100vh;box-shadow:-16px 0 32px rgba(0,0,0,.5)}
+body.ckback .dock,body.ckdraw .dock,body.ckdraw header,body.ckdraw .tabbar{transform:translateX(var(--pull,0px))}
+body.ckdraw header{background:var(--pg)!important}
+body.ckanim #app{transition:left .26s cubic-bezier(.2,.8,.2,1)}
+body.ckanim .dock,body.ckanim header,body.ckanim .tabbar,body.ckanim .ckunder>.ulapp,body.ckanim .ckdrawer{transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+body.ckanim .ckshade,body.ckanim .ckscrim{transition:opacity .26s}
+.ckunder{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--pg);pointer-events:none}
+.ckunder>.ulapp{position:absolute;left:0;right:0}
+.ckshade{position:absolute;inset:0;background:#04070D;opacity:.55;z-index:3}
+.ckdrawer{position:fixed;left:0;top:0;bottom:0;z-index:1;width:var(--dw,80vw);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#131C30,#0A101D);padding:calc(16px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)) 14px;scrollbar-width:none}
+.ckdrawer::-webkit-scrollbar{display:none}
+.ckscrim{position:fixed;top:0;bottom:0;right:0;left:var(--pull,0px);z-index:60;background:rgba(5,8,15,.55);opacity:0;pointer-events:none;touch-action:none}
+.ckscrim.on{pointer-events:auto}
+.dkh{display:flex;align-items:center;gap:12px;padding:6px 6px 4px;color:var(--bone);text-decoration:none}
+.dkh .pav{width:48px;height:48px;font-size:17px}
+.dkh b{display:block;font-size:18px;line-height:1.25}.dkh small{display:block;color:var(--smoke);font-size:13.5px;line-height:1.35}
+.dkh .chev{margin-left:auto;color:var(--smoke)}
+.dkact{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:11px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--cobra) 55%,transparent);background:color-mix(in srgb,var(--cobra) 10%,transparent);color:var(--bone);text-decoration:none;font-size:14.5px;line-height:1.35}
+.dkact svg{color:var(--cobra);flex:none}.dkact small{display:block;color:var(--mist);font-size:12.5px}
+.dkgrp{margin-top:18px}.dkgrp>p{margin:0 10px 4px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.ckdrawer .dki{display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;padding:10px 10px;border-radius:12px;border:1px solid transparent;color:var(--bone);text-decoration:none;font-size:15.5px;line-height:1.3}
+.ckdrawer .dki svg{flex:none;color:var(--mist)}
+.ckdrawer .dki.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+.ckdrawer .dki:active{background:rgba(255,255,255,.06)}
+.ckdrawer .dki .mb.k{background:var(--kind);color:#062028}
+.ckdrawer .dki .mb.a{background:var(--cobra);color:#1A1204}
+.dkmine .dkcap{margin:4px 10px 0 43px;font-size:12px;color:rgba(255,255,255,.42)}
+.dkmine .dki{padding:8px 10px 8px 40px;font-size:14.5px;color:var(--mist)}
+@media(prefers-reduced-motion:reduce){body.ckanim #app,body.ckanim .dock,body.ckanim header,body.ckanim .tabbar,body.ckanim .ckunder>.ulapp,body.ckanim .ckdrawer,body.ckanim .ckshade,body.ckanim .ckscrim{transition-duration:.01s}}
 /* lock scroll: no sideways drift, no floating inner scroll bars */
 html,body{touch-action:pan-y pinch-zoom;position:relative;width:100%}
 .ptabs,.mtabs,.stabs,.brnav,nav.pnav,.aggchips,.ghead .gp,.pchips,.agdec,.qrs,.cdl,.favm{touch-action:pan-x pan-y}
@@ -4572,6 +4607,7 @@ html body .gpb.asdd .chipdds.dsk .chipddb b{flex:none}
 </head>
 <body>
 <header><div class="w hd">
+<button type="button" class="hamb" id="hamb" aria-label="Menu" aria-expanded="false" aria-controls="ckdrawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20 M4 12 H20 M4 17 H20"/></svg><i class="hbadge" hidden></i></button>
 <a class="logo" href="#welcome" aria-label="Cobra Kind home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 C23 2 28 8 27.5 15 C27 21 22.5 26.5 16 29 C9.5 26.5 5 21 4.5 15 C4 8 9 2 16 2 Z" fill="#F5B82E"/><path d="M16 6 C19.5 6 21.5 9 21 12.5 C20.6 15.2 18.6 17 16 17 C13.4 17 11.4 15.2 11 12.5 C10.5 9 12.5 6 16 6 Z" fill="#000"/><circle cx="13.6" cy="11.6" r="1.2" fill="#F5B82E"/><circle cx="18.4" cy="11.6" r="1.2" fill="#F5B82E"/><path d="M12 20 L16 22.5 L20 20 M13 23.5 L16 25.5 L19 23.5" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cobra</b><i>kind</i></span></a>
 <form class="srch" id="sf" role="search"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#8F8A80" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="#8F8A80" stroke-width="2.2" stroke-linecap="round"/></svg><label for="q" style="position:absolute;left:-9999px">Search every game</label><input id="q" type="search" placeholder="Search every market" autocomplete="off"></form>
 <div class="mkw"><button type="button" class="mk" id="mk" aria-haspopup="true" aria-expanded="false" aria-label="Markets and baskets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span><svg class="mkchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="memenu mkmenu" id="mkm" hidden><a href="#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span><b>Markets</b><small>Every market, wants and offers</small></span></a><a href="#watchlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span><b>Watchlist</b><small>Prices on items you follow</small></span></a><a href="#baskets"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span><b>Baskets</b><small>Keep, show or sell a group of items</small></span></a><div id="mkmine"></div></div></div>
@@ -7088,7 +7124,7 @@ const actionCount=()=>st.threads.filter(t=>needsAction(t)).length;
 const ACTXT={deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
 /* desktop header: the same six tabs as the phone's bottom bar */
 {const d=document.getElementById('dtabs'),t=document.getElementById('tabbar');if(d&&t){d.innerHTML='<a href="#welcome" data-tab="welcome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4.5 L20 11 V19.5 H14.5 V14 H9.5 V19.5 H4 Z"/></svg><span>Home</span></a>'+t.innerHTML;d.querySelectorAll('svg').forEach(v=>{v.setAttribute('width','20');v.setAttribute('height','20')})}}
-function updMsg(){const n=unread();{const a=actionCount();[$('#msgb'),$('#tabbar [data-tab=messages]'),$('#dtabs [data-tab=messages]')].forEach(el=>{if(!el)return;let b=el.querySelector('.abell');if(!b){b=document.createElement('b');b.className='abell';b.innerHTML=BELL;el.appendChild(b)}b.hidden=!a;b.title=a?`${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:'';el.classList.toggle('needs',!!a)})}const i=$('#msgb i');if(i){i.textContent=n||'';i.hidden=!n}document.querySelectorAll('#tabbar [data-tab=messages]>i,#dtabs [data-tab=messages]>i').forEach(t=>{t.textContent=n||'';t.hidden=!n});updDot()}
+function updMsg(){const n=unread();{const a=actionCount();[$('#msgb'),$('#tabbar [data-tab=messages]'),$('#dtabs [data-tab=messages]')].forEach(el=>{if(!el)return;let b=el.querySelector('.abell');if(!b){b=document.createElement('b');b.className='abell';b.innerHTML=BELL;el.appendChild(b)}b.hidden=!a;b.title=a?`${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:'';el.classList.toggle('needs',!!a)})}const i=$('#msgb i');if(i){i.textContent=n||'';i.hidden=!n}document.querySelectorAll('#tabbar [data-tab=messages]>i,#dtabs [data-tab=messages]>i').forEach(t=>{t.textContent=n||'';t.hidden=!n});updDot();try{updHamb()}catch(e){}}
 const whoMini=w=>({n:w.n,ini:w.ini,ac:w.ac,st:w.st||3});
 const nowTs=()=>Date.now();
 const tAgo=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
@@ -7750,7 +7786,11 @@ async function openFav(){location.hash='watchlist';return;
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
 function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
-const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;location.hash=prev};
+const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;location.hash=prev};
+/* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
+let backY=null;const SNAP=new Map();
+function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;SNAP.delete(h);SNAP.set(h,{n,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+const prevHash=()=>{const cur=(location.hash||'#home').slice(1);return stack.length>1?stack[stack.length-2]:parent(cur)};
 
 /* remember sideways scroll of rows across re-renders so they never jump */
 const brEnd=t=>{const g=t.closest('.brgrp');if(g)g.classList.toggle('atend',t.scrollLeft+t.clientWidth>=t.scrollWidth-4)};
@@ -7762,14 +7802,82 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
  const app0=document.getElementById('app');if(app0)new MutationObserver(()=>requestAnimationFrame(restore)).observe(app0,{childList:true,subtree:true});
 })();
 
-/* swipe from the left edge to go back */
-(()=>{const ind=document.createElement('div');ind.className='swipeback';ind.setAttribute('aria-hidden','true');ind.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"/></svg>';document.body.appendChild(ind);
- let sx=0,sy=0,on=false,dx=0;const EDGE=36,GO=90;
- const modalOpen=()=>{const m=document.getElementById('intm');return m&&!m.hidden};
- addEventListener('touchstart',e=>{if(e.touches.length!==1||modalOpen())return;const t=e.touches[0];if(t.clientX>EDGE)return;if((location.hash||'#home')==='#home')return;sx=t.clientX;sy=t.clientY;on=true;dx=0},{passive:true});
- addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0];dx=t.clientX-sx;const dy=Math.abs(t.clientY-sy);if(dy>40&&dy>dx){on=false;ind.style.opacity=0;return}if(dx>0){const p=Math.min(dx,GO*1.4);ind.style.transform=`translateX(${p-50}px)`;ind.style.opacity=Math.min(1,dx/40);ind.classList.toggle('go',dx>=GO)}},{passive:true});
- addEventListener('touchend',()=>{if(!on)return;on=false;const go=dx>=GO;ind.style.opacity=0;ind.style.transform='translateX(-60px)';ind.classList.remove('go');if(go)goBack()},{passive:true});
- addEventListener('touchcancel',()=>{on=false;ind.style.opacity=0;ind.style.transform='translateX(-60px)'},{passive:true});
+/* ---------- edge pull ----------
+   From the left edge, the page follows your finger. With a back button it slides off to the right over
+   the page before (past halfway it goes back, short of it snaps home). On a top page (no back button)
+   it slides right to show the menu underneath and docks at 80%, the strip left showing greyed. */
+const DW=()=>Math.min(Math.round(innerWidth*.8),420);
+let drawerOn=false;
+const ckEase=(fn)=>{document.body.classList.add('ckanim');let done=false;const end=()=>{if(done)return;done=true;document.body.classList.remove('ckanim');fn&&fn()};setTimeout(end,300)};
+const setPull=p=>document.body.style.setProperty('--pull',p+'px');
+function drawerEls(){let d=document.getElementById('ckdrawer'),sc=document.querySelector('.ckscrim');
+ if(!d){d=document.createElement('aside');d.id='ckdrawer';d.className='ckdrawer';d.setAttribute('aria-label','Menu');d.hidden=true;document.body.appendChild(d);
+  d.addEventListener('click',e=>{const a=e.target.closest('a');if(a)closeDrawer()})}
+ if(!sc){sc=document.createElement('div');sc.className='ckscrim';sc.setAttribute('aria-hidden','true');document.body.appendChild(sc);sc.addEventListener('click',()=>closeDrawer())}
+ return [d,sc]}
+function drawerHTML(){
+ const u=unread(),a=actionCount(),act=st.deals.filter(x=>!x.canceled&&x.step<4).length,cur=(location.hash||'#home').slice(1);
+ const ic=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
+ const on=re=>re.test(cur)?' on" aria-current="page':'';
+ const row=(href,re,icon,label,badge)=>`<a class="dki${on(re)}" href="${href}">${ic(icon)}<span>${label}</span>${badge||''}</a>`;
+ const nm=esc(st.prof.name||'JD');
+ return `<a class="dkh${/^me(-profile)?$/.test(cur)?' on':''}" href="#me"><span class="pav">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>${nm}</b><small>@${esc(st.prof.handle||'jd')} · ${esc(homeName())} area</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></a>
+ ${a?`<a class="dkact" href="#messages">${BELL.replace('width="11" height="11"','width="18" height="18"')}<span><b>${a} conversation${a>1?'s':''} need${a>1?'':'s'} you</b><small>A deal or counteroffer is waiting on your answer</small></span></a>`:''}
+ <div class="dkgrp"><p>Yours</p>
+ ${row('#messages',/^messages/,'<path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/>','Messages',u?`<i class="mb k">${u}</i>`:'')}
+ ${row('#watchlist',/^watchlist$|^me-favorites$/,'<path d="M3.5 17 L9 11.5 L13 15 L20.5 7.5 M15 7.5 H20.5 V13"/>','Watchlist',(st.watch||[]).length?`<i class="mb">${st.watch.length}</i>`:'')}
+ <div class="dkmine"></div>
+ ${row('#me-deals',/^me-deals$|^deal-/,'<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15"/>','Deals',act?`<i class="mb${a?' a':''}">${act}</i>`:'')}
+ ${row('#me-posts',/^me-posts/,'<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>','Blotter','')}
+ ${row('#me-saved',/^me-saved/,'<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>','Listings','')}
+ ${row('#baskets',/^(baskets|collections|coll-|basket-)/,'<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5"/>','Baskets',st.colls.length?`<i class="mb">${st.colls.length}</i>`:'')}
+ </div>
+ <div class="dkgrp"><p>Explore</p>
+ ${row('#welcome',/^welcome$/,'<path d="M4 11 L12 4.5 L20 11 V19.5 H14.5 V14 H9.5 V19.5 H4 Z"/>','Home','')}
+ ${row('#home',/^(home|m-items|m-[a-z-]+|cat-|c-)/,'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>','Markets','')}
+ ${row('#search',/^search/,'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/>','Search','')}
+ ${row('#jobs',/^jobs?(-|$)/,'<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5 V5 H15 V7.5"/>','Jobs and community','')}
+ ${row('#new-market',/^new-market$/,'<path d="M12 5 V19 M5 12 H19"/>','Start a market','')}
+ </div>
+ <div class="dkgrp"><p>Account</p>
+ ${row('#me',/^me$|^me-profile$/,'<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>','Profile and settings','')}
+ </div>`}
+async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML='<p class="dkcap">My markets</p>'+F.slice(0,6).map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}catch(e){}}
+function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);d.style.transform=`translateX(${(p/W-1)*28}%)`;sc.style.opacity=Math.max(0,Math.min(1,p/W))}
+function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}document.body.classList.add('ckdraw')}
+function openDrawer(){prepDrawer();drawerPos(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{ckEase(()=>{});drawerPos(DW());dockDrawer(true)}))}
+function dockDrawer(on){const [d,sc]=drawerEls();drawerOn=on;sc.classList.toggle('on',on);const b=document.getElementById('hamb');if(b)b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const f=d.querySelector('a');if(f&&document.activeElement===b)f.focus({preventScroll:true})},280)}
+function closeDrawer(now){const [d,sc]=drawerEls();if(d.hidden)return;dockDrawer(false);const fin=()=>{d.hidden=true;document.body.classList.remove('ckdraw');document.body.style.removeProperty('--pull');d.style.transform='';sc.style.opacity=0};if(now){fin();return}ckEase(fin);drawerPos(0)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOn){closeDrawer();const b=document.getElementById('hamb');if(b)b.focus()}});
+addEventListener('resize',()=>{if(innerWidth>760&&drawerOn)closeDrawer(true);else if(drawerOn){document.body.style.setProperty('--dw',DW()+'px');drawerPos(DW())}});
+{const b=document.getElementById('hamb');if(b)b.onclick=e=>{e.stopPropagation();if(drawerOn)closeDrawer();else openDrawer()}}
+function updHamb(){const b=document.getElementById('hamb');if(!b)return;const i=b.querySelector('.hbadge'),a=actionCount(),u=unread(),n=a||u;i.hidden=!n;i.textContent=n>9?'9+':n||'';i.classList.toggle('act',!!a);b.setAttribute('aria-label',a?`Menu, ${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:u?`Menu, ${u} unread message${u>1?'s':''}`:'Menu');if(drawerOn)fillDrawer()}
+/* the page before, laid under the one you are pulling */
+function underlay(){const U=document.createElement('div');U.className='ckunder';U.setAttribute('aria-hidden','true');const sn=SNAP.get(prevHash());
+ if(sn){const n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
+ const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);return U}
+function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);const n=U.querySelector('.ulapp');if(n)n.style.transform=`translateX(${(f-1)*30}%)`;U.querySelector('.ckshade').style.opacity=.55*(1-f)}
+(()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[];const EDGE=30;
+ const blocked=()=>{const m=document.getElementById('intm');if(m&&!m.hidden)return true;if(document.querySelector('.shov,.dsbg,.celebg,.zbox'))return true;const q=document.getElementById('q');return q&&document.activeElement===q};
+ const vel=()=>{if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1];return (b.x-a.x)/Math.max(1,b.t-a.t)};
+ addEventListener('touchstart',e=>{mode=null;lock=false;if(e.touches.length!==1||document.body.classList.contains('ckanim'))return;const t=e.touches[0];
+  if(drawerOn){if(t.clientX<DW()-10)return;mode='close'}
+  else{if(t.clientX>EDGE||blocked())return;mode=app.querySelector('.crumb .back')?'back':innerWidth<=760?'menu':null;if(!mode)return}
+  sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}]},{passive:true});
+ addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;return}lock=true;
+   if(mode==='back'){document.body.classList.add('ckback');U=underlay()}else if(mode==='menu')prepDrawer()}
+  pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
+  if(mode==='back'){p=Math.max(0,Math.min(innerWidth,dx));underPos(U,p)}
+  else if(mode==='menu'){p=Math.max(0,Math.min(DW(),dx));drawerPos(p)}
+  else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}},{passive:true});
+ const finish=()=>{if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
+  if(m==='back'){const W=innerWidth,u=U;U=null;
+   if(p>W/2||(v>.6&&p>70)){ckEase(()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});underPos(u,W)}
+   else{ckEase(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()});underPos(u,0)}}
+  else if(m==='menu'){const W=DW();if(p>W/2||(v>.5&&p>40)){ckEase(()=>{});drawerPos(W);dockDrawer(true)}else closeDrawer()}
+  else{const W=DW();if(p<W/2||v<-.5)closeDrawer();else{ckEase(()=>{});drawerPos(W)}}};
+ addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
 })();
 /* ---------- collections ---------- */
 function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.follows=loadJ('ck-follows',[])}
@@ -8601,6 +8709,7 @@ function smartQR(th){
  add('What is the lowest you would take?',!anyOffer&&!said(mine,/lowest|best price|take|firm/i));
  return Q}
 async function route(){try{sweepPosts()}catch(e){}
+ {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn)closeDrawer(true)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
@@ -8673,7 +8782,8 @@ async function route(){try{sweepPosts()}catch(e){}
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
  try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
- if(last!==h){const bk=jump&&app.querySelector('.book');if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}last=h;
+ if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null)scrollTo(0,backY);else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
+ dispatchEvent(new Event('ck:routed'));
 }
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){location.hash='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
 $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else location.hash='search'};
