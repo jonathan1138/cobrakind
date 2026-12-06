@@ -4608,6 +4608,10 @@ html body .gpb.asdd .chipdds.dsk .chipddb b{flex:none}
 
 /* bottom tab bar: solid, nothing shows through */
 html body .tabbar{background:var(--pg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Home hero: plain white headline; Explore the markets marigold, Explore Baskets cyan */
+html body .hmhero h1 span{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--bone)}
+.hmbtn.cy{border-color:var(--kind);color:var(--kind)}
+.hmbtn.cy:hover{background:color-mix(in srgb,var(--kind) 10%,transparent);border-color:var(--kind)}
 </style>
 </head>
 <body>
@@ -7683,7 +7687,7 @@ async function viewWelcome(){
  <section class="hmhero">
   <div class="hmht"><h1>Every market,<br><span>both sides.</span></h1>
    <p class="hmlede">See what people want and what people have, side by side. Collectibles like games, pinball, cars and Funko, and your community too: jobs, local services, leagues, swap meets, rides and free stuff. Post a want or place a sell, watch the spread close, and make the deal when you both agree.</p>
-   <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn" href="#baskets">Create a Basket</a></div></div>
+   <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn cy" href="#baskets">Explore Baskets</a></div></div>
   ${book}
  </section>
  <section class="hmstats" aria-label="What is in the catalog">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</section>
@@ -7809,8 +7813,8 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
 
 /* ---------- edge pull ----------
    From the left edge, the page follows your finger. On Home and the all-markets page it slides right to show
-   the menu underneath and docks at 80%, the strip left showing greyed. Anywhere else it slides off to the right
-   over the page before (past halfway it goes back, short of it snaps home). What lies underneath stays still. */
+   the menu underneath and docks at 80% once pulled past 30%, the strip left showing greyed. Anywhere else it slides off to the right
+   over the page before (past 30% a release goes back, short of it snaps home). What lies underneath stays still. */
 const DW=()=>Math.min(Math.round(innerWidth*.8),420);
 let drawerOn=false;
 const ckEase=(fn)=>{document.body.classList.add('ckanim');let done=false;const end=()=>{if(done)return;done=true;document.body.classList.remove('ckanim');fn&&fn()};setTimeout(end,480)};
@@ -7879,10 +7883,10 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   if(e.cancelable)e.preventDefault()},{passive:false});
  const finish=()=>{document.documentElement.classList.remove('ckhold');if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
   if(m==='back'){const W=innerWidth,u=U;U=null;
-   if(p>W/2){ckEase(()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});underPos(u,W)}
+   if(p>W*.3){ckEase(()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});underPos(u,W)}
    else{ckEase(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()});underPos(u,0)}}
-  else if(m==='menu'){const W=DW();if(p>W/2){ckEase(()=>{});drawerPos(W);dockDrawer(true)}else closeDrawer()}
-  else{const W=DW();if(p<W/2||v<-.5)closeDrawer();else{ckEase(()=>{});drawerPos(W)}}};
+  else if(m==='menu'){const W=DW();if(p>W*.3){ckEase(()=>{});drawerPos(W);dockDrawer(true)}else closeDrawer()}
+  else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else{ckEase(()=>{});drawerPos(W)}}};
  addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
 })();
 /* ---------- collections ---------- */
