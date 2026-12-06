@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796598409-fcfd`
+  - Latest version: `1796598634-2bd1`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -421,3 +421,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Menu mode only on `#welcome` and `#home`; every other page pulls back (goBack always has a target via `parent()`).
 - What lies underneath stays still: no parallax on the underlay or the drawer. The cloned page carries `id="app"`, so `html body .ckunder>#app.ulapp` pins it at `left:0` (it was picking up the moving `left:var(--pull)`).
 - Finishing needs a release past halfway; the quick-flick shortcut is gone.
+
+### Solid tab bar, vertical lock, slower settle (1796598634-2bd1)
+- Bottom tab bar is solid `var(--pg)`, no blur (last rule in the final style block).
+- Pull touchmove is non-passive: before the direction is decided, sideways-leaning moves are cancelled; once locked, every move is, and `html.ckhold` sets overflow hidden so the page cannot drift vertically.
+- Release animation .45s (was .26s), `ckEase` waits 480 ms.

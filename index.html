@@ -1010,9 +1010,9 @@ details.rdeals .prints{margin-top:16px}
 body.ckback #app,body.ckdraw #app{position:relative;z-index:2;left:var(--pull,0px);background:var(--pg);min-height:100vh;box-shadow:-16px 0 32px rgba(0,0,0,.5)}
 body.ckback .dock,body.ckdraw .dock,body.ckdraw header,body.ckdraw .tabbar{transform:translateX(var(--pull,0px))}
 body.ckdraw header{background:var(--pg)!important}
-body.ckanim #app{transition:left .26s cubic-bezier(.2,.8,.2,1)}
-body.ckanim .dock,body.ckanim header,body.ckanim .tabbar,body.ckanim .ckunder>.ulapp,body.ckanim .ckdrawer{transition:transform .26s cubic-bezier(.2,.8,.2,1)}
-body.ckanim .ckshade,body.ckanim .ckscrim{transition:opacity .26s}
+body.ckanim #app{transition:left .45s cubic-bezier(.22,.7,.25,1)}
+body.ckanim .dock,body.ckanim header,body.ckanim .tabbar,body.ckanim .ckunder>.ulapp,body.ckanim .ckdrawer{transition:transform .45s cubic-bezier(.22,.7,.25,1)}
+body.ckanim .ckshade,body.ckanim .ckscrim{transition:opacity .45s}
 .ckunder{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--pg);pointer-events:none}
 .ckunder>.ulapp{position:absolute;left:0;right:0}
 html body .ckunder>#app.ulapp{position:absolute!important;left:0!important;right:0;z-index:auto!important;box-shadow:none!important;min-height:0!important}
@@ -1021,6 +1021,7 @@ html body .ckunder>#app.ulapp{position:absolute!important;left:0!important;right
 .ckdrawer::-webkit-scrollbar{display:none}
 .ckscrim{position:fixed;top:0;bottom:0;right:0;left:var(--pull,0px);z-index:60;background:rgba(5,8,15,.55);opacity:0;pointer-events:none;touch-action:none}
 .ckscrim.on{pointer-events:auto}
+html.ckhold,html.ckhold body{overflow:hidden;overscroll-behavior:none}
 .dkh{display:flex;align-items:center;gap:12px;padding:6px 6px 4px;color:var(--bone);text-decoration:none}
 .dkh .pav{width:48px;height:48px;font-size:17px}
 .dkh b{display:block;font-size:18px;line-height:1.25}.dkh small{display:block;color:var(--smoke);font-size:13.5px;line-height:1.35}
@@ -4604,6 +4605,9 @@ html body .gpb.asdd .chipdds.dsk .menu{z-index:40}
 html body .gpb.asdd .chipdds.dsk .menu{left:0!important;right:auto!important}
 html body .gpb.asdd .chipdds.dsk .chipddb b{flex:none}
 }
+
+/* bottom tab bar: solid, nothing shows through */
+html body .tabbar{background:var(--pg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
@@ -7809,7 +7813,7 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
    over the page before (past halfway it goes back, short of it snaps home). What lies underneath stays still. */
 const DW=()=>Math.min(Math.round(innerWidth*.8),420);
 let drawerOn=false;
-const ckEase=(fn)=>{document.body.classList.add('ckanim');let done=false;const end=()=>{if(done)return;done=true;document.body.classList.remove('ckanim');fn&&fn()};setTimeout(end,300)};
+const ckEase=(fn)=>{document.body.classList.add('ckanim');let done=false;const end=()=>{if(done)return;done=true;document.body.classList.remove('ckanim');fn&&fn()};setTimeout(end,480)};
 const setPull=p=>document.body.style.setProperty('--pull',p+'px');
 function drawerEls(){let d=document.getElementById('ckdrawer'),sc=document.querySelector('.ckscrim');
  if(!d){d=document.createElement('aside');d.id='ckdrawer';d.className='ckdrawer';d.setAttribute('aria-label','Menu');d.hidden=true;document.body.appendChild(d);
@@ -7847,7 +7851,7 @@ async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();try{c
 function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
 function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}document.body.classList.add('ckdraw')}
 function openDrawer(){prepDrawer();drawerPos(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{ckEase(()=>{});drawerPos(DW());dockDrawer(true)}))}
-function dockDrawer(on){const [d,sc]=drawerEls();drawerOn=on;sc.classList.toggle('on',on);const b=document.getElementById('hamb');if(b)b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const f=d.querySelector('a');if(f&&document.activeElement===b)f.focus({preventScroll:true})},280)}
+function dockDrawer(on){const [d,sc]=drawerEls();drawerOn=on;sc.classList.toggle('on',on);const b=document.getElementById('hamb');if(b)b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const f=d.querySelector('a');if(f&&document.activeElement===b)f.focus({preventScroll:true})},470)}
 function closeDrawer(now){const [d,sc]=drawerEls();if(d.hidden)return;dockDrawer(false);const fin=()=>{d.hidden=true;document.body.classList.remove('ckdraw');document.body.style.removeProperty('--pull');d.style.transform='';sc.style.opacity=0};if(now){fin();return}ckEase(fin);drawerPos(0)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOn){closeDrawer();const b=document.getElementById('hamb');if(b)b.focus()}});
 addEventListener('resize',()=>{if(innerWidth>760&&drawerOn)closeDrawer(true);else if(drawerOn){document.body.style.setProperty('--dw',DW()+'px');drawerPos(DW())}});
@@ -7866,13 +7870,14 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else{if(t.clientX>EDGE||blocked())return;const top=/^(welcome|home)$/.test((location.hash||'#home').slice(1));mode=!top?'back':innerWidth<=760?'menu':null;if(!mode)return}
   sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}]},{passive:true});
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;return}lock=true;
+  if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8){if(e.cancelable&&Math.abs(dx)>=Math.abs(dy))e.preventDefault();return}if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;return}lock=true;document.documentElement.classList.add('ckhold');
    if(mode==='back'){document.body.classList.add('ckback');U=underlay()}else if(mode==='menu')prepDrawer()}
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
   if(mode==='back'){p=Math.max(0,Math.min(innerWidth,dx));underPos(U,p)}
   else if(mode==='menu'){p=Math.max(0,Math.min(DW(),dx));drawerPos(p)}
-  else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}},{passive:true});
- const finish=()=>{if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
+  else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}
+  if(e.cancelable)e.preventDefault()},{passive:false});
+ const finish=()=>{document.documentElement.classList.remove('ckhold');if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
   if(m==='back'){const W=innerWidth,u=U;U=null;
    if(p>W/2){ckEase(()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});underPos(u,W)}
    else{ckEase(()=>{document.body.classList.remove('ckback');document.body.style.removeProperty('--pull');u.remove()});underPos(u,0)}}
