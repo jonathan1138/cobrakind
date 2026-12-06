@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796599682-92bd`
+  - Latest version: `1796599935-df5f`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -437,3 +437,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Slower settle (1796599682-92bd)
 - Release animations are .7s (were .45s); `ckEase` waits 730 ms. Applies to back, menu open/close and the menu-link slide-in.
+
+### Slower again (1796599935-df5f)
+- Release animations 1s with an ease-in-out curve `cubic-bezier(.45,.05,.3,1)` (the old curve front-loaded the motion, so it looked like it shot off). `ckEase` waits 1030 ms.
