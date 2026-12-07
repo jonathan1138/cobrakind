@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796656995-58df
+  - Latest version: 1796657531-841b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -725,3 +725,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - UI on top is unchanged (sheet, list, filters, ring, rough-area dots, colours); `.cktiles` gets a light saturate/brightness filter.
 - Test: `tools/maps/test_live_tiles.py` (none / blocked / live with faked MapTiler tiles + geocoder via playwright routes).
 - Before launch: confirm each provider's URL format and attribution against their current docs, and restrict the key to the domain. Google Maps isn't wired: its tiles need Google's own map component or Map Tiles API sessions, so it would be a bigger swap.
+
+## 1796657531-841b — Map pill in the middle of the board
+- Item pages (This market): the L2 header's middle (`.spine.smap`) is now one `.mapcta` pill: map icon, "Map", and a count of posts (count hidden on phones). Glass fill, 1px border running marigold → cyan, soft gold/cyan side glow; hover adds the white 10% fill.
+- Phones: the spine used to be hidden; with `.smap` the header is `1fr auto 1fr` so Wants | Map | Offers sit on one row ("Highest/Lowest first" kept, nowrap). ≤370px the pill tightens.
+- Removed the old places: the map icon in the phone icon row (`.mapico`) and the small Map button under Spread on desktop. The spine's "Spread" figure is gone in market mode (it's in the stats strip right above); Reviews mode still shows Split.
+- Jobs role pages: their Map button uses the same `.mapcta` look.
+- L2 fonts untouched.
