@@ -5340,7 +5340,7 @@ html body #app .setsoon>a.pa,html body #app .cpft>.pgo{font-size:var(--t-md)!imp
    photos, the catalog drawings, the logo mark, and the board tiles (item board L2 and the market component), which keep
    exactly their dark look and contrast. */
 html[data-theme=light]{filter:invert(1) hue-rotate(180deg);background:#0E1524}
-html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.carob,.hwo,.thumb,.devart,.logo svg){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.carob,.hwo,.thumb,.devart){filter:invert(1) hue-rotate(180deg)}
 /* the switch in the menu */
 html body #mem .mtheme{display:flex;align-items:center;gap:10px;width:100%}
 html body #mem .thsw{margin-left:auto;position:relative;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none;transition:background .15s}
@@ -5348,11 +5348,8 @@ html body #mem .thsw i{position:absolute;top:3px;left:3px;width:14px;height:14px
 html body #mem .mtheme[aria-checked=true] .thsw{background:rgba(255,255,255,.45)}
 html body #mem .mtheme[aria-checked=true] .thsw i{transform:translateX(14px)}
 
-/* light mode: frosted glass can't blur through the flipped page, so glass surfaces go nearly solid, and pop-ups get a soft veil */
-html[data-theme=light] body .menu,html[data-theme=light] body .ckpick,html[data-theme=light] body .memenu,html[data-theme=light] body .favm{background:rgba(17,27,46,.97)!important}
-html[data-theme=light] body header{background-color:rgba(14,21,36,.97)!important}
-html[data-theme=light] body #band .split .half.ghd>h3::before,html[data-theme=light] body .w .book.gbk>.bkh::before,html[data-theme=light] body #band .hasdock>.bdock::before{background:rgba(14,21,36,.95)!important}
-html[data-theme=light] body .thpane,html[data-theme=light] body .gdrop .gdb,html[data-theme=light] body .fromtip{background-color:rgba(14,21,36,.97)!important}
+/* light mode: glass works the same as in dark mode (title bar frosted on scroll, glass drop-downs and board headings);
+   open pop-ups get a soft veil */
 html[data-theme=light] body .modal:not([hidden]){background:rgba(14,21,36,.28)}
 
 /* light mode: board tiles are white cards. The top price tier is a light cool grey, stepping to pure white below;
@@ -5383,8 +5380,15 @@ html[data-theme=light] :is(.px,.clitf b,.bkpc b,.bkprice b,.jobpay,.bkhp,.bkhp b
    Every drop-down (select pickers .ckpick, board / filter / chip menus .menu, the avatar and Markets menus .memenu,
    the watchlist menu .favm) is see-through glass: navy at about half strength over a light blur, so what's behind
    shows through as soft shapes, with a fine light edge and a soft shadow. (Light mode keeps its near-solid version.) */
-html:not([data-theme=light]) body :is(.ckpick,.menu,.memenu,.favm){background:rgba(17,27,46,.5)!important;-webkit-backdrop-filter:blur(10px) saturate(150%)!important;backdrop-filter:blur(10px) saturate(150%)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 18px 44px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)!important}
-html:not([data-theme=light]) body :is(.ckpick,.menu,.memenu,.favm) :is(button,a)[aria-selected=true],html:not([data-theme=light]) body .ckpick .on{background:rgba(255,255,255,.12)}
+html body :is(.ckpick,.menu,.memenu,.favm){background:rgba(17,27,46,.5)!important;-webkit-backdrop-filter:blur(10px) saturate(150%)!important;backdrop-filter:blur(10px) saturate(150%)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 18px 44px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html body :is(.ckpick,.menu,.memenu,.favm) :is(button,a)[aria-selected=true],html body .ckpick .on{background:rgba(255,255,255,.12)}
+
+/* light mode logo: the page flip can't show full-strength marigold, and flipping the mark back washes it out, so the mark
+   gets colours chosen to land on a deep marigold (#C49028) with a dark face after the flip */
+html[data-theme=light] .logo svg [fill="#F5B82E"]{fill:#9C6800}
+html[data-theme=light] .logo svg [fill="#000"]{fill:#fff}
+html[data-theme=light] .logo svg [stroke="#000"]{stroke:#fff}
+html[data-theme=light] .logo svg [stroke="#8F8A80"]{stroke:#70757F}
 </style>
 </head>
 <body>

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796678238-e62d
+  - Latest version: 1796678961-774c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -857,3 +857,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Block `DROP-DOWNS: one glass look` (dark mode only, `html:not([data-theme=light])`). It covers `.ckpick` (phone select pickers), `.menu` (board sort menus, the item page's Condition / Edition chip menus `.chipdd`, filter chips, Browse `.gdrop`), `.memenu` (avatar menu, Markets `#mkm`) and `.favm` (watchlist menu).
 - Recipe: `rgba(17,27,46,.5)` with `blur(10px) saturate(150%)`, a 1px `rgba(255,255,255,.18)` edge, a soft shadow and a faint top highlight; the selected row gets a white 12% fill. Before, `.menu` / `.ckpick` were 72% with a 22px blur, which read as solid over the dark app, and `.memenu` had no fill.
 - Light mode keeps its near-solid surfaces (blur can't see through the flipped page). Test: `tools/style/test_dropdown_glass.py`.
+
+## 1796678961-774c — light mode: glass title bar and drop-downs; logo colour
+- Correction to the light mode notes: backdrop blur *does* work under the flipped root (checked: content blurs behind a translucent header). The near-solid overrides are removed, so light mode behaves like dark: the title bar is solid at the top and frosted glass once scrolled (`body.scrolled header`), and drop-downs, menus and board glass headings use the same glass. The `DROP-DOWNS` glass block now applies in both themes. Open modals keep the soft veil in light mode.
+- The flip can't show full-strength saturated yellows / cyans (the hue-rotate step clips), and flipping an element back washes those out (marigold came back #EAAD6D). Ordinary photo / art colours (reds, blues, greens, skin) come back essentially exact.
+- The logo mark is no longer flipped back. In light mode its fills are pre-set (`#F5B82E` → `#9C6800`, black → white, grey stroke → `#70757F`) so after the page flip it shows a deep marigold #C49028 with a dark face. That's the closest reachable match to marigold's hue (ΔE 20.6, vs 34 for the flip-back).
