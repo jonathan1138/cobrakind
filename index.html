@@ -8511,7 +8511,9 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
  const y=scrollY,r=app.getBoundingClientRect(),D=[...app.querySelectorAll('.dock')].filter(el=>getComputedStyle(el).position==='fixed').map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
  frozen={y,old:app.getAttribute('style')};document.body.classList.add(cls);
  const T=Math.max(0,r.top),S=Math.max(0,-r.top);
- Object.assign(app.style,{position:'fixed',top:T+'px',left:'0',right:'0',height:(innerHeight-T)+'px',overflow:'hidden'});app.scrollTop=S;
+ /* it starts at the very top: the thin strip between the header and the page is filled in page colour (a top border, under the header),
+    so the page underneath never shows through above the one you are pulling */
+ Object.assign(app.style,{position:'fixed',top:'0',left:'0',right:'0',boxSizing:'content-box',borderTop:T+'px solid var(--pg)',height:(innerHeight-T)+'px',overflow:'hidden'});app.scrollTop=S;
  pinned=D.map(([el,d,old])=>{Object.assign(el.style,{position:'absolute',top:(d.top-T+S)+'px',left:d.left+'px',width:d.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
 function unfreeze(y){pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
  const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}

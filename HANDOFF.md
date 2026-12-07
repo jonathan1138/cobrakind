@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796655728-a6e2
+  - Latest version: 1796656050-f833
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -708,3 +708,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - `openDetail(d)` generalises the review reader: tone (lk/dk/a/b/n), title + tag, sub, media, quote, fact rows, who line, note, actions (`run()` returning 'stay' / 'later' keeps it open and redraws).
 - Wired to: recent deals rows (`data-pr`/`data-prm`, sample buyer/seller/distance), collectors who own this (`.cowc[data-own]`: message, basket, profile, follow), profile reviews (`.rvw` on #me-reputation), member reviews (`.rvw2[data-mrv]`), basket board posts (`.cpopen[data-cpo]`, votes + reply act on the row), basket item cards (`[data-itd]` on art, title and note: condition, fair value, piece price, ask / sold / market).
 - Board posts clamp at 4 lines, item notes at 2; full text lives in the sheet.
+
+## 1796656050-f833 — swipe back: no strip above the page
+- `freeze()` now pins #app at top:0 with a top border of page colour (height of the old offset, content-box), instead of top:T. The 6px gap between the sticky header and #app used to let the page underneath show through across the full width while pulling (seen on Baskets). Drawer pull uses the same freeze and is unaffected.
