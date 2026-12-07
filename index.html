@@ -5280,6 +5280,16 @@ html body .mpd.itf .mpdw b{font-weight:400!important;color:var(--mist)}
    and on phones a little below before the sort buttons; the pill stays centred on the headings */
 html body #band .split.hasmap>.half>h3{padding-top:12px!important}
 @media(max-width:760px){html body #band .split.hasmap>.half>h3 .sortw{margin-top:6px}}
+
+/* the centre divider starts below the headings (its own value: --rl also places the board's top rule) */
+html body #band .bframe .split.hasmap::after{top:var(--dvt,-2px)!important}
+/* a little less room around the board's cards, so the cards get wider */
+html body #band .bframe .split>.half.a{padding-right:10px!important}
+html body #band .bframe .split>.half.b{padding-left:10px!important}
+@media(max-width:760px){
+ html body #band .bframe .split>.half.a{padding-right:6px!important;padding-left:3px!important}
+ html body #band .bframe .split>.half.b{padding-left:6px!important;padding-right:3px!important}
+}
 </style>
 </head>
 <body>
@@ -5563,7 +5573,7 @@ function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');i
  const rb=[B,...[...hb.querySelectorAll('.sortw')].map(e=>e.getBoundingClientRect()).filter(r=>row(r,B))].reduce((v,r)=>Math.min(v,r.left),1e9);
  m.classList.remove('tight');if(rb-la<m.offsetWidth+24)m.classList.add('tight');
  m.style.left=((la+rb)/2-s.left)+'px';m.style.top=((A.top+A.bottom)/2-s.top-m.offsetHeight/2)+'px';
- sp.style.setProperty('--rl',Math.round(Math.max(ha.getBoundingClientRect().bottom,hb.getBoundingClientRect().bottom)-s.top+2)+'px')}
+ sp.style.setProperty('--dvt',Math.round(Math.max(ha.getBoundingClientRect().bottom,hb.getBoundingClientRect().bottom)-s.top+2)+'px')}
 addEventListener('resize',()=>{clearTimeout(placeBandMap.t);placeBandMap.t=setTimeout(placeBandMap,80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeBandMap);
 /* the item board's Map pill: centred in the space between "Wants Highest first" and "Offers Lowest first", not on the
