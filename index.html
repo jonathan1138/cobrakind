@@ -4635,6 +4635,12 @@ html body.ckdraw.hasdock .tabbar{padding-top:6px!important}
 {
 const $=s=>document.querySelector(s);
 const app=$('#app');
+/* On phones, moving between pages replaces the address instead of adding to the browser's history. The phone's own
+   edge swipe (Safari, or the app's web view) then has nothing to go back to and stays out of the way, and our pull
+   from the edge does going back with its own page stack. On desktop the browser's Back button keeps working. */
+const TOUCHNAV=matchMedia('(pointer: coarse)').matches;
+const NAV={set h(v){v=String(v==null?'':v);if(v[0]!=='#')v='#'+v;if(!TOUCHNAV){location.hash=v;return}if(v===location.hash)return;location.replace(v)}};
+if(TOUCHNAV)document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target||a.hasAttribute('download'))return;const h=a.getAttribute('href');if(!h||h.length<2)return;e.preventDefault();NAV.h=h});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmt=n=>n.toLocaleString('en-US');
@@ -4817,7 +4823,7 @@ function sortRows(kind,key,rows){
 function rowThumb(x){let a='';try{a=x.th?x.th():''}catch(e){a=''}
  if(!a){const c=GTINT[hash(x.t||'')%GTINT.length];a=`<span class="rgen" style="--gt:${c}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`}
  return `<span class="rth" aria-hidden="true"><span class="rthi">${a}</span></span>`}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#band .tick .rth');if(!t)return;const a=t.closest('.tick');const pk=a&&a.dataset.from;if(!pk)return;e.preventDefault();e.stopPropagation();location.hash='post-'+pk},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#band .tick .rth');if(!t)return;const a=t.closest('.tick');const pk=a&&a.dataset.from;if(!pk)return;e.preventDefault();e.stopPropagation();NAV.h='post-'+pk},true);
 function rowBy(x,pk,kind){let w;
  if(x.mine)w={n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4};
  else if(x.nm)w={n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3};
@@ -4871,7 +4877,7 @@ async function renderBand0(){
  el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}">${half('a',r?'best':K[0],r?'Most Positives':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most Negatives':BAND.titles[1],d.b)}</div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
- el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();location.hash='me-favorites'});
+ el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();NAV.h='me-favorites'});
  bindScope(el);paintBand();
 }
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;const b=m.previousElementSibling;b&&b.setAttribute('aria-expanded','false')})}
@@ -4917,7 +4923,7 @@ function renderHot(el,d0){
  ${L.length>(st.hotShown||25)?`<button type="button" class="btn ghost more" data-hmore="1">Show more markets</button>`:''}</div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{st.sort[sk]=b.dataset.hs;renderBand()});
- {const go=b=>{if(HL){openJobPost({side:b.dataset.hpost==='a'?'seek':'hire',role:b.dataset.h.replace(/^#job-/,'').replace(/-(market|reviews)$/,'')});return}st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};if(location.hash===b.dataset.h)route();else location.hash=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go(b)}}})}
+ {const go=b=>{if(HL){openJobPost({side:b.dataset.hpost==='a'?'seek':'hire',role:b.dataset.h.replace(/^#job-/,'').replace(/-(market|reviews)$/,'')});return}st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go(b)}}})}
  const mo=el.querySelector('[data-hmore]');if(mo)mo.onclick=()=>{st.hotShown=(st.hotShown||25)+25;renderBand()};
 }
 
@@ -5171,7 +5177,7 @@ ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good St
  const openLk=el=>{const s=el.dataset.lk[0],k=+el.dataset.lk.slice(1),x=(s==='l'?L:Rt)[k];if(!x)return;const want=s==='l';
   const mp=x.self?st.posts.find(p=>p.item===o.id&&p.side===(want?'bid':'sell')&&(x.open?p.open:p.price===Math.round(x.p))):null;
   const e={open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),pt:x.open?OT(!want):money(x.p),d:x.self?0:x.d,age:x.self?0:1+(hash(o.id+s+k)%60),n:1,stars:x.st||3,dl:x.dl?1:0,href:location.hash||'#home',tags:[o.cat],mine:x.self?1:0,vs:0,np:x.open?1:0};
-  const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:CL[st.cond]||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||''});location.hash='post-'+key};
+  const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:CL[st.cond]||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||''});NAV.h='post-'+key};
  app.querySelectorAll('[data-lk]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button,a'))return;openLk(el)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLk(el)}}});
  app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare({title:o.title,text:`${o.title}${o.sub?' ('+o.sub+')':''} on Cobra Kind`,url:location.href.replace(/-(market|ratings|reviews)$/,'')}));
  app.querySelectorAll('[data-first]').forEach(b=>b.onclick=()=>{const t=app.querySelector('.dock [data-act="'+b.dataset.first+'"]')||app.querySelector('[data-act="'+b.dataset.first+'"]');if(t)t.click()});
@@ -5453,7 +5459,7 @@ async function viewFunkoAll(preset){
   $('#fares [data-addfk]').onclick=()=>openAddCatalog('funko',f.q);
   const mo=$('#famore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
  const q=$('#faq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
- $('#fal').onchange=e=>{f.l=e.target.value;f.s='all';f.shown=100;const fl=f.l;location.hash=fl==='all'?'#funko-all':'#fs-'+slug(fl)};const fs0=$('#fas');if(fs0)fs0.onchange=e=>{f.s=e.target.value;f.shown=100;draw()};$('#fax').onchange=e=>{f.x=e.target.value;f.shown=100;draw()};$('#fasort').onchange=e=>{f.sort=e.target.value;draw()};
+ $('#fal').onchange=e=>{f.l=e.target.value;f.s='all';f.shown=100;const fl=f.l;NAV.h=fl==='all'?'#funko-all':'#fs-'+slug(fl)};const fs0=$('#fas');if(fs0)fs0.onchange=e=>{f.s=e.target.value;f.shown=100;draw()};$('#fax').onchange=e=>{f.x=e.target.value;f.shown=100;draw()};$('#fasort').onchange=e=>{f.sort=e.target.value;draw()};
  draw();
 }
 async function viewFSeries(){const F=await load('data/funko.json');const S={};F.forEach(m=>{const o=S[m.l]=S[m.l]||{n:m.l,c:0,y0:9999,y1:0};o.c++;if(m.y){o.y0=Math.min(o.y0,m.y);o.y1=Math.max(o.y1,m.y)}});
@@ -5584,7 +5590,7 @@ async function viewNewMarket(){
   const b={id:now,h:f.h,name:f.name.trim(),dom:fr?fr.dom:dom,grp:fr?fr.grp:grp,desc:f.desc.trim(),mm:f.mm,fields:f.fields.map(x=>x.trim()).filter(Boolean),cs:f.cs,access:f.access,rules:f.rules.map(x=>x.trim()).filter(Boolean),by:me,mine:1,mods:[me],members:1,joined:1,status:'review',ts:now,fromCat:fr?fr.cat:'',
    items:f.mm==='catalog'?f.items.map(x=>x.trim()).filter(Boolean).map((t,k)=>({id:k+1,t,f:{},fair:0,status:'live',by:me,mine:1,ts:now})):[],posters:[],askers:[]};
   st.boards.push(b);st.reqs.unshift({id:now,type:'market',status:'pending',by:me,mine:1,ts:now,board:b.h});saveRev();bSave();updAdmin();st.nm=null;st.newFrom=null;
-  toast('Market created. It is in review');location.hash='#c-'+b.h};
+  toast('Market created. It is in review');NAV.h='#c-'+b.h};
  check();
 }
 
@@ -5984,7 +5990,7 @@ function openJobContact(r,x,side,who,about){const box=$('#intm');const apply=sid
  <p class="small">${apply?'They see your username, rating and this message. Share your phone or email only when you are ready.':'They see your username, rating and this message.'} Never send ID numbers or bank details.</p>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${apply?'b':'a'}" id="jcgo">Send</button></div></div>`;
  box.hidden=false;const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
- $('#jcgo').onclick=()=>{const t=$('#jcm').value.trim();if(!t)return;close();const th=startContact(about,who,apply?'japply':'jreach',t);location.hash='messages-'+th.id};
+ $('#jcgo').onclick=()=>{const t=$('#jcm').value.trim();if(!t)return;close();const th=startContact(about,who,apply?'japply':'jreach',t);NAV.h='messages-'+th.id};
 }
 /* protected traits a job post may not ask for */
 const JOBBAD=/\b(young|younger|old(?:er)?|age[ds]?\s*\d|under\s*\d{2}|over\s*\d{2}|male|female|men only|women only|girls?|boys?|gentlem[ae]n|lad(?:y|ies)|christian|muslim|jewish|hindu|catholic|race|white|black|hispanic|latino|asian|pregnan\w*|single|married|no kids|disab\w*|able[- ]bodied|citizens? only|native english)\b/i;
@@ -6020,7 +6026,7 @@ function openJobPost(ctx){const box=$('#intm');const roles=jobRoles();
   const nt=$('#jpnote');if(nt)nt.oninput=()=>{f.note=nt.value;refresh()};
   $('#jpgo').onclick=()=>{const p=Number(f.pay)||0;if(!r||!p)return;const id='j'+Date.now().toString(36);
    st.jobPosts.unshift({id,side:f.side,role:r.slug,head:f.head.trim(),pay:p,u:r.u,sch:f.sch,where:f.where,exp:f.exp,note:f.note.trim(),ts:Date.now()});saveJobs();box.hidden=true;toast(f.side==='seek'?'Posted. Employers can message you':'Job posted');
-   if(location.hash==='#job-'+r.slug){const y=scrollY;viewJobRole(r.slug).then(()=>scrollTo(0,y))}else location.hash='job-'+r.slug};
+   if(location.hash==='#job-'+r.slug){const y=scrollY;viewJobRole(r.slug).then(()=>scrollTo(0,y))}else NAV.h='job-'+r.slug};
  };
  /* keep typing smooth: only the post button and the warning change while typing */
  const refresh=()=>{const seek=f.side==='seek',r=f.role?jobRole(f.role):null,u=r?r.u:'/hr',p=Number(f.pay)||0,bad=!seek&&JOBBAD.test(f.head+' '+f.note);
@@ -6221,7 +6227,7 @@ async function openTabSettings(){
 async function viewCategory(s){
  const D=await load('data/markets.json');await catsFlat();let hit=null,dom=null,grp=null;
  [...D,COMMD,JOBSD].forEach(d=>d.g.forEach(g=>g.c.forEach(c=>{if(c.s===s){hit=c;dom=d;grp=g}})));if(!hit)return notFound();
- if(LIVE[s]){location.hash=LIVE[s];return}
+ if(LIVE[s]){NAV.h=LIVE[s];return}
  const model={catalog:'Catalog market: every item is a known product, so wants and offers meet on the same entry.',described:'Described market: each listing is unique, matched by what it is and where it is.',rental:'Rental market: renters post what they need, owners post what they have.',property:'Property market: buyers post their search, sellers post their homes and land.',service:'Service market: people post the job and their budget, pros post their price for their ZIP codes.',community:'Community board: people post what they are looking for or offering. Most posts are free.',jobs:'Jobs board: people looking for work on one side, employers hiring on the other, with pay shown.'}[hit.mm]||'';
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-${dom.s==='community'?'community':dom.s==='jobs'?'jobs':(TABS.find(t=>t[2].includes(dom.s))||['items'])[0]}">${esc(dom.s==='jobs'?'Jobs':dom.s==='community'?'Community':(TABS.find(t=>t[2].includes(dom.s))||[0,'Items'])[1])}</a> / ${esc(dom.n)}</p>
  <div class="phead"><div><h1>${esc(hit.n)}</h1><p class="lede">Opening soon. ${esc(model)}</p></div></div>
@@ -6229,7 +6235,7 @@ async function viewCategory(s){
  ${(()=>{const S=catScale(s);return S.rows.length?`<section class="sec cscale"><div class="sechd"><h2>Condition scale</h2><p class="small">${S.custom?'Set by our team':esc(S.name)}</p></div><div class="csl">${S.rows.map((r,k)=>`<div><span class="csn">${k+1}</span><b>${esc(r.n)}</b><small>${esc(r.d||'')}</small></div>`).join('')}</div></section>`:''})()}<div class="deal"><button class="a" data-act="a"><b>Post a want</b><span>Tell sellers what you're after</span></button><button class="b" data-act="b"><b>List one</b><span>Be first in line when it opens</span></button></div>
  <section class="startit"><div><b>Want it open sooner?</b><span>Open it as a member market. You set the rules and become its first moderator, like starting a subreddit.</span></div><button type="button" class="pbtn" data-startit="1">Open this market</button></section></div>`;
  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>openPost({side:b.dataset.act==='a'?'bid':'sell',cat:s}));
- app.querySelector('[data-startit]').onclick=()=>{st.newFrom={cat:s,name:hit.n,dom:dom.s,grp:grp.n};st.nm=null;location.hash='#new-market'};
+ app.querySelector('[data-startit]').onclick=()=>{st.newFrom={cat:s,name:hit.n,dom:dom.s,grp:grp.n};st.nm=null;NAV.h='#new-market'};
 }
 
 /* ---------- search: market filter + refine facets, unified results ---------- */
@@ -6728,7 +6734,7 @@ async function viewPost(key){
   if(a==='share'){openShare({title:x.t||'Listing',text:`${x.t||'A listing'} on Cobra Kind`,url:location.href});return}
   if(a==='report'){toast('Thanks. Our team will take a look');return}
   if(a==='edit'){if(myPost)editPost(myPost.id);return}
-  if(a==='cancel'){if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Archived');location.hash='me-posts';return}
+  if(a==='cancel'){if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Archived');NAV.h='me-posts';return}
   openContact(x,who,a);
  });
 }
@@ -6738,10 +6744,10 @@ function closeReqs(th){(th.msgs||[]).forEach(m=>{if(m.from==='me'&&m.offer)m.clo
 function openContactNew(x,who,mode){return openContact(x,who,mode,1)}
 function openContact(x,who,mode,fromChat){
  if(!fromChat){const t0=findThread(who,{t:x.t,side:x.side});if(t0){const s=reqState(t0),f0=who.n.split(' ')[0];
-  if(mode==='msg'){toast(`Picking up your chat with ${f0}`);location.hash='messages-'+t0.id;return}
+  if(mode==='msg'){toast(`Picking up your chat with ${f0}`);NAV.h='messages-'+t0.id;return}
   const d0=st.deals.find(d=>d.thread===t0.id&&!d.canceled);
-  if(s==='deal'&&d0){toast(`You already have a deal with ${f0} on this`);location.hash='deal-'+d0.id;return}
-  if(s==='pending'){toast(`You already sent ${f0} a request. Wait for a reply, or withdraw it in the chat to send a new one`);location.hash='messages-'+t0.id;return}}}
+  if(s==='deal'&&d0){toast(`You already have a deal with ${f0} on this`);NAV.h='deal-'+d0.id;return}
+  if(s==='pending'){toast(`You already sent ${f0} a request. Wait for a reply, or withdraw it in the chat to send a new one`);NAV.h='messages-'+t0.id;return}}}
  const box=$('#intm');const want=x.side==='want';const first=who.n.split(' ')[0];
  const f={price:x.open?'':String(Math.round(x.price)||''),msg:mode==='msg'?`Hi ${first}, is this still ${want?'wanted':'available'}?`:mode==='sell'?`Hi ${first}, I have one. Happy to send photos.`:mode==='buy'?`Hi ${first}, I'd like to buy it at your price. When could we meet?`:`Hi ${first}, would you take this?`};
  const title={msg:`Message ${first}`,sell:`Offer to sell to ${first}`,buy:`Request to buy from ${first}`,offer:`Bid for it from ${first}`}[mode];const ph=[];
@@ -7208,8 +7214,8 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
     if(nearEnd||pre)a.scrollTo({top:a.scrollHeight,behavior:'smooth'})}}
   {const a=app.querySelector('.thpane .qrd'),b=tmp.querySelector('.thpane .qrd');if(a&&b)a.replaceWith(b);else if(a)a.remove();else if(b)app.querySelector('#compose').after(b)}}
  else app.innerHTML=html;
- {const tb=app.querySelector('[data-toinbox]');if(tb)tb.onclick=()=>{location.hash='messages'}}
- bindArc(()=>{if(th)location.hash='messages';else viewMessages()});
+ {const tb=app.querySelector('[data-toinbox]');if(tb)tb.onclick=()=>{NAV.h='messages'}}
+ bindArc(()=>{if(th)NAV.h='messages';else viewMessages()});
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
  const box=$('#msgs');if(!keepC)box.scrollTop=box.scrollHeight;
@@ -7221,12 +7227,12 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
  app.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.wd];if(!m)return;m.closed=1;th.msgs.forEach(x=>{if(x.from!=='me'&&x.deal&&!x.dealId)x.declined=1});th.msgs.push({from:'sys',ts:nowTs(),text:`You withdrew your ${m.kind==='buy'?'buy request':m.kind==='sell'?'sell offer':'bid'} of ${money(m.offer)}.`});saveDeals();toast('Request withdrawn. You can send a new one');viewMessages(th.id)});
  app.querySelectorAll('[data-ndeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.ndeal];if(!m)return;m.declined=1;closeReqs(th);sendInThread(th,{text:'Not yet. Let me think about it.'});saveDeals();viewMessages(th.id)});
- app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();location.hash='deal-'+d.id});
+ app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();NAV.h='deal-'+d.id});
  app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{th.msgs.forEach(m=>{if(m.counter)m.done=1});closeReqs(th);sendInThread(th,{text:'No thanks, I will pass for now.'});viewMessages(th.id)});
  const mo=()=>{if(reqState(th)==='pending'){toast('Your request is still open. Withdraw it first to send a new one');return}if(reqState(th)==='deal'){toast('You already have a deal in this chat');return}openContactNew({t:th.about.t,side:th.about.side,label:th.about.label,price:th.about.price||0,open:th.about.open,href:th.about.itemHref,key:(th.about.href||'').replace('#post-','')},th.with,th.about.side==='want'?'sell':'offer')};
  app.querySelectorAll('[data-mo]').forEach(b=>b.onclick=mo);
  app.querySelectorAll('[data-cnt]').forEach(b=>b.onclick=()=>{closeReqs(th);th.msgs.forEach(m=>{if(m.counter)m.done=1});saveDeals();mo()});
- app.querySelectorAll('[data-dealbtn]').forEach(b=>b.onclick=()=>{const na=needsAction(th);if(na==='confirm'||na==='counter'){const el=[...app.querySelectorAll(na==='confirm'?'[data-cdeal]':'[data-acc]')].pop();if(el){const row=el.closest('.msg')||el;row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flashme');void row.offsetWidth;row.classList.add('flashme');toast(ACTXT[na])}return}if(deal&&!deal.canceled&&deal.step<4){location.hash='deal-'+deal.id;return}if(deal){location.hash='deal-'+deal.id;return}dealSheet(th.with.n.split(' ')[0],th.about.side==='want',mo)});
+ app.querySelectorAll('[data-dealbtn]').forEach(b=>b.onclick=()=>{const na=needsAction(th);if(na==='confirm'||na==='counter'){const el=[...app.querySelectorAll(na==='confirm'?'[data-cdeal]':'[data-acc]')].pop();if(el){const row=el.closest('.msg')||el;row.scrollIntoView({block:'center',behavior:'smooth'});row.classList.remove('flashme');void row.offsetWidth;row.classList.add('flashme');toast(ACTXT[na])}return}if(deal&&!deal.canceled&&deal.step<4){NAV.h='deal-'+deal.id;return}if(deal){NAV.h='deal-'+deal.id;return}dealSheet(th.with.n.split(' ')[0],th.about.side==='want',mo)});
 }
 /* what a deal is and how to make one */
 function dealHow(name,iSell){const n=esc(name||'the other person');return `<ol class="dhowl">
@@ -7310,7 +7316,7 @@ async function viewPEras(){
   <div class="eratop">${top.map(m=>`<a href="#pm-${m.i}"><b>${esc(m.t)}</b><small>${esc(m.mf)}${m.y?', '+m.y:''}</small></a>`).join('')}</div>
   <a class="pbtn" href="#pinball-all" data-goera="${esc(e)}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
  app.querySelectorAll('[data-goera]').forEach(a=>a.onclick=()=>{st.pa={...(st.pa||{}),era:a.dataset.goera,shown:100}});
- const eq=$('#peq');if(eq)eq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.pa={...(st.pa||{}),q:eq.value,era:'all',shown:100};location.hash='pinball-all'}};
+ const eq=$('#peq');if(eq)eq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.pa={...(st.pa||{}),q:eq.value,era:'all',shown:100};NAV.h='pinball-all'}};
 }
 async function viewPinAll(){
  const PB=await load('data/pinball.json'),meta=await load('data/pinball_meta.json');const f=st.pa=Object.assign({q:'',era:'all',mk:'all',sort:'prod',shown:100},st.pa||{});
@@ -7394,7 +7400,7 @@ async function viewCars(){
  <section class="sec"><div class="sechd"><h2>Makes</h2><p class="small">${fmt(MK.length)} in all</p></div><div class="tiles">${MK.slice(0,18).map(x=>`<a href="#cmk-${slug(x.n)}" style="box-shadow:inset 2px 0 0 rgba(255,255,255,.22);padding-left:14px"><b>${esc(x.n)}</b><span>${fmt(x.c)} models, ${x.y0} to ${x.y1}</span></a>`).join('')}</div><a class="pbtn" href="#cmakes" style="margin-top:10px">All ${fmt(MK.length)} makes${CHEV}</a></section>
  <p class="note">Models from 1992 on come from the open US Car Models Data set (CC BY 4.0). Older models are added by hand and are still filling in. Prices, people and distances are sample data.</p></div>`;
  bindDeal('cars');
- app.querySelectorAll('[data-gobs]').forEach(b=>b.onclick=()=>{st.ca={...(st.ca||{}),bs:b.dataset.gobs,shown:100};location.hash='cars-all'});
+ app.querySelectorAll('[data-gobs]').forEach(b=>b.onclick=()=>{st.ca={...(st.ca||{}),bs:b.dataset.gobs,shown:100};NAV.h='cars-all'});
 }
 async function viewCarsAll(){
  const CA=await load('data/cars.json'),MK=await carMakes();const f=st.ca=Object.assign({q:'',mk:'all',bs:'all',dec:'all',sort:'col',shown:100},st.ca||{});
@@ -7434,7 +7440,7 @@ async function viewCDecades(){const CA=await load('data/cars.json');const by={};
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / By decade</p>${carLinks('cdecades')}${BHEAD('cars','Decades','Every decade we have models for. Collector cars lead each one.','')}${BSRCH('cdq','Search all cars','','Search cars')}
  <div class="eragrid">${ds.map(d=>{const L=by[d];const top=[...L].sort((a,b)=>((b.col||0)-(a.col||0))||a.md.localeCompare(b.md)).slice(0,5);const c=CARC[(d/10)%CARC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${d}s</h2><span class="small">${fmt(L.length)} models</span></div><div class="eratop">${top.map(e=>`<a href="#car-${e.s}"><b>${esc(e.mk+' '+e.md)}</b><small>${esc(carBody(e))}</small></a>`).join('')}</div><a class="pbtn" href="#cars-all" data-godec="${d}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
  app.querySelectorAll('[data-godec]').forEach(a=>a.onclick=()=>{st.ca={...(st.ca||{}),dec:a.dataset.godec,shown:100}});
- const q=$('#cdq');if(q)q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.ca={...(st.ca||{}),q:q.value,dec:'all',shown:100};location.hash='cars-all'}};
+ const q=$('#cdq');if(q)q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.ca={...(st.ca||{}),q:q.value,dec:'all',shown:100};NAV.h='cars-all'}};
 }
 async function viewCar(s){const CA=await load('data/cars.json');const e=CA.find(x=>x.s===s);if(!e)return notFound();
  const decs=carDecs(e);if(st.ed>=decs.length)st.ed=0;const dec=decs[st.ed],classic=dec<1990,CL=classic?CCLASSIC:CMILES;if(st.cond>=CL.length)st.cond=1;
@@ -7737,7 +7743,7 @@ async function viewProfile(sec){
  <div class="prof"><nav class="pnav" aria-label="Settings">${(()=>{const L=k=>{const S0=PSECS.find(x=>x[0]===k);return `<a href="#me-${k}" class="${k===sec?'on':''}"${k===sec?' aria-current="page"':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${S0[2]}</svg>${esc(S0[1])}</a>`};return [`<a href="#messages" class="msglink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg>Messages</a>`,['favorites','posts','deals','saved','collections','following','reputation'].map(L).join(''),['profile','account','privacy','notifications','contact'].map(L).join(''),['payments','safety','help'].map(L).join(''),`<a href="#admin" class="admlink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5 H20 V15 H4 Z M9 19 H15 M12 15 V19 M7.5 10 L10 12 L15.5 8"/></svg>Admin console<i data-admcount hidden></i></a>`].map(g=>`<div class="pngrp">${g}</div>`).join('<span class="pnsep" aria-hidden="true"></span>')})()}</nav>
  <div class="pbody"><h2>${esc(S[1])}</h2>${await profSection(sec)}</div></div></div>`;
  const rer=()=>{const y=scrollY;viewProfile(sec).then(()=>scrollTo(0,y));updFav()};bindArc(rer);
- app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{location.hash='coll-'+id}));
+ app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='coll-'+id}));
  app.querySelectorAll('[data-unfol]').forEach(b=>b.onclick=()=>{toggleFollow(b.dataset.unfol);rer()});
  app.querySelectorAll('details[data-pc]').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.pcolClosed.delete(d.dataset.pc):st.pcolClosed.add(d.dataset.pc)}));
  app.querySelectorAll('[data-tipsw]').forEach(i=>i.onchange=()=>{try{i.checked?localStorage.removeItem('ck-notip'):localStorage.setItem('ck-notip','1')}catch(e){}toast(i.checked?'Board tips on':'Board tips off')});
@@ -7753,7 +7759,7 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-favgrp]').forEach(b=>b.onclick=()=>{const L=b.dataset.favgrp.split(',');const all=L.every(c=>st.interests.has(c));L.forEach(c=>all?st.interests.delete(c):st.interests.add(c));saveInterests();rer()});
  app.querySelectorAll('[data-favnone]').forEach(b=>b.onclick=()=>{b.dataset.favnone.split(',').forEach(c=>st.interests.delete(c));saveInterests();rer()});
  const fc=app.querySelector('[data-favclear]');if(fc)fc.onclick=async()=>{const I=await aggIndex();[...st.interests].filter(x=>I.catTab[x]).forEach(x=>st.interests.delete(x));saveInterests();rer();toast('My markets cleared')};
- const fa=app.querySelector('[data-favall]');if(fa)fa.onclick=async()=>{const L=await favList();st.aggSel=new Set(L.map(x=>x.s));saveAgg();location.hash='m-aggregator'};
+ const fa=app.querySelector('[data-favall]');if(fa)fa.onclick=async()=>{const L=await favList();st.aggSel=new Set(L.map(x=>x.s));saveAgg();NAV.h='m-aggregator'};
  const q=app.querySelector('#favq');if(q){
   const show=async()=>{const I=await aggIndex(),v=q.value.trim().toLowerCase();st.favQ=q.value;const box=app.querySelector('#favres');if(!v){box.innerHTML='';return}
    const W=v.split(/\s+/);const hits=Object.keys(I.catTab).filter(c=>W.every(w=>I.names[c].toLowerCase().includes(w)||c.includes(w))).slice(0,40);
@@ -7784,20 +7790,20 @@ async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').s
  const fb=m.querySelector('[data-mfav]');fb.onclick=e=>{e.stopPropagation();const l=m.querySelector('.mfavl');l.hidden=!l.hidden;fb.setAttribute('aria-expanded',!l.hidden)};
 }
 async function updFav(){const n=(st.watch||[]).length;const i=$('#fav i');if(i){i.textContent=n||'';i.hidden=!n}}
-async function openFav(){location.hash='watchlist';return;
+async function openFav(){NAV.h='watchlist';return;
  const m=$('#favm');if(!m.hidden){m.hidden=true;$('#fav').setAttribute('aria-expanded','false');return}
  const L=await favList();
  const nW=(st.watch||[]).length;m.innerHTML=`<a class="fvwl" href="#watchlist"><span><b>Your watchlist</b><small>${nW?`${nW} item${nW===1?'':'s'} you follow`:'Nothing added yet'}</small></span>${CHEV}</a><p class="fvh">Markets you watch</p>${L.length?L.map(x=>`<a href="${x.href}"><span><b>${esc(x.n)}</b><small>${esc(x.t)}${x.live?'':', preview'}</small></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join(''):'<p class="small" style="padding:6px 14px 10px">No markets yet. Add the markets you visit most.</p>'}
  ${L.length>1?'<button type="button" data-allfav="1">See them all on one board</button>':''}<a class="fved" href="#me-favorites">Edit watched markets</a>`;
  m.hidden=false;$('#fav').setAttribute('aria-expanded','true');
  m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true});
- const all=m.querySelector('[data-allfav]');if(all)all.onclick=()=>{st.aggSel=new Set(L.map(x=>x.s));saveAgg();m.hidden=true;if(location.hash==='#m-aggregator')route();else location.hash='m-aggregator'};
+ const all=m.querySelector('[data-allfav]');if(all)all.onclick=()=>{st.aggSel=new Set(L.map(x=>x.s));saveAgg();m.hidden=true;if(location.hash==='#m-aggregator')route();else NAV.h='m-aggregator'};
 }
 
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
 function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
-const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;location.hash=prev};
+const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;SNAP.delete(h);SNAP.set(h,{n,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
@@ -8087,8 +8093,8 @@ async function viewCollections(){
  app.querySelectorAll('[data-clclear]').forEach(b=>b.onclick=()=>{f.mk=[];f.q='';f.kind='all';rer()});
  app.querySelectorAll('[data-mkopen]').forEach(b=>b.onclick=()=>openCollMarkets([...MO.values()],f.mk,sel=>{f.mk=sel;rer()}));
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const k=b.dataset.like;st.collLikes.has(k)?st.collLikes.delete(k):st.collLikes.add(k);saveColls();rer()});
- app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{location.hash='basket-'+id},'',f.who==='want'?{side:'want'}:null));
- app.querySelectorAll('[data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{location.hash='basket-'+id},'',{side:'want'}));
+ app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',f.who==='want'?{side:'want'}:null));
+ app.querySelectorAll('[data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
 }
 /* the three steps of a basket, joined by arrows: cyan for what you have, marigold for what you want */
 function bkFlow(w){const S=w?[['List it','A private wish list of what you are after, with what it would cost as the markets move.'],['Share it','Members see it and can offer you the pieces they have.'],['Bid on it','One bid for the lot, posted in every item\'s market. Take single pieces too, and your bid drops as you find them.']]
@@ -8139,7 +8145,7 @@ async function viewColl(id){
  bindStage(app.querySelector('.bkstage'),bkSlides(c,PH,cc.live));bindIcars(cc.its);
  const who={n:c.owner,ini:o.ini,ac:o.ac,st:4};
  const ob=app.querySelector('[data-offerbk]');if(ob)ob.onclick=()=>openBkOffer(c,cc,who);
- app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);location.hash='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);location.hash='messages-'+th.id});
+ app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
   const setVis=v=>{mineC.vis=v;delete mineC.pub;if(v==='sale'||v==='want'){mineC.sale=mineC.sale||{};if(mineC.sale.pieces==null)mineC.sale.pieces=true;if(mineC.sale.ask==null)mineC.sale.ask=sugg;mineC.sale.since=mineC.sale.since||Date.now()}saveColls();toast(W?(v==='want'?'Posted as a want in the markets of its items':v==='show'?'Your wish list is shared on the board':'Now a private wish list'):v==='sale'?'Listed for sale in the markets of its items':v==='show'?'Now a showcase on the board':'Now private');re()};
   app.querySelectorAll('[data-vis]').forEach(b=>b.onclick=()=>{if(b.dataset.vis!==c.vis)setVis(b.dataset.vis)});
@@ -8153,7 +8159,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
   app.querySelector('[data-rename]').onclick=()=>{const n=prompt('Basket name',mineC.name);if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
-  app.querySelector('[data-delcoll]').onclick=()=>{if(confirm(`Delete "${mineC.name}"? The items stay in the catalog.`)){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');location.hash='baskets'}};
+  app.querySelector('[data-delcoll]').onclick=()=>{if(confirm(`Delete "${mineC.name}"? The items stay in the catalog.`)){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
   app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=()=>{mineC.items.splice(+b.dataset.rmit,1);saveColls();toast('Removed from the basket');re()});
   const fi=$('#clphin');if(fi)fi.onchange=async()=>{mineC.photos=mineC.photos||[];for(const fl of [...fi.files].slice(0,BKMAXPH-mineC.photos.length))mineC.photos.push(await shrinkImage(fl,1000));saveColls();toast('Photos added');re()};
   app.querySelectorAll('[data-phrm]').forEach(b=>b.onclick=()=>{mineC.photos.splice(+b.dataset.phrm,1);saveColls();re()});
@@ -8191,7 +8197,7 @@ function bkStageHTML(S,name){if(!S.length)return '';const N=S.length;
 function bindStage(el,S){if(!el)return;const N=S.length;let i=0,t=null;const sl=[...el.querySelectorAll('.bkst-sl')],dots=[...el.querySelectorAll('[data-dot]')];
  const pos=()=>{sl.forEach((f,k)=>{let d=k-i;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(N===2&&d!==0)d=1;d=Math.max(-3,Math.min(3,d));f.dataset.p=d;f.setAttribute('aria-hidden',d!==0)});dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)})};
  const go=k=>{i=(k+N)%N;pos()};
- const open=()=>{const x=S[i];if(!x.src){if(x.href)location.hash=x.href.slice(1);return}const P=S.filter(y=>y.src);openZoom(P.map(y=>({bg:'#0b111c',html:`<img class="ppuph" src="${y.src}" alt="">`,cap:y.cap})),P.indexOf(x))};
+ const open=()=>{const x=S[i];if(!x.src){if(x.href)NAV.h=x.href.slice(1);return}const P=S.filter(y=>y.src);openZoom(P.map(y=>({bg:'#0b111c',html:`<img class="ppuph" src="${y.src}" alt="">`,cap:y.cap})),P.indexOf(x))};
  if(N>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>{if(!el.isConnected){clearInterval(t);return}if(document.hidden||el.matches(':hover')||el.contains(document.activeElement)||document.querySelector('.zbox'))return;go(i+1)},5500);
  el.querySelectorAll('.bkst-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();go(i+(b.classList.contains('next')?1:-1))});
  dots.forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.dot)});
@@ -8238,14 +8244,14 @@ function openBkOffer(c,cc,who){const box=$('#intm');const W=bkWant(c);
  <p class="small">${esc(c.owner.split(' ')[0])} gets your offer in Messages. A deal is only made when you both agree.</p>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo b" id="bogo">Send offer</button></div></div>`;
   box.hidden=false;const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
-  $('#bogo').onclick=()=>{const p=Math.max(1,Math.round(+$('#bop').value||0));close();const th=startContact({t:'Want basket: '+c.name,href:'#basket-'+c.id,side:'want',price:cc.ask,label:'Want basket'},who,'sell',`I can fill your want basket "${c.name}", all ${cc.live.length} items, for ${money(p)}.`,p);location.hash='messages-'+th.id};return}
+  $('#bogo').onclick=()=>{const p=Math.max(1,Math.round(+$('#bop').value||0));close();const th=startContact({t:'Want basket: '+c.name,href:'#basket-'+c.id,side:'want',price:cc.ask,label:'Want basket'},who,'sell',`I can fill your want basket "${c.name}", all ${cc.live.length} items, for ${money(p)}.`,p);NAV.h='messages-'+th.id};return}
  box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="bo-h"><div class="sheethd"><h2 id="bo-h">Offer on the basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <div class="pitem ptop"><span class="bkth">${BKICO(26)}</span><div><b>${esc(c.name)}</b><span class="small">${cc.live.length} items from ${esc(c.owner)}, listed at ${money(cc.ask)}</span></div></div>
  <label class="pblk"><span class="plab">Your offer</span><span class="bkaskin"><i>$</i><input type="number" inputmode="numeric" min="1" id="bop" value="${roundP(cc.ask*.92)}"></span></label>
  <p class="small">${esc(c.owner.split(' ')[0])} gets your offer in Messages. A deal is only made when you both agree.</p>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="bogo">Send offer</button></div></div>`;
  box.hidden=false;const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
- $('#bogo').onclick=()=>{const p=Math.max(1,Math.round(+$('#bop').value||0));close();const th=startContact({t:'Basket: '+c.name,href:'#basket-'+c.id,side:'sell',price:cc.ask,label:'Basket'},who,'offer',`I'd like to buy your whole basket "${c.name}" for ${money(p)}.`,p);location.hash='messages-'+th.id};
+ $('#bogo').onclick=()=>{const p=Math.max(1,Math.round(+$('#bop').value||0));close();const th=startContact({t:'Basket: '+c.name,href:'#basket-'+c.id,side:'sell',price:cc.ask,label:'Basket'},who,'offer',`I'd like to buy your whole basket "${c.name}" for ${money(p)}.`,p);NAV.h='messages-'+th.id};
 }
 /* ---------- choosing a market when adding to a basket: suggestions from the basket's name, and every market in a drill-in panel ---------- */
 const MKALIAS={snes:'super famicom sfc',genesis:'mega drive megadrive',tg16:'pc engine pce',nes:'famicom',psx:'ps1 psone playstation1',ps2:'ps2',gc:'gamecube ngc',gba:'gba',gbc:'gbc',n64:'n64',xsx:'series x xbox series',x360:'360',sms:'master system',segacd:'mega cd',nds:'nds',vita:'vita'};
@@ -8410,7 +8416,7 @@ function renderBaskets(el,L){const k=st.sort.bk||'deal';const by={deal:(a,b)=>b.
  <div class="bkbft"><a class="pa ghost" href="#baskets">All baskets</a><button type="button" class="pa b" data-newbk="1">Sell a basket</button></div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-bks]').forEach(b=>b.onclick=()=>{st.sort.bk=b.dataset.bks;renderBand()});
- el.querySelectorAll('[data-newbk]').forEach(b=>b.onclick=()=>openNewColl(id=>{location.hash='basket-'+id},'',{vis:'sale'}));
+ el.querySelectorAll('[data-newbk]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{vis:'sale'}));
 }
 /* ---------- sets ----------
    A set is a basket the catalog defines: things meant to be owned together, like a console's complete library
@@ -8460,7 +8466,7 @@ async function viewSet(id){const S=SETS.find(x=>x.id===id);if(!S)return notFound
   CL:SETCL,condLabel:SETCL[st.cond],M:setMarket(S,st.cond,sum),Rr:setRatings(S),tc:'#8C7A5B',thumbKind:'gen',kindLabel:'Set',aboutLabel:'set',
   after:start+setChecklist(S,null,null,I,false)+holdH,
   note:'Set lists come from the catalog. Prices, people, distances and comments are sample data.',rerender:()=>viewSet(id)});
- const b=app.querySelector('[data-setstart]');if(b)b.onclick=()=>openNewColl(bid=>{location.hash='basket-'+bid},'My '+S.short,{vis:'private',set:id});
+ const b=app.querySelector('[data-setstart]');if(b)b.onclick=()=>openNewColl(bid=>{NAV.h='basket-'+bid},'My '+S.short,{vis:'private',set:id});
 }
 async function viewSets(){const I=await collInfo(SETS.flatMap(S=>S.m.slice(0,3)));
  const mk=[...new Set(SETS.map(S=>S.mkn))];const mine=st.colls.filter(c=>c.set);
@@ -8678,10 +8684,10 @@ const l2Start=hex=>hexRgb(hex).map((v,i)=>Math.round(L2BASE[i]+(v-L2BASE[i])*L2K
 function l2Swatch(hex,n=6){const a=l2Start(hex);return [...Array(n)].map((_,k)=>{const t=k/(n-1);return `rgb(${a.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`})}
 function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
 function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=rateHref(r);
- if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else location.hash=to}
+ if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else NAV.h=to}
  else openRate({side:r.side,edit:r})}
 function editPost(id){const p=st.posts.find(x=>x.id===+id);if(!p)return;
- if(p.item&&p.href){st.editPost=p.id;st.mode='market';st.wlGo={h:p.href.replace(/^#/,'').replace(/-(market|ratings|reviews)$/,''),c:p.cond>=0?p.cond:1,e:p.ed||0};st.autoPost={h:p.href.replace(/^#/,''),side:p.side==='bid'?'a':'b'};const h=p.href.replace(/-(market|ratings|reviews)$/,'');if(location.hash===h)route();else location.hash=h.replace(/^#/,'')}
+ if(p.item&&p.href){st.editPost=p.id;st.mode='market';st.wlGo={h:p.href.replace(/^#/,'').replace(/-(market|ratings|reviews)$/,''),c:p.cond>=0?p.cond:1,e:p.ed||0};st.autoPost={h:p.href.replace(/^#/,''),side:p.side==='bid'?'a':'b'};const h=p.href.replace(/-(market|ratings|reviews)$/,'');if(location.hash===h)route();else NAV.h=h.replace(/^#/,'')}
  else openPost({side:p.side,cat:p.cat,title:p.title,edit:p})}
 function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const nh=x=>String(x||'').replace(/^#?/,'#').replace(/-(reviews|ratings|market)$/,'');if(!P||!P.href||nh(P.href)!==nh(location.hash)){st.fromPost=null;return}
  if(st.mode==='ratings'||app.querySelector('.fromhit'))return;const want=P.side==='want';
@@ -8818,8 +8824,8 @@ async function route(){try{sweepPosts()}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null)scrollTo(0,backY);else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
  dispatchEvent(new Event('ck:routed'));
 }
-$('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){location.hash='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
-$('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else location.hash='search'};
+$('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
+$('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else NAV.h='search'};
 window.addEventListener('hashchange',route);
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
