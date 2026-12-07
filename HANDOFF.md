@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796605678-e2d2`
+  - Latest version: `1796606374-9dd1`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -501,3 +501,15 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Top card navy (1796605678-e2d2)
 - JD wants the top card of each item-board column (best want / best offer) to stay navy ink; the rest abyss. The trial's card selectors now carry `.lvl:not(:first-child)`. The bottom card stays abyss.
+
+### More search filters across live markets (1796606374-9dd1)
+- **Pinball genres:** `PGEN` groups IPDB's free-text themes (`m.th`) into 15 genres by keyword (Sports, Cars and racing, Space and sci-fi, Fantasy and myth, Horror and monsters, Movies TV and stars, Music and dance, Cards and gambling, Billiards, The Old West, Travel and adventure, Circus and fun fair, History and war, Beach and summer, Animals). `pinGen(m)` caches on the record (`m._g`); a machine can be in several. Shown as a Genre fact on machine pages.
+- **Pinball designers:** `pinDes(m)` splits `m.d` on commas (190 people); `pinDesigners(PB)` counts machines, years and top makers.
+- New browse pages `#pgenres` (cards with top machines, "Browse all" presets the filter) and `#pdesigners` (A to Z / Most first, like makers; a card opens All machines filtered to that designer). Both are in `pinLinks` and the pinball home panel (now five choices, `.brquick.b5`, one row on desktop; the hero art drops below the panel there).
+- **All machines** filters: Maker, Genre, Designer (5+ machines), Players, Number made (`PMADE`: under 100 / 100 to 999 / 1,000 to 4,999 / 5,000+), Sort, plus era chips. Search also matches designer and artist. The pinball home browse bar got Genre too.
+- **All games:** Genre select (from `search_facets.json`, row for row with `search.json`; `S0._ix` maps a row to its index); search also matches publisher.
+- **All cars:** Class (Exotic / Premium / Everyday, from `CTIER`) and Status (Collector cars / Still made = last year 2024 / No longer made).
+- **All Pops:** Variant (Any variant, Regular only, Chase, Glow, Flocked, Metallic/chrome/gold, Glitter/diamond, Bloody) matched on `m.v`. Select id is `favar` (`fav` is the header watchlist button).
+- **Job role pages:** Where pills (Any place / On site / Hybrid / Remote) beside Schedule; one row on desktop (`.jobpills`), a row each on phones.
+- Filter rows with `.ag3` are three across on desktop. Any `.agbar select` set to something other than "all" gets the selected look (`litSel`, run on change and on every render); Sort never does.
+- Noticed, not fixed: some Funko titles carry a literal `&amp;` from the source data (e.g. "Ted DiBiase &amp; I.R.S.").

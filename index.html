@@ -4640,6 +4640,16 @@ html body #band .split .half.ghd>h3::before{top:var(--ttl,0px)!important}
 /* item board: a rule above the count line at the bottom, like the one under the Wants / Offers header */
 html body .w .book .lvmore{border-top:1px solid rgba(255,255,255,.14);margin:0 -14px 2px!important;padding:8px 14px 0}
 @media(max-width:760px){html body .w .book .lvmore{margin:0 -8px 2px!important;padding:7px 8px 0}}
+/* search filters: three across on wider screens; a filter that is set wears the selected look */
+@media(min-width:761px){html body .agbar.nos.ag3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body .agbar select.on{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.5)!important;color:#fff!important}
+.jobsep{display:inline-block;width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 4px;vertical-align:middle;align-self:center}
+/* five browse choices (pinball) sit on one row on wider screens */
+@media(min-width:761px){html body .brquick.b5{grid-template-columns:repeat(5,minmax(0,1fr))}html body .brbar:has(.brquick.b5){max-width:960px}html body .brgrp:has(>.brquick.b5){max-width:none}
+ html body #app .w.hero.hero:has(>div>.brbar.brtop .brquick.b5)>.heroart{grid-row:2/5!important}}
+/* job role page: schedule and place pills share a row on desktop, and get a row each on phones */
+@media(min-width:761px){html body .jobpills{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;margin:0 0 14px}html body .jobpills>.jobsch{margin:0}}
+@media(max-width:760px){html body .jobsch .jobsep{display:none}}
 </style>
 </head>
 <body>
@@ -5357,9 +5367,9 @@ async function viewPinball(){
  const cnt={};PB.forEach(m=>cnt[m.era]=(cnt[m.era]||0)+1);const tot=PB.length;
  const f=st.pf;const makers=meta.makers.filter(x=>x.n!=='Unknown').slice(0,60);
  let L=PB;if(f.q){const q=f.q.toLowerCase();L=L.filter(m=>m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||(m.ab||'').toLowerCase()===q||(m.th||'').toLowerCase().includes(q))}
- if(f.era!=='all')L=L.filter(m=>m.era===f.era);if(f.mk!=='all')L=L.filter(m=>m.mf===f.mk);if(f.pl!=='all')L=L.filter(m=>f.pl==='4'?m.pl>=4:String(m.pl)===f.pl);
+ if(!f.g)f.g='all';if(f.era!=='all')L=L.filter(m=>m.era===f.era);if(f.mk!=='all')L=L.filter(m=>m.mf===f.mk);if(f.g!=='all')L=L.filter(m=>pinGen(m).includes(f.g));if(f.pl!=='all')L=L.filter(m=>f.pl==='4'?m.pl>=4:String(m.pl)===f.pl);
  L=[...L];if(f.sort==='az'){const k=t=>t.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();L.sort((a,b)=>k(a.t).localeCompare(k(b.t)))}else if(f.sort==='new')L.sort((a,b)=>(b.y||0)-(a.y||0));else if(f.sort==='old')L.sort((a,b)=>(a.y||9999)-(b.y||9999));else if(f.sort==='prod')L.sort((a,b)=>(b.pr||0)-(a.pr||0));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b5"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a><a href="#pgenres" style="--mc:#8FBF93"><b>By genre</b><small>Sports, space, horror</small></a><a href="#pdesigners" style="--mc:#B888D2"><b>By designer</b><small>Lawlor, Ritchie and more</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
  <p class="lede">${fmt(tot)} machines from ${fmt(meta.makers.length)} makers<span class="ldx">, from parlor bagatelles to this year's Sterns. Big, heavy and local, so the market shows how far away each one is</span>.</p></div><div class="heroart">${pinSvg()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -5371,6 +5381,7 @@ async function viewPinball(){
  <form class="bar" id="pf"><label style="position:absolute;left:-9999px" for="pq">Search machines</label><input id="pq" type="search" placeholder="Search titles, makers, themes or TAF-style nicknames" value="${esc(f.q)}">
  <select id="pera" aria-label="Era"><option value="all">All eras</option>${ERAS.map(([e])=>`<option${f.era===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
  <select id="pmk" aria-label="Maker"><option value="all">All makers</option>${[...makers].sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'})).map(x=>`<option${f.mk===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <select id="pgen" aria-label="Genre"><option value="all">All genres</option>${PGEN.map(([k,n])=>`<option value="${k}"${f.g===k?' selected':''}>${esc(n)}</option>`).join('')}</select>
  <select id="ppl" aria-label="Players"><option value="all">Any players</option><option value="1"${f.pl==='1'?' selected':''}>1 player</option><option value="2"${f.pl==='2'?' selected':''}>2 players</option><option value="4"${f.pl==='4'?' selected':''}>4 or more</option></select>
  <select id="psort" aria-label="Sort"><option value="prod">Most made</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select>
  <span class="small">${fmt(L.length)} machines</span></form>
@@ -5382,7 +5393,7 @@ async function viewPinball(){
  app.querySelectorAll('[data-era]').forEach(b=>b.onclick=()=>{f.era=f.era===b.dataset.era?'all':b.dataset.era;st.shown=72;rer(true)});
  $('#pf').onsubmit=e=>e.preventDefault();
  $('#pq').oninput=e=>{f.q=e.target.value;st.shown=72;clearTimeout(viewPinball.t);viewPinball.t=setTimeout(()=>{const y=scrollY;viewPinball().then(()=>{scrollTo(0,y);const i=$('#pq');i.focus();i.setSelectionRange(i.value.length,i.value.length)})},250)};
- [['pera','era'],['pmk','mk'],['ppl','pl'],['psort','sort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{f[k]=e.target.value;st.shown=72;rer(false)}});
+ [['pera','era'],['pmk','mk'],['pgen','g'],['ppl','pl'],['psort','sort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{f[k]=e.target.value;st.shown=72;rer(false)}});
  const mo=$('#more');if(mo)mo.onclick=()=>{st.shown+=72;rer(false)};
 }
 
@@ -5410,7 +5421,7 @@ async function viewMachine(id){
  if(ph){const o=M.offers[0];M.offers[0]={...o,n:'You',ini:'JD',ac:'#9C7A2E',st:4,self:1,photo:ph,p:Math.round(M.fair*1.04/50)*50};M.offers.sort((a,b)=>a.p-b.p)}
  itemPage({cat:'pinball-machines',sub:m.mf+(m.y?' '+m.y:''),id:'pm'+id,crumb:`<a href="#pinball">Pinball</a> / <a href="#pmk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):ph?`<figure class="photo"><div class="pframe"><img src="${ph}" alt="${esc(m.t)} pinball machine, from your listing"></div><figcaption>Photo from your listing</figcaption></figure>`:pinObj(m,true),th:()=>pinObj(m),title:m.t,
   lede:`${esc(m.mf)}${m.y?', '+m.y:''}. ${esc(m.era)}${m.pl?`, ${m.pl} player${m.pl>1?'s':''}`:''}.${m.ab?` Known as ${esc(m.ab)}.`:''}`,
-  facts:[['Made',m.pr?fmt(m.pr):''],['Design',m.d],['Art',m.a],['Board',m.mpu],['Theme',m.th]].filter(x=>x[1]),
+  facts:[['Made',m.pr?fmt(m.pr):''],['Design',m.d],['Art',m.a],['Board',m.mpu],['Theme',m.th],['Genre',pinGen(m).map(k=>PGEN.find(g=>g[0]===k)[1]).join(', ')]].filter(x=>x[1]),
   rels:`<div class="rels">${m.src?'<span><b>Source</b> Added by Cobra Kind, not yet in IPDB</span>':`<span><b>IPDB</b> <a href="https://www.ipdb.org/machine.cgi?id=${m.i}" target="_blank" rel="noopener">${m.i}</a></span>`}${eds.length?`<span><b>Editions</b> ${eds.map(esc).join(', ')}</span>`:''}${ph||uph?'':photoChip({id:'pm'+id,title:m.t,sub:m.mf+(m.y?' '+m.y:''),kind:'pinball',href:'#pm-'+id})}</div>`,
   CL,condLabel:(eds.length>1?eds[st.ed]+', ':'')+CL[st.cond],eds,edName:'Edition',M,Rr:pinRatings(m),tc:pinColor(m),thumbKind:'pin',
   after:`<details class="sec rdeals rmods"><summary><h2>Parts and mods that fit</h2><span class="small">Picked for ${esc(m.era.toLowerCase())} machines</span></summary><div class="mods">${mods.map(x=>`<div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('')}</div></details>`,
@@ -5469,23 +5480,26 @@ async function viewFunko(){
  mountBand({mk:'funko-pop',titles:['Wanted near you','For sale near you'],market:fkBand,rated:fkRated,deliver:1});bindDeal('funko');bindBand(()=>viewFunko());
 }
 async function viewFunkoAll(preset){
- const F=await load('data/funko.json');const f=st.fa=Object.assign({q:'',l:'all',s:'all',x:'all',sort:'az',shown:100},st.fa||{});if(preset){Object.assign(f,{l:'all',s:'all',x:'all'},preset,{shown:100})}
+ const F=await load('data/funko.json');const f=st.fa=Object.assign({q:'',l:'all',s:'all',x:'all',v:'all',sort:'az',shown:100},st.fa||{});if(preset){Object.assign(f,{l:'all',s:'all',x:'all',v:'all'},preset,{shown:100})}
+ const FKV=[['chase','Chase',/chase/i],['glow','Glow in the dark',/glow|gitd/i],['flock','Flocked',/flock/i],['metal','Metallic, chrome or gold',/metal|chrome|gold|silver/i],['glitter','Glitter or diamond',/glitter|diamond/i],['blood','Bloody',/blood/i]];
+ const vOk=m=>f.v==='all'||(f.v==='any'?!!m.v:f.v==='none'?!m.v:!!(m.v&&(FKV.find(x=>x[0]===f.v)||[,,/$^/])[2].test(m.v)));
  const Ls=[...new Set(F.map(m=>m.l))].sort((a,b)=>a.localeCompare(b));const S=f.l==='all'?[]:[...new Set(F.filter(m=>m.l===f.l).map(m=>m.s))].sort((a,b)=>a.localeCompare(b));const X=[...new Set(F.map(m=>m.x).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
  const title=f.l!=='all'?f.l:f.x==='any'?'Exclusives':'All Pops';
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#funko">Funko Pop</a> / ${esc(title)}</p>${BHEAD('funko',title,`Search ${fmt(F.length)} Pops by name, number or series. Pick one to open its market.`,BSRCH('faq','Name, number or exclusive, like groot or sdcc',f.q,'Search Pops'))}
- <div class="agbar nos"><select id="fal" aria-label="Line"><option value="all">All lines</option>${Ls.map(x=>`<option${f.l===x?' selected':''}>${esc(x)}</option>`).join('')}</select>${S.length>1?`<select id="fas" aria-label="Series"><option value="all">All series</option>${S.map(x=>`<option${f.s===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
+ <div class="agbar nos ag3"><select id="fal" aria-label="Line"><option value="all">All lines</option>${Ls.map(x=>`<option${f.l===x?' selected':''}>${esc(x)}</option>`).join('')}</select>${S.length>1?`<select id="fas" aria-label="Series"><option value="all">All series</option>${S.map(x=>`<option${f.s===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
  <select id="fax" aria-label="Exclusive"><option value="all">Any release</option><option value="any"${f.x==='any'?' selected':''}>Any exclusive</option><option value="none"${f.x==='none'?' selected':''}>Not exclusive</option>${X.map(x=>`<option${f.x===x?' selected':''}>${esc(x)}</option>`).join('')}</select>
+ <select id="favar" aria-label="Variant"><option value="all">Any version</option><option value="any"${f.v==='any'?' selected':''}>Any variant</option><option value="none"${f.v==='none'?' selected':''}>Regular only</option>${FKV.map(([k,l])=>`<option value="${k}"${f.v===k?' selected':''}>${l}</option>`).join('')}</select>
  <select id="fasort" aria-label="Sort"><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
  <div id="fares"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean).map(w=>w.replace(/^#/,''));
-  let L=F.filter(m=>(f.l==='all'||m.l===f.l)&&(f.s==='all'||m.s===f.s)&&(f.x==='all'||(f.x==='any'?!!m.x:f.x==='none'?!m.x:m.x===f.x))&&(!W.length||W.every(w=>DA(m.t+' '+m.n+' '+m.s+' '+(m.x||'')+' '+(m.v||'')).includes(w))));
+  let L=F.filter(m=>(f.l==='all'||m.l===f.l)&&(f.s==='all'||m.s===f.s)&&vOk(m)&&(f.x==='all'||(f.x==='any'?!!m.x:f.x==='none'?!m.x:m.x===f.x))&&(!W.length||W.every(w=>DA(m.t+' '+m.n+' '+m.s+' '+(m.x||'')+' '+(m.v||'')).includes(w))));
   const num=m=>parseInt(m.n)||9999;const by={num:(a,b)=>num(a)-num(b)||a.t.localeCompare(b.t),az:(a,b)=>a.t.localeCompare(b.t),new:(a,b)=>(b.y||0)-(a.y||0),old:(a,b)=>(a.y||9999)-(b.y||9999),val:(a,b)=>fkFair(b)-fkFair(a)};L.sort(by[f.sort]);
   $('#fares').innerHTML=`<p class="small agn">${fmt(L.length)} Pop${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist">${L.slice(0,f.shown).map(m=>`<a href="#fk-${m.i}" style="--mc:${fkC(m)}"><b>${esc(m.t)}</b><span class="agc">${esc([fkNum(m),f.l==='all'?m.l:'',m.x].filter(Boolean).join(', ')||'Pop')}</span><span class="agy">${m.y||''}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="famore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another series.</p>'}<div class="addmiss"><span>Missing a Pop?</span><button type="button" class="pbtn" data-addfk="1">Add it to the catalog</button></div>`;
   $('#fares [data-addfk]').onclick=()=>openAddCatalog('funko',f.q);
   const mo=$('#famore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
  const q=$('#faq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
- $('#fal').onchange=e=>{f.l=e.target.value;f.s='all';f.shown=100;const fl=f.l;NAV.h=fl==='all'?'#funko-all':'#fs-'+slug(fl)};const fs0=$('#fas');if(fs0)fs0.onchange=e=>{f.s=e.target.value;f.shown=100;draw()};$('#fax').onchange=e=>{f.x=e.target.value;f.shown=100;draw()};$('#fasort').onchange=e=>{f.sort=e.target.value;draw()};
+ $('#fal').onchange=e=>{f.l=e.target.value;f.s='all';f.shown=100;const fl=f.l;NAV.h=fl==='all'?'#funko-all':'#fs-'+slug(fl)};const fs0=$('#fas');if(fs0)fs0.onchange=e=>{f.s=e.target.value;f.shown=100;draw()};$('#fax').onchange=e=>{f.x=e.target.value;f.shown=100;draw()};$('#favar').onchange=e=>{f.v=e.target.value;f.shown=100;draw()};$('#fasort').onchange=e=>{f.sort=e.target.value;draw()};
  draw();
 }
 async function viewFSeries(){const F=await load('data/funko.json');const S={};F.forEach(m=>{const o=S[m.l]=S[m.l]||{n:m.l,c:0,y0:9999,y1:0};o.c++;if(m.y){o.y0=Math.min(o.y0,m.y);o.y1=Math.max(o.y1,m.y)}});
@@ -5970,9 +5984,9 @@ async function viewJobs(cat){
  bindBand(()=>viewJobs(cat));bindJobDeal(null,cat);
 }
 async function viewJobRole(s){
- const r=jobRole(s);if(!r)return notFound();const f=st.jf=st.jf&&st.jf.s===s?st.jf:{s,sch:'any',mi:0,sort:'pay'};if(f.mi==null)f.mi=0;if(!f.sort)f.sort='pay';
+ const r=jobRole(s);if(!r)return notFound();const f=st.jf=st.jf&&st.jf.s===s?st.jf:{s,sch:'any',where:'any',mi:0,sort:'pay'};if(f.mi==null)f.mi=0;if(!f.sort)f.sort='pay';if(!f.where)f.where='any';
  const S=jobStats(r),P=S.P;const far=x=>x.where==='Remote'||x.d==null?0:x.d;
- const ok=x=>(f.sch==='any'||x.sch===f.sch)&&(!f.mi||x.where==='Remote'||(x.d||0)<=f.mi);
+ const ok=x=>(f.sch==='any'||x.sch===f.sch)&&(f.where==='any'||x.where===f.where)&&(!f.mi||x.where==='Remote'||(x.d||0)<=f.mi);
  const near=(a,b)=>far(a)-far(b);
  const seek=P.seek.filter(ok).sort((a,b)=>(b.mine||0)-(a.mine||0)||(f.sort==='near'?near(a,b)||a.pay-b.pay:a.pay-b.pay)),hire=P.hire.filter(ok).sort((a,b)=>(b.mine||0)-(a.mine||0)||(f.sort==='near'?near(a,b)||b.pay-a.pay:b.pay-a.pay));
  const Rr=jobRatings(r);const pct=Math.round(Rr.like);
@@ -5987,16 +6001,17 @@ async function viewJobRole(s){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#jobs">Jobs</a> / <a href="#jobs-${r.cat}">${esc(jobCatName(r.cat))}</a> / ${esc(r.n)}</p>
  <div class="jobhd">${jobArt(r)}<div><h1>${esc(r.n)}</h1><p class="lede">${esc(jobCatName(r.cat))}. Typical pay around ${jobPay(S.mid,r.u)} near you. ${pct}% of people in this line of work recommend it.</p></div></div>
  <div class="figs f4 jobfigs"><div><p>Typical pay</p><div class="v"><span class="d">${jobPay(S.mid,r.u)}</span></div></div><div><p>Looking for work</p><div class="v"><span class="d ka">${P.seek.length}</span></div></div><div><p>Hiring</p><div class="v"><span class="d kb">${P.hire.length}</span></div></div><div><p>${S.gap!=null&&S.gap>=0?'Pay overlap':'Pay gap'}</p><div class="v"><span class="d">${esc(gapTxt)}</span></div></div></div>
- <div class="jobsch" role="group" aria-label="Schedule">${[['any','Any schedule'],...JOBSCH.map(x=>[x,x])].map(([k,l])=>`<button type="button" class="pill${f.sch===k?' on':''}" data-jsch="${esc(k)}" aria-pressed="${f.sch===k}">${esc(l)}</button>`).join('')}</div>
+ <div class="jobpills"><div class="jobsch" role="group" aria-label="Schedule">${[['any','Any schedule'],...JOBSCH.map(x=>[x,x])].map(([k,l])=>`<button type="button" class="pill${f.sch===k?' on':''}" data-jsch="${esc(k)}" aria-pressed="${f.sch===k}">${esc(l)}</button>`).join('')}<span class="jobsep" aria-hidden="true"></span></div><div class="jobsch jobwh" role="group" aria-label="Where">${[['any','Any place'],...JOBWHERE.map(x=>[x,x])].map(([k,l])=>`<button type="button" class="pill${f.where===k?' on':''}" data-jwh="${esc(k)}" aria-pressed="${f.where===k}">${esc(l)}</button>`).join('')}</div></div>
  <div class="jobnear"><button type="button" class="mapbtn" data-mapit="1">${MAPIC}Map</button><div class="jobmi" role="group" aria-label="Distance">${[[0,'Any distance'],[5,'Within 5 mi'],[10,'10 mi'],[25,'25 mi'],[50,'50 mi']].map(([k,l])=>`<button type="button" class="${f.mi===k?'on':''}" data-jmi="${k}" aria-pressed="${f.mi===k}">${l}</button>`).join('')}</div><div class="jobso" role="group" aria-label="Sort"><span>Sort</span>${[['pay','Best pay'],['near','Closest to me']].map(([k,l])=>`<button type="button" class="${f.sort===k?'on':''}" data-jso="${k}" aria-pressed="${f.sort===k}">${l}</button>`).join('')}</div></div>
  <div class="seg jobswitch" role="tablist" aria-label="Show"><button role="tab" data-jsw="a" class="${f.side!=='b'?'on':''}" aria-selected="${f.side!=='b'}">Looking for work <small>${seek.length}</small></button><button role="tab" data-jsw="b" class="${f.side==='b'?'on':''}" aria-selected="${f.side==='b'}">Hiring <small>${hire.length}</small></button></div>
- <div class="jobbook show-${f.side==='b'?'b':'a'}"><div class="jobcol a"><div class="jobcolh"><b>Looking for work</b><small>${f.sort==='near'?'Closest first':'Lowest rate first'}</small></div>${seek.length?seek.map(x=>card(x,'a')).join(''):`<p class="bempty">Nobody ${f.mi?'within '+f.mi+' miles':'with this schedule'} yet.</p>`}</div>
- <div class="jobcol b"><div class="jobcolh"><b>Hiring</b><small>${f.sort==='near'?'Closest first':'Highest pay first'}</small></div>${hire.length?hire.map(x=>card(x,'b')).join(''):`<p class="bempty">Nobody hiring ${f.mi?'within '+f.mi+' miles':'with this schedule'} yet.</p>`}</div></div>
+ <div class="jobbook show-${f.side==='b'?'b':'a'}"><div class="jobcol a"><div class="jobcolh"><b>Looking for work</b><small>${f.sort==='near'?'Closest first':'Lowest rate first'}</small></div>${seek.length?seek.map(x=>card(x,'a')).join(''):`<p class="bempty">Nobody ${f.mi?'within '+f.mi+' miles':'with these choices'} yet.</p>`}</div>
+ <div class="jobcol b"><div class="jobcolh"><b>Hiring</b><small>${f.sort==='near'?'Closest first':'Highest pay first'}</small></div>${hire.length?hire.map(x=>card(x,'b')).join(''):`<p class="bempty">Nobody hiring ${f.mi?'within '+f.mi+' miles':'with these choices'} yet.</p>`}</div></div>
  ${jobDealBar()}
  <details class="sec rdeals jobsay"><summary><h2>What people in this line of work say</h2><span class="small">${pct}% recommend it, ${fmt(Rr.n)} reviews</span></summary><div class="jobsayl"><div><b class="ka">Good Stuff</b>${Rr.likes.slice(0,3).map(x=>`<p>${esc(x.t)}<small>${esc(x.n)}, ${esc(x.w)}</small></p>`).join('')}</div><div><b class="kb">Not Great</b>${Rr.dis.slice(0,3).map(x=>`<p>${esc(x.t)}<small>${esc(x.n)}, ${esc(x.w)}</small></p>`).join('')}</div></div></details>
  <p class="note">${JOBNOTE} Pay, people and businesses are sample data.</p></div>`;
  const re=()=>{const y=scrollY;return viewJobRole(s).then(()=>scrollTo(0,y))};
  app.querySelectorAll('[data-jsch]').forEach(b=>b.onclick=()=>{f.sch=b.dataset.jsch;re()});
+ app.querySelectorAll('[data-jwh]').forEach(b=>b.onclick=()=>{f.where=b.dataset.jwh;re()});
  app.querySelectorAll('[data-jmi]').forEach(b=>b.onclick=()=>{f.mi=+b.dataset.jmi;re()});
  app.querySelectorAll('[data-jso]').forEach(b=>b.onclick=()=>{f.sort=b.dataset.jso;re()});
  app.querySelectorAll('[data-jsw]').forEach(b=>b.onclick=()=>{f.side=b.dataset.jsw;app.querySelectorAll('[data-jsw]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});const bk=app.querySelector('.jobbook');bk.classList.toggle('show-a',f.side==='a');bk.classList.toggle('show-b',f.side==='b')});
@@ -7015,7 +7030,7 @@ const mtint=m=>`color-mix(in srgb,${MAKERC[m]||'#8F8A80'} 20%,#121110)`;
 const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>Back to Browse</a>`;
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
-const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
+const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
 const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#A99BE0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],...(gm==='modern'?[]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
 /* a console card opens the market for the console itself; its page links on to the games */
 const conIdx=p=>{let j=p.hw.findIndex(h=>hwIsCon(h.k));if(j<0)j=p.hw.findIndex(h=>h.k==='add-on');return j};
@@ -7033,14 +7048,18 @@ function viewConsoles(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
 function conGroups(groups,q,card){const G=groups.map(([m,ps])=>[m,ps.filter(p=>!q||(p.name+' '+p.short+' '+m).toLowerCase().includes(q)).sort((a,b)=>a.year-b.year)]).filter(g=>g[1].length);
  return G.length?G.map(([m,ps])=>`<section class="mgrp" style="--gt:${mtint(m)};--mc:${MAKERC[m]||'#999'}"><div class="mgh"><h2><a href="#maker-${slug(m)}">${esc(m)}</a></h2><span class="small">${ps.length} system${ps.length>1?'s':''}, ${fmt(ps.reduce((s,p)=>s+p.games,0))} games</span></div><div class="cgrid">${ps.map(card).join('')}</div></section>`).join(''):'<p class="empty">No console matches that.</p>'}
 async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm==='modern'?MCLASSICS:CLASSICS;
- const S0=await load('data/search.json');const S=S0.filter(r=>PK[r[1]]&&gmOf(PK[r[1]])===gm);const sk=gm==='modern'?'agm':'ag';const f=st[sk]||(st[sk]={q:'',con:'all',dec:'all',sort:'pop',shown:100});if(!f.kind)f.kind='games';
+ const [S0,FC]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]}))]);const S=S0.filter(r=>PK[r[1]]&&gmOf(PK[r[1]])===gm);const sk=gm==='modern'?'agm':'ag';const f=st[sk]||(st[sk]={q:'',con:'all',dec:'all',sort:'pop',shown:100});if(!f.kind)f.kind='games';if(!f.gen)f.gen='all';
+ /* genre and publisher come from the search facets, row for row with the search list */
+ if(!S0._ix)S0._ix=new Map(S0.map((r,i)=>[r,i]));const fr=r=>FC.r[S0._ix.get(r)]||[-1,-1],gOf=r=>FC.g[fr(r)[0]]||'',pOf=r=>FC.p[fr(r)[1]]||'';
+ const GENS=[...new Set(S.map(gOf).filter(g=>g&&g!=='N/A'&&g!=='Demo'))].sort((a,b)=>a.localeCompare(b));
  const HC=hwAll(gm,'consoles').length,HA=hwAll(gm,'acc').length,hwk=f.kind!=='games';
  const decs=gm==='modern'?['2010s','2020s']:['1970s','1980s','1990s','2000s'];
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / All games</p>${gameLinks(X.all,gm)}${BHEAD(X.home,hwk?(f.kind==='consoles'?'All consoles':'All accessories'):'All games',hwk?`Search ${fmt(f.kind==='consoles'?HC:HA)} ${f.kind==='consoles'?'consoles and handhelds':'controllers, add-ons and accessories'}. Each has its own market.`:`Search all ${fmt(S.length)} games. Pick one to open its market.`,'')}
  <div class="seg agkind" role="tablist" aria-label="Search">${[['games','Games',S.length],['consoles','Consoles',HC],['acc','Accessories',HA]].map(([k,l,n])=>`<button role="tab" data-agk="${k}" class="${f.kind===k?'on':''}" aria-selected="${f.kind===k}">${l} <small>${fmt(n)}</small></button>`).join('')}</div>
- ${BSRCH('agq',hwk?(f.kind==='consoles'?'Console name, like genesis or game boy':'Name or console, like zapper or n64'):'Title or series, like zelda or mega man',f.q,hwk?'Search hardware':'Search games')}
- <div class="agbar nos">
+ ${BSRCH('agq',hwk?(f.kind==='consoles'?'Console name, like genesis or game boy':'Name or console, like zapper or n64'):'Title, series or publisher, like zelda or konami',f.q,hwk?'Search hardware':'Search games')}
+ <div class="agbar nos${hwk?'':' ag3'}">
  <select id="agcon" aria-label="Console"><option value="all">All consoles</option>${[...PL].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.key}"${f.con===p.key?' selected':''}>${esc(p.name)}</option>`).join('')}</select>
+ ${hwk?'':`<select id="aggen" aria-label="Genre"><option value="all">All genres</option>${GENS.map(g=>`<option${f.gen===g?' selected':''}>${esc(g)}</option>`).join('')}</select>`}
  <select id="agsort" aria-label="Sort"><option value="pop"${f.sort==='pop'?' selected':''}>Best known first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Decade">${['all',...decs].map(d=>`<button type="button" class="pill${f.dec===d?' on':''}" data-dec="${d}" aria-pressed="${f.dec===d}">${d==='all'?'Any year':d}</button>`).join('')}</div>
  <div id="agres"></div></div>`;
@@ -7049,13 +7068,13 @@ async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm
    const hb={pop:(a,b)=>(b.p.games-a.p.games)||a.j-b.j,az:(a,b)=>a.h.n.localeCompare(b.h.n),old:(a,b)=>(a.h.y||9999)-(b.h.y||9999)||a.h.n.localeCompare(b.h.n),new:(a,b)=>(b.h.y||0)-(a.h.y||0)||a.h.n.localeCompare(b.h.n)};H.sort(hb[f.sort]);
    $('#agres').innerHTML=`<p class="small agn">${fmt(H.length)} result${H.length===1?'':'s'}${H.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${H.length?`<div class="hwlist agh">${H.slice(0,f.shown).map(({p,h,j})=>hwRow(p,j,HWK[h.k]+', '+p.short)).join('')}</div>${H.length>f.shown?`<button type="button" class="btn ghost more" id="agmore">Show ${fmt(Math.min(100,H.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another console.</p>'}`;
    const mo=$('#agmore');if(mo)mo.onclick=()=>{f.shown+=100;draw()};return}
-  let L=S.filter(r=>PK[r[1]]&&(f.con==='all'||r[1]===f.con)&&(f.dec==='all'||(r[3]&&String(r[3]).startsWith(f.dec.slice(0,3))))&&(!W.length||W.every(w=>r[0].toLowerCase().includes(w))));
+  let L=S.filter(r=>PK[r[1]]&&(f.con==='all'||r[1]===f.con)&&(f.gen==='all'||gOf(r)===f.gen)&&(f.dec==='all'||(r[3]&&String(r[3]).startsWith(f.dec.slice(0,3))))&&(!W.length||W.every(w=>(r[0]+' '+pOf(r)).toLowerCase().includes(w))));
   const by={pop:(a,b)=>(CS.has(b[0])-CS.has(a[0]))||(b[4]-a[4])||(PK[b[1]].games-PK[a[1]].games)||a[0].localeCompare(b[0]),az:(a,b)=>a[0].localeCompare(b[0]),old:(a,b)=>(a[3]||9999)-(b[3]||9999)||a[0].localeCompare(b[0]),new:(a,b)=>(b[3]||0)-(a[3]||0)||a[0].localeCompare(b[0])};
   L.sort(by[f.sort]);
   $('#agres').innerHTML=`<p class="small agn">${fmt(L.length)} game${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist">${L.slice(0,f.shown).map(r=>{const p=PK[r[1]];return `<a href="#g-${r[1]}-${r[2]}" style="--mc:${MAKERC[p.maker]||'#999'}"><b>${esc(r[0])}</b><span class="agc">${esc(p.short)}</span><span class="agy">${r[3]||''}</span><span class="aggo">Market${CHEV}</span></a>`}).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="agmore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another console.</p>'}`;
   const mo=$('#agmore');if(mo)mo.onclick=()=>{f.shown+=100;draw()};};
  const q=$('#agq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
- $('#agcon').onchange=e=>{f.con=e.target.value;f.shown=100;draw()};$('#agsort').onchange=e=>{f.sort=e.target.value;draw()};
+ $('#agcon').onchange=e=>{f.con=e.target.value;f.shown=100;draw()};$('#agsort').onchange=e=>{f.sort=e.target.value;draw()};{const ge=$('#aggen');if(ge)ge.onchange=e=>{f.gen=e.target.value;f.shown=100;draw()}}
  app.querySelectorAll('[data-agk]').forEach(b=>b.onclick=()=>{if(f.kind===b.dataset.agk)return;f.kind=b.dataset.agk;f.q='';f.shown=100;const y=scrollY;viewAllGames(gm).then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{f.dec=b.dataset.dec;f.shown=100;app.querySelectorAll('[data-dec]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()});
  draw();
@@ -7319,7 +7338,48 @@ function viewDeal(id){
 function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',d.role==='buyer'?'pay':'confirm payment','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
 
 // ---------- pinball browse ----------
-const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A']]);
+const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A'],['pgenres','By genre','Sports, space, horror','#8FBF93'],['pdesigners','By designer','Lawlor, Ritchie and more','#B888D2']]);
+/* pinball genres: IPDB's free-text themes grouped into a few genres (a machine can sit in more than one) */
+const PGEN=[['sports','Sports',/sport|baseball|football|basketball|bowling|golf|soccer|futbol|hockey|boxing|tennis|ski|olympic|darts|wrestling|surf|skating|bicycl/i,'Baseball, bowling, golf and every other game'],
+ ['racing','Cars and racing',/racing|automobile|motorcycle|cars\b|hot rod|trucks|speed/i,'Race cars, motorcycles, trucks'],
+ ['space','Space and sci-fi',/space|alien|science fiction|sci-fi|robot|futur|planet|astronaut|rocket/i,'Outer space, aliens and robots'],
+ ['fantasy','Fantasy and myth',/fantasy|myth|legend|magic|wizard|dragon|medieval|knight|castle|fairy/i,'Wizards, dragons and legends'],
+ ['horror','Horror and monsters',/horror|monster|halloween|zombie|vampire|ghost|haunted|creature|skull|supernatural|occult|witch/i,'Monsters, haunted houses, zombies'],
+ ['licensed','Movies, TV and stars',/licensed|movie|television|tv show|comic|superhero|celebrit|show business|cartoon/i,'Licensed films, shows and famous names'],
+ ['music','Music and dance',/music|danc|rock|band\b|sing/i,'Rock bands, dancing and records'],
+ ['cards','Cards and gambling',/card|gambl|casino|poker|dice|slot|bingo|roulette|lotter/i,'Playing cards, casinos and dice'],
+ ['billiards','Billiards',/billiard|\bpool\b/i,'Eight ball and other pool tables'],
+ ['west','The Old West',/american west|western|cowboy|rodeo|native american|frontier|outlaw/i,'Cowboys, rodeos and the frontier'],
+ ['travel','Travel and adventure',/adventure|travel|places|nautical|boat|aviation|aircraft|sail|ship|tropic|hawaii|safari|jungle|island|treasure/i,'Ships, planes, islands and treasure'],
+ ['circus','Circus and fun fair',/circus|carnival|amusement|clown|fun ?house/i,'Circus tents, carnivals and fun houses'],
+ ['history','History and war',/histor|military|warfare|wartime|combat|pirate|war\b/i,'Pirates, soldiers and the past'],
+ ['beach','Beach and summer',/beach|swim|summer|bathing|water ski/i,'Beaches, bathing and summer days'],
+ ['animals','Animals',/animal|\bdogs?\b|\bcats?\b|birds?|horses?\b|fish|zoo|dinosaur/i,'Dogs, horses, dinosaurs and more']];
+const pinGen=m=>m._g||(m._g=m.th?PGEN.filter(g=>g[2].test(m.th)).map(g=>g[0]):[]);
+const pinDes=m=>m._d||(m._d=(m.d||'').split(/\s*,\s*/).filter(Boolean));
+const PMADE=[['all','Number made'],['u100','Fewer than 100 made'],['u1k','100 to 999 made'],['u5k','1,000 to 4,999 made'],['big','5,000 or more made']];
+const madeOk=(m,v)=>v==='all'||(m.pr!=null&&(v==='u100'?m.pr<100:v==='u1k'?m.pr>=100&&m.pr<1000:v==='u5k'?m.pr>=1000&&m.pr<5000:m.pr>=5000));
+function pinDesigners(PB){const C={};PB.forEach(m=>pinDes(m).forEach(n=>{const x=C[n]||(C[n]={n,c:0,y0:9999,y1:0,mk:{}});x.c++;if(m.y){x.y0=Math.min(x.y0,m.y);x.y1=Math.max(x.y1,m.y)}x.mk[m.mf]=(x.mk[m.mf]||0)+1}));
+ return Object.values(C).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n))}
+async function viewPGenres(){
+ const PB=await load('data/pinball.json');const by={};PB.forEach(m=>pinGen(m).forEach(g=>(by[g]=by[g]||[]).push(m)));
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By genre</p>${pinLinks('pgenres')}${BHEAD('pinball','Genres','Machines grouped by what they are about, from baseball to monsters. A machine can sit in more than one genre.','')}${BSRCH('pgq','Search all machines','','Search machines')}
+ <div class="eragrid">${PGEN.filter(g=>by[g[0]]).map(([k,n,,d],ix)=>{const L=by[k];const top=[...L].sort((a,b)=>(b.pr||0)-(a.pr||0)).slice(0,5);const c=PINC[ix%PINC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} machines</span></div><p class="erad">${esc(d)}</p>
+  <div class="eratop">${top.map(m=>`<a href="#pm-${m.i}"><b>${esc(m.t)}</b><small>${esc(m.mf)}${m.y?', '+m.y:''}</small></a>`).join('')}</div>
+  <a class="pbtn" href="#pinball-all" data-gogen="${k}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
+ app.querySelectorAll('[data-gogen]').forEach(a=>a.onclick=()=>{st.pa={...(st.pa||{}),q:'',era:'all',mk:'all',d:'all',g:a.dataset.gogen,shown:100}});
+ const q=$('#pgq');if(q)q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.pa={...(st.pa||{}),q:q.value,era:'all',g:'all',shown:100};NAV.h='pinball-all'}};
+}
+async function viewPDesigners(){
+ const PB=await load('data/pinball.json');const L=pinDesigners(PB);const srt=st.pdSort||'big';
+ const card=x=>{const mk=Object.entries(x.mk).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>e[0]).join(', ');return `<a class="mkcard" href="#pinball-all" data-godes="${esc(x.n)}" style="--gt:${ptint(x.n)};--mc:${pmc(x.n)}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} machine${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}${mk?', '+esc(mk):''}</span></a>`};
+ const draw=v=>azGrid(srt==='big'?L.slice(0,v?400:120):L,card,v,srt).replace('No maker matches that.','No designer matches that.');
+ const bind=()=>{bindAz();app.querySelectorAll('[data-godes]').forEach(a=>a.onclick=()=>{st.pa={...(st.pa||{}),q:'',era:'all',mk:'all',g:'all',d:a.dataset.godes,shown:100}})};
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By designer</p>${pinLinks('pdesigners')}${BHEAD('pinball','Designers',`${fmt(L.length)} people credited with designing machines, from Harry Williams to Pat Lawlor and Steve Ritchie. Open one to see their machines.`,'')}${BSRCH('pdq','Find a designer','','Find a designer')}
+ ${azSeg(srt).replace('Sort makers','Sort designers')}<div id="pdgrid">${draw('')}</div></div>`;bind();
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.pdSort=b.dataset.azs;viewPDesigners()});
+ const i=$('#pdq');i.oninput=()=>{$('#pdgrid').innerHTML=draw(i.value.trim().toLowerCase());bind()};
+}
 const pmc=n=>PINC[hash(n)%PINC.length];
 const ptint=n=>`color-mix(in srgb,${pmc(n)} 20%,#121110)`;
 const azKey=n=>n.replace(/^[^A-Za-z0-9]+/,'').toUpperCase();
@@ -7348,22 +7408,27 @@ async function viewPEras(){
  const eq=$('#peq');if(eq)eq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.pa={...(st.pa||{}),q:eq.value,era:'all',shown:100};NAV.h='pinball-all'}};
 }
 async function viewPinAll(){
- const PB=await load('data/pinball.json'),meta=await load('data/pinball_meta.json');const f=st.pa=Object.assign({q:'',era:'all',mk:'all',sort:'prod',shown:100},st.pa||{});
+ const PB=await load('data/pinball.json'),meta=await load('data/pinball_meta.json');const f=st.pa=Object.assign({q:'',era:'all',mk:'all',g:'all',d:'all',pl:'all',made:'all',sort:'prod',shown:100},st.pa||{});
+ const DS=pinDesigners(PB).filter(x=>x.c>=5||x.n===f.d).sort((a,b)=>a.n.localeCompare(b.n));
  const makers=meta.makers.filter(x=>x.n!=='Unknown'&&(x.c>=8||(x.y1||0)>=2015)).sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'}));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / All machines</p>${pinLinks('pinball-all')}${BHEAD('pinball','All machines',`Search all ${fmt(PB.length)} machines. Pick one to open its market.`,'')}${BSRCH('paq','Title, theme or nickname, like TAF or monsters',f.q,'Search machines')}
- <div class="agbar nos">
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / All machines</p>${pinLinks('pinball-all')}${BHEAD('pinball','All machines',`Search all ${fmt(PB.length)} machines. Pick one to open its market.`,'')}${BSRCH('paq','Title, theme, designer or nickname, like TAF or Lawlor',f.q,'Search machines')}
+ <div class="agbar nos ag3">
  <select id="pamk" aria-label="Maker"><option value="all">All makers</option>${makers.map(x=>`<option${f.mk===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <select id="pag" aria-label="Genre"><option value="all">All genres</option>${PGEN.map(([k,n])=>`<option value="${k}"${f.g===k?' selected':''}>${esc(n)}</option>`).join('')}</select>
+ <select id="pad" aria-label="Designer"><option value="all">All designers</option>${DS.map(x=>`<option${f.d===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <select id="papl" aria-label="Players"><option value="all">Any players</option><option value="1"${f.pl==='1'?' selected':''}>1 player</option><option value="2"${f.pl==='2'?' selected':''}>2 players</option><option value="4"${f.pl==='4'?' selected':''}>4 or more</option></select>
+ <select id="pamade" aria-label="Number made">${PMADE.map(([k,l])=>`<option value="${k}"${f.made===k?' selected':''}>${esc(l)}</option>`).join('')}</select>
  <select id="pasort" aria-label="Sort"><option value="prod"${f.sort==='prod'?' selected':''}>Most made first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Era">${[['all','Any era'],...ERAS.map(([e])=>[e,e])].map(([v,l])=>`<button type="button" class="pill${f.era===v?' on':''}" data-pera="${esc(v)}" aria-pressed="${f.era===v}">${esc(l)}</button>`).join('')}</div>
  <div id="pares"></div></div>`;
  const draw=()=>{const W=f.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let L=PB.filter(m=>(f.era==='all'||m.era===f.era)&&(f.mk==='all'||m.mf===f.mk)&&(!W.length||W.every(w=>(m.t+' '+m.mf+' '+(m.ab||'')+' '+(m.th||'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(w.normalize('NFD').replace(/[\u0300-\u036f]/g,'')))));
+  let L=PB.filter(m=>(f.era==='all'||m.era===f.era)&&(f.mk==='all'||m.mf===f.mk)&&(f.g==='all'||pinGen(m).includes(f.g))&&(f.d==='all'||pinDes(m).includes(f.d))&&(f.pl==='all'||(f.pl==='4'?m.pl>=4:String(m.pl)===f.pl))&&madeOk(m,f.made)&&(!W.length||W.every(w=>(m.t+' '+m.mf+' '+(m.ab||'')+' '+(m.th||'')+' '+(m.d||'')+' '+(m.a||'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(w.normalize('NFD').replace(/[\u0300-\u036f]/g,'')))));
   const k=t=>t.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();
   const by={prod:(a,b)=>(b.pr||0)-(a.pr||0)||k(a.t).localeCompare(k(b.t)),az:(a,b)=>k(a.t).localeCompare(k(b.t)),new:(a,b)=>(b.y||0)-(a.y||0),old:(a,b)=>(a.y||9999)-(b.y||9999)};L.sort(by[f.sort]);
-  $('#pares').innerHTML=`<p class="small agn">${fmt(L.length)} machine${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist pal">${L.slice(0,f.shown).map(m=>`<a href="#pm-${m.i}" style="--mc:${pmc(m.mf)}"><b>${esc(m.t)}</b><span class="agc">${esc(m.mf)}</span><span class="agera" style="--ec:${ERAC[m.era]}">${esc(m.era)}</span><span class="agy">${m.y||''}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="pamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another era.</p>'}`;
+  $('#pares').innerHTML=`<p class="small agn">${fmt(L.length)} machine${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist pal">${L.slice(0,f.shown).map(m=>`<a href="#pm-${m.i}" style="--mc:${pmc(m.mf)}"><b>${esc(m.t)}</b><span class="agc">${esc(m.mf)}</span><span class="agera" style="--ec:${ERAC[m.era]}">${esc(m.era)}</span><span class="agy">${m.y||''}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="pamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or loosen a filter.</p>'}`;
   const mo=$('#pamore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
  const q=$('#paq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
- $('#pamk').onchange=e=>{f.mk=e.target.value;f.shown=100;draw()};$('#pasort').onchange=e=>{f.sort=e.target.value;draw()};
+ [['pamk','mk'],['pag','g'],['pad','d'],['papl','pl'],['pamade','made']].forEach(([id,k])=>$('#'+id).onchange=e=>{f[k]=e.target.value;f.shown=100;draw()});$('#pasort').onchange=e=>{f.sort=e.target.value;draw()};
  app.querySelectorAll('[data-pera]').forEach(b=>b.onclick=()=>{f.era=b.dataset.pera;f.shown=100;app.querySelectorAll('[data-pera]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()});
  draw();
 }
@@ -7432,20 +7497,23 @@ async function viewCars(){
  app.querySelectorAll('[data-gobs]').forEach(b=>b.onclick=()=>{st.ca={...(st.ca||{}),bs:b.dataset.gobs,shown:100};NAV.h='cars-all'});
 }
 async function viewCarsAll(){
- const CA=await load('data/cars.json'),MK=await carMakes();const f=st.ca=Object.assign({q:'',mk:'all',bs:'all',dec:'all',sort:'col',shown:100},st.ca||{});
+ const CA=await load('data/cars.json'),MK=await carMakes();const f=st.ca=Object.assign({q:'',mk:'all',bs:'all',dec:'all',cls:'all',stat:'all',sort:'col',shown:100},st.ca||{});
+ const cls=e=>CTIER.luxe.includes(e.mk)?'exotic':CTIER.prem.includes(e.mk)?'premium':'everyday';
  const decs=[...new Set(CA.flatMap(carDecs))].sort((a,b)=>b-a);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / All cars</p>${carLinks('cars-all')}${BHEAD('cars','All cars',`Search all ${fmt(CA.length)} models. Pick one to open its market.`,'')}${BSRCH('caq','Make or model, like bronco or 911',f.q,'Search cars')}
- <div class="agbar nos" style="grid-template-columns:1fr 1fr 1fr"><select id="camk" aria-label="Make"><option value="all">All makes</option>${[...MK].sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'})).map(x=>`<option${f.mk===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <div class="agbar nos ag3"><select id="camk" aria-label="Make"><option value="all">All makes</option>${[...MK].sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'})).map(x=>`<option${f.mk===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
  <select id="cadec" aria-label="Decade"><option value="all">Any year</option>${decs.map(d=>`<option value="${d}"${String(f.dec)===String(d)?' selected':''}>${d}s</option>`).join('')}</select>
+ <select id="cacls" aria-label="Class"><option value="all">Any class</option>${[['exotic','Exotic'],['premium','Premium'],['everyday','Everyday']].map(([k,l])=>`<option value="${k}"${f.cls===k?' selected':''}>${l}</option>`).join('')}</select>
+ <select id="castat" aria-label="Status"><option value="all">Old and new</option>${[['col','Collector cars'],['cur','Still made'],['gone','No longer made']].map(([k,l])=>`<option value="${k}"${f.stat===k?' selected':''}>${l}</option>`).join('')}</select>
  <select id="casort" aria-label="Sort"><option value="col"${f.sort==='col'?' selected':''}>Collector cars first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z by make</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Body style">${[['all','Any body'],...BSORD.map(b=>[b,b])].map(([v,l])=>`<button type="button" class="pill${f.bs===v?' on':''}" data-cbs="${esc(v)}" aria-pressed="${f.bs===v}">${esc(l)}</button>`).join('')}</div><div id="cares"></div></div>`;
  const draw=()=>{const W=f.q.toLowerCase().split(/\s+/).filter(Boolean);
-  let L=CA.filter(e=>(f.mk==='all'||e.mk===f.mk)&&(f.bs==='all'||e.bs.includes(f.bs))&&(f.dec==='all'||carDecs(e).includes(+f.dec))&&(!W.length||W.every(w=>carHit(e,w))));
+  let L=CA.filter(e=>(f.mk==='all'||e.mk===f.mk)&&(f.bs==='all'||e.bs.includes(f.bs))&&(f.cls==='all'||cls(e)===f.cls)&&(f.stat==='all'||(f.stat==='col'?!!e.col:f.stat==='cur'?carY1(e)>=2024:carY1(e)<2024))&&(f.dec==='all'||carDecs(e).includes(+f.dec))&&(!W.length||W.every(w=>carHit(e,w))));
   const by={col:(a,b)=>((b.col||0)-(a.col||0))||a.mk.localeCompare(b.mk)||a.md.localeCompare(b.md),az:(a,b)=>a.mk.localeCompare(b.mk)||a.md.localeCompare(b.md),new:(a,b)=>carY1(b)-carY1(a)||a.md.localeCompare(b.md),old:(a,b)=>carY0(a)-carY0(b)||a.md.localeCompare(b.md)};L.sort(by[f.sort]);
   $('#cares').innerHTML=`<p class="small agn">${fmt(L.length)} model${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist pal carl">${L.slice(0,f.shown).map(carRow).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="camore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or Any body.</p>'}`;
   const mo=$('#camore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
  const q=$('#caq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
- $('#camk').onchange=e=>{f.mk=e.target.value;f.shown=100;draw()};$('#cadec').onchange=e=>{f.dec=e.target.value;f.shown=100;draw()};$('#casort').onchange=e=>{f.sort=e.target.value;draw()};
+ [['camk','mk'],['cadec','dec'],['cacls','cls'],['castat','stat']].forEach(([id,k])=>$('#'+id).onchange=e=>{f[k]=e.target.value;f.shown=100;draw()});$('#casort').onchange=e=>{f.sort=e.target.value;draw()};
  app.querySelectorAll('[data-cbs]').forEach(b=>b.onclick=()=>{f.bs=b.dataset.cbs;f.shown=100;app.querySelectorAll('[data-cbs]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()});
  draw();
 }
@@ -7831,7 +7899,7 @@ async function openFav(){NAV.h='watchlist';return;
 
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
-function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
+function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
@@ -8793,7 +8861,7 @@ async function route(){try{sweepPosts()}catch(e){}
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
- const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
+ const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
@@ -8827,6 +8895,8 @@ async function route(){try{sweepPosts()}catch(e){}
   else if((m=h.match(/^deal-(\d+)$/)))viewDeal(m[1]);
   else if(h==='pmakers')await viewPMakers();
   else if(h==='peras')await viewPEras();
+  else if(h==='pgenres')await viewPGenres();
+  else if(h==='pdesigners')await viewPDesigners();
   else if(h==='pinball-all')await viewPinAll();
   else if((m=h.match(/^fx-([a-z]+)$/))&&FXT[m[1]])await viewFx(m[1]);
   else if((m=h.match(/^fxi-(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewFxItem(+m[1]);if(m[2]&&m[2]!=='market'&&last!==h)jump=1}
@@ -8869,6 +8939,10 @@ async function route(){try{sweepPosts()}catch(e){}
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
 $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else NAV.h='search'};
 window.addEventListener('hashchange',route);
+/* a filter that is set (not "all") is lit; the sort menu never is */
+const litSel=root=>(root||document).querySelectorAll('.agbar select').forEach(x=>{if(x.getAttribute('aria-label')!=='Sort')x.classList.toggle('on',x.value!=='all')});
+document.addEventListener('change',e=>{const x=e.target;if(x&&x.matches&&x.matches('.agbar select'))litSel(x.closest('.agbar'))});
+new MutationObserver(()=>litSel(app)).observe(app,{childList:true});
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
 function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
