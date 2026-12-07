@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796675016-5630
+  - Latest version: 1796676138-ec72
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -848,3 +848,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Note: L2's `.fill` is a 0-width bar (and `.book .fill` forces opacity 0), so L2 tiles are coloured directly.
 - `.mapcta` (Map pills) and `.mapft .mapclose` are turned back, so they keep the dark-mode look: solid navy (#141e30) with the bright marigold → cyan edge. Flipped, the blend came out brown → teal.
 - Dark mode is unchanged (`--tier` is only read in light mode).
+
+## 1796676138-ec72 — Light mode switch in both menus; bold prices in light mode
+- The **Light mode** switch (`.mtheme[data-theme-sw]`, role=switch, bold label, on/off track `.thsw`) sits directly under "Profile and settings" in the avatar menu (`.memenu`) and in the ☰ drawer's Account group (bound in `fillDrawer`). The Settings → Profile Appearance card stays.
+- Light mode bolds every price (700): `.px` (L2 / MC tiles), `.clitf b`, `.bkpc b`, `.bkprice b`, `.jobpay`, `.bkhp`, `.mp`, `.ppprice b`, `.figs .d`, `.prints b`, `.hsd b`, `.maprow>b`, `.mpdh>b`. Found by `tools/theme/find_prices.py` (text starting with $). Dark mode weights are unchanged.

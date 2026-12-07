@@ -5368,6 +5368,16 @@ html[data-theme=light] .mapft .mapclose{background:linear-gradient(#141e30,#141e
 
 html[data-theme=light] body #app .book .lvl>div.l2p{background:rgb(calc(24*(1 - var(--tier,1))) calc(23*(1 - var(--tier,1))) calc(20*(1 - var(--tier,1))))!important}
 html[data-theme=light] body #app .book .lvl>div.l2p,html[data-theme=light] body #band .list>:is(.tickw,a.tick,.hrow){box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.08),0 6px 16px -8px rgba(255,255,255,.22)!important}
+
+/* the Light mode switch, in the avatar menu and the drawer: a bold row with an on/off track */
+html body :is(#mem,.memenu,.ckdrawer) .mtheme{display:flex;align-items:center;gap:10px;width:100%;cursor:pointer}
+html body :is(#mem,.memenu,.ckdrawer) .mtheme>b{font-weight:700}
+html body :is(.memenu,.ckdrawer) .thsw{margin-left:auto;position:relative;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none;transition:background .15s}
+html body :is(.memenu,.ckdrawer) .thsw i{position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+html body :is(.memenu,.ckdrawer) .mtheme[aria-checked=true] .thsw{background:rgba(255,255,255,.45)}
+html body :is(.memenu,.ckdrawer) .mtheme[aria-checked=true] .thsw i{transform:translateX(14px)}
+/* light mode: every price is bold */
+html[data-theme=light] :is(.px,.clitf b,.bkpc b,.bkprice b,.jobpay,.bkhp,.bkhp b,.mp,.ppprice b,.figs .d,.prints b,.hsd b,.maprow>b,.mpdh>b,.dtsheet h2){font-weight:700!important}
 </style>
 </head>
 <body>
@@ -8842,8 +8852,8 @@ async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').s
  <a href="#me-posts">${ic('<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>')}Blotter</a>
  <a href="#me-saved">${ic('<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>')}Listings</a>
  <a href="#baskets">${ic('<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/>')}Baskets${st.colls.length?`<i class="mb">${st.colls.length}</i>`:''}</a>
- <button type="button" class="mesep mtheme" role="switch" aria-checked="${isLight()}" data-theme-sw="1">${ic('<path d="M12 3.5 A8.5 8.5 0 1 0 20.5 12 A6.5 6.5 0 0 1 12 3.5 Z"/>')}Light mode<span class="thsw" aria-hidden="true"><i></i></span></button>
- <a href="#me">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>')}Profile and settings</a>`;
+ <a href="#me" class="mesep">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>')}Profile and settings</a>
+ <button type="button" class="mtheme" role="switch" aria-checked="${isLight()}" data-theme-sw="1">${ic('<path d="M12 3.5 A8.5 8.5 0 1 0 20.5 12 A6.5 6.5 0 0 1 12 3.5 Z"/>')}<b>Light mode</b><span class="thsw" aria-hidden="true"><i></i></span></button>`;
  {const tb=m.querySelector('[data-theme-sw]');tb.onclick=e=>{e.stopPropagation();setTheme(isLight()?'dark':'light');tb.setAttribute('aria-checked',isLight())}}
  m.hidden=false;$('#me').setAttribute('aria-expanded','true');
  m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;$('#me').setAttribute('aria-expanded','false')});
@@ -8949,8 +8959,9 @@ function drawerHTML(){
  </div>
  <div class="dkgrp"><p>Account</p>
  ${row('#me',/^me$|^me-profile$/,'<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>','Profile and settings','')}
+ <button type="button" class="dki mtheme" role="switch" aria-checked="${isLight()}" data-theme-sw="1">${ic('<path d="M12 3.5 A8.5 8.5 0 1 0 20.5 12 A6.5 6.5 0 0 1 12 3.5 Z"/>')}<b>Light mode</b><span class="thsw" aria-hidden="true"><i></i></span></button>
  </div>`}
-async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
+async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();{const tb=d.querySelector('[data-theme-sw]');if(tb)tb.onclick=e=>{e.stopPropagation();setTheme(isLight()?'dark':'light');tb.setAttribute('aria-checked',isLight())}}try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
 function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
 function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}freeze('ckdraw')}
 const drawerTo=(to,done)=>tween(curP,to,tms(to-curP,DW(),260,700),EIO,drawerPos,done);
