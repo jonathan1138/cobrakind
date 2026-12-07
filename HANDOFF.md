@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796679703-72b7
+  - Latest version: 1796680550-726e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -866,3 +866,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ## 1796679703-72b7 — light mode: semibold MC titles, bold MC prices
 - MC tile titles (`#band .tick b`) and prices (`.tick .px`) are pinned to 400 by high-specificity rules (`html body #band .split:not(.rated) .half.a .tick b`, `html body #band .tick .px`), so the earlier light-mode bold-prices rule never reached MC.
 - Light mode now overrides with higher specificity: titles 600 (`#band .split:not(.rated) .half .list a.tick>b`, hot rows `.hlist .hrow .hti>b`), prices 700 (`… a.tick .px`, `.hrow .hsd>b`). Dark mode stays 400 / 400.
+
+## 1796680550-726e — light mode: light blue board cards
+- L2 and MC tiles in light mode take the basket card's lighter blue. Pre-flip formula `rgb(calc(22 - 7*t) calc(36 - 11*t) calc(54 - 15*t))` with t = `--tier` shows #D0DEF0 for the top price tier, stepping to #DEE8F6. Edge and shadow unchanged.
+- To go back to the white cards: `rgb(calc(24*(1 - t)) calc(23*(1 - t)) calc(20*(1 - t)))` (light grey #E7E8EB → white).
