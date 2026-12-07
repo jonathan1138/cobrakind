@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796680550-726e
+  - Latest version: 1796680821-ac75
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -870,3 +870,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ## 1796680550-726e — light mode: light blue board cards
 - L2 and MC tiles in light mode take the basket card's lighter blue. Pre-flip formula `rgb(calc(22 - 7*t) calc(36 - 11*t) calc(54 - 15*t))` with t = `--tier` shows #D0DEF0 for the top price tier, stepping to #DEE8F6. Edge and shadow unchanged.
 - To go back to the white cards: `rgb(calc(24*(1 - t)) calc(23*(1 - t)) calc(20*(1 - t)))` (light grey #E7E8EB → white).
+
+## 1796680821-ac75 — light mode board cards a notch darker
+- Tile formula `rgb(calc(27 - 7*t) calc(44 - 11*t) calc(66 - 15*t))`: top tier #C6D7ED, stepping to #D4E1F3. Was #D0DEF0 → #DEE8F6 (`22/36/54` base).
