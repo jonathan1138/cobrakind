@@ -4657,6 +4657,86 @@ html body .agbar select.on{background:rgba(255,255,255,.1)!important;border-colo
 html body .clcard{position:relative}
 html body .clcard::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none;z-index:4}
 html body .clcard:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+
+/* ===== BASKETS (Dec 6): one board like the market boards. Navy ink frame, pill tabs in the workflow order,
+   underlined kind tabs, abyss cards with a thin outline that runs round the picture too ===== */
+html body .bkhd{padding-bottom:4px}
+html body .bkhd .lede{max-width:none}
+html body .clnone .bkbtn{margin-top:8px}
+html body .bkhow>li{position:relative;padding:0;transition:box-shadow .15s,background .15s}
+html body .bkhow>li>button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:11px 14px;width:100%;height:100%;border-radius:12px;cursor:pointer}
+html body .bkhow>li:not(:has(>button)){padding:11px 14px}
+html body .bkhow>li>button:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+html body .bkhow>li:has(>button):hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+html body .bkhow>li.on{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+html body .bkhow>li b{font:600 14.5px Inter,sans-serif;color:var(--bone)}
+html body .bkhow>li span:not(.bkn){font-size:13px;color:var(--mist);line-height:1.38}
+html body .bkboard{margin:6px 0 18px;padding:8px;border-radius:14px;background:var(--pg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html body .bkbtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+html body .bkbtn{height:36px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:var(--pg);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+html body .bkbtn.a{color:var(--cobra);justify-self:start}
+html body .bkbtn.b{color:var(--kind);justify-self:end}
+html body .bkbtn:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.04)}
+html body .bkbtabs{display:flex;gap:6px}
+html body .bkbtabs .pill{min-height:36px;padding:4px 16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:transparent;color:var(--mist);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body .bkbtabs .pill:hover{border-color:rgba(255,255,255,.3);color:var(--bone)}
+html body .bkbtabs .pill.on{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+html body .bkbsub{display:flex;justify-content:center;gap:26px;margin:0 -8px;padding:0 8px;border-bottom:1px solid rgba(255,255,255,.14)}
+html body .bkbsub .bsc{height:46px;padding:0 2px;border:0;background:transparent;color:var(--mist);font:500 13.5px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 -2px 0 transparent}
+html body .bkbsub .bsc:hover{color:var(--bone)}
+html body .bkbsub .bsc.on{color:#fff;font-weight:600;box-shadow:inset 0 -2px 0 #fff}
+html body .bkbin{padding:12px 6px 0}
+html body .bkboard .clfilt{margin:0 0 12px}
+html body .bkboard .clfrow{gap:8px}
+html body .bkboard .bksort{flex:none;height:40px;padding:0 12px;border:1px solid var(--hair);border-radius:8px;background:var(--pg);color:var(--bone);font:500 13.5px Inter,sans-serif}
+html body .bkboard>.clgrid,html body .bkboard>.clnone,html body .bkboard>.arctbl,html body .bkboard>:last-child{margin:0 6px 6px}
+html body .bkboard .clnone{border-color:rgba(255,255,255,.14)}
+/* cards: abyss, outline on top of everything inside */
+html body .clcard,html body .clit{position:relative;background:#112233!important;border:0!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden}
+html body .clcard::after,html body .clit::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;pointer-events:none;z-index:4}
+html body .clcard:hover,html body .clit:hover{background:#16293D!important}
+html body .clcard:hover::after,html body .clit:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important}
+html body .clcard .clstrip,html body .clit .clart,html body .clcard .clcov{background:radial-gradient(120% 110% at 50% 0%,#18304A,#0E1B2B 75%)!important}
+html body .clcard .clstrip{border-bottom:1px solid rgba(255,255,255,.08)}
+html body .clit .clart{border-bottom:1px solid rgba(255,255,255,.08)}
+/* item cards in a basket: prices on one line, the button full width underneath */
+html body .clit .clitf{flex-direction:column;align-items:stretch;gap:10px}
+html body .clit .clitf>span:first-child{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+html body .clit .clitf .bkpc{margin:0}
+html body .clit .clitf>.pbtn,html body .clit .clitf>a.pbtn{width:100%;justify-content:center;text-align:center}
+html body .clit .clitf .bkacts{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:760px){
+ html body .clhead.bkhd{flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:10px}
+ html body .clhead.bkhd>div{min-width:0;flex:1 1 auto}
+ html body .clhead.bkhd .bkhb{margin-top:6px}
+ html body .bkhd .bkhb .pa{height:32px;min-height:32px;padding:0 12px;font-size:13px}
+ html body .w>.bkhow{display:grid!important;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);margin:10px 0 12px}
+ html body .w>.bkhow>li>button,html body .w>.bkhow>li:not(:has(>button)){padding:8px 6px;align-items:center;text-align:center}
+ html body .w>.bkhow>li b{font-size:12.5px;gap:5px;white-space:nowrap}
+ html body .w>.bkhow>li span:not(.bkn){display:none}
+ html body .w>.bkhow .bkarr svg{width:15px;height:15px}
+ html body .bkboard{margin:4px -6px 14px;padding:6px}
+ html body .bkbtop{grid-template-columns:1fr 1fr;gap:6px}
+ html body .bkbtop .bkbtabs{grid-column:1/-1;grid-row:2;overflow-x:auto;scrollbar-width:none;margin:2px -6px 0;padding:0 6px}
+ html body .bkbtop .bkbtabs::-webkit-scrollbar{display:none}
+ html body .bkbtabs .pill{flex:none;min-height:32px;padding:3px 12px;font-size:13.5px}
+ html body .bkbtn{justify-self:stretch!important;height:34px}
+ html body .bkbsub{justify-content:flex-start;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -6px;padding:0 12px}
+ html body .bkbsub::-webkit-scrollbar{display:none}
+ html body .bkbsub .bsc{flex:none;height:42px}
+ html body .bkbin{padding:10px 2px 0}
+ html body .bkboard .clfrow{flex-wrap:wrap}
+ html body .bkboard .clfrow .bsr{flex:1 1 100%}
+ html body .bkboard .clfrow .clfbtn,html body .bkboard .bksort{flex:1 1 0;height:38px;min-height:38px}
+ html body .bkboard>.clgrid,html body .bkboard>.clnone,html body .bkboard>:last-child{margin:0 2px 4px}
+}
+html body .clit{display:flex;flex-direction:column}
+html body .clit .clitb{display:flex;flex-direction:column;flex:1 1 auto}
+html body .clit .clitf{margin-top:auto!important;padding-top:8px}
+html body .clit .clitf>span:first-child{display:block!important}
+html body .clit .clitf>span:first-child .bkpc{float:right}
+@media(max-width:760px){html body .clit .clitf>span:first-child .bkpc{float:none;display:block;margin-top:2px}}
+/* ===== END BASKETS ===== */
 </style>
 </head>
 <body>
@@ -8216,7 +8296,7 @@ function basketCard(c,I){const cc=bkCalc(c,I);const its=cc.its;const cov=(c.phot
 const collCard=basketCard;
 
 async function viewCollections(){
- const f=st.cf||(st.cf={who:'sale',kind:'all',sort:'deal'});if(!['sale','want','show','fol','mine'].includes(f.who))f.who='sale';if(!f.mk)f.mk=[];if(!f.mode)f.mode='any';if(f.q==null)f.q='';
+ const f=st.cf||(st.cf={who:st.colls.length?'mine':'sale',kind:'all',sort:'deal'});if(!['sale','want','show','fol','mine'].includes(f.who))f.who='mine';if(!f.mk)f.mk=[];if(!f.mode)f.mode='any';if(f.q==null)f.q='';
  const mine=myBaskets(),mineA=mine.filter(c=>!bkEnd(c)),mineX=mine.filter(c=>bkEnd(c)),bkArc=f.who==='mine'&&arcMode('bk')==='arc',comm=commBaskets(),all=[...mineA.filter(c=>c.vis!=='private'),...comm];
  const I=await collInfo([...new Set([...all,...mine].flatMap(c=>c.refs))]);const CC=new Map([...all,...mine].map(c=>[c.id,bkCalc(c,I)]));
  const nSale=all.filter(c=>bkForSale(c,CC.get(c.id))).length,isW=c=>bkWant(c)&&(c.vis==='show'||bkWanted(c,CC.get(c.id))),nWant=all.filter(isW).length;
@@ -8238,13 +8318,19 @@ async function viewCollections(){
  const chip=k=>{const o=MO.get(k)||{l:k.slice(2),ty:k[0]==='g'?'Group':'Item'};return `<button type="button" class="fchip clmk${k[0]==='g'?' grp':''}" data-mkx="${esc(k)}" aria-label="Remove ${esc(o.l)}">${esc(o.l)} <span aria-hidden="true">×</span></button>`};
  const active=f.mk.length||W.length||f.kind!=='all';
  const empty=f.who==='fol'?[st.follows.length?'The people you follow have no baskets out yet.':'You are not following anyone yet.','Open a member profile from a listing or a basket and tap Follow.']:f.who==='mine'?['No baskets yet.','Start one here, or tap Add to a basket on any item page.']:f.who==='sale'?['No baskets for sale yet.','Put one of yours up for sale from its page.']:f.who==='want'?['No want baskets yet.','Start a want basket: a wish list you can keep, share, or post with one bid for the lot.']:['Nothing here yet.','Showcases are baskets members show off but are not selling.'];
- app.innerHTML=`<div class="w"><div class="clhead"><div><h1>Baskets</h1><p class="lede">A basket groups items from one market or many. Keep it to yourself, show it off, or sell it whole and piece by piece. A want basket does the same for what you are after.</p></div><span class="bkhb"><a class="pa ghost" href="#sets">Sets</a><button type="button" class="pa a" data-newcoll="1">New basket</button></span></div>
- ${bkFlow(f.who==='want')}
- <div class="clbar">${seg('who',[['sale',`For sale${nSale?' ('+nSale+')':''}`],['want',`Wanted${nWant?' ('+nWant+')':''}`],['show','Showcases'],['fol',`Following${st.follows.length?' ('+st.follows.length+')':''}`],['mine',`My baskets${mineA.length?' ('+mineA.length+')':''}`]])}<div class="clchips">${[['all','All'],['Video games','Games'],['hw','Consoles'],['Pinball','Pinball'],['Cars','Cars'],['Funko Pop','Funko']].map(([v,l])=>`<button type="button" class="pill${f.kind===v?' on':''}" data-cf="kind:${v}">${l}</button>`).join('')}<select id="clsort" aria-label="Sort">${SO.map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select></div></div>
- <div class="clfilt"><div class="clfrow">${BSRCH('clq','Search baskets, members or items',f.q,'Search baskets')}<button type="button" class="clfbtn${f.mk.length?' on':''}" data-mkopen="1" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>Markets${f.mk.length?`<i>${f.mk.length}</i>`:''}</button></div>
+ const tabs=[['mine',`My baskets${mineA.length?' ('+mineA.length+')':''}`],['show','Showcases'],['sale',`For sale${nSale?' ('+nSale+')':''}`],['want',`Wanted${nWant?' ('+nWant+')':''}`],['fol',`Following${st.follows.length?' ('+st.follows.length+')':''}`]];
+ const KINDS=[['all','All'],['Video games','Games'],['hw','Consoles'],['Pinball','Pinball'],['Cars','Cars'],['Funko Pop','Funko']];
+ app.innerHTML=`<div class="w"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Group items from any market, then keep them, showcase them or sell them as one.</p></div><span class="bkhb"><a class="pa ghost" href="#sets">Sets</a></span></div>
+ ${bkFlow(f.who==='want',f.who)}
+ <section class="bkboard" aria-label="Baskets">
+  <div class="bkbtop"><button type="button" class="bkbtn a" data-newwant="1">New want basket</button><div class="bkbtabs" role="tablist" aria-label="Show">${tabs.map(([v,l])=>`<button role="tab" type="button" class="pill${f.who===v?' on':''}" data-cf="who:${v}" aria-selected="${f.who===v}">${l}</button>`).join('')}</div><button type="button" class="bkbtn b" data-newcoll="1">New basket</button></div>
+  <div class="bkbsub" role="group" aria-label="Kind">${KINDS.map(([v,l])=>`<button type="button" class="bsc${f.kind===v?' on':''}" data-cf="kind:${v}" aria-pressed="${f.kind===v}">${l}</button>`).join('')}</div>
+  <div class="bkbin">
+  <div class="clfilt"><div class="clfrow">${BSRCH('clq','Search baskets, members or items',f.q,'Search baskets')}<button type="button" class="clfbtn${f.mk.length?' on':''}" data-mkopen="1" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>Markets${f.mk.length?`<i>${f.mk.length}</i>`:''}</button><select id="clsort" class="bksort" aria-label="Sort">${SO.map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
   ${f.mk.length?`<div class="clmkbar"><span class="clmklab">Has</span>${f.mk.map(chip).join('')}${f.mk.length>1?`<div class="seg clmode" role="group" aria-label="Match"><button type="button" data-mode="any" class="${f.mode==='any'?'on':''}" aria-pressed="${f.mode==='any'}">Any</button><button type="button" data-mode="all" class="${f.mode==='all'?'on':''}" aria-pressed="${f.mode==='all'}">All</button></div>`:''}</div>`:''}
   <div class="clres">${f.who==='mine'?arcSw('bk',mineA.length,mineX.length):''}<span>${L.length} basket${L.length===1?'':'s'}</span>${active?'<button type="button" class="fclear" data-clclear="1">Clear filters</button>':''}</div></div>
- ${bkArc?arcTable(bkArcRows(L),active?'No archived baskets match.':'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.'):L.length?`<div class="clgrid">${L.map(c=>basketCard(c,I)).join('')}</div>`:active?`<div class="clnone"><p><b>No baskets match.</b></p><p class="small">Try fewer markets, switch to Any of these, or clear the search.</p><button type="button" class="pa ghost" data-clclear="1">Clear filters</button></div>`:`<div class="clnone"><p><b>${empty[0]}</b></p><p class="small">${empty[1]}</p>${f.who==='mine'||f.who==='sale'?'<button type="button" class="pa a" data-newcoll="1">New basket</button>':f.who==='want'?'<button type="button" class="pa a" data-newwant="1">New want basket</button>':''}</div>`}
+ ${bkArc?arcTable(bkArcRows(L),active?'No archived baskets match.':'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.'):L.length?`<div class="clgrid">${L.map(c=>basketCard(c,I)).join('')}</div>`:active?`<div class="clnone"><p><b>No baskets match.</b></p><p class="small">Try fewer markets, switch to Any of these, or clear the search.</p><button type="button" class="pa ghost" data-clclear="1">Clear filters</button></div>`:`<div class="clnone"><p><b>${empty[0]}</b></p><p class="small">${empty[1]}</p>${f.who==='mine'||f.who==='sale'?'<button type="button" class="bkbtn b" data-newcoll="1">New basket</button>':f.who==='want'?'<button type="button" class="bkbtn a" data-newwant="1">New want basket</button>':''}</div>`}
+ </div></section>
  <p class="note">Sample members and baskets. Values use each item's fair value in its market.</p></div>`;
  const rer=(focusId)=>{const y=scrollY;return viewCollections().then(()=>{scrollTo(0,y);if(focusId){const i=$('#'+focusId);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}})};
  app.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.cf.split(':');f[k]=v;if(k==='who')f.mk=[];rer()});bindArc(()=>rer());
@@ -8255,14 +8341,14 @@ async function viewCollections(){
  app.querySelectorAll('[data-clclear]').forEach(b=>b.onclick=()=>{f.mk=[];f.q='';f.kind='all';rer()});
  app.querySelectorAll('[data-mkopen]').forEach(b=>b.onclick=()=>openCollMarkets([...MO.values()],f.mk,sel=>{f.mk=sel;rer()}));
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const k=b.dataset.like;st.collLikes.has(k)?st.collLikes.delete(k):st.collLikes.add(k);saveColls();rer()});
- app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',f.who==='want'?{side:'want'}:null));
+ app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
  app.querySelectorAll('[data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
 }
 /* the three steps of a basket, joined by arrows: cyan for what you have, marigold for what you want */
-function bkFlow(w){const S=w?[['List it','A private wish list of what you are after, with what it would cost as the markets move.'],['Share it','Members see it and can offer you the pieces they have.'],['Bid on it','One bid for the lot, posted in every item\'s market. Take single pieces too, and your bid drops as you find them.']]
-  :[['Keep it','A private list of what you own, with its value as the markets move.'],['Show it','Put it on the board for members to like and talk about.'],['Sell it','One price for the lot. Allow single pieces too, and the basket price drops as they sell.']];
+function bkFlow(w,who){const S=w?[['List it','Gather what you are after. Private, priced as the markets move.'],['Share it','Let members see it and offer you the pieces they have.'],['Bid on it','One bid for the lot, posted in every item\'s market.']]
+  :[['Keep it','Gather what you own from any market. Private, valued as the markets move.','mine'],['Showcase it','Let members see it, like it and post on its board.','show'],['Sell it','One price for the lot. Sell single pieces too, if you like.','sale']];
  const AR='<i class="bkarr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 H19 M13 6 L19 12 L13 18"/></svg></i>';
- return `<ol class="bkhow${w?' wb':''}" aria-label="${w?'How a want basket works':'How a basket works'}">${S.map(([t,d],k)=>`${k?AR:''}<li><b><span class="bkn">${k+1}</span>${t}</b><span>${d}</span></li>`).join('')}</ol>`}
+ return `<ol class="bkhow${w?' wb':''}" aria-label="${w?'How a want basket works':'How a basket works'}">${S.map(([t,d,k0],n)=>{const k=who!=null&&k0;return `${n?AR:''}<li${k&&who===k?' class="on"':''}>${k?`<button type="button" data-cf="who:${k}" aria-label="${t}: show ${({mine:'my baskets',show:'showcases',sale:'baskets for sale'})[k]}">`:''}<b><span class="bkn">${n+1}</span>${t}</b><span>${d}</span>${k?'</button>':''}</li>`}).join('')}</ol>`}
 
 async function viewColl(id){
  const mineC=st.colls.find(c=>c.id===id),S0=COMMC.find(c=>c.id===id);

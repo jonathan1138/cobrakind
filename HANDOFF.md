@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796607683-4fef
+  - Latest version: 1796608391-52cb
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -526,3 +526,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Dec 6: hero art below the panel past 30% (1796607683-4fef)
 - `fitHeroArt()` changed: when the browse panel would cover more than 30% of the picture's width, the picture keeps its full width and starts 14px below the panel (inline `margin-top` and a reduced `min-height`, both !important), with the same bottom edge. Under 30% it still overlaps on glass (Retro games). Narrowing from the left was dropped.
+
+### Dec 6: Baskets as one board (1796608391-52cb)
+- Hub (`viewCollections`) rebuilt like the market board: `.bkboard` navy frame with a top row (New want basket marigold left, pill tabs centre, New basket cyan right), underlined kind tabs (`.bkbsub .bsc`), then search, Markets filter and sort on one row, then the grid.
+- Tab order follows the workflow: My baskets, Showcases, For sale, Wanted, Following. Default tab is My baskets if you have any, else For sale.
+- `bkFlow(w,who)`: steps renamed Keep it / Showcase it / Sell it with new wording; on the Baskets page each step is a button that opens its tab, and the current one wears the selected look. Want version: List it / Share it / Bid on it. Home (welcome) calls `bkFlow(false)` with no `who`, so its steps stay plain.
+- Lede shortened. Sets stays top right. New basket (board and empty state) always makes a have basket; New want basket makes a want one.
+- Cards (`.clcard`, `.clit`): abyss #112233, hover #16293D, 1px outline drawn by ::after above the picture so it runs all the way round; picture areas use a dark navy gradient. Item cards in a basket: fair value and single piece on one line, the button full width at the bottom, aligned across a row.
+- Phones: flow becomes three compact chips; board buttons split one row, tabs scroll sideways.
+- CSS lives in the `BASKETS (Dec 6)` block at the end of the stylesheet.
