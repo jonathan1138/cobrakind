@@ -4737,6 +4737,16 @@ html body .clit .clitf>span:first-child{display:block!important}
 html body .clit .clitf>span:first-child .bkpc{float:right}
 @media(max-width:760px){html body .clit .clitf>span:first-child .bkpc{float:none;display:block;margin-top:2px}}
 /* ===== END BASKETS ===== */
+
+/* in-app confirm / prompt, above any open sheet */
+html body .modal.ckask{z-index:60;background:rgba(5,9,16,.45)}
+html body .ckaskb{width:min(420px,100%);padding:20px 22px}
+html body .ckaskb h2{margin:0 0 6px;font:600 18px Inter,sans-serif;color:var(--bone)}
+html body .ckaskb p{margin:0 0 4px;color:var(--mist);font-size:14px;line-height:1.45}
+html body .ckaskb .pin{width:100%;box-sizing:border-box;margin:10px 0 2px}
+html body .ckaskb .sheetft{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}
+html body .ckaskb .sheetft>*{flex:none!important;width:auto!important;min-width:0!important;padding:0 18px}
+html body .ckaskb .pgo.dz{color:#FF8A80;border-color:color-mix(in srgb,#FF8A80 55%,transparent)!important}
 </style>
 </head>
 <body>
@@ -4754,6 +4764,7 @@ html body .clit .clitf>span:first-child .bkpc{float:right}
 <nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a><a href="#me-posts" data-tab="me-posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 H17 L13.5 4.5 M20 16 H7 L10.5 19.5"/></svg><span>Blotter</span></a></nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="intm" hidden></div>
+<div class="modal ckask" id="ckask" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -6102,7 +6113,7 @@ async function viewJobRole(s){
  app.querySelectorAll('[data-jmi]').forEach(b=>b.onclick=()=>{f.mi=+b.dataset.jmi;re()});
  app.querySelectorAll('[data-jso]').forEach(b=>b.onclick=()=>{f.sort=b.dataset.jso;re()});
  app.querySelectorAll('[data-jsw]').forEach(b=>b.onclick=()=>{f.side=b.dataset.jsw;app.querySelectorAll('[data-jsw]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});const bk=app.querySelector('.jobbook');bk.classList.toggle('show-a',f.side==='a');bk.classList.toggle('show-b',f.side==='b')});
- app.querySelectorAll('[data-jrm]').forEach(b=>b.onclick=()=>{if(!confirm('Remove your post?'))return;st.jobPosts=st.jobPosts.filter(p=>p.id!==b.dataset.jrm);saveJobs();toast('Post removed');re()});
+ app.querySelectorAll('[data-jrm]').forEach(b=>b.onclick=async()=>{if(!(await ckAsk({title:'Remove your post?',ok:'Remove',danger:true})))return;st.jobPosts=st.jobPosts.filter(p=>p.id!==b.dataset.jrm);saveJobs();toast('Post removed');re()});
  app.querySelectorAll('[data-jc]').forEach(b=>b.onclick=()=>{const [side,id]=b.dataset.jc.split(':');const x=(side==='a'?P.seek:P.hire).find(y=>y.id===id);if(!x)return;
   const who={n:side==='a'?x.n:x.co,ini:x.ini,ac:x.ac,st:x.st};const about={t:`${x.head} (${jobPay(x.pay,x.u)})`,href:'#job-'+r.slug,side:side==='a'?'want':'sell',price:jobHr(x.pay,x.u),label:side==='a'?'Looking for work':'Hiring'};
   openJobContact(r,x,side,who,about)});
@@ -8160,6 +8171,16 @@ function fitHeroArt(){document.querySelectorAll('#app .w.hero:not(.hubhd)').forE
 addEventListener('ck:routed',()=>{fitHeroArt();requestAnimationFrame(fitHeroArt)});
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitHeroArt,60)})}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeroArt);
+/* in-app confirm and prompt: the browser's own confirm() and prompt() are blocked inside the artifact frame,
+   so they always answered "no". ckAsk resolves true/false, or the typed text (null on cancel) when input is given */
+function ckAsk({title,body='',ok='OK',danger=false,input=null,max=60}){return new Promise(res=>{const box=$('#ckask');const prev=document.activeElement;
+ box.innerHTML=`<div class="sheet ckaskb" role="alertdialog" aria-modal="true" aria-labelledby="cka-h"${body?' aria-describedby="cka-b"':''}><h2 id="cka-h">${esc(title)}</h2>${body?`<p id="cka-b">${esc(body)}</p>`:''}${input!=null?`<input type="text" class="pin" id="cka-i" maxlength="${max}" value="${esc(input)}" aria-labelledby="cka-h">`:''}<div class="sheetft"><button type="button" class="fclear" data-ckn="1">Cancel</button><button type="button" class="pgo ${danger?'dz':'a'}" data-cky="1">${esc(ok)}</button></div></div>`;
+ box.hidden=false;const inp=$('#cka-i');const yes=box.querySelector('[data-cky]');
+ const done=v=>{box.hidden=true;box.innerHTML='';document.removeEventListener('keydown',kd,true);if(prev&&prev.focus)try{prev.focus()}catch(e){}res(v)};
+ const kd=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();done(input!=null?null:false)}else if(e.key==='Enter'&&(inp?document.activeElement===inp:true)){e.preventDefault();done(inp?inp.value:true)}};
+ document.addEventListener('keydown',kd,true);
+ box.querySelector('[data-ckn]').onclick=()=>done(input!=null?null:false);yes.onclick=()=>done(inp?inp.value:true);box.onclick=e=>{if(e.target===box)done(input!=null?null:false)};
+ if(inp){inp.focus();inp.select()}else yes.focus()})}
 /* ---------- collections ---------- */
 function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.follows=loadJ('ck-follows',[])}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}
@@ -8247,7 +8268,7 @@ function bindBoard(c,rer){const t=$('#cptxt');if(!t)return;const go=$('#cpgo');t
  go.onclick=()=>{const v=t.value.trim();if(!v)return;(st.collPosts[c.id]=st.collPosts[c.id]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();toast('Posted');rer().then(()=>{const b=$('#cboard');if(b)b.scrollIntoView({block:'end'})})};
  app.querySelectorAll('[data-cpl]').forEach(b=>b.onclick=()=>{const k=c.id+':'+b.dataset.cpl;st.cpLikes.has(k)?st.cpLikes.delete(k):st.cpLikes.add(k);saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-cpr]').forEach(b=>b.onclick=()=>{t.value='@'+b.dataset.cpr+' ';t.focus();t.setSelectionRange(t.value.length,t.value.length);t.oninput()});
- app.querySelectorAll('[data-cpd]').forEach(b=>b.onclick=()=>{if(!confirm('Delete your post?'))return;st.collPosts[c.id]=(st.collPosts[c.id]||[]).filter(p=>p.id!==b.dataset.cpd);saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
+ app.querySelectorAll('[data-cpd]').forEach(b=>b.onclick=async()=>{if(!(await ckAsk({title:'Delete your post?',ok:'Delete',danger:true})))return;st.collPosts[c.id]=(st.collPosts[c.id]||[]).filter(p=>p.id!==b.dataset.cpd);saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-cprep]').forEach(b=>b.onclick=()=>toast('Thanks. Our team will take a look'))}
 /* ---------- baskets ----------
    A basket groups items from one market or many. The owner picks how it is used:
@@ -8406,8 +8427,8 @@ async function viewColl(id){
   app.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.sold,re));
   app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
-  app.querySelector('[data-rename]').onclick=()=>{const n=prompt('Basket name',mineC.name);if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
-  app.querySelector('[data-delcoll]').onclick=()=>{if(confirm(`Delete "${mineC.name}"? The items stay in the catalog.`)){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
+  app.querySelector('[data-rename]').onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
+  app.querySelector('[data-delcoll]').onclick=async()=>{if(await ckAsk({title:`Delete "${mineC.name}"?`,body:'The basket and its photos go away. The items stay in the catalog.',ok:'Delete basket',danger:true})){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
   app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=()=>{mineC.items.splice(+b.dataset.rmit,1);saveColls();toast('Removed from the basket');re()});
   const fi=$('#clphin');if(fi)fi.onchange=async()=>{mineC.photos=mineC.photos||[];for(const fl of [...fi.files].slice(0,BKMAXPH-mineC.photos.length))mineC.photos.push(await shrinkImage(fl,1000));saveColls();toast('Photos added');re()};
   app.querySelectorAll('[data-phrm]').forEach(b=>b.onclick=()=>{mineC.photos.splice(+b.dataset.phrm,1);saveColls();re()});
@@ -8534,7 +8555,7 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
   box.querySelectorAll('[data-asback]').forEach(b=>b.onclick=()=>openCollAddItem(coll,done,1));
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keep();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#asph'),f.photos,ITMAXPH,'asf',()=>{keep();draw()});
-  $('#asgo').onclick=()=>{keep();const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!confirm(`${coll.name} already has ${it.title}. Add another one?`))return;
+  $('#asgo').onclick=async()=>{keep();const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
    S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});openBkSession(coll,done)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
 function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(coll),n=S.items.length;
@@ -8547,7 +8568,7 @@ function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(c
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
  box.querySelectorAll('[data-srm]').forEach(b=>b.onclick=()=>{S.items.splice(+b.dataset.srm,1);openBkSession(coll,done)});
  box.querySelector('[data-more]').onclick=()=>openCollAddItem(coll,done,1);
- box.querySelector('[data-scancel]').onclick=()=>{if(n&&!confirm(`Leave without saving? The ${n} item${n===1?'':'s'} you added will not be kept.`))return;st.bkSess=null;box.hidden=true};
+ box.querySelector('[data-scancel]').onclick=async()=>{if(n&&!(await ckAsk({title:'Leave without saving?',body:`The ${n} item${n===1?'':'s'} you added will not be kept.`,ok:'Leave',danger:true})))return;st.bkSess=null;box.hidden=true};
  $('#ssave').onclick=()=>{S.items.forEach(x=>coll.items.unshift({ref:x.ref,cond:x.cond,note:x.note,photos:x.photos,added:x.added}));saveColls();st.bkSess=null;box.hidden=true;toast(`${n} item${n===1?'':'s'} saved to ${coll.name}`);done&&done()}}
 /* every console, handheld, controller and add-on of one system, to pick from directly */
 function openHwPick(p,side,coll,done){const box=$('#intm');const order=['console','handheld','controller','add-on','accessory'];
@@ -8637,9 +8658,9 @@ function openAddColl(it){
   box.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{keepF();f.side=b.dataset.as;f.vis=f.side==='want'?'private':'show';draw()});
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keepF();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#acph'),f.photos,ITMAXPH,'acf',()=>{keepF();draw()});
-  $('#acgo').onclick=()=>{keepF();let c;
+  $('#acgo').onclick=async()=>{keepF();let c;
    if(f.sel==='new'){if(!f.name.trim()){const n=$('#acn');n.focus();n.classList.add('bad');return}c={id:'m'+Date.now().toString(36),side:f.side,name:f.name.trim(),desc:'',vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:[]};st.colls.unshift(c)}else c=st.colls.find(x=>x.id===f.sel);
-   if(c.items.some(x=>x.ref===it.ref&&!x.sold)&&!confirm(`${c.name} already has this. Add another one?`))return;
+   if(c.items.some(x=>x.ref===it.ref&&!x.sold)&&!(await ckAsk({title:`${c.name} already has this.`,body:'Add another one?',ok:'Add another'})))return;
    c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:bkWant(c)?[]:f.photos.slice(0,ITMAXPH),added:Date.now()});saveColls();box.hidden=true;toast(`Added to ${c.name}`);it.after&&it.after()};
  };
  const keepF=()=>{const n=$('#acn');if(n)f.name=n.value;const t=$('#acnote');if(t)f.note=t.value};
@@ -8915,7 +8936,7 @@ function openShare(o){const url=o.url||location.href,t=o.text||o.title||'Cobra K
  const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),200);removeEventListener('keydown',kd)};const kd=e=>{if(e.key==='Escape')close()};addEventListener('keydown',kd);
  w.onclick=e=>{if(e.target===w)close()};w.querySelector('.shx').onclick=close;
  w.querySelectorAll('.sht').forEach(a=>a.addEventListener('click',()=>setTimeout(close,150)));
- w.querySelector('[data-copy]').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{toast('Link copied');close()}).catch(()=>{prompt('Copy this link',url)})};
+ w.querySelector('[data-copy]').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{toast('Link copied');close()}).catch(()=>{ckAsk({title:'Copy this link',ok:'Done',input:url,max:2000})})};
  const nb=w.querySelector('[data-native]');if(nb)nb.onclick=()=>{navigator.share({title:o.title,text:t,url}).then(close).catch(()=>{})};
  w.querySelector('.shx').focus()}
 /* per-market L2 (order book) colours, Reddit-style: each market has its own colour */

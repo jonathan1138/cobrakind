@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796608391-52cb
+  - Latest version: 1796608595-f1e1
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -535,3 +535,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Cards (`.clcard`, `.clit`): abyss #112233, hover #16293D, 1px outline drawn by ::after above the picture so it runs all the way round; picture areas use a dark navy gradient. Item cards in a basket: fair value and single piece on one line, the button full width at the bottom, aligned across a row.
 - Phones: flow becomes three compact chips; board buttons split one row, tabs scroll sideways.
 - CSS lives in the `BASKETS (Dec 6)` block at the end of the stylesheet.
+
+### Dec 6: in-app confirm and prompt (1796608595-f1e1)
+- Native `confirm()`/`prompt()` are blocked in the artifact frame and always returned no, so Delete basket (and Rename) did nothing.
+- New `ckAsk({title,body,ok,danger,input,max})` (before the collections block) shows a small dialog in `#ckask` (z-index 60, above open sheets) and resolves true/false, or the text (null on cancel) when `input` is given. Enter confirms, Escape cancels.
+- Every confirm/prompt now uses it: delete basket, rename basket, delete board post, remove job post, add a duplicate item (two places), leave the scan session, and the copy-link fallback. Don't add native dialogs again.
