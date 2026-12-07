@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796602385-f0f8`
+  - Latest version: `1796602659-7e90`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -458,3 +458,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - JD's screenshot showed two swipes at once: the Claude app's web view ran its own history swipe-back (the whole web view sliding over a snapshot of an older page) on top of ours. That native swipe is what made pages "jump off".
 - Fix: on touch screens (`TOUCHNAV` = `pointer: coarse`) navigation replaces the address instead of adding history, so the web view has nothing to swipe back to. All 41 `location.hash=` assignments now go through `NAV.h=` (a setter: `location.replace` on phones, `location.hash` on desktop), and a document click handler does the same for `<a href="#…">` links on phones. Going back on phones is our own page stack (back button, edge pull). Desktop keeps browser Back and history.
 - Side effect: on Android the hardware back button now leaves the page instead of stepping back through it.
+
+### Edge claim (1796602659-7e90)
+- JD still sees the double swipe, also from the GitHub Pages link (Safari). Safari's own back swipe cannot be switched off by a page; it appears whenever the tab has a previous page (e.g. opened from the GitHub repo page). In a fresh tab or from the Home Screen (standalone) it has nothing to go back to.
+- touchstart is now non-passive and calls preventDefault for touches starting within 22px of the left edge that are not on a link, button or field, which keeps the browser's swipe out where the browser honours it. Start zone widened to 44px.

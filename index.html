@@ -7894,13 +7894,15 @@ function underlay(){const U=document.createElement('div');U.className='ckunder';
  if(sn){const n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
  const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);return U}
 function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);U.querySelector('.ckshade').style.opacity=.55*(1-f)}
-(()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[];const EDGE=30;
+(()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[];const EDGE=44;
  const blocked=()=>{const m=document.getElementById('intm');if(m&&!m.hidden)return true;if(document.querySelector('.shov,.dsbg,.celebg,.zbox'))return true;const q=document.getElementById('q');return q&&document.activeElement===q};
  const vel=()=>{if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1];return (b.x-a.x)/Math.max(1,b.t-a.t)};
  addEventListener('touchstart',e=>{mode=null;lock=false;if(e.touches.length!==1||pulling)return;const t=e.touches[0];
   if(drawerOn){if(t.clientX<DW()-10)return;mode='close'}
   else{if(t.clientX>EDGE||blocked())return;const top=/^(welcome|home)$/.test((location.hash||'#home').slice(1));mode=!top?'back':innerWidth<=760?'menu':null;if(!mode)return}
-  sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}]},{passive:true});
+  sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}];
+  /* claim a touch that starts right at the edge, so where the browser allows it, its own swipe-back stays out (taps on buttons there still work) */
+  if(mode!=='close'&&t.clientX<22&&e.cancelable&&!(e.target.closest&&e.target.closest('a,button,input,select,textarea,label,[role=button]')))e.preventDefault()},{passive:false});
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8){if(e.cancelable&&Math.abs(dx)>=Math.abs(dy))e.preventDefault();return}if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;return}lock=true;
    if(mode==='back'){freeze('ckback');U=underlay()}else if(mode==='menu')prepDrawer()}
