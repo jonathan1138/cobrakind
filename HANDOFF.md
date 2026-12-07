@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796662507-742d
+  - Latest version: 1796663042-490a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -780,3 +780,16 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Tapping a row or dot while the card is up brings it back down first so the map shows. `mapBack.was.card` restores the card state on the way back from a post.
 - `.leaflet-bottom` lifted 18px on phones so the attribution clears the card.
 - Test: `tools/maps/test_list_card.py`.
+
+## 1796663042-490a — Map on the market board; back-to-me on the map again
+- Market component (#band), Listings mode: a `.mapcta.bmapc` pill sits on the centre line between the two halves (`data-mapit="band"`).
+  - Desktop: level with the "Wanted near you" / "For sale near you" headings; the halves' `h3` get 72px padding toward the centre so nothing overlaps.
+  - Phones: in the gap between the two sort buttons (count hidden).
+  - z-index 30 so the frosted headers don't cover it.
+- `bandMapCtx(K,d)` builds the map from the same filtered rows: nearest first, at most 150 a side, `k` = the row's `regPost` key, `sel` = `#band a[href="#post-<key>"]`.
+  - `byOf(x,pk)` (split out of `rowBy`) gives the same poster name as the row.
+  - Title = the crumb's last part (e.g. "Retro video games"); labels from `BAND.titles` ("Wanted" / "For sale"; jobs "Looking for work" / "Hiring").
+  - `det()` reads band rows (`.tickw` / `a.tick`: title, platform, `.rbyn`, `.rbys`, `.r4`).
+- Map buttons pick their context: `data-mapit="band"` → `BAND.mapCtx`, otherwise `st.mapCtx`. `mapBack.o` keeps the map you left, so back from a post reopens the right one.
+- The on-map back-to-me control shows on phones again (the bottom bar's Back to me stays too).
+- Test: `tools/maps/test_band_map.py`.

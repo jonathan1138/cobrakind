@@ -5219,7 +5219,6 @@ html body .mapbox.leaflet-container:focus-visible{outline:none}
 html body .leaflet-container .ckrecenter a{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
 html body .leaflet-container .ckrecenter a:hover{background:rgba(255,255,255,.26)!important}
 @media(max-width:760px){
- html body .leaflet-container .ckrecenter{display:none}
  html body .mapft{display:flex!important;gap:10px}
  html body .mapft .pbtn{flex:1 1 0;min-width:0;width:auto!important;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:var(--t-lg)}
  html body .mapft .maprec{border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-weight:600;box-shadow:0 0 18px -6px rgba(255,255,255,.35)!important}
@@ -5252,6 +5251,19 @@ html body .mlgrab{display:none}
  html body .mapsheet .maprnote{display:block;padding:10px 14px 14px;margin:0}
  html body .mapsheet .mapft{margin-top:0}
  html body .mapsheet .mapbox .leaflet-bottom{bottom:18px}
+}
+
+/* market board: the Map pill sits on the line between Wants and Offers, level with their headings */
+html body #band .split.hasmap{position:relative}
+html body #band .bmapc{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:30}
+html body #band .bmapc:active{transform:translateX(-50%) scale(.97)}
+@media(min-width:761px){
+ html body #band .split.hasmap>.half.a>h3{padding-right:72px!important}
+ html body #band .split.hasmap>.half.b>h3{padding-left:72px!important}
+}
+@media(max-width:760px){
+ html body #band .bmapc{top:36px;height:32px;padding:0 11px 0 10px;gap:6px}
+ html body #band .bmapc i{display:none}
 }
 </style>
 </head>
@@ -5468,10 +5480,10 @@ function rowThumb(x){let a='';try{a=x.th?x.th():''}catch(e){a=''}
  if(!a){const c=GTINT[hash(x.t||'')%GTINT.length];a=`<span class="rgen" style="--gt:${c}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`}
  return `<span class="rth" aria-hidden="true"><span class="rthi">${a}</span></span>`}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#band .tick .rth');if(!t)return;const a=t.closest('.tick');const pk=a&&a.dataset.from;if(!pk)return;e.preventDefault();e.stopPropagation();NAV.h='post-'+pk},true);
-function rowBy(x,pk,kind){let w;
- if(x.mine)w={n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4};
- else if(x.nm)w={n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3};
- else{const R=rng('post'+pk);const n=PEOPLE[Math.floor(R()*PEOPLE.length)];w={n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}}
+function byOf(x,pk){if(x.mine)return {n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4};
+ if(x.nm)return {n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3};
+ const R=rng('post'+pk);const n=PEOPLE[Math.floor(R()*PEOPLE.length)];return {n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}}
+function rowBy(x,pk,kind){const w=byOf(x,pk);
  const want=['wants','jwants','cwants'].includes(kind);
  const l4a=x.age!=null?`Posted ${ago(x.age)}`:'',l4b=x.l4b||(x.dl?'Can deliver':(want?'':'Pickup only'));const l4=l4a||l4b?`${esc(l4a)}${l4b?`<span class="r4d">${l4a?' · ':''}${esc(l4b)}</span>`:''}`:'';
  return `<span class="rby"><span class="rbyl">${kind==='jwants'?'Looking':kind==='joffers'?'Hiring':want?'Wanted by':'Posted by'}</span><i class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</i><span class="rbyn">${esc(w.n)}</span><span class="rbys">★${w.st}</span></span>${l4?`<span class="r4">${l4}</span>`:''}`}
@@ -5518,12 +5530,19 @@ async function renderBand0(){
  if(st.lmode==='hot'&&!r){renderHot(el,BAND.mcache);{const f=el.querySelector('.hotb');if(f&&BAND.scopes)f.insertAdjacentHTML('afterbegin',scopeRow());bindScope(el)}paintBand();return}
  const d0=r?BAND.rcache:BAND.mcache;const fl=BAND.sel&&BAND.sel.size?L=>L.filter(x=>x.tags.some(t=>BAND.sel.has(t))):L=>L;const d={a:fl(d0.a),b:fl(d0.b)};
  const K=BAND.kinds||['wants','offers'];
- el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}">${half('a',r?'best':K[0],r?'Most Positives':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most Negatives':BAND.titles[1],d.b)}</div></div></div>`;
+ const MC=r?null:bandMapCtx(K,d);BAND.mapCtx=MC;const nM=MC?MC.wants.length+MC.offers.length:0;
+ el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}${nM?' hasmap':''}">${half('a',r?'best':K[0],r?'Most Positives':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most Negatives':BAND.titles[1],d.b)}${nM?`<button type="button" class="mapcta bmapc" data-mapit="band" aria-label="See ${nM} posts on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span><i>${nM}</i></button>`:''}</div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();NAV.h='me-favorites'});
  bindScope(el);paintBand();
 }
+/* the market board's posts as a map: same rows, same post keys, nearest first, at most 150 a side */
+function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>(t||'').replace(/ near you$/,'');
+ const mk=(kind,x)=>{const pk=regPost(kind,x);const w=byOf(x,pk);return {p:x.price,pt:x.open?(x.pt||OT(kind!==K[0])):(x.pt||money(x.price)),who:w.n,d:x.mine?.6:x.d,k:pk,t:x.t,remote:x.d==null||x.where==='Remote',sel:`#band a[href="#post-${pk}"]`}};
+ const side=(L,kind)=>[...L].filter(x=>x.d!=null).sort((a,b)=>(a.d||0)-(b.d||0)).slice(0,150).map(x=>mk(kind,x));
+ const cr=document.querySelector('#app .crumb'),h1=document.querySelector('#app h1');const nm=(cr&&cr.innerText.split('/').pop().trim())||(h1?h1.innerText.replace(/\s+/g,' ').trim():'');return {title:nm||'Near you',sub:jobs?'People looking for work and employers hiring near you.':`${lab(BAND.titles[0])} and ${lab(BAND.titles[1]).toLowerCase()}, near you.`,
+  seed:'band'+location.hash+(BAND.scope?BAND.scope():''),labA:lab(BAND.titles[0]),labB:lab(BAND.titles[1]),wants:side(d.a,K[0]),offers:side(d.b,K[1])}}
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;const b=m.previousElementSibling;b&&b.setAttribute('aria-expanded','false')})}
 document.addEventListener('click',e=>{if(!e.target.closest('.sortw'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();closeInterests();const m=$('#favm');if(m&&!m.hidden){m.hidden=true;$('#fav').focus()}}});
@@ -8387,7 +8406,7 @@ async function profSection(sec){
  return card('Get help',`${fld.act('Contact support','Usually answers within a day','Message support','sup')}${fld.act('Community rules','What can be posted and how deals work','Read rules','rules')}${fld.act('Fair housing and fair hiring','Posts cannot ask for protected traits like race, religion, sex, age or disability','Learn more','fair')}${fld.act('Report a problem','A post, a member or a bug','Report','rep')}`,GTINT[2]);
 }
 const MAPIC='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 L3 6.5 V20 L9 17.5 L15 20 L21 17.5 V4 L15 6.5 Z M9 4 V17.5 M15 6.5 V20"/></svg>';
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mapit]');if(b&&st.mapCtx){e.preventDefault();openMap(st.mapCtx)}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mapit]');if(!b)return;const c=b.dataset.mapit==='band'?(BAND&&BAND.mapCtx):st.mapCtx;if(c){e.preventDefault();openMap(c)}});
 /* ---------- maps: real geography for the regions in GEOREG (Natural Earth, US Census), drawn in our colours with Leaflet.
    Posts show as an approximate area, never an address: each sits at a fixed, seeded spot about its distance from you, rounded to a ~0.7 mile grid. ---------- */
 const MAPRAD=[0,5,10,25,50];
@@ -8481,6 +8500,8 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  const vLab=x=>x.show?'Show':'View';
  /* a dot's details: read off the post's own card on the page under the sheet, so the map says exactly what the board says */
  const det=x=>{const el=x.sel&&document.querySelector(x.sel);if(!el)return {};const c=el.closest('.jobc')||el,q=s=>{const e=c.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
+  const tk=el.closest('.tickw')||el.closest('a.tick');if(tk){const T=tk.matches('a.tick')?tk:tk.querySelector('a.tick')||tk,g=s=>{const e=T.querySelector(s)||tk.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
+   return {t:g(':scope>b').replace(/^You\s+/,'')||x.t,cond:g('.smk')||g('small').split(',')[0],who:g('.rbyn'),st:g('.rbys'),r4:g('.r4')}}
   if(c.classList.contains('jobc'))return {t:q('.jobch b').replace(/^You\s+/,''),who:q('.jobcb>small').replace(/·.*$/,'').trim(),r4:(q('.jobcb>small').match(/[^·]+$/)||[''])[0].trim(),tags:[...c.querySelectorAll('.jobtags span')].map(e=>e.textContent.trim()).filter(Boolean),note:q('.jobnote')};
   return {t:q('.l2t').replace(/^You\s+/,''),cond:q('.l2c').replace(/[·\s]+$/,''),who:q('.l2by b'),st:q('.l2st'),r4:q('.l2r4')}};
  const pop=(x,i)=>{const d=det(x),A=x.s==='a';return `<div class="mappop mpd ${x.s}"><div class="mpdh"><b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mpdtag ${x.s}">${esc(A?(o.labA||'Want'):(o.labB||'Offer'))}</span></div>
@@ -8492,7 +8513,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
   ${d.note?`<p class="mpdn">${esc(d.note)}</p>`:''}
   ${x.sel?`<button type="button" class="pbtn sm mpview ${x.s}" data-mv="${i}">${vLab(x)} ${A?(o.labA?'post':'want'):(o.labB?'post':'listing')} ›</button>`:''}</div>`};
  /* show the post: close the map, then open it on the page (item boards open the post; job boards scroll to the card) */
- const view=x=>{if(!x.show){const rs=$('#mplist .maprows');st.mapBack={h:location.hash,k:x.k,s:x.s,post:null,shot:sheetShot(box),
+ const view=x=>{if(!x.show){const rs=$('#mplist .maprows');st.mapBack={h:location.hash,o,k:x.k,s:x.s,post:null,shot:sheetShot(box),
    was:map?{c:map.getCenter(),z:map.getZoom(),pop:popK,f:{...f},sc:rs?rs.scrollTop:0,card:$('#mplist').dataset.state||'min'}:null}}close();const el=x.sel&&document.querySelector(x.sel);if(!el){toast('That post is hidden by the filters on this page');return}
   if(x.show){const c=el.closest('.jobc')||el;c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('mapflash');setTimeout(()=>c.classList.remove('mapflash'),1600)}
   else{el.scrollIntoView({block:'center'});el.click()}};
@@ -8558,7 +8579,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  else if(opt.focus){const fi=vis().findIndex(x=>x.k===opt.focus.k&&x.s===opt.focus.s);if(fi>=0){if(opt.instant)goTo(fi,true);else setTimeout(()=>goTo(fi),250)}}}
 /* the map remembers the post you opened from it; going back to the board reopens the map there. Anywhere else, it forgets */
 addEventListener('ck:routed',()=>{const mb=st.mapBack;if(!mb)return;const cur=location.hash;
- if(cur===mb.h){if(mb.post){st.mapBack=null;if(st.mapCtx)openMap(st.mapCtx,{focus:{k:mb.k,s:mb.s},instant:true,was:mb.was})}return}
+ if(cur===mb.h){if(mb.post){st.mapBack=null;const ctx=mb.o||st.mapCtx;if(ctx)openMap(ctx,{focus:{k:mb.k,s:mb.s},instant:true,was:mb.was})}return}
  if(!mb.post){mb.post=cur;return}if(cur!==mb.post)st.mapBack=null});
 /* ---------- Home: what Cobra Kind is, in one page ---------- */
 const WLI=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
