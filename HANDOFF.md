@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796610270-dbe5
+  - Latest version: 1796610389-0d6c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -565,3 +565,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Saved baskets: `st.bkSaved` ('ck-bksaved').
 - Basket cards: the owner line reads "Posted by" or "Wanted by", with avatar, name, stars and age, like a listing row. The footer has the Good Stuff and Not Great pills and a "Basket ›" pill like "Listing ›".
 - CSS is in `BASKETS match the listings (Dec 6)`.
+
+### Dec 6: want on the left (1796610389-0d6c)
+- New basket sheet and the "new basket" choice in Add to a basket: Things I want (marigold) on the left, Things I have (cyan) on the right, matching want-left / have-right everywhere else. The want description now reads "List it, share it, or bid on the lot".
+- Basket name fields have autocomplete off, so iOS stops offering AutoFill Contact.
