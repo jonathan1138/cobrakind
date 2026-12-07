@@ -215,7 +215,8 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 5. Decide whether to drop the "Funko Soda" sample member market, which overlaps the official Vinyl Soda market.
 6. Funko data stops at Jan 2021. Check hobbyDB / Funko terms before a public launch.
 7. The bad-language filter now covers every member text field (Dec 7). In Stage 2 the same check must also run on the server.
-8. Earlier backlog:
+8. **Trading cards (Pokémon, Magic):** prep done, see `TCG_PLAN.md`. Magic is waiting on JD to allow the Scryfall hosts.
+9. Earlier backlog:
    - Rent / Buy split for real estate
    - replace the Twilight Zone placeholder photo
    - profile collection cards in one row

@@ -911,3 +911,10 @@ Tests: `tools/lang/test_lang_gate.py` (32 checks, desktop dark and phone light).
 
 ## 1796686942-ed8c — Search filter button says "Show results"
 In the Search filter sheets (Genre, Series, Maker, Platform, Decade, Era, Body) the button read "Show results (1)". JD read the number as a result count, but it was the number of ticked options. It now just says "Show results", or "Show all" when nothing is ticked.
+
+## Dec 7 — Trading card markets: prep (no app change)
+Researched sources for Pokémon and Magic and wrote `TCG_PLAN.md`. In short:
+- **Pokémon:** the English card list on GitHub (PokemonTCG/pokemon-tcg-data, MIT) is reachable and pulled: 177 sets, 20,776 cards, current to Nov 2026. Script `tools/tcg/fetch_pokemon.py`. The pokemontcg.io API shuts down Mar 1 2027. Use TCGdex (free) for later sets; Scrydex is the paid option.
+- **Magic:** needs Scryfall, which is blocked in this workspace. JD needs to allow api.scryfall.com and data.scryfall.io in Settings → Capabilities, or attach the bulk file.
+- **Pictures:** the artifact can't carry real card scans (gigabytes, and remote images are blocked), so it will get drawn card tiles. On the real domain, a `CK_IMG` switch loads real images from Scryfall and TCGdex/Scrydex.
+- **Rights:** card images belong to Wizards and The Pokémon Company. Get a legal read before a public launch.
