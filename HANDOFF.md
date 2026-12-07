@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796670298-85a1
+  - Latest version: 1796673929-0c05
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -832,3 +832,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ## 1796670298-85a1 — map zoom 10% faster
 - `goTo()` fly duration 1s → 0.9s. Target zoom unchanged (at least 10.5).
+
+## 1796673929-0c05 — light mode
+- **Switch:** "Light mode" in the avatar menu (`[data-theme-sw]`, role=switch) and an Appearance card in Settings → Profile (`#lightsw`). `setTheme('light'|'dark')` sets `html[data-theme=light]`, stores `ck.theme` in localStorage, and swaps `meta[name=theme-color]` (#E4EBFA / #0E1524). A tiny script right after that meta applies the saved theme before first paint, so there's no flash.
+- **How it works:** `html[data-theme=light]{filter:invert(1) hue-rotate(180deg)}`. Every dark surface, line and text gets its light counterpart with hues kept; brand colours come out as deep shades (marigold → #7E4100, cyan → #004C5D, like → #006E10, dislike → #CE4C90); navy → #E4EBFA, white text → black. No per-component colours needed, so new UI is covered automatically.
+- **Turned back (real look kept):** `img:not(.cvshot)`, video, catalog art roots (`.obj` games, `.pm` pinball, `.fkob` Funko, `.carob` cars, `.hwo` hardware, `.thumb`, `.devart`), and `.logo svg`.
+- **Board tiles keep their dark look and contrast:** L2 `.book .lvl>div` and MC `#band .tickw`, `#band .list>a.tick`, `#band .hrow` are turned back as a whole (art inside them gets `filter:none` so it isn't flipped twice). `paintBand`'s tier shading is unchanged.
+- The map (our canvas drawing) stays flipped, so it's a light map; the back-pull copy marks its canvas pictures `.cvshot` so they match.
+- **Glass:** frosted blur can't see through a filtered root, so in light mode `.menu`, `.ckpick`, `.memenu`, `.favm`, the header, the board's glass headings and dock, `.thpane`, `.gdrop .gdb` and `.fromtip` are nearly solid, and open modals get a soft veil.
+- **Caveats:** the whole page is filtered, so very old phones may scroll a little less smoothly in light mode. Tests: `tools/theme/shots_light.py`, `tools/theme/err_light.py`.
