@@ -1007,7 +1007,7 @@ details.rdeals .prints{margin-top:16px}
 .hamb .hbadge{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--kind);color:#062028;font:700 10px/16px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--pg)}
 .hamb .hbadge.act{background:var(--cobra);color:#1A1204}
 @media(max-width:760px){.hamb{display:grid}}
-body.ckback #app,body.ckdraw #app{position:relative;z-index:2;background:var(--pg);min-height:100vh;box-shadow:-16px 0 32px rgba(0,0,0,.5);will-change:transform;backface-visibility:hidden}
+body.ckback #app,body.ckdraw #app{z-index:2;background:var(--pg);box-shadow:-12px 0 24px rgba(0,0,0,.5);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 body.ckdraw header,body.ckdraw .tabbar{will-change:transform}
 body.ckdraw header{background:var(--pg)!important}
 .ckunder{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--pg);pointer-events:none}
@@ -7820,23 +7820,29 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.cla
 const DW=()=>Math.min(Math.round(innerWidth*.8),420);
 let drawerOn=false,navFromDrawer=false,dkMineOpen=false;
 /* motion runs frame by frame on the GPU (translate3d), not as a CSS transition on layout, so it stays smooth on phones */
-let pulling=false,anim=0,curP=0,pinned=[];
+let pulling=false,anim=0,curP=0,pinned=[],frozen=null;
 const EIO=k=>-(Math.cos(Math.PI*k)-1)/2,EOUT=k=>1-Math.pow(1-k,3);
 const tms=(dist,full,lo,hi)=>Math.round(lo+(hi-lo)*Math.min(1,Math.abs(dist)/full));
-function tween(from,to,ms,ease,step,done){cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion: reduce)').matches)ms=1;pulling=true;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/ms);step(from+(to-from)*ease(k));if(k<1)anim=requestAnimationFrame(f);else{pulling=false;done&&done()}};anim=requestAnimationFrame(f)}
-/* fixed bars inside the page (the I want / I have dock) ride along with it while it moves */
-/* measured before the pull class goes on (it makes the page the frame for fixed children), placed after */
-function pinFixed(cls){if(pinned.length){document.body.classList.add(cls);return}const a=app.getBoundingClientRect();const M=[...app.querySelectorAll('.dock')].filter(el=>getComputedStyle(el).position==='fixed').map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
- document.body.classList.add(cls);pinned=M.map(([el,r,old])=>{Object.assign(el.style,{position:'absolute',top:(r.top-a.top)+'px',left:(r.left-a.left)+'px',width:r.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
-function unpinFixed(){pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[]}
-function setPull(p){curP=p;const t=p?`translate3d(${p}px,0,0)`:'';app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
-function endPull(){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unpinFixed();document.body.classList.remove('ckback','ckdraw')}
+function tween(from,to,ms,ease,step,done){cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion: reduce)').matches)ms=1;pulling=true;const t0=performance.now();const f=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/ms));step(from+(to-from)*ease(k));if(k<1)anim=requestAnimationFrame(f);else{pulling=false;done&&done()}};anim=requestAnimationFrame(f)}
+/* While pulled, the page is frozen into a screen-sized window (position:fixed, its own scroll offset), so the phone
+   moves one screen-sized layer instead of the whole long page. Fixed bars inside it (the I want / I have dock) are
+   measured first, then pinned in place so they ride along. */
+function freeze(cls){if(frozen){document.body.classList.add(cls);return}
+ const y=scrollY,r=app.getBoundingClientRect(),D=[...app.querySelectorAll('.dock')].filter(el=>getComputedStyle(el).position==='fixed').map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
+ frozen={y,old:app.getAttribute('style')};document.body.classList.add(cls);
+ const T=Math.max(0,r.top),S=Math.max(0,-r.top);
+ Object.assign(app.style,{position:'fixed',top:T+'px',left:'0',right:'0',height:(innerHeight-T)+'px',overflow:'hidden'});app.scrollTop=S;
+ pinned=D.map(([el,d,old])=>{Object.assign(el.style,{position:'absolute',top:(d.top-T+S)+'px',left:d.left+'px',width:d.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
+function unfreeze(y){pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
+ const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
+function setPull(p){curP=p;const t=`translate3d(${p}px,0,0)`;app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
+function endPull(y){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unfreeze(y)}
 function drawerEls(){let d=document.getElementById('ckdrawer'),sc=document.querySelector('.ckscrim');
  if(!d){d=document.createElement('aside');d.id='ckdrawer';d.className='ckdrawer';d.setAttribute('aria-label','Menu');d.hidden=true;document.body.appendChild(d);
   d.addEventListener('click',e=>{const t=e.target.closest('[data-dkmine]');if(t){dkMineOpen=!dkMineOpen;t.setAttribute('aria-expanded',dkMineOpen);const l=d.querySelector('.dkmlist');if(l)l.hidden=!dkMineOpen;return}
    const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href')||'';if(href===(location.hash||'#home')){e.preventDefault();closeDrawer();return}
    /* go straight there: the new page renders while the menu is still open, then it slides in over the menu */
-   navFromDrawer=true;let done=false;const fin=()=>{if(done)return;done=true;navFromDrawer=false;closeDrawer()};addEventListener('ck:routed',fin,{once:true});setTimeout(fin,1500)})}
+   navFromDrawer=true;let done=false;const fin=()=>{if(done)return;done=true;navFromDrawer=false;closeDrawer(false,0)};addEventListener('ck:routed',fin,{once:true});setTimeout(fin,1500)})}
  if(!sc){sc=document.createElement('div');sc.className='ckscrim';sc.setAttribute('aria-hidden','true');document.body.appendChild(sc);sc.addEventListener('click',()=>closeDrawer())}
  return [d,sc]}
 function drawerHTML(){
@@ -7868,11 +7874,11 @@ function drawerHTML(){
  </div>`}
 async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
 function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
-function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}pinFixed('ckdraw')}
+function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}freeze('ckdraw')}
 const drawerTo=(to,done)=>tween(curP,to,tms(to-curP,DW(),260,700),EIO,drawerPos,done);
 function openDrawer(){if(pulling)return;prepDrawer();drawerPos(0);drawerTo(DW());dockDrawer(true)}
 function dockDrawer(on){const [d,sc]=drawerEls();drawerOn=on;sc.classList.toggle('on',on);const b=document.getElementById('hamb');if(b)b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const f=d.querySelector('a');if(f&&document.activeElement===b)f.focus({preventScroll:true})},700)}
-function closeDrawer(now){const [d,sc]=drawerEls();if(d.hidden)return;dockDrawer(false);const fin=()=>{d.hidden=true;endPull();sc.style.opacity=0};if(now){cancelAnimationFrame(anim);pulling=false;fin();return}drawerTo(0,fin)}
+function closeDrawer(now,y){const [d,sc]=drawerEls();if(d.hidden)return;dockDrawer(false);const fin=()=>{d.hidden=true;endPull(y);sc.style.opacity=0};if(now){cancelAnimationFrame(anim);pulling=false;fin();return}drawerTo(0,fin)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOn){closeDrawer();const b=document.getElementById('hamb');if(b)b.focus()}});
 addEventListener('resize',()=>{if(innerWidth>760&&drawerOn)closeDrawer(true);else if(drawerOn){document.body.style.setProperty('--dw',DW()+'px');drawerPos(DW())}});
 {const b=document.getElementById('hamb');if(b)b.onclick=e=>{e.stopPropagation();if(drawerOn)closeDrawer();else openDrawer()}}
@@ -7891,7 +7897,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}]},{passive:true});
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8){if(e.cancelable&&Math.abs(dx)>=Math.abs(dy))e.preventDefault();return}if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;return}lock=true;
-   if(mode==='back'){pinFixed('ckback');U=underlay()}else if(mode==='menu')prepDrawer()}
+   if(mode==='back'){freeze('ckback');U=underlay()}else if(mode==='menu')prepDrawer()}
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
   if(mode==='back'){p=Math.max(0,Math.min(innerWidth,dx));underPos(U,p)}
   else if(mode==='menu'){p=Math.max(0,Math.min(DW(),dx));drawerPos(p)}
@@ -7900,7 +7906,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
  const finish=()=>{if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
   if(m==='back'){const W=innerWidth,u=U;U=null;
    /* past 30%: glide the rest of the way off (gentle in and out), then swap in the page before */
-   if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{endPull();u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});
+   if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{endPull(want);u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
@@ -8736,7 +8742,7 @@ function smartQR(th){
  add('What is the lowest you would take?',!anyOffer&&!said(mine,/lowest|best price|take|firm/i));
  return Q}
 async function route(){try{sweepPosts()}catch(e){}
- {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true)}catch(e){}
+ {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';

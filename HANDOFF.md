@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796601652-74c6`
+  - Latest version: `1796602049-9bd4`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -447,3 +447,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - `pinFixed(cls)` measures the `.dock` before adding `ckback`/`ckdraw` (that class makes `#app` the frame for fixed children), then pins it `position:absolute` at the same spot so it rides with the page; `unpinFixed()` restores its style.
 - On dock pages the tab bar drops its 58px band during a pull and the dock carries its own navy band, so nothing is left behind.
 - Reduced motion: tweens finish in 1 ms.
+
+### Edge pull: frozen page (1796602049-9bd4)
+- JD on iPhone: the back swipe "jumps off instantly" past 30%; the menu was fine.
+- `freeze(cls)` replaces `pinFixed`: at lock it records `scrollY`, measures the docks, then makes `#app` `position:fixed`, screen-height, `overflow:hidden`, with `app.scrollTop` holding the old offset, so only one screen-sized layer moves. Docks are pinned absolute inside it. `unfreeze(y)` restores the style and scrolls to `y` (snap-home: the old spot; back: the snapshot's spot for the page before; menu link: 0).
+- `tween` reads `performance.now()` each frame instead of the requestAnimationFrame timestamp (some WebKit builds use a different clock there, which finishes the glide on its first frame).
+- If it still jumps on the phone, the next suspect is the Claude app's own edge swipe in its web view; test the artifact link in Safari to tell them apart.
