@@ -4614,6 +4614,8 @@ html body .hmhero h1 span{background:none;-webkit-background-clip:initial;backgr
 html body.ckback.hasdock .tabbar{padding-top:6px!important}
 html body.ckback.hasdock .dock,html body.ckdraw.hasdock .dock{background:var(--pg)!important;box-shadow:0 14px 0 var(--pg)}
 html body.ckdraw.hasdock .tabbar{padding-top:6px!important}
+/* phones: a tap leaves the finger's hover behind, which lit up tabs that were not chosen; no hover fills on touch screens */
+@media (hover:none){html body nav a:hover:not([aria-current]):not(.on),html body .mtabs a:hover:not(.on):not([aria-current]),html body .pnav a:hover:not(.on):not([aria-current]),html body .favm a:hover,html body .aglist a:hover{background:transparent;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -7806,7 +7808,11 @@ function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
-function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;SNAP.delete(h);SNAP.set(h,{n,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+/* a copy does not keep the sideways scroll of tab rows and lists, so it is noted and put back when shown */
+const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs';
+function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
+ const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
+ SNAP.delete(h);SNAP.set(h,{n,sc,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 const prevHash=()=>{const cur=(location.hash||'#home').slice(1);return stack.length>1?stack[stack.length-2]:parent(cur)};
 
 /* remember sideways scroll of rows across re-renders so they never jump */
@@ -7891,8 +7897,9 @@ addEventListener('resize',()=>{if(innerWidth>760&&drawerOn)closeDrawer(true);els
 function updHamb(){const b=document.getElementById('hamb');if(!b)return;const i=b.querySelector('.hbadge'),a=actionCount(),u=unread(),n=a||u;i.hidden=!n;i.textContent=n>9?'9+':n||'';i.classList.toggle('act',!!a);b.setAttribute('aria-label',a?`Menu, ${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:u?`Menu, ${u} unread message${u>1?'s':''}`:'Menu');if(drawerOn)fillDrawer()}
 /* the page before, laid under the one you are pulling */
 function underlay(){const U=document.createElement('div');U.className='ckunder';U.setAttribute('aria-hidden','true');const sn=SNAP.get(prevHash());
- if(sn){const n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
- const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);return U}
+ let n=null;if(sn){n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
+ const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);
+ if(n&&sn.sc.length){const L=n.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}return U}
 function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);U.querySelector('.ckshade').style.opacity=.55*(1-f)}
 (()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[];const EDGE=44;
  const blocked=()=>{const m=document.getElementById('intm');if(m&&!m.hidden)return true;if(document.querySelector('.shov,.dsbg,.celebg,.zbox'))return true;const q=document.getElementById('q');return q&&document.activeElement===q};
@@ -7914,7 +7921,10 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
  const finish=()=>{if(!mode||!lock){mode=null;return}const v=vel(),m=mode;mode=null;lock=false;
   if(m==='back'){const W=innerWidth,u=U;U=null;
    /* past 30%: glide the rest of the way off (gentle in and out), then swap in the page before */
-   if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;requestAnimationFrame(()=>{endPull(want);u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});
+   if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
+    /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
+    if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
+    requestAnimationFrame(()=>{if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}endPull(want);u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
