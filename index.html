@@ -4956,6 +4956,32 @@ html body .ppdock>.btn:only-child{grid-column:1/-1}
  html body .clit .clart{max-height:190px}
  html body .bkpw .bklh h2,html body .bkpw .bklh h3{font-size:18px!important}
 }
+
+/* search page: smaller type and slimmer controls. Inputs and selects keep 16px text on phones (smaller makes iOS zoom in),
+   so the sort menu shows a 13px label and keeps its real select invisible on top of it */
+html body .srselw{position:relative;display:inline-flex;align-items:center}
+html body .srselv{display:inline-flex;align-items:center;height:32px;padding:0 28px 0 12px;border-radius:16px;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23BDB7AB' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;box-shadow:inset 0 0 0 1px var(--hair);color:var(--bone);font:500 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
+html body .srselw .srsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+html body .srselw:focus-within .srselv{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+@media(min-width:761px){html body .srpage .srbig input{font-size:15px!important}}
+html body .srpage .srsum{font-size:13px!important}
+html body .srpage .srsum b{font-size:13px!important}
+html body .srpage .srbtn{font-size:12.5px!important}
+html body .srpage .srlab{font-size:11.5px!important}
+html body .srpage .srlist b{font-size:14px!important}
+html body .srpage .srlist .agc,html body .srpage .srlist .agy,html body .srpage .srlist .aggot{font-size:12px!important}
+@media(max-width:760px){
+ html body .srpage .srbig input{padding:8px 0!important;height:auto!important}
+ html body .srpage .srbox{padding:8px 10px 6px!important}
+ html body .srpage .srbtn{padding:5px 10px!important;min-height:30px}
+ html body .srpage .srsum{font-size:12px!important;margin:10px 2px 8px!important}
+ html body .srpage .srsum b{font-size:12px!important}
+ html body .srpage .srlist a{padding:7px 4px!important;min-height:0!important}
+ html body .srpage .srlist .agc{line-height:1.3!important;padding-top:0!important;padding-bottom:0!important}
+ html body .srpage .srlist b{font-size:13px!important}
+ html body .srpage .srlist .agc,html body .srpage .srlist .agy{font-size:11.5px!important}
+ html body .srselv{height:30px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -6641,12 +6667,12 @@ async function viewSearch(){
  const mkLabel=()=>{const L=[...st.srMk];return !L.length?'All markets':L.length===1?(I.names[L[0]]||L[0]):`${I.names[L[0]]||L[0]} +${L.length-1}`};
  const drawBars=()=>{const FS=facetsShown();const act=Object.entries(st.srF).filter(([k,S])=>S&&S.size&&FS.some(f=>f[0]===k));
   bars.innerHTML=`<div class="srbar"><button type="button" class="srbtn${st.srMk.size?' on':''}" data-srmk="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>${esc(mkLabel())}<i aria-hidden="true">▾</i></button>
-   <div class="srsortw"><label class="sr" for="srsort">Sort</label><select id="srsort" class="srsel">${SRSORT.filter(o=>o[0]!=='match'||st.q.trim()).map(([v,l])=>`<option value="${v}"${v===curSort()?' selected':''}>${l}</option>`).join('')}</select></div></div>
+   <div class="srsortw"><label class="sr" for="srsort">Sort</label><span class="srselw"><span class="srselv" aria-hidden="true">${esc((SRSORT.find(o=>o[0]===curSort())||SRSORT[0])[1])}</span><select id="srsort" class="srsel">${SRSORT.filter(o=>o[0]!=='match'||st.q.trim()).map(([v,l])=>`<option value="${v}"${v===curSort()?' selected':''}>${l}</option>`).join('')}</select></span></div></div>
    ${FS.length?`<div class="srbar srref"><span class="srlab">Refine</span>${FS.map(([k,l])=>{const n=st.srF[k]&&st.srF[k].size;return `<button type="button" class="srbtn sm${n?' on':''}" data-srf="${k}">${l}${n?` <b>${n}</b>`:''}<i aria-hidden="true">▾</i></button>`}).join('')}</div>`:''}
    ${act.length||st.srMk.size?`<div class="srchips">${[...st.srMk].map(m=>`<button type="button" class="fchip" data-rmmk="${m}">${esc(I.names[m]||m)} <span aria-hidden="true">×</span></button>`).join('')}${act.flatMap(([k,S])=>[...S].map(v=>`<button type="button" class="fchip" data-rmf="${k}" data-v="${esc(v)}">${esc(v)} <span aria-hidden="true">×</span></button>`)).join('')}<button type="button" class="fclear" data-srclear="1">Clear all</button></div>`:''}`;
   bars.querySelector('[data-srmk]').onclick=openMk;
   bars.querySelectorAll('[data-srf]').forEach(b=>b.onclick=()=>openFacet(b.dataset.srf));
-  bars.querySelector('#srsort').onchange=e=>{st.srSort=e.target.value;st.srShown=50;draw()};
+  bars.querySelector('#srsort').onchange=e=>{st.srSort=e.target.value;st.srShown=50;const v=e.target.parentNode.querySelector('.srselv');if(v)v.textContent=e.target.selectedOptions[0].textContent;draw()};
   bars.querySelectorAll('[data-rmmk]').forEach(b=>b.onclick=()=>{st.srMk.delete(b.dataset.rmmk);st.srShown=50;drawAll()});
   bars.querySelectorAll('[data-rmf]').forEach(b=>b.onclick=()=>{st.srF[b.dataset.rmf].delete(b.dataset.v);st.srShown=50;drawAll()});
   const cl=bars.querySelector('[data-srclear]');if(cl)cl.onclick=()=>{st.srMk.clear();st.srF={};st.srShown=50;drawAll()}};

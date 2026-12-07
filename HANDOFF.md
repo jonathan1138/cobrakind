@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796652113-c64a
+  - Latest version: 1796652379-6d9a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -629,3 +629,18 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Items in a basket: title 14px (15 on desktop), details 12px, prices 13px (14 on desktop). The picture area is capped at 150px on phones and 190px on desktop.
 - A dock with a single button now spans the full width.
 - Two appended CSS blocks ("listing and basket pages: the sections below the facts..." and "items in a basket...").
+
+### Dec 7: search page type (1796652379-6d9a)
+- The Search page (`.srpage`) is smaller.
+
+  | | Phone | Desktop |
+  |---|---|---|
+  | Result titles | 13px | 14px |
+  | Platform and year | 11.5px | 12px |
+  | Count line | 12px | 13px |
+  | Market and Refine buttons | 12.5px | 12.5px |
+  | "Refine" label | 11.5px | 11.5px |
+  | Search box text | 16px (kept) | 15px |
+
+  - Phone rows have 7px padding (about 35px tall, were 43). The search box and its frame are slimmer.
+- Sort menu: phones need 16px text in selects or iOS zooms in, so the sort is now a visible 13px pill (`.srselv`) with the real `select.srsel` invisible on top (`.srselw`). The label updates on change. Reuse this pattern for any other select that should look small on phones.
