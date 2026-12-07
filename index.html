@@ -4705,6 +4705,14 @@ html body .clit .clitf>span:first-child{display:flex;flex-wrap:wrap;align-items:
 html body .clit .clitf .bkpc{margin:0}
 html body .clit .clitf>.pbtn,html body .clit .clitf>a.pbtn{width:100%;justify-content:center;text-align:center}
 html body .clit .clitf .bkacts{display:flex;flex-wrap:wrap;gap:6px}
+html body .w>.bkhow{margin:22px 0 22px;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr)}
+html body .w>.bkhow>li>button,html body .w>.bkhow>li:not(:has(>button)){padding:14px 18px;gap:6px}
+html body .w>.bkhow>li span:not(.bkn){font-size:13.5px;line-height:1.45}
+html body .w>.bkhow>li b{gap:10px}
+html body .w>.bkhow .bkn{width:22px;height:22px;font-size:12px}
+html body .w>.bkhow>li{display:flex}
+html body .w>.bkhow>li>button{flex:1}
+html body .bkhd{padding-top:22px}
 @media(max-width:760px){
  html body .clhead.bkhd{flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:10px}
  html body .clhead.bkhd>div{min-width:0;flex:1 1 auto}
@@ -8173,8 +8181,8 @@ addEventListener('ck:routed',()=>{fitHeroArt();requestAnimationFrame(fitHeroArt)
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeroArt);
 /* in-app confirm and prompt: the browser's own confirm() and prompt() are blocked inside the artifact frame,
    so they always answered "no". ckAsk resolves true/false, or the typed text (null on cancel) when input is given */
-function ckAsk({title,body='',ok='OK',danger=false,input=null,max=60}){return new Promise(res=>{const box=$('#ckask');const prev=document.activeElement;
- box.innerHTML=`<div class="sheet ckaskb" role="alertdialog" aria-modal="true" aria-labelledby="cka-h"${body?' aria-describedby="cka-b"':''}><h2 id="cka-h">${esc(title)}</h2>${body?`<p id="cka-b">${esc(body)}</p>`:''}${input!=null?`<input type="text" class="pin" id="cka-i" maxlength="${max}" value="${esc(input)}" aria-labelledby="cka-h">`:''}<div class="sheetft"><button type="button" class="fclear" data-ckn="1">Cancel</button><button type="button" class="pgo ${danger?'dz':'a'}" data-cky="1">${esc(ok)}</button></div></div>`;
+function ckAsk({title,body='',ok='OK',no='Cancel',danger=false,input=null,max=60}){return new Promise(res=>{const box=$('#ckask');const prev=document.activeElement;
+ box.innerHTML=`<div class="sheet ckaskb" role="alertdialog" aria-modal="true" aria-labelledby="cka-h"${body?' aria-describedby="cka-b"':''}><h2 id="cka-h">${esc(title)}</h2>${body?`<p id="cka-b">${esc(body)}</p>`:''}${input!=null?`<input type="text" class="pin" id="cka-i" maxlength="${max}" value="${esc(input)}" aria-labelledby="cka-h">`:''}<div class="sheetft"><button type="button" class="fclear" data-ckn="1">${esc(no)}</button><button type="button" class="pgo ${danger?'dz':'a'}" data-cky="1">${esc(ok)}</button></div></div>`;
  box.hidden=false;const inp=$('#cka-i');const yes=box.querySelector('[data-cky]');
  const done=v=>{box.hidden=true;box.innerHTML='';document.removeEventListener('keydown',kd,true);if(prev&&prev.focus)try{prev.focus()}catch(e){}res(v)};
  const kd=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();done(input!=null?null:false)}else if(e.key==='Enter'&&(inp?document.activeElement===inp:true)){e.preventDefault();done(inp?inp.value:true)}};
@@ -8341,16 +8349,16 @@ async function viewCollections(){
  const empty=f.who==='fol'?[st.follows.length?'The people you follow have no baskets out yet.':'You are not following anyone yet.','Open a member profile from a listing or a basket and tap Follow.']:f.who==='mine'?['No baskets yet.','Start one here, or tap Add to a basket on any item page.']:f.who==='sale'?['No baskets for sale yet.','Put one of yours up for sale from its page.']:f.who==='want'?['No want baskets yet.','Start a want basket: a wish list you can keep, share, or post with one bid for the lot.']:['Nothing here yet.','Showcases are baskets members show off but are not selling.'];
  const tabs=[['mine',`My baskets${mineA.length?' ('+mineA.length+')':''}`],['show','Showcases'],['sale',`For sale${nSale?' ('+nSale+')':''}`],['want',`Wanted${nWant?' ('+nWant+')':''}`],['fol',`Following${st.follows.length?' ('+st.follows.length+')':''}`]];
  const KINDS=[['all','All'],['Video games','Games'],['hw','Consoles'],['Pinball','Pinball'],['Cars','Cars'],['Funko Pop','Funko']];
- app.innerHTML=`<div class="w"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Group items from any market, then keep them, showcase them or sell them as one.</p></div><span class="bkhb"><a class="pa ghost" href="#sets">Sets</a></span></div>
+ app.innerHTML=`<div class="w"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Group items from any market, then track them, showcase them or sell them as one.</p></div><span class="bkhb"><a class="pa ghost" href="#sets">Sets</a></span></div>
  ${bkFlow(f.who==='want',f.who)}
  <section class="bkboard" aria-label="Baskets">
-  <div class="bkbtop"><button type="button" class="bkbtn a" data-newwant="1">New want basket</button><div class="bkbtabs" role="tablist" aria-label="Show">${tabs.map(([v,l])=>`<button role="tab" type="button" class="pill${f.who===v?' on':''}" data-cf="who:${v}" aria-selected="${f.who===v}">${l}</button>`).join('')}</div><button type="button" class="bkbtn b" data-newcoll="1">New basket</button></div>
+  <div class="bkbtop"><button type="button" class="bkbtn a" data-newwant="1">Basket what I want</button><div class="bkbtabs" role="tablist" aria-label="Show">${tabs.map(([v,l])=>`<button role="tab" type="button" class="pill${f.who===v?' on':''}" data-cf="who:${v}" aria-selected="${f.who===v}">${l}</button>`).join('')}</div><button type="button" class="bkbtn b" data-newcoll="1">Basket what I have</button></div>
   <div class="bkbsub" role="group" aria-label="Kind">${KINDS.map(([v,l])=>`<button type="button" class="bsc${f.kind===v?' on':''}" data-cf="kind:${v}" aria-pressed="${f.kind===v}">${l}</button>`).join('')}</div>
   <div class="bkbin">
   <div class="clfilt"><div class="clfrow">${BSRCH('clq','Search baskets, members or items',f.q,'Search baskets')}<button type="button" class="clfbtn${f.mk.length?' on':''}" data-mkopen="1" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>Markets${f.mk.length?`<i>${f.mk.length}</i>`:''}</button><select id="clsort" class="bksort" aria-label="Sort">${SO.map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
   ${f.mk.length?`<div class="clmkbar"><span class="clmklab">Has</span>${f.mk.map(chip).join('')}${f.mk.length>1?`<div class="seg clmode" role="group" aria-label="Match"><button type="button" data-mode="any" class="${f.mode==='any'?'on':''}" aria-pressed="${f.mode==='any'}">Any</button><button type="button" data-mode="all" class="${f.mode==='all'?'on':''}" aria-pressed="${f.mode==='all'}">All</button></div>`:''}</div>`:''}
   <div class="clres">${f.who==='mine'?arcSw('bk',mineA.length,mineX.length):''}<span>${L.length} basket${L.length===1?'':'s'}</span>${active?'<button type="button" class="fclear" data-clclear="1">Clear filters</button>':''}</div></div>
- ${bkArc?arcTable(bkArcRows(L),active?'No archived baskets match.':'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.'):L.length?`<div class="clgrid">${L.map(c=>basketCard(c,I)).join('')}</div>`:active?`<div class="clnone"><p><b>No baskets match.</b></p><p class="small">Try fewer markets, switch to Any of these, or clear the search.</p><button type="button" class="pa ghost" data-clclear="1">Clear filters</button></div>`:`<div class="clnone"><p><b>${empty[0]}</b></p><p class="small">${empty[1]}</p>${f.who==='mine'||f.who==='sale'?'<button type="button" class="bkbtn b" data-newcoll="1">New basket</button>':f.who==='want'?'<button type="button" class="bkbtn a" data-newwant="1">New want basket</button>':''}</div>`}
+ ${bkArc?arcTable(bkArcRows(L),active?'No archived baskets match.':'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.'):L.length?`<div class="clgrid">${L.map(c=>basketCard(c,I)).join('')}</div>`:active?`<div class="clnone"><p><b>No baskets match.</b></p><p class="small">Try fewer markets, switch to Any of these, or clear the search.</p><button type="button" class="pa ghost" data-clclear="1">Clear filters</button></div>`:`<div class="clnone"><p><b>${empty[0]}</b></p><p class="small">${empty[1]}</p>${f.who==='mine'||f.who==='sale'?'<button type="button" class="bkbtn b" data-newcoll="1">Basket what I have</button>':f.who==='want'?'<button type="button" class="bkbtn a" data-newwant="1">Basket what I want</button>':''}</div>`}
  </div></section>
  <p class="note">Sample members and baskets. Values use each item's fair value in its market.</p></div>`;
  const rer=(focusId)=>{const y=scrollY;return viewCollections().then(()=>{scrollTo(0,y);if(focusId){const i=$('#'+focusId);if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}})};
@@ -8367,7 +8375,7 @@ async function viewCollections(){
 }
 /* the three steps of a basket, joined by arrows: cyan for what you have, marigold for what you want */
 function bkFlow(w,who){const S=w?[['List it','Gather what you are after. Private, priced as the markets move.'],['Share it','Let members see it and offer you the pieces they have.'],['Bid on it','One bid for the lot, posted in every item\'s market.']]
-  :[['Keep it','Gather what you own from any market. Private, valued as the markets move.','mine'],['Showcase it','Let members see it, like it and post on its board.','show'],['Sell it','One price for the lot. Sell single pieces too, if you like.','sale']];
+  :[['Track it','Create a basket of what you own, keep it private, and track its value as the markets move.','mine'],['Showcase it','Let members see it, like it and post on its board.','show'],['Sell it','One price for the lot. Sell single pieces too, if you like.','sale']];
  const AR='<i class="bkarr" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 H19 M13 6 L19 12 L13 18"/></svg></i>';
  return `<ol class="bkhow${w?' wb':''}" aria-label="${w?'How a want basket works':'How a basket works'}">${S.map(([t,d,k0],n)=>{const k=who!=null&&k0;return `${n?AR:''}<li${k&&who===k?' class="on"':''}>${k?`<button type="button" data-cf="who:${k}" aria-label="${t}: show ${({mine:'my baskets',show:'showcases',sale:'baskets for sale'})[k]}">`:''}<b><span class="bkn">${n+1}</span>${t}</b><span>${d}</span>${k?'</button>':''}</li>`}).join('')}</ol>`}
 
@@ -8429,7 +8437,10 @@ async function viewColl(id){
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
   app.querySelector('[data-rename]').onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
   app.querySelector('[data-delcoll]').onclick=async()=>{if(await ckAsk({title:`Delete "${mineC.name}"?`,body:'The basket and its photos go away. The items stay in the catalog.',ok:'Delete basket',danger:true})){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
-  app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=()=>{mineC.items.splice(+b.dataset.rmit,1);saveColls();toast('Removed from the basket');re()});
+  app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=async()=>{const k=+b.dataset.rmit;
+   if(mineC.items.length===1){const del=await ckAsk({title:'That was the last item',body:`Delete "${mineC.name}" too, or keep the empty basket to fill later?`,ok:'Delete basket',no:'Keep basket',danger:true});
+    if(del){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets';return}}
+   mineC.items.splice(k,1);saveColls();toast('Removed from the basket');re()});
   const fi=$('#clphin');if(fi)fi.onchange=async()=>{mineC.photos=mineC.photos||[];for(const fl of [...fi.files].slice(0,BKMAXPH-mineC.photos.length))mineC.photos.push(await shrinkImage(fl,1000));saveColls();toast('Photos added');re()};
   app.querySelectorAll('[data-phrm]').forEach(b=>b.onclick=()=>{mineC.photos.splice(+b.dataset.phrm,1);saveColls();re()});
   app.querySelectorAll('[data-phcov]').forEach(b=>b.onclick=()=>{const k=+b.dataset.phcov;mineC.photos.unshift(mineC.photos.splice(k,1)[0]);saveColls();toast('Cover updated');re()});
@@ -8620,7 +8631,7 @@ async function openCollAddItem(coll,done,fromSess){
 function openNewColl(done,preset,opts){
  const box=$('#intm');const f={name:preset||'',side:(opts&&opts.side)||'have',vis:(opts&&opts.vis)||((opts&&opts.side)==='want'?'private':'show')};
  box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="nc-h"><div class="sheethd"><h2 id="nc-h">New basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
- <div class="pblk"><p class="plab">It holds</p><div class="bkside" role="radiogroup" aria-label="It holds">${[['have','Things I have','Keep them, show them, or sell them'],['want','Things I want','A wish list. Keep it, share it, or bid on the lot']].map(([k,l,d])=>`<button type="button" role="radio" data-ns="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+ <div class="pblk"><p class="plab">It holds</p><div class="bkside" role="radiogroup" aria-label="It holds">${[['have','Things I have','Track them, showcase them, or sell them'],['want','Things I want','A wish list. Keep it, share it, or bid on the lot']].map(([k,l,d])=>`<button type="button" role="radio" data-ns="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
  <label class="pblk"><span class="plab">Name</span><input type="text" class="pin" id="ncn" maxlength="60" placeholder="" value="${esc(f.name)}"></label>
  <label class="pblk"><span class="plab">About it (optional)</span><textarea class="pin" id="ncd" rows="2" maxlength="200" placeholder="What ties it together"></textarea></label>
  <div class="pblk"><p class="plab">How it is used</p><div class="bkvis sm" role="radiogroup" aria-label="How it is used" id="ncvis"></div><p class="small" id="ncvn"></p></div>

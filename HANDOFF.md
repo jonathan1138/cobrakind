@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796608595-f1e1
+  - Latest version: 1796608978-5574
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -540,3 +540,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Native `confirm()`/`prompt()` are blocked in the artifact frame and always returned no, so Delete basket (and Rename) did nothing.
 - New `ckAsk({title,body,ok,danger,input,max})` (before the collections block) shows a small dialog in `#ckask` (z-index 60, above open sheets) and resolves true/false, or the text (null on cancel) when `input` is given. Enter confirms, Escape cancels.
 - Every confirm/prompt now uses it: delete basket, rename basket, delete board post, remove job post, add a duplicate item (two places), leave the scan session, and the copy-link fallback. Don't add native dialogs again.
+
+### Dec 6: baskets wording and last item (1796608978-5574)
+- Step 1 is now "Track it": "Create a basket of what you own, keep it private, and track its value as the markets move." The lede and the New basket sheet say track too.
+- More room on the Baskets page: 22px above and below the flow, 56px arrow columns, roomier step boxes (desktop only; phones keep the compact chips).
+- Board buttons renamed "Basket what I want" (marigold) and "Basket what I have" (cyan); the empty states match. The profile page's New basket button is unchanged.
+- Removing the last item from your basket asks "That was the last item": Delete basket, or Keep basket (keeps it empty). `ckAsk` takes `no` for the cancel label.
