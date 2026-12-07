@@ -5025,6 +5025,10 @@ html body .ssv{position:absolute;top:0;bottom:0;display:flex;align-items:center;
  html body #app .bkbtn{font-size:12.5px!important;min-height:38px!important}
  html body #app .pcard .pf>span,html body #app .pcard label.pf>span{font-size:13px!important}
  html body #app .pcard .pf>span small{font-size:11.5px!important}
+
+ html body #app .mgrp .mgh h2{font-size:15px!important}
+ html body #app .mgrp .mgh .small{font-size:12px!important}
+ html body #app .mgrp .eratop small{font-size:12px!important}
 }
 /* ===== END PHONE TYPE PASS ===== */
 
@@ -5044,6 +5048,11 @@ html body .ssw>select,html body .srselw>select{pointer-events:none}
 @media(prefers-reduced-motion:reduce){html body .ckpick{animation:none}}
 html body .menu{background:rgba(17,27,46,.72)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.16)!important;border-radius:14px!important;box-shadow:0 22px 50px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)!important}
 html body .menu button:hover,html body .menu button[aria-selected=true]{background:rgba(255,255,255,.08)!important}
+
+/* a thin bar under the header while a slow page gets ready (only shows after 120ms) */
+html.ckbusy body::after{content:'';position:fixed;left:0;right:0;top:var(--hh,64px);height:2px;z-index:80;background:linear-gradient(90deg,transparent,var(--cobra),var(--kind),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:ckbusy 1s linear infinite;pointer-events:none}
+@keyframes ckbusy{from{background-position:-40% 0}to{background-position:140% 0}}
+@media(prefers-reduced-motion:reduce){html.ckbusy body::after{animation:none;background:var(--cobra);opacity:.6}}
 </style>
 </head>
 <body>
@@ -7508,13 +7517,14 @@ async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm
 }
 /* modern games: browse by genre and by publisher; both open All games with that filter set */
 const goAgm=o=>{st.agm={...(st.agm||{}),q:'',con:'all',dec:'all',gen:'all',pub:'all',plat:'all',reg:'all',kind:'games',shown:100,...o}};
-const gameTop=(L,CS,n)=>[...L].sort((a,b)=>(CS.has(b[0])-CS.has(a[0]))||(b[4]-a[4])||(PK[b[1]].games-PK[a[1]].games)||a[0].localeCompare(b[0])).filter((r,i,A)=>A.findIndex(x=>gtNorm(x[0])===gtNorm(r[0]))===i).slice(0,n);
+const gameTop=(L,CS,n)=>{const A=[...L].sort((a,b)=>(CS.has(b[0])-CS.has(a[0]))||(b[4]-a[4])||(PK[b[1]].games-PK[a[1]].games)||(a[0]<b[0]?-1:a[0]>b[0]?1:0));const seen=new Set(),out=[];for(const r of A){const k=gtNorm(r[0]);if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=n)break}return out};
 async function viewMGenres(){st.gm='modern';const X=GMK.modern;
- const {S,gOf}=await gameFacets('modern');const by=Object.create(null);S.forEach(r=>{const g=gOf(r);if(g&&g!=='N/A'&&g!=='Demo')(by[g]=by[g]||[]).push(r)});
- const G=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
+ const {S,gOf}=await gameFacets('modern');
+ if(!S._gen){const by=Object.create(null);S.forEach(r=>{const g=gOf(r);if(g&&g!=='N/A'&&g!=='Demo')(by[g]=by[g]||[]).push(r)});S._gen=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([n,L])=>[n,L,gameTop(L,MCLASSICS,5)])}
+ const G=S._gen;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#modern">${X.n}</a> / By genre</p>${gameLinks('mgenres','modern')}${BHEAD('modern','Genres',`${G.length} genres across ${fmt(S.length)} games, from action to board games. Open one to search just that genre.`,'')}
  <div class="eragrid">${G.map(([n,L],ix)=>{const c=PINC[ix%PINC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} games</span></div>
-  <div class="eratop">${gameTop(L,MCLASSICS,5).map(r=>`<a href="#g-${r[1]}-${r[2]}"><b>${esc(r[0])}</b><small>${esc(PK[r[1]].short)}${r[3]?', '+r[3]:''}</small></a>`).join('')}</div>
+  <div class="eratop">${G[ix][2].map(r=>`<a href="#g-${r[1]}-${r[2]}"><b>${esc(r[0])}</b><small>${esc(PK[r[1]].short)}${r[3]?', '+r[3]:''}</small></a>`).join('')}</div>
   <a class="pbtn" href="#mall-games" data-gogen="${esc(n)}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
  app.querySelectorAll('[data-gogen]').forEach(a=>a.onclick=()=>goAgm({gen:a.dataset.gogen}));
 }
@@ -8533,6 +8543,8 @@ function closePick(){const c=openPick.cur;if(!c)return;c.el.remove();openPick.cu
 /* mouse: stop the native list and open ours. Touch: the select inside a wrapper ignores taps (CSS), and the wrapper opens ours */
 document.addEventListener('mousedown',e=>{if(e.button!==0)return;const s=e.target.closest&&e.target.closest('select');if(!pickOK(s))return;e.preventDefault();if(openPick.cur&&openPick.cur.s===s){closePick();return}openPick(s)},true);
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.ssw,.srselw');if(!w||e.target.closest('.ckpick'))return;const s=w.querySelector('select');if(!pickOK(s))return;e.preventDefault();if(openPick.cur&&openPick.cur.s===s){closePick();return}openPick(s)},true);
+/* tapping a browse tab marks it at once, before the page behind it is ready */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.brquick a[href^="#"]');if(!a||a.classList.contains('on'))return;const q=a.parentNode;q.querySelectorAll('a.on').forEach(x=>x.classList.remove('on'));a.classList.add('on')},true);
 /* ---------- collections ---------- */
 function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[])}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}
@@ -9449,6 +9461,7 @@ function smartQR(th){
  add('What is the lowest you would take?',!anyOffer&&!said(mine,/lowest|best price|take|firm/i));
  return Q}
 async function route(){try{sweepPosts()}catch(e){}
+ clearTimeout(route.bt);route.bt=setTimeout(()=>document.documentElement.classList.add('ckbusy'),120);
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
@@ -9527,7 +9540,7 @@ async function route(){try{sweepPosts()}catch(e){}
  addBack(h);
  try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null)scrollTo(0,backY);else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
- dispatchEvent(new Event('ck:routed'));
+ clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
 $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else NAV.h='search'};

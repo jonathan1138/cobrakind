@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796653257-54f7
+  - Latest version: 1796654148-8bec
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -680,3 +680,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - 17,27,46 at 72% with 22px blur and saturate 160%, a white 16% border, a 14px radius and a deep shadow.
   - Items are 40–42px tall at 14px; the selected one has a white 10% fill and a marigold check.
   - The list opens with a short drop-in.
+
+### Dec 7: genres page speed and loading bar (1796654148-8bec)
+- **Speed:** Modern games, By genre took about 3.5s every time. `gameTop` removed duplicate titles with `findIndex` inside `filter`, which is O(n²) on 4,564 Action games. It now sorts once and walks the list with a Set until it has 5, and the genre grouping plus its top 5 are cached on the search rows (`S._gen`). The page now renders in about 40–90ms.
+- **Loading bar:** if any route takes more than 120ms, `route()` adds `html.ckbusy`. That draws a thin marigold-to-cyan bar running under the header, removed just before `ck:routed`.
+- **Tabs:** tapping a `.brquick` tab (By genre, By maker…) gets its `on` style at once through a capturing click handler, before the page behind it is ready.
+- **Type:** genre and era cards on phones use a 15px heading, 12px counts, 14px titles and 12px details, matching the list pages.
