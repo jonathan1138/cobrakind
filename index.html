@@ -5065,7 +5065,7 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const lane=[...PL].sort((a,b)=>a.year-b.year||b.games-a.games).map(p=>{const c=Math.max(1,p.year-Y0+1);
   return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
  const yrs=[];for(let y=Y0;y<Y0+TC;y++)yrs.push(`<span>${(y-Y0)%yev===0&&y<=2026?y:''}</span>`);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b3':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?'':`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b5':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -7038,7 +7038,7 @@ const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox=
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
 const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
-const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#A99BE0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],...(gm==='modern'?[]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
+const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#A99BE0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#B98BD9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
 /* a console card opens the market for the console itself; its page links on to the games */
 const conIdx=p=>{let j=p.hw.findIndex(h=>hwIsCon(h.k));if(j<0)j=p.hw.findIndex(h=>h.k==='add-on');return j};
 const conHref=p=>{const j=conIdx(p);return j>=0?`#hw-${p.key}-${j}`:'#p-'+p.key};
@@ -7054,10 +7054,21 @@ function viewConsoles(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
 }
 function conGroups(groups,q,card){const G=groups.map(([m,ps])=>[m,ps.filter(p=>!q||(p.name+' '+p.short+' '+m).toLowerCase().includes(q)).sort((a,b)=>a.year-b.year)]).filter(g=>g[1].length);
  return G.length?G.map(([m,ps])=>`<section class="mgrp" style="--gt:${mtint(m)};--mc:${MAKERC[m]||'#999'}"><div class="mgh"><h2><a href="#maker-${slug(m)}">${esc(m)}</a></h2><span class="small">${ps.length} system${ps.length>1?'s':''}, ${fmt(ps.reduce((s,p)=>s+p.games,0))} games</span></div><div class="cgrid">${ps.map(card).join('')}</div></section>`).join(''):'<p class="empty">No console matches that.</p>'}
-async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm==='modern'?MCLASSICS:CLASSICS;
- const [S0,FC]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]}))]);const S=S0.filter(r=>PK[r[1]]&&gmOf(PK[r[1]])===gm);const sk=gm==='modern'?'agm':'ag';const f=st[sk]||(st[sk]={q:'',con:'all',dec:'all',sort:'pop',shown:100});if(!f.kind)f.kind='games';if(!f.gen)f.gen='all';
- /* genre and publisher come from the search facets, row for row with the search list */
+/* genre and publisher come from the search facets, row for row with the search list; modern games also carry
+   region masks (data/mregion.json, built by tools/games/build_mregion.py) and how many consoles share the title */
+const MREG=[['all','Any region'],['1','North America'],['2','Europe'],['4','Japan'],['8','Asia']];
+const MPLAT=[['all','Any platform'],['ex','Exclusives'],['multi','Multi-platform']];
+const gtNorm=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+async function gameFacets(gm){
+ const [S0,FC,MR]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),gm==='modern'?load('data/mregion.json').catch(()=>({})):null]);
+ const S=S0.filter(r=>PK[r[1]]&&gmOf(PK[r[1]])===gm);
  if(!S0._ix)S0._ix=new Map(S0.map((r,i)=>[r,i]));const fr=r=>FC.r[S0._ix.get(r)]||[-1,-1],gOf=r=>FC.g[fr(r)[0]]||'',pOf=r=>FC.p[fr(r)[1]]||'';
+ let nOn=()=>1,rOf=()=>0;
+ if(gm==='modern'){if(!S._on){const C=new Map();S.forEach(r=>{const k=gtNorm(r[0]);if(!C.has(k))C.set(k,new Set());C.get(k).add(r[1])});S._on=C}const C=S._on;nOn=r=>(C.get(gtNorm(r[0]))||{size:1}).size;rOf=r=>parseInt((MR[r[1]]||'')[r[2]]||'0',16)}
+ return {S0,S,gOf,pOf,nOn,rOf}}
+async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm==='modern'?MCLASSICS:CLASSICS,mod=gm==='modern';
+ const {S,gOf,pOf,nOn,rOf}=await gameFacets(gm);const sk=mod?'agm':'ag';const f=st[sk]||(st[sk]={q:'',con:'all',dec:'all',sort:'pop',shown:100});if(!f.kind)f.kind='games';for(const k of ['gen','pub','plat','reg'])if(!f[k])f[k]='all';
+ const PUBS=mod?(()=>{const C=Object.create(null);S.forEach(r=>{const p=pOf(r);if(p&&p!=='N/A')C[p]=(C[p]||0)+1});return Object.keys(C).filter(p=>C[p]>=12||p===f.pub).sort((a,b)=>a.localeCompare(b))})():[];
  const GENS=[...new Set(S.map(gOf).filter(g=>g&&g!=='N/A'&&g!=='Demo'))].sort((a,b)=>a.localeCompare(b));
  const HC=hwAll(gm,'consoles').length,HA=hwAll(gm,'acc').length,hwk=f.kind!=='games';
  const decs=gm==='modern'?['2010s','2020s']:['1970s','1980s','1990s','2000s'];
@@ -7067,6 +7078,9 @@ async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm
  <div class="agbar nos${hwk?'':' ag3'}">
  <select id="agcon" aria-label="Console"><option value="all">All consoles</option>${[...PL].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.key}"${f.con===p.key?' selected':''}>${esc(p.name)}</option>`).join('')}</select>
  ${hwk?'':`<select id="aggen" aria-label="Genre"><option value="all">All genres</option>${GENS.map(g=>`<option${f.gen===g?' selected':''}>${esc(g)}</option>`).join('')}</select>`}
+ ${hwk||!mod?'':`<select id="agpub" aria-label="Publisher"><option value="all">All publishers</option>${PUBS.map(p=>`<option${f.pub===p?' selected':''}>${esc(p)}</option>`).join('')}</select>
+ <select id="agplat" aria-label="Platforms">${MPLAT.map(([v,n])=>`<option value="${v}"${f.plat===v?' selected':''}>${n}</option>`).join('')}</select>
+ <select id="agreg" aria-label="Region">${MREG.map(([v,n])=>`<option value="${v}"${f.reg===v?' selected':''}>${n}</option>`).join('')}</select>`}
  <select id="agsort" aria-label="Sort"><option value="pop"${f.sort==='pop'?' selected':''}>Best known first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Decade">${['all',...decs].map(d=>`<button type="button" class="pill${f.dec===d?' on':''}" data-dec="${d}" aria-pressed="${f.dec===d}">${d==='all'?'Any year':d}</button>`).join('')}</div>
  <div id="agres"></div></div>`;
@@ -7075,16 +7089,39 @@ async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm
    const hb={pop:(a,b)=>(b.p.games-a.p.games)||a.j-b.j,az:(a,b)=>a.h.n.localeCompare(b.h.n),old:(a,b)=>(a.h.y||9999)-(b.h.y||9999)||a.h.n.localeCompare(b.h.n),new:(a,b)=>(b.h.y||0)-(a.h.y||0)||a.h.n.localeCompare(b.h.n)};H.sort(hb[f.sort]);
    $('#agres').innerHTML=`<p class="small agn">${fmt(H.length)} result${H.length===1?'':'s'}${H.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${H.length?`<div class="hwlist agh">${H.slice(0,f.shown).map(({p,h,j})=>hwRow(p,j,HWK[h.k]+', '+p.short)).join('')}</div>${H.length>f.shown?`<button type="button" class="btn ghost more" id="agmore">Show ${fmt(Math.min(100,H.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another console.</p>'}`;
    const mo=$('#agmore');if(mo)mo.onclick=()=>{f.shown+=100;draw()};return}
-  let L=S.filter(r=>PK[r[1]]&&(f.con==='all'||r[1]===f.con)&&(f.gen==='all'||gOf(r)===f.gen)&&(f.dec==='all'||(r[3]&&String(r[3]).startsWith(f.dec.slice(0,3))))&&(!W.length||W.every(w=>(r[0]+' '+pOf(r)).toLowerCase().includes(w))));
+  let L=S.filter(r=>PK[r[1]]&&(f.con==='all'||r[1]===f.con)&&(f.gen==='all'||gOf(r)===f.gen)&&(!mod||((f.pub==='all'||pOf(r)===f.pub)&&(f.plat==='all'||(f.plat==='ex'?nOn(r)===1:nOn(r)>1))&&(f.reg==='all'||(rOf(r)&+f.reg))))&&(f.dec==='all'||(r[3]&&String(r[3]).startsWith(f.dec.slice(0,3))))&&(!W.length||W.every(w=>(r[0]+' '+pOf(r)).toLowerCase().includes(w))));
   const by={pop:(a,b)=>(CS.has(b[0])-CS.has(a[0]))||(b[4]-a[4])||(PK[b[1]].games-PK[a[1]].games)||a[0].localeCompare(b[0]),az:(a,b)=>a[0].localeCompare(b[0]),old:(a,b)=>(a[3]||9999)-(b[3]||9999)||a[0].localeCompare(b[0]),new:(a,b)=>(b[3]||0)-(a[3]||0)||a[0].localeCompare(b[0])};
   L.sort(by[f.sort]);
   $('#agres').innerHTML=`<p class="small agn">${fmt(L.length)} game${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist">${L.slice(0,f.shown).map(r=>{const p=PK[r[1]];return `<a href="#g-${r[1]}-${r[2]}" style="--mc:${MAKERC[p.maker]||'#999'}"><b>${esc(r[0])}</b><span class="agc">${esc(p.short)}</span><span class="agy">${r[3]||''}</span><span class="aggo">Market${CHEV}</span></a>`}).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="agmore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another console.</p>'}`;
   const mo=$('#agmore');if(mo)mo.onclick=()=>{f.shown+=100;draw()};};
  const q=$('#agq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
- $('#agcon').onchange=e=>{f.con=e.target.value;f.shown=100;draw()};$('#agsort').onchange=e=>{f.sort=e.target.value;draw()};{const ge=$('#aggen');if(ge)ge.onchange=e=>{f.gen=e.target.value;f.shown=100;draw()}}
+ $('#agcon').onchange=e=>{f.con=e.target.value;f.shown=100;draw()};$('#agsort').onchange=e=>{f.sort=e.target.value;draw()};[['aggen','gen'],['agpub','pub'],['agplat','plat'],['agreg','reg']].forEach(([id,k])=>{const x=$('#'+id);if(x)x.onchange=e=>{f[k]=e.target.value;f.shown=100;draw()}});
  app.querySelectorAll('[data-agk]').forEach(b=>b.onclick=()=>{if(f.kind===b.dataset.agk)return;f.kind=b.dataset.agk;f.q='';f.shown=100;const y=scrollY;viewAllGames(gm).then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{f.dec=b.dataset.dec;f.shown=100;app.querySelectorAll('[data-dec]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()});
  draw();
+}
+/* modern games: browse by genre and by publisher; both open All games with that filter set */
+const goAgm=o=>{st.agm={...(st.agm||{}),q:'',con:'all',dec:'all',gen:'all',pub:'all',plat:'all',reg:'all',kind:'games',shown:100,...o}};
+const gameTop=(L,CS,n)=>[...L].sort((a,b)=>(CS.has(b[0])-CS.has(a[0]))||(b[4]-a[4])||(PK[b[1]].games-PK[a[1]].games)||a[0].localeCompare(b[0])).filter((r,i,A)=>A.findIndex(x=>gtNorm(x[0])===gtNorm(r[0]))===i).slice(0,n);
+async function viewMGenres(){st.gm='modern';const X=GMK.modern;
+ const {S,gOf}=await gameFacets('modern');const by=Object.create(null);S.forEach(r=>{const g=gOf(r);if(g&&g!=='N/A'&&g!=='Demo')(by[g]=by[g]||[]).push(r)});
+ const G=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#modern">${X.n}</a> / By genre</p>${gameLinks('mgenres','modern')}${BHEAD('modern','Genres',`${G.length} genres across ${fmt(S.length)} games, from action to board games. Open one to search just that genre.`,'')}
+ <div class="eragrid">${G.map(([n,L],ix)=>{const c=PINC[ix%PINC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} games</span></div>
+  <div class="eratop">${gameTop(L,MCLASSICS,5).map(r=>`<a href="#g-${r[1]}-${r[2]}"><b>${esc(r[0])}</b><small>${esc(PK[r[1]].short)}${r[3]?', '+r[3]:''}</small></a>`).join('')}</div>
+  <a class="pbtn" href="#mall-games" data-gogen="${esc(n)}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
+ app.querySelectorAll('[data-gogen]').forEach(a=>a.onclick=()=>goAgm({gen:a.dataset.gogen}));
+}
+async function viewMPublishers(){st.gm='modern';const X=GMK.modern;
+ const {S,pOf}=await gameFacets('modern');const C=Object.create(null);S.forEach(r=>{const p=pOf(r);if(!p||p==='N/A')return;const x=C[p]||(C[p]={n:p,c:0,y0:9999,y1:0,on:{}});x.c++;if(r[3]){x.y0=Math.min(x.y0,r[3]);x.y1=Math.max(x.y1,r[3])}x.on[r[1]]=(x.on[r[1]]||0)+1});
+ const L=Object.values(C).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n));const srt=st.mpSort||'big';
+ const card=x=>{const on=Object.entries(x.on).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>PK[e[0]].short).join(', ');return `<a class="mkcard" href="#mall-games" data-gopub="${esc(x.n)}" style="--gt:${ptint(x.n)};--mc:${pmc(x.n)}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} game${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}${on?', '+esc(on):''}</span></a>`};
+ const draw=v=>azGrid(srt==='big'?L.slice(0,v?600:120):L,card,v,srt).replace('No maker matches that.','No publisher matches that.');
+ const bind=()=>{bindAz();app.querySelectorAll('[data-gopub]').forEach(a=>a.onclick=()=>goAgm({pub:a.dataset.gopub}))};
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#modern">${X.n}</a> / By publisher</p>${gameLinks('mpublishers','modern')}${BHEAD('modern','Publishers',`${fmt(L.length)} companies publish the games in this catalog, from Nintendo and Sony to small indie labels. Open one to see its games.`,'')}${BSRCH('mpq','Find a publisher','','Find a publisher')}
+ ${azSeg(srt).replace('Sort makers','Sort publishers')}<div id="mpgrid">${draw('')}</div></div>`;bind();
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.mpSort=b.dataset.azs;viewMPublishers()});
+ const i=$('#mpq');i.oninput=()=>{$('#mpgrid').innerHTML=draw(i.value.trim().toLowerCase());bind()};
 }
 function viewMakers(){st.gm='retro';
  const M={};PM('retro').forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));
@@ -7906,7 +7943,7 @@ async function openFav(){NAV.h='watchlist';return;
 
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
-function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
+function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
@@ -8035,6 +8072,14 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
  addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
 })();
+/* desktop market heroes: the browse panel may cover at most 30% of the picture's width; past that the picture
+   panel is narrowed from the left (the art scales down inside it) so the panel only clips its edge */
+function fitHeroArt(){document.querySelectorAll('#app .w.hero:not(.hubhd)').forEach(h=>{const a=h.querySelector(':scope>.heroart'),b=h.querySelector(':scope>div>.brbar.brtop');if(!a||!b)return;
+ a.style.removeProperty('margin-left');if(innerWidth<761)return;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(A.width<=0||B.bottom<=A.top)return;
+ const ov=B.right-A.left;if(ov<=.3*A.width)return;const w=Math.max(220,(A.right-B.right)/.7);if(w>=A.width)return;a.style.setProperty('margin-left',Math.round(A.width-w)+'px','important')})}
+addEventListener('ck:routed',()=>{fitHeroArt();requestAnimationFrame(fitHeroArt)});
+{let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitHeroArt,60)})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeroArt);
 /* ---------- collections ---------- */
 function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.follows=loadJ('ck-follows',[])}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}
@@ -8868,7 +8913,7 @@ async function route(){try{sweepPosts()}catch(e){}
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
- const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
+ const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
@@ -8888,6 +8933,8 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='modern')await viewGames('modern');
   else if(h==='mconsoles')viewConsoles('modern');
   else if(h==='mall-games')await viewAllGames('modern');
+  else if(h==='mgenres')await viewMGenres();
+  else if(h==='mpublishers')await viewMPublishers();
   else if(h==='pinball'){if(last!==h)st.shown=72;await viewPinball()}
   else if((m=h.match(/^pm-(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=1;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewMachine(+m[1]);if(m[2]&&m[2]!=='market'&&last!==h)jump=1}
   else if((m=h.match(/^pmk-([a-z0-9-]+)$/)))await viewPinMaker(m[1]);

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796606635-9dbf`
+  - Latest version: 1796607391-bc53
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -517,3 +517,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ### Hero glass, basket outline (1796606635-9dbf)
 - Market home heroes (desktop, any `.w.hero` with a `.brbar.brtop`): the picture is back to starting at the top, so the browse panel overlaps it, and is taller (`min-height: 380px`, was 240). The panel and Browse box sit above it on glass (navy 42% + 12px blur). The earlier rule that pushed the pinball picture below the panel is gone.
 - Basket cards (`.clcard`): the outline was an inset box-shadow, which the solid picture strip painted over, so the line stopped at the picture. It is now drawn on `.clcard::after` above everything (white 18%, 30% on hover), so it runs all the way round.
+
+### Dec 6: hero art fit; modern games filters (1796607391-bc53)
+- `fitHeroArt()` (before the collections block, runs on ck:routed, resize, fonts.ready): on desktop market heroes, if the browse panel covers more than 30% of the picture panel's width, the picture panel gets an inline `margin-left !important` so the overlap is exactly 30% (min width 220px). The SVG scales down inside it. Phones untouched.
+- Modern games: new pages `#mgenres` (genre cards, top 5 titles, Browse all sets st.agm.gen) and `#mpublishers` (azGrid of publishers, click sets st.agm.pub). Hero and gameLinks have 5 quick links (b5).
+- Modern All games filters: Console, Genre, Publisher (≥12 games), Platforms (Exclusives = title on one modern console only / Multi-platform), Region (NA/Europe/Japan/Asia from `data/mregion.json`, one hex mask digit per game, built by `tools/games/build_mregion.py`), Sort.
+- `gameFacets(gm)` shared helper; title tallies use a Map (titles like "constructor" broke a plain object).
