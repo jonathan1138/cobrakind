@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796599935-df5f`
+  - Latest version: `1796601652-74c6`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -440,3 +440,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Slower again (1796599935-df5f)
 - Release animations 1s with an ease-in-out curve `cubic-bezier(.45,.05,.3,1)` (the old curve front-loaded the motion, so it looked like it shot off). `ckEase` waits 1030 ms.
+
+### Smooth edge pull rewrite (1796601652-74c6)
+- Motion is now frame by frame: `tween(from,to,ms,ease,step,done)` with requestAnimationFrame moves `#app` (and header and tab bar in menu mode) with inline `translate3d`, set by `setPull(p)`; `endPull()` clears it. No CSS transitions, no `--pull` custom property on body (that restyled the whole page every frame and transitioned `left`, which janked and looked like the page vanished). `ckanim`, `ckEase` and `html.ckhold` are gone.
+- Durations scale with distance: back finish 380–900 ms ease-in-out (`EIO`), snap-home 220–520 ms ease-out, menu 260–700 ms.
+- `pinFixed(cls)` measures the `.dock` before adding `ckback`/`ckdraw` (that class makes `#app` the frame for fixed children), then pins it `position:absolute` at the same spot so it rides with the page; `unpinFixed()` restores its style.
+- On dock pages the tab bar drops its 58px band during a pull and the dock carries its own navy band, so nothing is left behind.
+- Reduced motion: tweens finish in 1 ms.
