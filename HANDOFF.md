@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796613028-9f56
+  - Latest version: 1796651446-1677
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -593,3 +593,11 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Dec 6: basket slideshow zooms (1796613028-9f56)
 - Tapping a slide on a basket page (`bindStage` open) always opens `openZoom`. Drawings show as `.ppart` the way they do on listings. Every slide is in the viewer (1 / N): swipe or arrow between them, pinch, double-tap, or use the − / + buttons to zoom from 100% to 400%. Closing the viewer leaves the slideshow on the last picture you looked at. It no longer jumps to the item's market; the item cards below still link to their markets.
+
+### Dec 7: smaller fact boxes (1796651446-1677)
+- Start of JD's "not so big font" pass. Fact boxes everywhere are smaller: labels 11px (were 12), values 13px (were 15), rows 7px top and bottom.
+  - `.ppfacts` on listings and basket pages
+  - `.facts` on item pages and the phone item details
+  - `.bdfacts` on boards
+- One appended block at the end of the stylesheet ("fact boxes ... smaller labels and values").
+- Next candidates if JD wants more: the listing title and "What they are looking for" sections on listing pages (about 17–18px), and the dock buttons.
