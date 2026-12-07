@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796609840-68d5
+  - Latest version: 1796610270-dbe5
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -551,3 +551,17 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - The stats on a basket's page (Items, Fair value, Basket price or Bid, Likes) are one outlined strip with thin dividers instead of separate boxes. On phones it spans the width in equal columns (it was 2 per row, with Likes alone on a third). On desktop it sits top right, sized to its contents, with labels that no longer wrap.
 - Likes is a plain heart and count inside its cell (still a button). The header has less padding on phones, and the slideshow sits 12px below.
 - CSS is in the two "basket page ... stats strip" blocks at the end of the stylesheet.
+
+### Dec 6: baskets match the listings (1796610270-dbe5)
+- Hearts are gone. Baskets and their board posts use the app's review words: **Good Stuff** (green, --like) and **Not Great** (pink, --dislike), as pill buttons with counts. A vote is one or the other, and tapping again takes it back. `bkVote(c,size)` renders them, and one capturing document click handler on `[data-bkv]` updates every copy in place. State: `st.collLikes` (Good Stuff, existing) and new `st.collDis` ('ck-colldis'); posts use `st.cpLikes` and new `st.cpDis` ('ck-cpdis'). Owners see counts but can't vote on their own basket.
+- Basket page (`viewColl`) now uses the listing page's layout and classes (`.ppg/.ppL/.pphead/.ppside/.ppprice/.ppacts/.ppmini/.ppfacts/.ppR`, then `.ppc` sections):
+  - The status label is coloured like a listing (cyan for have baskets, marigold for want), with a big price and caption. Showcases show their value in white.
+  - The action buttons match a listing's: Make an offer / Message, or Add an item / Rename for your own.
+  - The chip row holds Good Stuff, Not Great, Save, Share, and Report (Delete basket on your own).
+  - The facts box holds Items, Fair value, Sells as, Markets, Set and Posted, with the slideshow on the right.
+  - Below come "About this basket" (description plus how buying works) and "Posted by" (stars, deals, Message, View profile).
+  - On phones the main action sits in the bottom dock, like listings.
+  - The old stats strip, buy box and owner button row are gone from this page.
+- Saved baskets: `st.bkSaved` ('ck-bksaved').
+- Basket cards: the owner line reads "Posted by" or "Wanted by", with avatar, name, stars and age, like a listing row. The footer has the Good Stuff and Not Great pills and a "Basket ›" pill like "Listing ›".
+- CSS is in `BASKETS match the listings (Dec 6)`.

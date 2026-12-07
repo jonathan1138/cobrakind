@@ -4779,6 +4779,43 @@ html body .ckaskb .pgo.dz{color:#FF8A80;border-color:color-mix(in srgb,#FF8A80 5
  html body .clhd2 .clstats b{font-size:22px!important;line-height:1.2;white-space:nowrap}
  html body .clhd2 .clstats .cllike.big{display:inline-flex;align-items:center;gap:5px;margin:1px 0 0;padding:0;min-height:0;height:auto;border:0!important;background:transparent!important;box-shadow:none!important;font:700 22px 'Space Grotesk',sans-serif;line-height:1.2}
 }
+
+/* ===== BASKETS match the listings (Dec 6) ===== */
+/* Good Stuff / Not Great votes: green and pink, like the reviews */
+html body .bkrvs{display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap}
+html body .bkrv{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border:0;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 1px var(--gline,rgba(255,255,255,.14));color:var(--mist);font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body span.bkrv{cursor:default}
+html body .bkrv b{font-weight:700;color:var(--bone)}
+html body .bkrv.lk b{color:var(--like)}html body .bkrv.dk b{color:var(--dislike)}
+html body button.bkrv:hover{color:var(--bone);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+html body .bkrv.lk.on{color:var(--like);background:color-mix(in srgb,var(--like) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--like) 60%,transparent)}
+html body .bkrv.dk.on{color:var(--dislike);background:color-mix(in srgb,var(--dislike) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dislike) 60%,transparent)}
+html body .bkrvs.sm .bkrv{min-height:26px;padding:0 9px;font-size:12px;gap:5px}
+html body .bkrvs.xs .bkrv{min-height:24px;padding:0 8px;font-size:11.5px;gap:4px}
+html body .pphead .ppmini{flex-wrap:wrap;align-items:center}
+html body .pphead .ppmini .bkrvs{margin-right:4px}
+html body .pphead .ppmini .bkrv{min-height:30px}
+html body .pphead .ppmini button.dz{color:var(--dislike)}
+/* basket cards: owner line and footer like a listing row */
+html body .clcard .clmeta{flex-wrap:wrap;gap:6px;font-size:13px}
+html body .clcard .bkby{color:var(--smoke);font-size:12.5px}
+html body .clcard .clmeta .av{width:22px;height:22px;font-size:9.5px}
+html body .clcard .clmeta .stars{font-size:11px}
+html body .clcard .bkage{color:var(--smoke);font-size:12px;margin-left:auto}
+html body .bkcft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+html body .bkcft .tlist{position:static!important;inset:auto!important;transform:none!important;margin:0!important;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:var(--bone);font:600 12px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+html body .bkcft .tlist:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+/* basket page: laid out like a listing page */
+html body .bkpw .ppR{min-width:0}
+html body .bkpw .ppR .bkstage{margin:0!important}
+html body .bknosale .ppprice b{color:var(--bone)!important}
+html body .bkstempty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:300px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--mist);text-align:center;padding:20px}
+html body .bkstempty b{color:var(--bone)}
+html body .bkhowt{margin-top:8px!important;color:var(--mist)}
+html body .bkpw>.bkphm,html body .bkpw>.bkuse{margin-top:18px}
+@media(max-width:760px){html body .bkcft{flex-wrap:wrap}html body .pphead .ppmini{gap:6px}}
+html body .bkpw .bkh1{margin:6px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ===== END BASKETS match ===== */
 </style>
 </head>
 <body>
@@ -8214,10 +8251,10 @@ function ckAsk({title,body='',ok='OK',no='Cancel',danger=false,input=null,max=60
  box.querySelector('[data-ckn]').onclick=()=>done(input!=null?null:false);yes.onclick=()=>done(inp?inp.value:true);box.onclick=e=>{if(e.target===box)done(input!=null?null:false)};
  if(inp){inp.focus();inp.select()}else yes.focus()})}
 /* ---------- collections ---------- */
-function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.follows=loadJ('ck-follows',[])}
+function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[])}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}
 function toggleFollow(n){const i=st.follows.indexOf(n);if(i>=0)st.follows.splice(i,1);else st.follows.unshift(n);saveFollows();toast(i>=0?`Unfollowed ${n}`:`Following ${n}`)}
-function saveColls(){try{localStorage.setItem('ck-colls',JSON.stringify(st.colls));localStorage.setItem('ck-colllikes',JSON.stringify([...st.collLikes]))}catch(e){toast('This browser is out of room for photos. Remove a few to save.')}}
+function saveColls(){try{localStorage.setItem('ck-colls',JSON.stringify(st.colls));localStorage.setItem('ck-colllikes',JSON.stringify([...st.collLikes]));localStorage.setItem('ck-colldis',JSON.stringify([...(st.collDis||[])]));localStorage.setItem('ck-bksaved',JSON.stringify([...(st.bkSaved||[])]))}catch(e){toast('This browser is out of room for photos. Remove a few to save.')}}
 const COMMC=[
  {id:'b1',owner:'Retro Corner',name:'Super Nintendo, two controllers and 30 games',desc:'Cleaning out the back room. Take the lot, or ask for a single game.',likes:41,days:3,vis:'sale',sale:{pieces:true},sold:[13,22],refs:['hw:snes:0','hw:snes:3','hw:snes:3','g:snes:1674','g:snes:1671','g:snes:1887','g:snes:1677','g:snes:340','g:snes:341','g:snes:1667','g:snes:1676','g:snes:1487','g:snes:431','g:snes:1714','g:snes:1502','g:snes:965','g:snes:966','g:snes:257','g:snes:1562','g:snes:457','g:snes:458','g:snes:1361','g:snes:239','g:snes:825','g:snes:827','g:snes:1198','g:snes:1420','g:snes:1673','g:snes:1012','g:snes:1043','g:snes:813','g:snes:1825','g:snes:1546']},
  {id:'b2',owner:'Ben K.',name:'Virtual Boy, 11 of the 14',desc:'Console, stand and adapter, plus 11 of the 14 North American games. Moving, so it all goes together.',likes:58,days:6,vis:'sale',sale:{pieces:false},set:'vb-na',refs:['hw:virtualboy:0','hw:virtualboy:2','g:virtualboy:0','g:virtualboy:1','g:virtualboy:2','g:virtualboy:4','g:virtualboy:6','g:virtualboy:7','g:virtualboy:8','g:virtualboy:9','g:virtualboy:10','g:virtualboy:15','g:virtualboy:18']},
@@ -8278,8 +8315,8 @@ function openCollMarkets(all,cur,apply){
  box.querySelector('#cmgo').onclick=()=>{close();apply([...sel])};
 }
 /* collection posting board */
-function loadCollPosts(){st.collPosts=loadJ('ck-collposts',{});st.cpLikes=new Set(loadJ('ck-cplikes',[]))}
-function saveCollPosts(){try{localStorage.setItem('ck-collposts',JSON.stringify(st.collPosts));localStorage.setItem('ck-cplikes',JSON.stringify([...st.cpLikes]))}catch(e){toast('Could not save that post in this browser')}}
+function loadCollPosts(){st.collPosts=loadJ('ck-collposts',{});st.cpLikes=new Set(loadJ('ck-cplikes',[]));st.cpDis=new Set(loadJ('ck-cpdis',[]))}
+function saveCollPosts(){try{localStorage.setItem('ck-collposts',JSON.stringify(st.collPosts));localStorage.setItem('ck-cplikes',JSON.stringify([...st.cpLikes]));localStorage.setItem('ck-cpdis',JSON.stringify([...(st.cpDis||[])]))}catch(e){toast('Could not save that post in this browser')}}
 function samplePosts(c,its){if(c.mine)return [];const R=rng('cp'+c.id);const t=k=>its.length?its[k%its.length].t:'this';
  const T=[k=>`${t(k)} is one of my all-time favorites. Is that the original box?`,k=>`Great shelf. How long did it take to find ${t(k)}?`,k=>`Love seeing these kept together. Any plans to add more?`,k=>`If you ever part with ${t(k)}, message me first.`,k=>`That cover photo is a whole mood.`,k=>`Mine is in rough shape next to yours. What do you use to clean them?`,k=>`Saw one like ${t(k)} at a show last month for way more than fair value.`];
  const n=2+Math.floor(R()*3),used=new Set(),out=[],DAY=86400000;let ago=4+Math.floor(R()*20);const t0=Math.floor(R()*T.length);
@@ -8291,14 +8328,14 @@ function samplePosts(c,its){if(c.mine)return [];const R=rng('cp'+c.id);const t=k
 const cpTime=t=>{const d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
 function boardHTML(c,its){const me=st.prof.name||'JD';const mine=(st.collPosts[c.id]||[]).map(p=>({...p,who:me,me:1,owner:c.mine?1:0}));
  const L=[...samplePosts(c,its),...mine].sort((a,b)=>a.ts-b.ts);
- const row=p=>{const o=collOwner(p.who);const k=c.id+':'+p.id;const lk=st.cpLikes.has(k);return `<li class="cpost${p.me?' mine':''}"><span class="av" style="--ac:${p.me?'#9C7A2E':o.ac}" aria-hidden="true">${esc(p.me?(me.slice(0,2).toUpperCase()):o.ini)}</span><div class="cpb"><div class="cph"><b>${esc(p.who)}</b>${p.owner?'<span class="cpown">Owner</span>':''}${p.me?'<span class="metag">You</span>':''}<time>${cpTime(p.ts)}</time></div><p>${esc(p.text)}</p><div class="cpa"><button type="button" class="cplike${lk?' on':''}" data-cpl="${p.id}" aria-pressed="${lk}">♥ ${fmt((p.likes||0)+(lk?1:0))}</button>${p.me?'':`<button type="button" data-cpr="${esc(p.who)}">Reply</button>`}${p.me?`<button type="button" class="danger" data-cpd="${p.id}">Delete</button>`:`<button type="button" data-cprep="1">Report</button>`}</div></div></li>`};
+ const row=p=>{const o=collOwner(p.who);const k=c.id+':'+p.id;const lk=st.cpLikes.has(k),dk=(st.cpDis||new Set()).has(k);const nb=(p.me||p.owner?0:hash(k)%3===0?1:0)+(dk?1:0);return `<li class="cpost${p.me?' mine':''}"><span class="av" style="--ac:${p.me?'#9C7A2E':o.ac}" aria-hidden="true">${esc(p.me?(me.slice(0,2).toUpperCase()):o.ini)}</span><div class="cpb"><div class="cph"><b>${esc(p.who)}</b>${p.owner?'<span class="cpown">Owner</span>':''}${p.me?'<span class="metag">You</span>':''}<time>${cpTime(p.ts)}</time></div><p>${esc(p.text)}</p><div class="cpa"><span class="bkrvs xs" role="group" aria-label="Rate this post"><button type="button" class="bkrv lk${lk?' on':''}" data-cpl="g:${p.id}" aria-pressed="${lk}"><span>Good Stuff</span><b>${fmt((p.likes||0)+(lk?1:0))}</b></button><button type="button" class="bkrv dk${dk?' on':''}" data-cpl="b:${p.id}" aria-pressed="${dk}"><span>Not Great</span><b>${fmt(nb)}</b></button></span>${p.me?'':`<button type="button" data-cpr="${esc(p.who)}">Reply</button>`}${p.me?`<button type="button" class="danger" data-cpd="${p.id}">Delete</button>`:`<button type="button" data-cprep="1">Report</button>`}</div></div></li>`};
  return `<section class="cboard" id="cboard"><div class="cbh"><h2>Board</h2><span class="pcn">${L.length}</span><span class="small">${c.mine?'Members can post about your basket here.':'Say something about this basket.'}</span></div>
  ${L.length?`<ul class="cplist">${L.map(row).join('')}</ul>`:'<p class="small cpempty">No posts yet. Be the first to say something.</p>'}
  <div class="cpnew"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc(me.slice(0,2).toUpperCase())}</span><div class="cpin"><label class="sr" for="cptxt">Post to the board</label><textarea id="cptxt" rows="2" maxlength="500" placeholder="${c.mine?'Add a note for visitors, like what is next on your list':'Post a message about this basket'}"></textarea><div class="cpft"><small id="cpcnt">0 of 500</small><button type="button" class="pgo a" id="cpgo" disabled>Post</button></div></div></div>
  <p class="small cpnote">Be kind and keep it about the basket. Never share addresses or meetup details here, use Messages for that.</p></section>`}
 function bindBoard(c,rer){const t=$('#cptxt');if(!t)return;const go=$('#cpgo');t.oninput=()=>{go.disabled=!t.value.trim();$('#cpcnt').textContent=t.value.length+' of 500'};
  go.onclick=()=>{const v=t.value.trim();if(!v)return;(st.collPosts[c.id]=st.collPosts[c.id]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();toast('Posted');rer().then(()=>{const b=$('#cboard');if(b)b.scrollIntoView({block:'end'})})};
- app.querySelectorAll('[data-cpl]').forEach(b=>b.onclick=()=>{const k=c.id+':'+b.dataset.cpl;st.cpLikes.has(k)?st.cpLikes.delete(k):st.cpLikes.add(k);saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
+ app.querySelectorAll('[data-cpl]').forEach(b=>b.onclick=()=>{const [v,pid]=b.dataset.cpl.split(/:(.*)/s);const k=c.id+':'+pid;if(!st.cpDis)st.cpDis=new Set();const G=st.cpLikes,B=st.cpDis;if(v==='g'){if(G.has(k))G.delete(k);else{G.add(k);B.delete(k)}}else{if(B.has(k))B.delete(k);else{B.add(k);G.delete(k)}}saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-cpr]').forEach(b=>b.onclick=()=>{t.value='@'+b.dataset.cpr+' ';t.focus();t.setSelectionRange(t.value.length,t.value.length);t.oninput()});
  app.querySelectorAll('[data-cpd]').forEach(b=>b.onclick=async()=>{if(!(await ckAsk({title:'Delete your post?',ok:'Delete',danger:true})))return;st.collPosts[c.id]=(st.collPosts[c.id]||[]).filter(p=>p.id!==b.dataset.cpd);saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-cprep]').forEach(b=>b.onclick=()=>toast('Thanks. Our team will take a look'))}
@@ -8307,6 +8344,17 @@ function bindBoard(c,rer){const t=$('#cptxt');if(!t)return;const go=$('#cpgo');t
    private (just a collection), showcase (on the board, not for sale) or for sale.
    A basket for sale is sold whole, and can also be sold by the piece: when a piece sells,
    the basket price drops by that piece's share of the fair value that is left. */
+/* Good Stuff / Not Great: the same two-sided vote the reviews use, in green and pink, on baskets and their board posts.
+   A vote is one or the other; tapping it again takes it back. Owners see the counts but cannot vote on their own */
+function bkVoteN(c){const R=rng('bkdis'+c.id);const g=(c.likes||0)+(st.collLikes.has(c.id)?1:0);const b=(c.mine?0:Math.round((c.likes||0)*(.02+R()*.06)))+((st.collDis||new Set()).has(c.id)?1:0);return [g,b]}
+function bkVote(c,sz){const [g,b]=bkVoteN(c),on=st.collLikes.has(c.id)?'g':(st.collDis||new Set()).has(c.id)?'b':'';const own=!!c.mine;
+ const btn=(k,l,n)=>own?`<span class="bkrv ${k==='g'?'lk':'dk'}"><span>${l}</span><b>${fmt(n)}</b></span>`:`<button type="button" class="bkrv ${k==='g'?'lk':'dk'}${on===k?' on':''}" data-bkv="${k}:${c.id}" aria-pressed="${on===k}"><span>${l}</span><b>${fmt(n)}</b></button>`;
+ return `<span class="bkrvs${sz?' '+sz:''}" data-bkvs="${c.id}" role="group" aria-label="Rate this basket">${btn('g','Good Stuff',g)}${btn('b','Not Great',b)}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bkv]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const [k,id]=b.dataset.bkv.split(/:(.*)/s);if(!st.collDis)st.collDis=new Set();const G=st.collLikes,B=st.collDis;
+ if(k==='g'){if(G.has(id))G.delete(id);else{G.add(id);B.delete(id)}}else{if(B.has(id))B.delete(id);else{B.add(id);G.delete(id)}}saveColls();
+ const c=commBaskets().find(x=>x.id===id)||myBaskets().find(x=>x.id===id);if(!c)return;
+ document.querySelectorAll(`[data-bkvs="${CSS.escape(id)}"]`).forEach(w=>{const sz=[...w.classList].find(x=>x!=='bkrvs');w.outerHTML=bkVote(c,sz)})},true);
 const BKPATH='<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/>';
 const BKICO=(w=18)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BKPATH}</svg>`;
 const BKV={private:['Private','Just for me. Nobody else sees it.'],show:['Showcase','On the board for members to see. Not for sale.'],sale:['For sale','Listed in the markets of everything in it.']};
@@ -8337,15 +8385,16 @@ function bkCalc(c,I){
 const bkForSale=(c,cc)=>c.vis==='sale'&&!bkWant(c)&&!cc.done&&cc.live.length>0;
 const bkWanted=(c,cc)=>c.vis==='want'&&bkWant(c)&&!cc.done&&cc.live.length>0;
 function bkStatus(c,cc){if(bkWant(c)){if(c.vis==='want')return cc&&cc.done?['done','Got it all']:['want',cc&&cc.pieces?'Wanted, whole or by the piece':'Wanted as a whole'];return c.vis==='show'?['wshow','Shared wish list']:['wpriv','Wish list']}if(c.vis==='sale')return cc&&cc.done?['done','Sold']:['sale',cc&&cc.pieces?'For sale, whole or by the piece':'For sale as a whole'];return c.vis==='show'?['show','Showcase']:['private','Private']}
+const bkAge=c=>{const d=c.days||0;return d<1?'Posted today':d===1?'Posted yesterday':`Posted ${d}d ago`};
 const bkKinds=its=>[...new Set(its.map(x=>x.hw?'Consoles and accessories':x.kind))];
 function basketCard(c,I){const cc=bkCalc(c,I);const its=cc.its;const cov=(c.photos||[])[0]||((cc.live.find(x=>x.phs)||{}).phs||[])[0];const o=c.mine?collOwner(st.prof.name||'JD'):collOwner(c.owner);const liked=st.collLikes.has(c.id);
  const [sk,sl]=bkStatus(c,cc);const S=c.set?SETS.find(x=>x.id===c.set):null;
  const W=bkWant(c);
  const price=bkOnMkt(c)&&!cc.done?`<div class="bkprice${W?' wb':''}"><span><small>${W?'Bid':'Basket'}</small><b>${money(cc.ask)}</b></span><span class="bkfv"><small>Fair value ${money(cc.fairLive)}</small>${cc.save>0?`<i>${cc.save}% under</i>`:''}</span></div>`:`<div class="bkprice q"><span><small>${cc.done?(W?'Got it all':'Sold'):W?'Would cost about':'Worth about'}</small><b>${money(cc.fairLive||cc.fairAll)}</b></span></div>`;
  return `<article class="clcard bkcard ${sk}${W?' wantc':''}">${cov?`<a class="clcov" href="#basket-${c.id}" aria-label="Open ${esc(c.name)}"><img src="${cov}" alt="Photo of ${esc(c.name)}" loading="lazy"><span class="clcount">${cc.live.length} item${cc.live.length===1?'':'s'}</span></a>`:`<a class="clstrip" href="#basket-${c.id}" aria-label="Open ${esc(c.name)}">${cc.live.slice(0,4).map(x=>`<span class="clcell">${x.art}</span>`).join('')||'<span class="clempty">No items yet</span>'}${cc.live.length>4?`<span class="clmore">+${cc.live.length-4}</span>`:''}</a>`}
- <div class="clbody"><div class="bktop"><span class="bkst ${sk}">${esc(sl)}</span>${S?`<span class="bkset">Set</span>`:''}</div><a href="#basket-${c.id}" class="clname">${esc(c.name)}</a><div class="clmeta"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span>${c.mine?`<span>${esc(o.n)} <span class="metag">You</span></span>`:`<a class="clown2" href="#u-${uslug(o.n)}">${esc(o.n)}</a>`}</div>
+ <div class="clbody"><div class="bktop"><span class="bkst ${sk}">${esc(sl)}</span>${S?`<span class="bkset">Set</span>`:''}</div><a href="#basket-${c.id}" class="clname">${esc(c.name)}</a><div class="clmeta"><span class="bkby">${W?'Wanted by':'Posted by'}</span><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span>${c.mine?`<span>${esc(o.n)} <span class="metag">You</span></span>`:`<a class="clown2" href="#u-${uslug(o.n)}">${esc(o.n)}</a>${stars({st:memberStats(o.n).st})}`}<span class="bkage">${c.mine?'':esc(bkAge(c).replace(/^Posted /,''))}</span></div>
  ${price}
- <div class="clfoot"><span><b>${cc.live.length}</b> ${W?'wanted':'item'+(cc.live.length===1?'':'s')}${cc.sold.length?`, ${cc.sold.length} ${W?'found':'sold'}`:''}</span>${S?`<span class="clk">${esc(setProgress(S,c.refs).have)} of ${S.size} in the set</span>`:`<span class="clk">${esc(bkKinds(its).join(', '))}</span>`}${c.mine?'':`<button type="button" class="cllike${liked?' on':''}" data-like="${c.id}" aria-pressed="${liked}" aria-label="Like this basket">♥ ${fmt(c.likes+(liked?1:0))}</button>`}</div></div></article>`}
+ <div class="clfoot"><span><b>${cc.live.length}</b> ${W?'wanted':'item'+(cc.live.length===1?'':'s')}${cc.sold.length?`, ${cc.sold.length} ${W?'found':'sold'}`:''}</span>${S?`<span class="clk">${esc(setProgress(S,c.refs).have)} of ${S.size} in the set</span>`:`<span class="clk">${esc(bkKinds(its).join(', '))}</span>`}</div><div class="bkcft">${bkVote(c,'sm')}<a class="tlist" href="#basket-${c.id}" aria-label="Open ${esc(c.name)}">Basket<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 L15 12 L9 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></article>`}
 const collCard=basketCard;
 
 async function viewCollections(){
@@ -8426,26 +8475,50 @@ async function viewColl(id){
    <div class="bkbtns"><button type="button" class="pbtn" data-soldall="1">${W?'Bought the whole lot':'Sold the whole basket'}</button></div></div>`):''}</section>`:'';
  const histH=cc.hist.length?`<details class="sec rdeals bkhist" open><summary><h2>${W?'Bid changes':'Price changes'}</h2><span class="small">${cc.hist.length} piece${cc.hist.length===1?'':'s'} ${W?'found':'sold'}</span></summary><div class="bkhl">${cc.hist.map(h=>`<div><span><b>${esc(h.t)}</b> ${W?'found':'sold'}${h.p?' for '+money(h.p):''}${h.where==='else'?' elsewhere':''}<small>${tAgo(h.ts)}</small></span><span class="bkhp">${money(h.from)} <i aria-hidden="true">→</i> <b>${money(h.to)}</b></span></div>`).join('')}</div></details>`:'';
  const setH=SET?setChecklist(SET,SM,c,I,!!mineC):'';
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
- <div class="clhd2"><div><span class="bkst ${sk}">${esc(sl)}</span><h1>${esc(c.name)}</h1>${c.desc?`<p class="lede">${esc(c.desc)}</p>`:''}<div class="clmeta big"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span>${mineC?`<span>${esc(o.n)} <span class="metag">You</span></span>`:`<a class="clown2" href="#u-${uslug(o.n)}">${esc(o.n)}</a>`}${SET?`<a class="bksetl" href="#set-${SET.id}">Built on a set: ${esc(SET.n)}</a>`:''}</div></div>
- <div class="clstats"><div><small>${W?'Wanted':'Items'}</small><b>${cc.live.length}</b>${cc.sold.length?`<em>${cc.sold.length} ${W?'found':'sold'}</em>`:''}</div><div><small>${W?'Would cost about':'Fair value'}</small><b>${money(cc.fairLive||cc.fairAll)}</b></div>${open?`<div class="bkpx${W?' wb':''}"><small>${W?'Bid for the lot':'Basket price'}</small><b>${money(cc.ask)}</b>${cc.save>0?`<em>${cc.save}% under fair</em>`:''}</div>`:''}${mineC?'':`<div><small>Likes</small><button type="button" class="cllike big${liked?' on':''}" data-like="${id}" aria-pressed="${liked}">♥ ${fmt(c.likes+(liked?1:0))}</button></div>`}</div></div>
- ${open&&!mineC?(W?`<div class="bkbuy wb"><div><b>${cc.pieces?'Sell them the lot, or a single piece':'Wanted as a whole'}</b><small>${cc.pieces?`Each piece's bid is its share of the bid for the lot. When one is found, the bid drops by that share.`:`${esc(c.owner.split(' ')[0])} wants everything together.`} Nothing is final until you both agree.</small></div><button type="button" class="pgo b" data-offerbk="1">Offer to fill it</button></div>`:`<div class="bkbuy"><div><b>${cc.pieces?'Buy it whole, or ask for a single piece':'Sold as a whole'}</b><small>${cc.pieces?`Pieces are priced at fair value. When one sells, the basket price drops by its share.`:`The seller wants to sell everything together.`} Nothing is final until you both agree.</small></div><button type="button" class="pgo b" data-offerbk="1">Make an offer on the basket</button></div>`):''}
- ${bkStageHTML(bkSlides(c,PH,cc.live),c.name)}
+ const first=(o.n||'').split(' ')[0];
+ const pxB=open?money(cc.ask):money(cc.fairLive||cc.fairAll);
+ const pxCap=open?`${W?'Bid for the lot':'Basket price'}${cc.save>0?`, ${cc.save}% under fair value`:''}`:cc.done?(W?'Got it all':'Sold'):W?'Would cost about, at fair value':'Worth about, at fair value';
+ const acts=mineC?`<button type="button" class="pa ${W?'a':'b'}" data-additem="1">＋ Add an item</button><button type="button" class="pa ghost" data-rename="1">Rename</button>`
+  :open?`<button type="button" class="pa ${W?'b':'a'}" data-offerbk="1">${W?'I have some, offer to fill it':'Make an offer on the basket'}</button><button type="button" class="pa ghost" data-bkmsg="1" data-pa="msg">Message</button>`
+  :`<button type="button" class="pa ghost" data-bkmsg="1" data-pa="msg">Message ${esc(first)}</button>`;
+ const svd=st.bkSaved&&st.bkSaved.has(id);
+ const facts=[[W?'Wanted':'Items',`${cc.live.length}${cc.sold.length?`, ${cc.sold.length} ${W?'found':'sold'}`:''}`],['Fair value',money(cc.fairLive||cc.fairAll)],...(open?[[W?'Takes':'Sells as',cc.pieces?(W?'The lot or single pieces':'Whole or by the piece'):(W?'The whole lot':'Whole basket')]]:[]),['Markets',bkKinds(cc.its).join(', ')||'None yet'],...(SET?[['Set',SET.n]]:[]),...(mineC?[]:[['Posted',bkAge(c).replace(/^Posted /,'')]])];
+ const howTxt=open?(W?(cc.pieces?`Each piece's bid is its share of the bid for the lot. When one is found, the bid drops by that share.`:`${esc(first)} wants everything together.`):(cc.pieces?'Pieces are priced at fair value. When one sells, the basket price drops by its share.':'The seller wants to sell everything together.'))+' Nothing is final until you both agree.':'';
+ const whoCard=mineC?'':`<section class="ppc ppwho ppwide"><h3>${W?'Wanted by':'Posted by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><div><b>${esc(o.n)}</b>${stars({st:memberStats(o.n).st})}<span class="small">${memberStats(o.n).deals} deals, ${COMMC.filter(x=>x.owner===o.n).length} basket${COMMC.filter(x=>x.owner===o.n).length===1?'':'s'}</span></div><div class="ppwhob"><button type="button" class="pbtn" data-bkmsg="1">Message ${esc(first)}</button><a class="pbtn" href="#u-${uslug(o.n)}">View profile</a></div></div></section>`;
+ app.innerHTML=`<div class="w ppw bkpw"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
+ <div class="ppg ${W?'want':'offer'}${mineC?' minep':''}${open?'':' bknosale'}">
+  <div class="ppL">
+   <div class="pphead">
+    <span class="ppside">${esc(sl)}</span>
+    <h1 class="bkh1">${esc(c.name)}</h1>
+    <div class="ppprice"><b>${pxB}</b><span>${pxCap}</span></div>
+    <div class="ppacts">${acts}</div>
+    <div class="ppmini">${bkVote(c)}${mineC?'':`<button type="button" data-bksave="1" aria-pressed="${!!svd}" class="${svd?'on':''}">${ICON_SAVE}${svd?'Saved':'Save'}</button>`}<button type="button" data-bkshare="1">${ICON_SHARE}Share</button>${mineC?'<button type="button" class="dz" data-delcoll="1">Delete basket</button>':'<button type="button" data-bkrep="1">Report</button>'}</div>
+   </div>
+   <dl class="ppfacts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  </div>
+  <div class="ppR">${bkStageHTML(bkSlides(c,PH,cc.live),c.name)||`<div class="bkstempty"><span>${BKICO(56)}</span><b>No pictures yet</b><small>${mineC?'Add items or photos and they show here.':'Nothing to show yet.'}</small></div>`}</div>
+ </div>
+ ${c.desc||howTxt?`<section class="ppc ppdesc ppwide"><h3>About this basket</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}${howTxt?`<p class="small bkhowt">${howTxt}</p>`:''}</section>`:''}
+ ${whoCard}
  ${mineC&&!W?`<div class="bkphm"><span class="bkphml">Basket photos <small>${PH.length} of ${BKMAXPH}. The first one is the cover. Item photos join the slideshow too.</small></span><div class="bkphs">${PH.map((u,k)=>`<div class="bkph"><img src="${u}" alt="Basket photo ${k+1}"><span class="bkphact">${k?`<button type="button" data-phcov="${k}" aria-label="Make photo ${k+1} the cover">Set cover</button>`:'<i>Cover</i>'}<button type="button" data-phrm="${k}" aria-label="Remove photo ${k+1}">×</button></span></div>`).join('')}${PH.length<BKMAXPH?`<label class="bkph add"><input type="file" accept="image/*" multiple id="clphin"><span aria-hidden="true">+</span><small>Add photos</small></label>`:''}</div></div>`:''}
  ${salePanel}
- ${mineC?`<div class="clown"><button type="button" class="pbtn a" data-additem="1">＋ Add an item</button><button type="button" class="pbtn" data-rename="1">Rename</button><button type="button" class="pbtn danger" data-delcoll="1">Delete basket</button></div>`:''}
  ${setH}
  ${cc.live.length?`<div class="bklh"><h2>${W?'Still wanted':'In this basket'}</h2><span class="pcn">${cc.live.length}</span></div><div class="clitems">${cc.live.map(row).join('')}</div>`:SET?'':`<div class="clnone"><p><b>${cc.sold.length?(W?'Everything on this list has been found.':'Everything in this basket has sold.'):W?'Nothing on the list yet.':'No items yet.'}</b></p><p class="small">${W?'Add what you are after from the catalog, or from any item page with Add to a basket.':'Find it in the catalog, or add it for review if it is not there yet.'}</p>${mineC?'<button type="button" class="pa a" data-additem2="1">＋ Add an item</button>':''}</div>`}
  ${histH}
  ${cc.sold.length?`<details class="sec rdeals bksoldl"><summary><h2>${W?'Found so far':'Sold from this basket'}</h2><span class="small">${cc.sold.length}</span></summary><div class="clitems">${cc.sold.map(row).join('')}</div></details>`:''}
  ${boardHTML(c,cc.its)}
- <p class="note">${mineC?'Your basket saves in this browser.':'Sample member, items and posts. Values use each item\'s fair value in its market.'}</p></div>`;
+ <p class="note">${mineC?'Your basket saves in this browser.':'Sample member, items and posts. Values use each item\'s fair value in its market.'}</p>
+ ${!mineC&&open?`<div class="dock ppdock">${W?`<button class="btn b" data-offerbk="1"><b>Offer to fill it</b><span>I have some of these</span></button>`:`<button class="btn a" data-offerbk="1"><b>Make an offer</b><span>${money(cc.ask)} for the basket</span></button>`}</div>`:''}</div>`;
  const re=()=>{const y=scrollY;return viewColl(id).then(()=>scrollTo(0,y))};
  bindBoard(c,re);bindSetChecklist(SET,SM,mineC,re);
- app.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{st.collLikes.has(id)?st.collLikes.delete(id):st.collLikes.add(id);saveColls();re()});
  bindStage(app.querySelector('.bkstage'),bkSlides(c,PH,cc.live));bindIcars(cc.its);
  const who={n:c.owner,ini:o.ini,ac:o.ac,st:4};
- const ob=app.querySelector('[data-offerbk]');if(ob)ob.onclick=()=>openBkOffer(c,cc,who);
+ app.querySelectorAll('[data-offerbk]').forEach(ob=>ob.onclick=()=>openBkOffer(c,cc,who));
+ app.querySelectorAll('[data-bkmsg]').forEach(b=>b.onclick=()=>{const th=startContact({t:c.name,href:'#basket-'+id,side:W?'want':'sell',price:open?cc.ask:null,label:'Basket'},who,'msg',`Hi, about your basket "${c.name}".`);NAV.h='messages-'+th.id});
+ {const sv=app.querySelector('[data-bksave]');if(sv)sv.onclick=()=>{if(!st.bkSaved)st.bkSaved=new Set();st.bkSaved.has(id)?st.bkSaved.delete(id):st.bkSaved.add(id);saveColls();toast(st.bkSaved.has(id)?'Saved':'Removed from saved');re()}}
+ {const sh=app.querySelector('[data-bkshare]');if(sh)sh.onclick=()=>openShare({title:c.name,text:`${c.name}, a basket on Cobra Kind`,url:location.href})}
+ {const rp=app.querySelector('[data-bkrep]');if(rp)rp.onclick=()=>toast('Thanks. Our team will take a look')}
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
   const setVis=v=>{mineC.vis=v;delete mineC.pub;if(v==='sale'||v==='want'){mineC.sale=mineC.sale||{};if(mineC.sale.pieces==null)mineC.sale.pieces=true;if(mineC.sale.ask==null)mineC.sale.ask=sugg;mineC.sale.since=mineC.sale.since||Date.now()}saveColls();toast(W?(v==='want'?'Posted as a want in the markets of its items':v==='show'?'Your wish list is shared on the board':'Now a private wish list'):v==='sale'?'Listed for sale in the markets of its items':v==='show'?'Now a showcase on the board':'Now private');re()};
