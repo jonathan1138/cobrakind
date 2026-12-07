@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796605399-66ec`
+  - Latest version: `1796605555-1309`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -494,3 +494,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### First and last cards abyss (1796605399-66ec)
 - An older rule makes the first and last card of each column transparent (`.lvls.two .lvcol>.lvl:first-child>div` / `:last-child>div`, plus first/last/only-of-type), and it outranked the trial's card rule, so the top and bottom cards showed navy. The trial's card selectors are now `.w .book .lvls.two .lvcol>.lvl>div.l/.r:not(:empty)` (and `.lvl:nth-child(n)>div` for one-column boards), which win. Checked on the market and Reviews boards: every card is abyss.
+
+### Jobs tab spacing (1796605555-1309)
+- The "All jobs on one board" note sits evenly between Start a market and the Jobs heading: 20px each side on desktop, 16px on phone (`.jobopen` margins; the section after it, `.jobopen+.sec`, has no top padding).
+- On tabs without AggreGator (`.hubbtns.noagg`) Start a market keeps its usual size (a half-width slot, centred) instead of stretching.
