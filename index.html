@@ -8072,11 +8072,11 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
  addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
 })();
-/* desktop market heroes: the browse panel may cover at most 30% of the picture's width; past that the picture
-   panel is narrowed from the left (the art scales down inside it) so the panel only clips its edge */
+/* desktop market heroes: if the browse panel would cover more than 30% of the picture's width, the picture
+   panel starts just below the browse panel instead (same width, same bottom edge), so nothing overlaps */
 function fitHeroArt(){document.querySelectorAll('#app .w.hero:not(.hubhd)').forEach(h=>{const a=h.querySelector(':scope>.heroart'),b=h.querySelector(':scope>div>.brbar.brtop');if(!a||!b)return;
- a.style.removeProperty('margin-left');if(innerWidth<761)return;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(A.width<=0||B.bottom<=A.top)return;
- const ov=B.right-A.left;if(ov<=.3*A.width)return;const w=Math.max(220,(A.right-B.right)/.7);if(w>=A.width)return;a.style.setProperty('margin-left',Math.round(A.width-w)+'px','important')})}
+ a.style.removeProperty('margin-top');a.style.removeProperty('min-height');if(innerWidth<761)return;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(A.width<=0||B.bottom<=A.top)return;
+ if(B.right-A.left<=.3*A.width)return;const mt=Math.round(B.bottom-A.top+14);a.style.setProperty('margin-top',mt+'px','important');a.style.setProperty('min-height',Math.max(200,Math.round(A.height-mt))+'px','important')})}
 addEventListener('ck:routed',()=>{fitHeroArt();requestAnimationFrame(fitHeroArt)});
 {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fitHeroArt,60)})}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeroArt);
