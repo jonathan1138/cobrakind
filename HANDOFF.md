@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796683911-f4f8
+  - Latest version: 1796684660-a613
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -887,3 +887,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - `.hamb` now shows on desktop (>760px), left of the logo.
 - `openPop`/`closePop` reuse the drawer menu as `.ckdrawer.pop.in` over `.ckscrim.popsc`; both start below the header via `--hdh`.
 - `openDrawer`/`closeDrawer`/resize branch for the pop-out (closes on Esc, backdrop, item pick, ☰ again, or resize ≤760). Phones unchanged.
+
+## 1796684660-a613 — member page tighter
+- MEMBER TIGHTEN block: `.mhead` padding 8/10, gap 14 (12 phone); `.mhinfo` gap 2; `.mhact .pa` 34px desktop / 36px phone, padding 0 10/8; `.mstats` tiles padding 5px 10px 6px (tile 63→51px).
+- `.mlist>.mrow{margin:0}` — the section-header `.mrow` rule (line ~317) was leaking an 18/12 margin onto member listing rows.
+- Test: tools/member/shots_member.py.
