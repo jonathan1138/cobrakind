@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796664084-772c
+  - Latest version: 1796664321-23dd
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -802,3 +802,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ## 1796664084-772c — market board map: item first and bold
 - `bandMapCtx` sets `itemFirst:true`. Map list rows then read "**Item** · person" (item in the row's bold, person in regular `em`), and the dot card (`.mpd.itf`) shows the person in regular weight. Item-page maps are unchanged ("**Person**"; the item is the page).
+
+## 1796664321-23dd — board Map pill clears the tabs
+- The pill (30–34px) is taller than the headings, so it poked 1–2px into the Games / Consoles tab row. With `.hasmap`, both halves' `h3` get `padding-top:12px` (pill now 10–11px clear of the tabs). On phones `.sortw` gets `margin-top:6px` (12px between pill and sort buttons). `placeBandMap()` still centres it on the headings (0px offset, equal side gaps). Test: `tools/maps/test_band_pill_room.py`.
