@@ -8652,7 +8652,8 @@ function bkStageHTML(S,name){if(!S.length)return '';const N=S.length;
 function bindStage(el,S){if(!el)return;const N=S.length;let i=0,t=null;const sl=[...el.querySelectorAll('.bkst-sl')],dots=[...el.querySelectorAll('[data-dot]')];
  const pos=()=>{sl.forEach((f,k)=>{let d=k-i;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(N===2&&d!==0)d=1;d=Math.max(-3,Math.min(3,d));f.dataset.p=d;f.setAttribute('aria-hidden',d!==0)});dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)})};
  const go=k=>{i=(k+N)%N;pos()};
- const open=()=>{const x=S[i];if(!x.src){if(x.href)NAV.h=x.href.slice(1);return}const P=S.filter(y=>y.src);openZoom(P.map(y=>({bg:'#0b111c',html:`<img class="ppuph" src="${y.src}" alt="">`,cap:y.cap})),P.indexOf(x))};
+ /* every slide opens in the photo viewer (zoom in and out, swipe between them); drawings too, so a tap never leaves the basket */
+ const open=()=>{openZoom(S.map(y=>({bg:'#0b111c',html:y.src?`<img class="ppuph" src="${y.src}" alt="">`:`<div class="ppart">${y.art}</div>`,cap:y.cap})),i,k=>{if(k!==i)go(k)})};
  if(N>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>{if(!el.isConnected){clearInterval(t);return}if(document.hidden||el.matches(':hover')||el.contains(document.activeElement)||document.querySelector('.zbox'))return;go(i+1)},5500);
  el.querySelectorAll('.bkst-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();go(i+(b.classList.contains('next')?1:-1))});
  dots.forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.dot)});

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796612832-eb4b
+  - Latest version: 1796613028-9f56
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -590,3 +590,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Item board, Reviews mode: rows show up to 3 lines (4 on phones), and each row is a button (`[data-rv="l3"]`, Enter or Space too) that opens `openReview(...)`. The sheet shows a Good Stuff or Ugh/Not Great tag, the item name, the full text in a green or pink quote, then the reviewer (avatar, stars, tag), plus Agree (it clicks the row's own agree button, so the board updates) and Close. The agree button on a row still just agrees.
 - Sample reviews are longer: `revText(x,like)` adds one or two sentences from `REV_MORE_L` / `REV_MORE_D`, picked by reviewer and line (use `>>>` on the hash, since `>>` goes negative). Your own reviews show as written.
 - Writing a review: the text box is now 600 characters (was 140), 4 rows.
+
+### Dec 6: basket slideshow zooms (1796613028-9f56)
+- Tapping a slide on a basket page (`bindStage` open) always opens `openZoom`. Drawings show as `.ppart` the way they do on listings. Every slide is in the viewer (1 / N): swipe or arrow between them, pinch, double-tap, or use the − / + buttons to zoom from 100% to 400%. Closing the viewer leaves the slideshow on the last picture you looked at. It no longer jumps to the item's market; the item cards below still link to their markets.
