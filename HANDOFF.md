@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796678961-774c
+  - Latest version: 1796679703-72b7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -862,3 +862,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Correction to the light mode notes: backdrop blur *does* work under the flipped root (checked: content blurs behind a translucent header). The near-solid overrides are removed, so light mode behaves like dark: the title bar is solid at the top and frosted glass once scrolled (`body.scrolled header`), and drop-downs, menus and board glass headings use the same glass. The `DROP-DOWNS` glass block now applies in both themes. Open modals keep the soft veil in light mode.
 - The flip can't show full-strength saturated yellows / cyans (the hue-rotate step clips), and flipping an element back washes those out (marigold came back #EAAD6D). Ordinary photo / art colours (reds, blues, greens, skin) come back essentially exact.
 - The logo mark is no longer flipped back. In light mode its fills are pre-set (`#F5B82E` → `#9C6800`, black → white, grey stroke → `#70757F`) so after the page flip it shows a deep marigold #C49028 with a dark face. That's the closest reachable match to marigold's hue (ΔE 20.6, vs 34 for the flip-back).
+
+## 1796679703-72b7 — light mode: semibold MC titles, bold MC prices
+- MC tile titles (`#band .tick b`) and prices (`.tick .px`) are pinned to 400 by high-specificity rules (`html body #band .split:not(.rated) .half.a .tick b`, `html body #band .tick .px`), so the earlier light-mode bold-prices rule never reached MC.
+- Light mode now overrides with higher specificity: titles 600 (`#band .split:not(.rated) .half .list a.tick>b`, hot rows `.hlist .hrow .hti>b`), prices 700 (`… a.tick .px`, `.hrow .hsd>b`). Dark mode stays 400 / 400.
