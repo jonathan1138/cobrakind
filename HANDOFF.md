@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796666821-f1db
+  - Latest version: 1796668984-7f50
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -816,3 +816,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ## 1796666821-f1db — board: card section top line
 - With `.hasmap` the halves' headings get `padding-bottom:16px` and an `h3::after` line 8px above their bottom edge. So there's a line under the headings / sort row (7px below the sort buttons on phones, 11 on desktop) and the first cards start 9px below it. Because the line is inside the floating glass headings, it never sits over the cards when they scroll under.
 - It spans the same width as the rule under the tabs (−5px phones, −8px desktop past the split). The centre divider starts at this line (`--dvt` = heading bottom − 9). Test: `tools/maps/test_band_section_line.py`.
+
+## 1796668984-7f50 — map: gentler, slower zoom to a post
+- `goTo()` (row or dot tap) zooms to at least 10.5 (was 12), keeping the nearby towns in view; it never zooms out if you're already closer. The fly takes 1s (was 0.6s), i.e. 60% of the old speed. The back-from-post restore is unaffected (it restores the saved view).

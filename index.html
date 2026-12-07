@@ -8583,9 +8583,9 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  /* a row or a dot: zoom in on it, mark its row, open its details */
  const goTo=(i,now)=>{const V=vis(),x=V[i];if(!x||!marks[i])return;hl(i);map.closePopup();if(lcard&&lcard.dataset.state==='max')cardTo('min');
   /* the dot lands low and a touch right of centre, so its card opens above it clear of the zoom buttons */
-  const z=Math.max(map.getZoom(),12),sz=map.getSize(),c=map.unproject(map.project(L.latLng(x.ll),z).subtract(L.point(Math.min(24,sz.x*.06),sz.y*.24)),z);
+  const z=Math.max(map.getZoom(),10.5),sz=map.getSize(),c=map.unproject(map.project(L.latLng(x.ll),z).subtract(L.point(Math.min(24,sz.x*.06),sz.y*.24)),z);
   if(now){map.setView(c,z,{animate:false});marks[i].openPopup();return}
-  map.flyTo(c,z,{duration:.6});map.once('moveend',()=>{if(marks[i])marks[i].openPopup()})};
+  map.flyTo(c,z,{duration:1});map.once('moveend',()=>{if(marks[i])marks[i].openPopup()})};
  const hl=i=>{$('#mplist').querySelectorAll('.maprow').forEach((b,j)=>b.classList.toggle('on',j===i));const b=$('#mplist').querySelector(`[data-mr="${i}"]`);if(b)b.scrollIntoView({block:'nearest'})};
  draw();
  map.on('popupclose',()=>{popK=null});
