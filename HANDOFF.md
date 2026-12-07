@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796656050-f833
+  - Latest version: 1796656600-8acf
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -711,3 +711,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ## 1796656050-f833 — swipe back: no strip above the page
 - `freeze()` now pins #app at top:0 with a top border of page colour (height of the old offset, content-box), instead of top:T. The 6px gap between the sticky header and #app used to let the page underneath show through across the full width while pulling (seen on Baskets). Drawer pull uses the same freeze and is unaffected.
+
+## 1796656600-8acf — swipe back: no 6px drop
+- Baskets' first heading margin collapsed through `.w` out of #app (app top 71 vs header 65). Freezing made #app position:fixed (a new block formatting context), so the margin moved inside and the page dropped 6px as the pull began.
+- `#app` is now `display:flow-root` always (margin stays inside, content position unchanged), and `freeze()` measures #app's first child before/after and scrolls by any difference as a backstop.
+- Checked: no shift at rest vs during pull at scroll 0/40/300; underlay picture and landed page match to the pixel (baskets↔basket-s2, item↔baskets).

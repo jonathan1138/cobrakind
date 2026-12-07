@@ -5125,6 +5125,9 @@ html body .prints>[role=button]:hover{background:rgba(255,255,255,.04)}
 html body .cpopen{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 html body .clnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--t-sm)!important;color:var(--mist)}
 html body .clitt{color:inherit;text-decoration:none}
+
+/* the page keeps its children's top margins inside it, so freezing it for a swipe moves nothing */
+html body #app:not([hidden]){display:flow-root}
 </style>
 </head>
 <body>
@@ -8513,7 +8516,10 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
  const T=Math.max(0,r.top),S=Math.max(0,-r.top);
  /* it starts at the very top: the thin strip between the header and the page is filled in page colour (a top border, under the header),
     so the page underneath never shows through above the one you are pulling */
+ const pr=app.firstElementChild,p0=pr?pr.getBoundingClientRect().top:0;
  Object.assign(app.style,{position:'fixed',top:'0',left:'0',right:'0',boxSizing:'content-box',borderTop:T+'px solid var(--pg)',height:(innerHeight-T)+'px',overflow:'hidden'});app.scrollTop=S;
+ /* whatever moved when the page became a window (a margin that used to stick out, say) is scrolled back, so nothing drops */
+ if(pr){const d=pr.getBoundingClientRect().top-p0;if(Math.abs(d)>=.5)app.scrollTop=S+d}
  pinned=D.map(([el,d,old])=>{Object.assign(el.style,{position:'absolute',top:(d.top-T+S)+'px',left:d.left+'px',width:d.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
 function unfreeze(y){pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
  const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
