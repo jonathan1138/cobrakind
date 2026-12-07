@@ -4982,6 +4982,51 @@ html body .srpage .srlist .agc,html body .srpage .srlist .agy,html body .srpage 
  html body .srpage .srlist .agc,html body .srpage .srlist .agy{font-size:11.5px!important}
  html body .srselv{height:30px;font-size:12.5px}
 }
+
+/* ===== PHONE TYPE PASS (Dec 7): calmer type across pages, with tap room kept by padding.
+   Not applied inside market boards (#band), item boards (.book) or the Markets hub ===== */
+html body .ssw{position:relative;display:block;min-width:0}
+html body .ssw>select{width:100%!important;color:transparent!important;-webkit-text-fill-color:transparent}
+html body .ssw>select option{color:var(--bone);-webkit-text-fill-color:var(--bone)}
+html body .ssw>select{-webkit-appearance:none!important;appearance:none!important;background-image:none!important;padding-right:30px!important}
+html body .ssw::after{content:'';position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.6px solid var(--mist);border-bottom:1.6px solid var(--mist);transform:rotate(45deg);pointer-events:none}
+html body .ssv{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:500 13.5px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+@media(max-width:760px){
+ html body .ssw>select{min-height:40px}
+ html body #app .lede:not(.hubhd *){font-size:13px!important;line-height:1.45}
+ html body #app .agn,html body #app .small.agn{font-size:12px!important}
+ html body #app .aglist a{min-height:44px;padding-top:10px!important;padding-bottom:10px!important}
+ html body #app .aglist a>b,html body #app .aglist a b:first-child{font-size:14px!important}
+ html body #app .aglist .agc,html body #app .aglist .agy{font-size:12px!important}
+ html body #app .pchips .pill,html body #app .agdec .pill{font-size:13px!important;min-height:38px!important;padding:0 15px!important}
+ html body #app .seg:not(#band *):not(.book *) button{font-size:13px!important;min-height:36px!important;padding:0 14px!important}
+ html body #app .btmk{font-size:12px!important;min-height:34px!important;padding:0 13px!important}
+ html body #app .btn.ghost.more{font-size:14px!important;min-height:44px}
+ html body #app .mkcard b{font-size:14px!important}
+ html body #app .mkcard .small{font-size:12px!important}
+ html body #app .mkcard{padding-top:12px!important;padding-bottom:12px!important}
+ html body #app .azbar a{min-width:30px;min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+ html body #app .pngrp a{min-height:38px;display:inline-flex;align-items:center;padding:0 14px!important}
+ html body #app .pf>span{font-size:13px!important}
+ html body #app .pf small{font-size:11.5px!important}
+ html body #app .pcard h3{font-size:15px!important}
+ html body #app .wlstart p{font-size:14px!important}
+ html body #app .wlstart .wlsearch{font-size:14px!important;min-height:44px}
+ html body #app .wlhead{font-size:16px!important}
+ html body #app .brhd .lede{font-size:13px!important}
+ html body #app .crumb a,html body #app .crumb{font-size:12.5px}
+ html body #app .pbtn:not(#band *):not(.book *){min-height:38px}
+
+ html body #app .clcard .clname{font-size:15.5px!important}
+ html body #app .clcard .bkprice>span>b{font-size:18px!important}
+ html body #app .bkbtabs .pill{font-size:13px!important;min-height:36px!important;padding:0 14px!important}
+ html body #app .bkbsub .bsc{font-size:13px!important}
+ html body #app .bkboard .clfbtn{font-size:13px!important}
+ html body #app .bkbtn{font-size:12.5px!important;min-height:38px!important}
+ html body #app .pcard .pf>span,html body #app .pcard label.pf>span{font-size:13px!important}
+ html body #app .pcard .pf>span small{font-size:11.5px!important}
+}
+/* ===== END PHONE TYPE PASS ===== */
 </style>
 </head>
 <body>
@@ -8434,6 +8479,19 @@ function ckAsk({title,body='',ok='OK',no='Cancel',danger=false,input=null,max=60
  document.addEventListener('keydown',kd,true);
  box.querySelector('[data-ckn]').onclick=()=>done(input!=null?null:false);yes.onclick=()=>done(inp?inp.value:true);box.onclick=e=>{if(e.target===box)done(input!=null?null:false)};
  if(inp){inp.focus();inp.select()}else yes.focus()})}
+/* phones: selects keep 16px text (smaller makes iOS zoom in) but show a smaller label on top. The real select stays in place,
+   with its border, arrow and tap area; only its own text is hidden. Market boards and item boards are left alone */
+const SSMQ=matchMedia('(max-width:760px)');
+function smallSelects(root){if(!SSMQ.matches)return;(root||document).querySelectorAll('select:not([data-ss])').forEach(s=>{
+ if(s.closest('#band,.book,.lvls,.bframe,.srselw,.ssw')||s.multiple)return;s.dataset.ss='1';
+ const cs=getComputedStyle(s);if(cs.display==='none')return;const w=document.createElement('span');w.className='ssw';
+ ['flex','gridColumn','gridRow','gridArea','order','alignSelf','justifySelf','marginTop','marginRight','marginBottom','marginLeft','minWidth','maxWidth'].forEach(k=>{w.style[k]=cs[k]});
+ if(cs.width&&s.style.width)w.style.width=s.style.width;if(cs.display.includes('inline')&&!/flex|grid/.test(getComputedStyle(s.parentNode).display))w.style.display='inline-block';
+ s.parentNode.insertBefore(w,s);w.appendChild(s);s.style.margin='0';
+ const v=document.createElement('span');v.className='ssv';v.setAttribute('aria-hidden','true');v.style.left=(parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth||0))+'px';v.style.right=Math.max(24,parseFloat(cs.paddingRight))+'px';w.appendChild(v);
+ const upd=()=>{const o=s.selectedOptions&&s.selectedOptions[0];v.textContent=o?o.textContent:''};upd();s.addEventListener('change',upd);s.addEventListener('input',upd);s.addEventListener('blur',upd)})}
+new MutationObserver(m=>{if(m.some(x=>x.addedNodes.length))smallSelects()}).observe(document.body,{childList:true,subtree:true});
+addEventListener('ck:routed',()=>smallSelects());
 /* ---------- collections ---------- */
 function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[])}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796652379-6d9a
+  - Latest version: 1796652832-1ba4
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -644,3 +644,28 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
   - Phone rows have 7px padding (about 35px tall, were 43). The search box and its frame are slimmer.
 - Sort menu: phones need 16px text in selects or iOS zooms in, so the sort is now a visible 13px pill (`.srselv`) with the real `select.srsel` invisible on top (`.srselw`). The label updates on change. Reuse this pattern for any other select that should look small on phones.
+
+### Dec 7: phone type pass (1796652832-1ba4)
+- JD's rule: smaller type, but keep tap room with padding. Leave the market component (#band), the item board (.book / L2) and the Markets hub as they are; JD says those are right.
+- **Selects on phones:** `smallSelects()` (before the collections block) runs from a MutationObserver and `ck:routed`. It wraps each select (not in #band/.book/.lvls/.bframe/.srselw, not multiple) in `.ssw`, copies its flex, grid and margins onto the wrapper, hides the select's own text (it stays 16px so iOS doesn't zoom), and lays a 13.5px label `.ssv` over it. The `.ssw::after` chevron replaces the iOS arrow, which takes the text colour and so disappears. Selects are at least 40px tall.
+- **`PHONE TYPE PASS (Dec 7)` CSS block** (phones only):
+
+  | Element | Size | Tap room |
+  |---|---|---|
+  | `.lede` | 13px | |
+  | All-items rows (`.aglist`) | 14px title, 12px meta | ≥44px |
+  | Era and decade pills | 13px | 38px |
+  | `.seg` buttons | 13px | 36px |
+  | Back to Browse | 12px | 34px |
+  | Show more | 14px | 44px |
+  | Maker cards | 14px / 12px | |
+  | A–Z letters | | ≥30×32 |
+  | Profile nav links | | 38px |
+  | Form labels | 13px / 11.5px | |
+  | Watchlist start | 14px | |
+  | `.pbtn` | | ≥38px |
+  | Basket cards | 15.5px name, 18px price | |
+  | Baskets board tabs | 13px | 36px |
+  | Board buttons | 12.5px | 38px |
+
+- Desktop is unchanged, so it stays a step bigger than phones.
