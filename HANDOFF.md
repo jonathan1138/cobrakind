@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796603536-8a9f`
+  - Latest version: `1796604256-8d3d`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -474,3 +474,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ### Jobs tab combined-board link (1796603536-8a9f)
 - `.hubbtns` has a negative bottom margin (it expects a section heading next), so `.jobopen` slid up under the AggreGator / Start a market row. `.jobopen` now has its own top margin (26px desktop, 18px phone).
 - The link (to `#jobs`, the combined Jobs board) now says what it is: "All jobs on one board", "The N job markets below in one place: people looking for work on the left, employers hiring on the right, pay up front." N is counted from the tab's markets. Layers icon in a cyan tile (`.jobic`) replaces the star.
+
+### AggreGator is for buy and sell markets (1796604256-8d3d)
+- `NOAGG` = jobs, services, community; `aggTabs()` = the rest. The filter sheet, chips and "Add all" use `aggTabs()`; `viewAggregator()` drops any saved pick from those three tabs. The AggreGator button is hidden on those three Markets tabs (`.hubbtns.noagg`, Start a market alone). Copy: lede, placeholder and tip say it is for markets where people buy and sell.
+
+### COLOUR TRIAL (same version, on trial)
+- Market boards (MC: `#band .bframe`, `.hotb`, rated) and the item board (L2: `.book`, market and Reviews) are navy ink `--pg` outside; the cards inside are abyss `#112233` (`.book .lvl>.l/.r` not empty, `#band .tick`), hover `#16293D`. Glass column headers and the docked strip follow navy.
+- **To revert:** delete the CSS block between `COLOUR TRIAL (Dec 6)` and `END COLOUR TRIAL` (last style block). Or republish the version before it: `1796603536-8a9f` (that also drops the AggreGator change).
