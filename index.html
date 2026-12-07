@@ -3492,7 +3492,7 @@ html body #app details.rdeals .mods small{font-size:12px}
 html body #band .split .half.ghd{position:relative}
 html body #band .split .half.ghd>h3{position:absolute;top:0;left:0;right:0;z-index:4;margin:0!important;padding:0 16px 8px 4px;box-sizing:border-box;height:var(--hh);background:transparent;isolation:isolate}
 html body #band .split .half.ghd>h3::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(17,34,51,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);pointer-events:none}
-html body #band .split .half.ghd>.list{scroll-padding-top:var(--hh)}
+html body #band .split .half.ghd>.list{scroll-padding-top:calc(var(--hh) - var(--ttl,0px))}
 
 /* item page board: glass Wants / Offers header over the columns */
 html body .w .book.gbk>.bkh{position:absolute!important;top:0;left:0;right:0;margin:0!important;z-index:4;isolation:isolate;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
@@ -8924,11 +8924,12 @@ function wrapChips(){app.querySelectorAll('.ghead .chipdds').forEach(x=>x.remove
 /* market home boards: the column header (title + sort menu) floats over its list on light glass, so cards scroll up under it */
 function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=>{const h3=h.querySelector(':scope>h3'),l=h.querySelector(':scope>.list');if(!h3||!l)return;
   if(h.classList.contains('ghd')&&h.dataset.w==String(innerWidth))return;
-  h.classList.remove('ghd');l.style.removeProperty('padding-top');l.style.removeProperty('max-height');l.style.removeProperty('height');
+  h.classList.remove('ghd');['padding-top','margin-top','max-height','height'].forEach(k=>l.style.removeProperty(k));
   const mb=parseFloat(getComputedStyle(h3).marginBottom)||0,hh=Math.round(h3.offsetHeight+mb),lh=l.clientHeight;if(!lh)return;
-  /* when the sort menu wraps to its own row (phones), only that row is glass; the title row above it is solid */
-  {const sw=h3.querySelector('.sortw');h3.style.setProperty('--ttl',(sw&&sw.offsetTop>4?sw.offsetTop:0)+'px')}
-  h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.paddingTop=hh+'px';l.style.maxHeight=(lh+hh)+'px';l.style.height=(lh+hh)+'px'})}
+  /* when the sort menu wraps to its own row (phones), only that row is glass. The title row above it is solid, and the
+     list starts below it, so no card can ever show through there */
+  const sw=h3.querySelector('.sortw'),t=sw&&sw.offsetTop>4?sw.offsetTop:0;h.style.setProperty('--ttl',t+'px');
+  h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.marginTop=t+'px';l.style.paddingTop=(hh-t)+'px';l.style.maxHeight=(lh+hh-t)+'px';l.style.height=(lh+hh-t)+'px'})}
 new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
 addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
 

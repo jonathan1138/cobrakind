@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796604878-1875`
+  - Latest version: `1796605210-a2eb`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -488,3 +488,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Market home boards: when the sort menu wraps under the column title (phones), only the sort row is glass. `glassHeads()` sets `--ttl` on the h3 to the sort row's offset; the h3 paints a solid band of `--hdsolid` (navy in the trial, board colour otherwise) that tall, and `h3::before` (the glass) starts at `--ttl`.
 - Jobs copy no longer says "pay up front": the Jobs tab blurb, the "All jobs on one board" link, the Jobs board lede, the post note (`JOBNOTE`) and the category note; the hiring choice now reads "Post the pay you offer".
 - Noticed, not fixed: on phones the "Wanted in baskets" row on an item page overlaps its two price labels ("Bid for the lot" / "This piece").
+
+### Phone board title row: no bleed (1796605210-a2eb)
+- On JD's iPhone a few pixels of scrolled cards still showed at the top of a column, above the solid title row (not reproducible in Chrome). Fix by layout: `glassHeads()` now starts the list below the title row (`margin-top: --ttl`, padding-top `hh - ttl`, height reduced by the same), so the list box only reaches under the glass sort row and no card can paint above it. `--ttl` is set on the `.half`; `scroll-padding-top` is `--hh - --ttl`. Desktop (one header row, `--ttl` 0) is unchanged.
