@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796663694-b172
+  - Latest version: 1796664084-772c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -799,3 +799,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - The split divider (`.split::after`) now starts below the headings (`--rl` = heading bottom + 2), so the pill never sits on the line.
 - Phones: the halves' headings get 4px outer padding on both sides (was 4 left / 16 right), so there's even room (19px each side at 390). If the gap is under pill width + 24, it switches to `.tight` (icon only, 32px round; 22px each side at 360).
 - Checked games, modern, pinball, funko, jobs at 360 / 390 / 1280: equal gaps, 0px vertical offset from the headings. Test: `tools/maps/test_band_pill_place.py`.
+
+## 1796664084-772c — market board map: item first and bold
+- `bandMapCtx` sets `itemFirst:true`. Map list rows then read "**Item** · person" (item in the row's bold, person in regular `em`), and the dot card (`.mpd.itf`) shows the person in regular weight. Item-page maps are unchanged ("**Person**"; the item is the page).

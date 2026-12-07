@@ -5272,6 +5272,9 @@ html body #band .bmapc:active{transform:translateX(-50%) scale(.97)}
 /* too little room between the headings: the pill keeps its look but shows only the map icon */
 html body #band .bmapc.tight{padding:0!important;width:32px;justify-content:center}
 html body #band .bmapc.tight span,html body #band .bmapc.tight i{display:none}
+
+/* market board map: the item leads, the person follows in regular weight */
+html body .mpd.itf .mpdw b{font-weight:400!important;color:var(--mist)}
 </style>
 </head>
 <body>
@@ -5562,7 +5565,7 @@ function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>(t||'').replace
  const mk=(kind,x)=>{const pk=regPost(kind,x);const w=byOf(x,pk);return {p:x.price,pt:x.open?(x.pt||OT(kind!==K[0])):(x.pt||money(x.price)),who:w.n,d:x.mine?.6:x.d,k:pk,t:x.t,remote:x.d==null||x.where==='Remote',sel:`#band a[href="#post-${pk}"]`}};
  const side=(L,kind)=>[...L].filter(x=>x.d!=null).sort((a,b)=>(a.d||0)-(b.d||0)).slice(0,150).map(x=>mk(kind,x));
  const cr=document.querySelector('#app .crumb'),h1=document.querySelector('#app h1');const nm=(cr&&cr.innerText.split('/').pop().trim())||(h1?h1.innerText.replace(/\s+/g,' ').trim():'');return {title:nm||'Near you',sub:jobs?'People looking for work and employers hiring near you.':`${lab(BAND.titles[0])} and ${lab(BAND.titles[1]).toLowerCase()}, near you.`,
-  seed:'band'+location.hash+(BAND.scope?BAND.scope():''),labA:lab(BAND.titles[0]),labB:lab(BAND.titles[1]),wants:side(d.a,K[0]),offers:side(d.b,K[1])}}
+  seed:'band'+location.hash+(BAND.scope?BAND.scope():''),itemFirst:true,labA:lab(BAND.titles[0]),labB:lab(BAND.titles[1]),wants:side(d.a,K[0]),offers:side(d.b,K[1])}}
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;const b=m.previousElementSibling;b&&b.setAttribute('aria-expanded','false')})}
 document.addEventListener('click',e=>{if(!e.target.closest('.sortw'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();closeInterests();const m=$('#favm');if(m&&!m.hidden){m.hidden=true;$('#fav').focus()}}});
@@ -8516,7 +8519,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  L.circleMarker([hc[1],hc[0]],{pane:'you',renderer:L.svg({pane:'you'}),radius:6,color:'#0E1524',weight:2,fillColor:'#ffffff',fillOpacity:1}).bindTooltip(`You, ${esc(home.n)} area`,{direction:'top',className:'mapyou'}).addTo(map);
  const lay=L.layerGroup().addTo(map);let marks=[];
  const vis=()=>P.filter(x=>(f.side==='all'||x.s===f.side)&&(!f.mi||(x.d||0)<=f.mi)).sort((a,b)=>(a.d||0)-(b.d||0));
- const card=x=>`<b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mrt"><span>${esc(x.who)}${x.t?` <em>· ${esc(x.t)}</em>`:''}</span><small>about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</small></span>`;
+ const card=x=>`<b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mrt"><span>${o.itemFirst&&x.t?`${esc(x.t)} <em>· ${esc(x.who)}</em>`:`${esc(x.who)}${x.t?` <em>· ${esc(x.t)}</em>`:''}`}</span><small>about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</small></span>`;
  const vLab=x=>x.show?'Show':'View';
  /* a dot's details: read off the post's own card on the page under the sheet, so the map says exactly what the board says */
  const det=x=>{const el=x.sel&&document.querySelector(x.sel);if(!el)return {};const c=el.closest('.jobc')||el,q=s=>{const e=c.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
@@ -8524,7 +8527,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
    return {t:g(':scope>b').replace(/^You\s+/,'')||x.t,cond:g('.smk')||g('small').split(',')[0],who:g('.rbyn'),st:g('.rbys'),r4:g('.r4')}}
   if(c.classList.contains('jobc'))return {t:q('.jobch b').replace(/^You\s+/,''),who:q('.jobcb>small').replace(/·.*$/,'').trim(),r4:(q('.jobcb>small').match(/[^·]+$/)||[''])[0].trim(),tags:[...c.querySelectorAll('.jobtags span')].map(e=>e.textContent.trim()).filter(Boolean),note:q('.jobnote')};
   return {t:q('.l2t').replace(/^You\s+/,''),cond:q('.l2c').replace(/[·\s]+$/,''),who:q('.l2by b'),st:q('.l2st'),r4:q('.l2r4')}};
- const pop=(x,i)=>{const d=det(x),A=x.s==='a';return `<div class="mappop mpd ${x.s}"><div class="mpdh"><b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mpdtag ${x.s}">${esc(A?(o.labA||'Want'):(o.labB||'Offer'))}</span></div>
+ const pop=(x,i)=>{const d=det(x),A=x.s==='a';return `<div class="mappop mpd ${x.s}${o.itemFirst?' itf':''}"><div class="mpdh"><b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mpdtag ${x.s}">${esc(A?(o.labA||'Want'):(o.labB||'Offer'))}</span></div>
   ${d.t?`<p class="mpdt">${esc(d.t)}</p>`:''}
   <p class="mpdm">${d.cond?esc(d.cond)+' · ':''}about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</p>
   <p class="mpdw"><b>${esc(d.who||x.who)}</b>${d.st?` <span>${esc(d.st)}</span>`:''}</p>
