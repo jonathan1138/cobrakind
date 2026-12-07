@@ -4645,11 +4645,18 @@ html body .w .book .lvmore{border-top:1px solid rgba(255,255,255,.14);margin:0 -
 html body .agbar select.on{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.5)!important;color:#fff!important}
 .jobsep{display:inline-block;width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 4px;vertical-align:middle;align-self:center}
 /* five browse choices (pinball) sit on one row on wider screens */
-@media(min-width:761px){html body .brquick.b5{grid-template-columns:repeat(5,minmax(0,1fr))}html body .brbar:has(.brquick.b5){max-width:960px}html body .brgrp:has(>.brquick.b5){max-width:none}
- html body #app .w.hero.hero:has(>div>.brbar.brtop .brquick.b5)>.heroart{grid-row:2/5!important}}
+@media(min-width:761px){html body .brquick.b5{grid-template-columns:repeat(5,minmax(0,1fr))}html body .brbar:has(.brquick.b5){max-width:960px}html body .brgrp:has(>.brquick.b5){max-width:none}}
 /* job role page: schedule and place pills share a row on desktop, and get a row each on phones */
 @media(min-width:761px){html body .jobpills{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;margin:0 0 14px}html body .jobpills>.jobsch{margin:0}}
 @media(max-width:760px){html body .jobsch .jobsep{display:none}}
+/* market home heroes: the browse panel floats over a taller picture on glass */
+@media(min-width:761px){html body #app .w.hero:has(>div>.brbar.brtop):not(.hubhd)>.heroart{min-height:380px!important}
+ html body .hero .brbar.brtop{position:relative;z-index:3}
+ html body .hero .brbar.brtop .brgrp,html body .hero .brbar.brtop .brbrowse{background:rgba(14,21,36,.42)!important;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}}
+/* basket cards: the outline is drawn above the picture strip, so it runs all the way round */
+html body .clcard{position:relative}
+html body .clcard::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none;z-index:4}
+html body .clcard:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 </style>
 </head>
 <body>

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796606374-9dd1`
+  - Latest version: `1796606635-9dbf`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -513,3 +513,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Job role pages:** Where pills (Any place / On site / Hybrid / Remote) beside Schedule; one row on desktop (`.jobpills`), a row each on phones.
 - Filter rows with `.ag3` are three across on desktop. Any `.agbar select` set to something other than "all" gets the selected look (`litSel`, run on change and on every render); Sort never does.
 - Noticed, not fixed: some Funko titles carry a literal `&amp;` from the source data (e.g. "Ted DiBiase &amp; I.R.S.").
+
+### Hero glass, basket outline (1796606635-9dbf)
+- Market home heroes (desktop, any `.w.hero` with a `.brbar.brtop`): the picture is back to starting at the top, so the browse panel overlaps it, and is taller (`min-height: 380px`, was 240). The panel and Browse box sit above it on glass (navy 42% + 12px blur). The earlier rule that pushed the pinball picture below the panel is gone.
+- Basket cards (`.clcard`): the outline was an inset box-shadow, which the solid picture strip painted over, so the line stopped at the picture. It is now drawn on `.clcard::after` above everything (white 18%, 30% on hover), so it runs all the way round.
