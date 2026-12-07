@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796605210-a2eb`
+  - Latest version: `1796605399-66ec`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -491,3 +491,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Phone board title row: no bleed (1796605210-a2eb)
 - On JD's iPhone a few pixels of scrolled cards still showed at the top of a column, above the solid title row (not reproducible in Chrome). Fix by layout: `glassHeads()` now starts the list below the title row (`margin-top: --ttl`, padding-top `hh - ttl`, height reduced by the same), so the list box only reaches under the glass sort row and no card can paint above it. `--ttl` is set on the `.half`; `scroll-padding-top` is `--hh - --ttl`. Desktop (one header row, `--ttl` 0) is unchanged.
+
+### First and last cards abyss (1796605399-66ec)
+- An older rule makes the first and last card of each column transparent (`.lvls.two .lvcol>.lvl:first-child>div` / `:last-child>div`, plus first/last/only-of-type), and it outranked the trial's card rule, so the top and bottom cards showed navy. The trial's card selectors are now `.w .book .lvls.two .lvcol>.lvl>div.l/.r:not(:empty)` (and `.lvl:nth-child(n)>div` for one-column boards), which win. Checked on the market and Reviews boards: every card is abyss.
