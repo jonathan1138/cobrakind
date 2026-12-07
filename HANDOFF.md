@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796612558-21be
+  - Latest version: 1796612832-eb4b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -585,3 +585,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ### Dec 6: item board count line (1796612558-21be)
 - Removed ". Scroll the board for more" from the line under the item board; it now reads just "14 wants, 9 offers" (or "N recommend, M don't").
+
+### Dec 6: reviews read in full (1796612832-eb4b)
+- Item board, Reviews mode: rows show up to 3 lines (4 on phones), and each row is a button (`[data-rv="l3"]`, Enter or Space too) that opens `openReview(...)`. The sheet shows a Good Stuff or Ugh/Not Great tag, the item name, the full text in a green or pink quote, then the reviewer (avatar, stars, tag), plus Agree (it clicks the row's own agree button, so the board updates) and Close. The agree button on a row still just agrees.
+- Sample reviews are longer: `revText(x,like)` adds one or two sentences from `REV_MORE_L` / `REV_MORE_D`, picked by reviewer and line (use `>>>` on the hash, since `>>` goes negative). Your own reviews show as written.
+- Writing a review: the text box is now 600 characters (was 140), 4 rows.
