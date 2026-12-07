@@ -5386,7 +5386,7 @@ html body :is(.ckpick,.menu,.memenu,.favm) :is(button,a)[aria-selected=true],htm
 
 /* light mode logo: the page flip can't show full-strength marigold, and flipping the mark back washes it out, so the mark
    gets colours chosen to land on a deep marigold (#C49028) with a dark face after the flip */
-html[data-theme=light] .logo svg [fill="#F5B82E"]{fill:#9C6800}
+html[data-theme=light] .logo svg [fill="#F5B82E"]{fill:#D16F00}
 html[data-theme=light] .logo svg [fill="#000"]{fill:#fff}
 html[data-theme=light] .logo svg [stroke="#000"]{stroke:#fff}
 html[data-theme=light] .logo svg [stroke="#8F8A80"]{stroke:#70757F}
@@ -5394,6 +5394,16 @@ html[data-theme=light] .logo svg [stroke="#8F8A80"]{stroke:#70757F}
 /* light mode: market board titles semibold, so dark-on-white titles hold their own next to the bold prices */
 html[data-theme=light] body #band .split:not(.rated) .half .list a.tick>b,html[data-theme=light] body #band .hlist .hrow .hti>b{font-weight:600!important}
 html[data-theme=light] body #band .split:not(.rated) .half .list a.tick .px,html[data-theme=light] body #band .hlist .hrow .hsd>b{font-weight:700!important}
+
+/* ============ LIGHT MODE BRAND COLOURS ============
+   On white, the flipped marigold and cyan came out near-black brown and teal (#7E4100, #004C5D): readable but flat.
+   Light mode uses mid-tones made for light backgrounds instead: Cobra = burnt amber #B45309, Kind = ocean cyan #0E7490
+   (both reach 3:1+ on the cards for bold prices and buttons, 4.2-4.5:1 on the page), logo mark = amber #D97706.
+   Values below are pre-flip (they show as the colours named). Market boards use the same pair in light mode. */
+html[data-theme=light]{--cobra:#EE8D43;--kind:#4CB2CE}
+html[data-theme=light] body :is(#band,.book){--mka:#EE8D43!important;--mkb:#4CB2CE!important}
+html[data-theme=light] body #app .book .lvl>.l .px{color:#EE8D43!important}
+html[data-theme=light] body #app .book .lvl>.r .px{color:#4CB2CE!important}
 </style>
 </head>
 <body>
@@ -8669,7 +8679,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
   if(x.show){const c=el.closest('.jobc')||el;c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('mapflash');setTimeout(()=>c.classList.remove('mapflash'),1600)}
   else{el.scrollIntoView({block:'center'});el.click()}};
  const draw=()=>{lay.clearLayers();marks=[];const V=vis();
-  V.forEach((x,i)=>{const col=x.s==='a'?'#F5B82E':'#67E8F9';L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
+  V.forEach((x,i)=>{const col=isLight()?(x.s==='a'?'#EE8D43':'#4CB2CE'):(x.s==='a'?'#F5B82E':'#67E8F9');L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
    const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(()=>pop(x,i),{closeButton:false,offset:[0,-4],minWidth:Math.min(230,map.getSize().x-110),maxWidth:Math.min(280,map.getSize().x-100),autoPanPaddingTopLeft:[52,12],autoPanPaddingBottomRight:[12,12]}).addTo(lay);mk.on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);mk.closePopup();goTo(i)});marks.push(mk)});
   $('#mplist').innerHTML=`<div class="mlgrab" aria-hidden="true"><i></i></div><div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
    <div class="mapmi" role="group" aria-label="Distance">${MAPRAD.map(k=>`<button type="button" class="${f.mi===k?'on':''}" data-mm="${k}" aria-pressed="${f.mi===k}">${k?k+' mi':'Any'}</button>`).join('')}</div></div>

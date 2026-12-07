@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796680821-ac75
+  - Latest version: 1796683460-1ddf
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -873,3 +873,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ## 1796680821-ac75 — light mode board cards a notch darker
 - Tile formula `rgb(calc(27 - 7*t) calc(44 - 11*t) calc(66 - 15*t))`: top tier #C6D7ED, stepping to #D4E1F3. Was #D0DEF0 → #DEE8F6 (`22/36/54` base).
+
+## 1796683460-1ddf — light mode brand colours: burnt amber + ocean cyan
+- Block `LIGHT MODE BRAND COLOURS`. In light mode, `--cobra` / `--kind` are pre-flip `#EE8D43` / `#4CB2CE`, which show as **burnt amber #B45309** and **ocean cyan #0E7490**. Before, the flipped marigold / cyan showed as near-black #7E4100 / #004C5D: readable but flat.
+  - Contrast: amber 3.4:1 on the cards / 4.2:1 on the page; cyan 3.7 / 4.5. Fine for bold prices, headings and buttons.
+  - Brighter picks (amber-600 #D97706, cyan-600 #0891B2) fall below 3:1 on the blue cards.
+- Market boards: `--mka` / `--mkb` are forced to the same pair on `#band` / `.book` in light mode (per-market custom colours aren't used in light mode; none are set by default, `MKDEF={}`). L2 `.px` inline tier colours are overridden by side (`.l` amber, `.r` cyan).
+- Map dots: `openMap` picks `#EE8D43` / `#4CB2CE` when `isLight()`.
+- Logo mark fill pre-flip `#D16F00` → shows amber #D97706 (a large shape, so a brighter tone than text).
+- Dark mode unchanged. Shots: `tools/theme/shots_brand_light.py`.
