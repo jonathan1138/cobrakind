@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796610881-a0b8
+  - Latest version: 1796612558-21be
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -582,3 +582,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Your own basket's price ("Basket price" / "Your bid for the lot") uses the same control. Prices to tap: Fair value / 10% under / 20% under. The status shows how far under fair value you are. Steps save 0.7s after the last tap; typing saves on change; tapping a price saves now.
 - Sold a piece / Found one and Sold the whole basket use the control too, through the new helpers `pxCtl(id,value,quick,stepIndex)` and `bindPxCtl(root,id)`. Those sheets are now `isbid`/`issell` coloured.
 - The `.sheet.post` price-control CSS was copied for `.bkaskp` (39 rules), so the control looks the same outside a sheet. The minus and plus buttons need `data-step="-1"`/`"1"` for their order.
+
+### Dec 6: item board count line (1796612558-21be)
+- Removed ". Scroll the board for more" from the line under the item board; it now reads just "14 wants, 9 offers" (or "N recommend, M don't").
