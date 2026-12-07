@@ -1,0 +1,258 @@
+# Cobra Kind: start here (new chat handoff, Dec 7 2026)
+
+Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on and what is still open.
+
+`HANDOFF.md` in the repo is the full history: 900 lines with one note per published version. It is the place to look up why something is the way it is. Where its opening summary conflicts with this file, this file is the current one: for example the background is navy, not black, and Collections is now Baskets.
+
+---
+
+## 1. What it is
+
+Cobra Kind is JD's two-sided marketplace prototype, "Reddit for markets". Every item has its own market:
+- **Wants (bids)** sit on the **left** in **marigold** (`--cobra`).
+- **Haves (offers)** sit on the **right** in **cyan** (`--kind`).
+- There's also a Reviews mode, with the sides **Good Stuff** and **Ugh**. People markets (jobs, services, community, real estate) say "Not Great" instead of "Ugh".
+
+Live markets:
+- Retro video games and modern video games (about 64k games, plus 421 hardware markets)
+- Pinball (about 6,300 machines)
+- Cars and trucks
+- Funko Pop, plus 14 other Funko lines
+- Jobs (the first people market)
+- Member-made markets (m/handle)
+- Baskets (bundles and collections, with sets)
+
+Everything is static, with **no backend**. All prices, people and distances are sample data. Member data (posts, deals, messages, baskets, watchlist) is kept in the browser's localStorage.
+
+JD works **phone-first**, sends screenshots and expects every change to be **tested before it's published**.
+
+## 2. Where things live
+
+| What | Where |
+|---|---|
+| The app | `index.html`: one file of about 1.3 MB, all CSS and JS inline, hash routing via `route()` |
+| GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
+| Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
+| Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
+| Latest version | **1796684660-a613** (member page tighter). Always confirm it with `get_artifact` before publishing |
+| Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
+| Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
+| Tests and build scripts | `tools/check` (core checks), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |
+
+## 3. How to work: the procedure every change follows
+
+1. **Start the server.** It dies between turns, so start it each turn: `bash tools/check/srv.sh` serves the repo on http://localhost:8765.
+2. **Edit** with small Python scripts that replace an exact anchor, and assert the anchor appears exactly once. Add new CSS just before the last `</style>`. Prefer a named block, e.g. `/* MEMBER TIGHTEN — ... */`.
+3. **Run the syntax check:**
+   ```
+   python3 -c "import re;s=open('index.html').read();open('/tmp/big.js','w').write(max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len))"; node --check /tmp/big.js
+   ```
+4. **Run the error sweeps.** Both must print `ERR []`:
+   - `timeout 100 python3 tools/check/err.py` (14 routes, desktop and phone)
+   - `timeout 100 python3 tools/check/err_light.py` (the same in light mode)
+5. **Run the no-jump check.** It must print **16**. It's slow, so give the shell call a 300000 ms timeout:
+   ```
+   timeout 280 python3 tools/check/jump.py | grep -c "diffs: none"
+   ```
+   It checks that switching This market / Reviews on item pages moves nothing.
+6. **Look at it.** Take Playwright screenshots (Chrome at `/usr/bin/google-chrome`) at **390×844 mobile with touch** and **1280 desktop**, in **both themes**: set localStorage `ck.theme` to `light` with an init script. `tools/member/shots_member.py` is a small template to copy.
+   - Measure with `getBoundingClientRect` rather than eyeballing.
+   - The app's functions aren't global. Drive the app with `location.hash`, clicks and localStorage.
+7. **Publish** with `publish_files`: slug as above, `base_version` = the live version, files `[{"as":"index.html","path":"/home/claude/cobrakind/index.html"}]`. Add a short label.
+8. **Record it:**
+   - `sed -i 's/^  - Latest version:.*/  - Latest version: <v>/' HANDOFF.md`
+   - Append a `## <v> — <what>` note to HANDOFF.md.
+   - Commit, ending the message with the session's attribution lines.
+   - Push: `git -c push.negotiate=true push -q origin HEAD`.
+9. **Reply to JD briefly.** Say what changed, in plain words.
+
+## 4. Design rules (settled; don't undo them without asking)
+
+**Look**
+- Sleek glass, **minimal first**: as little on screen as possible.
+- Solve with styling and placement before adding elements.
+- Tell neighbouring controls apart by style and rank, never with extra labels, frames or rows.
+
+**Colours**
+- Navy ink `--pg #0E1524` is the base.
+- Marigold `--cobra #F5B82E` marks wants. Cyan `--kind #67E8F9` marks haves.
+- Per-market colour pairs were tried and rejected.
+
+**Type**
+- Inter and Space Grotesk.
+- Use the **type tokens** `--t-xs … --t-h1`. TYPE SWEEP 2 set one weight per role: titles and headings 600.
+- **Don't change fonts** in the market component (`#band`, which JD calls "MC"), the item board (`.book`, "L2") or the Markets hub unless JD asks.
+
+**Controls**
+- *Primary switch* (Markets / Listings / Reviews; This market / Reviews): outlined pills.
+- *Secondary filter* (Games / Consoles / Accessories / Baskets): plain text tabs on the divider. The picked tab is white and bold with a 2px underline.
+- *Chips*: the uniform selected style (10% white fill, 50% white outline).
+
+**Sizing**
+- Desktop buttons are compact: main 40px, default 34–38px, small 30–32px. Phones keep their own sizes.
+
+**Platform limits**
+- Native `confirm()` / `prompt()` are blocked inside the artifact. Use **`ckAsk`**.
+
+**Deals and requests**
+- Nothing is bought in one tap. Buttons say Request to buy / Offer to sell.
+- A deal exists only when both sides confirm.
+- No suggested meeting places or times anywhere.
+
+**Light mode**
+- See section 6. Keep the contrast on the MC and L2 tiles.
+
+## 5. Map of the code (the parts touched most recently)
+
+**Routing and navigation**
+- `route()` fires a `ck:routed` event.
+- `NAV.h` uses `location.replace` on touch devices.
+- `stack`, `prevHash()` (no `#`), `goBack()`.
+- Edge-swipe back: `freeze`, `underlay`, `SNAP`, `setPull`, `endPull`. `freeze` pins the page with a navy top border sized to the header so nothing drops.
+
+**Menu**
+- Phones use the slide-aside drawer.
+- **Desktop (>760px)** shows ☰ left of the logo. It opens a pop-out (`openPop` / `closePop`, `.ckdrawer.pop.in` over `.ckscrim.popsc`) that starts below the header (`--hdh`).
+
+**Item pages**
+- `itemPage(o)` draws every item page.
+- Each market supplies `fooMarket` / `fooRatings` / `fooBand` / `fooRated`.
+- The L2 board is `.book`; `l2card()` builds its cards.
+- The mode switch is `.modesw`. The control row is `.ctlrow`, with `fitChips` / `deskDD` / `wrapChips`.
+
+**Market component (MC)**
+- `renderBand` / `paintBand` draw it. `paintBand` sets `--tier` on rows; tiles step from grey to black by price tier.
+- `glassHeads()` builds the glass column headers. `bandTabsIn()` adds the tabs. `.bdock` holds the docked want / sell buttons.
+
+**Maps**
+- Leaflet with a canvas renderer (`tolerance` 16 on touch). The "you" dot uses `L.svg` on its own pane; a second canvas there swallowed taps.
+- Entry points:
+  - `openMap(ctx, opt)` opens the map.
+  - `drawBase()` draws the region or provider tiles.
+  - `goTo(i, now)` frames a dot slightly above centre and opens its popup, with a gentle flyTo of 0.9s.
+  - `det` / `view` show a dot's details and open its post.
+  - `goHome()` is "Back to me".
+- Context comes from `st.mapCtx` (item pages) or `BAND.mapCtx` (`bandMapCtx`, MC).
+- Every Map button carries `data-mapit`; one document click handler opens it.
+- The Map pill is centred between the headings on L2 (`.spine.smap .mapcta`, positioned by `placeL2Map`) and on the MC (`.bmapc`, positioned by `placeBandMap`, which sets left/top and the divider's own `--dvt`).
+- The sheet:
+  - footer `.mapft` with Back to me (`.maprec`) and Close (`.mapclose`, spectrum border)
+  - rows `div.maprow` with a View button
+  - on phones the list is a swipe-up card (`#mplist`, `data-state` min/max, `cardTo`)
+- Swipe-down to close is global for sheets (`SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft'`). It closes past 30% or on a flick faster than 0.4.
+- Back from a post reopens the map instantly where it was: `st.mapBack = {h,o,k,s,post,shot,was}`, plus `sheetShot()` for the swipe underlay.
+- **Real domain:** set `window.CK_MAP={provider:'maptiler'|'mapbox'|'stadia'|'custom', key:'…'}` in a script tag before the app. `MAPPROV`, `mapCfg()` and `mapLive()` (one probe tile) switch to street tiles nationwide, and `zipPoint()` geocodes the ZIP. Inside the artifact outside hosts are blocked, so it falls back to `data/geo` regions. Everything drawn on top stays the same.
+
+**Member page**
+- `viewMember(slug, tab)` builds it: `.mhead`, `.mhact`, `.mstats`, `.mtabs2`, `.mlist>.mrow`.
+- Watch out: a section-header `.mrow` rule elsewhere in the CSS clashes with this class. It's neutralised by `.mlist>.mrow{margin:0}`.
+
+**Other features**
+- **Messages:** `viewMessages(id, soft)`. Soft updates keep the keyboard up. Conversations are grouped by market; the bell marks ones that need action.
+- **Deals:** `createDeal`, `dealLog`, `cancelDeal`. Steps go Matched → Confirmed → Handoff arranged → Paid → Done.
+- **Baskets:** `st.colls` (`ck-colls`), `bkCalc`, `SETS`, photo stage and carousels.
+- **Active / Archived switches:** `arcSw` / `bindArc` / `arcTable`.
+
+## 6. Light mode (added Dec 7)
+
+**How it works**
+- `html[data-theme=light]{filter:invert(1) hue-rotate(180deg)}` flips the whole page.
+- Photos, art and the map are flipped back: `img:not(.cvshot), video, .obj, .pm, .fkob, .carob, .hwo, .thumb, .devart`.
+- So **colours in light-mode CSS are written pre-flip**: to show colour C, write ≈ `hue180(255 − C)`.
+- The theme is saved under localStorage `ck.theme`. An early script after the theme-color meta applies it before first paint.
+- `setTheme()` / `isLight()` are the helpers.
+
+**Switches**
+- Under "Profile and settings" in the avatar menu and the drawer: `button.mtheme[data-theme-sw]`, with a bold label.
+- Settings → Profile → Appearance: `#lightsw`.
+
+**Looks JD approved**
+- Board tiles on the MC and L2 are a light blue stepping by tier: #C6D7ED to #D4E1F3, set via `--tier`.
+- MC titles are 600 and **all prices bold**.
+- Brand colours show as burnt amber #B45309 and ocean cyan #0E7490. Written pre-flip they are `--cobra:#EE8D43; --kind:#4CB2CE`, with `--mka/--mkb` overridden on `#band` and `.book`.
+- Map dots: `isLight()?(a?'#EE8D43':'#4CB2CE'):(a?'#F5B82E':'#67E8F9')`.
+- The Map pill and the Close button are flipped back to navy with the spectrum border.
+- The logo is pre-coloured: amber shows #D97706.
+
+**Limit**
+- The double flip washes out saturated colours. Full marigold can't show in light mode, so pre-colour instead.
+- Blur **does** work under the flipped root.
+
+**Drop-downs (both themes)**
+- `.ckpick, .menu, .memenu, .favm` are see-through glass: `rgba(17,27,46,.5)`, 10px blur, white 18% border.
+
+## 7. Gotchas learned the hard way
+
+**Script and naming**
+- Never put `</script>` inside a JS comment: it ends the script.
+- Many short identifiers are already taken (`card`, `home`…). Search before declaring new top-level names.
+
+**CSS specificity**
+- Leaflet's CSS loads after ours. Map overrides need `html body .leaflet-container …`.
+- Many MC and L2 styles are pinned with `html body #app …!important`. Overrides need equal or higher specificity; check the computed style, not the rule.
+
+**Map and layout**
+- The Leaflet attribution corner (z-index 1000) covers things. The list card sits at z 1200 and `.leaflet-bottom` is lifted 18px.
+- `fitIn` zoom clamps must use `animate:false`, or they overwrite a restored view.
+- On L2 the tier colour goes straight onto the tile via inline `--tier`: `.fill` is a 0-width bar forced to opacity 0.
+
+**Phones**
+- Masks on scrolling rows break taps in iPhone Safari. Use overlay fades.
+- Playwright's touch events are about 50ms apart, so flicks look slow. Use CDP `Input.dispatchTouchEvent` with 16ms timestamps to test flicks.
+
+**Edits**
+- Edit anchors drift. If a replace finds 0 matches, re-grep and re-anchor; never loosen the assertion.
+
+## 8. Open items
+
+1. **Verify on a real iPhone:** swipe-to-close on the map sheet since the handle-zone fix. JD hasn't confirmed it yet.
+2. **Maps on the real domain:** pick a provider (MapTiler, Mapbox or Stadia), get a key and add the `CK_MAP` tag. Only Milwaukee and DFW have region files in the artifact; `tools/maps/build_region.py` builds more.
+3. **Stage 2 backend (parked):**
+   - Supabase is recommended. JD leans toward his own DigitalOcean droplet (FastAPI + Postgres at api.cobrakind.com), kept **off** the trading relay VPS.
+   - Sign-in: email link and email/password first, then Google and Apple.
+   - Public: posts, ratings, reviews, markets. Private: messages and deals.
+4. Items in member markets don't appear in the main Search yet.
+5. Decide whether to drop the "Funko Soda" sample member market, which overlaps the official Vinyl Soda market.
+6. Funko data stops at Jan 2021. Check hobbyDB / Funko terms before a public launch.
+7. The bad-language filter isn't on chat messages, member market names or catalog additions yet.
+8. Earlier backlog:
+   - Rent / Buy split for real estate
+   - replace the Twilight Zone placeholder photo
+   - profile collection cards in one row
+   - maybe trim the hub hero
+
+## 9. Recent run of work (Dec 6–7, newest last)
+
+**Swipe back**
+- Fixed swipe back for baskets.
+- No height drop while swiping.
+
+**Maps**
+- Provider-ready street tiles.
+- Map pill made prominent and centred on L2 and the MC.
+- Map sheet:
+  - tap a dot to zoom to its details and open the post
+  - Back to me, and a bottom Close bar
+  - swipe-down to close
+  - back from a post returns straight to the map
+  - list as a 50/50 swipe-up card on phones
+- On the MC map, item names are bold and poster names are not.
+- Gentler, slower zoom, then made 10% faster.
+
+**Boards**
+- Pill spacing and the section top line on the MC.
+- Less horizontal padding on the cards.
+
+**Type**
+- TYPE SWEEP 2: one weight per role, plus a desktop type scale.
+
+**Light mode**
+- Built, then refined: tiles, Map pill, switch in the menus, bold prices, glass drop-downs, glass title bar, MC weights, light blue tiles a notch darker, burnt amber and ocean cyan brand colours.
+
+**Menu**
+- Desktop ☰ with a pop-out menu.
+
+**Member page**
+- Slimmer buttons and header.
+- Shorter stat tiles.
+- Listing rows flush, after fixing the `.mrow` margin leak.

@@ -1,6 +1,8 @@
 # Cobra Kind — handoff for a new session
 
 This file is the summary to paste or attach when you start a new chat.
+
+**New chat? Read `NEW_CHAT.md` first** — the current start-here summary, the publish procedure and open items. This file is the full history.
 It covers what the site is, how it's built, what's done and what's still open.
 
 ## What it is
