@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796673929-0c05
+  - Latest version: 1796675016-5630
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -841,3 +841,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - The map (our canvas drawing) stays flipped, so it's a light map; the back-pull copy marks its canvas pictures `.cvshot` so they match.
 - **Glass:** frosted blur can't see through a filtered root, so in light mode `.menu`, `.ckpick`, `.memenu`, `.favm`, the header, the board's glass headings and dock, `.thpane`, `.gdrop .gdb` and `.fromtip` are nearly solid, and open modals get a soft veil.
 - **Caveats:** the whole page is filtered, so very old phones may scroll a little less smoothly in light mode. Tests: `tools/theme/shots_light.py`, `tools/theme/err_light.py`.
+
+## 1796675016-5630 — light mode: white tier cards, navy Map pill
+- Board tiles are no longer turned back to dark in light mode; they're white cards. The tier is now a CSS variable: `--tier` (0 = top price tier … 1), set by `paintBand` on MC rows, by `fillSt` on L2 fills, and inline on L2 tiles (`style="--tier:…"` in the `la` / `lb` templates).
+- Light mode tile colour (written pre-flip): `rgb(calc(24*(1-t)) calc(23*(1-t)) calc(20*(1-t)))`, which shows as a light cool grey (#E7E8EB) for the top tier stepping to pure white. It's set on `#band .list>:is(.tickw,a.tick,.hrow)` and `.book .lvl>div.l2p`. MC's inner `a.tick` abyss background is cleared. Cards get a hairline edge plus a soft shadow (white shadows pre-flip = dark on screen).
+- Note: L2's `.fill` is a 0-width bar (and `.book .fill` forces opacity 0), so L2 tiles are coloured directly.
+- `.mapcta` (Map pills) and `.mapft .mapclose` are turned back, so they keep the dark-mode look: solid navy (#141e30) with the bright marigold → cyan edge. Flipped, the blend came out brown → teal.
+- Dark mode is unchanged (`--tier` is only read in light mode).

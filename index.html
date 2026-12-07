@@ -5341,8 +5341,6 @@ html body #app .setsoon>a.pa,html body #app .cpft>.pgo{font-size:var(--t-md)!imp
    exactly their dark look and contrast. */
 html[data-theme=light]{filter:invert(1) hue-rotate(180deg);background:#0E1524}
 html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.carob,.hwo,.thumb,.devart,.logo svg){filter:invert(1) hue-rotate(180deg)}
-html[data-theme=light] :is(.book .lvl>div,#band .tickw,#band .list>a.tick,#band .hrow){filter:invert(1) hue-rotate(180deg)}
-html[data-theme=light] :is(.book .lvl>div,#band .tickw,#band .list>a.tick,#band .hrow) :is(img,video,.obj,.pm,.fkob,.carob,.hwo,.thumb,.devart){filter:none}
 /* the switch in the menu */
 html body #mem .mtheme{display:flex;align-items:center;gap:10px;width:100%}
 html body #mem .thsw{margin-left:auto;position:relative;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none;transition:background .15s}
@@ -5356,6 +5354,20 @@ html[data-theme=light] body header{background-color:rgba(14,21,36,.97)!important
 html[data-theme=light] body #band .split .half.ghd>h3::before,html[data-theme=light] body .w .book.gbk>.bkh::before,html[data-theme=light] body #band .hasdock>.bdock::before{background:rgba(14,21,36,.95)!important}
 html[data-theme=light] body .thpane,html[data-theme=light] body .gdrop .gdb,html[data-theme=light] body .fromtip{background-color:rgba(14,21,36,.97)!important}
 html[data-theme=light] body .modal:not([hidden]){background:rgba(14,21,36,.28)}
+
+/* light mode: board tiles are white cards. The top price tier is a light cool grey, stepping to pure white below;
+   a hairline edge and a soft shadow lift them off the page. (Colours here are written pre-flip: the page is drawn
+   inverted, so near-black here shows as near-white, and white shadows show as dark ones.) */
+html[data-theme=light] #band .list>.tickw>a.tick{background:transparent!important}
+html[data-theme=light] #band .list>:is(.tickw,a.tick,.hrow),html[data-theme=light] .book .lvl>div.l2p>.fill{background:rgb(calc(24*(1 - var(--tier,1))) calc(23*(1 - var(--tier,1))) calc(20*(1 - var(--tier,1))))!important;opacity:1!important}
+html[data-theme=light] #band .list>:is(.tickw,a.tick,.hrow),html[data-theme=light] .book .lvl>div.l2p{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.08),0 6px 16px -8px rgba(255,255,255,.22)!important}
+/* the Map pill and the map's Close keep their dark-mode look (navy glass, bright marigold-to-cyan edge) so the blend reads */
+html[data-theme=light] :is(.mapcta,.mapft .mapclose){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] .mapcta{background:linear-gradient(#141e30,#141e30) padding-box,linear-gradient(90deg,var(--cobra),var(--kind)) border-box!important}
+html[data-theme=light] .mapft .mapclose{background:linear-gradient(#141e30,#141e30) padding-box,linear-gradient(90deg,var(--cobra),var(--kind)) border-box!important}
+
+html[data-theme=light] body #app .book .lvl>div.l2p{background:rgb(calc(24*(1 - var(--tier,1))) calc(23*(1 - var(--tier,1))) calc(20*(1 - var(--tier,1))))!important}
+html[data-theme=light] body #app .book .lvl>div.l2p,html[data-theme=light] body #band .list>:is(.tickw,a.tick,.hrow){box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.08),0 6px 16px -8px rgba(255,255,255,.22)!important}
 </style>
 </head>
 <body>
@@ -5662,7 +5674,7 @@ function mountBand(cfg){BAND=cfg;renderBand()}
 function paintBand(){const el=$('#band');if(!el||!BAND)return;const c=BAND.mk||(BAND.sel&&BAND.sel.size===1?[...BAND.sel][0]:'');const [a,b]=c?mkColors(c):['#F5B82E','#67E8F9'];
  el.style.setProperty('--mka',a);el.style.setProperty('--mkb',b);
  const mix=(S,t)=>`rgb(${S.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`;
- const G=[37,36,34];const pt=(rows,hex)=>{let k=-1,prev=null;rows.forEach(r=>{const px=r.querySelector('.px, .hsd b');const v=px?px.textContent.trim():Math.random();if(v!==prev){k++;prev=v}const t=Math.pow(Math.min(1,k/L2TIERS),.7);r.style.background='';r.style.backgroundColor=mix(G,t)})};
+ const G=[37,36,34];const pt=(rows,hex)=>{let k=-1,prev=null;rows.forEach(r=>{const px=r.querySelector('.px, .hsd b');const v=px?px.textContent.trim():Math.random();if(v!==prev){k++;prev=v}const t=Math.pow(Math.min(1,k/L2TIERS),.7);r.style.background='';r.style.backgroundColor=mix(G,t);r.style.setProperty('--tier',t.toFixed(3))})};
  el.querySelectorAll('.half.a .list').forEach(L=>pt([...L.children].filter(x=>!x.matches('.bempty')),a));
  el.querySelectorAll('.half.b .list').forEach(L=>pt([...L.children].filter(x=>!x.matches('.bempty')),b));
  el.querySelectorAll('.hlist').forEach(L=>pt([...L.querySelectorAll(':scope>.hrow')],a))}
@@ -5913,7 +5925,7 @@ function itemPage(o){
  const tA=(x,R)=>{if(x.open||x.p==null)return 1;const span=Math.abs(R[1]-R[0]);return span?Math.pow(Math.min(1,Math.abs(x.p-R[0])/span),.8):0};const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',');
  const l2T=(x,R,Lx)=>{if(x.open||x.p==null)return 1;const D=[...new Set(Lx.filter(y=>!y.open&&y.p!=null).map(y=>Math.round(y.p)))];const k=D.indexOf(Math.round(x.p));return k<0?1:Math.pow(Math.min(1,k/L2TIERS),.7)};
  const MK=mkColors(o.cat),MKS=[[54,52,49],[54,52,49]];
- const fillSt=(x,R,side)=>rt?`opacity:${sh(x,R).toFixed(2)}`:`opacity:1;background:rgb(${mixc(side==='a'?MKS[0]:MKS[1],L2END,l2T(x,R,side==='a'?L:Rt))})`;
+ const fillSt=(x,R,side)=>rt?`opacity:${sh(x,R).toFixed(2)}`:`opacity:1;--tier:${l2T(x,R,side==='a'?L:Rt).toFixed(3)};background:rgb(${mixc(side==='a'?MKS[0]:MKS[1],L2END,l2T(x,R,side==='a'?L:Rt))})`;
  const pxSt=(x,R,side)=>{if(rt)return '';const c=hexRgb(side==='a'?MK[0]:MK[1]);return `color:rgb(${mixc(c,c.map(v=>Math.round(v*.55+40)),l2T(x,R,side==='a'?L:Rt)*.7)})`};
  const sh=(x,R)=>{if(rt)return (.12+w(x)/100*.2);if(x.open||x.p==null)return .05;const span=Math.abs(R[1]-R[0]);const t=span?Math.min(1,Math.abs(x.p-R[0])/span):0;return Math.max(.05,.24-.19*Math.pow(t,.75))};
  const agreeBtn=(x,k)=>{if(x.self)return `<span class="agree own" title="You can't agree with your own review"><b>▲ ${fmt(x.p)}</b><small>your review</small></span>`;const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
@@ -5939,8 +5951,8 @@ const la=[],lb=[];
  for(let k=0;k<N;k++){const a=L[k],b=Rt[k];
   const lk=(x,s)=>x&&!rt?` data-lk="${s}${k}" role="link" tabindex="0" aria-label="Open ${s==='l'?'want':'listing'} from ${esc(x.self?'you':x.n)}"`:'';
   const rvA=(x,s)=>x&&rt?` data-rv="${s}${k}" role="button" tabindex="0" aria-label="Read the review by ${esc(x.self?'you':x.n)}"`:'';
-  if(a||(nE&&!L.length&&k===0))la.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr l2p':''}${a&&rt?' rvopen':''}"${lk(a,'l')}${rvA(a,'l')}>${a?(rt?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${agreeBtn(a,'l'+k)}`:l2card(a,'l',k)):nE&&!L.length&&k===0?firstP('a'):''}</div></div>`);
-  if(b||(nE&&!Rt.length&&k===0))lb.push(`<div class="lvl"><div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr l2p':''}${b&&rt?' rvopen':''}"${lk(b,'r')}${rvA(b,'r')}>${b?(rt?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${agreeBtn(b,'r'+k)}${who(b,'wr')}`:l2card(b,'r',k)):nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
+  if(a||(nE&&!L.length&&k===0))la.push(`<div class="lvl"><div class="l${a&&a.self?' mine':''}${a&&!rt?' lkr l2p':''}${a&&rt?' rvopen':''}"${lk(a,'l')}${rvA(a,'l')}${a&&!rt?` style="--tier:${l2T(a,RA,L).toFixed(3)}"`:''}>${a?(rt?`<span class="fill" style="${fillSt(a,RA,'a')}"></span>${who(a,'wl')}${agreeBtn(a,'l'+k)}`:l2card(a,'l',k)):nE&&!L.length&&k===0?firstP('a'):''}</div></div>`);
+  if(b||(nE&&!Rt.length&&k===0))lb.push(`<div class="lvl"><div class="r${b&&b.self?' mine':''}${b&&!rt?' lkr l2p':''}${b&&rt?' rvopen':''}"${lk(b,'r')}${rvA(b,'r')}${b&&!rt?` style="--tier:${l2T(b,RB,Rt).toFixed(3)}"`:''}>${b?(rt?`<span class="fill" style="${fillSt(b,RB,'b')}"></span>${agreeBtn(b,'r'+k)}${who(b,'wr')}`:l2card(b,'r',k)):nE&&!Rt.length&&k===0?firstP('b'):''}</div></div>`)}
  const DPR=rt?[]:dealPrints(location.hash,o.condLabel),PRN=[...DPR,...(M.prints||[])];
  const PN=Rr.likes.length,NN=Rr.dis.length,TT=PN+NN,AP=Rr.likes.reduce((t,x)=>t+(x.p||0),0),AN=Rr.dis.reduce((t,x)=>t+(x.p||0),0),VD=verdictOf(PN,NN);
  const figs=rt?[['Reviews',fmt(TT),TT?`${PN} recommend, ${NN} don't`:'none yet',''],['Recommend',fmt(PN),TT?Math.round(PN/TT*100)+'% of reviews':'none yet','ka'],['Don\'t recommend',fmt(NN),TT?(100-Math.round(PN/TT*100))+'% of reviews':'none yet','kb'],['Verdict',VD[0],TT<3?'needs a few more reviews':`agrees ▲ ${fmt(AP)} to ▲ ${fmt(AN)}`,VD[1]+' vtxt']]
