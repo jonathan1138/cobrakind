@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796686573-7905
+  - Latest version: 1796686942-ed8c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -908,3 +908,6 @@ How it behaves: the field gets a red outline (`.pbadf`, beats the focus ring) an
 Real names: on catalog additions and member-market item suggestions, if the only hits are in the title, a second tap sends it ("If it's part of the real name, tap Send for review again"). The words are stored as `lang` and the moderator sees "Check the language: d***" on the admin card or in the item queue. Example: Dick Tracy Pop.
 Also added the `claude:search` meta tag after the title, as the artifact server asks.
 Tests: `tools/lang/test_lang_gate.py` (32 checks, desktop dark and phone light). Still to do in Stage 2: run the same check on the server.
+
+## 1796686942-ed8c — Search filter button says "Show results"
+In the Search filter sheets (Genre, Series, Maker, Platform, Decade, Era, Body) the button read "Show results (1)". JD read the number as a result count, but it was the number of ticked options. It now just says "Show results", or "Show all" when nothing is ticked.
