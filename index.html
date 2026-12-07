@@ -5214,6 +5214,17 @@ html body .mapft .mapclose:active{transform:scale(.98)}
 html body .mpd .mpdw b{font:600 var(--t-md) Inter,sans-serif!important;grid-row:auto}
 html body .mapbox.leaflet-container:focus{outline:none}
 html body .mapbox.leaflet-container:focus-visible{outline:none}
+
+/* back to me: white, the colour of your own dot on the map */
+html body .leaflet-container .ckrecenter a{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+html body .leaflet-container .ckrecenter a:hover{background:rgba(255,255,255,.26)!important}
+@media(max-width:760px){
+ html body .leaflet-container .ckrecenter{display:none}
+ html body .mapft{display:flex!important;gap:10px}
+ html body .mapft .pbtn{flex:1 1 0;min-width:0;width:auto!important;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:var(--t-lg)}
+ html body .mapft .maprec{border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-weight:600;box-shadow:0 0 18px -6px rgba(255,255,255,.35)!important}
+ html body .mapft .maprec:active{transform:scale(.98);background:rgba(255,255,255,.2)!important}
+}
 </style>
 </head>
 <body>
@@ -8399,10 +8410,10 @@ function mapPlace(home,d,seed,D){const R=rng('map'+seed),a0=R()*Math.PI*2,dd=Mat
 function nearCity(D,ll){let b=null,bd=1e9;D.cities.forEach(c=>{const dy=(c.c[1]-ll[0])*69,dx=(c.c[0]-ll[1])*69*Math.cos(ll[0]*Math.PI/180),dd=dx*dx+dy*dy;if(dd<bd){bd=dd;b=c}});return b?b.n:''}
 async function drawBase(L,el,D,opts){
  /* real site: the provider's street tiles, whole country, no region edge; everything drawn on top is unchanged */
- if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:4,maxZoom:c.maxZoom||14,preferCanvas:true,zoomSnap:.25});
+ if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:4,maxZoom:c.maxZoom||14,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25});
   const sz=c.provider==='custom'?(c.size||256):(P.size||256);L.tileLayer(P.tiles(c),{tileSize:sz,zoomOffset:sz===512?-1:0,maxZoom:c.maxZoom||14,attribution:c.attribution||P.attr,className:'cktiles'}).addTo(m);
   if(!opts.mini)m.attributionControl.setPrefix('');return m}
- const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,preferCanvas:true,zoomSnap:.25,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
+ const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
  if(!opts.mini)m.attributionControl.setPrefix('').addAttribution('Map data: Natural Earth, US Census');
  const ll=r=>r.map(p=>[p[1],p[0]]);
  D.urban.forEach(u=>L.polygon(u.p.map(P=>P.map(ll)),{stroke:false,fillColor:'#1d2840',fillOpacity:.75,interactive:false}).addTo(m));
@@ -8417,7 +8428,7 @@ async function drawBase(L,el,D,opts){
  m.on('zoomend',showLabs);setTimeout(showLabs,0);return m}
 /* a whole board on a map, with a list beside it */
 async function openMap(o){const box=$('#intm');const f={side:'all',mi:0};
- box.innerHTML=`<div class="sheet mapsheet" role="dialog" aria-modal="true" aria-labelledby="mp-h"><div class="sheethd"><h2 id="mp-h">${esc(o.title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><p class="small mapsub">${esc(o.sub||'')}</p><div class="mapwrap"><div class="maplist" id="mplist"><p class="small" style="padding:14px">Loading the map</p></div><div class="mapbox" id="mpbox"></div></div><p class="small mapnote">Areas are approximate: each post shows within about a mile of where it is, never an address. Map data: Natural Earth and US Census. People and posts are sample data.</p><div class="mapft"><button type="button" class="pbtn mapclose" data-close="2">Close</button></div></div>`;
+ box.innerHTML=`<div class="sheet mapsheet" role="dialog" aria-modal="true" aria-labelledby="mp-h"><div class="sheethd"><h2 id="mp-h">${esc(o.title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><p class="small mapsub">${esc(o.sub||'')}</p><div class="mapwrap"><div class="maplist" id="mplist"><p class="small" style="padding:14px">Loading the map</p></div><div class="mapbox" id="mpbox"></div></div><p class="small mapnote">Areas are approximate: each post shows within about a mile of where it is, never an address. Map data: Natural Earth and US Census. People and posts are sample data.</p><div class="mapft"><button type="button" class="pbtn maprec" data-recenter="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5"/></svg>Back to me</button><button type="button" class="pbtn mapclose" data-close="2">Close</button></div></div>`;
  box.hidden=false;const close=()=>{box.hidden=true;if(map){map.remove();map=null}};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
  let map=null,L,D,live;try{[L,D,live]=await Promise.all([loadLeaflet(),loadGeo(),mapLive()])}catch(e){$('#mplist').innerHTML='<p class="small" style="padding:14px">The map did not load. Check your connection and try again.</p>';return}
  if(box.hidden)return;
@@ -8472,7 +8483,9 @@ async function openMap(o){const box=$('#intm');const f={side:'all',mi:0};
  map.on('popupopen',e=>{const b=e.popup.getElement()&&e.popup.getElement().querySelector('[data-mv]');if(b){L.DomEvent.disableClickPropagation(b);b.onclick=()=>{const x=vis()[+b.dataset.mv];if(x)view(x)}}});
  map.invalidateSize();const near=P.filter(x=>(x.d||0)<=Math.max(R0,15)).map(x=>x.ll),pts=[[hc[1],hc[0]],...(near.length?near:P.map(x=>x.ll))],HB=L.latLngBounds(pts).pad(.12);map.fitBounds(HB,{maxZoom:11});setTimeout(()=>map.invalidateSize(),60);
  /* back to me: under the zoom buttons, flies home and frames what's around you */
- const Re=L.Control.extend({options:{position:'topleft'},onAdd(){const d=L.DomUtil.create('div','leaflet-bar ckrecenter');d.innerHTML=`<a href="#" role="button" title="Back to me" aria-label="Back to me"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5"/></svg></a>`;L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();map.closePopup();$('#mplist').querySelectorAll('.maprow.on').forEach(r=>r.classList.remove('on'));map.flyToBounds(HB,{maxZoom:11,duration:.6})};return d}});
+ const Re=L.Control.extend({options:{position:'topleft'},onAdd(){const d=L.DomUtil.create('div','leaflet-bar ckrecenter');d.innerHTML=`<a href="#" role="button" title="Back to me" aria-label="Back to me"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5"/></svg></a>`;L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();goHome()};return d}});
+ const goHome=()=>{if(!map)return;map.closePopup();$('#mplist').querySelectorAll('.maprow.on').forEach(r=>r.classList.remove('on'));map.flyToBounds(HB,{maxZoom:11,duration:.6})};
+ {const rb=box.querySelector('[data-recenter]');if(rb)rb.onclick=goHome}
  new Re().addTo(map)}
 /* ---------- Home: what Cobra Kind is, in one page ---------- */
 const WLI=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -8767,7 +8780,9 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   const sc=scroller(e.target,sh);if(sc.scrollTop>0||sh.scrollTop>0)return;
   const t=e.touches[0];S=sh;y0=t.clientY;x0=t.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
  box.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],y=t.clientY;dy=Math.max(0,y-y0);
-  if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}if(dy<8)return;lock=true;S.classList.add('ckdrag')}
+  if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}
+   /* claim it as soon as it is clearly downward: if the browser starts its own scroll first, iOS cancels the touch and the sheet snaps back */
+   if(y-y0>3&&e.cancelable)e.preventDefault();if(dy<8)return;lock=true;S.classList.add('ckdrag')}
   pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();S.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
  const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
  const end=()=>{if(!S)return;const sh=S;S=null;if(!lock)return;eat();const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);

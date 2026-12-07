@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796659490-2e49
+  - Latest version: 1796660085-09b2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -750,3 +750,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Close bar** wears the Map pill's look: glass, border running marigold → cyan, side glow.
 - No focus ring on the map itself (Leaflet focuses it on every click); rows remain the keyboard path.
 - Tests: `tools/maps/test_map_dots.py`, `tools/maps/test_sheet_swipe.py` (CDP touches carry real 16ms timestamps).
+
+## 1796660085-09b2 — map: Back to me + Close bar, easier dot taps, iOS swipe fix
+- Phone bottom bar (`.mapft`) is two halves: **Back to me** (`.maprec`, white glass and outline, white crosshair: white is your own dot's colour) and **Close** (spectrum). On phones the on-map back-to-me control is hidden; on desktop it stays under the zoom buttons, now white so it stands out. Both call `goHome()`.
+- Dots are easier to hit: the map's canvas renderer has `tolerance` 16px on touch screens (6px with a mouse), so a tap near a dot counts. Tested 6/6 taps landing ~13px off-centre.
+- Swipe to close on iPhone: the sheet now claims a clearly downward move (>3px, vertical) on the first touchmove, before iOS starts its own scroll. Before, iOS took the gesture, then cancelled our touch, so the sheet snapped back. Taps with up to 6px of finger drift still register.
+- Tests: `tools/maps/test_dot_taps.py`, `tools/maps/test_row_jitter.py`.
