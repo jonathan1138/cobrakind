@@ -5053,6 +5053,50 @@ html body .menu button:hover,html body .menu button[aria-selected=true]{backgrou
 html.ckbusy body::after{content:'';position:fixed;left:0;right:0;top:var(--hh,64px);height:2px;z-index:80;background:linear-gradient(90deg,transparent,var(--cobra),var(--kind),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:ckbusy 1s linear infinite;pointer-events:none}
 @keyframes ckbusy{from{background-position:-40% 0}to{background-position:140% 0}}
 @media(prefers-reduced-motion:reduce){html.ckbusy body::after{animation:none;background:var(--cobra);opacity:.6}}
+
+/* ===================== TYPE SCALE (Dec 7) =====================
+   One place for text sizes outside the market boards (#band), item boards (.book / L2) and the Markets hub, which
+   stay as they are. Built for big lists: small, even steps. Change a token here and every page follows.
+     --t-xs  tags, labels, badges            11   / 11.5
+     --t-sm  meta: platform, year, counts    12   / 12.5
+     --t-md  body text, buttons, controls    13   / 13.5
+     --t-lg  row and card titles             14   / 14.5
+     --t-xl  card and group headings         15   / 16
+     --t-2xl section headings                18   / 20
+     --t-h1  page titles on list pages       26   / 34
+   ============================================================== */
+:root{--t-xs:11px;--t-sm:12px;--t-md:13px;--t-lg:14px;--t-xl:15px;--t-2xl:18px;--t-h1:26px}
+@media(min-width:761px){:root{--t-xs:11.5px;--t-sm:12.5px;--t-md:13.5px;--t-lg:14.5px;--t-xl:16px;--t-2xl:20px;--t-h1:34px}}
+/* xs */
+html body #app .ppfacts dt,html body #app .facts p,html body #app .bdfacts dt,html body #app .clcond,html body #app .bkst,html body #app .srlab,
+html body #app .bkfv small,html body #app .bkprice small,html body #app .rtag,html body #app .metag{font-size:var(--t-xs)!important}
+/* sm */
+html body #app .agc,html body #app .agy,html body #app .aggot,html body #app .aggo,html body #app .agera,html body #app .agn,html body #app .srsum,html body #app .srsum b,
+html body #app .mkcard .small,html body #app .mgh .small,html body #app .eratop small,html body #app .clitb>.small,html body #app .clitf,
+html body #app .crumb,html body #app .crumb a,html body #app .ccard .cy,html body #app .ccard .cgo,html body #app .bkby,html body #app .bkage,html body #app .note,
+html body #app .pf small,html body #app .pf>span small,html body #app .ppwho .small,html body #app .ppmkt .small,html body #app .plt span,html body #app .bkpc,
+html body #app .clfoot,html body #app .clk,html body #app .clmeta,html body #app .bkrv,html body #app .wlrow small,html body #app .thl small{font-size:var(--t-sm)!important}
+/* md */
+html body #app .ppfacts dd,html body #app .facts b,html body #app .bdfacts div,html body #app .lede:not(.hubhd .lede):not(.hmlede),html body #app .ppc p,html body #app .pexp span,
+html body #app .pbtn:not(#band *):not(.book *),html body #app .pchips .pill,html body #app .agdec .pill,html body #app .seg:not(#band *):not(.book *) button,
+html body #app .srbtn,html body #app .bkbtn,html body #app .bkbtabs .pill,html body #app .bkbsub .bsc,html body #app .clfbtn,html body #app .ppmini button,
+html body #app .pngrp a,html body #app .azbar a,html body #app .btmk,html body #app .ccard .cn,html body #app .pf>span,html body #app .ssv,html body #app .srselv,
+html body #app .clitf b,html body #app .ppwho .pbtn,html body #app .btn.ghost.more,html body #app .wlstart p,html body #app .brhd .lede{font-size:var(--t-md)!important}
+/* lg */
+html body #app .aglist a>b,html body #app .srlist b,html body #app .eratop b,html body #app .mkcard b,html body #app .ccard b,html body #app .plt b,
+html body #app .clit .clitb>a>b,html body #app .clit .clitb>b,html body #app .ppwho b,html body #app .ppmkt b,html body #app .ppacts .pa,html body #app .wlsearch{font-size:var(--t-lg)!important}
+/* xl */
+html body #app .mgrp .mgh h2,html body #app .azsec h3,html body #app .pcard h3,html body #app .clcard .clname,html body #app .bkpw .bklh h2,html body #app .cbh h2,
+html body #app .wlhead,html body #app .setct b{font-size:var(--t-xl)!important}
+/* 2xl */
+html body #app h2.sechd:not(.hubhd *),html body #app .pbody>h2{font-size:var(--t-2xl)!important}
+/* page titles on list and browse pages */
+html body #app .bhtop h1{font-size:var(--t-h1)!important}
+html body #app .clhead h1,html body #app .brhd h1,html body #app .wlhd h1,html body #app .mhinfo h1{font-size:var(--t-h1)!important}
+html body #app .tiles b{font-size:var(--t-xl)!important}
+html body #app .clcard .bkprice>span>b{font-size:var(--t-2xl)!important}
+/* section labels inside listing and basket pages stay one step under their body text */
+html body #app .ppw .ppc h3{font-size:var(--t-sm)!important}
 </style>
 </head>
 <body>

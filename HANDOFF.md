@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796654148-8bec
+  - Latest version: 1796654865-0aa3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -686,3 +686,20 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Loading bar:** if any route takes more than 120ms, `route()` adds `html.ckbusy`. That draws a thin marigold-to-cyan bar running under the header, removed just before `ck:routed`.
 - **Tabs:** tapping a `.brquick` tab (By genre, By maker…) gets its `on` style at once through a capturing click handler, before the page behind it is ready.
 - **Type:** genre and era cards on phones use a 15px heading, 12px counts, 14px titles and 12px details, matching the list pages.
+
+### Dec 7: type scale (1796654865-0aa3)
+- **One block controls text size** outside the boards: `TYPE SCALE (Dec 7)` at the end of the stylesheet. It defines seven tokens and maps classes to them.
+
+  | Token | Phone | Desktop | Used for |
+  |---|---|---|---|
+  | `--t-xs` | 11px | 11.5px | tags, fact labels, condition, status chips, `.metag` |
+  | `--t-sm` | 12px | 12.5px | meta: platform, year, counts, crumbs, owner lines, notes, form hints |
+  | `--t-md` | 13px | 13.5px | body text, ledes, facts values, buttons, pills, tabs, select labels |
+  | `--t-lg` | 14px | 14.5px | row and card titles (all-items, search, era/genre, maker, console tiles, basket items, seller name) |
+  | `--t-xl` | 15px | 16px | card and group headings, browse tiles, basket names |
+  | `--t-2xl` | 18px | 20px | section headings, basket card prices |
+  | `--t-h1` | 26px | 34px | list and browse page titles, Baskets, Sets, Messages, member page |
+
+- **Not touched:** the market component (#band), the item board (.book / L2), the Markets hub (.hubhd, .cats, .gpanel, sechd there), hero display titles, listing price displays, and art text inside drawings.
+- **For new UI:** use the tokens instead of pixel sizes. To shrink or grow everything, change the two `:root` lines.
+- After the pass, phone text outside art sits almost entirely on 11/12/13/14/15/18/26 (scanned across 30 routes).
