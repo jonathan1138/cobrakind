@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796651785-b142
+  - Latest version: 1796652113-c64a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -610,3 +610,22 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - "See the post/listing" filled in the side colour with dark text; "Got it" as a ghost button; the checkbox in the side colour.
 - Smaller type: title 13.5px, body 12–12.5px, buttons 12.5px at 32px tall.
 - One appended CSS block ("board tip ... one of ours now").
+
+### Dec 7: calmer type on listing and basket pages (1796652113-c64a)
+- Below the facts on listing and basket pages (`.ppw .ppc`), sizes now match the fact box.
+
+  | | Phone | Desktop |
+  |---|---|---|
+  | Section headings (12px, 600, mist; read as labels) | 12px | 12.5px |
+  | Body text | 13px | 14px |
+  | Posted by: name / details | 14px / 12px, 38px avatar | 15px / 12.5px |
+  | Message / View profile buttons | 12.5px | |
+  | Go to the market | 14px | 15px |
+  | Save / Share / Report and Good Stuff chips | 12.5px | 13px |
+  | Main action buttons | 14px | |
+  | Fact box labels / values | 11px / 13px | 11.5px / 14px |
+
+  - Section padding is 12–14px on phones and 14–18px on desktop.
+- Items in a basket: title 14px (15 on desktop), details 12px, prices 13px (14 on desktop). The picture area is capped at 150px on phones and 190px on desktop.
+- A dock with a single button now spans the full width.
+- Two appended CSS blocks ("listing and basket pages: the sections below the facts..." and "items in a basket...").
