@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796661831-29bb
+  - Latest version: 1796662507-742d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -767,3 +767,16 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - It also saves `mapBack.was` = {centre, zoom, open card (`popK`), filters, list scroll}. On landing, `openMap(ctx,{was})` opens synchronously in the `ck:routed` handler (no delay) and restores exactly that view: no fit, no fly, and the card opens without auto-pan. 0 frames of the board alone in testing.
 - Fix: `fitIn` (the region-edge minimum zoom) used an animated `setZoom`; its transition end overwrote any view set right after. It's now `setZoom(z,{animate:false})` before `setMinZoom`.
 - Tests: `tools/maps/test_back_no_flash.py`, `tools/maps/test_back_restores_view.py`.
+
+## 1796662507-742d — map list as a swipe-up card (phones)
+- The map sheet on phones is a fixed-height column (`100dvh - 56px`): title, then `.mapwrap` (map on top, `calc(50% + 18px)` tall), then the bottom bar. The list (`#mplist.maplist`) is a card pinned to the bottom of the wrap: 50% tall at rest (`data-state=min`), `wrap - 40px` when up (`max`). It sits above the map (z 1200, above Leaflet's 1000 control corners) and has its own grab bar (`.mlgrab`, tap toggles). The sheet's note moves to the end of the list (`.maprnote`). Desktop keeps the side-by-side layout.
+- Card gestures (own touch handler on `#mplist`):
+  - Grab bar or filters: up/down resizes the card.
+  - Rows when at rest: up expands; rows don't scroll (`touch-action:none`).
+  - Rows when up: scroll normally; at the top, down brings the card back.
+  - Down from the card at rest (grab, filters, or rows at the top): moves the whole sheet; past 30% or a flick, it closes.
+  - Release snaps by velocity (±0.35 px/ms), else by the midpoint. Drags never count as taps.
+- The global sheet swipe ignores `.mapsheet .maplist`.
+- Tapping a row or dot while the card is up brings it back down first so the map shows. `mapBack.was.card` restores the card state on the way back from a post.
+- `.leaflet-bottom` lifted 18px on phones so the attribution clears the card.
+- Test: `tools/maps/test_list_card.py`.

@@ -5231,6 +5231,28 @@ html body .leaflet-container .ckrecenter a:hover{background:rgba(255,255,255,.26
 
 /* the map sheet's picture under a back pull: same place as the real one, inside the underlay */
 html body .ckunder>.modal.ulmodal{position:absolute;inset:0;pointer-events:none}
+
+/* map sheet on phones: map on top, the list a card over its lower half that swipes up over the map */
+html body .maprnote{display:none}
+html body .mlgrab{display:none}
+@media(max-width:760px){
+ html body .sheet.mapsheet{height:calc(100dvh - 56px);max-height:none!important;display:flex;flex-direction:column;overflow:hidden!important;padding-bottom:0!important}
+ html body .sheet.mapsheet>.mapnote{display:none}
+ html body .mapsheet .mapwrap{flex:1 1 auto;min-height:0;position:relative;display:block!important;height:auto!important;margin:0 -6px}
+ html body .mapsheet .mapbox{position:absolute!important;left:0;right:0;top:0;height:calc(50% + 18px)!important;order:0;border-radius:14px}
+ html body .mapsheet .maplist{position:absolute!important;left:0;right:0;bottom:0;height:50%;max-height:none!important;z-index:1200;
+  background:rgba(17,26,43,.97)!important;border-radius:18px 18px 0 0!important;box-shadow:0 -10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ html body .mapsheet .maplist.anim{transition:height .26s cubic-bezier(.2,.8,.2,1)}
+ html body .mapsheet .mlgrab{display:flex;justify-content:center;padding:8px 0 2px;touch-action:none;cursor:grab}
+ html body .mapsheet .mlgrab i{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+ html body .mapsheet .maplist .mapctl{touch-action:none;padding-top:4px}
+ html body .mapsheet .maplist[data-state=min] .maprows{touch-action:none}
+ html body .mapsheet .maplist[data-state=max] .maprows{touch-action:pan-y;overscroll-behavior:contain}
+ html body .mapsheet .maprnote{display:block;padding:10px 14px 14px;margin:0}
+ html body .mapsheet .mapft{margin-top:0}
+ html body .mapsheet .mapbox .leaflet-bottom{bottom:18px}
+}
 </style>
 </head>
 <body>
@@ -8471,21 +8493,21 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
   ${x.sel?`<button type="button" class="pbtn sm mpview ${x.s}" data-mv="${i}">${vLab(x)} ${A?(o.labA?'post':'want'):(o.labB?'post':'listing')} ›</button>`:''}</div>`};
  /* show the post: close the map, then open it on the page (item boards open the post; job boards scroll to the card) */
  const view=x=>{if(!x.show){const rs=$('#mplist .maprows');st.mapBack={h:location.hash,k:x.k,s:x.s,post:null,shot:sheetShot(box),
-   was:map?{c:map.getCenter(),z:map.getZoom(),pop:popK,f:{...f},sc:rs?rs.scrollTop:0}:null}}close();const el=x.sel&&document.querySelector(x.sel);if(!el){toast('That post is hidden by the filters on this page');return}
+   was:map?{c:map.getCenter(),z:map.getZoom(),pop:popK,f:{...f},sc:rs?rs.scrollTop:0,card:$('#mplist').dataset.state||'min'}:null}}close();const el=x.sel&&document.querySelector(x.sel);if(!el){toast('That post is hidden by the filters on this page');return}
   if(x.show){const c=el.closest('.jobc')||el;c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('mapflash');setTimeout(()=>c.classList.remove('mapflash'),1600)}
   else{el.scrollIntoView({block:'center'});el.click()}};
  const draw=()=>{lay.clearLayers();marks=[];const V=vis();
   V.forEach((x,i)=>{const col=x.s==='a'?'#F5B82E':'#67E8F9';L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
    const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(()=>pop(x,i),{closeButton:false,offset:[0,-4],minWidth:Math.min(230,map.getSize().x-110),maxWidth:Math.min(280,map.getSize().x-100),autoPanPaddingTopLeft:[52,12],autoPanPaddingBottomRight:[12,12]}).addTo(lay);mk.on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);mk.closePopup();goTo(i)});marks.push(mk)});
-  $('#mplist').innerHTML=`<div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
+  $('#mplist').innerHTML=`<div class="mlgrab" aria-hidden="true"><i></i></div><div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
    <div class="mapmi" role="group" aria-label="Distance">${MAPRAD.map(k=>`<button type="button" class="${f.mi===k?'on':''}" data-mm="${k}" aria-pressed="${f.mi===k}">${k?k+' mi':'Any'}</button>`).join('')}</div></div>
-   <div class="maprows">${V.length?V.map((x,i)=>`<div class="maprow ${x.s}" data-mr="${i}" role="button" tabindex="0" aria-label="${esc(x.who)}, ${esc(x.pt||money(x.p))}, about ${x.d||1} miles. Show on the map">${card(x)}${x.sel?`<button type="button" class="mrview" data-mv="${i}" aria-label="${vLab(x)} the post from ${esc(x.who)}">${vLab(x)} <span aria-hidden="true">›</span></button>`:''}</div>`).join(''):'<p class="small" style="padding:10px 14px">Nothing within that distance.</p>'}${remote?`<p class="small" style="padding:8px 14px">${remote} remote post${remote===1?'':'s'} not on the map.</p>`:''}</div>`;
+   <div class="maprows">${V.length?V.map((x,i)=>`<div class="maprow ${x.s}" data-mr="${i}" role="button" tabindex="0" aria-label="${esc(x.who)}, ${esc(x.pt||money(x.p))}, about ${x.d||1} miles. Show on the map">${card(x)}${x.sel?`<button type="button" class="mrview" data-mv="${i}" aria-label="${vLab(x)} the post from ${esc(x.who)}">${vLab(x)} <span aria-hidden="true">›</span></button>`:''}</div>`).join(''):'<p class="small" style="padding:10px 14px">Nothing within that distance.</p>'}${remote?`<p class="small" style="padding:8px 14px">${remote} remote post${remote===1?'':'s'} not on the map.</p>`:''}<p class="small maprnote">Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.</p></div>`;
   $('#mplist').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ms;draw()});
   $('#mplist').querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{f.mi=+b.dataset.mm;draw()});
   $('#mplist').querySelectorAll('[data-mr]').forEach(b=>{const i=+b.dataset.mr;const go=()=>goTo(i);b.onclick=e=>{if(e.target.closest('[data-mv]'))return;go()};b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
   $('#mplist').querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=V[+b.dataset.mv];if(x)view(x)})};
  /* a row or a dot: zoom in on it, mark its row, open its details */
- const goTo=(i,now)=>{const V=vis(),x=V[i];if(!x||!marks[i])return;hl(i);map.closePopup();
+ const goTo=(i,now)=>{const V=vis(),x=V[i];if(!x||!marks[i])return;hl(i);map.closePopup();if(lcard&&lcard.dataset.state==='max')cardTo('min');
   /* the dot lands low and a touch right of centre, so its card opens above it clear of the zoom buttons */
   const z=Math.max(map.getZoom(),12),sz=map.getSize(),c=map.unproject(map.project(L.latLng(x.ll),z).subtract(L.point(Math.min(24,sz.x*.06),sz.y*.24)),z);
   if(now){map.setView(c,z,{animate:false});marks[i].openPopup();return}
@@ -8496,6 +8518,33 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  map.on('popupopen',e=>{const b0=e.popup.getElement()&&e.popup.getElement().querySelector('[data-mv]');if(b0){const x=vis()[+b0.dataset.mv];popK=x?x.s+'|'+x.k:null}
   const b=b0;if(b){L.DomEvent.disableClickPropagation(b);b.onclick=()=>{const x=vis()[+b.dataset.mv];if(x)view(x)}}});
  map.invalidateSize();const near=P.filter(x=>(x.d||0)<=Math.max(R0,15)).map(x=>x.ll),pts=[[hc[1],hc[0]],...(near.length?near:P.map(x=>x.ll))],HB=L.latLngBounds(pts).pad(.12);map.fitBounds(HB,{maxZoom:11});setTimeout(()=>map.invalidateSize(),60);
+ /* phones: the list is a card over the bottom half of the map. Up: it covers the map and its list scrolls. Down: back to half.
+    Down again from half: the whole sheet comes down and closes, like any sheet */
+ const lcard=$('#mplist'),wrap=box.querySelector('.mapwrap'),shEl=box.querySelector('.sheet');
+ const phone=()=>innerWidth<=760,H0=()=>Math.round(wrap.clientHeight*.5),H1=()=>wrap.clientHeight-40;
+ const cardTo=(st,anim=true)=>{if(!phone()){lcard.style.height='';return}lcard.dataset.state=st;lcard.classList.toggle('anim',anim);lcard.style.height=(st==='max'?H1():H0())+'px';if(anim)setTimeout(()=>lcard.classList.remove('anim'),280)};
+ cardTo(opt.was&&opt.was.card==='max'?'max':'min',false);
+ addEventListener('resize',()=>{if(lcard.isConnected)cardTo(lcard.dataset.state||'min',false)});
+ {let y0=0,x0=0,h0=0,mode=null,pts=[],rows=null,inRows=false;
+  lcard.addEventListener('touchstart',e=>{mode=null;if(!phone()||e.touches.length!==1)return;if(e.target.closest('input,select,textarea'))return;
+   const t=e.touches[0];y0=t.clientY;x0=t.clientX;h0=lcard.offsetHeight;rows=lcard.querySelector('.maprows');inRows=!!e.target.closest('.maprows');pts=[{y:y0,t:e.timeStamp}];mode='?'},{passive:true});
+  lcard.addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dy=t.clientY-y0;
+   if(mode==='?'){if(Math.abs(dy)<2&&Math.abs(t.clientX-x0)<2)return;if(Math.abs(t.clientX-x0)>Math.abs(dy)+2){mode=null;return}
+    const S=lcard.dataset.state||'min',top=!rows||rows.scrollTop<=0;
+    mode=!inRows?(S==='min'&&dy>0?'sheet':'card'):S==='min'?(dy<0?'card':top?'sheet':'scroll'):(dy>0&&top?'card':'scroll');
+    if(mode==='scroll'){mode=null;return}if(mode==='sheet')shEl.classList.add('ckdrag')}
+   if(e.cancelable)e.preventDefault();pts.push({y:t.clientY,t:e.timeStamp});if(pts.length>5)pts.shift();
+   if(mode==='card')lcard.style.height=Math.max(H0()-50,Math.min(H1()+16,h0-dy))+'px';
+   else shEl.style.transform=`translateY(${Math.max(0,dy)}px)`},{passive:false});
+  const end=()=>{if(!mode||mode==='?'){mode=null;return}const m=mode;mode=null;const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t),dy=b.y-y0;
+   /* a drag is not a tap */
+   const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400);
+   if(m==='card'){const h=lcard.offsetHeight;cardTo(v<-.35?'max':v>.35?'min':h>(H0()+H1())/2?'max':'min');return}
+   shEl.classList.remove('ckdrag');shEl.classList.add('ckdrop');
+   if(dy>shEl.offsetHeight*.3||(v>.4&&dy>40)){shEl.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{close();shEl.classList.remove('ckdrop');shEl.style.transform=''},200)}
+   else{shEl.style.transform='';setTimeout(()=>shEl.classList.remove('ckdrop'),240)}};
+  lcard.addEventListener('touchend',end,{passive:true});lcard.addEventListener('touchcancel',()=>{if(mode&&mode!=='?'){pts=[{y:y0,t:0},{y:y0,t:1}];end()}else mode=null},{passive:true});
+  lcard.addEventListener('click',e=>{if(e.target.closest('.mlgrab'))cardTo(lcard.dataset.state==='max'?'min':'max')})}
  /* back to me: under the zoom buttons, flies home and frames what's around you */
  const Re=L.Control.extend({options:{position:'topleft'},onAdd(){const d=L.DomUtil.create('div','leaflet-bar ckrecenter');d.innerHTML=`<a href="#" role="button" title="Back to me" aria-label="Back to me"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5"/></svg></a>`;L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();goHome()};return d}});
  const goHome=()=>{if(!map)return;map.closePopup();$('#mplist').querySelectorAll('.maprow.on').forEach(r=>r.classList.remove('on'));map.flyToBounds(HB,{maxZoom:11,duration:.6})};
@@ -8802,7 +8851,7 @@ const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft';
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
  box.addEventListener('touchstart',e=>{S=null;if(innerWidth>760||e.touches.length!==1)return;const sh=e.target.closest&&e.target.closest('.sheet');if(!sh||!box.contains(sh))return;
-  if(e.target.closest('input,select,textarea,[contenteditable],.leaflet-container,.mapbox,.ppslide,.pptrack'))return;
+  if(e.target.closest('input,select,textarea,[contenteditable],.leaflet-container,.mapbox,.ppslide,.pptrack,.mapsheet .maplist'))return;
   /* handles (grab bar, title row, the map's filters and bottom bar) never scroll, so a drag there always moves the sheet;
      elsewhere it only does once whatever is under the finger is scrolled to its top */
   const hz=e.target.closest(SHEET_HANDLES)||e.touches[0].clientY-sh.getBoundingClientRect().top<30;
