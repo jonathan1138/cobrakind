@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796657531-841b
+  - Latest version: 1796658342-a958
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -732,3 +732,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Removed the old places: the map icon in the phone icon row (`.mapico`) and the small Map button under Spread on desktop. The spine's "Spread" figure is gone in market mode (it's in the stats strip right above); Reviews mode still shows Split.
 - Jobs role pages: their Map button uses the same `.mapcta` look.
 - L2 fonts untouched.
+
+## 1796658342-a958 — map sheet: see the post, back to me, swipe down, close bar
+- `mapCtx` entries carry `sel`, the page element that opens their post: item boards `[data-lk="l3"]` / `"r3"` (same index as `M.wants` / `M.offers`), jobs `[data-jc="a:id"],[data-jrm="id"]` with `show:1` (scrolls to the `.jobc` card and flashes it; a toast if the page filters hide it).
+- List rows are `div.maprow[role=button]`: price | who + "about N mi, near X" | a **View ›** pill (marigold / cyan outline). Tapping the row still flies to the dot and opens its popup; the popup now has a full-width **View want / View listing ›** button. View closes the map, then opens the post.
+- **Back to me**: a Leaflet control under the zoom buttons (`.ckrecenter`, crosshair icon) flies back to the opening frame (you plus nearby posts) and closes any popup.
+- **Swipe down to close, any sheet in #intm (phones)**: drag from the grab bar or title row (not buttons, not the map) while the sheet is scrolled to the top. Past ~25% of its height or a quick flick it slides away and clicks the sheet's own `[data-close]`, so each sheet's cleanup runs; short drags spring back.
+- **Close bar (phones)**: `.mapft`, pinned to the bottom of the map sheet with a full-width Close.
+- Leaflet's stylesheet loads after ours, so popup and control styles now use `html body .leaflet-container ...`. The popup is dark glass (it was showing Leaflet's white).
+- Test: `tools/maps/test_map_sheet.py`.
