@@ -5404,6 +5404,20 @@ html[data-theme=light]{--cobra:#EE8D43;--kind:#4CB2CE}
 html[data-theme=light] body :is(#band,.book){--mka:#EE8D43!important;--mkb:#4CB2CE!important}
 html[data-theme=light] body #app .book .lvl>.l .px{color:#EE8D43!important}
 html[data-theme=light] body #app .book .lvl>.r .px{color:#4CB2CE!important}
+
+/* ☰ on desktop too, left of the logo; it opens the menu as a pop-out panel over the page */
+@media(min-width:761px){
+ html body .hamb{display:grid;margin:0 4px 0 -8px}
+ html body .hamb:hover{background:rgba(255,255,255,.08)}
+}
+html body .ckdrawer.pop{z-index:70;width:min(340px,88vw);transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:18px 0 50px -10px rgba(0,0,0,.6);border-right:1px solid rgba(255,255,255,.1);padding-top:18px}
+html body .ckdrawer.pop.in{transform:none}
+html body .ckscrim.popsc{z-index:69;transition:opacity .26s;opacity:0}
+html body .ckscrim.popsc.in{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){html body .ckdrawer.pop,html body .ckscrim.popsc{transition:none}}
+
+/* desktop pop-out sits below the header, so ☰ stays in reach to close it again */
+@media(min-width:761px){html body .ckdrawer.pop{top:var(--hdh,65px);padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}html body .ckscrim.popsc{top:var(--hdh,65px)}}
 </style>
 </head>
 <body>
@@ -8991,11 +9005,17 @@ async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();{cons
 function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
 function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}freeze('ckdraw')}
 const drawerTo=(to,done)=>tween(curP,to,tms(to-curP,DW(),260,700),EIO,drawerPos,done);
-function openDrawer(){if(pulling)return;prepDrawer();drawerPos(0);drawerTo(DW());dockDrawer(true)}
+/* desktop: the same menu pops out from the left over the page, with the dimmed backdrop; the page doesn't move */
+const popDesk=()=>innerWidth>760;
+function openPop(){const [d,sc]=drawerEls();{const h=document.querySelector('header');if(h)document.body.style.setProperty('--hdh',Math.round(h.getBoundingClientRect().bottom)+'px')}fillDrawer();d.classList.add('pop');d.hidden=false;sc.style.opacity='';sc.classList.add('popsc');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.add('in');sc.classList.add('in')}));dockDrawer(true)}
+function closePop(now){const [d,sc]=drawerEls();if(d.hidden)return;dockDrawer(false);d.classList.remove('in');sc.classList.remove('in');
+ const fin=()=>{if(d.classList.contains('in'))return;d.hidden=true;d.classList.remove('pop');sc.classList.remove('popsc')};if(now)fin();else setTimeout(fin,260)}
+function openDrawer(){if(popDesk()){openPop();return}if(pulling)return;prepDrawer();drawerPos(0);drawerTo(DW());dockDrawer(true)}
 function dockDrawer(on){const [d,sc]=drawerEls();drawerOn=on;sc.classList.toggle('on',on);const b=document.getElementById('hamb');if(b)b.setAttribute('aria-expanded',on);if(on)setTimeout(()=>{const f=d.querySelector('a');if(f&&document.activeElement===b)f.focus({preventScroll:true})},700)}
-function closeDrawer(now,y){const [d,sc]=drawerEls();if(d.hidden)return;dockDrawer(false);const fin=()=>{d.hidden=true;endPull(y);sc.style.opacity=0};if(now){cancelAnimationFrame(anim);pulling=false;fin();return}drawerTo(0,fin)}
+function closeDrawer(now,y){const [d,sc]=drawerEls();if(d.hidden)return;if(d.classList.contains('pop')){closePop(now);return}dockDrawer(false);const fin=()=>{d.hidden=true;endPull(y);sc.style.opacity=0};if(now){cancelAnimationFrame(anim);pulling=false;fin();return}drawerTo(0,fin)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOn){closeDrawer();const b=document.getElementById('hamb');if(b)b.focus()}});
-addEventListener('resize',()=>{if(innerWidth>760&&drawerOn)closeDrawer(true);else if(drawerOn){document.body.style.setProperty('--dw',DW()+'px');drawerPos(DW())}});
+addEventListener('resize',()=>{const pd=document.getElementById('ckdrawer');if(pd&&pd.classList.contains('pop')){if(innerWidth<=760&&drawerOn)closePop(true);return}if(innerWidth>760&&drawerOn)closeDrawer(true);else if(drawerOn){document.body.style.setProperty('--dw',DW()+'px');drawerPos(DW())}});
 {const b=document.getElementById('hamb');if(b)b.onclick=e=>{e.stopPropagation();if(drawerOn)closeDrawer();else openDrawer()}}
 function updHamb(){const b=document.getElementById('hamb');if(!b)return;const i=b.querySelector('.hbadge'),a=actionCount(),u=unread(),n=a||u;i.hidden=!n;i.textContent=n>9?'9+':n||'';i.classList.toggle('act',!!a);b.setAttribute('aria-label',a?`Menu, ${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:u?`Menu, ${u} unread message${u>1?'s':''}`:'Menu');if(drawerOn)fillDrawer()}
 /* the page before, laid under the one you are pulling */

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796683460-1ddf
+  - Latest version: 1796683911-f4f8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -882,3 +882,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Map dots: `openMap` picks `#EE8D43` / `#4CB2CE` when `isLight()`.
 - Logo mark fill pre-flip `#D16F00` → shows amber #D97706 (a large shape, so a brighter tone than text).
 - Dark mode unchanged. Shots: `tools/theme/shots_brand_light.py`.
+
+## 1796683911-f4f8 — desktop ☰ with pop-out menu
+- `.hamb` now shows on desktop (>760px), left of the logo.
+- `openPop`/`closePop` reuse the drawer menu as `.ckdrawer.pop.in` over `.ckscrim.popsc`; both start below the header via `--hdh`.
+- `openDrawer`/`closeDrawer`/resize branch for the pop-out (closes on Esc, backdrop, item pick, ☰ again, or resize ≤760). Phones unchanged.
