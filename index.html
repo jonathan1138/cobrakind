@@ -7808,6 +7808,9 @@ function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
+/* the top pages: Home, and the Markets page on any of its tabs. Switching between them is not a step you go back through,
+   and a pull from the edge there opens the menu */
+const isTop=h=>h==='welcome'||h==='home'||(/^m-[a-z-]+$/.test(h)&&h!=='m-aggregator');
 /* a copy does not keep the sideways scroll of tab rows and lists, so it is noted and put back when shown */
 const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs';
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
@@ -7906,7 +7909,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
  const vel=()=>{if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1];return (b.x-a.x)/Math.max(1,b.t-a.t)};
  addEventListener('touchstart',e=>{mode=null;lock=false;if(e.touches.length!==1||pulling)return;const t=e.touches[0];
   if(drawerOn){if(t.clientX<DW()-10)return;mode='close'}
-  else{if(t.clientX>EDGE||blocked())return;const top=/^(welcome|home)$/.test((location.hash||'#home').slice(1));mode=!top?'back':innerWidth<=760?'menu':null;if(!mode)return}
+  else{if(t.clientX>EDGE||blocked())return;const top=isTop((location.hash||'#home').slice(1));mode=!top?'back':innerWidth<=760?'menu':null;if(!mode)return}
   sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}];
   /* claim a touch that starts right at the edge, so where the browser allows it, its own swipe-back stays out (taps on buttons there still work) */
   if(mode!=='close'&&t.clientX<22&&e.cancelable&&!(e.target.closest&&e.target.closest('a,button,input,select,textarea,label,[role=button]')))e.preventDefault()},{passive:false});
@@ -8762,7 +8765,7 @@ function smartQR(th){
 async function route(){try{sweepPosts()}catch(e){}
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
- let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h)stack.push(h);goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
+ let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{

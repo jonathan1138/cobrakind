@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796603047-ad75`
+  - Latest version: `1796603364-2d6d`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -466,3 +466,7 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ### Stuck hover; tab rows on swipe back (1796603047-ad75)
 - Phones keep `:hover` on whatever was last touched; `nav a:hover` (and `.mtabs`, `.pnav`, `.favm`, `.aglist`) painted a fill on a tab that was not chosen. Under `@media (hover:none)` those hover fills are off. Nothing was actually selected; the selected tab still has `.on`/`aria-current` and the underline.
 - `cloneNode` drops scroll offsets, so the snapshot showed tab rows at the start, then the real page centred the tab and the saved-scroll restore moved it again: the stutter. `snapPut` now records `scrollLeft/scrollTop` of the rows and lists in `SCRL`; `underlay()` applies them to the copy, and the back-swipe cleanup applies them to the real page before it is shown.
+
+### Markets tabs are one page (1796603364-2d6d)
+- `isTop(h)`: `welcome`, `home`, and the Markets tabs `m-*` (not `m-aggregator`). In `route()`, moving from one top page to another replaces the top of `stack` instead of pushing, so tab hopping is not something you go back through. The edge pull on any top page opens the menu.
+- Checked: Markets → Vehicles → Services → Jobs → a market, pull back lands on the Jobs tab, the next pull opens the menu.
