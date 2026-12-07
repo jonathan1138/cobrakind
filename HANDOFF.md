@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796610389-0d6c
+  - Latest version: 1796610881-a0b8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -569,3 +569,16 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ### Dec 6: want on the left (1796610389-0d6c)
 - New basket sheet and the "new basket" choice in Add to a basket: Things I want (marigold) on the left, Things I have (cyan) on the right, matching want-left / have-right everywhere else. The want description now reads "List it, share it, or bid on the lot".
 - Basket name fields have autocomplete off, so iOS stops offering AutoFill Contact.
+
+### Dec 6: basket prices use the app's price control (1796610881-a0b8)
+- `openBkOffer` rebuilt to match Post a want / Place a sell and Bid for it:
+  - Title with a Bid (marigold) or Sell (cyan) tag, and the item tile with the first item's art.
+  - A coloured `.pexp` explanation.
+  - The `.pprow` control: minus, price, plus, and a step size that cycles 1, 5, 10, 50, 100, 500, 1000.
+  - Prices to tap: Asking / Fair value / 5% under, or for a want basket Their bid / Fair value / 5% over bid.
+  - A live status line ("$225 under the asking price (15% under). Ben may counter.").
+  - The message box, photos when offering to fill a want, the request note and the address note.
+  - The send button shows the exact amount and is disabled at $0.
+- Your own basket's price ("Basket price" / "Your bid for the lot") uses the same control. Prices to tap: Fair value / 10% under / 20% under. The status shows how far under fair value you are. Steps save 0.7s after the last tap; typing saves on change; tapping a price saves now.
+- Sold a piece / Found one and Sold the whole basket use the control too, through the new helpers `pxCtl(id,value,quick,stepIndex)` and `bindPxCtl(root,id)`. Those sheets are now `isbid`/`issell` coloured.
+- The `.sheet.post` price-control CSS was copied for `.bkaskp` (39 rules), so the control looks the same outside a sheet. The minus and plus buttons need `data-step="-1"`/`"1"` for their order.
