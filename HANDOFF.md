@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: `1796604256-8d3d`
+  - Latest version: `1796604878-1875`
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -481,3 +481,10 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ### COLOUR TRIAL (same version, on trial)
 - Market boards (MC: `#band .bframe`, `.hotb`, rated) and the item board (L2: `.book`, market and Reviews) are navy ink `--pg` outside; the cards inside are abyss `#112233` (`.book .lvl>.l/.r` not empty, `#band .tick`), hover `#16293D`. Glass column headers and the docked strip follow navy.
 - **To revert:** delete the CSS block between `COLOUR TRIAL (Dec 6)` and `END COLOUR TRIAL` (last style block). Or republish the version before it: `1796603536-8a9f` (that also drops the AggreGator change).
+
+### Board rule, header glass, jobs copy (1796604878-1875)
+- JD likes the navy/abyss colour trial; it stays (still one marked block, see above).
+- Item board: `.lvmore` (the "N wants, N offers. Scroll the board for more" line) has a white 14% rule across the board's full width above it, matching the rule under the header (margins follow the board padding: 14px desktop, 8px phone).
+- Market home boards: when the sort menu wraps under the column title (phones), only the sort row is glass. `glassHeads()` sets `--ttl` on the h3 to the sort row's offset; the h3 paints a solid band of `--hdsolid` (navy in the trial, board colour otherwise) that tall, and `h3::before` (the glass) starts at `--ttl`.
+- Jobs copy no longer says "pay up front": the Jobs tab blurb, the "All jobs on one board" link, the Jobs board lede, the post note (`JOBNOTE`) and the category note; the hiring choice now reads "Post the pay you offer".
+- Noticed, not fixed: on phones the "Wanted in baskets" row on an item page overlaps its two price labels ("Bid for the lot" / "This piece").

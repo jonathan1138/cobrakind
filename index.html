@@ -4625,9 +4625,16 @@ html body .jobopen{margin-top:26px}
 html body .w:not(.rt) .book,html body .w.rt .book,html body #band .bframe,html body #band .hotb,html body #band .bframe.rated{background:var(--pg)!important}
 html body #band .split .half.ghd>h3::before,html body .w .book.gbk>.bkh::before{background:rgba(14,21,36,.72)!important}
 html body #band .hasdock>.bdock::before{background:var(--pg)!important}
+:root{--hdsolid:var(--pg)}
 html body .book .lvl>.l:not(:empty),html body .book .lvl>.r:not(:empty),html body #band .tick{background:#112233!important}
 html body .book .lvl>.l:not(:empty):hover,html body .book .lvl>.r:not(:empty):hover,html body #band .tick:hover{background:#16293D!important}
 /* ===== END COLOUR TRIAL ===== */
+/* market home boards: glass only behind the sort-menu row; the column title row above it is solid board colour */
+html body #band .split .half.ghd>h3{background:linear-gradient(var(--hdsolid,var(--hubboard,#112233)),var(--hdsolid,var(--hubboard,#112233))) 0 0/100% var(--ttl,0px) no-repeat}
+html body #band .split .half.ghd>h3::before{top:var(--ttl,0px)!important}
+/* item board: a rule above the count line at the bottom, like the one under the Wants / Offers header */
+html body .w .book .lvmore{border-top:1px solid rgba(255,255,255,.14);margin:0 -14px 2px!important;padding:8px 14px 0}
+@media(max-width:760px){html body .w .book .lvmore{margin:0 -8px 2px!important;padding:7px 8px 0}}
 </style>
 </head>
 <body>
@@ -5800,7 +5807,7 @@ const TAB_TITLES={items:['Wanted near you','For sale near you'],electronics:['Wa
 const TAB_LEDE={items:'Collectibles, from a SNES cartridge to a pinball machine to a Funko Pop.',electronics:'Phones, computers, TVs, cameras and vintage tech.',everyday:'Everyday things for the home, yard and family, from a desk chair to a lawn mower.',
  vehicles:'Cars, trucks, bikes, boats, RVs and the parts that fit them.',
  'real-estate':'Renters and buyers post what they need. Owners and agents post what they have.',
- jobs:'People looking for work on one side, people hiring on the other, with the pay up front.',
+ jobs:'People looking for work on one side, people hiring on the other.',
  services:'People post the job they need done and their budget. Local pros post their price for your ZIP code.',
  community:'Leagues, swap meets, rides, volunteers, lost and found and free stuff. Most posts are free.'};
 const TAB_ICON={items:'<path d="M4 8 L12 4 L20 8 V16 L12 20 L4 16 Z M4 8 L12 12 L20 8 M12 12 V20"/>',electronics:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21 H16 M12 17 V21"/>',everyday:'<path d="M4 10 L12 4 L20 10 V20 H4 Z M9 20 V14 H15 V20"/>',
@@ -5876,7 +5883,7 @@ const JOBSD=mkDom('Jobs','jobs',[
  {n:'Office and tech',c:[['Office and admin','office-and-admin'],['Software and IT','software-and-it'],['Sales and marketing','sales-and-marketing'],['Accounting and finance','accounting-and-finance']]},
  {n:'Care and education',c:[['Healthcare','healthcare'],['Childcare','childcare'],['Teaching and tutoring','teaching-and-tutoring']]},
  {n:'Driving and gigs',c:[['Driving and delivery','driving-and-delivery'],['Gigs and part-time','gigs-and-part-time']]}],
- 'jobs','Posts list pay up front. Job posts cannot ask for age, race, religion, sex, disability or other protected traits.');
+ 'jobs','Job posts cannot ask for age, race, religion, sex, disability or other protected traits.');
 JOBSD.g.forEach(g=>g.c.forEach(c=>{LIVE[c.s]='jobs-'+c.s}));
 /* ---------- jobs: the first people market ----------
    Same two sides as every market. People looking for work sit on the left, employers hiring sit on the right,
@@ -5939,7 +5946,7 @@ function jobRatings(r){const R=rng('jobr'+r.slug),like=55+Math.floor(R()*38),n=1
 function jobRated(test){const C=jobRoles().filter(r=>!test||test(r)).map(r=>ratedRow('job'+r.slug,'#job-'+r.slug,r.n,jobCatName(r.cat),jobRatings(r),[r.cat,'m:jobs'],()=>jobArt(r)));return {a:C,b:C}}
 const JOBGLYPH={'construction-and-trades':'M4 17 L12 9 M10 7 L14 3 L18 7 L14 11 Z M4 20 H20','warehouse-and-logistics':'M3 9 L12 4 L21 9 V20 H3 Z M8 20 V13 H16 V20','manufacturing':'M3 20 V10 L8 13 V10 L13 13 V6 H17 V20 Z','restaurants-and-bars':'M7 3 V11 M5 3 V8 A2 2 0 0 0 9 8 V3 M7 11 V21 M16 3 C13 6 13 11 16 12 V21','retail-and-hospitality':'M4 8 H20 L19 20 H5 Z M8 8 A4 4 0 0 1 16 8','office-and-admin':'M4 8 H20 V19 H4 Z M9 8 V5 H15 V8','software-and-it':'M8 8 L4 12 L8 16 M16 8 L20 12 L16 16 M13 6 L11 18','sales-and-marketing':'M4 19 L10 13 L13 16 L20 9 M15 9 H20 V14','accounting-and-finance':'M5 3 H19 V21 H5 Z M8 7 H16 M8 11 H10 M12 11 H14 M8 15 H10 M12 15 H14','healthcare':'M10 4 H14 V10 H20 V14 H14 V20 H10 V14 H4 V10 H10 Z','childcare':'M12 5 A3 3 0 1 1 12 11 A3 3 0 1 1 12 5 M6 21 C6 15 18 15 18 21','teaching-and-tutoring':'M3 9 L12 5 L21 9 L12 13 Z M7 11 V16 C9 18 15 18 17 16 V11','driving-and-delivery':'M3 7 H14 V16 H3 Z M14 10 H18 L21 13 V16 H14 M6 19 A1.6 1.6 0 1 0 6 16 M17 19 A1.6 1.6 0 1 0 17 16','gigs-and-part-time':'M12 3 L14.5 9 L21 9.5 L16 13.5 L17.5 20 L12 16.5 L6.5 20 L8 13.5 L3 9.5 L9.5 9 Z'};
 const jobArt=r=>`<span class="jobart" style="--gt:${GTINT[hash(r.cat)%GTINT.length]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${JOBGLYPH[r.cat]||JOBGLYPH['gigs-and-part-time']}"/></svg></span>`;
-const JOBNOTE='Pay is posted up front. Posts cannot ask for or mention age, race, religion, sex, disability or other protected traits. Never send ID numbers or bank details in a message.';
+const JOBNOTE='Posts cannot ask for or mention age, race, religion, sex, disability or other protected traits. Never send ID numbers or bank details in a message.';
 function jobDealBar(){const r=st.lmode==='rated';return `<div class="deal aggdeal jobdeal${r?' rt':''}"><button class="a" data-jdeal="seek"><b>${r?'Good Stuff':'I\'m looking'}</b></button><button class="b" data-jdeal="hire"><b>${r?'Not Great':'I\'m hiring'}</b></button></div>`}
 function bindJobDeal(role,cat){app.querySelectorAll('[data-jdeal]').forEach(b=>b.onclick=()=>{const s=b.dataset.jdeal;if(st.lmode==='rated'){openRate({side:s==='seek'?'like':'dislike',cat:cat||(role?role.cat:'')});return}openJobPost({side:s,role:role?role.slug:'',cat})})}
 async function viewJobs(cat){
@@ -5947,7 +5954,7 @@ async function viewJobs(cat){
  const fields=Object.keys(JOBROLES);const cnt=c=>jobRoles().filter(r=>r.cat===c).reduce((t,r)=>{const P=jobPosts(r);return t+P.seek.length+P.hire.length},0);
  const roleRow=r=>{const S=jobStats(r);return `<a class="jobr" href="#job-${r.slug}">${jobArt(r)}<span class="jobrt"><b>${esc(r.n)}</b><small>${esc(jobCatName(r.cat))}</small></span><span class="jobrp a"><small>${S.P.seek.length} looking, from</small><b>${jobPay(S.lo,r.u)}</b></span><span class="jobrp b"><small>${S.P.hire.length} hiring, up to</small><b>${jobPay(S.hi,r.u)}</b></span>${CHEV}</a>`};
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#m-jobs">Markets</a> / ${cat?`<a href="#jobs">Jobs</a> / ${esc(jobCatName(cat))}`:'Jobs'}</p></div>
- <div class="w hero solo jobhero"><div><h1>${cat?esc(jobCatName(cat)):'Jobs near you'}</h1><p class="lede">${cat?`${roles.length} roles, each its own market. `:''}People looking for work on the left, employers hiring on the right. Pay is the price, posted up front, and nothing is decided until both sides agree.</p>
+ <div class="w hero solo jobhero"><div><h1>${cat?esc(jobCatName(cat)):'Jobs near you'}</h1><p class="lede">${cat?`${roles.length} roles, each its own market. `:''}People looking for work on the left, employers hiring on the right. Pay is the price, and nothing is decided until both sides agree.</p>
  <div class="jobfields" role="list" aria-label="Fields">${cat?`<a role="listitem" href="#jobs">All fields</a>`:''}${fields.map(c=>`<a role="listitem" href="#jobs-${c}" class="${c===cat?'on':''}"${c===cat?' aria-current="page"':''}>${esc(jobCatName(c))}<small>${cnt(c)}</small></a>`).join('')}</div></div></div>
  <div id="band"></div>
  <div class="w">${jobDealBar()}
@@ -6016,7 +6023,7 @@ function openJobPost(ctx){const box=$('#intm');const roles=jobRoles();
   if(r&&!f.headEd)f.head=seek?`${r.n}, ${JOBEXP[f.exp].toLowerCase()}`:`${r.n}, ${f.sch.toLowerCase()}`;
   const S=r?jobStats(r):null;const bad=!seek&&JOBBAD.test(f.head+' '+f.note);const p=Number(f.pay)||0;const ready=r&&p>0&&f.head.trim()&&!bad;
   box.innerHTML=`<div class="sheet post jobpost ${seek?'isbid':'issell'}" role="dialog" aria-modal="true" aria-labelledby="jp-h"><div class="sheethd"><h2 id="jp-h">${seek?'Looking for work':'Post a job'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
-  <div class="pside" role="tablist" aria-label="Looking or hiring"><button type="button" role="tab" data-jside="seek" class="a${seek?' on':''}" aria-selected="${seek}">I'm looking for work<small>Name the pay you want</small></button><button type="button" role="tab" data-jside="hire" class="b${seek?'':' on'}" aria-selected="${!seek}">I'm hiring<small>Post the pay up front</small></button></div>
+  <div class="pside" role="tablist" aria-label="Looking or hiring"><button type="button" role="tab" data-jside="seek" class="a${seek?' on':''}" aria-selected="${seek}">I'm looking for work<small>Name the pay you want</small></button><button type="button" role="tab" data-jside="hire" class="b${seek?'':' on'}" aria-selected="${!seek}">I'm hiring<small>Post the pay you offer</small></button></div>
   <div class="pblk"><p class="plab">Field</p><select class="pin" id="jpcat"><option value="">Pick a field</option>${Object.keys(JOBROLES).map(c=>`<option value="${c}"${f.cat===c?' selected':''}>${esc(jobCatName(c))}</option>`).join('')}</select></div>
   ${f.cat?`<div class="pblk"><p class="plab">Role</p><div class="pchips">${roles.filter(x=>x.cat===f.cat).map(x=>`<button type="button" class="pill${f.role===x.slug?' on':''}" data-jrole="${x.slug}" aria-pressed="${f.role===x.slug}">${esc(x.n)}</button>`).join('')}</div></div>`:''}
   ${r?`<label class="pblk"><span class="plab">${seek?'Headline':'Job title'}</span><input type="text" class="pin" id="jphead" maxlength="70" value="${esc(f.head)}"></label>
@@ -6104,7 +6111,7 @@ async function viewHub(tab){
   const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb)tb.scrollLeft=0;return}
  const doms=await tabDoms(tab);let gi=0;
  app.innerHTML=`${head}
- <div class="w">${tab==='jobs'?`<a class="jobopen" href="#jobs"><span class="jobic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 L21 8 L12 12.5 L3 8 Z"/><path d="M3 12 L12 16.5 L21 12"/><path d="M3 16 L12 20.5 L21 16"/></svg></span><span><b>All jobs on one board</b><small>The ${doms.reduce((t,d)=>t+d.g.reduce((u,g)=>u+g.c.length,0),0)} job markets below in one place: people looking for work on the left, employers hiring on the right, pay up front.</small></span>${CHEV}</a>`:''}
+ <div class="w">${tab==='jobs'?`<a class="jobopen" href="#jobs"><span class="jobic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 L21 8 L12 12.5 L3 8 Z"/><path d="M3 12 L12 16.5 L21 12"/><path d="M3 16 L12 20.5 L21 16"/></svg></span><span><b>All jobs on one board</b><small>The ${doms.reduce((t,d)=>t+d.g.reduce((u,g)=>u+g.c.length,0),0)} job markets below in one place: people looking for work on the left, employers hiring on the right.</small></span>${CHEV}</a>`:''}
  ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
   const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}" aria-label="Open the ${esc(c.n)} market${LIVE[c.s]?'':' preview'}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
   const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname">${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}<small>${list.length} market${list.length>1?'s':''}</small></h3>
@@ -8919,6 +8926,8 @@ function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=
   if(h.classList.contains('ghd')&&h.dataset.w==String(innerWidth))return;
   h.classList.remove('ghd');l.style.removeProperty('padding-top');l.style.removeProperty('max-height');l.style.removeProperty('height');
   const mb=parseFloat(getComputedStyle(h3).marginBottom)||0,hh=Math.round(h3.offsetHeight+mb),lh=l.clientHeight;if(!lh)return;
+  /* when the sort menu wraps to its own row (phones), only that row is glass; the title row above it is solid */
+  {const sw=h3.querySelector('.sortw');h3.style.setProperty('--ttl',(sw&&sw.offsetTop>4?sw.offsetTop:0)+'px')}
   h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.paddingTop=hh+'px';l.style.maxHeight=(lh+hh)+'px';l.style.height=(lh+hh)+'px'})}
 new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
 addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
