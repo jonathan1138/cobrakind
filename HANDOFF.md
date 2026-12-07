@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796608978-5574
+  - Latest version: 1796609840-68d5
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -546,3 +546,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - More room on the Baskets page: 22px above and below the flow, 56px arrow columns, roomier step boxes (desktop only; phones keep the compact chips).
 - Board buttons renamed "Basket what I want" (marigold) and "Basket what I have" (cyan); the empty states match. The profile page's New basket button is unchanged.
 - Removing the last item from your basket asks "That was the last item": Delete basket, or Keep basket (keeps it empty). `ckAsk` takes `no` for the cancel label.
+
+### Dec 6: basket page stats strip (1796609840-68d5)
+- The stats on a basket's page (Items, Fair value, Basket price or Bid, Likes) are one outlined strip with thin dividers instead of separate boxes. On phones it spans the width in equal columns (it was 2 per row, with Likes alone on a third). On desktop it sits top right, sized to its contents, with labels that no longer wrap.
+- Likes is a plain heart and count inside its cell (still a button). The header has less padding on phones, and the slideshow sits 12px below.
+- CSS is in the two "basket page ... stats strip" blocks at the end of the stylesheet.
