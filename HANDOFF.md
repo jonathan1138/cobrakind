@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796651446-1677
+  - Latest version: 1796651785-b142
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -601,3 +601,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   - `.bdfacts` on boards
 - One appended block at the end of the stylesheet ("fact boxes ... smaller labels and values").
 - Next candidates if JD wants more: the listing title and "What they are looking for" sections on listing pages (about 17–18px), and the dock buttons.
+
+### Dec 7: board tip restyled (1796651785-b142)
+- The "Welcome to the … Marketplace / This is the buyer's post you tapped" tip (`fromBanner`, `.fromtip`) no longer uses cream, red and a pulsing alert. It now has:
+  - Navy glass (14,21,36 at 94% with blur), and a 1.5px outline in the side's colour: marigold for wants (`.a`), cyan for listings (`.b`).
+  - A 4px halo and a soft glow in that colour, and a short fade-in instead of the pulse.
+  - Inside, an abyss box with a 3px coloured left edge, a small coloured "!" and a heading in the side colour.
+  - "See the post/listing" filled in the side colour with dark text; "Got it" as a ghost button; the checkbox in the side colour.
+- Smaller type: title 13.5px, body 12–12.5px, buttons 12.5px at 32px tall.
+- One appended CSS block ("board tip ... one of ours now").
