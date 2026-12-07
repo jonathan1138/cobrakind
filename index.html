@@ -6,6 +6,7 @@
 <script>try{if(localStorage.getItem("ck.theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#E4EBFA"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cobra Kind classic games</title>
+<meta name="claude:search" content="Cobra Kind is a two-sided marketplace prototype where every item has its own market, with wants on one side and haves on the other. People browse video games, pinball machines, cars, Funko Pops, jobs and member-made markets, post wants and offers, write reviews, message each other and build baskets. It has a navy glass look with marigold and cyan accents, maps and a light mode. It resembles a classifieds board crossed with a stock order book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -5430,6 +5431,12 @@ html body #app .mstats small{line-height:1.25}
 html body #app .mstats>div>b{line-height:1.1}
 html body #app .mlist>.mrow{margin:0}
 @media(max-width:760px){html body #app .mhead{gap:12px}html body #app .mhact .pa{min-height:36px;padding:0 8px}}
+/* LANG GATE — red outline for any flagged field, and the note above the chat composer */
+html body .pbadf.pbadf.pbadf,html body .pbadf.pbadf.pbadf:focus{border-color:var(--dislike)!important;box-shadow:0 0 0 1px var(--dislike)!important}
+.pbad.cbad{margin:0 0 8px;padding:0 4px}
+.pbad.admlang{margin:0 0 10px}
+html body p.pbad{color:var(--dislike)!important;font-weight:600}
+html body .ckaskb p.pbad{margin:6px 0 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -6490,7 +6497,7 @@ async function viewNewMarket(){
  app.querySelectorAll('[data-item]').forEach(i=>i.oninput=()=>f.items[+i.dataset.item]=i.value);
  app.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{f.mm=b.dataset.mm;const y=scrollY;viewNewMarket().then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{f.access=b.dataset.acc;app.querySelectorAll('[data-acc]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})});
- $('#nmf').onsubmit=async e=>{e.preventDefault();if(!await check())return;const [dom,grp]=f.where.split('|');const now=Date.now(),me=meName();
+ $('#nmf').onsubmit=async e=>{e.preventDefault();if(!await check())return;if(langBlock(app,[['#nmname',f.name],['#nmh',f.h],['#nmdesc',f.desc],...[...app.querySelectorAll('[data-fld],[data-rule],[data-item]')].map(i=>[i])],{verb:'create it'}))return;const [dom,grp]=f.where.split('|');const now=Date.now(),me=meName();
   const b={id:now,h:f.h,name:f.name.trim(),dom:fr?fr.dom:dom,grp:fr?fr.grp:grp,desc:f.desc.trim(),mm:f.mm,fields:f.fields.map(x=>x.trim()).filter(Boolean),cs:f.cs,access:f.access,rules:f.rules.map(x=>x.trim()).filter(Boolean),by:me,mine:1,mods:[me],members:1,joined:1,status:'review',ts:now,fromCat:fr?fr.cat:'',
    items:f.mm==='catalog'?f.items.map(x=>x.trim()).filter(Boolean).map((t,k)=>({id:k+1,t,f:{},fair:0,status:'live',by:me,mine:1,ts:now})):[],posters:[],askers:[]};
   st.boards.push(b);st.reqs.unshift({id:now,type:'market',status:'pending',by:me,mine:1,ts:now,board:b.h});saveRev();bSave();updAdmin();st.nm=null;st.newFrom=null;
@@ -6528,7 +6535,7 @@ async function viewBoard(h,tab){
   <h3>Moderators</h3><div class="bdmods">${b.mods.map(m=>`<span>${esc(m)}${m===meName()?' (you)':''}</span>`).join('')}</div>
   <p class="small">Cobra Kind's own rules apply here too. Moderators run this market, and our team can step in.</p></div>`;
  }else{
-  body=`<div class="bdmod"><section><h3>Item suggestions${queue.length?` <i>${queue.length}</i>`:''}</h3>${queue.length?queue.map(x=>`<div class="bdq" data-qi="${x.id}"><div><b>${esc(x.t)}</b><small>${esc(bItSub(b,x))}, from ${esc(x.by)}${x.mine?' (you)':''}, ${agoTs(x.ts)}</small>${x.note?`<p class="small">${esc(x.note)}</p>`:''}</div><div class="bdqa"><button type="button" class="pgo b" data-qok="${x.id}">Approve</button><select data-qwhy aria-label="Reason"><option>Already in this market</option><option>Not enough information</option><option>Doesn't fit this market</option><option>Not allowed on Cobra Kind</option></select><button type="button" class="pbtn danger" data-qno="${x.id}">Reject</button></div></div>`).join(''):'<p class="small">All caught up.</p>'}</section>
+  body=`<div class="bdmod"><section><h3>Item suggestions${queue.length?` <i>${queue.length}</i>`:''}</h3>${queue.length?queue.map(x=>`<div class="bdq" data-qi="${x.id}"><div><b>${esc(x.t)}</b><small>${esc(bItSub(b,x))}, from ${esc(x.by)}${x.mine?' (you)':''}, ${agoTs(x.ts)}</small>${x.note?`<p class="small">${esc(x.note)}</p>`:''}${x.lang?`<p class="pbad">Check the language: ${esc(x.lang.map(maskBad).join(', '))}</p>`:''}</div><div class="bdqa"><button type="button" class="pgo b" data-qok="${x.id}">Approve</button><select data-qwhy aria-label="Reason"><option>Already in this market</option><option>Not enough information</option><option>Doesn't fit this market</option><option>Not allowed on Cobra Kind</option></select><button type="button" class="pbtn danger" data-qno="${x.id}">Reject</button></div></div>`).join(''):'<p class="small">All caught up.</p>'}</section>
   ${b.access==='restricted'?`<section><h3>Asking to post${asks.length?` <i>${asks.length}</i>`:''}</h3>${asks.length?asks.map(n=>`<div class="bdq"><div><b>${esc(n)}</b></div><div class="bdqa"><button type="button" class="pgo b" data-pok="${esc(n)}">Approve</button><button type="button" class="pbtn" data-pno="${esc(n)}">Decline</button></div></div>`).join(''):'<p class="small">Nobody is waiting.</p>'}</section>`:''}
   <section><h3>Settings</h3><p class="small">The name and address are fixed. Everything else can change.</p>
   <label class="pf2 wide"><span>What people trade here</span><textarea id="bsdesc" rows="3" maxlength="300">${esc(b.desc)}</textarea></label>
@@ -6555,8 +6562,8 @@ async function viewBoard(h,tab){
   app.querySelectorAll('[data-pno]').forEach(x=>x.onclick=()=>{b.askers=b.askers.filter(n=>n!==x.dataset.pno);bSave();rer()});
   app.querySelectorAll('[data-bacc]').forEach(x=>x.onclick=()=>{app.querySelectorAll('[data-bacc]').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)})});
   app.querySelectorAll('[data-unmod]').forEach(x=>x.onclick=()=>{b.mods=b.mods.filter(m=>m!==x.dataset.unmod);bSave();rer()});
-  $('#bsmodgo').onclick=()=>{const v=$('#bsmod').value.trim();if(!v)return;if(!b.mods.includes(v))b.mods.push(v);bSave();toast(v+' is now a moderator');rer()};
-  $('#bssave').onclick=()=>{b.desc=$('#bsdesc').value.trim()||b.desc;b.rules=[...app.querySelectorAll('[data-brule]')].map(i=>i.value.trim()).filter(Boolean);const on=app.querySelector('[data-bacc].on');if(on)b.access=on.dataset.bacc;bSave();toast('Settings saved');rer()};
+  $('#bsmodgo').onclick=()=>{const v=$('#bsmod').value.trim();if(!v)return;if(langBlock(app,[['#bsmod',v]],{verb:'add'}))return;if(!b.mods.includes(v))b.mods.push(v);bSave();toast(v+' is now a moderator');rer()};
+  $('#bssave').onclick=()=>{if(langBlock(app,[['#bsdesc'],...[...app.querySelectorAll('[data-brule]')].map(i=>[i])],{verb:'save'}))return;b.desc=$('#bsdesc').value.trim()||b.desc;b.rules=[...app.querySelectorAll('[data-brule]')].map(i=>i.value.trim()).filter(Boolean);const on=app.querySelector('[data-bacc].on');if(on)b.access=on.dataset.bacc;bSave();toast('Settings saved');rer()};
  }
 }
 function openBoardItem(b,done){
@@ -6573,7 +6580,8 @@ function openBoardItem(b,done){
  box.querySelectorAll('[data-bf]').forEach(i=>i.oninput=()=>f.f[i.dataset.bf]=i.value.trim());
  box.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
  go.onclick=()=>{const dup=b.items.find(x=>x.t.toLowerCase()===f.t.trim().toLowerCase()&&x.status!=='rejected');if(dup){toast('That item is already in this market');return}
-  b.items.push({id:Math.max(0,...b.items.map(x=>x.id))+1,t:f.t.trim(),f:f.f,fair:Number(String(f.fair).replace(/[^0-9.]/g,''))||0,note:f.note.trim(),status:mod?'live':'review',by:meName(),mine:1,ts:Date.now()});
+  const lo={verb:'send',over:mod?'Add item':'Send to moderators'};if(langBlock(box,[['[data-bi="t"]',f.t,1],['[data-bi="note"]',f.note],...[...box.querySelectorAll('[data-bf]')].map(i=>[i])],lo))return;
+  b.items.push({id:Math.max(0,...b.items.map(x=>x.id))+1,t:f.t.trim(),f:f.f,fair:Number(String(f.fair).replace(/[^0-9.]/g,''))||0,note:f.note.trim(),lang:lo.held,status:mod?'live':'review',by:meName(),mine:1,ts:Date.now()});
   bSave();box.hidden=true;toast(mod?'Item added':'Sent to the moderators');done&&done()};
  box.hidden=false;box.querySelector('[data-bi="t"]').focus();
 }
@@ -6895,7 +6903,7 @@ function openJobContact(r,x,side,who,about){const box=$('#intm');const apply=sid
  <p class="small">${apply?'They see your username, rating and this message. Share your phone or email only when you are ready.':'They see your username, rating and this message.'} Never send ID numbers or bank details.</p>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${apply?'b':'a'}" id="jcgo">Send</button></div></div>`;
  box.hidden=false;const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
- $('#jcgo').onclick=()=>{const t=$('#jcm').value.trim();if(!t)return;close();const th=startContact(about,who,apply?'japply':'jreach',t);NAV.h='messages-'+th.id};
+ $('#jcgo').onclick=()=>{const t=$('#jcm').value.trim();if(!t)return;if(langBlock(box,[['#jcm',t]],{verb:'send',allow:r.n+' '+who.n}))return;close();const th=startContact(about,who,apply?'japply':'jreach',t);NAV.h='messages-'+th.id};
 }
 /* protected traits a job post may not ask for */
 const JOBBAD=/\b(young|younger|old(?:er)?|age[ds]?\s*\d|under\s*\d{2}|over\s*\d{2}|male|female|men only|women only|girls?|boys?|gentlem[ae]n|lad(?:y|ies)|christian|muslim|jewish|hindu|catholic|race|white|black|hispanic|latino|asian|pregnan\w*|single|married|no kids|disab\w*|able[- ]bodied|citizens? only|native english)\b/i;
@@ -6929,7 +6937,7 @@ function openJobPost(ctx){const box=$('#intm');const roles=jobRoles();
   const hd=$('#jphead');if(hd)hd.oninput=()=>{f.head=hd.value;f.headEd=true;refresh()};
   const py=$('#jppay');if(py)py.oninput=()=>{const v=py.value.replace(/[^\d]/g,'');py.value=v?fmt(+v):'';f.pay=v;refresh()};
   const nt=$('#jpnote');if(nt)nt.oninput=()=>{f.note=nt.value;refresh()};
-  $('#jpgo').onclick=()=>{const p=Number(f.pay)||0;if(!r||!p)return;const id='j'+Date.now().toString(36);
+  $('#jpgo').onclick=()=>{const p=Number(f.pay)||0;if(!r||!p)return;if(langBlock(box,[['#jphead',f.head],['#jpnote',f.note]],{allow:r.n}))return;const id='j'+Date.now().toString(36);
    st.jobPosts.unshift({id,side:f.side,role:r.slug,head:f.head.trim(),pay:p,u:r.u,sch:f.sch,where:f.where,exp:f.exp,note:f.note.trim(),ts:Date.now()});saveJobs();box.hidden=true;toast(f.side==='seek'?'Posted. Employers can message you':'Job posted');
    if(location.hash==='#job-'+r.slug){const y=scrollY;viewJobRole(r.slug).then(()=>scrollTo(0,y))}else NAV.h='job-'+r.slug};
  };
@@ -7384,7 +7392,7 @@ async function openPost(ctx){
   box.querySelectorAll('[data-rmph]').forEach(b=>b.onclick=()=>{f.photos.splice(+b.dataset.rmph,1);keep()});
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
   const go=box.querySelector('[data-go]');go.onclick=()=>{if(go.disabled)return;
-   {const al=ctx.title||'';const chk=[['[data-f="ptitle"]',f.ptitle],['[data-f="title"]',ctx.item?'':f.title],['[data-f="note"]',f.note]];let hit=false;chk.forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
+   if(langBlock(box,[['[data-f="ptitle"]',f.ptitle],['[data-f="title"]',ctx.item?'':f.title],['[data-f="note"]',f.note]],{allow:ctx.title||''}))return;{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
    /* a crossed market (my bid at or above an ask, or my ask at or below a bid): the post still goes up, and the people on the other side become match candidates */
    let cross=[];{const M=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
     if(M&&!f.open&&!E){const bid=f.side==='bid';cross=(bid?M.offers:M.wants).filter(o=>!o.self&&!o.open&&(bid?p>=o.p:p<=o.p)).sort((a,b)=>bid?a.p-b.p:b.p-a.p).slice(0,3)}}
@@ -7422,7 +7430,7 @@ async function openRate(ctx){
   box.querySelector('#rown').onchange=e=>{f.own=e.target.checked};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('[data-go]').onclick=()=>{const tt=box.querySelector('[data-f="title"]');
-   {const al=ctx.title||'';let hit=false;[['[data-f="title"]',tt&&tt.value],['[data-f="text"]',f.text]].forEach(([sel,v])=>{const b=badWords(v,al);if(b.length&&box.querySelector(sel)){flagBad(box,sel,b);hit=true}});if(hit){toast('Please remove offensive language before posting');return}}
+   if(langBlock(box,[['[data-f="title"]',tt&&tt.value],['[data-f="text"]',f.text]],{allow:ctx.title||''}))return;
    const NR={id:E?E.id:Date.now(),side:f.side,item:ctx.item||(E&&E.item)||null,href:ctx.href?ctx.href.replace(/-(reviews|ratings|market)$/,''):ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):(E&&E.href)||'',cat:ctx.cat||(E&&E.cat)||'',title:ctx.item?ctx.title:(tt&&tt.value.trim())||(E&&E.title)||'Something',text:(f.text.trim()||[...f.tags].join(', ')),tags:[...f.tags],own:f.own,ts:E?E.ts:Date.now()};
    if(E){const ix=st.rates.findIndex(r=>r.id===E.id);if(ix>=0)st.rates[ix]=NR;else st.rates.unshift(NR)}else st.rates.unshift(NR);
    savePosts();box.hidden=true;if(E)toast(prior?'Your review is updated':'Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebrateReview(NR,ctx)})};
@@ -7557,8 +7565,24 @@ function badWords(text,allow){if(!text)return [];
  (String(text).match(/\b(?:f[\*#\.]+c?k\w*|f[uv][\*#\.]+k\w*|sh[\*#\.]+t\w*|b[\*#\.]+tch\w*|c[\*#\.]+nt\w*)/gi)||[]).forEach(w=>out.add(w));
  return [...out]}
 const maskBad=w=>w[0]+'*'.repeat(Math.max(2,w.length-1));
-function flagBad(box,sel,words){const el=box.querySelector(sel);if(!el)return;el.classList.add('pbadf');let m=el.parentElement.querySelector('.pbad');if(!m){m=document.createElement('p');m.className='pbad';m.setAttribute('role','alert');el.insertAdjacentElement('afterend',m)}
- m.textContent=`Please keep it clean. Remove ${words.map(maskBad).join(', ')} to post.`;el.focus();el.addEventListener('input',()=>{el.classList.remove('pbadf');m.remove()},{once:true})}
+/* LANG GATE (Dec 7): the one bad-language check every member text field goes through.
+   F: [[field element or selector, value (defaults to the field's text), isTitle], ...]
+   o: {allow: words that are fine here (the item's own title), verb: what the button does ('post','send','save'), over: the button's label}
+   With o.over, when every hit is in a title field, a second tap on the same text goes through and the words land in o.held for a moderator.
+   Returns true when the text must not go out: the fields get a red outline and one note per group names the masked words. */
+function langBlock(box,F,o){o=o||{};const verb=o.verb||'post',hits=[];
+ F.forEach(([sel,v,ttl])=>{const el=typeof sel==='string'?(box||document).querySelector(sel):sel;if(!el)return;const w=badWords(v!=null?v:el.value,o.allow);if(w.length)hits.push({el,w,ttl})});
+ if(!hits.length)return false;
+ const all=[...new Set(hits.flatMap(h=>h.w))],sig=all.join('|').toLowerCase(),canOver=!!o.over&&hits.every(h=>h.ttl);
+ if(canOver&&hits[0].el.dataset.lok===sig){o.held=all;return false}
+ const A=new Map();
+ hits.forEach(h=>{h.el.classList.add('pbadf');if(canOver)h.el.dataset.lok=sig;const an=h.el.closest('.nmfields,.nmrules,.nmaddr,#compose')||h.el;if(!A.has(an))A.set(an,new Set());h.w.forEach(x=>A.get(an).add(x))});
+ A.forEach((ws,an)=>{const pre=an.id==='compose',sib=pre?an.previousElementSibling:an.nextElementSibling;let m=sib&&sib.classList.contains('pbad')?sib:null;
+  if(!m){m=document.createElement('p');m.className='pbad'+(pre?' cbad':'');m.setAttribute('role','alert');an.insertAdjacentElement(pre?'beforebegin':'afterend',m)}
+  m.textContent=`Please keep it clean. Remove ${[...ws].map(maskBad).join(', ')} to ${verb}.`+(canOver?` If it's part of the real name, tap ${o.over} again and a moderator will check it.`:'');
+  hits.filter(h=>an===h.el||an.contains(h.el)).forEach(h=>h.el.addEventListener('input',()=>{h.el.classList.remove('pbadf');delete h.el.dataset.lok;if(!(an.classList.contains('pbadf')||(an!==h.el&&an.querySelector('.pbadf'))))m.remove()},{once:true}))});
+ const f0=hits[0].el;try{f0.focus()}catch(e){}
+ return true}
 async function viewPost(key){
  let x=POSTREG[key];
  if(!x&&st.savedPosts[key])x=st.savedPosts[key];
@@ -7674,7 +7698,7 @@ function openContact(x,who,mode,fromChat){
   box.querySelectorAll('.ctfile').forEach(i=>i.onchange=async()=>{for(const fl of [...i.files].slice(0,5-ph.length))ph.push(await shrinkImage(fl,900));const y=box.querySelector('.sheet').scrollTop;draw();box.querySelector('.sheet').scrollTop=y});
   box.querySelectorAll('[data-ctrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.ctrm,1);draw()});
   box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(mode==='buy')return;f.price=String(Math.max(0,(Number(f.price)||0)+(+b.dataset.st)));draw()});
-  box.querySelector('[data-send]').onclick=e=>{if(e.currentTarget.disabled)return;e.currentTarget.disabled=true;box.hidden=true;const th=startContact(x,who,mode,f.msg,f.price,ph);toast(`Sent to ${first}. Replies show in Messages`);if(/^#messages/.test(location.hash))viewMessages(th.id)};
+  box.querySelector('[data-send]').onclick=e=>{if(e.currentTarget.disabled)return;if(langBlock(box,[['#ctm',f.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;box.hidden=true;const th=startContact(x,who,mode,f.msg,f.price,ph);toast(`Sent to ${first}. Replies show in Messages`);if(/^#messages/.test(location.hash))viewMessages(th.id)};
  };
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  draw();box.hidden=false;(TOUCH?box.querySelector('.x'):(box.querySelector('#ctp:not([readonly])')||box.querySelector('#ctm'))).focus({preventScroll:true});
@@ -7781,7 +7805,8 @@ function openAddCatalog(kind,title,onSent){
   const fi=box.querySelector('#acfile');if(fi)fi.onchange=async()=>{if(fi.files[0]){photo=await shrinkImage(fi.files[0]);keep()}};
   const rm=box.querySelector('[data-rmph]');if(rm)rm.onclick=()=>{photo='';keep()};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
-  box.querySelector('[data-go]').onclick=()=>{const req={id:Date.now(),type:'catalog',kind,status:'pending',by:st.prof.name||'JD',mine:1,ts:Date.now(),fields:{...f},photo};st.reqs.unshift(req);saveRev();box.hidden=true;
+  box.querySelector('[data-go]').onclick=()=>{const lo={verb:'send',over:'Send for review'};if(langBlock(box,[...box.querySelectorAll('input[type=text][data-cf],textarea[data-cf]')].map(i=>[i,null,i.dataset.cf==='title']),lo))return;
+   const req={id:Date.now(),type:'catalog',kind,status:'pending',by:st.prof.name||'JD',mine:1,ts:Date.now(),fields:{...f},photo,lang:lo.held};st.reqs.unshift(req);saveRev();box.hidden=true;
    if(onSent){onSent(req);toast('Sent for review and added as Pending review');updAdmin();return}
    toast('Sent for review. Track it in your Blotter');updAdmin()};
  };
@@ -7852,7 +7877,7 @@ function viewAdmin(){
    <div><p class="plab">Similar markets</p>${sim.length?`<div class="admdup">${sim.map(c=>`<a href="#${LIVE[c.s]||'cat-'+c.s}">${esc(c.n)}<small>${esc(c.grp||'')}</small></a>`).join('')}</div>`:'<p class="small">None found.</p>'}<p class="plab" style="margin-top:14px">First items</p><p class="small">${b.items.length?esc(b.items.map(x=>x.t).join(', ')):'None yet.'}</p><p class="small" style="margin-top:10px"><a href="#c-${esc(b.h)}">Open the market page</a></p></div></div>
    <label class="pf2 wide"><span>Note to the member (optional)</span><textarea data-reply rows="2" placeholder="Like: Welcome aboard. We moved it under Antiques">${esc(r.reply||'')}</textarea></label>
    <div class="admact"><button type="button" class="pgo b" data-acc="${r.id}">Approve market</button><span class="admrej"><select data-reason aria-label="Reason"><option>A market for this already exists</option><option>Too broad or too narrow</option><option>Name breaks our rules</option><option>Not allowed on Cobra Kind</option></select><button type="button" class="pbtn danger" data-rej="${r.id}">Reject</button></span></div></div>`}
-  if(r.type==='catalog')return `<div class="admd"><div class="admcols"><div><p class="plab">Edit before you accept</p><div class="pf2grid">${CAT_FIELDS[r.kind].map(x=>catField(r.kind,r.fields,x)).join('')}<label class="pf2"><span>Starting fair value</span><input type="text" inputmode="numeric" data-cf="fair" value="${esc(r.fields.fair||'')}" placeholder="${r.kind==='games'?'Like 40':r.kind==='funko'?'Like 20':'Like 4000'}"></label></div></div>
+  if(r.type==='catalog')return `<div class="admd">${r.lang?`<p class="pbad admlang">Check the language: ${esc(r.lang.map(maskBad).join(', '))}</p>`:''}<div class="admcols"><div><p class="plab">Edit before you accept</p><div class="pf2grid">${CAT_FIELDS[r.kind].map(x=>catField(r.kind,r.fields,x)).join('')}<label class="pf2"><span>Starting fair value</span><input type="text" inputmode="numeric" data-cf="fair" value="${esc(r.fields.fair||'')}" placeholder="${r.kind==='games'?'Like 40':r.kind==='funko'?'Like 20':'Like 4000'}"></label></div></div>
    <div><p class="plab">Submitted photo</p>${r.photo?`<img class="admimg" src="${r.photo}" alt="Submitted photo">`:'<p class="small">No photo sent.</p>'}<p class="plab" style="margin-top:14px">Possible duplicates</p>${dupes(r)}</div></div>
    <label class="pf2 wide"><span>Note to the member (optional)</span><textarea data-reply rows="2" placeholder="Like: Thanks, we fixed the year">${esc(r.reply||'')}</textarea></label>
    <div class="admact"><button type="button" class="pgo b" data-acc="${r.id}">Accept and add to catalog</button><button type="button" class="pbtn" data-save="${r.id}">Save changes</button><span class="admrej"><select data-reason aria-label="Reason"><option>Already in the catalog</option><option>Not enough information</option><option>Not allowed on Cobra Kind</option><option>Wrong details</option></select><button type="button" class="pbtn danger" data-rej="${r.id}">Reject</button></span></div></div>`;
@@ -8169,7 +8194,7 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
  const box=$('#msgs');if(!keepC)box.scrollTop=box.scrollHeight;
- const send=t=>{if(!t.trim())return;const mineL=th.msgs.filter(m=>m.from==='me');const lastMine=mineL[mineL.length-1];if(lastMine&&(lastMine.text||'').trim().toLowerCase()===t.trim().toLowerCase()){toast('You just sent that');return}if(mineL.filter(m=>nowTs()-m.ts<30000).length>=5){toast('Slow down a little. Give them a moment to reply');return}sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});const ta=$('#cmsg');if(ta){ta.value='';ta.style.height=''}viewMessages(th.id,true)};
+ const send=t=>{if(!t.trim())return;if(langBlock(app,[['#cmsg',t]],{verb:'send',allow:th.about.t+' '+th.with.n}))return;const mineL=th.msgs.filter(m=>m.from==='me');const lastMine=mineL[mineL.length-1];if(lastMine&&(lastMine.text||'').trim().toLowerCase()===t.trim().toLowerCase()){toast('You just sent that');return}if(mineL.filter(m=>nowTs()-m.ts<30000).length>=5){toast('Slow down a little. Give them a moment to reply');return}sendInThread(th,{text:t.trim()});theyReply(th,{text:sampleReply(t,th)});const ta=$('#cmsg');if(ta){ta.value='';ta.style.height=''}viewMessages(th.id,true)};
  $('#compose').onsubmit=e=>{e.preventDefault();send($('#cmsg').value)};
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));
@@ -8234,7 +8259,7 @@ function viewDeal(id){
   if(a==='confirm'){d.step=1;dealLog(d,`Deal confirmed by both of you at ${money(d.price)}.`)}
   if(a==='meet'){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${first} sees it in your chat`)}
   if(a==='pay'){d.step=3;dealLog(d,buyer?`Payment of ${money(d.price)} sent. Held until the item is marked received.`:'Payment received.');toast(buyer?'Paid. Money is held until you mark it received':'Payment received')}
-  if(a==='done'){d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
+  if(a==='done'){if(langBlock(app,[['#dnote']],{allow:(d.item&&d.item.t)||''}))return;d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
   re()});
 }
 function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',d.role==='buyer'?'pay':'confirm payment','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
@@ -8859,7 +8884,7 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-unfol]').forEach(b=>b.onclick=()=>{toggleFollow(b.dataset.unfol);rer()});
  app.querySelectorAll('details[data-pc]').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.pcolClosed.delete(d.dataset.pc):st.pcolClosed.add(d.dataset.pc)}));
  app.querySelectorAll('[data-tipsw]').forEach(i=>i.onchange=()=>{try{i.checked?localStorage.removeItem('ck-notip'):localStorage.setItem('ck-notip','1')}catch(e){}toast(i.checked?'Board tips on':'Board tips off')});
- app.querySelectorAll('[data-pk]').forEach(i=>{const k=i.dataset.pk;i.onchange=()=>{st.prof[k]=i.type==='checkbox'?i.checked:i.value.trim();saveProf();toast('Saved');if(['name','handle','bio'].includes(k))rer();if(k==='name')updMe()}});
+ app.querySelectorAll('[data-pk]').forEach(i=>{const k=i.dataset.pk;i.onchange=()=>{if(['name','handle','bio'].includes(k)&&langBlock(null,[[i]],{verb:'save'}))return;st.prof[k]=i.type==='checkbox'?i.checked:i.value.trim();saveProf();toast('Saved');if(['name','handle','bio'].includes(k))rer();if(k==='name')updMe()}});
  app.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>{const v=b.dataset.iv;st.interests.has(v)?st.interests.delete(v):st.interests.add(v);saveInterests();rer()});
  app.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{st.favTab=b.dataset.ft;rer()});
  app.querySelectorAll('[data-unsave]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}const k=b.dataset.unsave;delete st.savedPosts[k];st.saved.delete(k);saveSaved();saveDeals();toast('Removed');rer()});
@@ -9102,13 +9127,13 @@ addEventListener('ck:routed',()=>{fitHeroArt();requestAnimationFrame(fitHeroArt)
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHeroArt);
 /* in-app confirm and prompt: the browser's own confirm() and prompt() are blocked inside the artifact frame,
    so they always answered "no". ckAsk resolves true/false, or the typed text (null on cancel) when input is given */
-function ckAsk({title,body='',ok='OK',no='Cancel',danger=false,input=null,max=60}){return new Promise(res=>{const box=$('#ckask');const prev=document.activeElement;
+function ckAsk({title,body='',ok='OK',no='Cancel',danger=false,input=null,max=60,clean=false}){return new Promise(res=>{const box=$('#ckask');const prev=document.activeElement;
  box.innerHTML=`<div class="sheet ckaskb" role="alertdialog" aria-modal="true" aria-labelledby="cka-h"${body?' aria-describedby="cka-b"':''}><h2 id="cka-h">${esc(title)}</h2>${body?`<p id="cka-b">${esc(body)}</p>`:''}${input!=null?`<input type="text" class="pin" id="cka-i" maxlength="${max}" value="${esc(input)}" aria-labelledby="cka-h">`:''}<div class="sheetft"><button type="button" class="fclear" data-ckn="1">${esc(no)}</button><button type="button" class="pgo ${danger?'dz':'a'}" data-cky="1">${esc(ok)}</button></div></div>`;
  box.hidden=false;const inp=$('#cka-i');const yes=box.querySelector('[data-cky]');
  const done=v=>{box.hidden=true;box.innerHTML='';document.removeEventListener('keydown',kd,true);if(prev&&prev.focus)try{prev.focus()}catch(e){}res(v)};
- const kd=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();done(input!=null?null:false)}else if(e.key==='Enter'&&(inp?document.activeElement===inp:true)){e.preventDefault();done(inp?inp.value:true)}};
+ const kd=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();done(input!=null?null:false)}else if(e.key==='Enter'&&(inp?document.activeElement===inp:true)){e.preventDefault();yes.click()}};
  document.addEventListener('keydown',kd,true);
- box.querySelector('[data-ckn]').onclick=()=>done(input!=null?null:false);yes.onclick=()=>done(inp?inp.value:true);box.onclick=e=>{if(e.target===box)done(input!=null?null:false)};
+ box.querySelector('[data-ckn]').onclick=()=>done(input!=null?null:false);yes.onclick=()=>{if(inp&&clean&&langBlock(box,[[inp]],{verb:'save'}))return;done(inp?inp.value:true)};box.onclick=e=>{if(e.target===box)done(input!=null?null:false)};
  if(inp){inp.focus();inp.select()}else yes.focus()})}
 /* phones: selects keep 16px text (smaller makes iOS zoom in) but show a smaller label on top. The real select stays in place,
    with its border, arrow and tap area; only its own text is hidden. Market boards and item boards are left alone */
@@ -9233,7 +9258,7 @@ function boardHTML(c,its){const me=st.prof.name||'JD';const mine=(st.collPosts[c
  <div class="cpnew"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc(me.slice(0,2).toUpperCase())}</span><div class="cpin"><label class="sr" for="cptxt">Post to the board</label><textarea id="cptxt" rows="2" maxlength="500" placeholder="${c.mine?'Add a note for visitors, like what is next on your list':'Post a message about this basket'}"></textarea><div class="cpft"><small id="cpcnt">0 of 500</small><button type="button" class="pgo a" id="cpgo" disabled>Post</button></div></div></div>
  <p class="small cpnote">Be kind and keep it about the basket. Never share addresses or meetup details here, use Messages for that.</p></section>`}
 function bindBoard(c,rer){const t=$('#cptxt');if(!t)return;const go=$('#cpgo');t.oninput=()=>{go.disabled=!t.value.trim();$('#cpcnt').textContent=t.value.length+' of 500'};
- go.onclick=()=>{const v=t.value.trim();if(!v)return;(st.collPosts[c.id]=st.collPosts[c.id]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();toast('Posted');rer().then(()=>{const b=$('#cboard');if(b)b.scrollIntoView({block:'end'})})};
+ go.onclick=()=>{const v=t.value.trim();if(!v)return;if(langBlock(app,[[t,v]],{allow:c.name}))return;(st.collPosts[c.id]=st.collPosts[c.id]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();toast('Posted');rer().then(()=>{const b=$('#cboard');if(b)b.scrollIntoView({block:'end'})})};
  app.querySelectorAll('[data-cpo]').forEach(el=>{const f=()=>{const pid=el.dataset.cpo;const D=()=>{const li=app.querySelector(`[data-cpo="${CSS.escape(pid)}"]`);if(!li)return null;const post=li.closest('.cpost');const nm=(post.querySelector('.cph b')||{}).textContent||'',mine=post.classList.contains('mine'),own=!!post.querySelector('.cpown'),oo=collOwner(nm);
    const g=post.querySelector('[data-cpl^="g:"]'),bd=post.querySelector('[data-cpl^="b:"]'),cnt=x=>x?(x.querySelector('b')||{}).textContent:'0';
    return {tone:'n',title:'Post',tag:own?'Owner':mine?'You':'',sub:`On ${esc(c.name)}, ${esc((post.querySelector('.cph time')||{}).textContent||'')}`,quote:li.textContent,
@@ -9454,7 +9479,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.sold,re));
   app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
-  app.querySelector('[data-rename]').onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
+  app.querySelector('[data-rename]').onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60,clean:true});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
   app.querySelector('[data-delcoll]').onclick=async()=>{if(await ckAsk({title:`Delete "${mineC.name}"?`,body:'The basket and its photos go away. The items stay in the catalog.',ok:'Delete basket',danger:true})){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
   app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=async()=>{const k=+b.dataset.rmit;
    if(mineC.items.length===1){const del=await ckAsk({title:'That was the last item',body:`Delete "${mineC.name}" too, or keep the empty basket to fill later?`,ok:'Delete basket',no:'Keep basket',danger:true});
@@ -9580,7 +9605,7 @@ function openBkOffer(c,cc,who){const box=$('#intm');const W=bkWant(c);const firs
   const m=box.querySelector('#bomsg');m.oninput=()=>{f.msg=m.value};
   box.querySelectorAll('.bofile').forEach(i=>i.onchange=async()=>{for(const fl of [...i.files].slice(0,5-f.ph.length))f.ph.push(await shrinkImage(fl,900));keep()});
   box.querySelectorAll('[data-borm]').forEach(b=>b.onclick=()=>{f.ph.splice(+b.dataset.borm,1);keep()});
-  box.querySelector('[data-send]').onclick=e=>{const p=Number(f.price)||0;if(!p)return;e.currentTarget.disabled=true;close();
+  box.querySelector('[data-send]').onclick=e=>{const p=Number(f.price)||0;if(!p)return;if(langBlock(box,[['#bomsg',f.msg]],{verb:'send',allow:c.name+' '+who.n}))return;e.currentTarget.disabled=true;close();
    const th=W?startContact({t:'Want basket: '+c.name,href:'#basket-'+c.id,side:'want',price:ask,label:'Want basket'},who,'sell',f.msg,p,f.ph)
      :startContact({t:'Basket: '+c.name,href:'#basket-'+c.id,side:'sell',price:ask,label:'Basket'},who,'offer',f.msg,p);
    toast(`Sent to ${first}. Replies show in Messages`);NAV.h='messages-'+th.id}};
@@ -9620,7 +9645,7 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
   box.querySelectorAll('[data-asback]').forEach(b=>b.onclick=()=>openCollAddItem(coll,done,1));
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keep();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#asph'),f.photos,ITMAXPH,'asf',()=>{keep();draw()});
-  $('#asgo').onclick=async()=>{keep();const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
+  $('#asgo').onclick=async()=>{keep();if(langBlock(box,[['#asnote',f.note]],{verb:'save',allow:it.title||''}))return;const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
    S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});openBkSession(coll,done)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
 function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(coll),n=S.items.length;
@@ -9704,7 +9729,7 @@ function openNewColl(done,preset,opts){
   g.querySelectorAll('[data-nrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.nrm,1);drawPh()})};drawPh();
  const go=$('#ncgo');drawVis();n.oninput=()=>{go.disabled=!n.value.trim()};go.disabled=!n.value.trim();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
- go.onclick=()=>{const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Want basket created':'Basket created');done&&done(c.id)};
+ go.onclick=()=>{if(langBlock(box,[['#ncn'],['#ncd']],{verb:'save'}))return;const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Want basket created':'Basket created');done&&done(c.id)};
 }
 function openAddColl(it){
  const box=$('#intm');const f={sel:it.coll||(st.colls[0]||{}).id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
@@ -9723,7 +9748,7 @@ function openAddColl(it){
   box.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{keepF();f.side=b.dataset.as;f.vis=f.side==='want'?'private':'show';draw()});
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keepF();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#acph'),f.photos,ITMAXPH,'acf',()=>{keepF();draw()});
-  $('#acgo').onclick=async()=>{keepF();let c;
+  $('#acgo').onclick=async()=>{keepF();if(langBlock(box,[['#acn',f.sel==='new'?f.name:''],['#acnote',f.note]],{verb:'save',allow:it.title||''}))return;let c;
    if(f.sel==='new'){if(!f.name.trim()){const n=$('#acn');n.focus();n.classList.add('bad');return}c={id:'m'+Date.now().toString(36),side:f.side,name:f.name.trim(),desc:'',vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:[]};st.colls.unshift(c)}else c=st.colls.find(x=>x.id===f.sel);
    if(c.items.some(x=>x.ref===it.ref&&!x.sold)&&!(await ckAsk({title:`${c.name} already has this.`,body:'Add another one?',ok:'Add another'})))return;
    c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:bkWant(c)?[]:f.photos.slice(0,ITMAXPH),added:Date.now()});saveColls();box.hidden=true;toast(`Added to ${c.name}`);it.after&&it.after()};

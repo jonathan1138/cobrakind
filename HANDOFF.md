@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796684660-a613
+  - Latest version: 1796686573-7905
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -894,3 +894,17 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - MEMBER TIGHTEN block: `.mhead` padding 8/10, gap 14 (12 phone); `.mhinfo` gap 2; `.mhact .pa` 34px desktop / 36px phone, padding 0 10/8; `.mstats` tiles padding 5px 10px 6px (tile 63→51px).
 - `.mlist>.mrow{margin:0}` — the section-header `.mrow` rule (line ~317) was leaking an 18/12 margin onto member listing rows.
 - Test: tools/member/shots_member.py.
+
+## 1796686573-7905 — Bad-language filter on every member text field
+The Dec 3 filter only covered listing posts and reviews. Now one shared check, `langBlock(box, fields, o)`, guards everything a member types that someone else can read:
+- **Messages:** the chat composer, the first message to a buyer or seller, job contact and basket offers. The note sits just above the composer.
+- **Member markets:** new market name, address, description, item fields, rules and first items; settings (description, rules, adding a moderator); suggesting an item.
+- **Catalog additions:** every text field.
+- **Jobs:** the post headline and note.
+- **Baskets:** new basket name and description, add-to-basket name and note, the stage note, basket board posts, and Rename (`ckAsk` now takes `clean:true`).
+- **Deals:** the rating note.
+- **Profile:** display name, username and About you (not saved while flagged).
+How it behaves: the field gets a red outline (`.pbadf`, beats the focus ring) and a note names the masked words ("Remove s*** to send."), the first field is focused, and typing clears it. One note per group for rule lists and item grids. The old toast is gone: the note already says it, and on phones it covered the composer. Words in the item's own title, and the other person's name, are allowed, as before.
+Real names: on catalog additions and member-market item suggestions, if the only hits are in the title, a second tap sends it ("If it's part of the real name, tap Send for review again"). The words are stored as `lang` and the moderator sees "Check the language: d***" on the admin card or in the item queue. Example: Dick Tracy Pop.
+Also added the `claude:search` meta tag after the title, as the artifact server asks.
+Tests: `tools/lang/test_lang_gate.py` (32 checks, desktop dark and phone light). Still to do in Stage 2: run the same check on the server.
