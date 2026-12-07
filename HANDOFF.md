@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796660085-09b2
+  - Latest version: 1796660921-26a7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -756,3 +756,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Dots are easier to hit: the map's canvas renderer has `tolerance` 16px on touch screens (6px with a mouse), so a tap near a dot counts. Tested 6/6 taps landing ~13px off-centre.
 - Swipe to close on iPhone: the sheet now claims a clearly downward move (>3px, vertical) on the first touchmove, before iOS starts its own scroll. Before, iOS took the gesture, then cancelled our touch, so the sheet snapped back. Taps with up to 6px of finger drift still register.
 - Tests: `tools/maps/test_dot_taps.py`, `tools/maps/test_row_jitter.py`.
+
+## 1796660921-26a7 — map: drag handles for swipe-down; back from a post reopens the map
+- Swipe down still failed on iPhone. Sheets now have handle zones (`SHEET_HANDLES`: `.sheethd`, `.mapsub`, `.mapctl`, `.mapft`, plus the top 30px grab bar) with `touch-action:none` on phones. iOS never scrolls from them, so a downward drag there always moves the sheet, with no scroll check. Elsewhere (the list) the old rule stands: it drags only once the list is at its top.
+- Back to the map: View from the map sets `st.mapBack={h,k,s}`. On `ck:routed`, the first new hash is noted as the post. Coming back to `h` (edge swipe, Back, crumb) reopens `openMap(st.mapCtx,{focus})`, which goes to that post's dot with its details open. Going anywhere else forgets it. Jobs' Show doesn't navigate, so it isn't tracked.
+- Test: `tools/maps/test_map_back_and_handles.py`.
