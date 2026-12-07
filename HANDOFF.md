@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796660921-26a7
+  - Latest version: 1796661831-29bb
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -761,3 +761,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Swipe down still failed on iPhone. Sheets now have handle zones (`SHEET_HANDLES`: `.sheethd`, `.mapsub`, `.mapctl`, `.mapft`, plus the top 30px grab bar) with `touch-action:none` on phones. iOS never scrolls from them, so a downward drag there always moves the sheet, with no scroll check. Elsewhere (the list) the old rule stands: it drags only once the list is at its top.
 - Back to the map: View from the map sets `st.mapBack={h,k,s}`. On `ck:routed`, the first new hash is noted as the post. Coming back to `h` (edge swipe, Back, crumb) reopens `openMap(st.mapCtx,{focus})`, which goes to that post's dot with its details open. Going anywhere else forgets it. Jobs' Show doesn't navigate, so it isn't tracked.
 - Test: `tools/maps/test_map_back_and_handles.py`.
+
+## 1796661831-29bb — back from a post goes straight to the map
+- View saves `st.mapBack.shot = sheetShot(box)`: a still copy of the open sheet (canvases become `<img>` from `toDataURL`, id dropped, inert). `underlay()` lays it over the board's picture when the pull goes back to `mapBack.h` (note: `prevHash()` has no `#`, `mapBack.h` does). So the map is what you see under your finger.
+- It also saves `mapBack.was` = {centre, zoom, open card (`popK`), filters, list scroll}. On landing, `openMap(ctx,{was})` opens synchronously in the `ck:routed` handler (no delay) and restores exactly that view: no fit, no fly, and the card opens without auto-pan. 0 frames of the board alone in testing.
+- Fix: `fitIn` (the region-edge minimum zoom) used an animated `setZoom`; its transition end overwrote any view set right after. It's now `setZoom(z,{animate:false})` before `setMinZoom`.
+- Tests: `tools/maps/test_back_no_flash.py`, `tools/maps/test_back_restores_view.py`.
