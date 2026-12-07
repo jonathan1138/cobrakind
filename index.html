@@ -5378,6 +5378,13 @@ html body :is(.memenu,.ckdrawer) .mtheme[aria-checked=true] .thsw{background:rgb
 html body :is(.memenu,.ckdrawer) .mtheme[aria-checked=true] .thsw i{transform:translateX(14px)}
 /* light mode: every price is bold */
 html[data-theme=light] :is(.px,.clitf b,.bkpc b,.bkprice b,.jobpay,.bkhp,.bkhp b,.mp,.ppprice b,.figs .d,.prints b,.hsd b,.maprow>b,.mpdh>b,.dtsheet h2){font-weight:700!important}
+
+/* ============ DROP-DOWNS: one glass look ============
+   Every drop-down (select pickers .ckpick, board / filter / chip menus .menu, the avatar and Markets menus .memenu,
+   the watchlist menu .favm) is see-through glass: navy at about half strength over a light blur, so what's behind
+   shows through as soft shapes, with a fine light edge and a soft shadow. (Light mode keeps its near-solid version.) */
+html:not([data-theme=light]) body :is(.ckpick,.menu,.memenu,.favm){background:rgba(17,27,46,.5)!important;-webkit-backdrop-filter:blur(10px) saturate(150%)!important;backdrop-filter:blur(10px) saturate(150%)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 18px 44px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html:not([data-theme=light]) body :is(.ckpick,.menu,.memenu,.favm) :is(button,a)[aria-selected=true],html:not([data-theme=light]) body .ckpick .on{background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>

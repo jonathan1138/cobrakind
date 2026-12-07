@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796676138-ec72
+  - Latest version: 1796678238-e62d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -852,3 +852,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 ## 1796676138-ec72 — Light mode switch in both menus; bold prices in light mode
 - The **Light mode** switch (`.mtheme[data-theme-sw]`, role=switch, bold label, on/off track `.thsw`) sits directly under "Profile and settings" in the avatar menu (`.memenu`) and in the ☰ drawer's Account group (bound in `fillDrawer`). The Settings → Profile Appearance card stays.
 - Light mode bolds every price (700): `.px` (L2 / MC tiles), `.clitf b`, `.bkpc b`, `.bkprice b`, `.jobpay`, `.bkhp`, `.mp`, `.ppprice b`, `.figs .d`, `.prints b`, `.hsd b`, `.maprow>b`, `.mpdh>b`. Found by `tools/theme/find_prices.py` (text starting with $). Dark mode weights are unchanged.
+
+## 1796678238-e62d — every drop-down is see-through glass
+- Block `DROP-DOWNS: one glass look` (dark mode only, `html:not([data-theme=light])`). It covers `.ckpick` (phone select pickers), `.menu` (board sort menus, the item page's Condition / Edition chip menus `.chipdd`, filter chips, Browse `.gdrop`), `.memenu` (avatar menu, Markets `#mkm`) and `.favm` (watchlist menu).
+- Recipe: `rgba(17,27,46,.5)` with `blur(10px) saturate(150%)`, a 1px `rgba(255,255,255,.18)` edge, a soft shadow and a faint top highlight; the selected row gets a white 12% fill. Before, `.menu` / `.ckpick` were 72% with a 22px blur, which read as solid over the dark app, and `.memenu` had no fill.
+- Light mode keeps its near-solid surfaces (blur can't see through the flipped page). Test: `tools/style/test_dropdown_glass.py`.
