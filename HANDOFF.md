@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796663042-490a
+  - Latest version: 1796663694-b172
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -793,3 +793,9 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Map buttons pick their context: `data-mapit="band"` → `BAND.mapCtx`, otherwise `st.mapCtx`. `mapBack.o` keeps the map you left, so back from a post reopens the right one.
 - The on-map back-to-me control shows on phones again (the bottom bar's Back to me stays too).
 - Test: `tools/maps/test_band_map.py`.
+
+## 1796663694-b172 — board Map pill level with the headings
+- `placeBandMap()` (after each band render, a frame later, at 300ms, on resize and when fonts are ready) places `.bmapc` from real edges, not the centre line. It sits level with the heading text, centred between the left heading's row end (its title, or its sort button if that's on the same row, as on desktop) and the right heading's title start.
+- The split divider (`.split::after`) now starts below the headings (`--rl` = heading bottom + 2), so the pill never sits on the line.
+- Phones: the halves' headings get 4px outer padding on both sides (was 4 left / 16 right), so there's even room (19px each side at 390). If the gap is under pill width + 24, it switches to `.tight` (icon only, 32px round; 22px each side at 360).
+- Checked games, modern, pinball, funko, jobs at 360 / 390 / 1280: equal gaps, 0px vertical offset from the headings. Test: `tools/maps/test_band_pill_place.py`.
