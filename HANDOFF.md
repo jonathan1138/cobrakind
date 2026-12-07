@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796652832-1ba4
+  - Latest version: 1796653257-54f7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -669,3 +669,14 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
   | Board buttons | 12.5px | 38px |
 
 - Desktop is unchanged, so it stays a step bigger than phones.
+
+### Dec 7: glass drop-downs (1796653257-54f7)
+- Every select now opens our own glass list (`.ckpick`) instead of the browser's white or system one.
+  - `openPick(select)` builds role=listbox buttons from the options (optgroups become small uppercase headers) and positions them below the select, or above when there's no room.
+  - It scrolls to the current choice. Arrow keys, Escape and Tab work.
+  - Picking sets `select.value` and fires `input` and `change`, so every existing handler keeps working.
+- Mouse: a capturing `mousedown` on any select stops the native list and toggles ours. Touch: the select inside `.ssw` (phones) or `.srselw` (search sort) has `pointer-events:none`, and a capturing `click` on the wrapper opens ours. Keyboard focus and Space/Enter on a focused select still use the native control.
+- The list and the existing `.menu` drop-downs (board sort menus and others) share one frosted look:
+  - 17,27,46 at 72% with 22px blur and saturate 160%, a white 16% border, a 14px radius and a deep shadow.
+  - Items are 40–42px tall at 14px; the selected one has a white 10% fill and a marigold check.
+  - The list opens with a short drop-in.
