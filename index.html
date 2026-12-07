@@ -5566,6 +5566,14 @@ function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');i
  sp.style.setProperty('--rl',Math.round(Math.max(ha.getBoundingClientRect().bottom,hb.getBoundingClientRect().bottom)-s.top+2)+'px')}
 addEventListener('resize',()=>{clearTimeout(placeBandMap.t);placeBandMap.t=setTimeout(placeBandMap,80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeBandMap);
+/* the item board's Map pill: centred in the space between "Wants Highest first" and "Offers Lowest first", not on the
+   board's middle (the two headings are different widths), and level with them */
+function placeL2Map(){const h=document.querySelector('#app .book>.bkh'),m=h&&h.querySelector('.smap .mapcta');if(!m)return;const ka=h.querySelector('.ka'),kb=h.querySelector('.kb');if(!ka||!kb)return;
+ m.style.transform='';const ext=el=>{const r=document.createRange();r.selectNodeContents(el);const R=[...r.getClientRects()].filter(x=>x.width>0);return R.length?{l:Math.min(...R.map(x=>x.left)),r:Math.max(...R.map(x=>x.right)),t:Math.min(...R.map(x=>x.top)),b:Math.max(...R.map(x=>x.bottom))}:null};
+ const A=ext(ka),B=ext(kb);if(!A||!B)return;const M=m.getBoundingClientRect();if(B.l-A.r<M.width+8)return;
+ const dx=(A.r+B.l)/2-(M.left+M.right)/2,dy=((A.t+A.b)/2+(B.t+B.b)/2)/2-(M.top+M.bottom)/2;m.style.transform=`translate(${Math.round(dx*2)/2}px,${Math.round(dy*2)/2}px)`}
+addEventListener('resize',()=>{clearTimeout(placeL2Map.t);placeL2Map.t=setTimeout(placeL2Map,80)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeL2Map);
 function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>(t||'').replace(/ near you$/,'');
  const mk=(kind,x)=>{const pk=regPost(kind,x);const w=byOf(x,pk);return {p:x.price,pt:x.open?(x.pt||OT(kind!==K[0])):(x.pt||money(x.price)),who:w.n,d:x.mine?.6:x.d,k:pk,t:x.t,remote:x.d==null||x.where==='Remote',sel:`#band a[href="#post-${pk}"]`}};
  const side=(L,kind)=>[...L].filter(x=>x.d!=null).sort((a,b)=>(a.d||0)-(b.d||0)).slice(0,150).map(x=>mk(kind,x));
@@ -5919,6 +5927,7 @@ ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good St
   const mp=x.self?st.posts.find(p=>p.item===o.id&&p.side===(want?'bid':'sell')&&(x.open?p.open:p.price===Math.round(x.p))):null;
   const e={open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),pt:x.open?OT(!want):money(x.p),d:x.self?0:x.d,age:x.self?0:1+(hash(o.id+s+k)%60),n:1,stars:x.st||3,dl:x.dl?1:0,href:location.hash||'#home',tags:[o.cat],mine:x.self?1:0,vs:0,np:x.open?1:0};
   const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:CL[st.cond]||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||''});NAV.h='post-'+key};
+ placeL2Map();requestAnimationFrame(placeL2Map);setTimeout(placeL2Map,300);
  app.querySelectorAll('[data-lk]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button,a'))return;openLk(el)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLk(el)}}});
  app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare({title:o.title,text:`${o.title}${o.sub?' ('+o.sub+')':''} on Cobra Kind`,url:location.href.replace(/-(market|ratings|reviews)$/,'')}));
  app.querySelectorAll('[data-first]').forEach(b=>b.onclick=()=>{const t=app.querySelector('.dock [data-act="'+b.dataset.first+'"]')||app.querySelector('[data-act="'+b.dataset.first+'"]');if(t)t.click()});

@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796664321-23dd
+  - Latest version: 1796664568-ff1e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -805,3 +805,6 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 
 ## 1796664321-23dd — board Map pill clears the tabs
 - The pill (30–34px) is taller than the headings, so it poked 1–2px into the Games / Consoles tab row. With `.hasmap`, both halves' `h3` get `padding-top:12px` (pill now 10–11px clear of the tabs). On phones `.sortw` gets `margin-top:6px` (12px between pill and sort buttons). `placeBandMap()` still centres it on the headings (0px offset, equal side gaps). Test: `tools/maps/test_band_pill_room.py`.
+
+## 1796664568-ff1e — item board Map pill centred between the headings
+- `placeL2Map()` (after each item-page render, a frame later, at 300ms, on resize and when fonts are ready) shifts the L2 header's `.smap .mapcta` with an inline `translate`. It centres the pill between the right end of "Wants Highest first" and the left start of "Offers Lowest first" (measured with Ranges), and vertically on their middle. The grid still keeps it in the centre column; it's skipped if the gap is too small. Phones: 23px each side at 390, 10 at 360; desktop is equal too. Test: `tools/maps/test_item_pill_centre.py`.
