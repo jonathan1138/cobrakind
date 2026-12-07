@@ -5128,6 +5128,9 @@ html body .clitt{color:inherit;text-decoration:none}
 
 /* the page keeps its children's top margins inside it, so freezing it for a swipe moves nothing */
 html body #app:not([hidden]){display:flow-root}
+
+/* street tiles (real site): toned to sit under our navy and the marigold / cyan dots */
+html body .leaflet-container .cktiles{filter:saturate(.75) brightness(.92)}
 </style>
 </head>
 <body>
@@ -8267,6 +8270,34 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    Posts show as an approximate area, never an address: each sits at a fixed, seeded spot about its distance from you, rounded to a ~0.7 mile grid. ---------- */
 const MAPRAD=[0,5,10,25,50];
 /* map regions we ship data for; your home area picks one (ZIP prefix as a fallback) */
+/* ---------- street maps on the real site ----------
+   Inside the Claude artifact, outside hosts are blocked, so maps draw from our own region files (data/geo). On the real
+   domain, set a provider and the same map sheet draws that provider's street tiles underneath instead, for the whole
+   country, and a ZIP lands on its own spot. Everything on top stays ours: the list, filters, radius ring, rough-area
+   dots and colours. Set it in a small script before this one, for example
+     window.CK_MAP={provider:'maptiler',key:'YOUR_KEY'}   (in its own script tag)
+   provider: 'maptiler' | 'mapbox' | 'stadia' | 'custom' ({tiles:'https://.../{z}/{x}/{y}.png', attribution:'...'}).
+   Optional: style (the provider's map id), maxZoom (default 14; kept low so a rough area never reads as a street address).
+   If the tiles can't load (as in the artifact), it quietly falls back to the region files. */
+const MAPPROV={
+ maptiler:{tiles:c=>`https://api.maptiler.com/maps/${c.style||'dataviz-dark'}/256/{z}/{x}/{y}{r}.png?key=${c.key}`,attr:'© MapTiler © OpenStreetMap contributors',
+  geo:c=>q=>`https://api.maptiler.com/geocoding/${encodeURIComponent(q)}.json?country=us&limit=1&key=${c.key}`,
+  pick:j=>{const f=j&&j.features&&j.features[0];return f?{c:f.center||f.geometry.coordinates,n:f.text||f.place_name}:null}},
+ mapbox:{tiles:c=>`https://api.mapbox.com/styles/v1/${c.style||'mapbox/dark-v11'}/tiles/512/{z}/{x}/{y}@2x?access_token=${c.key}`,size:512,attr:'© Mapbox © OpenStreetMap contributors',
+  geo:c=>q=>`https://api.mapbox.com/search/geocode/v6/forward?q=${encodeURIComponent(q)}&country=us&limit=1&access_token=${c.key}`,
+  pick:j=>{const f=j&&j.features&&j.features[0];return f?{c:f.geometry.coordinates,n:(f.properties&&(f.properties.place_formatted||f.properties.name))||''}:null}},
+ stadia:{tiles:c=>`https://tiles.stadiamaps.com/tiles/${c.style||'alidade_smooth_dark'}/{z}/{x}/{y}{r}.png${c.key?'?api_key='+c.key:''}`,attr:'© Stadia Maps © OpenMapTiles © OpenStreetMap contributors'},
+ custom:{tiles:c=>c.tiles,attr:'',size:0}};
+const mapCfg=()=>{const c=window.CK_MAP;return c&&MAPPROV[c.provider]&&(c.key||c.provider==='stadia'||c.provider==='custom'&&c.tiles)?c:null};
+/* one probe tile per session decides it: loads, street tiles; blocked or missing, our regions */
+function mapLive(){if(mapLive.p)return mapLive.p;const c=mapCfg();if(!c)return mapLive.p=Promise.resolve(null);
+ const P=MAPPROV[c.provider],u=P.tiles(c).replace('{z}','4').replace('{x}','4').replace('{y}','6').replace('{r}','').replace('{s}','a');
+ return mapLive.p=new Promise(ok=>{const im=new Image(),t=setTimeout(()=>ok(null),3500);im.onload=()=>{clearTimeout(t);ok(c)};im.onerror=()=>{clearTimeout(t);ok(null)};im.src=u})}
+/* your ZIP to a point, through the provider (only the ZIP is sent), kept on this device. No provider: the region's city */
+async function zipPoint(c){const z=(st.prof.zip||'').trim(),P=MAPPROV[c.provider];if(!/^\d{5}$/.test(z)||!P.geo)return null;
+ const k='ck.zipll.'+c.provider+'.'+z;try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v)return v}catch(e){}
+ try{const r=await fetch(P.geo(c)(z));if(!r.ok)return null;const v=P.pick(await r.json());if(v&&v.c&&isFinite(v.c[0])){v.n=v.n||z;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return v}}catch(e){}return null}
+const inBox=(D,lon,lat)=>D&&lon>=D.bbox[0]&&lon<=D.bbox[2]&&lat>=D.bbox[1]&&lat<=D.bbox[3];
 const GEOREG={mke:{f:'data/geo/mke.json',st:'WI',zip:/^53/,def:'Milwaukee'},dfw:{f:'data/geo/dfw.json',st:'TX',zip:/^7[56]/,def:'Dallas'}};
 function homeReg(){const m=(st.prof.home||'').match(/,\s*(WI|TX)$/);if(m)return m[1]==='WI'?'mke':'dfw';const z=st.prof.zip||'';for(const k in GEOREG)if(GEOREG[k].zip.test(z))return k;return 'mke'}
 const homeName=()=>(st.prof.home||'').replace(/,\s*(WI|TX)$/,'')||GEOREG[homeReg()].def;
@@ -8283,7 +8314,12 @@ function mapPlace(home,d,seed,D){const R=rng('map'+seed),a0=R()*Math.PI*2,dd=Mat
  for(let i=0;i<24;i++){const a=a0+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/12;let lat=home[1]+Math.sin(a)*dd/69,lon=home[0]+Math.cos(a)*dd/(69*k);
   lat=Math.round(lat/.01)*.01+j1*.004;lon=Math.round(lon/.01)*.01+j2*.004;if(!D||onLand(D,lon,lat)||i===23)return [lat,lon]}}
 function nearCity(D,ll){let b=null,bd=1e9;D.cities.forEach(c=>{const dy=(c.c[1]-ll[0])*69,dx=(c.c[0]-ll[1])*69*Math.cos(ll[0]*Math.PI/180),dd=dx*dx+dy*dy;if(dd<bd){bd=dd;b=c}});return b?b.n:''}
-async function drawBase(L,el,D,opts){const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,preferCanvas:true,zoomSnap:.25,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
+async function drawBase(L,el,D,opts){
+ /* real site: the provider's street tiles, whole country, no region edge; everything drawn on top is unchanged */
+ if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:4,maxZoom:c.maxZoom||14,preferCanvas:true,zoomSnap:.25});
+  const sz=c.provider==='custom'?(c.size||256):(P.size||256);L.tileLayer(P.tiles(c),{tileSize:sz,zoomOffset:sz===512?-1:0,maxZoom:c.maxZoom||14,attribution:c.attribution||P.attr,className:'cktiles'}).addTo(m);
+  if(!opts.mini)m.attributionControl.setPrefix('');return m}
+ const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,preferCanvas:true,zoomSnap:.25,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
  if(!opts.mini)m.attributionControl.setPrefix('').addAttribution('Map data: Natural Earth, US Census');
  const ll=r=>r.map(p=>[p[1],p[0]]);
  D.urban.forEach(u=>L.polygon(u.p.map(P=>P.map(ll)),{stroke:false,fillColor:'#1d2840',fillOpacity:.75,interactive:false}).addTo(m));
@@ -8300,18 +8336,21 @@ async function drawBase(L,el,D,opts){const m=L.map(el,{zoomControl:!opts.mini,at
 async function openMap(o){const box=$('#intm');const f={side:'all',mi:0};
  box.innerHTML=`<div class="sheet mapsheet" role="dialog" aria-modal="true" aria-labelledby="mp-h"><div class="sheethd"><h2 id="mp-h">${esc(o.title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><p class="small mapsub">${esc(o.sub||'')}</p><div class="mapwrap"><div class="maplist" id="mplist"><p class="small" style="padding:14px">Loading the map</p></div><div class="mapbox" id="mpbox"></div></div><p class="small mapnote">Areas are approximate: each post shows within about a mile of where it is, never an address. Map data: Natural Earth and US Census. People and posts are sample data.</p></div>`;
  box.hidden=false;const close=()=>{box.hidden=true;if(map)map.remove()};box.querySelector('[data-close]').onclick=close;box.onclick=e=>{if(e.target===box)close()};
- let map=null,L,D;try{[L,D]=await Promise.all([loadLeaflet(),loadGeo()])}catch(e){$('#mplist').innerHTML='<p class="small" style="padding:14px">The map did not load. Check your connection and try again.</p>';return}
+ let map=null,L,D,live;try{[L,D,live]=await Promise.all([loadLeaflet(),loadGeo(),mapLive()])}catch(e){$('#mplist').innerHTML='<p class="small" style="padding:14px">The map did not load. Check your connection and try again.</p>';return}
  if(box.hidden)return;
- const home=homeCity(D),hc=home.c,R0=+st.prof.radius||25;
- const P=[...o.wants.map(x=>({...x,s:'a'})),...o.offers.map(x=>({...x,s:'b'}))].filter(x=>!x.remote).map(x=>{const ll=mapPlace(hc,x.d,o.seed+'|'+x.s+'|'+(x.k||x.who+x.p),D);return {...x,ll,near:nearCity(D,ll)}});
+ /* street tiles: home is your ZIP's own point when the provider can find it; the region file still keeps spots off lakes
+    and names the nearest town, but only where home sits inside it */
+ const zp=live?await zipPoint(live):null;if(box.hidden)return;
+ const home=zp||homeCity(D),hc=home.c,R0=+st.prof.radius||25,GD=!live||inBox(D,hc[0],hc[1])?D:null;
+ const P=[...o.wants.map(x=>({...x,s:'a'})),...o.offers.map(x=>({...x,s:'b'}))].filter(x=>!x.remote).map(x=>{const ll=mapPlace(hc,x.d,o.seed+'|'+x.s+'|'+(x.k||x.who+x.p),GD);return {...x,ll,near:GD?nearCity(GD,ll):''}});
  const remote=[...o.wants,...o.offers].filter(x=>x.remote).length;
- map=await drawBase(L,$('#mpbox'),D,{});
+ map=await drawBase(L,$('#mpbox'),D,{live});if(live){const nt=box.querySelector('.mapnote');if(nt)nt.textContent='Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.'}
  L.circle([hc[1],hc[0]],{radius:R0*1609,color:'#ffffff',opacity:.35,weight:1,dashArray:'5 6',fill:false,interactive:false}).addTo(map);
  map.createPane('you').style.zIndex=640;
  L.circleMarker([hc[1],hc[0]],{pane:'you',radius:6,color:'#0E1524',weight:2,fillColor:'#ffffff',fillOpacity:1}).bindTooltip(`You, ${esc(home.n)} area`,{direction:'top',className:'mapyou'}).addTo(map);
  const lay=L.layerGroup().addTo(map);let marks=[];
  const vis=()=>P.filter(x=>(f.side==='all'||x.s===f.side)&&(!f.mi||(x.d||0)<=f.mi)).sort((a,b)=>(a.d||0)-(b.d||0));
- const card=x=>`<b class="${x.s}">${esc(x.pt||money(x.p))}</b><span>${esc(x.t||'')}</span><small>${esc(x.who)} · about ${x.d||1} mi, near ${esc(x.near)}</small>`;
+ const card=x=>`<b class="${x.s}">${esc(x.pt||money(x.p))}</b><span>${esc(x.t||'')}</span><small>${esc(x.who)} · about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</small>`;
  const draw=()=>{lay.clearLayers();marks=[];const V=vis();
   V.forEach((x,i)=>{const col=x.s==='a'?'#F5B82E':'#67E8F9';L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
    const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(`<div class="mappop">${card(x)}</div>`,{closeButton:false,offset:[0,-4]}).addTo(lay);mk.on('click',()=>hl(i));marks.push(mk)});

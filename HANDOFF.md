@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796656600-8acf
+  - Latest version: 1796656995-58df
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -716,3 +716,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - Baskets' first heading margin collapsed through `.w` out of #app (app top 71 vs header 65). Freezing made #app position:fixed (a new block formatting context), so the margin moved inside and the page dropped 6px as the pull began.
 - `#app` is now `display:flow-root` always (margin stays inside, content position unchanged), and `freeze()` measures #app's first child before/after and scrolls by any difference as a backstop.
 - Checked: no shift at rest vs during pull at scroll 0/40/300; underlay picture and landed page match to the pixel (baskets↔basket-s2, item↔baskets).
+
+## 1796656995-58df — maps: street tiles ready for the real site
+- **Turn it on at deploy:** add `window.CK_MAP={provider:'maptiler',key:'…'}` in its own script tag before the app script. Providers in `MAPPROV`: `maptiler` (default style `dataviz-dark`, raster 256 `{r}` retina), `mapbox` (default `mapbox/dark-v11`, Static Tiles 512 + zoomOffset -1), `stadia` (`alidade_smooth_dark`, key optional with domain auth), `custom` ({tiles, attribution, size}). Optional `style`, `maxZoom` (default 14, kept low for privacy).
+- `mapLive()` probes one tile per session; if it loads, `drawBase(...,{live})` draws provider tiles (whole country, minZoom 4, no region clamp, provider attribution). If blocked or missing (as inside the artifact), the region files draw as before. No config = no change.
+- `zipPoint(cfg)` geocodes the profile ZIP via the provider (maptiler and mapbox; only the 5-digit ZIP is sent), cached in localStorage `ck.zipll.<provider>.<zip>`. Falls back to the region's home city.
+- The region file still keeps posts off lakes and names the nearest town, only when home is inside its box; elsewhere rows read "about N mi" with no "near".
+- UI on top is unchanged (sheet, list, filters, ring, rough-area dots, colours); `.cktiles` gets a light saturate/brightness filter.
+- Test: `tools/maps/test_live_tiles.py` (none / blocked / live with faked MapTiler tiles + geocoder via playwright routes).
+- Before launch: confirm each provider's URL format and attribution against their current docs, and restrict the key to the domain. Google Maps isn't wired: its tiles need Google's own map component or Map Tiles API sessions, so it would be a bigger swap.
