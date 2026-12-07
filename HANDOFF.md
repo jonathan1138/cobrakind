@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796654865-0aa3
+  - Latest version: 1796655728-a6e2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -703,3 +703,8 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Not touched:** the market component (#band), the item board (.book / L2), the Markets hub (.hubhd, .cats, .gpanel, sechd there), hero display titles, listing price displays, and art text inside drawings.
 - **For new UI:** use the tokens instead of pixel sizes. To shrink or grow everything, change the two `:root` lines.
 - After the pass, phone text outside art sits almost entirely on 11/12/13/14/15/18/26 (scanned across 30 routes).
+
+## 1796655728-a6e2 — tap-for-details sheets
+- `openDetail(d)` generalises the review reader: tone (lk/dk/a/b/n), title + tag, sub, media, quote, fact rows, who line, note, actions (`run()` returning 'stay' / 'later' keeps it open and redraws).
+- Wired to: recent deals rows (`data-pr`/`data-prm`, sample buyer/seller/distance), collectors who own this (`.cowc[data-own]`: message, basket, profile, follow), profile reviews (`.rvw` on #me-reputation), member reviews (`.rvw2[data-mrv]`), basket board posts (`.cpopen[data-cpo]`, votes + reply act on the row), basket item cards (`[data-itd]` on art, title and note: condition, fair value, piece price, ask / sold / market).
+- Board posts clamp at 4 lines, item notes at 2; full text lives in the sheet.

@@ -5097,6 +5097,34 @@ html body #app .tiles b{font-size:var(--t-xl)!important}
 html body #app .clcard .bkprice>span>b{font-size:var(--t-2xl)!important}
 /* section labels inside listing and basket pages stay one step under their body text */
 html body #app .ppw .ppc h3{font-size:var(--t-sm)!important}
+
+/* detail sheets (the review reader, made general) */
+html body .dtsheet{--tn:var(--smoke)}
+html body .dtsheet.t-lk{--tn:var(--like)}html body .dtsheet.t-dk{--tn:var(--dislike)}html body .dtsheet.t-a{--tn:var(--cobra)}html body .dtsheet.t-b{--tn:var(--kind)}html body .dtsheet.t-n{--tn:rgba(255,255,255,.55)}
+html body .dtsheet .rtag.dtt{color:var(--tn);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tn) 55%,transparent);font-size:12px;vertical-align:middle;margin-left:6px;padding:3px 8px;border-radius:10px;background:transparent!important;font-weight:600}
+html body .dtsheet .rvq{border-left-color:var(--tn);background:color-mix(in srgb,var(--tn) 10%,transparent);font-size:15px}
+html body .dtsheet .dtfacts{margin:0 0 14px!important}
+html body .dtsheet .dtfacts dd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html body .dtsheet .dtfacts .stars{font-size:11px}
+html body .dtsheet .dtnote{margin:10px 0 0;color:var(--smoke)}
+html body .dtsheet .sheetft{flex-wrap:wrap;gap:8px}
+html body .dtsheet .sheetft .pbtn{min-height:38px}
+html body .dtsheet .sheetft .dtpri{color:#0B0A08!important;background:var(--tn)!important;border-color:transparent!important;box-shadow:none!important}
+html body .dtsheet.t-n .sheetft .dtpri{background:var(--bone)!important}
+html body .dtsheet .sheetft .pbtn .bkrv{box-shadow:none;padding:0;min-height:0;background:transparent}
+html body .dtsheet .sheetft .pbtn:has(.bkrv.lk.on){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--like) 60%,transparent)}
+html body .dtsheet .sheetft .pbtn:has(.bkrv.dk.on){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dislike) 60%,transparent)}
+html body .dtsheet .dtph{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}
+html body .dtsheet .dtph img{flex:none;height:120px;border-radius:10px;object-fit:cover}
+html body .dtsheet .dtart{display:flex;justify-content:center;align-items:center;height:140px;margin:0 0 12px;border-radius:12px;background:radial-gradient(120% 110% at 50% 0%,#18304A,#0E1B2B 75%)}
+html body .dtsheet .dtart>*{max-height:120px;width:auto;max-width:70%}
+html body .dtsheet .dtart svg{height:120px;width:auto}
+/* tappable things that open one */
+html body .prints>[role=button],html body .rvw2,html body .cpopen,html body .clnote{cursor:pointer}
+html body .prints>[role=button]:hover{background:rgba(255,255,255,.04)}
+html body .cpopen{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+html body .clnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:var(--t-sm)!important;color:var(--mist)}
+html body .clitt{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -5587,6 +5615,23 @@ async function viewPlatform(key){
 /* ---------- shared item page (games and pinball) ---------- */
 /* L2HB: the want / sell buttons sit in the order book header instead of under the board and in the phone dock. Set false to go back. */
 const L2HB=false;
+/* the detail sheet: the review reader, made general. A coloured tag, a title and line under it, an optional quote,
+   optional facts, who it is from, and actions. tone: lk (green), dk (pink), a (marigold), b (cyan) or '' (neutral) */
+function openDetail(d){const box=$('#intm');
+ const draw=()=>{const D=typeof d==='function'?d():d;
+  box.innerHTML=`<div class="sheet post rvsheet dtsheet t-${D.tone||'n'}" role="dialog" aria-modal="true" aria-labelledby="dt-h"><div class="sheethd"><h2 id="dt-h">${esc(D.title)}${D.tag?` <span class="rtag dtt">${esc(D.tag)}</span>`:''}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  ${D.sub?`<p class="rvitem small">${D.sub}</p>`:''}
+  ${D.media||''}
+  ${D.quote?`<blockquote class="rvq">${esc(D.quote)}</blockquote>`:''}
+  ${D.rows&&D.rows.length?`<dl class="ppfacts dtfacts">${D.rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
+  ${D.who?`<div class="rvby">${D.who.avh}<div><b>${esc(D.who.name)}</b><small>${D.who.meta||''}</small></div></div>`:''}
+  ${D.note?`<p class="small dtnote">${D.note}</p>`:''}
+  <div class="sheetft">${(D.actions||[]).map((a,i)=>a.href?`<a class="pbtn${a.primary?' dtpri':''}" href="${a.href}" data-dta="${i}">${esc(a.label)}</a>`:`<button type="button" class="pbtn${a.primary?' dtpri':''}${a.on?' on':''}" data-dta="${i}"${a.pressed!=null?` aria-pressed="${a.pressed}"`:''}>${a.html||esc(a.label)}</button>`).join('')}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Close</button></div></div>`;
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  box.querySelectorAll('[data-dta]').forEach(b=>{const a=(D.actions||[])[+b.dataset.dta];b.onclick=e=>{if(a.href){box.hidden=true;return}e.preventDefault();const r=a.run&&a.run();if(r==='stay')draw();else if(r==='later')setTimeout(()=>{if(!box.hidden)draw()},180);else box.hidden=true}})};
+ box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;const x=box.querySelector('.x');if(x)x.focus({preventScroll:true})}
+const dtAv=(n,ac,ini)=>`<span class="av" style="--ac:${ac}" aria-hidden="true">${esc(ini)}</span>`;
+const dtStars=k=>`<span class="stars" role="img" aria-label="${k} of 5">${'★'.repeat(k)}<i>${'★'.repeat(5-k)}</i></span>`;
 /* read a review in full: who wrote it, which side, the whole text, and Agree */
 function openReview(r){const box=$('#intm');const ag=()=>st.agreed.has(r.agKey);
  const draw=()=>{const on=ag();box.innerHTML=`<div class="sheet post rvsheet ${r.like?'islike':'isdis'}" role="dialog" aria-modal="true" aria-labelledby="rv-h"><div class="sheethd"><h2 id="rv-h">Review <span class="rtag ${r.like?'lk':'dk'}">${r.like?'Good Stuff':esc(r.neg)}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -5658,10 +5703,10 @@ const la=[],lb=[];
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}
- ${rt?'':`<details class="sec rdeals"><summary><h2>Recent deals nearby</h2><span class="small">${M.prints.length+doneDealsFor(location.hash).length} in the last month, ${money(Math.min(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))} to ${money(Math.max(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))}</span></summary><div class="prints">${doneDealsFor(location.hash).map(d=>`<div class="mine"><b>${money(d.price)}</b><p>Your deal with ${esc(d.with.n)}, ${tAgo(d.ts)}</p></div>`).join('')}${M.prints.map(x=>`<div><b>${money(x.p)}</b><p>${esc(o.condLabel)}, ${x.w}, ${x.d} mi</p></div>`).join('')}</div></details>`}
+ ${rt?'':`<details class="sec rdeals"><summary><h2>Recent deals nearby</h2><span class="small">${M.prints.length+doneDealsFor(location.hash).length} in the last month, ${money(Math.min(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))} to ${money(Math.max(...M.prints.map(x=>x.p),...doneDealsFor(location.hash).map(d=>d.price)))}</span></summary><div class="prints">${doneDealsFor(location.hash).map((d,k)=>`<div class="mine" role="button" tabindex="0" data-prm="${k}" aria-label="Your deal at ${money(d.price)}, details"><b>${money(d.price)}</b><p>Your deal with ${esc(d.with.n)}, ${tAgo(d.ts)}</p></div>`).join('')}${M.prints.map((x,k)=>`<div role="button" tabindex="0" data-pr="${k}" aria-label="Deal at ${money(x.p)}, details"><b>${money(x.p)}</b><p>${esc(o.condLabel)}, ${x.w}, ${x.d} mi</p></div>`).join('')}</div></details>`}
  ${rt||!hrefRef(location.hash)?'':`<div id="bkhold" data-ref="${hrefRef(location.hash)}">${bkHoldHTML((st.bkHold||{})[hrefRef(location.hash)])}</div>`}
  ${(()=>{const ref=hrefRef(location.hash);const O=itemOwners(ref);const mineIn=st.colls.filter(c=>!bkWant(c)&&c.items.some(x=>x.ref===ref));if(!O.length&&!mineIn.length)return '';
-  return `<details class="sec rdeals cown" open><summary><h2>Collectors who own this</h2><span class="small">${O.length+(mineIn.length?1:0)} on Cobra Kind</span></summary><div class="cownl">${mineIn.length?`<a class="cowc me" href="#basket-${mineIn[0].id}"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>You</b><small>In ${esc(mineIn[0].name)}</small></span></a>`:''}${O.map(x=>{const oo=collOwner(x.n),f=st.follows.includes(x.n);return `<a class="cowc" href="${x.coll?'#basket-'+x.coll.id:'#u-'+uslug(x.n)}"><span class="av" style="--ac:${oo.ac}" aria-hidden="true">${esc(oo.ini)}</span><span><b>${esc(x.n)}${f?' <i class="cowf">Following</i>':''}</b><small>${x.coll?'In '+esc(x.coll.name):'Owns one'}</small></span></a>`}).join('')}</div><p class="small cownote">Owners may be open to offers even when nothing is listed. Message them from their profile.</p></details>`})()}
+  return `<details class="sec rdeals cown" open><summary><h2>Collectors who own this</h2><span class="small">${O.length+(mineIn.length?1:0)} on Cobra Kind</span></summary><div class="cownl">${mineIn.length?`<a class="cowc me" href="#basket-${mineIn[0].id}"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>You</b><small>In ${esc(mineIn[0].name)}</small></span></a>`:''}${O.map(x=>{const oo=collOwner(x.n),f=st.follows.includes(x.n);return `<a class="cowc" data-own="${esc(x.n)}" href="${x.coll?'#basket-'+x.coll.id:'#u-'+uslug(x.n)}"><span class="av" style="--ac:${oo.ac}" aria-hidden="true">${esc(oo.ini)}</span><span><b>${esc(x.n)}${f?' <i class="cowf">Following</i>':''}</b><small>${x.coll?'In '+esc(x.coll.name):'Owns one'}</small></span></a>`}).join('')}</div><p class="small cownote">Owners may be open to offers even when nothing is listed. Message them from their profile.</p></details>`})()}
  ${o.after||''}
  <p class="note">${o.note}</p></div>
 ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}`;
@@ -5669,6 +5714,25 @@ ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good St
  {const r=hrefRef(location.hash);if(r&&!rt)fillBkHold(r)}
  gDrop(o);
  app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.mode;keep()});
+ {const tap=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
+  app.querySelectorAll('[data-pr]').forEach(el=>tap(el,()=>{const x=M.prints[+el.dataset.pr];if(!x)return;const R=rng('print'+id+el.dataset.pr+x.p),pp=()=>PEOPLE[Math.floor(R()*PEOPLE.length)];let b=pp(),sl=pp();if(sl===b)sl=PEOPLE[(PEOPLE.indexOf(b)+3)%PEOPLE.length];
+   const fv=M.fair||0,df=fv?Math.round((x.p-fv)/fv*100):0,ob=collOwner(b),os=collOwner(sl),sb=memberStats(b).st,ss=memberStats(sl).st;
+   openDetail({tone:'n',title:money(x.p),tag:'Sold',sub:`${esc(o.title)}, ${esc(o.condLabel)}`,
+    rows:[['Condition',esc(o.condLabel)],['When',esc(x.w)],['Distance',x.d+' miles away'],['Against fair value',fv?(df===0?'Right at '+money(fv):`${Math.abs(df)}% ${df<0?'under':'over'} ${money(fv)}`):'Not enough deals yet'],['Buyer',`${esc(b)} ${dtStars(sb)}`],['Seller',`${esc(sl)} ${dtStars(ss)}`]],
+    note:'Sample deal. Real deals show the condition and price both people agreed to.',
+    actions:[{label:'I want one at this price',primary:true,run:()=>{const a=app.querySelector('[data-act="a"]');if(a)a.click()}}]})}));
+  app.querySelectorAll('[data-prm]').forEach(el=>tap(el,()=>{const d=doneDealsFor(location.hash)[+el.dataset.prm];if(!d)return;const w=d.with||{};
+   openDetail({tone:'b',title:money(d.price),tag:'Your deal',sub:esc(o.title),rows:[['With',esc(w.n||'')],['When',tAgo(d.ts)],['Against fair value',M.fair?`${Math.round((d.price-M.fair)/M.fair*100)}% vs ${money(M.fair)}`:'']].filter(r=>r[1]),
+    who:w.n?{avh:dtAv(w.n,w.ac||collOwner(w.n).ac,w.ini||collOwner(w.n).ini),name:w.n,meta:'Your deal'}:null,actions:[{label:'Open messages',href:'#messages'}]})}));
+  /* collectors who own this: a quick look before leaving the page */
+  app.querySelectorAll('.cowc:not(.me)').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const n=a.dataset.own;if(!n)return;const O=itemOwners(hrefRef(location.hash)).find(x=>x.n===n)||{n};const oo=collOwner(n),S=memberStats(n),f=st.follows.includes(n),first=n.split(' ')[0];
+   openDetail(()=>({tone:'a',title:n,tag:st.follows.includes(n)?'Following':'Owner',sub:esc(o.title),
+    rows:[['Has it',O.coll?'In the basket '+esc(O.coll.name):'Owns one, not listed'],['Rating',`${dtStars(S.st)} ${S.rate}`],['Deals',`${S.deals} completed`],['Usually replies',S.reply||'within a day']],
+    who:{avh:dtAv(n,oo.ac,oo.ini),name:n,meta:`${S.deals} deals`},
+    note:'Owners may be open to offers even when nothing is listed.',
+    actions:[{label:`Message ${first}`,primary:true,run:()=>{const th=startContact({t:o.title,href:location.hash.replace(/-(reviews|ratings|market)$/,''),side:'want',label:'Asking an owner'},{n,ini:oo.ini,ac:oo.ac,st:S.st},'msg',`Hi ${first}, I saw you own ${o.title}. Would you consider selling it?`);NAV.h='messages-'+th.id}},
+     ...(O.coll?[{label:'Open the basket',href:'#basket-'+O.coll.id}]:[]),{label:'View profile',href:'#u-'+uslug(n)},
+     {label:st.follows.includes(n)?'Following':'Follow',on:st.follows.includes(n),pressed:st.follows.includes(n),run:()=>{const i=st.follows.indexOf(n);i<0?st.follows.push(n):st.follows.splice(i,1);try{saveFollows()}catch(_){}return 'stay'}}]}))})})}
  app.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{const k=id+b.dataset.ag;st.agreed.has(k)?st.agreed.delete(k):st.agreed.add(k);keep()});
  if(rt)app.querySelectorAll('[data-rv]').forEach(el=>{const open=e=>{if(e.target.closest('[data-ag],a'))return;const s=el.dataset.rv[0],k=+el.dataset.rv.slice(1),like=s==='l',x=(like?L:Rt)[k];if(!x)return;
   openReview({like,text:revText(x,like),avh:av(x),who:x.self?'You':x.n,meta:x.self?'just now':`${stars(x)} ${esc(x.w||'')}`,item:o.title,neg:negWord(o.cat),p:x.p||0,self:!!x.self,agKey:id+s+k,agSel:`[data-ag="${s}${k}"]`})};
@@ -8354,7 +8418,9 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-unsave]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}const k=b.dataset.unsave;delete st.savedPosts[k];st.saved.delete(k);saveSaved();saveDeals();toast('Removed');rer()});
  app.querySelectorAll('[data-editpost]').forEach(b=>b.onclick=()=>editPost(b.dataset.editpost));
  app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Cancel post';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}endPost(b.dataset.cancel,'Canceled');toast('Canceled. It is in Archived');rer()});
- app.querySelectorAll('.rvw').forEach(li=>{const t=()=>li.classList.toggle('open');li.onclick=t;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+ app.querySelectorAll('.rvw').forEach(li=>{const t=()=>{const nm=(li.querySelector('.mpt b')||{}).textContent||'',full=(li.querySelector('.rfull')||{}).textContent||'',m=full.match(/^(.*?), (.*?)\. “([\s\S]*)” (.*)$/),oo=collOwner(nm),k=(li.querySelector('.stars')||{}).getAttribute?.('aria-label')||'';const n=+((k.match(/\d/)||[])[0])||0;
+  openDetail({tone:n>=4?'lk':n<=2?'dk':'n',title:'Review',tag:n?n+' of 5':'',sub:m?esc(m[2]):'',quote:m?m[3]:full,rows:m?[['Deal',esc(m[1])],['Date',esc(m[4])]]:[],who:{avh:dtAv(nm,oo.ac,oo.ini),name:nm,meta:n?dtStars(n):''},
+   actions:li.closest('#revs,[data-sec="revs"]')||/^Bought from you|^Sold to you/.test(full)?[{label:'View profile',href:'#u-'+uslug(nm)}]:[{label:'View profile',href:'#u-'+uslug(nm)}]})};li.onclick=t;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  app.querySelectorAll('[data-editrate]').forEach(b=>b.onclick=()=>editRate(b.dataset.editrate));
  app.querySelectorAll('[data-unrate]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}st.rates=st.rates.filter(x=>String(x.id)!==b.dataset.unrate);savePosts();toast('Removed');rer()});
  app.querySelectorAll('[data-favgrp]').forEach(b=>b.onclick=()=>{const L=b.dataset.favgrp.split(',');const all=L.every(c=>st.interests.has(c));L.forEach(c=>all?st.interests.delete(c):st.interests.add(c));saveInterests();rer()});
@@ -8667,13 +8733,20 @@ function samplePosts(c,its){if(c.mine)return [];const R=rng('cp'+c.id);const t=k
 const cpTime=t=>{const d=new Date(t);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
 function boardHTML(c,its){const me=st.prof.name||'JD';const mine=(st.collPosts[c.id]||[]).map(p=>({...p,who:me,me:1,owner:c.mine?1:0}));
  const L=[...samplePosts(c,its),...mine].sort((a,b)=>a.ts-b.ts);
- const row=p=>{const o=collOwner(p.who);const k=c.id+':'+p.id;const lk=st.cpLikes.has(k),dk=(st.cpDis||new Set()).has(k);const nb=(p.me||p.owner?0:hash(k)%3===0?1:0)+(dk?1:0);return `<li class="cpost${p.me?' mine':''}"><span class="av" style="--ac:${p.me?'#9C7A2E':o.ac}" aria-hidden="true">${esc(p.me?(me.slice(0,2).toUpperCase()):o.ini)}</span><div class="cpb"><div class="cph"><b>${esc(p.who)}</b>${p.owner?'<span class="cpown">Owner</span>':''}${p.me?'<span class="metag">You</span>':''}<time>${cpTime(p.ts)}</time></div><p>${esc(p.text)}</p><div class="cpa"><span class="bkrvs xs" role="group" aria-label="Rate this post"><button type="button" class="bkrv lk${lk?' on':''}" data-cpl="g:${p.id}" aria-pressed="${lk}"><span>Good Stuff</span><b>${fmt((p.likes||0)+(lk?1:0))}</b></button><button type="button" class="bkrv dk${dk?' on':''}" data-cpl="b:${p.id}" aria-pressed="${dk}"><span>Not Great</span><b>${fmt(nb)}</b></button></span>${p.me?'':`<button type="button" data-cpr="${esc(p.who)}">Reply</button>`}${p.me?`<button type="button" class="danger" data-cpd="${p.id}">Delete</button>`:`<button type="button" data-cprep="1">Report</button>`}</div></div></li>`};
+ const row=p=>{const o=collOwner(p.who);const k=c.id+':'+p.id;const lk=st.cpLikes.has(k),dk=(st.cpDis||new Set()).has(k);const nb=(p.me||p.owner?0:hash(k)%3===0?1:0)+(dk?1:0);return `<li class="cpost${p.me?' mine':''}"><span class="av" style="--ac:${p.me?'#9C7A2E':o.ac}" aria-hidden="true">${esc(p.me?(me.slice(0,2).toUpperCase()):o.ini)}</span><div class="cpb"><div class="cph"><b>${esc(p.who)}</b>${p.owner?'<span class="cpown">Owner</span>':''}${p.me?'<span class="metag">You</span>':''}<time>${cpTime(p.ts)}</time></div><p class="cpopen" role="button" tabindex="0" data-cpo="${p.id}">${esc(p.text)}</p><div class="cpa"><span class="bkrvs xs" role="group" aria-label="Rate this post"><button type="button" class="bkrv lk${lk?' on':''}" data-cpl="g:${p.id}" aria-pressed="${lk}"><span>Good Stuff</span><b>${fmt((p.likes||0)+(lk?1:0))}</b></button><button type="button" class="bkrv dk${dk?' on':''}" data-cpl="b:${p.id}" aria-pressed="${dk}"><span>Not Great</span><b>${fmt(nb)}</b></button></span>${p.me?'':`<button type="button" data-cpr="${esc(p.who)}">Reply</button>`}${p.me?`<button type="button" class="danger" data-cpd="${p.id}">Delete</button>`:`<button type="button" data-cprep="1">Report</button>`}</div></div></li>`};
  return `<section class="cboard" id="cboard"><div class="cbh"><h2>Board</h2><span class="pcn">${L.length}</span><span class="small">${c.mine?'Members can post about your basket here.':'Say something about this basket.'}</span></div>
  ${L.length?`<ul class="cplist">${L.map(row).join('')}</ul>`:'<p class="small cpempty">No posts yet. Be the first to say something.</p>'}
  <div class="cpnew"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc(me.slice(0,2).toUpperCase())}</span><div class="cpin"><label class="sr" for="cptxt">Post to the board</label><textarea id="cptxt" rows="2" maxlength="500" placeholder="${c.mine?'Add a note for visitors, like what is next on your list':'Post a message about this basket'}"></textarea><div class="cpft"><small id="cpcnt">0 of 500</small><button type="button" class="pgo a" id="cpgo" disabled>Post</button></div></div></div>
  <p class="small cpnote">Be kind and keep it about the basket. Never share addresses or meetup details here, use Messages for that.</p></section>`}
 function bindBoard(c,rer){const t=$('#cptxt');if(!t)return;const go=$('#cpgo');t.oninput=()=>{go.disabled=!t.value.trim();$('#cpcnt').textContent=t.value.length+' of 500'};
  go.onclick=()=>{const v=t.value.trim();if(!v)return;(st.collPosts[c.id]=st.collPosts[c.id]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();toast('Posted');rer().then(()=>{const b=$('#cboard');if(b)b.scrollIntoView({block:'end'})})};
+ app.querySelectorAll('[data-cpo]').forEach(el=>{const f=()=>{const pid=el.dataset.cpo;const D=()=>{const li=app.querySelector(`[data-cpo="${CSS.escape(pid)}"]`);if(!li)return null;const post=li.closest('.cpost');const nm=(post.querySelector('.cph b')||{}).textContent||'',mine=post.classList.contains('mine'),own=!!post.querySelector('.cpown'),oo=collOwner(nm);
+   const g=post.querySelector('[data-cpl^="g:"]'),bd=post.querySelector('[data-cpl^="b:"]'),cnt=x=>x?(x.querySelector('b')||{}).textContent:'0';
+   return {tone:'n',title:'Post',tag:own?'Owner':mine?'You':'',sub:`On ${esc(c.name)}, ${esc((post.querySelector('.cph time')||{}).textContent||'')}`,quote:li.textContent,
+    who:{avh:post.querySelector('.av').outerHTML,name:nm,meta:own?'Owns this basket':mine?'Your post':'Member'},
+    actions:[{html:`<span class="bkrv lk${g&&g.classList.contains('on')?' on':''}"><span>Good Stuff</span><b>${cnt(g)}</b></span>`,run:()=>{if(g)g.click();return 'later'}},{html:`<span class="bkrv dk${bd&&bd.classList.contains('on')?' on':''}"><span>Not Great</span><b>${cnt(bd)}</b></span>`,run:()=>{if(bd)bd.click();return 'later'}},
+     ...(mine?[]:[{label:'Reply',run:()=>{const r=post.querySelector('[data-cpr]');if(r)r.click()}}])]}};
+   openDetail(()=>D()||{title:'Post',actions:[]})};el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  app.querySelectorAll('[data-cpl]').forEach(b=>b.onclick=()=>{const [v,pid]=b.dataset.cpl.split(/:(.*)/s);const k=c.id+':'+pid;if(!st.cpDis)st.cpDis=new Set();const G=st.cpLikes,B=st.cpDis;if(v==='g'){if(G.has(k))G.delete(k);else{G.add(k);B.delete(k)}}else{if(B.has(k))B.delete(k);else{B.add(k);G.delete(k)}}saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
  app.querySelectorAll('[data-cpr]').forEach(b=>b.onclick=()=>{t.value='@'+b.dataset.cpr+' ';t.focus();t.setSelectionRange(t.value.length,t.value.length);t.oninput()});
  app.querySelectorAll('[data-cpd]').forEach(b=>b.onclick=async()=>{if(!(await ckAsk({title:'Delete your post?',ok:'Delete',danger:true})))return;st.collPosts[c.id]=(st.collPosts[c.id]||[]).filter(p=>p.id!==b.dataset.cpd);saveCollPosts();const y=scrollY;rer().then(()=>scrollTo(0,y))});
@@ -8802,7 +8875,7 @@ async function viewColl(id){
  const sc=(r,k)=>{const L=/^(g|hw):/.test(r)?['Complete in box','Game and box','Loose','Complete in box']:/^pm:/.test(r)?['Restored','Excellent','Working']:/^car:/.test(r)?['Excellent','Good','Restored']:['Mint in box','Box wear','Loose'];if(r.startsWith('hw:'))return ['Complete in box','Loose, tested','Loose, tested'][hash(r+k)%3];return L[hash(r+k)%L.length]};
  const cond=x=>x.mi&&x.mi.cond?(W?x.mi.cond+' or better':x.mi.cond):W?(mineC?'Any condition':sc(x.r,x.k)+' or better'):mineC?'Condition not set':sc(x.r,x.k);
  const sugg=roundP(cc.fairLive*BKDISC);
- const row=x=>`<div class="clit${x.sold?' sold':''}">${x.phs?icarHTML(x):x.href?`<a href="${x.href}" class="clart">${x.art}</a>`:`<div class="clart">${x.art}</div>`}<div class="clitb">${x.href?`<a href="${x.href}"><b>${esc(x.t)}</b></a>`:`<b>${esc(x.t)}</b>`}<span class="small">${esc(x.sub)}</span><span class="clcond">${esc(cond(x))}</span>${x.mi&&x.mi.note?`<p>${esc(x.mi.note)}</p>`:''}
+ const row=x=>`<div class="clit${x.sold?' sold':''}">${x.phs?icarHTML(x):`<a href="${x.href||'#'}" class="clart" data-itd="${x.k}" aria-label="Details for ${esc(x.t)}">${x.art}</a>`}<div class="clitb"><a href="${x.href||'#'}" class="clitt" data-itd="${x.k}"><b>${esc(x.t)}</b></a><span class="small">${esc(x.sub)}</span><span class="clcond">${esc(cond(x))}</span>${x.mi&&x.mi.note?`<p class="clnote" role="button" tabindex="0" data-itd="${x.k}">${esc(x.mi.note)}</p>`:''}
   <div class="clitf"><span>${x.status==='pending'?'<span class="clst pend">Pending review</span>':x.status==='rejected'?`<span class="clst rej">Not accepted</span>`:x.sold?`<span class="bksold">${W?'Found':'Sold'}${x.sold.p?' for '+money(x.sold.p):''}${x.sold.where==='else'?' elsewhere':''}</span>`:`Fair value <b>${money(x.fair)}</b>${open&&cc.pieces?`<span class="bkpc${W?' wb':''}">${W?'Piece bid':'Single piece'} <b>${money(W?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask)}</b></span>`:''}`}</span>
   ${x.sold?'':mineC?`<span class="bkacts">${W?'':`<button type="button" class="pbtn sm" data-itph="${x.k}">${x.phs?'Photos '+x.phs.length:'＋ Photos'}</button>`}${open||W?`<button type="button" class="pbtn sm" data-sold="${x.k}">${W?'Found it':'Sold it'}</button>`:''}<button type="button" class="pbtn danger sm" data-rmit="${x.k}">Remove</button></span>`:(open&&cc.pieces)||(W&&c.vis==='show')?`<button type="button" class="pbtn sm cy" data-askpc="${x.k}">${W?'I have this one':'Ask about this piece'}</button>`:x.href?`<a class="pbtn sm" href="${x.href}">See market</a>`:''}</div></div></div>`;
  const salePanel=mineC?`<section class="bkuse"><div class="bkuseh"><h2>How this basket is used</h2></div>
@@ -8860,6 +8933,16 @@ async function viewColl(id){
  {const sv=app.querySelector('[data-bksave]');if(sv)sv.onclick=()=>{if(!st.bkSaved)st.bkSaved=new Set();st.bkSaved.has(id)?st.bkSaved.delete(id):st.bkSaved.add(id);saveColls();toast(st.bkSaved.has(id)?'Saved':'Removed from saved');re()}}
  {const sh=app.querySelector('[data-bkshare]');if(sh)sh.onclick=()=>openShare({title:c.name,text:`${c.name}, a basket on Cobra Kind`,url:location.href})}
  {const rp=app.querySelector('[data-bkrep]');if(rp)rp.onclick=()=>toast('Thanks. Our team will take a look')}
+ app.querySelectorAll('[data-itd]').forEach(el=>{const f=e=>{if(e)e.preventDefault();const k=+el.dataset.itd,x=cc.its.find(y=>y.k===k);if(!x)return;
+   const pc=open&&cc.pieces&&!x.sold?(W?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask):null;const card=el.closest('.clit');const ab=card&&card.querySelector('[data-askpc],[data-sold],[data-itph]');
+   openDetail({tone:W?'a':'b',title:x.t,tag:cond(x),sub:esc(x.sub),
+    media:x.phs&&x.phs.length?`<div class="dtph">${x.phs.slice(0,6).map((u,i)=>`<img src="${u}" alt="Photo ${i+1} of ${esc(x.t)}">`).join('')}</div>`:`<div class="dtart">${x.art||''}</div>`,
+    quote:x.mi&&x.mi.note?x.mi.note:'',
+    rows:[['Condition',esc(cond(x))],['Fair value',money(x.fair)],...(pc!=null?[[W?'Piece bid':'Single piece',money(pc)]]:[]),...(x.sold?[[W?'Found':'Sold',x.sold.p?money(x.sold.p):'Yes']]:[]),...(x.status==='pending'?[['Status','Pending review']]:[])],
+    actions:[...(!mineC&&!x.sold&&((open&&cc.pieces)||(W&&c.vis==='show'))?[{label:W?'I have this one':'Ask about this piece',primary:true,run:()=>{const b=card.querySelector('[data-askpc]');if(b)b.click()}}]:[]),
+     ...(mineC&&!x.sold&&(open||W)?[{label:W?'Found it':'Sold it',run:()=>{const b=card.querySelector('[data-sold]');if(b)b.click()}}]:[]),
+     ...(x.href?[{label:'Open its market',href:x.href}]:[])]})};
+  el.addEventListener('click',f);if(el.tagName==='P')el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
   const setVis=v=>{mineC.vis=v;delete mineC.pub;if(v==='sale'||v==='want'){mineC.sale=mineC.sale||{};if(mineC.sale.pieces==null)mineC.sale.pieces=true;if(mineC.sale.ask==null)mineC.sale.ask=sugg;mineC.sale.since=mineC.sale.since||Date.now()}saveColls();toast(W?(v==='want'?'Posted as a want in the markets of its items':v==='show'?'Your wish list is shared on the board':'Now a private wish list'):v==='sale'?'Listed for sale in the markets of its items':v==='show'?'Now a showcase on the board':'Now private');re()};
@@ -9258,7 +9341,7 @@ async function viewMember(slug,tab){
  const body=tab==='listings'?(listings.length?`<div class="mlist">${listings.map(l=>`<a class="mrow" href="${l.x.href}"><span class="mart">${l.x.art}</span><span class="mmain"><span class="rtag ${l.want?'want':'sale'}">${l.want?'Wanted':'For sale'}</span><b>${esc(l.x.t)}</b><small>${esc(l.x.sub)}, posted ${l.days}d ago</small></span><b class="mp ${l.want?'a':'b'}">${money(l.p)}</b>${CHEV}</a>`).join('')}</div>`:'<p class="small">No active listings.</p>')
   :tab==='deals'?`<div class="mlist">${txs.map(t=>`<a class="mrow" href="${t.x.href}"><span class="mart">${t.x.art}</span><span class="mmain"><span class="rtag ${t.sold?'sale':'want'}">${t.sold?'Sold':'Bought'}</span><b>${esc(t.x.t)}</b><small>${t.sold?'To':'From'} ${esc(t.with)}, ${dfmt(t.d)}</small></span><b class="mp">${money(t.p)}</b>${CHEV}</a>`).join('')}</div><p class="small mnote">Completed deals on Cobra Kind. Prices show what the item sold for.</p>`
   :tab==='colls'?(cols.length?`<div class="clgrid">${cols.map(c=>collCard(c,I)).join('')}</div>`:`<p class="small">${esc(n.split(' ')[0])} has no baskets out yet.</p>`)
-  :`<ul class="rlist">${revs.map(r=>{const ro=collOwner(r.who);const d=new Date();d.setDate(d.getDate()-r.days);return `<li class="rli"><span class="av" style="--ac:${ro.ac}" aria-hidden="true">${esc(ro.ini)}</span><div class="rmain"><b>${esc(r.who)}</b><span>${esc(r.t)}</span></div><div class="rside">${sr(r.st)}<small>${dfmt(d)}</small></div></li>`}).join('')}</ul>`;
+  :`<ul class="rlist">${revs.map(r=>{const ro=collOwner(r.who);const d=new Date();d.setDate(d.getDate()-r.days);return `<li class="rli rvw2" role="button" tabindex="0" data-mrv="${revs.indexOf(r)}"><span class="av" style="--ac:${ro.ac}" aria-hidden="true">${esc(ro.ini)}</span><div class="rmain"><b>${esc(r.who)}</b><span>${esc(r.t)}</span></div><div class="rside">${sr(r.st)}<small>${dfmt(d)}</small></div></li>`}).join('')}</ul>`;
  app.innerHTML=`<div class="w mpage"><p class="crumb"><a href="javascript:history.back()">Back</a> / Member</p>
  <section class="mhead"><span class="av xl" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><div class="mhinfo"><h1>${esc(n)}</h1><div class="mhrate">${sr(S.st)}<b>${S.rate}</b><span>from ${S.deals} deals</span></div><p class="small"><b class="mfc">${fmt(S.followers+(st.follows.includes(n)?1:0))}</b> followers. ${shop?'Shop':'Member'} since ${S.since}, ${esc(S.city)} area. Usually replies ${S.reply}.</p><div class="mbadges">${S.verified?'<span class="mbadge ok">Phone verified</span>':''}${shop?'<span class="mbadge">Shop</span>':''}${cols.length?'<span class="mbadge">Collector</span>':''}</div></div>
  <div class="mhact"><button type="button" class="pa ${st.follows.includes(n)?'ghost on':'b'}" data-mfol="1" aria-pressed="${st.follows.includes(n)}">${st.follows.includes(n)?'✓ Following':'＋ Follow'}</button><button type="button" class="pa a" data-mmsg="1">Message ${esc(shop?n:n.split(' ')[0])}</button><button type="button" class="pa ghost" data-mrep="1">Report</button></div></section>
@@ -9270,6 +9353,9 @@ async function viewMember(slug,tab){
  app.querySelector('[data-mmsg]').onclick=()=>openContact({t:'A message to '+n,label:'From their profile',pt:'General message',price:0,d:0,side:'offer',open:1},{n,ini:o.ini,ac:o.ac,st:S.st},'msg');
  app.querySelector('[data-mfol]').onclick=()=>{toggleFollow(n);viewMember(slug,tab)};
  app.querySelector('[data-mrep]').onclick=()=>toast('Thanks. Our team will take a look');
+ app.querySelectorAll('[data-mrv]').forEach(li=>{const f=()=>{const r=revs[+li.dataset.mrv];if(!r)return;const ro=collOwner(r.who),d=new Date();d.setDate(d.getDate()-r.days);const R=rng('mrv'+n+r.who+r.days);const role=R()<.6?'Bought from':'Sold to';const tx=txs&&txs.length?txs[Math.floor(R()*txs.length)]:null;
+  openDetail({tone:r.st>=4?'lk':r.st<=2?'dk':'n',title:'Review',tag:r.st+' of 5',sub:`Of ${esc(n)}`,quote:r.t,rows:[['Deal',`${role} ${esc(n.split(' ')[0])}${tx&&tx.x&&tx.x.t?', '+esc(tx.x.t):''}`],['Date',dfmt(d)]],who:{avh:dtAv(r.who,ro.ac,ro.ini),name:r.who,meta:dtStars(r.st)},
+   actions:[{label:`View ${r.who.split(' ')[0]}'s profile`,href:'#u-'+uslug(r.who)}]})};li.onclick=f;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.like;st.collLikes.has(k)?st.collLikes.delete(k):st.collLikes.add(k);saveColls();viewMember(slug,tab)});
 }
 /* item page board: the Wants / Offers (Likes / Dislikes) header floats over both columns on light glass, so cards scroll up under it */
