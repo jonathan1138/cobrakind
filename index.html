@@ -5189,6 +5189,31 @@ html body .leaflet-container .ckrecenter{border:0!important;box-shadow:0 1px 5px
 html body .leaflet-container .ckrecenter a{width:30px;height:30px;background:#111a2b!important;color:var(--bone)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:4px!important}
 html body .leaflet-container .ckrecenter a:hover{background:#1a2640!important}
 @media(max-width:760px){html body .leaflet-container .ckrecenter a{width:34px;height:34px}}
+
+/* a dot's details card */
+html body .mappop.mpd{display:block!important;min-width:0}
+html body .mpd .mpdh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+html body .mpd .mpdh b{font:500 20px 'Space Grotesk',sans-serif}
+html body .mpd .mpdtag{font:600 var(--t-xs)/1 Inter,sans-serif;padding:4px 8px;border-radius:10px;background:transparent}
+html body .mpd .mpdtag.a{color:var(--cobra);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cobra) 55%,transparent)}
+html body .mpd .mpdtag.b{color:var(--kind);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kind) 55%,transparent)}
+html body .mpd p{margin:0 0 4px;font:400 var(--t-sm)/1.35 Inter,sans-serif;color:var(--smoke)}
+html body .mpd .mpdt{font:600 var(--t-md)/1.3 Inter,sans-serif;color:#fff;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html body .mpd .mpdw b{color:var(--bone);font-weight:600}
+html body .mpd .mpdw span{color:var(--mist)}
+html body .mpd .mpdg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+html body .mpd .mpdg span{font-size:var(--t-xs);padding:2px 7px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--mist)}
+html body .mpd .mpdn{color:var(--mist);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .mpd .mpview{margin-top:8px;display:flex}
+
+/* the map sheet's Close bar wears the Map pill's look: glass, marigold into cyan */
+html body .mapft .mapclose{border:1px solid transparent!important;border-radius:999px!important;background:linear-gradient(rgba(20,30,48,.9),rgba(20,30,48,.9)) padding-box,linear-gradient(90deg,var(--cobra),var(--kind)) border-box!important;
+ box-shadow:-8px 0 18px -8px color-mix(in srgb,var(--cobra) 50%,transparent),8px 0 18px -8px color-mix(in srgb,var(--kind) 50%,transparent)!important;color:#fff!important;font-weight:600}
+html body .mapft .mapclose:active{transform:scale(.98)}
+
+html body .mpd .mpdw b{font:600 var(--t-md) Inter,sans-serif!important;grid-row:auto}
+html body .mapbox.leaflet-container:focus{outline:none}
+html body .mapbox.leaflet-container:focus-visible{outline:none}
 </style>
 </head>
 <body>
@@ -8402,28 +8427,46 @@ async function openMap(o){const box=$('#intm');const f={side:'all',mi:0};
  const home=zp||homeCity(D),hc=home.c,R0=+st.prof.radius||25,GD=!live||inBox(D,hc[0],hc[1])?D:null;
  const P=[...o.wants.map(x=>({...x,s:'a'})),...o.offers.map(x=>({...x,s:'b'}))].filter(x=>!x.remote).map(x=>{const ll=mapPlace(hc,x.d,o.seed+'|'+x.s+'|'+(x.k||x.who+x.p),GD);return {...x,ll,near:GD?nearCity(GD,ll):''}});
  const remote=[...o.wants,...o.offers].filter(x=>x.remote).length;
- map=await drawBase(L,$('#mpbox'),D,{live});if(live){const nt=box.querySelector('.mapnote');if(nt)nt.textContent='Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.'}
+ map=await drawBase(L,$('#mpbox'),D,{live});$('#mpbox')._ckmap=map;if(live){const nt=box.querySelector('.mapnote');if(nt)nt.textContent='Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.'}
  L.circle([hc[1],hc[0]],{radius:R0*1609,color:'#ffffff',opacity:.35,weight:1,dashArray:'5 6',fill:false,interactive:false}).addTo(map);
  map.createPane('you').style.zIndex=640;
- L.circleMarker([hc[1],hc[0]],{pane:'you',radius:6,color:'#0E1524',weight:2,fillColor:'#ffffff',fillOpacity:1}).bindTooltip(`You, ${esc(home.n)} area`,{direction:'top',className:'mapyou'}).addTo(map);
+ /* drawn as SVG, not on a full-size canvas: a canvas in its own pane sits over the whole map and swallowed every tap on the post dots */
+ L.circleMarker([hc[1],hc[0]],{pane:'you',renderer:L.svg({pane:'you'}),radius:6,color:'#0E1524',weight:2,fillColor:'#ffffff',fillOpacity:1}).bindTooltip(`You, ${esc(home.n)} area`,{direction:'top',className:'mapyou'}).addTo(map);
  const lay=L.layerGroup().addTo(map);let marks=[];
  const vis=()=>P.filter(x=>(f.side==='all'||x.s===f.side)&&(!f.mi||(x.d||0)<=f.mi)).sort((a,b)=>(a.d||0)-(b.d||0));
  const card=x=>`<b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mrt"><span>${esc(x.who)}${x.t?` <em>· ${esc(x.t)}</em>`:''}</span><small>about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</small></span>`;
  const vLab=x=>x.show?'Show':'View';
+ /* a dot's details: read off the post's own card on the page under the sheet, so the map says exactly what the board says */
+ const det=x=>{const el=x.sel&&document.querySelector(x.sel);if(!el)return {};const c=el.closest('.jobc')||el,q=s=>{const e=c.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
+  if(c.classList.contains('jobc'))return {t:q('.jobch b').replace(/^You\s+/,''),who:q('.jobcb>small').replace(/·.*$/,'').trim(),r4:(q('.jobcb>small').match(/[^·]+$/)||[''])[0].trim(),tags:[...c.querySelectorAll('.jobtags span')].map(e=>e.textContent.trim()).filter(Boolean),note:q('.jobnote')};
+  return {t:q('.l2t').replace(/^You\s+/,''),cond:q('.l2c').replace(/[·\s]+$/,''),who:q('.l2by b'),st:q('.l2st'),r4:q('.l2r4')}};
+ const pop=(x,i)=>{const d=det(x),A=x.s==='a';return `<div class="mappop mpd ${x.s}"><div class="mpdh"><b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mpdtag ${x.s}">${esc(A?(o.labA||'Want'):(o.labB||'Offer'))}</span></div>
+  ${d.t?`<p class="mpdt">${esc(d.t)}</p>`:''}
+  <p class="mpdm">${d.cond?esc(d.cond)+' · ':''}about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</p>
+  <p class="mpdw"><b>${esc(d.who||x.who)}</b>${d.st?` <span>${esc(d.st)}</span>`:''}</p>
+  ${d.r4?`<p class="mpds">${esc(d.r4)}</p>`:''}
+  ${d.tags&&d.tags.length?`<p class="mpdg">${d.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}
+  ${d.note?`<p class="mpdn">${esc(d.note)}</p>`:''}
+  ${x.sel?`<button type="button" class="pbtn sm mpview ${x.s}" data-mv="${i}">${vLab(x)} ${A?(o.labA?'post':'want'):(o.labB?'post':'listing')} ›</button>`:''}</div>`};
  /* show the post: close the map, then open it on the page (item boards open the post; job boards scroll to the card) */
  const view=x=>{close();const el=x.sel&&document.querySelector(x.sel);if(!el){toast('That post is hidden by the filters on this page');return}
   if(x.show){const c=el.closest('.jobc')||el;c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('mapflash');setTimeout(()=>c.classList.remove('mapflash'),1600)}
   else{el.scrollIntoView({block:'center'});el.click()}};
  const draw=()=>{lay.clearLayers();marks=[];const V=vis();
   V.forEach((x,i)=>{const col=x.s==='a'?'#F5B82E':'#67E8F9';L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
-   const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(`<div class="mappop">${card(x)}${x.sel?`<button type="button" class="pbtn sm mpview ${x.s}" data-mv="${i}">${vLab(x)} ${x.s==='a'?(o.labA?'post':'want'):(o.labB?'post':'listing')} ›</button>`:''}</div>`,{closeButton:false,offset:[0,-4]}).addTo(lay);mk.on('click',()=>hl(i));marks.push(mk)});
+   const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(()=>pop(x,i),{closeButton:false,offset:[0,-4],minWidth:Math.min(230,map.getSize().x-110),maxWidth:Math.min(280,map.getSize().x-100),autoPanPaddingTopLeft:[52,12],autoPanPaddingBottomRight:[12,12]}).addTo(lay);mk.on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);mk.closePopup();goTo(i)});marks.push(mk)});
   $('#mplist').innerHTML=`<div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
    <div class="mapmi" role="group" aria-label="Distance">${MAPRAD.map(k=>`<button type="button" class="${f.mi===k?'on':''}" data-mm="${k}" aria-pressed="${f.mi===k}">${k?k+' mi':'Any'}</button>`).join('')}</div></div>
    <div class="maprows">${V.length?V.map((x,i)=>`<div class="maprow ${x.s}" data-mr="${i}" role="button" tabindex="0" aria-label="${esc(x.who)}, ${esc(x.pt||money(x.p))}, about ${x.d||1} miles. Show on the map">${card(x)}${x.sel?`<button type="button" class="mrview" data-mv="${i}" aria-label="${vLab(x)} the post from ${esc(x.who)}">${vLab(x)} <span aria-hidden="true">›</span></button>`:''}</div>`).join(''):'<p class="small" style="padding:10px 14px">Nothing within that distance.</p>'}${remote?`<p class="small" style="padding:8px 14px">${remote} remote post${remote===1?'':'s'} not on the map.</p>`:''}</div>`;
   $('#mplist').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ms;draw()});
   $('#mplist').querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{f.mi=+b.dataset.mm;draw()});
-  $('#mplist').querySelectorAll('[data-mr]').forEach(b=>{const i=+b.dataset.mr;const go=()=>{hl(i);map.flyTo(V[i].ll,Math.max(map.getZoom(),11),{duration:.6});marks[i].openPopup()};b.onclick=e=>{if(e.target.closest('[data-mv]'))return;go()};b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
+  $('#mplist').querySelectorAll('[data-mr]').forEach(b=>{const i=+b.dataset.mr;const go=()=>goTo(i);b.onclick=e=>{if(e.target.closest('[data-mv]'))return;go()};b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}}});
   $('#mplist').querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=V[+b.dataset.mv];if(x)view(x)})};
+ /* a row or a dot: zoom in on it, mark its row, open its details */
+ const goTo=i=>{const V=vis(),x=V[i];if(!x||!marks[i])return;hl(i);map.closePopup();
+  /* the dot lands low and a touch right of centre, so its card opens above it clear of the zoom buttons */
+  const z=Math.max(map.getZoom(),12),sz=map.getSize(),c=map.unproject(map.project(L.latLng(x.ll),z).subtract(L.point(Math.min(24,sz.x*.06),sz.y*.24)),z);
+  map.flyTo(c,z,{duration:.6});map.once('moveend',()=>{if(marks[i])marks[i].openPopup()})};
  const hl=i=>{$('#mplist').querySelectorAll('.maprow').forEach((b,j)=>b.classList.toggle('on',j===i));const b=$('#mplist').querySelector(`[data-mr="${i}"]`);if(b)b.scrollIntoView({block:'nearest'})};
  draw();
  map.on('popupopen',e=>{const b=e.popup.getElement()&&e.popup.getElement().querySelector('[data-mv]');if(b){L.DomEvent.disableClickPropagation(b);b.onclick=()=>{const x=vis()[+b.dataset.mv];if(x)view(x)}}});
@@ -8713,21 +8756,25 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
  addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
 })();
-/* phones: any sheet closes by dragging its top (the grab bar, title row) down. It closes the way its own × does */
-(()=>{const box=document.getElementById('intm');if(!box)return;let S=null,y0=0,dy=0,lock=false,pts=[];
+/* phones: drag a sheet down to close it. Start anywhere but the map, a text box or a sideways row; if what is under the
+   finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
+   way its own × does; otherwise it springs back. A drag never counts as a tap */
+(()=>{const box=document.getElementById('intm');if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
+ const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
  box.addEventListener('touchstart',e=>{S=null;if(innerWidth>760||e.touches.length!==1)return;const sh=e.target.closest&&e.target.closest('.sheet');if(!sh||!box.contains(sh))return;
-  if(e.target.closest('button,a,input,select,textarea,label,[role=button],.leaflet-container'))return;
-  const t=e.touches[0],r=sh.getBoundingClientRect(),hd=sh.querySelector('.sheethd'),hb=hd?hd.getBoundingClientRect().bottom:r.top+60;
-  if(t.clientY>Math.max(hb,r.top+44)+6||sh.scrollTop>0)return;S=sh;y0=t.clientY;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
- box.addEventListener('touchmove',e=>{if(!S)return;const y=e.touches[0].clientY;dy=Math.max(0,y-y0);
-  if(!lock){if(y-y0<-4){S=null;return}if(dy<6)return;lock=true;S.classList.add('ckdrag')}
+  if(e.target.closest('input,select,textarea,[contenteditable],.leaflet-container,.mapbox,.ppslide,.pptrack'))return;
+  const sc=scroller(e.target,sh);if(sc.scrollTop>0||sh.scrollTop>0)return;
+  const t=e.touches[0];S=sh;y0=t.clientY;x0=t.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
+ box.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],y=t.clientY;dy=Math.max(0,y-y0);
+  if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}if(dy<8)return;lock=true;S.classList.add('ckdrag')}
   pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();S.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
- const end=()=>{if(!S)return;const sh=S;S=null;if(!lock)return;const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
+ const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
+ const end=()=>{if(!S)return;const sh=S;S=null;if(!lock)return;eat();const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
   sh.classList.remove('ckdrag');sh.classList.add('ckdrop');
-  if(dy>Math.min(140,sh.offsetHeight*.25)||v>.6){sh.style.transform=`translateY(${sh.offsetHeight+40}px)`;setTimeout(()=>{const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
+  if(dy>sh.offsetHeight*.3||(v>.4&&dy>40)){sh.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
   else{sh.style.transform='';setTimeout(()=>reset(sh),240)}};
- box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;end()}},{passive:true});
+ box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;pts=[{y:0,t:0}];end()}},{passive:true});
 })();
 /* desktop market heroes: if the browse panel would cover more than 30% of the picture's width, the picture
    panel starts just below the browse panel instead (same width, same bottom edge), so nothing overlaps */

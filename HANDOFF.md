@@ -14,7 +14,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796658342-a958
+  - Latest version: 1796659490-2e49
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -741,3 +741,12 @@ ck-reqs ck-cat ck-uph ck-conds ck-mktcolors ck-boards ck-mig-boards ck-notip
 - **Close bar (phones)**: `.mapft`, pinned to the bottom of the map sheet with a full-width Close.
 - Leaflet's stylesheet loads after ours, so popup and control styles now use `html body .leaflet-container ...`. The popup is dark glass (it was showing Leaflet's white).
 - Test: `tools/maps/test_map_sheet.py`.
+
+## 1796659490-2e49 — map dots open their details; swipe down from anywhere; spectrum Close
+- **Dots were never tappable**: the "you" marker had its own pane, and with `preferCanvas` that made a second full-size canvas on top that swallowed every tap. The you marker now uses `L.svg({pane:'you'})`.
+- Dot tap = row tap: `goTo(i)` marks the row, flies to zoom ≥12 with the dot framed low and a little right of centre (so the card opens above it, clear of the zoom buttons), then opens its popup on `moveend`.
+- The popup is a details card (`pop()`): price + Want/Offer tag (jobs: Looking/Hiring), the post's title, condition · distance near town, name ★rating, posted · pickup/deliver, job tags and note, and View/Show ›. `det()` reads these off the post's own card on the page under the sheet (`.l2t`, `.l2c`, `.l2by b`, `.l2st`, `.l2r4`; jobs `.jobc`), so the map says exactly what the board says. Popup width follows the map size.
+- **Swipe down (all #intm sheets, phones)**: start anywhere except the map, text fields or photo strips. If the thing under the finger scrolls, it only drags once that is at its top; sideways moves are ignored. It closes when released past 30% of the sheet's height or flicked (>0.4 px/ms over 40px); otherwise it springs back. A drag never counts as a tap: trusted clicks are swallowed for 400ms, and the code's own close click goes through.
+- **Close bar** wears the Map pill's look: glass, border running marigold → cyan, side glow.
+- No focus ring on the map itself (Leaflet focuses it on every click); rows remain the keyboard path.
+- Tests: `tools/maps/test_map_dots.py`, `tools/maps/test_sheet_swipe.py` (CDP touches carry real 16ms timestamps).
