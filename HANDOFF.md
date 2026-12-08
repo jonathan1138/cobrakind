@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796773091-c9cb
+  - Latest version: 1796773680-a1f2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1113,3 +1113,7 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Admin console: `.admtools` cards for Market images and Catalogue freshness above the tab bar (the two tabs were off-screen at the end of the scrolling bar).
 - Logo X2 improved (JD): the snake's hidden body now shows through the gap down the middle (gen8 `X_peek_thru`: the hidden path tail→neck drawn under the rows, clipped to x 30.3–33.7, stroke 2.9). App header mark, favicon, brand/logo and brand/finalists/x2-peeking-snake re-exported (export6.py OPTS now peekthru). X2c unchanged.
 - Image zips re-split under the 400 MB send limit into work/send/*.zip (34 parts) and sent with the earlier small ones.
+
+## Dec 8 — Logo hidden body redone; hero icon centred (live 1796773680-a1f2)
+- JD: the hidden green should follow the line from tail to body, not run down the middle. gen8 `X_peek_thru` now draws a gentle curve (quadratic 12,47 → 27,41.5 → 44,30, width 2.6→3.4) under the rows, unclipped: it shows only in the small gaps between rows and where it meets the third blue row. Header mark, favicon, brand/logo and brand/finalists/x2-peeking-snake re-exported; logo zip resent.
+- Markets hero icon: grid `fit-content(680px) minmax(0,1fr)`, `.hubmark` centred in the open space on the right (not right-aligned).

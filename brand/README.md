@@ -5,7 +5,7 @@ Picked on Dec 8, 2026 after seven rounds on the canvas "Cobra Kind logo options"
 | | X2 · Peeking snake | X2c · Green wrap |
 |---|---|---|
 | Folder | `finalists/x2-peeking-snake/` | `finalists/x2c-green-wrap/` |
-| Idea | The snake hides behind the market board: its head, with one eye and a pink tongue, pokes out at the top right; the tip of its tail shows at the bottom left, and (since Dec 8) its body shows through the gap down the middle as it passes behind the rows. | A plain green band loops once around the board, behind it at the back and across the front. No head, no eyes, no tongue. |
+| Idea | The snake hides behind the market board: its head, with one eye and a pink tongue, pokes out at the top right; the tip of its tail shows at the bottom left, and (since Dec 8) its hidden body runs behind the board on the line from tail to neck, showing only in the small gaps between rows and where it comes out at the third blue row. | A plain green band loops once around the board, behind it at the back and across the front. No head, no eyes, no tongue. |
 | Live in the app | Yes (since version 1796740830-e2c6) | No; swap in with `app-header-mark.svg.html` |
 
 ## What both share
