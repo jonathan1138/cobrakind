@@ -108,8 +108,8 @@ h2{margin:0;font:700 clamp(24px,2.6vw,32px)/1.1 'Space Grotesk',sans-serif;lette
 .pm .ph{flex:0 0 54%;position:relative;padding:11% 8% 7%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2E2C29,#1C1B19);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.04),0 6px 14px rgba(0,0,0,.45)}
 .pm .ph::before,.pm .ph::after{content:'';position:absolute;left:9%;right:9%;height:4px;background:radial-gradient(circle,#C9A23A 0 1.6px,transparent 2.2px) 0 0/9px 4px repeat-x;opacity:.6}
 .pm .ph::before{top:4%}.pm .ph::after{bottom:2.5%;opacity:.35}
-.pm .glass{height:100%;border-radius:2px;padding:7px 9px;display:flex;flex-direction:column;justify-content:space-between;color:#0B0A08;overflow:hidden;
- background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 78%,#B8B2A6),color-mix(in srgb,var(--mc) 50%,#1A1917));box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 -14px 20px -12px rgba(0,0,0,.35)}
+.pm .glass{height:100%;border-radius:2px;padding:7px 9px;display:flex;flex-direction:column;justify-content:space-between;color:var(--gt,#0B0A08);overflow:hidden;
+ background:var(--gl,linear-gradient(160deg,color-mix(in srgb,var(--mc) 78%,#B8B2A6),color-mix(in srgb,var(--mc) 50%,#1A1917)));box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 0 -14px 20px -12px rgba(0,0,0,.35)}
 .pm .glass small{font:700 10px 'Space Grotesk',sans-serif;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pm .glass b{font:700 14px/1.08 'Space Grotesk',sans-serif;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pm .pn{height:4%;margin:0 30%;background:#121110}
@@ -5579,6 +5579,14 @@ html body #app .adm .admtag.chk{background:rgba(245,184,46,.18);color:#F5B82E}
 html body #app .adm .admtag.none{background:rgba(255,255,255,.08);color:var(--smoke)}
 html body #app .adm .admmore{display:flex;justify-content:center;margin:16px 0}
 html body #app .adm .admnote{margin-top:18px}
+html body #app .adm .admlist.pinl .admpics figure{width:104px}
+html body #app .adm .admlist.pinl .admpics .pm{width:104px}
+html body #app .adm .admlist.pinl .admpics img,html body #app .adm .admlist.pinl .admnone{width:104px;height:114px}
+html body #app .adm .admhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
+html body #app .adm .admhub a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:12px;color:var(--bone);text-decoration:none}
+html body #app .adm .admhub a:hover{border-color:rgba(255,255,255,.35)}
+html body #app .adm .admhub b{font:700 19px 'Space Grotesk',sans-serif}
+html body #app .adm .admhub span{font-size:14px}html body #app .adm .admhub small{font-size:12.5px;color:var(--smoke)}
 @media(max-width:760px){html body #app .adm .admstats{grid-template-columns:1fr 1fr}html body #app .adm .admlist{grid-template-columns:1fr}html body #app .adm .admbar select{flex:1 1 100%;max-width:none}html body #app .adm .admpics figure{width:72px}html body #app .adm .admpics svg,html body #app .adm .admpics img,html body #app .adm .admnone{width:72px;height:98px}}
 html body #app .crumb .admlink{float:right;font-size:12.5px;color:var(--smoke)}
 /* BASKET LISTINGS (Dec 8): the note on a listing that is part of a basket */
@@ -6049,7 +6057,7 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const lane=[...PL].sort((a,b)=>a.year-b.year||b.games-a.games).map(p=>{const c=Math.max(1,p.year-Y0+1);
   return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
  const yrs=[];for(let y=Y0;y<Y0+TC;y++)yrs.push(`<span>${(y-Y0)%yev===0&&y<=2026?y:''}</span>`);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}${gm==='retro'?'<a class="admlink" href="#admin-games">Admin: images</a>':''}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b5':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}<a class="admlink" href="#admin-${gm==='retro'?'games':'modern'}">Admin: images</a></p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b5':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -6307,19 +6315,19 @@ function gbox(g,p,i,pal){
    page loads <base>/games/<platform>/<index>.webp. Until then it shows the stored file's name. Art data: data/art/games.json
    = {platform:{index:[match, frame, art0, art1, art2, file]}}, match e = exact name, t = same title, f = close title (check it). */
 const ADM_M={e:['Matched','ok'],t:['Matched by title','ok'],f:['Check match','chk']};
-const admArt=()=>load('data/art/games.json');
+const admArt=gm=>load(gm==='modern'?'data/art/games_modern.json':'data/art/games.json');
 function admReal(key,i,a){if(!a)return `<div class="admnone"><span>No real image yet</span></div>`;
  const b=window.CK_IMG&&CK_IMG.base;return b?`<img src="${esc(b)}/games/${key}/${i}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admnone',innerHTML:'<span>Not found at the hosted address</span>'}))">`:`<div class="admnone stored"><span>Stored, not hosted yet</span></div>`}
-async function viewAdminGames(){
- const A=st.adm||(st.adm={q:'',pk:'all',f:'all',n:60});
- const [S,ART]=await Promise.all([load('data/search.json'),admArt()]);
- const PL=PM('retro'),RK=new Set(PL.map(p=>p.key));
+async function viewAdminGames(gm='retro'){
+ const SA=st.adm||(st.adm={}),A=SA[gm]||(SA[gm]={q:'',pk:'all',f:'all',n:60}),X=GMK[gm];
+ const [S,ART]=await Promise.all([load('data/search.json'),admArt(gm)]);
+ const PL=PM(gm),RK=new Set(PL.map(p=>p.key));
  const ALL=S.filter(r=>RK.has(r[1]));
  const stat=r=>{const a=(ART[r[1]]||{})[r[2]];return a?a[0]:'n'};
  const cnt={all:ALL.length,real:0,f:0,n:0};ALL.forEach(r=>{const s=stat(r);if(s==='n')cnt.n++;else{cnt.real++;if(s==='f')cnt.f++}});
  const pct=x=>Math.round(x*100/(cnt.all||1));
- app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#games">Retro video games</a> / Admin</p>
- <h1>Images: Retro video games</h1>
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#${X.home}">${X.n}</a> / <a href="#admin-images">Admin: images</a> / ${X.short}</p>
+ <h1>Images: ${X.n}</h1>
  <p class="lede">Every game with its two pictures: the drawn box, made by the app from the game's facts and the real box's colours, and the real box art. Only colours are taken from the real art for the drawing.</p>
  <div class="admstats"><div><b>${fmt(cnt.all)}</b><span>games</span></div><div><b>${fmt(cnt.real)}</b><span>with real box art (${pct(cnt.real)}%)</span></div><div><b>${fmt(cnt.f)}</b><span>matches to check</span></div><div><b>${fmt(cnt.n)}</b><span>missing real art (${pct(cnt.n)}%)</span></div></div>
  <div class="admbar">${BSRCH('admq','Find a game',A.q,'Find a game')}
@@ -6342,13 +6350,59 @@ async function viewAdminGames(){
  document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
  $('#admcsv').onclick=async()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const rows=[['Console','Game','Year','Real art','Source file','App route'].join(',')].concat(L.map(r=>{const a=(ART[r[1]]||{})[r[2]];return [qq(PK[r[1]].name),qq(r[0]),r[3]||'',qq(a?ADM_M[a[0]][0]:'Missing'),qq(a?a[5]+'.png':''),qq('#g-'+r[1]+'-'+r[2])].join(',')}));
-  const fn='retro-games-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'check':'real')+'.csv',body=rows.join('\n');
+  const fn=gm+'-games-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'check':'real')+'.csv',body=rows.join('\n');
   /* in the artifact viewer files go through the downloads capability; elsewhere (local testing) a plain link */
   const dl=window.claude&&typeof claude.use==='function'?await claude.use('downloads').catch(()=>null):null;
   if(dl){try{await dl.save({filename:fn,data:body})}catch(e){}return}
   const u=URL.createObjectURL(new Blob([body],{type:'text/csv'}));const x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
  draw()}
 
+const PIN_K={bg:['Backglass','ok'],b2s:['Backglass (B2S screen)','ok'],flyer:['Flyer','ok'],tbl:['Playfield render','chk'],cab:['Cabinet render','chk']};
+const PIN_X={f:'flyer',c:'cabinet',p:'playfield'};
+function admPinReal(ip,a){if(!a)return `<div class="admnone"><span>No real image yet</span></div>`;
+ const b=window.CK_IMG&&CK_IMG.base;return b?`<img src="${esc(b)}/pinball/${ip}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admnone',innerHTML:'<span>Not found at the hosted address</span>'}))">`:`<div class="admnone stored"><span>Stored, not hosted yet</span></div>`}
+async function admCsv(fn,rows){const body=rows.join('\n');
+ const dl=window.claude&&typeof claude.use==='function'?await claude.use('downloads').catch(()=>null):null;
+ if(dl){try{await dl.save({filename:fn,data:body})}catch(e){}return}
+ const u=URL.createObjectURL(new Blob([body],{type:'text/csv'}));const x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+async function viewAdminPinball(){
+ const SA=st.adm||(st.adm={}),A=SA.pin||(SA.pin={q:'',era:'all',f:'all',n:60});
+ const [PB,ART]=await Promise.all([load('data/pinball.json'),load('data/art/pinball.json')]);
+ const stat=m=>{const a=ART[m.i];return a?(PIN_K[a[0]][1]==='chk'?'f':'real'):'n'};
+ const cnt={all:PB.length,real:0,f:0,n:0};PB.forEach(m=>{const s=stat(m);if(s==='n')cnt.n++;else{cnt.real++;if(s==='f')cnt.f++}});
+ const pct=x=>Math.round(x*100/(cnt.all||1)),EL=ERAS.map(e=>e[0]);
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#pinball">Pinball</a> / <a href="#admin-images">Admin: images</a> / Pinball</p>
+ <h1>Images: Pinball</h1>
+ <p class="lede">Every machine with its two pictures: the drawn cabinet, made by the app from the machine's facts and the real art's colours, and the real picture. The real picture is the backglass where there is one, then the flyer, then a playfield or cabinet render.</p>
+ <div class="admstats"><div><b>${fmt(cnt.all)}</b><span>machines</span></div><div><b>${fmt(cnt.real)}</b><span>with a real picture (${pct(cnt.real)}%)</span></div><div><b>${fmt(cnt.f)}</b><span>render only, no backglass or flyer</span></div><div><b>${fmt(cnt.n)}</b><span>missing a real picture (${pct(cnt.n)}%)</span></div></div>
+ <div class="admbar">${BSRCH('admq','Find a machine',A.q,'Find a machine')}
+  <select id="admpk" aria-label="Era"><option value="all">All eras</option>${EL.map(e=>`<option value="${esc(e)}"${A.era===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
+  <div class="admf" role="group" aria-label="Show">${[['all','All'],['real','Has real picture'],['f','Render only'],['n','Missing real picture']].map(([k,l])=>`<button type="button" data-af="${k}" aria-pressed="${A.f===k}" class="${A.f===k?'on':''}">${l}</button>`).join('')}</div>
+  <button type="button" class="pbtn sm" id="admcsv">Download this list (CSV)</button></div>
+ <p class="small" id="admcount"></p><div class="admlist pinl" id="admlist"></div><div class="admmore" id="admmore"></div>
+ <p class="small admnote">${window.CK_IMG&&CK_IMG.base?`Real images load from ${esc(CK_IMG.base)}.`:'Real pictures are stored with the project but not hosted yet, so this page shows where each one is. After hosting, real pictures appear here.'} Many backglass and render pictures come from the virtual pinball community, so some are recreations rather than photos of the original glass.</p></div>`;
+ const pick=()=>{const q=A.q.trim().toLowerCase();return PB.filter(m=>(A.era==='all'||m.era===A.era)&&(!q||m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||(m.ab||'').toLowerCase()===q)&&(A.f==='all'||(A.f==='real'?stat(m)!=='n':stat(m)===A.f)))};
+ const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} machine${L.length===1?'':'s'}`;
+  $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(m=>{const a=ART[m.i],k=a?PIN_K[a[0]]:['No real picture','none'],ex=a?[...a[5]].map(c=>PIN_X[c]).filter(Boolean):[];
+   return `<div class="admrow"><div class="admpics"><figure>${pinObj(m,false,a)}<figcaption>Drawn</figcaption></figure><figure>${admPinReal(m.i,a)}<figcaption>Real</figcaption></figure></div>
+   <div class="admtx"><a href="#pm-${m.i}"><b>${esc(m.t)}</b></a><span>${esc(m.mf)}${m.y?' · '+m.y:''} · IPDB ${m.i}</span><i class="admtag ${k[1]}">${k[0]}</i>${ex.length?`<small>Also: ${ex.join(', ')}</small>`:''}</div></div>`}).join(''):'<p class="empty">No machines match.</p>';
+  $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
+  const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
+ const re=()=>{A.n=60;draw()};
+ let t;$('#admq').oninput=e=>{A.q=e.target.value;clearTimeout(t);t=setTimeout(re,200)};
+ $('#admpk').onchange=e=>{A.era=e.target.value;re()};
+ document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
+ $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  admCsv('pinball-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'render-only':'real')+'.csv',[['IPDB','Machine','Maker','Year','Era','Real picture','Extra pictures','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.i];return [m.i,qq(m.t),qq(m.mf),m.y||'',qq(m.era||''),qq(a?PIN_K[a[0]][0]:'Missing'),qq(a?[...a[5]].map(c=>PIN_X[c]).join(' '):''),qq(a?'pinball/'+m.i+'.webp':''),qq('#pm-'+m.i)].join(',')})))};
+ draw()}
+async function viewAdminImages(){
+ const [S,PB,R,M,P]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json')]);
+ const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
+ const L=[['#admin-games','Retro video games',n('retro'),c(R),'Box art'],['#admin-modern','Modern video games',n('modern'),c(M),'Box art'],['#admin-pinball','Pinball',PB.length,Object.keys(P).length,'Backglass, flyer or render']];
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#home">Markets</a> / Admin: images</p><h1>Images by market</h1>
+ <p class="lede">Each master market has its own image page: every item with its drawn picture and its real one, and a list of what is missing.</p>
+ <div class="admhub">${L.map(([h,t,all,has,k])=>`<a href="${h}"><b>${t}</b><span>${fmt(has)} of ${fmt(all)} with a real picture (${Math.round(has*100/(all||1))}%)</span><small>${k}. ${fmt(all-has)} drawn only.</small></a>`).join('')}</div>
+ <p class="small admnote">Other markets have no real images yet and use drawn pictures only.</p></div>`}
 async function viewGame(key,i){
  const p=PK[key];if(!p)return notFound();
  const d=await load('data/p/'+key+'.json');const g=d.games[i];if(!g)return notFound();
@@ -6418,8 +6472,8 @@ const PINC=['#B98A5E','#6F93B8','#9B7FB5','#6FA78A','#B57B6F','#8A86B5','#B5A46F
 const ERAS=[['Mechanical','Pure mechanical, before electricity'],['Woodrail','Early electric, before flippers (to 1947)'],['Electro-mechanical','Relays and score reels, 1947 on'],['Early solid state','First electronic boards, 1977 to 1990'],['Dot matrix','DMD displays, 1991 to 2012'],['Modern','LCD and new boards, 2013 on']];
 const ERAC={'Mechanical':'#6E6860','Woodrail':'#837C71','Electro-mechanical':'#989184','Early solid state':'#ADA699','Dot matrix':'#C3BCAF','Modern':'#DAD4C8','Unknown':'#4E4A44'};
 function pinColor(m){return `color-mix(in srgb,${PINC[hash(m.mf)%PINC.length]},${TINT[hash(m.t)%TINT.length]})`}
-function pinObj(m,big){
- return `<div class="pm${big?' big':''}" style="--mc:${pinColor(m)}" role="img" aria-label="${esc(m.t)}, ${esc(m.mf)} pinball machine"><div class="ph"><div class="glass"><small>${esc(m.mf)}${m.y?' '+m.y:''}</small><b>${esc(m.t)}</b></div></div><div class="pn"></div><div class="pc"><span class="door"><i></i><i></i></span>${m.src?'':`<small>IPDB ${m.i}</small>`}</div><div class="legs"><i></i><i></i></div></div>`;
+function pinObj(m,big,pal){
+ return `<div class="pm${big?' big':''}" style="--mc:${pal?pal[1]:pinColor(m)}${pal?`;--gl:linear-gradient(160deg,${pal[2]},${pal[3]} 62%,${pal[4]});--gt:${gbInk(pal[2])}`:''}" role="img" aria-label="${esc(m.t)}, ${esc(m.mf)} pinball machine"><div class="ph"><div class="glass"><small>${esc(m.mf)}${m.y?' '+m.y:''}</small><b>${esc(m.t)}</b></div></div><div class="pn"></div><div class="pc"><span class="door"><i></i><i></i></span>${m.src?'':`<small>IPDB ${m.i}</small>`}</div><div class="legs"><i></i><i></i></div></div>`;
 }
 const PHOTOS={2684:'img/twilight-zone.jpg'};
 function pinItem(m){return `<a class="it" href="#pm-${m.i}">${PHOTOS[m.i]?`<div class="pphoto pframe"><img src="${PHOTOS[m.i]}" alt="${esc(m.t)} pinball machine" loading="lazy"></div>`:pinObj(m)}<span class="m">${PHOTOS[m.i]?`<span style="color:var(--bone);font-weight:600">${esc(m.t)}</span>`:''}<span>${esc(m.mf)}</span>${m.y?`<span>${m.y}</span>`:''}</span></a>`}
@@ -6496,7 +6550,7 @@ async function viewPinball(){
  let L=PB;if(f.q){const q=f.q.toLowerCase();L=L.filter(m=>m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||(m.ab||'').toLowerCase()===q||(m.th||'').toLowerCase().includes(q))}
  if(!f.g)f.g='all';if(f.era!=='all')L=L.filter(m=>m.era===f.era);if(f.mk!=='all')L=L.filter(m=>m.mf===f.mk);if(f.g!=='all')L=L.filter(m=>pinGen(m).includes(f.g));if(f.pl!=='all')L=L.filter(m=>f.pl==='4'?m.pl>=4:String(m.pl)===f.pl);
  L=[...L];if(f.sort==='az'){const k=t=>t.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();L.sort((a,b)=>k(a.t).localeCompare(k(b.t)))}else if(f.sort==='new')L.sort((a,b)=>(b.y||0)-(a.y||0));else if(f.sort==='old')L.sort((a,b)=>(a.y||9999)-(b.y||9999));else if(f.sort==='prod')L.sort((a,b)=>(b.pr||0)-(a.pr||0));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b5"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a><a href="#pgenres" style="--mc:#8FBF93"><b>By genre</b><small>Sports, space, horror</small></a><a href="#pdesigners" style="--mc:#B888D2"><b>By designer</b><small>Lawlor, Ritchie and more</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball<a class="admlink" href="#admin-pinball">Admin: images</a></p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b5"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a><a href="#pgenres" style="--mc:#8FBF93"><b>By genre</b><small>Sports, space, horror</small></a><a href="#pdesigners" style="--mc:#B888D2"><b>By designer</b><small>Lawlor, Ritchie and more</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
  <p class="lede">${fmt(tot)} machines from ${fmt(meta.makers.length)} makers<span class="ldx">, from parlor bagatelles to this year's Sterns. Big, heavy and local, so the market shows how far away each one is</span>.</p></div><div class="heroart">${pinSvg()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -9524,7 +9578,7 @@ async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').s
  <a href="#watchlist">${ic('<path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/>')}Watchlist${(st.watch||[]).length?`<i class="mb">${st.watch.length}</i>`:''}</a>
  <button type="button" data-mfav="1" aria-expanded="false">${ic('<path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/>')}My markets${F.length?`<i class="mb">${F.length}</i>`:''}</button>
  <div class="mfavl" hidden>${F.length?F.map(x=>`<a href="${x.href}"><span>${esc(x.n)}</span><small>${esc(x.t)}</small></a>`).join(''):''}<a class="fved" href="#me-favorites">${F.length?'Edit my markets':'Pin your markets'}</a></div>
- <a href="#admin-games">${ic('<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="9" rx="1"/><path d="M4 17 H20 M4 20.5 H14"/>')}Admin: market images</a>
+ <a href="#admin-images">${ic('<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="9" rx="1"/><path d="M4 17 H20 M4 20.5 H14"/>')}Admin: market images</a>
  <a href="#me-deals">${ic('<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15"/>')}Deals${act?`<i class="mb">${act}</i>`:''}</a>
  <a href="#me-posts">${ic('<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>')}Blotter</a>
  <a href="#me-saved">${ic('<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>')}Listings</a>
@@ -10752,7 +10806,10 @@ async function route(){try{sweepPosts()}catch(e){}
   else if((m=h.match(/^mfr-([a-z0-9-]+)$/)))await viewFranchise(m[1],'modern');
   else if(h==='search')await viewSearch();
   else if(h==='games')await viewGames();
-  else if(h==='admin-games')await viewAdminGames();
+  else if(h==='admin-games')await viewAdminGames('retro');
+  else if(h==='admin-modern')await viewAdminGames('modern');
+  else if(h==='admin-pinball')await viewAdminPinball();
+  else if(h==='admin-images')await viewAdminImages();
   else if(h==='modern')await viewGames('modern');
   else if(h==='mconsoles')viewConsoles('modern');
   else if(h==='mall-games')await viewAllGames('modern');
