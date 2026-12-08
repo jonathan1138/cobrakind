@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796767612-f142
+  - Latest version: 1796768707-d981
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1088,3 +1088,14 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Card backs (one shared back per game) not stored: backs.scryfall.io not allowed and Wikipedia's API rate-limits this workspace. On ACCOUNT_FOR_LATER.md.
 - Freed disk: deleted work/pin/media (vpinmediadb originals) and work/tgdb/img (TGDB jpgs); both re-downloadable, web copies and zips kept.
 - Not wired into card pages (JD's hold). Legal: Scryfall images are for Magic software/community content, no paywall; Wizards' Fan Content Policy says fan content must be free; Pokémon images are licensed by The Pokémon Company. Lawyer review before public display.
+
+## Dec 8 — Image display per market + source take-down; admin pages under the Admin console (live 1796768707-d981)
+- **Policy layer** (block "IMAGE DISPLAY POLICY" before objD): every item-picture function is now a wrapper over its drawn original (obj→objD, hwObj→hwObjD, pinObj→pinObjD (pal = admin, always drawn), fkObj→fkObjD, fxObj→fxObjD, carObj→carObjD, tcObj→tcObjD, mtgObj→mtgObjD). `imgWrap(html, market, url, source)`:
+  - **generic**: adds class `isgen` and a `.genov` overlay (plain tile, market icon from GENICO, item name from the drawing's aria-label).
+  - **real**: adds class `hasreal` and an `<img class="rimg">` over the drawing (object-fit contain; `onerror` removes it so the drawing shows). Only when `CK_IMG.base` is set, the item has art in IMGART[market] (loaded by `imgPrep()` from data/art/*.json for markets in Real) and its source isn't taken down. URLs: games/<key>/<i>.webp, pinball/<ipdb>.webp, pokemon/<set>/<num>.webp, mtg/<set>/<cn>.webp (imgFile sanitises).
+  - **drawn**: unchanged.
+- **Policy store:** `IMGP={mode:{market:'generic'|'drawn'|'real'}, off:{'<market>:<source>':true, '*:members':true}, at, by}`; db doc `settings/images` (rule settings: read view, write owner), cached in localStorage `ck-imgp`; `imgPolicyWatch()` (started after the first route) follows the doc and redraws (not on #admin pages). Sources: games libretro|tgdb (by art a[5] 'tgdb:'), pinball vpinmediadb (bg/flyer/cab) | vps (b2s/tbl), pokemon tcgdex, magic scryfall | scryfall-standin ('L'), and members (userPhoto returns nothing when off).
+- **Admin console:** ADMTABS now include "Market images" (#admin-images) and "Catalogue freshness" (#admin-fresh); `admNav(tab)` shows the same section bar on those pages and the per-market image pages (crumb Profile / Admin console / …). `[data-goadm]` click handler routes. Account-menu admin links and the hub breadcrumb "Admin: images" links removed. Routes `admin-*` call notFound() unless `isAdmin()` (prototype: isAdmin() is true for everyone until real accounts).
+- #admin-images rows now have Show: Generic / Drawn / Real (Real disabled when a market has no real pictures) and Sources checkboxes; plus a Member photos checkbox. Saves to settings/images; warns that Real shows drawings until the image host is set.
+- Light mode: `.hasreal>img.rimg` filter none (its parent is already counter-flipped).
+- Testing: a local `testimg/` folder (gitignored) with a few image sets; window.CK_IMG={base:'http://localhost:8765/testimg'} + localStorage ck-imgp to try Real/Generic (/tmp/modeshot.py).
