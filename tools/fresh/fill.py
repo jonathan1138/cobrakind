@@ -20,6 +20,10 @@ def pinball():
     P = pend('pinball')
     return add_pinball(P['items'], P.get('editions')), P.get('source', 'web search')
 
+def cars():
+    P = pend('cars')
+    return add_cars(P.get('extend', {}), P['items']), 'NHTSA vPIC model list, model years 2025 on'
+
 def nothing(k):
     def f():
         P = pend(k)
@@ -31,7 +35,7 @@ def nosource():
     return [], 'no source this workspace can reach'
 
 FILL = {'modern': modern, 'pinball': pinball, 'pokemon': nothing('pokemon'), 'magic': nothing('magic'),
-        'retro': lambda: ([], 'closed era'), 'cars': lambda: ([], 'source has no newer model year'), 'funko': nosource, 'funko_more': nosource}
+        'retro': lambda: ([], 'closed era'), 'cars': cars, 'funko': nosource, 'funko_more': nosource}
 for k in sys.argv[1:]:
     added, note = FILL[k]()
     log_fill(F, k, added, note)
@@ -40,7 +44,7 @@ for k in sys.argv[1:]:
     if st.get('ps_head'): st['ps_commit'] = st['ps_head']
     p = os.path.join(PEND, k + '.json')
     if os.path.exists(p):
-        P = jload(p); P['items'] = []; P['editions'] = {}; P['filled'] = TODAY
+        P = jload(p); P['items'] = []; P['editions'] = {}; P['extend'] = {}; P['filled'] = TODAY
         json.dump(P, open(p, 'w'), ensure_ascii=False, indent=1)
     json.dump(F, open(FRESH, 'w'), ensure_ascii=False, indent=1)
     print(k, len(added), 'added:', added[:30])

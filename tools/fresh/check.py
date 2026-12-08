@@ -3,7 +3,7 @@ What it finds goes to tools/fresh/pending/<market>.json for fill.py to add.
 Usage: python3 tools/fresh/check.py [market ...]   (run from the repo root; work files in /home/claude/work/fresh)
 Sources the workspace can reach (GitHub, Scryfall) are checked here. Web-only sources (maker announcements,
 Wikipedia) are checked by Claude with web search, which writes the pending file by hand; this script then counts it."""
-import sys, os, re, json, csv, io, subprocess, collections, datetime, urllib.request
+import sys, os, re, json, csv, io, subprocess, collections, datetime, time, urllib.request, urllib.parse, urllib.error
 sys.path.insert(0, os.path.dirname(__file__))
 from lib import *
 
@@ -71,6 +71,35 @@ def ps_store(m):
         cands += [dict(e, key=key) for e in got.values()]
     st['ps_head'] = head
     return cands, head_date(r)
+# Switch 2: Wikipedia's list of Switch 2 games (CC BY-SA), released titles we don't have
+def _wclean(c):
+    c = re.sub(r'\{\{\s*sort\s*\|[^|}]*\|(.*?)\}\}', r'\1', c, flags=re.I)
+    c = re.sub(r'\{\{\s*nihongo[^|]*\|([^|}]*)[^}]*\}\}', r'\1', c, flags=re.I)
+    c = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r'\1', c); c = re.sub(r'\{\{.*?\}\}', '', c)
+    c = c.replace("''", '').strip(); c = re.sub(r'<br\s*/?>', ', ', c)
+    return re.sub(r'<[^>]+>', '', c).strip()
+def switch2_wiki():
+    u = 'https://en.wikipedia.org/w/api.php?action=parse&page=List_of_Nintendo_Switch_2_games&prop=wikitext&format=json&formatversion=2'
+    cache = os.path.join(W, 's2.json')
+    if os.path.exists(cache) and datetime.date.fromtimestamp(os.path.getmtime(cache)).isoformat() == TODAY: raw = open(cache).read()
+    else:
+        for k in range(5):
+            try: raw = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'CobraKind/0.1 (catalogue freshness check)'}), timeout=60).read().decode(); break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or k == 4: raise
+                time.sleep(20 * (k + 1))
+        open(cache, 'w').write(raw)
+    t = json.loads(raw)['parse']['wikitext']
+    t = re.sub(r'<ref[^>]*/>', '', t); t = re.sub(r'<ref.*?</ref>', '', t, flags=re.S)
+    ours = {norm(g['t']) for g in jload(D('p', 'switch2.json'))['games']}; out = {}
+    for r in t.split('\n|-'):
+        cells = [_wclean(x) for x in re.split(r'\n\||\|\|', r) if x.strip()]
+        if len(cells) < 4 or not cells[0]: continue
+        try: d = datetime.datetime.strptime(cells[3], '%B %d, %Y').date().isoformat()
+        except ValueError: continue
+        if d > TODAY or norm(cells[0]) in ours or norm(cells[0]) in out: continue
+        out[norm(cells[0])] = {'key': 'switch2', 'src': 'wiki', 't': cells[0], 'd': cells[1], 'p': cells[2], 'y': int(d[:4]), 'rd': d, 'rel': [{'r': 'World'}]}
+    return list(out.values())
 def modern():
     pl = [p for p in jload(D('platforms.json')) if p.get('mk') == 'modern']
     m = base('modern', name='Modern video games', unit='games', route='modern', items=sum(p['games'] for p in pl), cadence=7, fill='auto')
@@ -78,8 +107,7 @@ def modern():
     ps, psd = ps_store(m)
     x = clone('jnetu/XboxAllTitle'); xd = head_date(x)
     t = clone('blawar/titledb'); td = head_date(t)
-    p = pend_load('modern') or {'items': []}
-    web = [i for i in p['items'] if i.get('src') == 'web']
+    web = switch2_wiki()
     wp = {norm(i['t']): i for i in web}
     for i in ps:
         w = wp.get(norm(i['t']))
@@ -91,13 +119,13 @@ def modern():
     rate = lambda k: sum(1 for g in jload(D('p', k + '.json'))['games'] if g.get('y') == 2025) / 12
     est_x = round((rate('xsx') + rate('xone')) * months(xd, TODAY)); est_s = round(rate('switch') * months(td, TODAY))
     m.update(sources=[{'n': 'PlayStation Store title list (andshrew/PlayStation-Titles)', 'kind': 'auto', 'upstream': psd, 'found': len(ps)},
-                      {'n': 'Switch 2: Wikipedia list of Switch 2 games', 'kind': 'web', 'upstream': TODAY, 'found': len(web)},
+                      {'n': 'Switch 2: Wikipedia list of Switch 2 games', 'kind': 'auto', 'upstream': TODAY, 'found': len(web)},
                       {'n': 'Xbox title list (jnetu/XboxAllTitle)', 'kind': 'auto', 'upstream': xd, 'stale': True, 'est': est_x},
                       {'n': 'Switch title database (blawar/titledb)', 'kind': 'auto', 'upstream': td, 'stale': True, 'est': est_s},
                       {'n': '3DS, Vita and Wii U', 'kind': 'closed'}],
              gap=len(items), est=est_x + est_s, newest=TODAY[:7],
              status='gap' if items else ('stale' if est_x + est_s else 'current'),
-             note=f'The Xbox list stopped updating on {nice(xd)} and the Switch list on {nice(td)}: about {est_x} Xbox and {est_s} Switch releases since then need another source (retail lists or the stores).')
+             note=f'The Xbox list stopped updating on {nice(xd)} and the Switch list on {nice(td)}: about {est_x} Xbox and {est_s} Switch releases since then need another source. TheGamesDB has none of them yet; IGDB would (needs a Twitch developer key).')
 
 # ---------- pinball ----------
 def pinball():
@@ -147,15 +175,56 @@ def magic():
     MK['magic'].setdefault('pulled', '2026-12-07')
 
 # ---------- cars ----------
+VT = {'car': [], 'truck': ['Pickup'], 'multipurpose passenger vehicle (mpv)': []}
+def vpic(make, year, vt):
+    u = f'https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/{urllib.parse.quote(make)}/modelyear/{year}/vehicletype/{urllib.parse.quote(vt)}?format=json'
+    for t in range(3):
+        try: return [r['Model_Name'].strip() for r in json.load(urllib.request.urlopen(u, timeout=60))['Results'] if r['Make_Name'].lower() == make.lower()]
+        except Exception: time.sleep(2 + 3 * t)
+    return []
+HEAVY = re.compile(r'^(Freightliner|International|Western Star|Peterbilt|Kenworth|Mack|Hino|Isuzu Commercial)$')
+SKIPMD = re.compile(r"(cab over|cab behind|w/f7|semi|xcient|brightdrop|^rcv$|^edv$|platform truck|chassis|^'?\d+$)", re.I)
 def cars():
     C = jload(D('cars.json')); ny = max(r[1] for e in C for r in e['y'])
-    r = clone('abhionlyone/us-car-models-data')
-    ys = sorted(int(f[:4]) for f in git(r, 'ls-tree', '--name-only', 'HEAD').split('\n') if re.match(r'\d{4}\.csv$', f))
-    newer = [y for y in ys if y > ny]
+    makes = sorted({e['mk'] for e in C})
+    years = list(range(2025, int(TODAY[:4]) + 2))
+    rawp = os.path.join(W, 'vpic.json'); raw = jload(rawp) if os.path.exists(rawp) and jload(rawp).get('d') == TODAY else None
+    if not raw:
+        raw = {'d': TODAY, 'r': {}}
+        for mk in makes:
+            for y in years:
+                L = set()
+                for vt in ('car', 'truck', 'multipurpose passenger vehicle (mpv)'):
+                    L |= {(m, vt) for m in vpic(mk, y, vt)}; time.sleep(.15)
+                raw['r'][f'{mk}|{y}'] = sorted(L)
+        json.dump(raw, open(rawp, 'w'))
+    bym = collections.defaultdict(list)
+    for e in C: bym[e['mk']].append(e)
+    ext = collections.defaultdict(set); new = {}
+    for ky, L in raw['r'].items():
+        mk, y = ky.split('|'); y = int(y)
+        for md, vt in L:
+            n = norm(md)
+            if not n: continue
+            hit = [e for e in bym[mk] if norm(e['md']) == n] or [e for e in bym[mk] if len(n) >= 2 and norm(e['md']).startswith(n) and e['y'][-1][1] >= 2024]
+            if hit:
+                for e in hit: ext[e['s']].add(y)
+                continue
+            related = any(len(n) >= 3 and (norm(e['md']).startswith(n) or n.startswith(norm(e['md']))) for e in bym[mk])
+            trim = mk == 'BMW' and re.fullmatch(r'[a-z]{0,2}\d{2,3}[a-z]?', n)
+            if related or trim or HEAVY.match(mk) or SKIPMD.search(md) or (mk == 'Volvo' and n in ('vs', 'vt', 'vnl', 'vnr', 'vhd', 'vah')): continue
+            x = new.setdefault((mk, n), {'mk': mk, 'md': md, 'years': set(), 'bs': set()}); x['years'].add(y)
+            if vt == 'truck': x['bs'].add('Pickup')
+    last = {e['s']: e['y'][-1][1] for e in C}
+    extend = {s: sorted(v) for s, v in ext.items() if max(v) > last[s]}
+    newl = [{'mk': n['mk'], 'md': n['md'], 'years': sorted(n['years']), 'bs': sorted(n['bs'])} for n in new.values()]
+    pend_save('cars', {'checked': TODAY, 'extend': extend, 'items': newl})
+    gap = len(extend) + len(newl)
     base('cars', name='Cars and trucks', unit='models', route='cars', items=len(C), cadence=90, fill='auto', newest=str(ny),
-         sources=[{'n': 'US car models data (GitHub, CC BY 4.0)', 'kind': 'auto', 'upstream': head_date(r), 'found': len(newer), 'note': f'latest model year in the source: {ys[-1]}'}],
-         gap=len(newer), est=0, status='gap' if newer else ('stale' if int(TODAY[:4]) + 1 > ys[-1] else 'current'),
-         note=f'Model year {int(TODAY[:4]) + 1} cars are on sale, but the source stops at {ys[-1]} (last updated {nice(head_date(r))}). New model years need another source.')
+         sources=[{'n': 'NHTSA vehicle model list (vPIC, US government)', 'kind': 'auto', 'upstream': TODAY, 'found': gap, 'note': f'model years {years[0]} to {years[-1]}; heavy trucks and trim names left out'},
+                  {'n': 'US car models data (GitHub, CC BY 4.0)', 'kind': 'closed', 'note': 'the original list; it stops at model year 2024 for most models'}],
+         gap=gap, est=0, status='gap' if gap else 'current',
+         note=f'{len(extend)} models we list are still sold in later model years, and {len(newl)} models are new to us. Model years run a year ahead: {int(TODAY[:4]) + 1} cars are on sale now.')
     MK['cars'].setdefault('pulled', '2026-12-01')
 
 # ---------- Funko ----------
@@ -168,7 +237,7 @@ def funko():
              sources=[{'n': 'Open Funko Pop database (kennymkchan, GitHub)', 'kind': 'none', 'upstream': '2021-01-31', 'note': 'last updated January 2021; the repo is no longer online'},
                       {'n': 'Funko fandom wiki (Star Wars line)', 'kind': 'none', 'note': 'funko.fandom.com is not reachable from here'}],
              gap=0, est=est, status='nosource',
-             note=f'The list stops in January 2021. At the 2017 to 2019 pace in our own data that is about {est:,} items missing; Funko itself releases far more. New items come only from members until a licensed feed (hobbyDB, Funko) or an allowed source is set up.')
+             note=f'The list stops in January 2021. At the 2017 to 2019 pace in our own data that is about {est:,} items missing; Funko itself releases far more. hobbyDB and the Funko wiki block automated access, and funko.com\'s terms need checking, so new items come only from members until a licence (hobbyDB or Funko) is in place.')
         MK[key].setdefault('pulled', '2021-01-31')
 
 ALL = {'retro': retro, 'modern': modern, 'pinball': pinball, 'pokemon': pokemon, 'magic': magic, 'cars': cars, 'funko': funko}

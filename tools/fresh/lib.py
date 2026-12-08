@@ -98,3 +98,28 @@ def log_fill(F, key, added, note):
     m.setdefault('history', []).insert(0, {'d': TODAY, 'n': len(added), 'what': added[:12], 'note': note})
     m['history'] = m['history'][:20]
     m['filled'] = TODAY
+
+# ---------- cars ----------
+def _ranges(R, years):
+    R = [list(r) for r in R]
+    for y in sorted(years):
+        if any(a <= y <= b for a, b in R): continue
+        if R and y == R[-1][1] + 1: R[-1][1] = y
+        else: R.append([y, y])
+    return R
+
+def add_cars(extend, items):
+    """extend: {slug: [model years]} for models we list; items: [{mk, md, years, bs}] new models (appended)."""
+    C = jload(D('cars.json')); by = {e['s']: e for e in C}; out = []
+    for s, ys in extend.items():
+        e = by.get(s)
+        if not e: continue
+        R = _ranges(e['y'], ys)
+        if R != e['y']: e['y'] = R; out.append(f"{e['mk']} {e['md']} to {R[-1][1]}")
+    for it in items:
+        s = re.sub(r'[^a-z0-9]+', '-', f"{it['mk']} {it['md']}".lower()).strip('-')
+        if s in by: continue
+        e = {'s': s, 'mk': it['mk'], 'md': it['md'], 'y': _ranges([], it['years']), 'bs': it.get('bs') or []}
+        C.append(e); by[s] = e; out.append(f"{it['mk']} {it['md']} (new)")
+    if out: json.dump(C, open(D('cars.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    return out

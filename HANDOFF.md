@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796758577-2ede
+  - Latest version: 1796762116-b25f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1069,3 +1069,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Sources per market: retro closed (libretro database, yearly); modern: PlayStation Store list (andshrew, daily; new store IDs since `state.ps_commit`, kept only for publisher IDs that map to a publisher we already carry), Switch 2 Wikipedia (web), Xbox list (jnetu) stale since Jul 24 2026, Switch titledb stale since Oct 16 2026 (estimated ~147 missing); pinball web; Pokémon TCGdex GitHub; Magic Scryfall; cars us-car-models-data (stops at model year 2026); Funko none (list ends Jan 2021, ~2,500 estimated missing at our own 2017-19 pace).
 - **First fills (Dec 8):** pinball +3 machines (Back to the Future, Dutch Pinball 2027; The Big Lebowski Jesus Edition 2026; Road Trip, Ramp's 2025) + Cirqus Voltaire (Remake) Classic/Ringmaster editions; Resident Evil (World Pinball) skipped, Capcom denied a license. Modern +23 (19 Switch 2 released Nov 26–Dec 8, 4 PS5). New games are not tagged to a series (franchises.json) and have no genre.
 - **#admin-funko**: all 23,186 Funko items with drawn boxes, a line filter and a missing-photo CSV. No real photos: hobbyDB, funko.fandom (static.wikia.nocookie.net), funko.com are all unreachable from the workspace, and the kennymkchan repo is gone from GitHub. #admin-images hub now has a Funko card and links to freshness.
+
+## Dec 8 — Allowed sites: what got done (live 1796762116-b25f)
+- **TheGamesDB box art:** the public database file (cdn.thegamesdb.net/json/database-latest.json, no key) matched 12,027 more games: tools/art/tgdb_match.py (title + year within 1 = e, title = t, close title >= .92 = f "Check match") and tools/art/tgdb_fetch.py (medium front box art, 8 threads, web copies + colours, source `tgdb:<id>`). Retro now 41,567 of 48,150 (86%), modern 8,973 of 16,199 (55%). Zip: work/boxart/boxart-games-tgdb.zip (424 MB, same games/<key>/<i>.webp layout) + data/art/boxart-tgdb-manifest.csv. Admin pages show "TheGamesDB #id" with a link.
+- **Cars:** check.py now uses NHTSA vPIC (GetModelsForMakeYear per make, model years 2025 to next year, car/truck/MPV; raw cached in work/fresh/vpic.json). A vPIC model extends our models of the same make that equal it or start with it and were still sold in 2024 (our list is by cab/body variant); unrelated names are new models; heavy-truck makes, BMW trim numbers and cab/chassis names are left out. Fill: 353 models carried to 2025–2027, 56 new (Acura ADX, Kia K4, Rivian R2, Ferrari Amalfi…). New models have no body style.
+- **Switch 2:** check.py now reads Wikipedia's list (API wikitext, cached per day in work/fresh/s2.json, backs off on 429). Our Dec 3 list had missed 355 released games (mostly Jul–Nov 2026): all added. Switch 2 is now 794 games.
+- TheGamesDB has nothing for Xbox/Switch after mid 2026, so that gap (~147) still needs IGDB.
+- **Not done, waiting on JD:** see ACCOUNT_FOR_LATER.md (hobbyDB/fandom/IPDB behind Cloudflare bot checks; funko.com needs permission; OPDB and IGDB need keys; card images need a hosting decision).

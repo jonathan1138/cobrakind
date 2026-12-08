@@ -6361,7 +6361,7 @@ async function viewAdminGames(gm='retro'){
   const show=L.slice(0,A.n),keys=[...new Set(show.map(r=>r[1]))];const D={};(await Promise.all(keys.map(k=>load('data/p/'+k+'.json')))).forEach((d,j)=>D[keys[j]]=d.games);
   $('#admlist').innerHTML=show.length?show.map(r=>{const p=PK[r[1]],g=D[r[1]][r[2]],a=(ART[r[1]]||{})[r[2]],m=a?ADM_M[a[0]]:['No real art','none'];
    return `<div class="admrow"><div class="admpics"><figure>${gbox(g,p,r[2],a)}<figcaption>Drawn</figcaption></figure><figure>${admReal(r[1],r[2],a)}<figcaption>Real</figcaption></figure></div>
-   <div class="admtx"><a href="#g-${r[1]}-${r[2]}"><b>${esc(g.t)}</b></a><span>${esc(p.name)}${g.y?' · '+g.y:''}${g.p?' · '+esc(g.p):''}</span><i class="admtag ${m[1]}">${m[0]}</i>${a?`<small title="Source file">${esc(a[5])}.png</small>`:''}</div></div>`}).join(''):'<p class="empty">No games match.</p>';
+   <div class="admtx"><a href="#g-${r[1]}-${r[2]}"><b>${esc(g.t)}</b></a><span>${esc(p.name)}${g.y?' · '+g.y:''}${g.p?' · '+esc(g.p):''}</span><i class="admtag ${m[1]}">${m[0]}</i>${a?(String(a[5]).startsWith('tgdb:')?`<small>TheGamesDB <a href="https://thegamesdb.net/game.php?id=${esc(String(a[5]).slice(5))}" target="_blank" rel="noopener">#${esc(String(a[5]).slice(5))}</a></small>`:`<small title="Source file">${esc(a[5])}.png</small>`):''}</div></div>`}).join(''):'<p class="empty">No games match.</p>';
   $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
   const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
  const re=()=>{A.n=60;draw()};
@@ -6369,7 +6369,7 @@ async function viewAdminGames(gm='retro'){
  $('#admpk').onchange=e=>{A.pk=e.target.value;re()};
  document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
  $('#admcsv').onclick=async()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  const rows=[['Console','Game','Year','Real art','Source file','App route'].join(',')].concat(L.map(r=>{const a=(ART[r[1]]||{})[r[2]];return [qq(PK[r[1]].name),qq(r[0]),r[3]||'',qq(a?ADM_M[a[0]][0]:'Missing'),qq(a?a[5]+'.png':''),qq('#g-'+r[1]+'-'+r[2])].join(',')}));
+  const rows=[['Console','Game','Year','Real art','Source file','App route'].join(',')].concat(L.map(r=>{const a=(ART[r[1]]||{})[r[2]];return [qq(PK[r[1]].name),qq(r[0]),r[3]||'',qq(a?ADM_M[a[0]][0]:'Missing'),qq(a?(String(a[5]).startsWith('tgdb:')?'TheGamesDB '+String(a[5]).slice(5):a[5]+'.png'):''),qq('#g-'+r[1]+'-'+r[2])].join(',')}));
   const fn=gm+'-games-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'check':'real')+'.csv',body=rows.join('\n');
   /* in the artifact viewer files go through the downloads capability; elsewhere (local testing) a plain link */
   const dl=window.claude&&typeof claude.use==='function'?await claude.use('downloads').catch(()=>null):null;
