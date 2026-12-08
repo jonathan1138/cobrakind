@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796770431-1d6e
+  - Latest version: 1796773091-c9cb
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1107,3 +1107,9 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - `imgPrep()` now loads data/art/* for markets in Drawn too (colours), and for Real only when CK_IMG.base is set. Card art files change shape: pokemon {set:{num:[tcgdex id, frame, a0,a1,a2]}}, mtg {set:{cn:[flag, frame, a0,a1,a2]}} via tools/cards/palettes.py (done Dec 8: 130,721 scans; the code accepts both shapes).
 - Admin: per-market image pages show the new drawing in the Drawn column (`.admdrw`); report column renamed "Drawn".
 - settings/images is "drawn" for every market, so everyone now sees the drawings.
+
+## Dec 8 — Big logo on the Markets hero; admin tool cards; logo body through the gap (live 1796773091-c9cb)
+- Markets landing hero (`hubHead`, no side panel): the header mark is cloned at viewBox "0 0.5 64 64" into `.hubmark` on the right (`.hubhd.hasmark` grid 1fr auto), width clamp(150px,15vw,230px), no background; hidden at 760px and under.
+- Admin console: `.admtools` cards for Market images and Catalogue freshness above the tab bar (the two tabs were off-screen at the end of the scrolling bar).
+- Logo X2 improved (JD): the snake's hidden body now shows through the gap down the middle (gen8 `X_peek_thru`: the hidden path tail→neck drawn under the rows, clipped to x 30.3–33.7, stroke 2.9). App header mark, favicon, brand/logo and brand/finalists/x2-peeking-snake re-exported (export6.py OPTS now peekthru). X2c unchanged.
+- Image zips re-split under the 400 MB send limit into work/send/*.zip (34 parts) and sent with the earlier small ones.
