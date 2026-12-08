@@ -5582,6 +5582,26 @@ html body #app .adm .admnote{margin-top:18px}
 html body #app .adm .admlist.pinl .admpics figure{width:104px}
 html body #app .adm .admlist.pinl .admpics .pm{width:104px}
 html body #app .adm .admlist.pinl .admpics img,html body #app .adm .admlist.pinl .admnone{width:104px;height:114px}
+html body #app .adm .admlist.fkl .admpics figure{width:96px}html body #app .adm .admlist.fkl .admpics .fkob{width:96px}
+html body #app .adm .admlist.fkl .admnone{width:96px;height:128px}
+html body #app .adm .admtag.bad{background:rgba(244,63,94,.16);color:#FDA4AF}
+html body #app .fr .frlist{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px;margin:14px 0}
+html body #app .fr .frm{border:1px solid var(--hair);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+html body #app .fr .frh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+html body #app .fr .frh h2{font:700 20px/1.2 'Space Grotesk',sans-serif;margin:0 0 2px}
+html body #app .fr .frf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px;margin:0}
+html body #app .fr .frf div{display:flex;flex-direction:column;gap:1px}html body #app .fr .frf dt{font-size:12px;color:var(--smoke)}html body #app .fr .frf dd{margin:0;font-size:14px}
+html body #app .fr .frsrc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+html body #app .fr .frsrc li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}html body #app .fr .frsrc li>span{min-width:0}
+html body #app .fr .frsrc small{display:block;color:var(--smoke);font-size:12px}
+html body #app .fr .frk{flex:none;font:600 11px Inter,sans-serif;font-style:normal;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:var(--mist);margin-top:1px}
+html body #app .fr .frk.auto{border-color:rgba(74,222,128,.45);color:#86EFAC}html body #app .fr .frk.web{border-color:rgba(103,232,249,.45);color:#67E8F9}html body #app .fr .frk.none{border-color:rgba(244,63,94,.45);color:#FDA4AF}
+html body #app .fr .frnote{margin:0}
+html body #app .fr .frhist summary{cursor:pointer;font-size:13.5px;color:var(--mist)}html body #app .fr .frhist p{margin:6px 0 0;font-size:13px}html body #app .fr .frhist small{display:block;color:var(--smoke)}
+html body #app .fr .fract{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+html body #app .fr .fract .pbtn.go{background:var(--bone);color:var(--pg)}
+html body #app .fr .fract .pbtn[disabled]{opacity:.4;cursor:not-allowed}
+html body #app .fr .frq{color:var(--mist)}
 html body #app .adm .admhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
 html body #app .adm .admhub a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:12px;color:var(--bone);text-decoration:none}
 html body #app .adm .admhub a:hover{border-color:rgba(255,255,255,.35)}
@@ -6396,13 +6416,78 @@ async function viewAdminPinball(){
   admCsv('pinball-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'render-only':'real')+'.csv',[['IPDB','Machine','Maker','Year','Era','Real picture','Extra pictures','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.i];return [m.i,qq(m.t),qq(m.mf),m.y||'',qq(m.era||''),qq(a?PIN_K[a[0]][0]:'Missing'),qq(a?[...a[5]].map(c=>PIN_X[c]).join(' '):''),qq(a?'pinball/'+m.i+'.webp':''),qq('#pm-'+m.i)].join(',')})))};
  draw()}
 async function viewAdminImages(){
- const [S,PB,R,M,P]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json')]);
+ const [S,PB,R,M,P,FK,FX]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json')]);
  const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
- const L=[['#admin-games','Retro video games',n('retro'),c(R),'Box art'],['#admin-modern','Modern video games',n('modern'),c(M),'Box art'],['#admin-pinball','Pinball',PB.length,Object.keys(P).length,'Backglass, flyer or render']];
+ const L=[['#admin-games','Retro video games',n('retro'),c(R),'Box art'],['#admin-modern','Modern video games',n('modern'),c(M),'Box art'],['#admin-pinball','Pinball',PB.length,Object.keys(P).length,'Backglass, flyer or render'],['#admin-funko','Funko',FK.length+FX.length,0,'Box photos']];
  app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#home">Markets</a> / Admin: images</p><h1>Images by market</h1>
  <p class="lede">Each master market has its own image page: every item with its drawn picture and its real one, and a list of what is missing.</p>
  <div class="admhub">${L.map(([h,t,all,has,k])=>`<a href="${h}"><b>${t}</b><span>${fmt(has)} of ${fmt(all)} with a real picture (${Math.round(has*100/(all||1))}%)</span><small>${k}. ${fmt(all-has)} drawn only.</small></a>`).join('')}</div>
- <p class="small admnote">Other markets have no real images yet and use drawn pictures only.</p></div>`}
+ <p class="small admnote">Other markets have no real images yet and use drawn pictures only. To see how current each market's list is, open <a href="#admin-fresh">catalogue freshness</a>.</p></div>`}
+async function viewAdminFunko(){
+ const SA=st.adm||(st.adm={}),A=SA.fk||(SA.fk={q:'',ln:'pop',n:60});
+ const [FK,FX]=await Promise.all([load('data/funko.json'),load('data/funko_more.json')]);
+ const ALL=FK.map(m=>({m,pop:1})).concat(FX.map(m=>({m,pop:0})));
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#funko">Funko</a> / <a href="#admin-images">Admin: images</a> / Funko</p>
+ <h1>Images: Funko</h1>
+ <p class="lede">Every Pop! and every item in the other Funko lines with its drawn box. No real box photos yet: the places that have them (hobbyDB, the Funko fandom wiki, Funko's own site) can't be reached from where the images are gathered, so this page is also the full missing list.</p>
+ <div class="admstats"><div><b>${fmt(ALL.length)}</b><span>items</span></div><div><b>${fmt(FK.length)}</b><span>Pop! Vinyl</span></div><div><b>${fmt(FX.length)}</b><span>other lines</span></div><div><b>${fmt(ALL.length)}</b><span>missing a real photo (100%)</span></div></div>
+ <div class="admbar">${BSRCH('admq','Find an item',A.q,'Find a Funko item')}
+  <select id="admpk" aria-label="Line"><option value="pop"${A.ln==='pop'?' selected':''}>Pop! Vinyl</option><option value="more"${A.ln==='more'?' selected':''}>Other Funko lines</option><option value="all"${A.ln==='all'?' selected':''}>Everything</option></select>
+  <button type="button" class="pbtn sm" id="admcsv">Download the missing list (CSV)</button></div>
+ <p class="small" id="admcount"></p><div class="admlist fkl" id="admlist"></div><div class="admmore" id="admmore"></div>
+ <p class="small admnote">Members can still add a photo to any item. Once a box-photo source is allowed or licensed, real photos are gathered the same way as games and pinball.</p></div>`;
+ const pick=()=>{const q=A.q.trim().toLowerCase();return ALL.filter(x=>(A.ln==='all'||(A.ln==='pop')===!!x.pop)&&(!q||x.m.t.toLowerCase().includes(q)||(x.m.l||'').toLowerCase().includes(q)||String(x.m.n||'')===q))};
+ const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} item${L.length===1?'':'s'}`;
+  $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(({m,pop})=>`<div class="admrow"><div class="admpics"><figure>${pop?fkObj(m):fxObj(m)}<figcaption>Drawn</figcaption></figure><figure><div class="admnone"><span>No real photo yet</span></div><figcaption>Real</figcaption></figure></div>
+   <div class="admtx"><a href="#${pop?'fk':'fxi'}-${m.i}"><b>${esc(m.t)}</b></a><span>${pop?esc(m.l)+(m.n?' · #'+esc(m.n):''):esc(FXT[m.k].n)}${m.y?' · '+m.y:''}${m.x?' · '+esc(m.x):''}</span><i class="admtag none">No real photo</i></div></div>`).join(''):'<p class="empty">Nothing matches.</p>';
+  $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
+  const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
+ const re=()=>{A.n=60;draw()};
+ let t;$('#admq').oninput=e=>{A.q=e.target.value;clearTimeout(t);t=setTimeout(re,200)};
+ $('#admpk').onchange=e=>{A.ln=e.target.value;re()};
+ $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  admCsv('funko-missing-photos-'+A.ln+'.csv',[['Line','Item','Number','Year','Exclusive','App route'].join(',')].concat(L.map(({m,pop})=>[qq(pop?m.l:FXT[m.k].n),qq(m.t),qq(m.n||''),m.y||'',qq(m.x||''),qq('#'+(pop?'fk':'fxi')+'-'+m.i)].join(','))))};
+ draw()}
+
+/* ---------- catalogue freshness: each market against its sources (data/fresh.json, written by tools/fresh/check.py) ---------- */
+const FR_ST={current:['Current','ok'],gap:['New entries found','chk'],stale:['Source behind','chk'],nosource:['No source','bad'],due:['Check due','chk']};
+const FR_K={auto:'Automatic',web:'Web check',closed:'Closed',none:'Not reachable'};
+const frDate=d=>{if(!d)return '—';if(String(d).length===4)return String(d);const x=new Date(d.length===7?d+'-01T12:00':d+'T12:00');return d.length===7?x.toLocaleDateString('en-US',{month:'short',year:'numeric'}):x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const frDays=d=>d?Math.floor((Date.now()-new Date(d+'T12:00').getTime())/864e5):null;
+function frStatus(m){const due=frDays(m.checked)>m.cadence;return due&&m.status==='current'?'due':m.status}
+async function frDb(){if(frDb.p)return frDb.p;return frDb.p=(async()=>{const db=window.claude&&typeof claude.use==='function'?await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]).catch(()=>null):null;return db})()}
+async function viewAdminFresh(){
+ const F=await load('data/fresh.json').catch(()=>null);if(!F)return notFound();
+ const K=Object.keys(F.markets),Q=st.frq||(st.frq={});
+ const cnt={current:0,gap:0,stale:0,nosource:0,due:0};K.forEach(k=>cnt[frStatus(F.markets[k])]++);
+ app.innerHTML=`<div class="w adm fr"><p class="crumb"><a href="#home">Markets</a> / Admin: catalogue freshness</p>
+ <h1>Catalogue freshness</h1>
+ <p class="lede">How current each market's list is against its sources. <b>Check</b> looks upstream for anything new; <b>Fill</b> adds what the check found. New entries are added at the end of a list, so watchlists, posts and baskets keep pointing at the same items.</p>
+ <div class="admstats"><div><b>${cnt.current}</b><span>current</span></div><div><b>${cnt.gap+cnt.due}</b><span>need a check or fill</span></div><div><b>${cnt.stale}</b><span>source behind</span></div><div><b>${cnt.nosource}</b><span>no source</span></div></div>
+ <div class="admbar"><button type="button" class="pbtn" id="frall">Check every market</button><button type="button" class="pbtn sm" id="frcsv">Download this report (CSV)</button><span class="small" id="frmsg">Last full check ${frDate(F.checked)}.</span></div>
+ <div class="frlist">${K.map(k=>{const m=F.markets[k],s=FR_ST[frStatus(m)],dd=frDays(m.checked),due=new Date(new Date(m.checked+'T12:00').getTime()+m.cadence*864e5);
+  return `<section class="frm" data-k="${k}"><div class="frh"><div><h2>${esc(m.name)}</h2><span class="small">${fmt(m.items)} ${esc(m.unit)} · newest ${frDate(m.newest)}</span></div><i class="admtag ${s[1]}">${s[0]}</i></div>
+  <dl class="frf"><div><dt>Checked</dt><dd>${frDate(m.checked)}${dd?` (${dd} day${dd===1?'':'s'} ago)`:', today'}</dd></div><div><dt>Brought current</dt><dd>${frDate(m.pulled)}</dd></div><div><dt>Next check due</dt><dd>${due.toLocaleDateString('en-US',due.getFullYear()===new Date().getFullYear()?{month:'short',day:'numeric'}:{month:'short',day:'numeric',year:'numeric'})} <span class="small">(every ${m.cadence>=365?'year':m.cadence>=90?'quarter':m.cadence>=30?'month':m.cadence>=14?'two weeks':'week'})</span></dd></div><div><dt>Found, not yet added</dt><dd>${fmt(m.gap||0)}</dd></div>${m.est?`<div><dt>Probably missing</dt><dd>about ${fmt(m.est)}</dd></div>`:''}</dl>
+  <ul class="frsrc">${m.sources.map(x=>`<li><i class="frk ${x.kind}">${FR_K[x.kind]||x.kind}</i><span>${esc(x.n)}${x.upstream?` · updated ${frDate(x.upstream)}`:''}${x.stale?' · <b>behind</b>':''}${x.found?` · ${fmt(x.found)} new`:''}${x.est?` · about ${fmt(x.est)} missing`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span></li>`).join('')}</ul>
+  <p class="small frnote">${esc(m.note||'')}</p>
+  ${(m.history||[]).length?`<details class="frhist"><summary>Fills (${m.history.length})</summary>${m.history.map(h=>`<p><b>${frDate(h.d)}</b>: ${h.n?fmt(h.n)+' added':'nothing new'}${h.what&&h.what.length?` · ${h.what.map(esc).join(', ')}${h.n>h.what.length?', …':''}`:''}<small>${esc(h.note||'')}</small></p>`).join('')}</details>`:''}
+  <div class="fract"><button type="button" class="pbtn sm" data-frc="${k}">Check</button><button type="button" class="pbtn sm${m.gap?' go':''}" data-frf="${k}"${m.fill==='none'?' disabled title="No source to fill from"':''}>Fill${m.gap?' '+fmt(m.gap):''}</button><span class="small frq" data-frq="${k}"></span></div></section>`}).join('')}</div>
+ <p class="small admnote">Statuses come from the last check. A market turns to "Check due" once its check is older than its schedule. The page can't reach outside sources itself: a button sends the request, and the check or fill runs on the next pass (by Claude now, by the server once hosted), after which the result shows here.</p></div>`;
+ const showQ=()=>K.forEach(k=>{const q=Q[k],el=app.querySelector(`[data-frq="${k}"]`);if(!el)return;
+  el.textContent=!q?'':q.state==='done'?`${q.kind==='fill'?'Filled':'Checked'} ${new Date(q.done).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${q.result?': '+q.result:''}`:q.state==='local'?q.msg:`${q.kind==='fill'?'Fill':'Check'} requested ${new Date(q.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Runs on the next pass.`});
+ const db=await frDb();
+ if(db){try{db.collection('fills').onSnapshot(sn=>{sn.docs.forEach(d=>{const v=d.data();if(v)Q[d.id]=Object.assign({},v)});if(location.hash==='#admin-fresh')showQ()},()=>{})}catch(e){}}
+ const ask=async(k,kind)=>{const at=new Date().toISOString();
+  if(!db){Q[k]={state:'local',msg:`Can't send requests here. Ask Claude to ${kind==='fill'?'fill':'check'} ${F.markets[k].name.toLowerCase()}.`};showQ();return}
+  const who=await claude.use('user').then(u=>u&&u.name?u.name():null).catch(()=>null);
+  Q[k]={kind,at,state:'queued'};showQ();
+  try{await db.doc('fills/'+k).set({kind,at,state:'queued',by:who||''})}catch(e){Q[k]={state:'local',msg:'The request did not go through. Try again.'};showQ()}};
+ app.querySelectorAll('[data-frc]').forEach(b=>b.onclick=()=>ask(b.dataset.frc,'check'));
+ app.querySelectorAll('[data-frf]').forEach(b=>b.onclick=()=>ask(b.dataset.frf,'fill'));
+ $('#frall').onclick=async()=>{for(const k of K)await ask(k,'check');$('#frmsg').textContent=db?'Check requested for every market.':'Can’t send requests here. Ask Claude to run the catalogue check.'};
+ $('#frcsv').onclick=()=>{const qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  admCsv('catalogue-freshness-'+F.checked+'.csv',[['Market','Status','Items','Newest entry','Checked','Brought current','Found not added','Probably missing','Sources','Note'].join(',')].concat(K.map(k=>{const m=F.markets[k];return [qq(m.name),qq(FR_ST[frStatus(m)][0]),m.items,qq(m.newest),m.checked,m.pulled||'',m.gap||0,m.est||0,qq(m.sources.map(x=>x.n+(x.upstream?' ('+x.upstream+')':'')).join('; ')),qq(m.note||'')].join(',')})))};
+ showQ()}
 async function viewGame(key,i){
  const p=PK[key];if(!p)return notFound();
  const d=await load('data/p/'+key+'.json');const g=d.games[i];if(!g)return notFound();
@@ -9579,6 +9664,7 @@ async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').s
  <button type="button" data-mfav="1" aria-expanded="false">${ic('<path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/>')}My markets${F.length?`<i class="mb">${F.length}</i>`:''}</button>
  <div class="mfavl" hidden>${F.length?F.map(x=>`<a href="${x.href}"><span>${esc(x.n)}</span><small>${esc(x.t)}</small></a>`).join(''):''}<a class="fved" href="#me-favorites">${F.length?'Edit my markets':'Pin your markets'}</a></div>
  <a href="#admin-images">${ic('<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="9" rx="1"/><path d="M4 17 H20 M4 20.5 H14"/>')}Admin: market images</a>
+ <a href="#admin-fresh">${ic('<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/><path d="M12 8v4l2.5 2"/>')}Admin: catalogue freshness</a>
  <a href="#me-deals">${ic('<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15"/>')}Deals${act?`<i class="mb">${act}</i>`:''}</a>
  <a href="#me-posts">${ic('<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>')}Blotter</a>
  <a href="#me-saved">${ic('<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>')}Listings</a>
@@ -10810,6 +10896,8 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='admin-modern')await viewAdminGames('modern');
   else if(h==='admin-pinball')await viewAdminPinball();
   else if(h==='admin-images')await viewAdminImages();
+  else if(h==='admin-funko')await viewAdminFunko();
+  else if(h==='admin-fresh')await viewAdminFresh();
   else if(h==='modern')await viewGames('modern');
   else if(h==='mconsoles')viewConsoles('modern');
   else if(h==='mall-games')await viewAllGames('modern');
