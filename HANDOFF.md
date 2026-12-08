@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796689259-f12a
+  - Latest version: 1796689600-f69a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -952,3 +952,8 @@ In light mode, chat bubbles use the same light-blue card look as the board tiles
 - Theirs, and the Sell offer / Counter boxes, use the lighter step (#D4E1F3).
 - Colours are written pre-flip like the tile rule: `rgb(20,33,51)` and `rgb(13,22,36)`.
 - CSS block "LIGHT BUBBLES". Dark mode is unchanged.
+
+## 1796689600-f69a — Deeper blue for my chat bubbles; solid account menu
+- **Light-mode bubbles:** mine are now a clearly deeper blue, pre-flip `rgb(54,76,110)`, which shows as #A1B7D9. Theirs and the offer/counter boxes are the board-tile blue, pre-flip `rgb(20,33,51)`, which shows as #D4E1F3. These were measured from screenshots; the first version rendered lighter than its comment said (#D4E1F3 / #E2EBF9).
+- **Tip:** to pick a light-mode colour, paint swatches in light mode and sample the screenshot pixels. The double flip makes guessing unreliable.
+- **Account menu:** the menu under the avatar (`#mem`) is solid `rgb(17,27,46)` with no blur. That's solid navy in dark mode and solid light in light mode. The other drop-downs (Markets menu `#mkm`, pickers) stay see-through glass. CSS block "SOLID AVATAR MENU".

@@ -35,7 +35,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796689259-f12a** (light-mode chat bubbles match cards). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796689600-f69a** (deeper blue bubbles, solid account menu). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |
@@ -181,6 +181,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 
 **Drop-downs (both themes)**
 - `.ckpick, .menu, .memenu, .favm` are see-through glass: `rgba(17,27,46,.5)`, 10px blur, white 18% border.
+- Exception: the account menu under the avatar (`#mem`) is solid, with no blur (JD, Dec 7).
 
 ## 7. Gotchas learned the hard way
 
