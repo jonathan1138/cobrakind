@@ -5581,6 +5581,18 @@ html body #app .adm .admmore{display:flex;justify-content:center;margin:16px 0}
 html body #app .adm .admnote{margin-top:18px}
 @media(max-width:760px){html body #app .adm .admstats{grid-template-columns:1fr 1fr}html body #app .adm .admlist{grid-template-columns:1fr}html body #app .adm .admbar select{flex:1 1 100%;max-width:none}html body #app .adm .admpics figure{width:72px}html body #app .adm .admpics svg,html body #app .adm .admpics img,html body #app .adm .admnone{width:72px;height:98px}}
 html body #app .crumb .admlink{float:right;font-size:12.5px;color:var(--smoke)}
+/* BASKET LISTINGS (Dec 8): the note on a listing that is part of a basket */
+html body .bktag{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;color:var(--cobra);text-decoration:none;font:500 13px/1.3 Inter,sans-serif}
+html body .bktag svg{flex:none}html body .bktag span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .bktag b{font-weight:600}html body .bktag:hover span{text-decoration:underline}
+html body .bktag.sm{font-size:11.5px;gap:4px}
+html body .l2p.r .l2r4{display:flex;justify-content:flex-end}html body .l2p .l2r4 .bktag{max-width:100%}
+html body .ppbk{margin:10px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cobra) 45%,transparent);background:color-mix(in srgb,var(--cobra) 8%,transparent)}
+html body .ppbk p{margin:4px 0 0}
+/* STICKY TAP HIGHLIGHT (Dec 8): on phones a tapped chip kept its hover look, so two chips looked selected. Hover looks only where there's a real pointer */
+@media (hover:none){html body .brquick a:not(.on):hover{background:transparent!important;background-image:none!important}}
+html body .bktag .bks{display:none}
+@media(max-width:760px){html body .bktag.sm .bkl{display:none}html body .bktag.sm .bks{display:inline;font-weight:600}}
 </style>
 </head>
 <body>
@@ -6161,7 +6173,7 @@ function itemPage(o){
   const me={ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E'};
   const sub=x.self?(want?'Your want':'Your listing')+(cond?' · '+esc(cond):''):`<span class="l2c">${esc(cond)}${cond&&want?' or better':''}${cond?' · ':''}</span><span class="txd">${x.d} mi</span>`;
   const by=x.self?`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(me)}<b>You</b>`:`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(x)}<b>${esc(x.n)}</b><span class="l2st">★${x.st||3}</span>`;
-  const r4=x.self?'Posted just now':`Posted ${ago(1+(hash(o.id+(want?'l':'r')+k)%60))}<span class="l2dl"> · ${x.dl?'Can deliver':'Pickup only'}</span>`;
+  const r4=x.bk?bkTag(x.bk,1):x.self?'Posted just now':`Posted ${ago(1+(hash(o.id+(want?'l':'r')+k)%60))}<span class="l2dl"> · ${x.dl?'Can deliver':'Pickup only'}</span>`;
   const px=x.open?`<span class="px open">${want?OPEN_TXT:OPEN_SELL}</span>`:`<span class="px" style="${pxSt(x,want?RA:RB,want?'a':'b')}">${money(x.p)}</span>`;
   return `<span class="fill" style="${fillSt(x,want?RA:RB,want?'a':'b')}"></span>${l2ph(x,side,k)}<b class="l2t">${x.self?'<span class="metag">You</span> ':''}${t}</b><span class="l2s">${sub}</span><span class="l2by">${by}</span><span class="l2r4">${r4}</span>${px}`};
  const lv=[];const nE=!rt&&(!L.length||!Rt.length);const N=nE?Math.max(n,1):n;
@@ -6233,7 +6245,7 @@ ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good St
  const openLk=el=>{const s=el.dataset.lk[0],k=+el.dataset.lk.slice(1),x=(s==='l'?L:Rt)[k];if(!x)return;const want=s==='l';
   const mp=x.self?st.posts.find(p=>p.item===o.id&&p.side===(want?'bid':'sell')&&(x.open?p.open:p.price===Math.round(x.p))):null;
   const e={open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),pt:x.open?OT(!want):money(x.p),d:x.self?0:x.d,age:x.self?0:1+(hash(o.id+s+k)%60),n:1,stars:x.st||3,dl:x.dl?1:0,href:location.hash||'#home',tags:[o.cat],mine:x.self?1:0,vs:0,np:x.open?1:0};
-  const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:CL[st.cond]||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||''});NAV.h='post-'+key};
+  const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:CL[st.cond]||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||'',bk:x.bk||null});NAV.h='post-'+key};
  placeL2Map();requestAnimationFrame(placeL2Map);setTimeout(placeL2Map,300);
  app.querySelectorAll('[data-lk]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button,a'))return;openLk(el)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLk(el)}}});
  app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare({title:o.title,text:`${o.title}${o.sub?' ('+o.sub+')':''} on Cobra Kind`,url:location.href.replace(/-(market|ratings|reviews)$/,'')}));
@@ -7828,11 +7840,26 @@ function deepen(o){const M=o.M;const R=rng('deep'+o.id+'-'+st.cond+'-'+st.ed);co
 function mergeMine(o){
  const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);return mergeMine2({...o,M:M0});
 }
+/* BASKET LISTINGS (Dec 8): every basket for sale holding an item it hasn't sold is a listing on that item's board, from
+   the basket's owner, and says so with a link to the basket. An owner who already lists the item has that listing tagged
+   instead of a second row. Whole-only baskets say the piece goes only with the basket. */
+function bkListings(ref){if(!ref)return [];const out=[];
+ [...myBaskets(),...commBaskets()].forEach(c=>{if(c.vis!=='sale'||bkWant(c)||(c.sale&&c.sale.done))return;
+  const k=c.refs.findIndex((r,j)=>r===ref&&!((c.items||[])[j]||{}).sold);if(k<0)return;const mi=(c.items||[])[k]||{};
+  out.push({id:c.id,name:c.name,owner:c.mine?'You':c.owner,mine:!!c.mine,whole:!(c.sale&&c.sale.pieces),ask:mi.ask||null})});return out}
+function bkTag(b,sm){return `<a class="bktag${sm?' sm':''}" href="#basket-${esc(b.id)}" aria-label="In basket: ${esc(b.name)}${b.whole?', sold as a whole':''}">${BKICO(sm?12:14)}<span class="bkl">In basket: <b>${esc(b.name)}</b>${b.whole?' (sold as a whole)':''}</span>${sm?'<span class="bks">In a basket</span>':''}</a>`}
 function mergeMine2(o){
  const M=o.M,mine=st.posts.filter(x=>x.item===o.id&&(x.cond===st.cond||x.cond===-1)&&(!o.eds||o.eds.length<2||x.ed===st.ed));
  const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),year:x.year,miles:x.miles,p:x.open?null:x.price,open:x.open?1:0,side:s,dl:x.deliver&&/deliver|ship/i.test(x.deliver)?1:0}));
  const ord=(L,dir)=>[...L.filter(x=>!x.open).sort((a,b)=>dir*(a.p-b.p)),...L.filter(x=>x.open)];
- return {...M,wants:ord([...M.wants,...r('bid')],-1),offers:ord([...M.offers,...r('sell')],1)};
+ let offers=[...M.offers,...r('sell')];
+ const B=bkListings(hrefRef(o.href||location.hash));
+ if(B.length){const ps=offers.filter(x=>!x.open&&x.p!=null).map(x=>x.p).sort((a,b)=>a-b),mid=ps.length?ps[ps.length>>1]:null;
+  B.forEach(b=>{const hit=offers.find(x=>!x.bk&&(b.mine?x.self:x.n===b.owner));
+   if(hit){hit.bk=b;return}
+   const p=b.ask||mid,op=p==null?1:0;   /* nothing to price it from: an open listing, make an offer */
+   offers.push(b.mine?{...meRow(),p,open:op,bk:b}:{n:b.owner,ini:b.owner.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2),ac:'#77726A',st:4,d:2+hash(b.id)%22,dl:0,p,open:op,bk:b})})}
+ return {...M,wants:ord([...M.wants,...r('bid')],-1),offers:ord(offers,1)};
 }
 function mergeRates(o){
  const R=o.Rr,mine=st.rates.filter(x=>x.item===o.id);if(!mine.length)return R;
@@ -8188,6 +8215,7 @@ async function viewPost(key){
     <span class="ppside">${esc(x.label)}</span>
     <h1 class="clip" title="${esc(x.t)}">${esc(x.t)}</h1>
     <div class="ppprice"><b class="${x.open?'open':''}">${esc(priceTxt)}</b><span>${x.open?(want?'No price yet. Send them an offer':'Make them an offer'):want?'Will pay up to':generalTab?'':'Asking'}${!want&&x.vs&&!x.open?`, ${x.vs<0?Math.round(-x.vs*100)+'% under':Math.round(x.vs*100)+'% over'} fair value`:''}</span></div>
+    ${x.bk?`<div class="ppbk">${bkTag(x.bk)}${x.bk.whole?'<p class="small">This piece is sold only with the rest of the basket.</p>':'<p class="small">Buy this piece on its own, or the whole basket.</p>'}</div>`:''}
     <div class="ppacts">${primary}</div>
     <div class="ppmini"><button type="button" data-pa="save" aria-pressed="${saved}" class="${saved?'on':''}">${ICON_SAVE}${saved?'Saved':'Save'}</button><button type="button" data-pa="share">${ICON_SHARE}Share</button>${me?'':'<button type="button" data-pa="report">Report</button>'}</div>
    </div>
@@ -9231,10 +9259,10 @@ function mapPlace(home,d,seed,D){const R=rng('map'+seed),a0=R()*Math.PI*2,dd=Mat
 function nearCity(D,ll){let b=null,bd=1e9;D.cities.forEach(c=>{const dy=(c.c[1]-ll[0])*69,dx=(c.c[0]-ll[1])*69*Math.cos(ll[0]*Math.PI/180),dd=dx*dx+dy*dy;if(dd<bd){bd=dd;b=c}});return b?b.n:''}
 async function drawBase(L,el,D,opts){
  /* real site: the provider's street tiles, whole country, no region edge; everything drawn on top is unchanged */
- if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:4,maxZoom:c.maxZoom||14,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:45,zoomDelta:1.33});
+ if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:4,maxZoom:c.maxZoom||14,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:39,zoomDelta:1.55});
   const sz=c.provider==='custom'?(c.size||256):(P.size||256);L.tileLayer(P.tiles(c),{tileSize:sz,zoomOffset:sz===512?-1:0,maxZoom:c.maxZoom||14,attribution:c.attribution||P.attr,className:'cktiles'}).addTo(m);
   if(!opts.mini)m.attributionControl.setPrefix('');return m}
- const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:45,zoomDelta:1.33,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
+ const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:39,zoomDelta:1.55,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
  if(!opts.mini)m.attributionControl.setPrefix('').addAttribution('Map data: Natural Earth, US Census');
  const ll=r=>r.map(p=>[p[1],p[0]]);
  D.urban.forEach(u=>L.polygon(u.p.map(P=>P.map(ll)),{stroke:false,fillColor:'#1d2840',fillOpacity:.75,interactive:false}).addTo(m));
