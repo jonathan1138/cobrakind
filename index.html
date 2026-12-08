@@ -5602,6 +5602,19 @@ html body #app .fr .fract{display:flex;align-items:center;gap:8px;flex-wrap:wrap
 html body #app .fr .fract .pbtn.go{background:var(--bone);color:var(--pg)}
 html body #app .fr .fract .pbtn[disabled]{opacity:.4;cursor:not-allowed}
 html body #app .fr .frq{color:var(--mist)}
+html body #app .imr .imtab{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:12px;margin:14px 0;overflow:hidden}
+html body #app .imr .imr0,html body #app .imr .imrow{display:grid;grid-template-columns:minmax(0,2.6fr) repeat(4,minmax(0,.8fr)) minmax(0,1.3fr);gap:12px;align-items:center;padding:12px 16px}
+html body #app .imr .imr0{font-size:12px;color:var(--smoke);border-bottom:1px solid var(--hair)}
+html body #app .imr .imrow+.imrow{border-top:1px solid var(--hair)}
+html body #app .imr .imrow>span{font-size:15px;font-variant-numeric:tabular-nums}html body #app .imr .imrow>span small{color:var(--smoke);font-size:12px;margin-left:3px}
+html body #app .imr .imn{display:flex;flex-direction:column;gap:3px;min-width:0}html body #app .imr .imn b{font:700 16px 'Space Grotesk',sans-serif}html body #app .imr .imn a{color:var(--bone)}
+html body #app .imr .imn small{font-size:12px;color:var(--smoke)}html body #app .imr .imnx{color:var(--mist)!important}
+html body #app .imr .imbar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:3px 0;max-width:280px}html body #app .imr .imbar i{display:block;height:100%;background:#4ADE80}
+html body #app .imr .imact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}html body #app .imr a.pbtn{text-decoration:none;display:inline-flex;align-items:center}
+html body #app .imr .imst{flex-basis:100%;font-size:12px;color:var(--mist)}
+@media(max-width:860px){html body #app .imr .imr0{display:none}html body #app .imr .imrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ html body #app .imr .imn,html body #app .imr .imact{grid-column:1/-1}
+ html body #app .imr .imrow>span{display:flex;flex-direction:column;font-size:15px}html body #app .imr .imrow>span::before{content:attr(data-l);font-size:12px;color:var(--smoke)}html body #app .imr .imrow>span small{margin-left:0}}
 html body #app .adm .admhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
 html body #app .adm .admhub a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:12px;color:var(--bone);text-decoration:none}
 html body #app .adm .admhub a:hover{border-color:rgba(255,255,255,.35)}
@@ -6415,14 +6428,46 @@ async function viewAdminPinball(){
  $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
   admCsv('pinball-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'render-only':'real')+'.csv',[['IPDB','Machine','Maker','Year','Era','Real picture','Extra pictures','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.i];return [m.i,qq(m.t),qq(m.mf),m.y||'',qq(m.era||''),qq(a?PIN_K[a[0]][0]:'Missing'),qq(a?[...a[5]].map(c=>PIN_X[c]).join(' '):''),qq(a?'pinball/'+m.i+'.webp':''),qq('#pm-'+m.i)].join(',')})))};
  draw()}
+const IMGM=[
+ {k:'retro',n:'Retro video games',page:'#admin-games',kind:'Box art',src:'libretro box-art scans, then TheGamesDB',next:'The rest need IGDB (Twitch developer keys) or member photos.'},
+ {k:'modern',n:'Modern video games',page:'#admin-modern',kind:'Box art',src:'libretro box-art scans, then TheGamesDB',next:'Recent Switch, Switch 2, Xbox and PS5 releases need IGDB (Twitch developer keys).'},
+ {k:'hw',n:'Game hardware',page:'',kind:'Product photos',src:'none yet',next:'Consoles, controllers and add-ons have drawings only. No source chosen yet.'},
+ {k:'pinball',n:'Pinball',page:'#admin-pinball',kind:'Backglass, flyer or render',src:'virtual pinball community (vpinmediadb, VPS)',next:'The rest need an OPDB API token, or IPDB permission.'},
+ {k:'funko',n:'Funko Pop! Vinyl',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Needs a hobbyDB licence; the Funko affiliate feed would cover new releases.'},
+ {k:'funko_more',n:'Other Funko lines',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Same as Pop! Vinyl: hobbyDB licence or the Funko affiliate feed.'},
+ {k:'pokemon',n:'Pokémon cards',page:'',kind:'Card scans',src:'TCGdex (reachable)',next:'Ready to gather once we decide to host copies or show TCGdex images directly.'},
+ {k:'magic',n:'Magic: The Gathering cards',page:'',kind:'Card scans',src:'Scryfall (reachable)',next:'Ready to gather once we decide to host copies or show Scryfall images directly.'},
+ {k:'cars',n:'Cars and trucks',page:'',kind:'Model photos',src:'none yet',next:'Drawings only. No photo source chosen yet.'}];
 async function viewAdminImages(){
- const [S,PB,R,M,P,FK,FX]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json')]);
+ const [S,PB,R,M,P,FK,FX,PKD,MS,CA]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json')]);
  const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
- const L=[['#admin-games','Retro video games',n('retro'),c(R),'Box art'],['#admin-modern','Modern video games',n('modern'),c(M),'Box art'],['#admin-pinball','Pinball',PB.length,Object.keys(P).length,'Backglass, flyer or render'],['#admin-funko','Funko',FK.length+FX.length,0,'Box photos']];
- app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#home">Markets</a> / Admin: images</p><h1>Images by market</h1>
- <p class="lede">Each master market has its own image page: every item with its drawn picture and its real one, and a list of what is missing.</p>
- <div class="admhub">${L.map(([h,t,all,has,k])=>`<a href="${h}"><b>${t}</b><span>${fmt(has)} of ${fmt(all)} with a real picture (${Math.round(has*100/(all||1))}%)</span><small>${k}. ${fmt(all-has)} drawn only.</small></a>`).join('')}</div>
- <p class="small admnote">Other markets have no real images yet and use drawn pictures only. To see how current each market's list is, open <a href="#admin-fresh">catalogue freshness</a>.</p></div>`}
+ const T={retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),0],pinball:[PB.length,Object.keys(P).length],
+  funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,0],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),0],cars:[CA.length,0]};
+ const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
+ const Q=st.imgq||(st.imgq={});
+ app.innerHTML=`<div class="w adm imr"><p class="crumb"><a href="#home">Markets</a> / Admin: images</p><h1>Images by market</h1>
+ <p class="lede">Every live market: how many items have a real picture, how many don't, and how many show the drawn picture instead. Every item has a drawing, so nothing is ever blank. Open a market's image page to see each item, or send a request to gather more real pictures.</p>
+ <div class="admstats"><div><b>${fmt(tot)}</b><span>items in ${IMGM.length} markets</span></div><div><b>${fmt(has)}</b><span>with a real picture (${pc(has,tot)}%)</span></div><div><b>${fmt(tot-has)}</b><span>without one (${pc(tot-has,tot)}%)</span></div><div><b>${fmt(tot)}</b><span>with a drawn fallback (100%)</span></div></div>
+ <div class="admbar"><button type="button" class="pbtn sm" id="imcsv">Download this report (CSV)</button><a class="pbtn sm" href="#admin-fresh">Catalogue freshness</a></div>
+ <div class="imtab" role="table" aria-label="Images by market"><div class="imr0" role="row"><span role="columnheader">Market</span><span role="columnheader">Items</span><span role="columnheader">Real picture</span><span role="columnheader">No real picture</span><span role="columnheader">Drawn fallback</span><span role="columnheader">Request</span></div>
+ ${IMGM.map(m=>{const [t,h]=T[m.k],p=pc(h,t);return `<div class="imrow" role="row" data-k="${m.k}">
+  <div class="imn" role="cell"><b>${m.page?`<a href="${m.page}">${esc(m.n)}</a>`:esc(m.n)}</b><small>${esc(m.kind)} · source: ${esc(m.src)}</small><div class="imbar" aria-hidden="true"><i style="width:${p}%"></i></div><small class="imnx">${esc(m.next)}</small></div>
+  <span role="cell" data-l="Items">${fmt(t)}</span><span role="cell" data-l="Real picture">${fmt(h)} <small>${p}%</small></span><span role="cell" data-l="No real picture">${fmt(t-h)} <small>${100-p}%</small></span><span role="cell" data-l="Drawn fallback">${fmt(t)} <small>100%</small></span>
+  <div class="imact" role="cell">${m.page?`<a class="pbtn sm" href="${m.page}">Open</a>`:''}<button type="button" class="pbtn sm" data-imq="${m.k}">Request a fill</button><small class="imst" data-ims="${m.k}"></small></div></div>`}).join('')}</div>
+ <p class="small admnote">A request goes to the next pass (by Claude now, by the server once hosted). Where a source needs a licence or a key, the request stays open until that is in place. Member photos always show first on an item when there is one.</p></div>`;
+ const fmtT=x=>new Date(x).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ const show=()=>IMGM.forEach(m=>{const q=Q[m.k],el=app.querySelector(`[data-ims="${m.k}"]`),b=app.querySelector(`[data-imq="${m.k}"]`);if(!el)return;
+  el.textContent=!q?'':q.state==='local'?q.msg:q.state==='done'?`Done ${fmtT(q.done)}${q.result?': '+q.result:''}`:q.state==='blocked'?`Waiting: ${q.result||'needs a source'}`:`Requested ${fmtT(q.at)}. Runs on the next pass.`;
+  if(b)b.textContent=q&&(q.state==='queued'||q.state==='blocked')?'Cancel request':'Request a fill'});
+ const db=await frDb();
+ if(db){try{db.collection('fills').onSnapshot(sn=>{sn.docs.forEach(d=>{if(d.id.startsWith('img-')){const v=d.data();if(v)Q[d.id.slice(4)]=Object.assign({},v)}});if(location.hash==='#admin-images')show()},()=>{})}catch(e){}}
+ app.querySelectorAll('[data-imq]').forEach(b=>b.onclick=async()=>{const k=b.dataset.imq,q=Q[k],open=q&&(q.state==='queued'||q.state==='blocked');
+  if(!db){Q[k]={state:'local',msg:'Can’t send requests here. Ask Claude to gather images for this market.'};show();return}
+  try{if(open){await db.doc('fills/img-'+k).set({kind:'images',state:'canceled',at:new Date().toISOString()});Q[k]={state:'canceled'};show();Q[k]=null;show()}
+   else{const at=new Date().toISOString();Q[k]={kind:'images',at,state:'queued'};show();await db.doc('fills/img-'+k).set({kind:'images',at,state:'queued'})}}catch(e){Q[k]={state:'local',msg:'The request did not go through. Try again.'};show()}});
+ $('#imcsv').onclick=()=>{const qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  admCsv('images-by-market.csv',[['Market','Items','Real picture','No real picture','Drawn fallback','Real picture %','Kind','Source','Next step'].join(',')].concat(IMGM.map(m=>{const [t,h]=T[m.k];return [qq(m.n),t,h,t-h,t,pc(h,t),qq(m.kind),qq(m.src),qq(m.next)].join(',')})))};
+ show()}
 async function viewAdminFunko(){
  const SA=st.adm||(st.adm={}),A=SA.fk||(SA.fk={q:'',ln:'pop',n:60});
  const [FK,FX]=await Promise.all([load('data/funko.json'),load('data/funko_more.json')]);

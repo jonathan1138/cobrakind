@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796762116-b25f
+  - Latest version: 1796763176-ef8a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1076,3 +1076,8 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - **Switch 2:** check.py now reads Wikipedia's list (API wikitext, cached per day in work/fresh/s2.json, backs off on 429). Our Dec 3 list had missed 355 released games (mostly Jul–Nov 2026): all added. Switch 2 is now 794 games.
 - TheGamesDB has nothing for Xbox/Switch after mid 2026, so that gap (~147) still needs IGDB.
 - **Not done, waiting on JD:** see ACCOUNT_FOR_LATER.md (hobbyDB/fandom/IPDB behind Cloudflare bot checks; funko.com needs permission; OPDB and IGDB need keys; card images need a hosting decision).
+
+## Dec 8 — Images by market report (live 1796763176-ef8a)
+- #admin-images (account menu "Admin: market images") is now the report: one row per market (`IMGM`: retro, modern, hardware, pinball, Funko Pop!, other Funko, Pokémon, Magic, cars) with items, real picture, no real picture, drawn fallback (always 100%), kind, source, next step; totals; CSV. Counts are computed in the page from the data files.
+- Each row: Open (its image page where one exists) and Request a fill / Cancel request. Requests are db docs `fills/img-<market>` `{kind:'images', at, state:'queued'|'canceled'}`; Claude answers with `state:'done'` + result, or `state:'blocked'` + result (shown as "Waiting: …") when a licence/key is needed.
+- Totals Dec 8: 227,743 items, 51,779 with a real picture (23%).

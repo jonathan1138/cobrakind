@@ -36,7 +36,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796762116-b25f** (TheGamesDB box art, 2025-27 cars, 355 Switch 2 games). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796763176-ef8a** (Images by market report with fill requests). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |
@@ -223,7 +223,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 11. **Images plan (Dec 8, planning, nothing built):** drawn art is primary in every market, with a switch to flip to real images. Image references on hand today: games 19,667 of 63,971 (libretro-thumbnails box-art names in `img`); pinball 6,281 IPDB ids; Pokémon about 95% by URL pattern; Magic by set+number only (Scryfall ID not kept); Funko and cars none.
 12. **Box art hosting (JD to do within ~30 days of Dec 8):** web copies are packaged in the workspace /home/claude/work/boxart: retro boxart-web-part1..4.zip (~1.3 GB, `games/<key>/<i>.webp`), modern boxart-modern.zip (48 MB, same `games/` layout, 1,385 games), pinball boxart-pinball.zip (210 MB, `pinball/<ipdb>.webp` plus `-flyer`, `-cab`, `-pf` extras, 1,239 machines). Each zip has its manifest CSV. Walk JD through a DigitalOcean Spaces bucket + CDN, upload, then set CK_IMG.base. See HANDOFF Dec 8.
 15. **Waiting on JD:** ACCOUNT_FOR_LATER.md lists the sources still blocked and what he needs to do (licences, OPDB token, Twitch/IGDB keys, Funko permission).
-14. **Catalogue freshness pass:** when JD asks (or presses Check/Fill), read `db_list fills` on the app, run tools/fresh/check.py (web-search pinball and Switch 2 first, write pending), fill.py, republish data, write `state:'done'` + result to each fills doc. See HANDOFF Dec 8.
+14. **Catalogue freshness pass:** when JD asks (or presses Check/Fill/Request a fill), read `db_list fills` on the app (docs `img-<market>` are image requests), run tools/fresh/check.py (web-search pinball and Switch 2 first, write pending), fill.py, republish data, write `state:'done'` + result to each fills doc. See HANDOFF Dec 8.
 13. **Image gaps:** modern box art came only from libretro-thumbnails (3DS 96%, Wii U 33%, PS4/Vita under 1%, none for Switch, Switch 2, PS5, Xbox One, Series X|S). Pinball came from the virtual pinball community (vpinmediadb backglass/flyer/cabinet, VPS screenshots), 20% of IPDB machines. Better sources (IPDB, OPDB, TheGamesDB, IGDB) are blocked from the workspace; JD can allow them in claude.ai settings.
 9. Earlier backlog:
    - Rent / Buy split for real estate
