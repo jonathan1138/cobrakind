@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796688915-5ee2
+  - Latest version: 1796689259-f12a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -945,3 +945,10 @@ Every English Pokémon card is now its own market: 20,776 cards in 177 sets, fro
 - `tools/check/jump.py` now also checks two Pokémon cards, so it prints **24**.
 - Tests: `tools/tcg/test_pokemon.py` (22 checks, desktop dark and phone light).
 - Magic is still waiting on JD to allow api.scryfall.com and data.scryfall.io.
+
+## 1796689259-f12a — Light-mode chat bubbles match the cards
+In light mode, chat bubbles use the same light-blue card look as the board tiles, with the same hairline edge and soft shadow:
+- My bubbles use the deeper top-tier blue (#C6D7ED).
+- Theirs, and the Sell offer / Counter boxes, use the lighter step (#D4E1F3).
+- Colours are written pre-flip like the tile rule: `rgb(20,33,51)` and `rgb(13,22,36)`.
+- CSS block "LIGHT BUBBLES". Dark mode is unchanged.
