@@ -5460,14 +5460,38 @@ html body .ckaskb p.pbad{margin:6px 0 0;font-size:13px}
 .clfk .tcob{max-width:78px}
 html body .l2p .l2pi>.tcob{max-width:none;width:100%}
 @media(max-width:760px){.tchero .tcob{max-width:150px}}
-/* LIGHT BUBBLES (Dec 7) — in light mode chat bubbles are the same light-blue cards as the board tiles. Written pre-flip like the
-   tile rule. Measured on screen: my bubbles rgb(54,76,110) show as #A1B7D9 (a clearly deeper blue), theirs and the
-   offer/counter boxes rgb(20,33,51) show as #D4E1F3 (the board tile blue); both with the tiles' hairline edge and soft shadow. */
-html[data-theme=light] .thpane .msg :is(p,.offc){color:var(--bone)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.08),0 6px 16px -8px rgba(255,255,255,.22)!important}
-html[data-theme=light] .thpane .msg.mine p{background:rgb(54,76,110)!important}
-html[data-theme=light] .thpane .msg.them p,html[data-theme=light] .thpane .msg .offc{background:rgb(20,33,51)!important}
 /* SOLID AVATAR MENU (Dec 7) — the account menu under the avatar (#mem) is solid navy (solid light in light mode), not see-through glass */
 html body #mem.memenu.memenu{background:rgb(17,27,46)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* BOARD HEADS (Dec 7) — market home boards, both themes.
+   Markets: the board's title is its sort menu (bold, left), no second copy on the right.
+   Listings / Reviews: the sort menus are bold; on desktop each sits right after its column heading; on phones it is centred
+   under the heading and a little wider. Reviews headings get the same padding and rule as Listings, so switching between
+   them never moves the board. */
+html body #band .hoth .hsw{position:relative;display:inline-block}
+html body #band .hoth .hsw .sortb{display:inline-flex;align-items:center;gap:7px;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;color:var(--bone)!important;font:700 19px/34px 'Space Grotesk',sans-serif!important;cursor:pointer}
+html body #band .hoth .hsw .sortb svg{opacity:.8}
+html body #band .hoth .hsw .menu{left:0!important;right:auto!important}
+@media(max-width:760px){html body #band .hoth .hsw .sortb{font-size:15px!important;line-height:28px!important}}
+html body #band .half .sortb{font-weight:700!important;color:var(--bone)!important}
+@media(min-width:761px){
+ html body #band .split .half>h3{justify-content:flex-start!important;gap:16px!important}
+}
+@media(max-width:760px){
+ html body #band .split .half>h3 .sortw{align-self:center!important}
+ html body #band .split .half>h3 .sortb{min-width:132px;justify-content:center;display:inline-flex;align-items:center;gap:6px;padding-left:16px!important;padding-right:16px!important}
+}
+html body #band .split.rated>.half>h3{padding-top:12px!important;padding-bottom:16px!important}
+html body #band .split.rated>.half>h3::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1px;background:rgba(255,255,255,.14);pointer-events:none}
+html body #band .split.rated>.half.a>h3::after{left:-8px}html body #band .split.rated>.half.b>h3::after{right:-8px}
+@media(min-width:761px){html body #band .split.rated>.half.b>h3{padding-left:16px!important}}
+@media(max-width:760px){html body #band .split.rated>.half>h3 .sortw{margin-top:6px}html body #band .split.rated>.half.a>h3::after{left:-5px}html body #band .split.rated>.half.b>h3::after{right:-5px}}
+/* REVIEW COLOURS, LIGHT (Dec 7) — stronger like / dislike in light mode, written pre-flip and measured on screen:
+   rgb(24,165,76) shows as #16A34A (green), rgb(255,125,105) shows as #CF4D39 (brick red) */
+html[data-theme=light]{--like:rgb(24,165,76);--dislike:rgb(255,125,105)}
+/* CARD LISTS (Dec 7) — card rows have a long set, number and rarity line: give it room and cut it with an ellipsis, price right */
+@media(min-width:761px){html body .aglist.tcl a{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 84px 90px!important}}
+html body .aglist.tcl .agc{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .aglist.tcl .agy{text-align:right;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -5804,8 +5828,7 @@ function renderHot(el,d0){
   ${g.o?`<span class="hsd b"><small>${HL?HL.o(g.o):`${fmt(g.o)} for sale`}</small><b>${g.la!=null?(HL?HL.px(g,'b'):money(g.la)):'Offers'}</b></span>`:`<span class="hsd b hfirst" role="button" tabindex="0" data-hpost="b" data-h="${g.href}" data-t="${esc(g.t)}" aria-label="${HL?HL.no:'Nothing for sale yet'} for ${esc(g.t)}"><small>${HL?HL.no:'None for sale'}</small><b><i aria-hidden="true">＋</i> ${HL?HL.po:'Be first to sell'}</b></span>`}
   <span class="hsp"><small>${HL&&HL.spl?HL.spl:'Spread'}</small><b>${sp||'–'}</b></span>
   <span class="hwk"><small>This week</small><b>${fmt(g.wk)} new</b>${g.rise?`<i class="${g.rise>0?'up':'dn'}">${g.rise>0?'▲':'▼'} ${Math.abs(g.rise)}%</i>`:''}</span>${CHEV}</a>`};
- el.innerHTML=`<div class="w hotw"><div class="hotb"><div class="hoth"><div><h3>${esc(lab)}</h3><p class="small">${fmt(L.length)} markets, ${fmt(tot)} open wants and listings. Tap one to open its market.</p></div>
- <div class="sortw"><button type="button" class="sortb" aria-haspopup="true" aria-expanded="false">${esc(lab)} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${HS.map(([v,l])=>`<button type="button" data-hs="${v}" class="${v===k?'on':''}">${l}</button>`).join('')}</div></div></div>
+ el.innerHTML=`<div class="w hotw"><div class="hotb"><div class="hoth"><div><div class="sortw hsw"><button type="button" class="sortb" aria-haspopup="true" aria-expanded="false" aria-label="Sort markets: ${esc(lab)}">${esc(lab)} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${HS.map(([v,l])=>`<button type="button" data-hs="${v}" class="${v===k?'on':''}">${l}</button>`).join('')}</div></div><p class="small">${fmt(L.length)} markets, ${fmt(tot)} open wants and listings. Tap one to open its market.</p></div></div>
  <div class="hlist">${L.length?L.slice(0,st.hotShown||25).map(row).join(''):'<p class="empty">No markets match these filters yet.</p>'}</div>
  ${L.length>(st.hotShown||25)?`<button type="button" class="btn ghost more" data-hmore="1">Show more markets</button>`:''}</div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
@@ -6801,7 +6824,7 @@ async function viewPkmnSet(id){const D=await pkmnData();const s=D.SI.get(id);if(
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);let L=s.cards.filter(c=>!W.length||W.every(w=>PKSRCH(c,DA).includes(w)));
   const num=c=>parseInt(c.n)||9999;L=[...L].sort(f.sort==='az'?(a,b)=>a.t.localeCompare(b.t):f.sort==='val'?(a,b)=>pkmnFair(b)-pkmnFair(a):(a,b)=>num(a)-num(b)||a.n.localeCompare(b.n));
-  $('#pkres').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}</p>${L.length?`<div class="aglist">${L.map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnNum(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>`:'<p class="empty">Nothing matches. Try fewer words.</p>'}`};
+  $('#pkres').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}</p>${L.length?`<div class="aglist tcl">${L.map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnNum(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>`:'<p class="empty">Nothing matches. Try fewer words.</p>'}`};
  $('#pkq').oninput=e=>{f.q=e.target.value;draw()};$('#pksort').onchange=e=>{f.sort=e.target.value;draw()};draw()}
 async function viewPkmnAll(preset){
  const D=await pkmnData();const f=st.pka=Object.assign({q:'',se:'all',set:'all',r:'all',ty:'all',sort:'new',shown:100},st.pka||{});if(preset){Object.assign(f,{se:'all',set:'all',r:'all',ty:'all',sort:'new'},preset,{shown:100})}
@@ -6819,7 +6842,7 @@ async function viewPkmnAll(preset){
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
   let L=D.C.filter(c=>(f.se==='all'||c.s.se===f.se)&&(f.set==='all'||c.s.id===f.set)&&(f.r==='all'||(f.r==='chase'?PKCHASE(c.r):c.r===f.r))&&(f.ty==='all'||(f.ty==='Trainer'||f.ty==='Energy'?c.sup===f.ty:c.ty.split(', ').includes(f.ty)))&&(!W.length||W.every(w=>PKSRCH(c,DA).includes(w))));
   const num=c=>parseInt(c.n)||9999;const by={new:(a,b)=>b.s.k-a.s.k||num(a)-num(b),old:(a,b)=>a.s.k-b.s.k||num(a)-num(b),az:(a,b)=>a.t.localeCompare(b.t)||b.s.k-a.s.k,val:(a,b)=>pkmnFair(b)-pkmnFair(a)};L=[...L].sort(by[f.sort]||by.new);
-  $('#pkares').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist">${L.slice(0,f.shown).map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnSub(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="pkamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another set.</p>'}`;
+  $('#pkares').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist tcl">${L.slice(0,f.shown).map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnSub(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="pkamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another set.</p>'}`;
   const mo=$('#pkamore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
  const q=$('#pkaq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
  $('#pkase').onchange=e=>{f.se=e.target.value;f.set='all';f.shown=100;viewPkmnAll()};$('#pkaset').onchange=e=>{f.set=e.target.value;f.shown=100;draw()};$('#pkar').onchange=e=>{f.r=e.target.value;f.shown=100;draw()};$('#pkaty').onchange=e=>{f.ty=e.target.value;f.shown=100;draw()};$('#pkasort').onchange=e=>{f.sort=e.target.value;draw()};

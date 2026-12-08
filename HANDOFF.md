@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796689600-f69a
+  - Latest version: 1796690453-551d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -957,3 +957,15 @@ In light mode, chat bubbles use the same light-blue card look as the board tiles
 - **Light-mode bubbles:** mine are now a clearly deeper blue, pre-flip `rgb(54,76,110)`, which shows as #A1B7D9. Theirs and the offer/counter boxes are the board-tile blue, pre-flip `rgb(20,33,51)`, which shows as #D4E1F3. These were measured from screenshots; the first version rendered lighter than its comment said (#D4E1F3 / #E2EBF9).
 - **Tip:** to pick a light-mode colour, paint swatches in light mode and sample the screenshot pixels. The double flip makes guessing unreliable.
 - **Account menu:** the menu under the avatar (`#mem`) is solid `rgb(17,27,46)` with no blur. That's solid navy in dark mode and solid light in light mode. The other drop-downs (Markets menu `#mkm`, pickers) stay see-through glass. CSS block "SOLID AVATAR MENU".
+
+## 1796690453-551d — Board headers, light review colours, card lists
+- **Light-mode chat bubbles reverted** to the earlier look; the "LIGHT BUBBLES" block is removed. The solid account menu stays.
+- **Board headers** (CSS block "BOARD HEADS", both themes):
+  - Markets mode: the title is the sort menu itself ("Most wanted ▾", bold, left; `.hoth .hsw`). The second copy on the right is gone.
+  - Listings and Reviews: the sort buttons are bold. On desktop each sits right after its column heading (heading row is flex-start, 16px gap). On phones it's centred under the heading and wider (min 132px).
+  - Reviews headings get the same padding and rule as Listings (`.split.rated`), so the header is the same height (70px desktop, 104px phone) and the cards start at the same place.
+- **Light-mode review colours** (block "REVIEW COLOURS, LIGHT"):
+  - `--like:rgb(24,165,76)` shows as #16A34A green.
+  - `--dislike:rgb(255,125,105)` shows as #CF4D39 brick red. Both were measured on screen.
+  - Pure reds can't survive the double flip; they clamp to pink.
+- **Pokémon card lists** (`.aglist.tcl`): wider set/rarity column with an ellipsis and the price right-aligned, so they no longer overlap.
