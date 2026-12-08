@@ -19,6 +19,7 @@ Live markets:
 - Cars and trucks
 - Funko Pop, plus 14 other Funko lines
 - Pokémon cards (20,776 English cards, 177 sets; see HANDOFF 1796688915-5ee2)
+- Magic: The Gathering (111,114 paper printings, 1,008 sets, Scryfall; see HANDOFF 1796691276-6a60)
 - Jobs (the first people market)
 - Member-made markets (m/handle)
 - Baskets (bundles and collections, with sets)
@@ -35,7 +36,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796690453-551d** (board headers, light review colours, card lists). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796691276-6a60** (Magic: The Gathering market). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |
@@ -51,7 +52,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 4. **Run the error sweeps.** Both must print `ERR []`:
    - `timeout 100 python3 tools/check/err.py` (14 routes, desktop and phone)
    - `timeout 100 python3 tools/check/err_light.py` (the same in light mode)
-5. **Run the no-jump check.** It must print **24**. It's slow, so give the shell call a 300000 ms timeout:
+5. **Run the no-jump check.** It must print **32**. It's slow, so give the shell call a 300000 ms timeout:
    ```
    timeout 280 python3 tools/check/jump.py | grep -c "diffs: none"
    ```
@@ -217,7 +218,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 5. Decide whether to drop the "Funko Soda" sample member market, which overlaps the official Vinyl Soda market.
 6. Funko data stops at Jan 2021. Check hobbyDB / Funko terms before a public launch.
 7. The bad-language filter now covers every member text field (Dec 7). In Stage 2 the same check must also run on the server.
-8. **Trading cards:** Pokémon is live. Magic is waiting on JD to allow api.scryfall.com and data.scryfall.io (see `TCG_PLAN.md`); build it the same way as Pokémon (`pkmn*` functions, `tcObj`).
+8. **Trading cards:** Pokémon and Magic are live. Next could be Yu-Gi-Oh!, Lorcana or One Piece (Scrydex covers them; YGOPRODeck is free for Yu-Gi-Oh!). Refresh Magic prices by rerunning `tools/tcg/build_mtg.py` on a new Scryfall file.
 9. Earlier backlog:
    - Rent / Buy split for real estate
    - replace the Twilight Zone placeholder photo

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796690453-551d
+  - Latest version: 1796691276-6a60
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -969,3 +969,40 @@ In light mode, chat bubbles use the same light-blue card look as the board tiles
   - `--dislike:rgb(255,125,105)` shows as #CF4D39 brick red. Both were measured on screen.
   - Pure reds can't survive the double flip; they clamp to pink.
 - **Pokémon card lists** (`.aglist.tcl`): wider set/rarity column with an ellipsis and the price right-aligned, so they no longer overlap.
+
+## 1796691276-6a60 — Magic: The Gathering market (live)
+Every paper Magic printing is now its own market: 111,114 printings of 38,087 cards in 1,008 sets, from Alpha (1993) to the newest set in Scryfall's file. Arena/MTGO-only printings are left out.
+- **Data:** `tools/tcg/build_mtg.py` reads Scryfall's Default Cards bulk file plus `/sets`.
+  - JD allowed api.scryfall.com and data.scryfall.io on Dec 7. Get the file's address from `https://api.scryfall.com/bulk-data` (type `default_cards`, `jsonl_download_uri`). Rebuild by rerunning the script.
+  - Outputs:
+    - `data/mtg/sets.json` (61 KB)
+    - `data/mtg/names.json` (2.5 MB, 850 KB gzipped): every card with its printings packed as `setIdx:key:rarity:usd;…`
+    - `data/mtg/c/<0-32>.json`: 33 chunks of whole sets, about 3,500 printings each, loaded on demand
+  - Printing keys are the collector number with non-alphanumerics turned to `_` and deduplicated.
+  - Name slugs are built in the page (`mtgSlugs`, same order and dedupe).
+- **Prices:**
+  - Starting fair values follow Scryfall's daily USD per finish (`u`/`uf`/`ue`, cents).
+  - A printing with no price uses the median of the card's priced printings; Alpha and Beta take the top price × 3 / × 2. Otherwise rarity × age.
+  - People and listings are sample data.
+- **Pages:**
+  - `#mtg` home: Browse/Search (All cards, By set, Chase cards), board, grails (top Scryfall prices), newest sets, kinds of set.
+  - `#mtg-all` (name level: color, card type, sort A–Z/value/printings/newest/oldest) and `#mtg-chase`.
+  - `#mtg-sets` and `#mtg-type-<set type>` (grouped by year).
+  - `#mtg-set-<code>`: chase shelf, every printing, links to parent and child sets.
+  - `#mtgn-<slug>`: every printing of one card.
+  - `#mtgc-<code>-<key>`: the item page.
+- **Item page:** finishes (Nonfoil / Foil / Etched foil) are the editions (`edName:'Finish'`). Conditions are the same `TCL` as Pokémon. The drawn card is `mtgObj` (border from Scryfall, frame colour by colour identity, mana pips, type line, rarity mark).
+- **Wired in like Pokémon:**
+  - finder (`openMtgFinder`: name plus set words, e.g. "lotus beta")
+  - watchlist and baskets (`mtg:` refs, `mtgCardsFor` loads the needed chunks)
+  - two preset sets (`mtg-power9`, `mtg-duals`, both Beta)
+  - Search at name level with Color / Card type facets when Magic is picked
+  - Live markets, boards, Messages grouping, review chips, photo labels, add-to-basket search by set
+- **Real card pictures on the real domain:** `window.CK_IMG={mtg:1,pokemon:1}` lays the real image over the drawn card on item pages and drops it if it fails (`tcReal`).
+  - Magic uses `api.scryfall.com/cards/<set>/<number>?format=image`.
+  - Pokémon uses `images.pokemontcg.io/<set>/<number>_hires.png`.
+  - Inside the artifact remote images are blocked, so it stays off.
+- **Rights:** Wizards of the Coast notice on pages. Get a legal read before public launch (see TCG_PLAN.md).
+- **Checks:**
+  - `tools/tcg/test_mtg.py` (22 checks).
+  - `tools/check/jump.py` now covers two Magic printings too and prints **32**.

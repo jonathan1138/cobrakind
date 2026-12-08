@@ -8,7 +8,7 @@ async def main():
         for w,mob in ((1100,False),(1000,False),(1366,False),(390,True)):
             pg=await (await br.new_context(viewport={'width':w,'height':900},is_mobile=mob,has_touch=mob)).new_page()
             pg.on('pageerror',lambda e:errs.append(str(e)))
-            for r in ['car-chevrolet-blazer','g-switch2-150','car-ford-mustang','pm-1','pkmn-base1-4','pkmn-sv3pt5-199']:
+            for r in ['car-chevrolet-blazer','g-switch2-150','car-ford-mustang','pm-1','pkmn-base1-4','pkmn-sv3pt5-199','mtgc-2xm-1','mtgc-leb-233']:
                 await pg.goto(f'http://localhost:8765/#{r}-market');await pg.wait_for_timeout(1300)
                 a=await pg.evaluate(JS)
                 await pg.locator('[data-mode="ratings"]:visible').first.click();await pg.wait_for_timeout(500)
