@@ -5522,6 +5522,26 @@ html body #band .hoth .hsw .menu{left:50%!important;right:auto!important;transfo
 /* "Show more" at the end of a long board column */
 html body #band .list>.bmore{display:block;width:calc(100% - 8px);margin:6px 4px 10px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--bone);font:600 14px Inter,sans-serif;cursor:pointer}
 html body #band .list>.bmore:hover{background:rgba(255,255,255,.1)}
+/* SET LISTS (Dec 7) — Magic and Pokémon set pages: centred find field with Expand / Collapse all, folding year or era groups, set cards */
+html body #app .slbar{display:flex;align-items:center;justify-content:center;gap:10px;max-width:760px;margin:10px auto 14px}
+html body #app .slbar>.bsr{flex:1;min-width:0;margin:0!important}
+html body #app .slall{flex:none;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--bone);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body #app .slall:hover{background:rgba(255,255,255,.1)}
+html body #app .slchips{justify-content:center;max-width:1040px;margin:0 auto 14px!important}
+html body #app .slsec{border-top:1px solid var(--hair)}
+html body #app .slsec:last-of-type{border-bottom:1px solid var(--hair)}
+html body #app .slsec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 4px;cursor:pointer;user-select:none}
+html body #app .slsec>summary::-webkit-details-marker{display:none}
+html body #app .slsec>summary h2{margin:0;font:600 20px/1.2 'Space Grotesk',sans-serif}
+html body #app .slsub{margin-left:auto;color:var(--smoke);font-size:13px}
+html body #app .slchev{flex:none;color:var(--smoke);transition:transform .2s}
+html body #app .slsec[open] .slchev{transform:rotate(180deg)}
+html body #app .stiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;padding:2px 0 18px}
+html body #app .stile{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);text-decoration:none;color:var(--bone)}
+html body #app .stile:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.08)}
+html body #app .stile b{font:600 15px/1.3 'Space Grotesk',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+html body #app .stile span{font-size:12.5px;line-height:1.3;color:var(--smoke)}
+@media(max-width:760px){html body #app .slchips{flex-wrap:nowrap!important;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px;margin:0 -16px 12px!important;padding-left:16px;padding-right:16px}html body #app .slchips::-webkit-scrollbar{display:none}html body #app .slchips>a{flex:none}html body #app .stiles{grid-template-columns:1fr 1fr;gap:8px}html body #app .slall{padding:0 14px;font-size:13px}html body #app .slsec>summary h2{font-size:17px}html body #app .stile{padding:10px 12px}html body #app .stile b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -6847,10 +6867,10 @@ async function viewPokemon(){
 }
 async function viewPkmnSets(era){const D=await pkmnData();const g=era?D.SER.find(x=>x.sl===era):null;if(era&&!g)return notFound();
  const v=st.psQ||'';const title=g?g.n:'Sets';
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#pokemon">Pokémon cards</a> / ${g?`<a href="#pokemon-sets">Sets</a> / ${esc(g.n)}`:'Sets'}</p>${BHEAD('pokemon',esc(title),g?`${g.sets.length} sets, ${g.y0} to ${g.y1}. Pick one to see its cards.`:`${D.S.length} sets in ${D.SER.length} eras, newest first. Pick one to see its cards.`,BSRCH('psq','Find a set',v,'Find a set'))}
- ${g?'':`<div class="fxmore" style="margin:4px 0 8px">${[...D.SER].reverse().map(x=>`<a href="#pokemon-era-${x.sl}">${esc(x.n)}</a>`).join('')}</div>`}<div id="psg"></div></div>`;
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pokemon">Pokémon cards</a> / ${g?`<a href="#pokemon-sets">Sets</a> / ${esc(g.n)}`:'Sets'}</p>${BHEAD('pokemon',esc(title),g?`${g.sets.length} sets, ${g.y0} to ${g.y1}. Pick one to see its cards.`:`${D.S.length} sets in ${D.SER.length} eras, newest first. Pick one to see its cards.`,'')}
+ ${SLBAR('psq','Find a set, like jungle',v)}${g?'':`<div class="fxmore slchips">${[...D.SER].reverse().map(x=>`<a href="#pokemon-era-${x.sl}">${esc(x.n)}</a>`).join('')}</div>`}<div id="psg"></div></div>`;
  const draw=()=>{const q=(st.psQ||'').toLowerCase().trim();const G=(g?[g]:[...D.SER].reverse()).map(x=>({x,L:[...x.sets].reverse().filter(s=>!q||(s.n+' '+s.id+' '+(s.code||'')).toLowerCase().includes(q))})).filter(o=>o.L.length);
-  $('#psg').innerHTML=G.length?G.map(({x,L})=>`<section class="sec"><div class="sechd"><h2>${esc(x.n)}</h2><p class="small">${L.length} set${L.length===1?'':'s'}</p></div><div class="tiles">${L.map(s=>`<a href="#pkmn-set-${s.id}"><b>${esc(s.n)}</b><span>${fmt(s.cards.length)} cards, ${esc(s.d.slice(0,4))}</span></a>`).join('')}</div></section>`).join(''):'<p class="empty">No set matches that.</p>'};
+  setLists($('#psg'),$('#psqall'),'psOpen'+(era||''),G.map(({x,L})=>({key:x.n,title:x.n,sub:`${L.length} set${L.length===1?'':'s'}, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`,items:L.map(s=>({href:'#pkmn-set-'+s.id,n:s.n,meta:`${fmt(s.cards.length)} card${s.cards.length===1?'':'s'}, ${s.d.slice(0,4)}`}))})),!!q)};
  $('#psq').oninput=e=>{st.psQ=e.target.value;draw()};draw()}
 async function viewPkmnSet(id){const D=await pkmnData();const s=D.SI.get(id);if(!s)return notFound();
  const f=st.pset&&st.pset.id===id?st.pset:(st.pset={id,q:'',sort:'num'});const S=SETS.find(x=>x.id==='pk-'+id);
@@ -6999,12 +7019,22 @@ async function viewMtg(){
  <p class="note">Card names, sets, numbers, rarities and finishes come from Scryfall (updated daily), paper printings only. Starting prices follow Scryfall's daily USD prices. Magic: The Gathering is © Wizards of the Coast; Cobra Kind is not affiliated with or endorsed by Wizards or Scryfall. Card pictures are generic stand-ins, not the real cards. People, listings and distances are sample data.</p></div>`;
  mountBand({mk:'magic-the-gathering',titles:['Wanted near you','For sale near you'],market:mtgBand,rated:mtgRated,deliver:1});bindDeal('mtg');bindBand(()=>viewMtg());
 }
+/* SET LISTS (Dec 7): the Magic and Pokémon set pages. A centred find field with an Expand / Collapse all button; year or
+   era groups that fold open and shut (the newest two start open, choices are kept while you browse, a search opens every
+   group with a match); set cards that wrap long names onto two lines instead of running into the next column. */
+const SLBAR=(id,ph,val)=>`<div class="slbar">${BSRCH(id,ph,val,ph)}<button type="button" class="slall" id="${id}all" aria-pressed="false">Collapse all</button></div>`;
+function setLists(box,btn,stKey,G,searching){const O=st[stKey]||(st[stKey]=new Set(G.slice(0,2).map(g=>g.key)));
+ box.innerHTML=G.length?G.map(g=>`<details class="slsec" data-sg="${esc(g.key)}"${searching||O.has(g.key)?' open':''}><summary><h2>${esc(g.title)}</h2><span class="slsub">${esc(g.sub)}</span><svg class="slchev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></summary><div class="stiles">${g.items.map(x=>`<a class="stile" href="${x.href}"><b>${esc(x.n)}</b><span>${esc(x.meta)}</span></a>`).join('')}</div></details>`).join(''):'<p class="empty">No set matches that.</p>';
+ const D=[...box.querySelectorAll('details.slsec')];btn.hidden=!D.length;
+ const sync=()=>{const all=D.length>0&&D.every(d=>d.open);btn.textContent=all?'Collapse all':'Expand all';btn.setAttribute('aria-pressed',String(all))};
+ D.forEach(d=>d.addEventListener('toggle',()=>{if(!searching){if(d.open)O.add(d.dataset.sg);else O.delete(d.dataset.sg)}sync()}));
+ btn.onclick=()=>{const open=!D.every(d=>d.open);D.forEach(d=>{d.open=open})};sync()}
 async function viewMtgSets(ty){const SS=await mtgSets();if(ty&&!SS.S.some(s=>s.ty===ty))return notFound();const v=st.msQ||'';const title=ty?MTGTYN[ty]||ty:'Sets';
  const TY=[...new Set(SS.S.map(s=>s.ty))].sort((a,b)=>SS.S.filter(s=>s.ty===b).length-SS.S.filter(s=>s.ty===a).length);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#mtg">Magic</a> / ${ty?`<a href="#mtg-sets">Sets</a> / ${esc(title)}`:'Sets'}</p>${BHEAD('mtg',esc(title),`${fmt(ty?SS.S.filter(s=>s.ty===ty).length:SS.S.length)} sets, newest first. Pick one to see its cards.`,BSRCH('msq','Find a set, like alpha or dominaria',v,'Find a set'))}
- <div class="fxmore" style="margin:4px 0 8px">${TY.map(t=>`<a href="#mtg-type-${t}"${t===ty?' aria-current="page" style="background:rgba(255,255,255,.1)"':''}>${esc(MTGTYN[t]||t)}</a>`).join('')}</div><div id="msg"></div></div>`;
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#mtg">Magic</a> / ${ty?`<a href="#mtg-sets">Sets</a> / ${esc(title)}`:'Sets'}</p>${BHEAD('mtg',esc(title),`${fmt(ty?SS.S.filter(s=>s.ty===ty).length:SS.S.length)} sets, newest first. Pick one to see its cards.`,'')}
+ ${SLBAR('msq','Find a set, like alpha',v)}<div class="fxmore slchips">${TY.map(t=>`<a href="#mtg-type-${t}"${t===ty?' aria-current="page" style="background:rgba(255,255,255,.1)"':''}>${esc(MTGTYN[t]||t)}</a>`).join('')}</div><div id="msg"></div></div>`;
  const draw=()=>{const q=(st.msQ||'').toLowerCase().trim();const L=[...SS.S].reverse().filter(s=>(!ty||s.ty===ty)&&(!q||(s.n+' '+s.code).toLowerCase().includes(q)));const G=new Map();L.forEach(s=>{if(!G.has(s.y))G.set(s.y,[]);G.get(s.y).push(s)});
-  $('#msg').innerHTML=L.length?[...G].map(([y,ss])=>`<section class="sec"><div class="sechd"><h2>${y}</h2><p class="small">${ss.length} set${ss.length===1?'':'s'}</p></div><div class="tiles">${ss.map(s=>`<a href="#mtg-set-${s.code}"><b>${esc(s.n)}</b><span>${fmt(s.cnt)} cards, ${esc(MTGTYN[s.ty]||s.ty)}</span></a>`).join('')}</div></section>`).join(''):'<p class="empty">No set matches that.</p>'};
+  setLists($('#msg'),$('#msqall'),'msOpen'+(ty||''),[...G].map(([y,ss])=>({key:String(y),title:String(y),sub:`${ss.length} set${ss.length===1?'':'s'}`,items:ss.map(s=>({href:'#mtg-set-'+s.code,n:s.n,meta:`${fmt(s.cnt)} card${s.cnt===1?'':'s'}, ${MTGTYN[s.ty]||s.ty}`}))})),!!q)};
  $('#msq').oninput=e=>{st.msQ=e.target.value;draw()};draw()}
 async function viewMtgSet(code){const SS=await mtgSets();const s=SS.byCode.get(code);if(!s)return notFound();const C=await mtgSetCards(code);
  const f=st.mset&&st.mset.code===code?st.mset:(st.mset={code,q:'',sort:'num'});const kids=SS.S.filter(x=>x.par===code),par=s.par&&SS.byCode.get(s.par);const S2=SETS.filter(x=>x.mk==='magic-the-gathering'&&x.m.some(r=>r.startsWith('mtg:'+code+':')));

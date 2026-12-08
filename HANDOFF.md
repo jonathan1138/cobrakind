@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796698369-3e55
+  - Latest version: 1796698806-743f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1018,8 +1018,12 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - **Reviews stall, the cause:** Reviews on the retro games board drew 3,074 rows (58k page elements) at once. Laying them out, then the header helpers measuring the page, took about 1.4 s per switch. This was already true before Dec 7.
 - **Reviews stall, the fix:** each board column now draws its first 100 rows (`BANDLIM`), and a "Show more" button at the end adds 100 at a time in place (`bandMore`, rows kept in `BAND.rows`). `paintBand` skips the button. The switch now takes 0.15–0.25 s on every market.
 
-## 1796698369-3e55 — Map pill pinned to the centre; Markets title centred
+## 1796698806-743f — Map pill pinned to the centre; Markets title centred
 - **Board Map pill:** horizontal centring is now pure CSS (`left:50%` + `translateX(-50%)`). `placeBandMap` no longer writes `left`, because the late pixel value made the pill lag and jump while the window was resized. Only its height is set by script, every animation frame during a resize (it used to wait 80 ms).
 - **Item-page Map pill:** `placeL2Map` also runs every frame on resize.
 - **Measured:** 0px off centre at every width from 1280px down to 780px and back, read straight after each step, in both themes.
 - **Markets mode:** the title menu and the line under it are centred on the board, and the menu opens centred under the title. Title font is 21px on desktop, 17px on phones (it was 24px / 19px).
+
+## Dec 7 — Set lists (live 1796698806-743f)
+- Magic and Pokémon set pages: `SLBAR` (centred find field + Expand/Collapse all pill) and `setLists()` render year/era groups as `<details class="slsec">`; newest two open by default, open state kept in `st.msOpen<ty>` / `st.psOpen<era>`, a search opens every matching group.
+- Set cards `.stiles/.stile` replace the old `.tiles` row (which overflowed at `--t-xl`): grid minmax(220px), name clamps to two lines, meta below. Phone: 2 columns, type/era chips scroll sideways in one row.
