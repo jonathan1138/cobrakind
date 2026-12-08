@@ -36,7 +36,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796742738-db71** (Map pinned to centre, centred Markets title). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796750888-15cd** (Map pinned to centre, centred Markets title). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |
@@ -221,6 +221,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 8. **Trading cards:** Pokémon and Magic are live. Next could be Yu-Gi-Oh!, Lorcana or One Piece (Scrydex covers them; YGOPRODeck is free for Yu-Gi-Oh!). Refresh Magic prices by rerunning `tools/tcg/build_mtg.py` on a new Scryfall file.
 10. **Reminder for JD (asked Dec 8): come back to the card characteristics we may not have.** Raise it when we return to trading cards.
 11. **Images plan (Dec 8, planning, nothing built):** drawn art is primary in every market, with a switch to flip to real images. Image references on hand today: games 19,667 of 63,971 (libretro-thumbnails box-art names in `img`); pinball 6,281 IPDB ids; Pokémon about 95% by URL pattern; Magic by set+number only (Scryfall ID not kept); Funko and cars none.
+12. **Box art hosting (JD to do within ~30 days of Dec 8):** web copies are packaged in the workspace (boxart-web-part1..4.zip, ~1.3 GB). Walk JD through a DigitalOcean Spaces bucket + CDN, upload, then set CK_IMG.base. See HANDOFF Dec 8.
 9. Earlier backlog:
    - Rent / Buy split for real estate
    - replace the Twilight Zone placeholder photo

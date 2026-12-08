@@ -5342,7 +5342,7 @@ html body #app .setsoon>a.pa,html body #app .cpft>.pgo{font-size:var(--t-md)!imp
    photos, the catalog drawings, the logo mark, and the board tiles (item board L2 and the market component), which keep
    exactly their dark look and contrast. */
 html[data-theme=light]{filter:invert(1) hue-rotate(180deg);background:#0E1524}
-html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.tcob,.carob,.hwo,.thumb,.devart){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.tcob,.carob,.hwo,.thumb,.devart,.gbox){filter:invert(1) hue-rotate(180deg)}
 /* the switch in the menu */
 html body #mem .mtheme{display:flex;align-items:center;gap:10px;width:100%}
 html body #mem .thsw{margin-left:auto;position:relative;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none;transition:background .15s}
@@ -5549,6 +5549,38 @@ html body .hamb .ckmark{display:block}
 html body .hd>.hamb{margin-right:0}
 html body .hd>.hamb+.logo{margin-left:-14px}
 @media(max-width:760px){html body .hd>.hamb+.logo{margin-left:0}}
+/* IMAGES ADMIN (Dec 8) — one page per master market: every item with its drawn and real picture, filters, missing report */
+html body #app .adm .admstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+html body #app .adm .admstats>div{border:1px solid var(--hair);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+html body #app .adm .admstats b{font:700 22px 'Space Grotesk',sans-serif}
+html body #app .adm .admstats span{font-size:12.5px;color:var(--smoke)}
+html body #app .adm .admbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 10px}
+html body #app .adm .admbar>.bsr{flex:1 1 260px;min-width:0;margin:0!important}
+html body #app .adm .admbar select{height:44px;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.05);color:var(--bone);border:1px solid rgba(255,255,255,.22);font:500 14px Inter,sans-serif;max-width:220px}
+html body #app .adm .admf{display:flex;gap:6px;flex-wrap:wrap}
+html body #app .adm .admf button{height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--bone);font:500 13px Inter,sans-serif;cursor:pointer}
+html body #app .adm .admf button.on{background:var(--bone);color:var(--pg);border-color:var(--bone)}
+html body #app .adm .admlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+html body #app .adm .admrow{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--hair);border-radius:12px;padding:10px}
+html body #app .adm .admpics{display:flex;gap:8px;flex:none}
+html body #app .adm .admpics figure{margin:0;width:86px}
+html body #app .adm .admpics svg,html body #app .adm .admpics img,html body #app .adm .admnone{display:block;width:86px;height:117px;border-radius:4px;object-fit:contain;background:rgba(255,255,255,.04)}
+html body #app .adm .admnone{display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed rgba(255,255,255,.25);font-size:11px;line-height:1.3;color:var(--smoke);padding:6px;box-sizing:border-box}
+html body #app .adm .admnone.stored{border-style:solid;border-color:rgba(103,232,249,.35)}
+html body #app .adm figcaption{font-size:11px;color:var(--smoke);text-align:center;margin-top:4px}
+html body #app .adm .admtx{display:flex;flex-direction:column;gap:4px;min-width:0}
+html body #app .adm .admtx a{color:var(--bone);text-decoration:none}html body #app .adm .admtx a:hover{text-decoration:underline}
+html body #app .adm .admtx b{font:600 15px/1.25 'Space Grotesk',sans-serif}
+html body #app .adm .admtx span{font-size:12.5px;color:var(--smoke)}
+html body #app .adm .admtx small{font-size:11px;color:var(--smoke);overflow-wrap:anywhere}
+html body #app .adm .admtag{align-self:flex-start;font-style:normal;font:600 11.5px Inter,sans-serif;padding:3px 8px;border-radius:999px}
+html body #app .adm .admtag.ok{background:rgba(74,222,128,.16);color:#86EFAC}
+html body #app .adm .admtag.chk{background:rgba(245,184,46,.18);color:#F5B82E}
+html body #app .adm .admtag.none{background:rgba(255,255,255,.08);color:var(--smoke)}
+html body #app .adm .admmore{display:flex;justify-content:center;margin:16px 0}
+html body #app .adm .admnote{margin-top:18px}
+@media(max-width:760px){html body #app .adm .admstats{grid-template-columns:1fr 1fr}html body #app .adm .admlist{grid-template-columns:1fr}html body #app .adm .admbar select{flex:1 1 100%;max-width:none}html body #app .adm .admpics figure{width:72px}html body #app .adm .admpics svg,html body #app .adm .admpics img,html body #app .adm .admnone{width:72px;height:98px}}
+html body #app .crumb .admlink{float:right;font-size:12.5px;color:var(--smoke)}
 </style>
 </head>
 <body>
@@ -5996,7 +6028,7 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const lane=[...PL].sort((a,b)=>a.year-b.year||b.games-a.games).map(p=>{const c=Math.max(1,p.year-Y0+1);
   return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
  const yrs=[];for(let y=Y0;y<Y0+TC;y++)yrs.push(`<span>${(y-Y0)%yev===0&&y<=2026?y:''}</span>`);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b5':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}${gm==='retro'?'<a class="admlink" href="#admin-games">Admin: images</a>':''}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b5':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -6210,6 +6242,91 @@ ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good St
  app.querySelectorAll('[data-addcoll]').forEach(b=>b.onclick=()=>openAddColl({ref:hrefRef(location.hash),title:o.title,sub:o.sub,conds:CL,kind:o.kindLabel||(o.thumbKind==='pin'?'Pinball':o.thumbKind==='car'?'Cars':o.thumbKind==='fk'?'Funko Pop':'Video games'),thumb:thumb(o.tc,o.thumbKind),after:keep}));
  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const c={item:o.id,title:o.title,sub:o.sub,cat:o.cat,conds:CL,eds:o.eds,M:o.M,thumb:thumb(o.tc,o.thumbKind),years:o.years,mk:o.mkFn};if(rt)openRate({...c,side:b.dataset.act==='a'?'like':'dislike'});else openPost({...c,side:b.dataset.act==='a'?'bid':'sell'})});
 }
+
+/* DRAWN BOX (Dec 8): the best-effort drawing of a game's box, used wherever the real box art isn't available.
+   With colour data (data/art/games/<key>.json) it takes the real box's frame colour and its artwork's three main colours;
+   without, it uses the console maker's colour. Only colours come from the real art: no shapes, logos or text. */
+const GBGLY={Action:'bolt',Sports:'ball',"Shoot'em Up":'ship',Shooter:'ship',Platform:'steps',Racing:'road','Racing / Driving':'road',Strategy:'grid',Board:'grid','Board Game':'grid',Adventure:'key',Educational:'abc',Puzzle:'blocks',Simulation:'dial',Gambling:'suit',Card:'suit','Card Game':'suit',Pinball:'pin',"Beat'em Up":'bolt',Fighting:'bolt','Role-playing (RPG)':'key',RPG:'key','Hunting and Fishing':'ship',Music:'abc',Rhythm:'abc'};
+function gbLum(h){const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+const gbInk=bg=>gbLum(bg)>.32?'#14161C':'#F6F3EA';
+function gbGlyph(k,c,x,y,s){const P=(a)=>a.map(v=>+(v).toFixed(1));
+ switch(k){
+ case 'bolt':return `<path d="M${x+2*s} ${y-9*s} L${x-5*s} ${y+s} L${x} ${y+s} L${x-2*s} ${y+9*s} L${x+5*s} ${y-s} L${x} ${y-s} Z" fill="${c}"/>`;
+ case 'ball':return `<circle cx="${x}" cy="${y}" r="${8*s}" fill="none" stroke="${c}" stroke-width="${1.8*s}"/><path d="M${x-8*s} ${y} Q${x} ${y-5*s} ${x+8*s} ${y} M${x-8*s} ${y} Q${x} ${y+5*s} ${x+8*s} ${y}" stroke="${c}" stroke-width="${1.2*s}" fill="none"/>`;
+ case 'ship':return `<path d="M${x} ${y-8*s} L${x+7*s} ${y+6*s} L${x} ${y+3*s} L${x-7*s} ${y+6*s} Z" fill="${c}"/><rect x="${x-.7*s}" y="${y-16*s}" width="${1.4*s}" height="${3*s}" fill="${c}"/><rect x="${x-.7*s}" y="${y-21*s}" width="${1.4*s}" height="${3*s}" fill="${c}"/>`;
+ case 'steps':return [0,1,2].map(k=>`<rect x="${x-9*s+k*6*s}" y="${y+6*s-k*5*s}" width="${6*s}" height="${2.2*s}" fill="${c}"/>`).join('')+`<path d="M${x+5*s} ${y-9*s} V${y+8*s} M${x+8*s} ${y-9*s} V${y+8*s} M${x+5*s} ${y-5*s} H${x+8*s} M${x+5*s} ${y-s} H${x+8*s} M${x+5*s} ${y+3*s} H${x+8*s}" stroke="${c}" stroke-width="${s}"/>`;
+ case 'road':return `<path d="M${x-2*s} ${y-9*s} L${x+2*s} ${y-9*s} L${x+10*s} ${y+9*s} L${x-10*s} ${y+9*s} Z" fill="${c}" opacity=".9"/>`+[0,1,2].map(k=>`<rect x="${x-.5*s}" y="${y-6*s+k*5*s}" width="${s}" height="${2.5*s}" fill="#000" opacity=".45"/>`).join('');
+ case 'grid':return `<path d="M${x-3*s} ${y-9*s} V${y+9*s} M${x+3*s} ${y-9*s} V${y+9*s} M${x-9*s} ${y-3*s} H${x+9*s} M${x-9*s} ${y+3*s} H${x+9*s}" stroke="${c}" stroke-width="${1.6*s}"/><circle cx="${x-6*s}" cy="${y-6*s}" r="${2*s}" fill="${c}"/><path d="M${x+4*s} ${y+4*s} l${4*s} ${4*s} m0 ${-4*s} l${-4*s} ${4*s}" stroke="${c}" stroke-width="${1.4*s}"/>`;
+ case 'key':return `<circle cx="${x-4*s}" cy="${y}" r="${4*s}" fill="none" stroke="${c}" stroke-width="${2*s}"/><path d="M${x} ${y} H${x+9*s} M${x+6*s} ${y} V${y+4*s} M${x+9*s} ${y} V${y+3*s}" stroke="${c}" stroke-width="${2*s}"/>`;
+ case 'abc':return [0,1,2].map(k=>`<rect x="${x-10*s+k*7*s}" y="${y-3*s-(k%2)*3*s}" width="${6*s}" height="${6*s}" fill="none" stroke="${c}" stroke-width="${1.4*s}"/>`).join('');
+ case 'blocks':return [[0,0],[1,0],[2,0],[1,1],[0,2],[1,2]].map(([a,b])=>`<rect x="${x+a*5*s-7*s}" y="${y+b*5*s-5*s}" width="${4.4*s}" height="${4.4*s}" fill="${c}"/>`).join('');
+ case 'dial':return `<path d="M${x-9*s} ${y+4*s} A${9*s} ${9*s} 0 0 1 ${x+9*s} ${y+4*s}" stroke="${c}" stroke-width="${1.8*s}" fill="none"/><path d="M${x} ${y+4*s} L${x+5*s} ${y-3*s}" stroke="${c}" stroke-width="${1.8*s}"/>`;
+ case 'suit':return `<path d="M${x} ${y-9*s} L${x+6*s} ${y} L${x} ${y+9*s} L${x-6*s} ${y} Z" fill="${c}"/>`;
+ case 'pin':return `<circle cx="${x}" cy="${y-4*s}" r="${3*s}" fill="${c}"/><path d="M${x-9*s} ${y+5*s} L${x-2*s} ${y+8*s} M${x+9*s} ${y+5*s} L${x+2*s} ${y+8*s}" stroke="${c}" stroke-width="${2.2*s}" stroke-linecap="round"/>`;
+ default:return `<rect x="${x-7*s}" y="${y+3*s}" width="${14*s}" height="${5*s}" rx="${s}" fill="${c}"/><path d="M${x} ${y+3*s} V${y-6*s}" stroke="${c}" stroke-width="${2*s}"/><circle cx="${x}" cy="${y-7*s}" r="${2.6*s}" fill="${c}"/>`}}
+function gbWrap(t,n){const L=[];let cur='';t.split(/\s+/).forEach(w=>{if((cur+' '+w).trim().length<=n)cur=(cur+' '+w).trim();else{if(cur)L.push(cur);cur=w}});if(cur)L.push(cur);return L}
+function gbMix(a,b,t){const A=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),B=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function gbox(g,p,i,pal){
+ const id=g.i||(p.key+'-'+(i+1)),h=hash(id),base=(MAKERC[p.maker]||'#8A8F99');
+ const fr=pal&&pal[1]||gbMix(base,'#14161C',.25),a0=pal&&pal[2]||gbMix(base,'#14161C',.62),a1=pal&&pal[3]||gbMix(base,'#ffffff',.35),a2=pal&&pal[4]||gbMix(base,'#F5B82E',.5);
+ const top=34,px=8,py=top,pw=84,ph=124-top-6,cid='gb'+h.toString(36)+(gbox.n=(gbox.n||0)+1);
+ let art='';const lay=h%4;
+ if(lay===0)art=`<circle cx="${px+20+h%44}" cy="${py+28+h%10}" r="${13+h%7}" fill="${a2}"/><path d="M${px} ${py+ph*.72} L${px+18+h%18} ${py+ph*.5} L${px+46+h%12} ${py+ph*.7} L${px+66} ${py+ph*.55} L${px+pw} ${py+ph*.66} V${py+ph} H${px} Z" fill="${a1}"/>`;
+ else if(lay===1)art=[0,1,2,3,4].map(k=>`<rect x="${px}" y="${(py+ph*.42+k*9).toFixed(1)}" width="${pw}" height="${6-k}" fill="${k%2?a2:a1}"/>`).join('');
+ else if(lay===2){const cx=px+pw/2,cy=py+ph*(h%2?.72:.35);for(let k=0;k<12;k+=2){const a=(k*30+h%30)*Math.PI/180,b=(k*30+14+h%30)*Math.PI/180;art+=`<path d="M${cx} ${cy.toFixed(1)} L${(cx+90*Math.cos(a)).toFixed(1)} ${(cy+90*Math.sin(a)).toFixed(1)} L${(cx+90*Math.cos(b)).toFixed(1)} ${(cy+90*Math.sin(b)).toFixed(1)} Z" fill="${a1}"/>`}art+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="7" fill="${a2}"/>`}
+ else for(let k=0;k<7;k++)art+=`<rect x="${px+((h>>>k)%9)*9}" y="${py+((h>>>(k+3))%8)*10}" width="${6+(h>>>k)%10}" height="${6+(h>>>(k+1))%10}" fill="${k%2?a2:a1}"/>`;
+ let L=g.t.length>13?gbWrap(g.t,13):[g.t];if(L.length>2)L=gbWrap(g.t,18).slice(0,3);
+ let fs=Math.min(15,Math.max(7.5,84/Math.max(...L.map(x=>x.length))*1.72));if(L.length>=3)fs=Math.min(fs,9.5);
+ const tc=gbInk(fr),y0=top/2-(L.length-1)*fs*.55+fs*.36;
+ const plat=esc(p.name.toUpperCase().slice(0,22)),pub=esc((g.p||'').slice(0,22))+(g.y?' · '+g.y:'');
+ return `<svg class="gbox" viewBox="0 0 100 136" role="img" aria-label="${esc(g.t)}, ${esc(p.name)} box (drawn)"><rect width="100" height="136" fill="${fr}"/><defs><clipPath id="${cid}"><rect x="${px}" y="${py}" width="${pw}" height="${ph}"/></clipPath></defs><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${a0}"/><g clip-path="url(#${cid})">${art}</g>${gbGlyph(GBGLY[g.g]||'stick',gbInk(a0),px+pw/2,py+ph*.55,1.4)}${L.map((x,k)=>`<text x="50" y="${(y0+k*fs*1.1).toFixed(1)}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="${tc}" letter-spacing="-.3">${esc(x)}</text>`).join('')}<text x="${px}" y="131.4" font-family="Inter,sans-serif" font-weight="700" font-size="4.8" fill="${tc}" letter-spacing=".4">${plat}</text><text x="${px+pw}" y="131.4" text-anchor="end" font-family="Inter,sans-serif" font-size="4.4" fill="${tc}" opacity=".8">${pub}</text><rect x=".5" y=".5" width="99" height="135" fill="none" stroke="#000" stroke-opacity=".25"/></svg>`}
+
+/* IMAGES ADMIN (Dec 8): one page per master market listing every item with its two pictures, the drawn box and the real
+   box art, plus a missing report. Real art lives off the app: once it's hosted, set window.CK_IMG={base:'https://…'} and the
+   page loads <base>/games/<platform>/<index>.webp. Until then it shows the stored file's name. Art data: data/art/games.json
+   = {platform:{index:[match, frame, art0, art1, art2, file]}}, match e = exact name, t = same title, f = close title (check it). */
+const ADM_M={e:['Matched','ok'],t:['Matched by title','ok'],f:['Check match','chk']};
+const admArt=()=>load('data/art/games.json');
+function admReal(key,i,a){if(!a)return `<div class="admnone"><span>No real image yet</span></div>`;
+ const b=window.CK_IMG&&CK_IMG.base;return b?`<img src="${esc(b)}/games/${key}/${i}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admnone',innerHTML:'<span>Not found at the hosted address</span>'}))">`:`<div class="admnone stored"><span>Stored, not hosted yet</span></div>`}
+async function viewAdminGames(){
+ const A=st.adm||(st.adm={q:'',pk:'all',f:'all',n:60});
+ const [S,ART]=await Promise.all([load('data/search.json'),admArt()]);
+ const PL=PM('retro'),RK=new Set(PL.map(p=>p.key));
+ const ALL=S.filter(r=>RK.has(r[1]));
+ const stat=r=>{const a=(ART[r[1]]||{})[r[2]];return a?a[0]:'n'};
+ const cnt={all:ALL.length,real:0,f:0,n:0};ALL.forEach(r=>{const s=stat(r);if(s==='n')cnt.n++;else{cnt.real++;if(s==='f')cnt.f++}});
+ const pct=x=>Math.round(x*100/(cnt.all||1));
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#games">Retro video games</a> / Admin</p>
+ <h1>Images: Retro video games</h1>
+ <p class="lede">Every game with its two pictures: the drawn box, made by the app from the game's facts and the real box's colours, and the real box art. Only colours are taken from the real art for the drawing.</p>
+ <div class="admstats"><div><b>${fmt(cnt.all)}</b><span>games</span></div><div><b>${fmt(cnt.real)}</b><span>with real box art (${pct(cnt.real)}%)</span></div><div><b>${fmt(cnt.f)}</b><span>matches to check</span></div><div><b>${fmt(cnt.n)}</b><span>missing real art (${pct(cnt.n)}%)</span></div></div>
+ <div class="admbar">${BSRCH('admq','Find a game',A.q,'Find a game')}
+  <select id="admpk" aria-label="Console"><option value="all">All ${PL.length} consoles</option>${PL.map(p=>`<option value="${p.key}"${A.pk===p.key?' selected':''}>${esc(p.name)}</option>`).join('')}</select>
+  <div class="admf" role="group" aria-label="Show">${[['all','All'],['real','Has real art'],['f','Check match'],['n','Missing real art']].map(([k,l])=>`<button type="button" data-af="${k}" aria-pressed="${A.f===k}" class="${A.f===k?'on':''}">${l}</button>`).join('')}</div>
+  <button type="button" class="pbtn sm" id="admcsv">Download this list (CSV)</button></div>
+ <p class="small" id="admcount"></p><div class="admlist" id="admlist"></div><div class="admmore" id="admmore"></div>
+ <p class="small admnote">${window.CK_IMG&&CK_IMG.base?`Real images load from ${esc(CK_IMG.base)}.`:'Real box art is stored with the project but not hosted yet, so this page shows where each one is. After hosting, real images appear here.'}</p></div>`;
+ const pick=()=>{const q=A.q.trim().toLowerCase();return ALL.filter(r=>(A.pk==='all'||r[1]===A.pk)&&(!q||r[0].toLowerCase().includes(q))&&(A.f==='all'||(A.f==='real'?stat(r)!=='n':stat(r)===A.f)))};
+ const draw=async()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} game${L.length===1?'':'s'}`;
+  const show=L.slice(0,A.n),keys=[...new Set(show.map(r=>r[1]))];const D={};(await Promise.all(keys.map(k=>load('data/p/'+k+'.json')))).forEach((d,j)=>D[keys[j]]=d.games);
+  $('#admlist').innerHTML=show.length?show.map(r=>{const p=PK[r[1]],g=D[r[1]][r[2]],a=(ART[r[1]]||{})[r[2]],m=a?ADM_M[a[0]]:['No real art','none'];
+   return `<div class="admrow"><div class="admpics"><figure>${gbox(g,p,r[2],a)}<figcaption>Drawn</figcaption></figure><figure>${admReal(r[1],r[2],a)}<figcaption>Real</figcaption></figure></div>
+   <div class="admtx"><a href="#g-${r[1]}-${r[2]}"><b>${esc(g.t)}</b></a><span>${esc(p.name)}${g.y?' · '+g.y:''}${g.p?' · '+esc(g.p):''}</span><i class="admtag ${m[1]}">${m[0]}</i>${a?`<small title="Source file">${esc(a[5])}.png</small>`:''}</div></div>`}).join(''):'<p class="empty">No games match.</p>';
+  $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
+  const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
+ const re=()=>{A.n=60;draw()};
+ let t;$('#admq').oninput=e=>{A.q=e.target.value;clearTimeout(t);t=setTimeout(re,200)};
+ $('#admpk').onchange=e=>{A.pk=e.target.value;re()};
+ document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
+ $('#admcsv').onclick=async()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[['Console','Game','Year','Real art','Source file','App route'].join(',')].concat(L.map(r=>{const a=(ART[r[1]]||{})[r[2]];return [qq(PK[r[1]].name),qq(r[0]),r[3]||'',qq(a?ADM_M[a[0]][0]:'Missing'),qq(a?a[5]+'.png':''),qq('#g-'+r[1]+'-'+r[2])].join(',')}));
+  const fn='retro-games-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='f'?'check':'real')+'.csv',body=rows.join('\n');
+  /* in the artifact viewer files go through the downloads capability; elsewhere (local testing) a plain link */
+  const dl=window.claude&&typeof claude.use==='function'?await claude.use('downloads').catch(()=>null):null;
+  if(dl){try{await dl.save({filename:fn,data:body})}catch(e){}return}
+  const u=URL.createObjectURL(new Blob([body],{type:'text/csv'}));const x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+ draw()}
 
 async function viewGame(key,i){
  const p=PK[key];if(!p)return notFound();
@@ -9370,6 +9487,7 @@ async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').s
  <a href="#watchlist">${ic('<path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/>')}Watchlist${(st.watch||[]).length?`<i class="mb">${st.watch.length}</i>`:''}</a>
  <button type="button" data-mfav="1" aria-expanded="false">${ic('<path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/>')}My markets${F.length?`<i class="mb">${F.length}</i>`:''}</button>
  <div class="mfavl" hidden>${F.length?F.map(x=>`<a href="${x.href}"><span>${esc(x.n)}</span><small>${esc(x.t)}</small></a>`).join(''):''}<a class="fved" href="#me-favorites">${F.length?'Edit my markets':'Pin your markets'}</a></div>
+ <a href="#admin-games">${ic('<rect x="4" y="4" width="7" height="9" rx="1"/><rect x="13" y="4" width="7" height="9" rx="1"/><path d="M4 17 H20 M4 20.5 H14"/>')}Admin: market images</a>
  <a href="#me-deals">${ic('<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15"/>')}Deals${act?`<i class="mb">${act}</i>`:''}</a>
  <a href="#me-posts">${ic('<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>')}Blotter</a>
  <a href="#me-saved">${ic('<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>')}Listings</a>
@@ -10592,6 +10710,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else if((m=h.match(/^mfr-([a-z0-9-]+)$/)))await viewFranchise(m[1],'modern');
   else if(h==='search')await viewSearch();
   else if(h==='games')await viewGames();
+  else if(h==='admin-games')await viewAdminGames();
   else if(h==='modern')await viewGames('modern');
   else if(h==='mconsoles')viewConsoles('modern');
   else if(h==='mall-games')await viewAllGames('modern');

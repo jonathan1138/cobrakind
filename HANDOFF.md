@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796742738-db71
+  - Latest version: 1796750888-15cd
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1018,30 +1018,37 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - **Reviews stall, the cause:** Reviews on the retro games board drew 3,074 rows (58k page elements) at once. Laying them out, then the header helpers measuring the page, took about 1.4 s per switch. This was already true before Dec 7.
 - **Reviews stall, the fix:** each board column now draws its first 100 rows (`BANDLIM`), and a "Show more" button at the end adds 100 at a time in place (`bandMore`, rows kept in `BAND.rows`). `paintBand` skips the button. The switch now takes 0.15–0.25 s on every market.
 
-## 1796742738-db71 — Map pill pinned to the centre; Markets title centred
+## 1796750888-15cd — Map pill pinned to the centre; Markets title centred
 - **Board Map pill:** horizontal centring is now pure CSS (`left:50%` + `translateX(-50%)`). `placeBandMap` no longer writes `left`, because the late pixel value made the pill lag and jump while the window was resized. Only its height is set by script, every animation frame during a resize (it used to wait 80 ms).
 - **Item-page Map pill:** `placeL2Map` also runs every frame on resize.
 - **Measured:** 0px off centre at every width from 1280px down to 780px and back, read straight after each step, in both themes.
 - **Markets mode:** the title menu and the line under it are centred on the board, and the menu opens centred under the title. Title font is 21px on desktop, 17px on phones (it was 24px / 19px).
 
-## Dec 7 — Set lists (live 1796742738-db71)
+## Dec 7 — Set lists (live 1796750888-15cd)
 - Magic and Pokémon set pages: `SLBAR` (centred find field + Expand/Collapse all pill) and `setLists()` render year/era groups as `<details class="slsec">`; newest two open by default, open state kept in `st.msOpen<ty>` / `st.psOpen<era>`, a search opens every matching group.
 - Set cards `.stiles/.stile` replace the old `.tiles` row (which overflowed at `--t-xl`): grid minmax(220px), name clamps to two lines, meta below. Phone: 2 columns, type/era chips scroll sideways in one row.
 
-## Dec 7 — Review sheet profile link (live 1796742738-db71)
+## Dec 7 — Review sheet profile link (live 1796750888-15cd)
 - `openReview(r)` takes `r.prof` ('#u-<slug>' when the reviewer is a known member, blank for your own review). The name becomes a link and a "View profile" pill sits right of the byline; both close the sheet and open `viewMember`.
 
-## Dec 7 — New logo (live 1796742738-db71)
+## Dec 7 — New logo (live 1796750888-15cd)
 - JD picked option W, the "square board": two columns of five market rows, wants in --cobra and offers in --kind, dim row bodies (.42 opacity) with bright price tabs at the centre spread, like the L2 board. Header `.logo` svg (class `ckmark`, viewBox 4 4.7 56 56) uses the theme vars so light mode follows the wordmark; old skull-like hood mark and its light-mode recolour rules removed.
 - SVG favicon added as a data URI link after <title>.
 - Logo files (SVG/PNG marks, lockups for dark/light, app icons, favicons): brand/logo/. Design history: canvas "Cobra Kind logo options" (artifact 75795fdd-d688-47c2-b8da-a750de5ea2e0), rounds 1-5.
-- Dec 7 (live 1796742738-db71): the hamburger lines are gone; the menu button `#hamb` now shows the ckmark (30px) and still opens the drawer, badge kept. The `.logo` home link is the wordmark only.
-- Dec 7 (live 1796742738-db71): logo rows now tilt 8° down and away from the centre spread (each row rotates about its inner end; wants side -8°, offers side +8°), like a hood. Header mark, favicon and brand/logo files all updated.
-- Dec 7 (live 1796742738-db71): wordmark pulled in beside the menu-button mark, 8px between them at every width (.hamb+.logo margin-left -14px desktop, 0 at 760px and under).
+- Dec 7 (live 1796750888-15cd): the hamburger lines are gone; the menu button `#hamb` now shows the ckmark (30px) and still opens the drawer, badge kept. The `.logo` home link is the wordmark only.
+- Dec 7 (live 1796750888-15cd): logo rows now tilt 8° down and away from the centre spread (each row rotates about its inner end; wants side -8°, offers side +8°), like a hood. Header mark, favicon and brand/logo files all updated.
+- Dec 7 (live 1796750888-15cd): wordmark pulled in beside the menu-button mark, 8px between them at every width (.hamb+.logo margin-left -14px desktop, 0 at 760px and under).
 
-## Dec 8 — Logo X2c, the green wrap (live 1796742738-db71)
+## Dec 8 — Logo X2c, the green wrap (live 1796750888-15cd)
 - JD picked X2c from the canvas (Round 7): the tilted square board with a plain green band looped once around it, tapered both ends, no head/eyes/tongue. Back half drawn before the rows, front half after, inside the header `ckmark` svg (44 short stroked pieces).
 - Colour var `--snake`: #4ADE80 dark; light mode pre-flip #0DA54C (lands on ~#10A84F after the page flip; measured). Favicon updated to match. brand/logo regenerated.
-- Dec 8 (live 1796742738-db71): JD saw the X2c band through the rows (dim row bodies were .42 opacity, so the back half showed) and switched to X2, the peeking snake: neck and tail tip behind the board, head with one eye and a tongue at top right. Row bodies are now solid: --cobra-dim / --kind-dim = color-mix(var(--cobra|--kind) 42%, var(--pg)). New vars --tongue (#F43F5E dark, #FF7F8A light pre-flip). Favicon and brand/logo updated.
+- Dec 8 (live 1796750888-15cd): JD saw the X2c band through the rows (dim row bodies were .42 opacity, so the back half showed) and switched to X2, the peeking snake: neck and tail tip behind the board, head with one eye and a tongue at top right. Row bodies are now solid: --cobra-dim / --kind-dim = color-mix(var(--cobra|--kind) 42%, var(--pg)). New vars --tongue (#F43F5E dark, #FF7F8A light pre-flip). Favicon and brand/logo updated.
 - Dec 8: finalists formalized. brand/README.md (colours, construction, how to swap) and brand/finalists/{x2-peeking-snake,x2c-green-wrap}/ with marks, lockups, app icons, favicons and app-header-mark.svg.html (theme-var markup to paste into #hamb). Canvas has a "Finalists" page (FinalX2, FinalX2c). X2 stays live until JD decides.
-- Dec 8 (live 1796742738-db71): map zoom a third faster: wheelPxPerZoomLevel 45 (Leaflet default 60) and zoomDelta 1.33 on both map builders (drawBase live and region maps). Measured: one wheel notch 1.25 -> 1.5 levels, trackpad scrolling ~33% faster, +/- and double-click 1 -> 1.25.
+- Dec 8 (live 1796750888-15cd): map zoom a third faster: wheelPxPerZoomLevel 45 (Leaflet default 60) and zoomDelta 1.33 on both map builders (drawBase live and region maps). Measured: one wheel notch 1.25 -> 1.5 levels, trackpad scrolling ~33% faster, +/- and double-click 1 -> 1.25.
+
+## Dec 8 — Real box art for retro games + images admin (live 1796750888-15cd)
+- **Box art collected:** 37,128 of 48,150 retro games (77%) matched to libretro-thumbnails box art: 19,661 by the catalogue's own image name, 16,212 by same title, 1,255 by close title (flagged "Check match"; spot checks show some wrong, e.g. "Dreamon Volume 20" → Volume 2). 11,022 have none (PS3, Xbox 360 and CD-i are mostly missing from that source).
+- **Files (workspace, not in git):** originals in /home/claude/work/boxart/repos (~24 GB, Named_Boxarts PNGs); web copies in /home/claude/work/boxart/web/<platform>/<index>.webp (400 px, ~1.3 GB) packaged as boxart-web-part1..4.zip (each holds games/<platform>/<index>.webp; part 1 also holds boxart-manifest.csv). Workspace files last up to ~30 days: JD plans to upload to hosting before then.
+- **In git:** data/art/games.json (per platform → index → [match e|t|f, frame colour, 3 art colours, source file name]), data/art/boxart-manifest.csv, tools/art/{lists.sh,match.py,checkout.py,rawfill.py,process.py}. Pipeline: lists.sh (blobless clone, list Named_Boxarts) → match.py → checkout.py (partial-clone checkout, follows links; ran out of disk once, so drop finished .git dirs) → rawfill.py (direct download for stragglers) → process.py (web copies + colours + games.json).
+- **App:** `gbox(g,p,i,pal)` draws the best-effort box (real frame + art colours when known, maker colour otherwise; kept true-colour in light mode via the .gbox counter-flip). `#admin-games` = Images admin for Retro video games: stats, search, console filter, All / Has real art / Check match / Missing filters, each game with Drawn and Real, CSV of the current list (through the `downloads` capability, declared Dec 8; contract moved 0.0.0 → 0.2.107 with it). Links: "Admin: market images" in the avatar menu and "Admin: images" on the retro games hub crumb.
+- **Real images in the app:** set `window.CK_IMG={base:'https://<cdn>'}` and the admin page loads <base>/games/<platform>/<index>.webp. The rest of the app still uses the old drawn cartridges; switching game tiles to real art (with gbox fallback) is a next step.
