@@ -5593,6 +5593,10 @@ html body .ppbk p{margin:4px 0 0}
 @media (hover:none){html body .brquick a:not(.on):hover{background:transparent!important;background-image:none!important}}
 html body .bktag .bks{display:none}
 @media(max-width:760px){html body .bktag.sm .bkl{display:none}html body .bktag.sm .bks{display:inline;font-weight:600}}
+/* market Baskets list: showcases and your private ones (Dec 8) */
+html body .bkframe .bksh{margin-top:18px}
+html body #app .bkr.show .bkrp b,html body .bkr.show .bkrp b{font-size:14px!important;font-weight:600!important;color:var(--smoke)!important}
+html body .bkpv{margin:14px 2px 0}html body .bkpv a{color:var(--cobra)}
 </style>
 </head>
 <body>
@@ -5860,7 +5864,12 @@ async function renderBand0(){
  const el=$('#band');if(!el||!BAND)return;
  if(BAND.scopes&&BAND.scope()==='baskets'&&st.lmode!=='rated'){if(!BAND.bcache)BAND.bcache=await BAND.baskets();renderBaskets(el,BAND.bcache);bindScope(el);return}
  const r=st.lmode==='rated'&&BAND.rated;
- if(r&&!BAND.rcache)BAND.rcache=await BAND.rated();if(!r&&!BAND.mcache)BAND.mcache=withOpen(await BAND.market());
+ if(r&&!BAND.rcache)BAND.rcache=await BAND.rated();if(!r&&!BAND.mcache){const M=withOpen(await BAND.market());
+  /* Dec 8: each piece of a basket of yours that is for sale is one of your listings on this board */
+  if(BAND.baskets){try{if(!BAND.bcache)BAND.bcache=await BAND.baskets();const mine=BAND.bcache.filter(({c})=>c.mine&&c.vis==='sale');
+   const rows=mine.flatMap(({c,cc})=>cc.live.map(x=>({t:x.t,plat:`In your basket: ${c.name}`,href:x.href,gap:0,gapAbs:0,vs:0,tags:['basket'],np:0,open:0,price:x.ask,pt:money(x.ask),d:0,age:null,l4b:'From your basket',n:1,stars:4,dl:0,mine:1,th:()=>x.art})));
+   if(rows.length)M.b=[...rows,...M.b]}catch(e){}}
+  BAND.mcache=M}
  if(st.lmode==='hot'&&!r){renderHot(el,BAND.mcache);{const f=el.querySelector('.hotb');if(f&&BAND.scopes)f.insertAdjacentHTML('afterbegin',scopeRow());bindScope(el)}paintBand();return}
  const d0=r?BAND.rcache:BAND.mcache;const fl=BAND.sel&&BAND.sel.size?L=>L.filter(x=>x.tags.some(t=>BAND.sel.has(t))):L=>L;const d={a:fl(d0.a),b:fl(d0.b)};
  const K=BAND.kinds||['wants','offers'];
@@ -10347,7 +10356,7 @@ function openAddColl(it){
   $('#acgo').onclick=async()=>{keepF();if(langBlock(box,[['#acn',f.sel==='new'?f.name:''],['#acnote',f.note]],{verb:'save',allow:it.title||''}))return;let c;
    if(f.sel==='new'){if(!f.name.trim()){const n=$('#acn');n.focus();n.classList.add('bad');return}c={id:'m'+Date.now().toString(36),side:f.side,name:f.name.trim(),desc:'',vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:[]};st.colls.unshift(c)}else c=st.colls.find(x=>x.id===f.sel);
    if(c.items.some(x=>x.ref===it.ref&&!x.sold)&&!(await ckAsk({title:`${c.name} already has this.`,body:'Add another one?',ok:'Add another'})))return;
-   c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:bkWant(c)?[]:f.photos.slice(0,ITMAXPH),added:Date.now()});saveColls();box.hidden=true;toast(`Added to ${c.name}`);it.after&&it.after()};
+   c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:bkWant(c)?[]:f.photos.slice(0,ITMAXPH),added:Date.now()});saveColls();box.hidden=true;{const v=bkVis(c);toast(bkWant(c)?`Added to ${c.name}`:v==='sale'?`Added to ${c.name}. It's for sale, so it's listed in this item's market.`:v==='show'?`Added to ${c.name}. It's a showcase: members see it in the market's Baskets, not for sale.`:`Added to ${c.name}. It's private, so only you see it. Set it to For sale to list it.`)}it.after&&it.after()};
  };
  const keepF=()=>{const n=$('#acn');if(n)f.name=n.value;const t=$('#acnote');if(t)f.note=t.value};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
@@ -10360,14 +10369,19 @@ function bkHoldHTML(L0){if(!L0||!L0.length)return '';const LW=L0.filter(o=>bkWan
 async function fillBkHold(ref){const el=$('#bkhold');if(!el)return;st.bkHold=st.bkHold||{};
  if(st.bkHold[ref]===undefined){st.bkHold[ref]=await bkHolding(ref)}const e2=$('#bkhold');if(e2&&e2.dataset.ref===ref)e2.innerHTML=bkHoldHTML(st.bkHold[ref])}
 /* baskets for sale in a market board: one list, whole-basket price first */
-async function basketBand(test){const all=[...myBaskets(),...commBaskets()].filter(c=>c.vis==='sale'&&!bkWant(c));const I=await collInfo([...new Set(all.flatMap(c=>c.refs))]);
- return all.map(c=>({c,cc:bkCalc(c,I)})).filter(({c,cc})=>bkForSale(c,cc)&&cc.live.some(x=>test(x.r)))}
-function renderBaskets(el,L){const k=st.sort.bk||'deal';const by={deal:(a,b)=>b.cc.save-a.cc.save,low:(a,b)=>a.cc.ask-b.cc.ask,big:(a,b)=>b.cc.live.length-a.cc.live.length};L=[...L].sort(by[k]);
+async function basketBand(test){const all=[...myBaskets(),...commBaskets()].filter(c=>!bkWant(c)&&(c.vis==='sale'||c.vis==='show'||(c.mine&&c.vis==='private')));const I=await collInfo([...new Set(all.flatMap(c=>c.refs))]);
+ return all.map(c=>({c,cc:bkCalc(c,I)})).filter(({c,cc})=>(c.vis==='sale'?bkForSale(c,cc):cc.live.length>0)&&cc.live.some(x=>test(x.r)))}
+function renderBaskets(el,L0){const k=st.sort.bk||'deal';
+ /* Dec 8: showcases (members see them, not for sale) and your own private baskets show here too, below the ones for sale */
+ let L=L0.filter(({c})=>c.vis==='sale');const SH=L0.filter(({c})=>c.vis==='show').sort((a,b)=>(b.c.mine?1:0)-(a.c.mine?1:0)||(b.c.likes||0)-(a.c.likes||0));const PV=L0.filter(({c})=>c.mine&&c.vis==='private');const by={deal:(a,b)=>b.cc.save-a.cc.save,low:(a,b)=>a.cc.ask-b.cc.ask,big:(a,b)=>b.cc.live.length-a.cc.live.length};L=[...L].sort(by[k]);
  const SB=[['deal','Best deal vs fair value'],['low','Lowest price'],['big','Most items']];const lab=SB.find(s=>s[0]===k)[1];
  el.innerHTML=`<div class="w"><div class="bframe bkframe">${scopeRow()}<div class="bkbh"><div><h3>Baskets for sale</h3><p class="small">${L.length} basket${L.length===1?'':'s'} with items from this market. Buy one whole, or ask for a single piece where the seller allows it.</p></div>
  <div class="sortw"><button type="button" class="sortb" aria-haspopup="true" aria-expanded="false">${esc(lab)} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${SB.map(([v,l])=>`<button type="button" data-bks="${v}" class="${v===k?'on':''}">${l}</button>`).join('')}</div></div></div>
  <div class="bklist">${L.length?L.map(({c,cc})=>`<a class="bkr" href="#basket-${c.id}"><span class="bkstrip" aria-hidden="true">${cc.live.slice(0,3).map(x=>`<span>${x.art}</span>`).join('')}</span><span class="bkrt"><b>${c.mine?'<span class="metag">You</span> ':''}${esc(c.name)}</b><small>${esc(c.mine?'You':c.owner)}, ${cc.live.length} items${cc.sold.length?`, ${cc.sold.length} sold`:''}</small></span>
   <span class="bkrp"><small>${cc.pieces?'Whole or by the piece':'Whole basket'}</small><b>${money(cc.ask)}</b></span><span class="bkrf"><small>Fair value</small><b>${money(cc.fairLive)}</b></span><span class="bkrs"><small>Under fair</small><b>${cc.save>0?cc.save+'%':'–'}</b></span>${CHEV}</a>`).join(''):'<p class="empty">No baskets for sale here yet. Group what you own into a basket and sell it whole or by the piece.</p>'}</div>
+ ${SH.length?`<div class="bkbh bksh"><div><h3>Showcases</h3><p class="small">${SH.length} basket${SH.length===1?'':'s'} members are showing off. Not for sale, but you can message the owner.</p></div></div>
+ <div class="bklist">${SH.map(({c,cc})=>`<a class="bkr show" href="#basket-${c.id}"><span class="bkstrip" aria-hidden="true">${cc.live.slice(0,3).map(x=>`<span>${x.art}</span>`).join('')}</span><span class="bkrt"><b>${c.mine?'<span class="metag">You</span> ':''}${esc(c.name)}</b><small>${esc(c.mine?'You':c.owner)}, ${cc.live.length} item${cc.live.length===1?'':'s'}</small></span><span class="bkrp"><small>Showcase</small><b>Not for sale</b></span><span class="bkrf"><small>Worth about</small><b>${money(cc.fairLive)}</b></span>${CHEV}</a>`).join('')}</div>`:''}
+ ${PV.length?`<p class="small bkpv">Only you can see ${PV.length===1?'your private basket':'your '+PV.length+' private baskets'} with items here: ${PV.map(({c})=>`<a href="#basket-${c.id}">${esc(c.name)}</a>`).join(', ')}. Set ${PV.length===1?'it':'one'} to Showcase or For sale to show it in the market.</p>`:''}
  <div class="bkbft"><a class="pa ghost" href="#baskets">All baskets</a><button type="button" class="pa b" data-newbk="1">Sell a basket</button></div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-bks]').forEach(b=>b.onclick=()=>{st.sort.bk=b.dataset.bks;renderBand()});
