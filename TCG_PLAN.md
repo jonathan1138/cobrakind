@@ -1,5 +1,7 @@
 # Trading card markets: Pokémon and Magic (prep, Dec 7 2026)
 
+**Status:** Pokémon is live (version 1796688915-5ee2; see HANDOFF). Magic is waiting on Scryfall access.
+
 Both are already listed as preview markets in `data/markets.json` under Collectibles → Trading cards (`pokemon-tcg`, `magic-the-gathering`, condition scales `grade_10; general_7`). Building them means making them live the way Funko Pop is.
 
 ## 1. Data sources

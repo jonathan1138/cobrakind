@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796686942-ed8c
+  - Latest version: 1796688915-5ee2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -918,3 +918,30 @@ Researched sources for Pokémon and Magic and wrote `TCG_PLAN.md`. In short:
 - **Magic:** needs Scryfall, which is blocked in this workspace. JD needs to allow api.scryfall.com and data.scryfall.io in Settings → Capabilities, or attach the bulk file.
 - **Pictures:** the artifact can't carry real card scans (gigabytes, and remote images are blocked), so it will get drawn card tiles. On the real domain, a `CK_IMG` switch loads real images from Scryfall and TCGdex/Scrydex.
 - **Rights:** card images belong to Wizards and The Pokémon Company. Get a legal read before a public launch.
+
+## 1796688915-5ee2 — Pokémon cards market (live)
+Every English Pokémon card is now its own market: 20,776 cards in 177 sets, from Base (1999) to Delta Reign (Nov 2026).
+- **Data:** `data/pokemon.json` (1.4 MB, 300 KB gzipped), built by `tools/tcg/build_pokemon.py` from the raw files that `tools/tcg/fetch_pokemon.py` pulls from the PokemonTCG/pokemon-tcg-data GitHub repo (MIT). That repo is frozen; newer sets will come from TCGdex. Unown `!` and `?` get the ids `ex10-excl` / `ex10-quest`.
+- **Pages:**
+  - `#pokemon` home: Browse/Search panel (All cards, By set, Chase cards), the market board, grails shelf, newest sets, eras.
+  - `#pokemon-all` (filters: era, set, rarity incl. "Chase", type incl. Trainer/Energy; sort newest/oldest/A–Z/value) and `#pokemon-chase`.
+  - `#pokemon-sets` and `#pokemon-era-<series>`.
+  - `#pkmn-set-<set>`: chase shelf plus every card by number, A–Z or value.
+  - `#pkmn-<card id>`: the item page.
+- **Item page:**
+  - Variants use the editions machinery (`st.ed`, `edName:'Variant'`): Base Set gets Unlimited / Shadowless / 1st Edition; other 1st-Edition sets (Jungle, Fossil, Team Rocket, Gym, Neo) get Unlimited / 1st Edition; regular cards from Legendary Collection on get Regular or Holo / Reverse Holo (worked out from set and rarity in `pkmnEds`).
+  - Conditions `TCL`: Graded 10, Graded 9, Graded 8, Near mint (default, `TCNM`=3), Lightly played, Played, Damaged.
+- **Prices (sample):** `pkmnFair` uses a rarity base × era × famous-Pokémon factor, plus a few fixed grails (`PKFIX`). Variant and grade multipliers come from `pkmnCM`; graded copies have floors.
+- **Card picture:** `tcObj()` draws a generic card: yellow border before 2023 and silver after, frame colour by type, holo shimmer, a "1st" stamp. It's flipped back in light mode and is not the real card.
+- **Wired in everywhere:**
+  - posting finder (`openPkmnFinder`, ranked by name, set and number matches)
+  - the post sheet's variant label (`ctx.edName`)
+  - watchlist (`pkmn:` refs) and baskets (`collInfo`, add-to-basket market search by set)
+  - seven preset sets: Base, Jungle, Fossil, Team Rocket, Neo Genesis, Evolving Skies main set, 151 main set (`pkRange`)
+  - Search, with Card set / Rarity / Pokémon type facets when Pokémon is picked
+  - Live markets, the Collectibles and aggregator boards
+  - Messages grouping, review chips, photo-request labels
+- **Fix found on the way:** at 1000–1099px, a market with many chips moved the control bar when switching This market / Reviews. The hidden copy of the other mode's chips (`.gpalt`) now becomes a dropdown too.
+- `tools/check/jump.py` now also checks two Pokémon cards, so it prints **24**.
+- Tests: `tools/tcg/test_pokemon.py` (22 checks, desktop dark and phone light).
+- Magic is still waiting on JD to allow api.scryfall.com and data.scryfall.io.

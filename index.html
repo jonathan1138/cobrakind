@@ -5341,7 +5341,7 @@ html body #app .setsoon>a.pa,html body #app .cpft>.pgo{font-size:var(--t-md)!imp
    photos, the catalog drawings, the logo mark, and the board tiles (item board L2 and the market component), which keep
    exactly their dark look and contrast. */
 html[data-theme=light]{filter:invert(1) hue-rotate(180deg);background:#0E1524}
-html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.carob,.hwo,.thumb,.devart){filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] :is(img:not(.cvshot),video,.obj,.pm,.fkob,.tcob,.carob,.hwo,.thumb,.devart){filter:invert(1) hue-rotate(180deg)}
 /* the switch in the menu */
 html body #mem .mtheme{display:flex;align-items:center;gap:10px;width:100%}
 html body #mem .thsw{margin-left:auto;position:relative;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);flex:none;transition:background .15s}
@@ -5437,6 +5437,29 @@ html body .pbadf.pbadf.pbadf,html body .pbadf.pbadf.pbadf:focus{border-color:var
 .pbad.admlang{margin:0 0 10px}
 html body p.pbad{color:var(--dislike)!important;font-weight:600}
 html body .ckaskb p.pbad{margin:6px 0 0;font-size:13px}
+/* POKEMON CARDS — the drawn card tile (.tcob): a card-shaped stand-in, frame colour from the type, yellow border before 2023, silver after */
+.tcob{--tc:#B9B4A6;position:relative;aspect-ratio:63/88;width:100%;max-width:150px;margin:0 auto;display:block;container-type:inline-size}
+.tcob.big{max-width:230px}
+.tccard{position:absolute;inset:0;border-radius:4.5%/3.2%;background:#E8C64A;padding:5.5% 5.5% 4.5%;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:3%;overflow:hidden;box-sizing:border-box}
+.tcob.silv .tccard{background:#C9CDD2}
+.tccard>*{position:relative}
+.tctop{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:2.5% 4%;border-radius:2px;background:color-mix(in srgb,var(--tc) 38%,#F3EEDF);color:#18181A;font:700 8.6cqw/1.15 Inter,sans-serif}
+.tctop b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tctop span{flex:none;font-size:6.4cqw;font-weight:600;color:#3A3A3C}
+.tcwin{flex:0 0 44%;border:1.5px solid rgba(0,0,0,.28);border-radius:2px;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 55%,#fff),var(--tc) 70%,color-mix(in srgb,var(--tc) 70%,#000));overflow:hidden}
+.tcwin svg{display:block;width:100%;height:100%}
+.tctx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:9%;padding:2% 6%;background:color-mix(in srgb,var(--tc) 18%,#F6F2E6);border-radius:2px}
+.tctx i{display:block;height:5cqw;border-radius:3px;background:rgba(0,0,0,.13)}.tctx i:nth-child(2){width:78%}.tctx i:nth-child(3){width:55%}
+.tcft{display:flex;justify-content:space-between;align-items:center;font:600 6cqw/1 Inter,sans-serif;color:#222}
+.tcft em{font-style:normal;font-size:6.4cqw;letter-spacing:.5px}
+.tcob.holo .tcwin::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.55) 34%,rgba(150,215,255,.38) 44%,rgba(255,170,230,.3) 52%,transparent 66%);mix-blend-mode:screen;pointer-events:none}
+.tcob.rev .tcwin::after{display:none}.tcob.rev .tccard::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.45) 32%,rgba(150,215,255,.3) 42%,transparent 60%);mix-blend-mode:screen;pointer-events:none}
+.tc1st{position:absolute;left:-4%;top:48%;padding:2px 5px;border-radius:999px;background:#111;color:#fff;font:700 7cqw/1 Inter,sans-serif;box-shadow:0 0 0 1.5px #fff}
+.tchero{display:flex;align-items:center;justify-content:center;padding:10px}.tchero .tcob{max-width:210px;transform:rotate(-4deg)}
+.tcshelf .fkcard{flex:0 0 118px}.tcshelf .tcob{max-width:none}
+.clfk .tcob{max-width:78px}
+html body .l2p .l2pi>.tcob{max-width:none;width:100%}
+@media(max-width:760px){.tchero .tcob{max-width:150px}}
 </style>
 </head>
 <body>
@@ -6675,6 +6698,152 @@ async function viewFxItem(id){
   CL,condLabel:CL[st.cond],M:fxMarket(m,st.cond),Rr:fxRatings(m),tc:fxC(m),thumbKind:'fk',kindLabel:T.n,aboutLabel:T.one,
   note:'Name and exclusive come from the open Funko Pop Database (MIT, last updated January 2021). Prices, people, distances and comments are sample data.',rerender:()=>viewFxItem(id)});bindPhotoChip();
 }
+/* ---------- Pokémon cards (Dec 7): every English card from every set, one market per printing ----------
+   Data: data/pokemon.json, built by tools/tcg/build_pokemon.py from the Pokémon TCG Data project (MIT).
+   Routes: #pokemon (home), #pokemon-all, #pokemon-chase, #pokemon-sets, #pokemon-era-<series>, #pkmn-set-<set>, #pkmn-<card id>.
+   Refs (baskets, watchlist): pkmn:<card id>. Item id: 'pkmn'+<card id>. Variants are editions (st.ed), conditions are TCL. */
+LIVE['pokemon-tcg']='pokemon';
+const TCTYPE={Grass:'#4E9A4A',Fire:'#D9553A',Water:'#3A86CF',Lightning:'#E2B526',Psychic:'#9A5DB0',Fighting:'#B4643A',Darkness:'#3B4352',Metal:'#7F8C98',Fairy:'#D77FAE',Dragon:'#A88A2A',Colorless:'#B9B4A6'};
+const TCL=['Graded 10','Graded 9','Graded 8','Near mint','Lightly played','Played','Damaged'],TCNM=3,TCGF=[30,20,15];
+const PK1ST=new Set(['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4']);
+const PKRH_SER=new Set(['E-Card','EX','Diamond & Pearl','Platinum','HeartGold & SoulSilver','Black & White','XY','Sun & Moon','Sword & Shield','Scarlet & Violet','Mega Evolution']);
+const PKRH_R=new Set(['Common','Uncommon','Rare','Rare Holo','']);
+const PKRB={'':1,'Common':.25,'Uncommon':.4,'Rare':1.2,'Rare Holo':5,'Promo':3,'Rare Ultra':12,'Illustration Rare':9,'Ultra Rare':10,'Double Rare':3,'Rare Secret':25,'Rare Rainbow':22,'Rare Holo EX':15,'Rare Holo ex':4,'Rare Holo GX':8,'Rare Holo V':4,'Holo Rare V':4,'Special Illustration Rare':45,'Rare Shiny':6,'Shiny Rare':4,'Rare Holo VMAX':10,'Holo Rare VMAX':10,'Trainer Gallery Rare Holo':5,'Hyper Rare':30,'Rare Holo LV.X':18,'Rare Holo VSTAR':6,'Holo Rare VSTAR':6,'Rare Shiny GX':20,'ACE SPEC Rare':3,'Pikachu Rare':8,'Rare BREAK':4,'Rare Prism Star':6,'Rare Prime':10,'Rare Holo Star':120,'Classic Collection':12,'LEGEND':25,'Rare Shining':60,'Radiant Rare':3,'Rare ACE':4,'Shiny Ultra Rare':6,'Amazing Rare':6,'Mega Hyper Rare':60,'MEGA_ATTACK_RARE':8,'Black White Rare':40,'Futuristic Rare':6};
+const PKCHASE=r=>(PKRB[r]||0)>=8;
+const PKFAME=[[/charizard/i,10],[/umbreon/i,5],[/lugia/i,4],[/rayquaza/i,3.5],[/blastoise|venusaur/i,3],[/pikachu/i,2.6],[/\bmew\b/i,2.6],[/gengar/i,2.6],[/mewtwo/i,2.4],[/espeon|sylveon|glaceon|leafeon|vaporeon|jolteon|flareon|eevee/i,2.2],[/dragonite|gyarados|giratina|greninja|lucario|snorlax/i,1.8]];
+const PKFIX={'base1-4':420,'base1-2':130,'base1-15':120,'base1-10':70,'base1-16':45,'base1-58':6,'swsh7-215':1300,'swsh7-218':420,'neo2-13':320,'ex14-100':900,'sma-SV49':180,'sv3pt5-199':260,'sv8pt5-161':900,'cel25c-4_A':180};
+async function pkmnData(){if(pkmnData.c)return pkmnData.c;const D=await load('data/pokemon.json');
+ const S=D.sets.map(([id,n,se,d,pt,tot,code],k)=>({k,id,n,se,d,y:+d.slice(0,4),pt,tot,code,cards:[]}));
+ const C=D.cards.map((r,i)=>{const s=S[r[0]];const c={i,s,n:r[1],t:r[2],r:D.rar[r[3]]||'',sup:D.sup[r[4]],sub:r[5]||'',ty:r[6]||'',a:r[7]||'',dex:r[8]||0,hp:r[9]||0};c.id=s.id+'-'+(r[10]||r[1]);s.cards.push(c);return c});
+ const SER=[];S.forEach(s=>{let g=SER.find(x=>x.n===s.se);if(!g)SER.push(g={n:s.se,sl:slug(s.se),sets:[],y0:s.y,y1:s.y});g.sets.push(s);g.y1=Math.max(g.y1,s.y)});
+ return pkmnData.c={S,C,SER,byId:new Map(C.map(c=>[c.id,c])),SI:new Map(S.map(s=>[s.id,s]))}}
+function pkRange(set,n){return Array.from({length:n},(_,k)=>'pkmn:'+set+'-'+(k+1))}
+const pkmnNum=c=>c.n+(c.s.pt&&/^\d+$/.test(c.n)&&+c.n<=c.s.pt*1.6?'/'+c.s.pt:'');
+const pkmnSub=c=>`${c.s.n} ${pkmnNum(c)}`;
+const tcCol=c=>c.sup==='Trainer'?'#8C9AA8':TCTYPE[(c.ty||'').split(', ')[0]]||TCTYPE.Colorless;
+const pkHolo=c=>/holo|secret|rainbow|ultra|shining|star|illustration|hyper|legend|prime|lv\.x|gx|vmax|vstar|amazing|shiny|radiant|break|prism|ace|classic|double|mega|futuristic/i.test(c.r);
+function pkmnEds(c){const holo=/holo/i.test(c.r);
+ if(c.s.id==='base1')return ['Unlimited','Shadowless','1st Edition'];
+ if(PK1ST.has(c.s.id))return ['Unlimited','1st Edition'];
+ if((PKRH_SER.has(c.s.se)||c.s.id==='base6')&&PKRH_R.has(c.r)&&!/(tg|gg|sv)$/.test(c.s.id)&&!(c.sup==='Energy'&&/basic/i.test(c.sub)))return [holo?'Holo':'Regular','Reverse Holo'];
+ return null}
+function pkmnFair(c,ei){const key=ei||0;c._f=c._f||[];if(c._f[key]!=null)return c._f[key];const R=rng('pf'+c.id);let v=PKFIX[c.id];const hol=pkHolo(c);
+ if(!v){v=(PKRB[c.r]??2)*(.7+R()*.7);const y=c.s.y;v*=y<=2000?(hol?7:2.5):y<=2003?(hol?5:2):y<=2007?(hol?4:1.6):y<=2012?(hol?2:1.2):y<=2019?1.2:1;
+  if(c.sup==='Pokémon'){const f=PKFAME.find(([re])=>re.test(c.t));if(f)v*=hol||(PKRB[c.r]||0)>=3?f[1]:1+(f[1]-1)*.2}}
+ const eds=pkmnEds(c),e=eds?eds[key]||'':'';
+ if(e==='1st Edition')v*=c.s.id==='base1'?(hol?12:4):(hol?3.5:2);else if(e==='Shadowless')v*=hol?2.4:1.5;else if(e==='Reverse Holo')v=v*1.5+.6;
+ return c._f[key]=Math.max(1,v)}
+function pkmnCM(c,ci){const y=c.s.y,G=y<=2003?[14,3.2,1.8]:y<=2012?[6,2,1.4]:[2.8,1.45,1.15];return ci<3?G[ci]:[1,.72,.48,.26][ci-3]}
+function pkmnMarket(c,ci,ei){ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('pkm'+c.id+'-'+ci+'-'+(ei||0));const b=pkmnFair(c,ei),fair=ci<3?Math.max(TCGF[ci],b*pkmnCM(c,ci)):Math.max(1,b*pkmnCM(c,ci));
+ const tags=['collector','binder collector','set builder','player','new member','grader'];
+ const nw=2+Math.floor(R()*4),nk=1+Math.floor(R()*4);
+ const wants=[...Array(nw)].map(()=>({p:fair*(.6+R()*.3),d:2+Math.floor(R()*60),dl:R()<.6?1:0,...person(R,tags,'buy list')})).sort((a,b)=>b.p-a.p);
+ const wmax=wants[0].p;const offers=[...Array(nk)].map(()=>{let p=fair*(.95+R()*.45);if(p<=wmax)p=wmax*(1.04+R()*.08);return {p,d:2+Math.floor(R()*60),dl:R()<.7?1:0,...person(R,tags,'card shop')}}).sort((a,b)=>a.p-b.p);
+ const days=['Dec 5','Nov 30','Nov 22','Nov 14','Nov 6'];const prints=[0,1,2].map(k=>({p:fair*(.88+R()*.22),w:days[k+Math.floor(R()*2)],d:2+Math.floor(R()*50)}));
+ const r=x=>x>100?Math.round(x/5)*5:Math.max(1,Math.round(x));[...wants,...offers,...prints].forEach(o=>o.p=r(o.p));
+ const bw=wants[0].p;offers.forEach(o=>{if(o.p<=bw)o.p=bw+(bw>100?5:1)});
+ return {fair:r(fair),wants,offers,prints,sales:3+Math.floor(R()*90)}}
+const PKLIKES=['The artwork is the best in the set','Pulled it from a pack myself','The centrepiece of my binder','Holds its value well','Looks amazing in a top loader','A classic I wanted since I was a kid','Plays great in a deck too','The texture on the real card is beautiful'];
+const PKDISLIKES=['Centering is all over the place','Edges whiten if you look at it','Too many fakes around','Reprinted so often it lost its shine','Pack fresh copies are hard to find','Graded copies are overpriced'];
+function pkmnRatings(c){const R=rng('pkr'+c.id),fm=PKCHASE(c.r)||PKFAME.some(([re])=>re.test(c.t)),like=fm?82+Math.floor(R()*16):55+Math.floor(R()*35),n=(fm?90:8)+Math.floor(R()*(fm?400:120));
+ const tags=['collector','player','set builder','grader','binder collector'],TG=RATE_TAGS['pokemon-tcg']||RATE_TAGS._,[P,Q]=revSplit(like,n);
+ return {like,n,likes:pickMore(PKLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(PKDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:45+Math.floor(R()*40)}}
+const PKRSYM=c=>!c.r?'':c.r==='Common'?'●':c.r==='Uncommon'?'◆':c.r==='Promo'?'PROMO':/secret|hyper|special|gold|rainbow/i.test(c.r)?'★★★':/ultra|illustration|double|ex|gx|v|legend|prime|shining|star|amazing|radiant/i.test(c.r)?'★★':'★';
+function tcObj(c,big,ei){const col=tcCol(c),eds=pkmnEds(c),e=eds?eds[ei||0]:'',holo=pkHolo(c)||e==='Reverse Holo',h=hash(c.id),silver=c.s.y>=2023,
+ art=c.sup==='Trainer'?`<rect x="34" y="12" width="32" height="40" rx="4" fill="rgba(255,255,255,.42)"/><path d="M40 22 H60 M40 30 H60 M40 38 H54" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linecap="round"/>`
+  :c.sup==='Energy'?`<circle cx="50" cy="32" r="20" fill="rgba(255,255,255,.5)"/><circle cx="50" cy="32" r="11" fill="${col}"/>`
+  :`<circle cx="${28+h%44}" cy="${20+h%10}" r="${14+h%8}" fill="rgba(255,255,255,.32)"/><path d="M0 50 Q25 ${36+h%12} 50 47 T100 ${40+h%8} V64 H0Z" fill="rgba(0,0,0,.2)"/><ellipse cx="${62-h%26}" cy="${34+h%8}" rx="${10+h%6}" ry="${8+h%5}" fill="rgba(255,255,255,.55)"/>`;
+ return `<div class="tcob${big?' big':''}${holo?' holo':''}${e==='Reverse Holo'?' rev':''}${silver?' silv':''}" style="--tc:${col}" role="img" aria-label="${esc(c.t)}, ${esc(pkmnSub(c))}${e?', '+esc(e):''}"><div class="tccard"><div class="tctop"><b>${esc(c.t)}</b><span>${c.hp?c.hp+' HP':esc(c.sup)}</span></div><div class="tcwin"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art}</svg></div><div class="tctx"><i></i><i></i><i></i></div><div class="tcft"><span>${esc(c.s.code||c.s.id.toUpperCase())} ${esc(pkmnNum(c))}</span><em>${PKRSYM(c)}</em></div></div>${e==='1st Edition'?'<span class="tc1st">1st</span>':''}</div>`}
+const tcCard=c=>`<a class="fkcard tccardl" href="#pkmn-${c.id}" aria-label="${esc(c.t)}, ${esc(pkmnSub(c))}">${tcObj(c)}<small>${esc(c.s.n)}, ${money(pkmnMarket(c,TCNM,0).fair)}</small></a>`;
+function pkmnCtx(c){const eds=pkmnEds(c);return {finder:'pokemon',item:'pkmn'+c.id,href:'#pkmn-'+c.id,title:c.t,sub:pkmnSub(c),cat:'pokemon-tcg',conds:TCL,cond:TCNM,eds,edName:'Variant',thumb:thumb(tcCol(c),'tc'),mk:(ci,e)=>pkmnMarket(c,ci,e||0)}}
+function pkmnRows(c){const k=pkmnMarket(c,TCNM,0),R=rng('bandk'+c.id),w=k.wants[0],o=k.offers[0],gapAbs=o.p-w.p,base={t:c.t,plat:pkmnSub(c),href:`#pkmn-${c.id}-market`,gap:gapAbs/k.fair,gapAbs,tags:[c.s.n,c.s.se],th:()=>tcObj(c)};
+ return {a:{...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:k.wants.length,stars:w.st,vs:0,dl:w.dl?1:0},b:{...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:k.offers.length,stars:o.st,vs:(o.p-k.fair)/k.fair,dl:o.dl?1:0}}}
+async function pkmnBand(){const D=await pkmnData();const top=[...D.C].sort((a,b)=>pkmnFair(b)-pkmnFair(a)).slice(0,40);const spread=D.C.filter((c,k)=>k%311===0&&(PKRB[c.r]||0)>=1).slice(0,40);
+ const A=[],B=[];[...new Set([...top,...spread])].forEach(c=>{const x=pkmnRows(c),e=emptySide('pkmn-'+c.id);if(e!=='a')A.push(x.a);if(e!=='b')B.push(x.b)});return {a:A,b:B}}
+async function pkmnRated(){const D=await pkmnData();const C=D.C.filter((c,k)=>PKCHASE(c.r)&&k%3===0||k%61===0).map(c=>ratedRow('pk'+c.id,'#pkmn-'+c.id+'-reviews',c.t,pkmnSub(c),pkmnRatings(c),[c.s.n,c.s.se],()=>tcObj(c))).filter(x=>x.n>=60).sort((a,b)=>b.n-a.n).slice(0,300);return {a:C,b:C}}
+const PKSRCH=(c,DA)=>c._s||(c._s=DA(c.t+' '+c.s.n+' '+(c.s.code||'')+' '+c.s.id+' '+c.n+' '+pkmnNum(c)+' '+c.r+' '+c.a+' '+c.ty+' '+c.s.se));
+const PKQUICK=(D)=>`<div class="brbar brtop"><a class="brbrowse" href="#pokemon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b3"><a href="#pokemon-all" style="--mc:#7CC3BE"><b>All cards</b><small>Search ${fmt(D.C.length)}</small></a><a href="#pokemon-sets" style="--mc:#C9A64C"><b>By set</b><small>${fmt(D.S.length)} sets</small></a><a href="#pokemon-chase" style="--mc:#E07F5A"><b>Chase cards</b><small>Ultra rares and up</small></a></div></div></div>`;
+async function viewPokemon(){
+ const D=await pkmnData();const grails=['base1-4','swsh7-215','neo2-13','ex14-100','sv8pt5-161','base1-2','swsh7-218','sv3pt5-199','base1-15','sma-SV49'].map(id=>D.byId.get(id)).filter(Boolean);
+ const newest=[...D.S].reverse().filter(s=>s.tot>=40).slice(0,8);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pokémon cards</p></div>
+ <div class="w hero" style="padding-top:14px"><div>${PKQUICK(D).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Pokémon cards, every set.</h1><p class="lede">${fmt(D.C.length)} cards across ${D.S.length} sets<span class="ldx">, from the 1999 Base Set to ${esc(D.S[D.S.length-1].n)}. Every printing has its own market, with variant and condition (raw or graded) as the filters</span>.</p>
+ </div><div class="heroart tchero">${tcObj(D.byId.get('base1-4')||D.C[0],true)}</div></div>
+ ${bandToggle()}<div id="band"></div>
+ <div class="w">${dealBar()}
+ <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The cards people hunt for</p></div><div class="fkshelf tcshelf">${grails.map(tcCard).join('')}</div></section>
+ <section class="sec"><div class="sechd"><h2>Newest sets</h2><p class="small">${esc(D.S[D.S.length-1].n)} came out ${esc(D.S[D.S.length-1].d)}</p></div><div class="tiles">${newest.map(s=>`<a href="#pkmn-set-${s.id}"><b>${esc(s.n)}</b><span>${fmt(s.cards.length)} cards, ${s.y}</span></a>`).join('')}</div><a class="pbtn" href="#pokemon-sets" style="margin-top:10px">All ${D.S.length} sets${CHEV}</a></section>
+ <section class="sec"><div class="sechd"><h2>Eras</h2><p class="small">${D.SER.length} series</p></div><div class="fxmore">${[...D.SER].reverse().map(g=>`<a href="#pokemon-era-${g.sl}">${esc(g.n)}</a>`).join('')}</div></section>
+ <p class="note">Card names, numbers, rarities and sets come from the Pokémon TCG Data project (MIT license), English cards through ${esc(D.S[D.S.length-1].n)}. Variants (1st Edition, Shadowless, Reverse Holo) are worked out from the set and rarity. Card pictures are generic stand-ins, not the real cards. Prices, people and distances are sample data.</p></div>`;
+ mountBand({mk:'pokemon-tcg',titles:['Wanted near you','For sale near you'],market:pkmnBand,rated:pkmnRated,deliver:1});bindDeal('pokemon');bindBand(()=>viewPokemon());
+}
+async function viewPkmnSets(era){const D=await pkmnData();const g=era?D.SER.find(x=>x.sl===era):null;if(era&&!g)return notFound();
+ const v=st.psQ||'';const title=g?g.n:'Sets';
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pokemon">Pokémon cards</a> / ${g?`<a href="#pokemon-sets">Sets</a> / ${esc(g.n)}`:'Sets'}</p>${BHEAD('pokemon',esc(title),g?`${g.sets.length} sets, ${g.y0} to ${g.y1}. Pick one to see its cards.`:`${D.S.length} sets in ${D.SER.length} eras, newest first. Pick one to see its cards.`,BSRCH('psq','Find a set',v,'Find a set'))}
+ ${g?'':`<div class="fxmore" style="margin:4px 0 8px">${[...D.SER].reverse().map(x=>`<a href="#pokemon-era-${x.sl}">${esc(x.n)}</a>`).join('')}</div>`}<div id="psg"></div></div>`;
+ const draw=()=>{const q=(st.psQ||'').toLowerCase().trim();const G=(g?[g]:[...D.SER].reverse()).map(x=>({x,L:[...x.sets].reverse().filter(s=>!q||(s.n+' '+s.id+' '+(s.code||'')).toLowerCase().includes(q))})).filter(o=>o.L.length);
+  $('#psg').innerHTML=G.length?G.map(({x,L})=>`<section class="sec"><div class="sechd"><h2>${esc(x.n)}</h2><p class="small">${L.length} set${L.length===1?'':'s'}</p></div><div class="tiles">${L.map(s=>`<a href="#pkmn-set-${s.id}"><b>${esc(s.n)}</b><span>${fmt(s.cards.length)} cards, ${esc(s.d.slice(0,4))}</span></a>`).join('')}</div></section>`).join(''):'<p class="empty">No set matches that.</p>'};
+ $('#psq').oninput=e=>{st.psQ=e.target.value;draw()};draw()}
+async function viewPkmnSet(id){const D=await pkmnData();const s=D.SI.get(id);if(!s)return notFound();
+ const f=st.pset&&st.pset.id===id?st.pset:(st.pset={id,q:'',sort:'num'});const S=SETS.find(x=>x.id==='pk-'+id);
+ const chase=[...s.cards].sort((a,b)=>pkmnFair(b)-pkmnFair(a)).slice(0,8);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pokemon">Pokémon cards</a> / <a href="#pokemon-era-${slug(s.se)}">${esc(s.se)}</a> / ${esc(s.n)}</p>${BHEAD('pokemon',esc(s.n),`${esc(s.se)} era, released ${esc(s.d)}. ${fmt(s.cards.length)} cards${s.pt&&s.cards.length>s.pt?` (${s.pt} in the main set, the rest are secret rares)`:''}.${S?` <a href="#set-${S.id}">Collect the whole set</a>.`:''}`,BSRCH('pkq','Name or number, like charizard or 4',f.q,'Search this set'))}
+ <section class="sec"><div class="sechd"><h2>Chase cards</h2><p class="small">The most valuable in this set</p></div><div class="fkshelf tcshelf">${chase.map(tcCard).join('')}</div></section>
+ <div class="agbar nos"><select id="pksort" aria-label="Sort"><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div><div id="pkres"></div></div>`;
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);let L=s.cards.filter(c=>!W.length||W.every(w=>PKSRCH(c,DA).includes(w)));
+  const num=c=>parseInt(c.n)||9999;L=[...L].sort(f.sort==='az'?(a,b)=>a.t.localeCompare(b.t):f.sort==='val'?(a,b)=>pkmnFair(b)-pkmnFair(a):(a,b)=>num(a)-num(b)||a.n.localeCompare(b.n));
+  $('#pkres').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}</p>${L.length?`<div class="aglist">${L.map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnNum(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>`:'<p class="empty">Nothing matches. Try fewer words.</p>'}`};
+ $('#pkq').oninput=e=>{f.q=e.target.value;draw()};$('#pksort').onchange=e=>{f.sort=e.target.value;draw()};draw()}
+async function viewPkmnAll(preset){
+ const D=await pkmnData();const f=st.pka=Object.assign({q:'',se:'all',set:'all',r:'all',ty:'all',sort:'new',shown:100},st.pka||{});if(preset){Object.assign(f,{se:'all',set:'all',r:'all',ty:'all',sort:'new'},preset,{shown:100})}
+ const RS=[...new Set(D.C.map(c=>c.r).filter(Boolean))].sort((a,b)=>(PKRB[a]||0)-(PKRB[b]||0)||a.localeCompare(b));const TY=[...Object.keys(TCTYPE),'Trainer','Energy'];
+ const sets=f.se==='all'?[...D.S].reverse():[...(D.SER.find(g=>g.n===f.se)||{sets:[]}).sets].reverse();
+ const title=f.r==='chase'?'Chase cards':f.set!=='all'?(D.SI.get(f.set)||{}).n||'All cards':'All cards';
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#pokemon">Pokémon cards</a> / ${esc(title)}</p>${BHEAD('pokemon',esc(title),`Search ${fmt(D.C.length)} cards by name, set, number or illustrator. Pick one to open its market.`,BSRCH('pkaq','Name, set or number, like charizard base 4',f.q,'Search cards'))}
+ <div class="agbar nos ag3"><select id="pkase" aria-label="Era"><option value="all">All eras</option>${[...D.SER].reverse().map(g=>`<option${f.se===g.n?' selected':''}>${esc(g.n)}</option>`).join('')}</select>
+ <select id="pkaset" aria-label="Set"><option value="all">All sets</option>${sets.map(s=>`<option value="${s.id}"${f.set===s.id?' selected':''}>${esc(s.n)}</option>`).join('')}</select>
+ <select id="pkar" aria-label="Rarity"><option value="all">Any rarity</option><option value="chase"${f.r==='chase'?' selected':''}>Chase (ultra rare and up)</option>${RS.map(r=>`<option${f.r===r?' selected':''}>${esc(r)}</option>`).join('')}</select>
+ <select id="pkaty" aria-label="Type"><option value="all">Any type</option>${TY.map(t=>`<option${f.ty===t?' selected':''}>${esc(t)}</option>`).join('')}</select>
+ <select id="pkasort" aria-label="Sort"><option value="new"${f.sort==='new'?' selected':''}>Newest set first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest set first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <div id="pkares"></div></div>`;
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
+  let L=D.C.filter(c=>(f.se==='all'||c.s.se===f.se)&&(f.set==='all'||c.s.id===f.set)&&(f.r==='all'||(f.r==='chase'?PKCHASE(c.r):c.r===f.r))&&(f.ty==='all'||(f.ty==='Trainer'||f.ty==='Energy'?c.sup===f.ty:c.ty.split(', ').includes(f.ty)))&&(!W.length||W.every(w=>PKSRCH(c,DA).includes(w))));
+  const num=c=>parseInt(c.n)||9999;const by={new:(a,b)=>b.s.k-a.s.k||num(a)-num(b),old:(a,b)=>a.s.k-b.s.k||num(a)-num(b),az:(a,b)=>a.t.localeCompare(b.t)||b.s.k-a.s.k,val:(a,b)=>pkmnFair(b)-pkmnFair(a)};L=[...L].sort(by[f.sort]||by.new);
+  $('#pkares').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist">${L.slice(0,f.shown).map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnSub(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="pkamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or another set.</p>'}`;
+  const mo=$('#pkamore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
+ const q=$('#pkaq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
+ $('#pkase').onchange=e=>{f.se=e.target.value;f.set='all';f.shown=100;viewPkmnAll()};$('#pkaset').onchange=e=>{f.set=e.target.value;f.shown=100;draw()};$('#pkar').onchange=e=>{f.r=e.target.value;f.shown=100;draw()};$('#pkaty').onchange=e=>{f.ty=e.target.value;f.shown=100;draw()};$('#pkasort').onchange=e=>{f.sort=e.target.value;draw()};
+ draw();
+}
+async function viewPkmn(id){
+ const D=await pkmnData();const c=D.byId.get(id);if(!c)return notFound();const CL=TCL;if(st.cond>=CL.length)st.cond=TCNM;const eds=pkmnEds(c)||[];if(st.ed>=Math.max(1,eds.length))st.ed=0;
+ const M=pkmnMarket(c,st.cond,st.ed),uph=userPhoto('pkmn'+id);
+ itemPage({cat:'pokemon-tcg',sub:pkmnSub(c),id:'pkmn'+id,crumb:`<a href="#pokemon">Pokémon cards</a> / <a href="#pkmn-set-${c.s.id}">${esc(c.s.n)}</a>`,art:uph?photoFig(uph,c.t,'Member photo'):tcObj(c,true,st.ed),th:()=>tcObj(c,false,st.ed),title:c.t,
+  lede:`${esc(c.s.n)} ${esc(pkmnNum(c))}, ${esc(c.r||'no rarity mark')}. ${esc(c.s.se)} era, ${c.s.y}.`,
+  facts:[['Set',c.s.n],['Number',pkmnNum(c)],['Rarity',c.r],['Card',c.sup+(c.sub?', '+c.sub:'')],['Type',c.ty],['HP',c.hp?String(c.hp):''],['Illustrator',c.a],['Pokédex',c.dex?'#'+c.dex:''],['Released',c.s.d]].filter(x=>x[1]),
+  rels:`<div class="rels"><span><b>Set</b> <a href="#pkmn-set-${c.s.id}">${esc(c.s.n)}</a></span>${setChip('pkmn:'+id)}${uph?'':photoChip({id:'pkmn'+id,title:c.t,sub:pkmnSub(c),kind:'pokemon',href:'#pkmn-'+id})}</div>`,
+  CL,condLabel:(eds.length>1?eds[st.ed]+', ':'')+CL[st.cond],eds,edName:'Variant',M,Rr:pkmnRatings(c),tc:tcCol(c),thumbKind:'tc',kindLabel:'Pokémon cards',aboutLabel:'card',
+  note:'Card name, number, rarity and set come from the Pokémon TCG Data project (MIT). Variants are worked out from the set and rarity. The card picture is a generic stand-in, not the real card. Prices, people, distances and comments are sample data.',rerender:()=>viewPkmn(id)});bindPhotoChip();
+}
+async function openPkmnFinder(side,then,opts){
+ const box=$('#intm');const D=await pkmnData();const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the card ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <p class="small">Search ${fmt(D.C.length)} cards by name, set or number, like "charizard base" or "4/102".</p>${BSRCH('fdq','Name, set or number','','Search cards')}<div class="fdres" id="fdres" role="list"></div>
+ <div class="fdadd"><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Or post it in the Pokémon category without picking a card</button></div></div>`;
+ const res=box.querySelector('#fdres'),q=box.querySelector('#fdq');
+ const show=()=>{const v=DA(q.value.trim());const W=v.split(/\s+/).filter(Boolean);
+  let L=W.length?D.C.filter(c=>W.every(w=>PKSRCH(c,DA).includes(w))):[...D.C].sort((a,b)=>pkmnFair(b)-pkmnFair(a)).slice(0,10);
+  if(W.length){const sc=c=>W.reduce((t,w)=>t+(c.n.toLowerCase()===w||pkmnNum(c).toLowerCase()===w?3:0)+(DA(c.s.n)===w?3:DA(c.s.n).split(/[^a-z0-9]+/).includes(w)||DA(c.s.code||'')===w?2:0)+(DA(c.t).split(/[^a-z0-9]+/).includes(w)?2:0),0);L.forEach(c=>c._sc=sc(c));L=[...L].sort((a,b)=>b._sc-a._sc||pkmnFair(b)-pkmnFair(a))}
+  L=L.slice(0,30);
+  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(c=>`<button type="button" role="listitem" data-pki="${esc(c.id)}"><b>${esc(c.t)}</b><span>${esc(pkmnSub(c))}, ${esc(c.r||'no rarity')}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  res.querySelectorAll('[data-pki]').forEach(b=>b.onclick=()=>then(pkmnCtx(D.byId.get(b.dataset.pki))))};
+ q.oninput=show;show();box.hidden=false;q.focus();
+ box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
+ box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'pokemon-tcg'});else openPost({side:side==='want'?'bid':'sell',cat:'pokemon-tcg'})};
+}
 async function openFxFinder(k,side,then,opts){
  const box=$('#intm');const T=FXT[k];const F=(await fxData()).filter(m=>m.k===k);const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
  box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the ${esc(T.one)} ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -6960,10 +7129,10 @@ function rowsFrom(list,seed){
  return {a:A,b:B};
 }
 async function itemsBand(){
- const g=await gameBand(),gm=await gameBand('modern'),p=await pinBand(),fb=await fkBand(),o=rowsFrom(ROWS.items,'it');
+ const g=await gameBand(),gm=await gameBand('modern'),p=await pinBand(),fb=await fkBand(),pb=await pkmnBand(),o=rowsFrom(ROWS.items,'it');
  const pick=(L,f,n)=>L.filter(f).slice(0,n);const tg=(L,t)=>L.map(x=>({...x,tags:[...x.tags,t]}));
- const gf=x=>CLASSICS.has(x.t),mf=x=>MCLASSICS.has(x.t),pf=x=>x.href.startsWith('#pm-')&&/^(Williams|Bally|Stern)/.test(x.plat)&&x.price>5000,ff=x=>x.price>60;
- return {a:[...o.a,...tg(pick(g.a,gf,10),'video-games'),...tg(pick(gm.a,mf,8),'modern-video-games'),...tg(pick(p.a,pf,8),'pinball-machines'),...tg(pick(fb.a,ff,8),'funko-pop')],b:[...o.b,...tg(pick(fb.b,ff,8),'funko-pop'),...tg(pick(g.b,gf,10),'video-games'),...tg(pick(gm.b,mf,8),'modern-video-games'),...tg(pick(p.b,pf,8),'pinball-machines')]};
+ const gf=x=>CLASSICS.has(x.t),mf=x=>MCLASSICS.has(x.t),pf=x=>x.href.startsWith('#pm-')&&/^(Williams|Bally|Stern)/.test(x.plat)&&x.price>5000,ff=x=>x.price>60,kf=x=>x.price>40;
+ return {a:[...o.a,...tg(pick(g.a,gf,10),'video-games'),...tg(pick(gm.a,mf,8),'modern-video-games'),...tg(pick(p.a,pf,8),'pinball-machines'),...tg(pick(fb.a,ff,8),'funko-pop'),...tg(pick(pb.a,kf,8),'pokemon-tcg')],b:[...o.b,...tg(pick(fb.b,ff,8),'funko-pop'),...tg(pick(pb.b,kf,8),'pokemon-tcg'),...tg(pick(g.b,gf,10),'video-games'),...tg(pick(gm.b,mf,8),'modern-video-games'),...tg(pick(p.b,pf,8),'pinball-machines')]};
 }
 async function tabDoms(tab){const D=await load('data/markets.json');const T=TABS.find(t=>t[0]===tab);boardsInit();return withBoards(tab==='community'?[COMMD]:tab==='jobs'?[JOBSD]:D.filter(d=>T[2].includes(d.s)))}
 async function tabCount(t){return (await tabDoms(t[0])).reduce((s,d)=>s+d.g.reduce((x,g)=>x+g.c.length,0),0)}
@@ -6974,7 +7143,7 @@ function saveTabs(){try{localStorage.setItem('ck-tabs',JSON.stringify([...st.tab
 const FILTER_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20 M4 17 H20"/><circle cx="9" cy="7" r="2.4" fill="#141312"/><circle cx="15" cy="17" r="2.4" fill="#141312"/></svg>';
 const CHEV='<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';
 /* Live markets tab: every market that is open now; pinball, both video games, cars and Funko Pop first */
-const LIVE_TOP=['pinball-machines','video-games','modern-video-games','cars-and-trucks','funko-pop'];
+const LIVE_TOP=['pinball-machines','video-games','modern-video-games','cars-and-trucks','funko-pop','pokemon-tcg'];
 async function liveCats(){const all=(await Promise.all(TABS.map(t=>tabDoms(t[0])))).flat().flatMap(d=>d.g.flatMap(g=>g.c)).filter(c=>LIVE[c.s]);
  const seen=new Set(),top=[];LIVE_TOP.forEach(k=>{const c=all.find(x=>x.s===k);if(c&&!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);top.push(c)}});
  const rest=[];all.forEach(c=>{if(!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);rest.push(c)}});rest.sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'}));return {top,rest}}
@@ -7021,9 +7190,9 @@ async function tabRated(t){
  const fromRows=(list,seed)=>list.map((o,k)=>{const R=rng('ar'+seed+k);const like=Math.round(52+R()*45);return ratedRow(seed+k,'#cat-'+o[3],o[1],o[2],{like,n:20+Math.floor(R()*880)},[o[3]])});
  if(t==='jobs')return jobRated();
  if(t!=='items'){const L=fromRows(ROWS[t],t);return {a:L,b:L}}
- const [g,gm,p,fr]=await Promise.all([gameRated(),gameRated('modern'),pinRated(),fkRated()]);
+ const [g,gm,p,fr,pr]=await Promise.all([gameRated(),gameRated('modern'),pinRated(),fkRated(),pkmnRated()]);
  const pick=(L,n,tag)=>[...L].sort((a,b)=>b.n-a.n).slice(0,n).map(x=>({...x,tags:[...x.tags,tag]}));
- const L=[...fromRows(ROWS.items,'it'),...pick(g.a,40,'video-games'),...pick(gm.a,24,'modern-video-games'),...pick(p.a,30,'pinball-machines'),...pick(fr.a,20,'funko-pop')];
+ const L=[...fromRows(ROWS.items,'it'),...pick(g.a,40,'video-games'),...pick(gm.a,24,'modern-video-games'),...pick(p.a,30,'pinball-machines'),...pick(fr.a,20,'funko-pop'),...pick(pr.a,20,'pokemon-tcg')];
  return {a:L,b:L};
 }
 function loadAgg(){try{const v=JSON.parse(localStorage.getItem('ck-agg')||'null');return new Set(Array.isArray(v)?v:[])}catch(e){return new Set(['m:items'])}}
@@ -7155,12 +7324,12 @@ async function viewCategory(s){
 }
 
 /* ---------- search: market filter + refine facets, unified results ---------- */
-const SRF=[['genre','Genre'],['series','Funko line'],['maker','Maker'],['platform','Platform'],['decade','Decade'],['era','Era'],['body','Body style']];
+const SRF=[['genre','Genre'],['series','Funko line'],['maker','Maker'],['platform','Platform'],['decade','Decade'],['era','Era'],['body','Body style'],['tset','Card set'],['rarity','Rarity'],['ptype','Pokémon type']];
 const SRSORT=[['match','Best match'],['az','A to Z'],['za','Z to A'],['new','Newest'],['old','Oldest'],['pop','Most popular']];
 const X0=t=>{const k=String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^[^a-z0-9]+/,'');return (/^[0-9]/.test(k)?'~':'')+k};
 async function srIndex(){
  if(st.srIdx)return st.srIdx;
- const [S,F,PB,CA,FK,FXM]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[])]);
+ const [S,F,PB,CA,FK,FXM,PKD]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null)]);
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const dec=y=>y?Math.floor(y/10)*10+'s':'';const out=[];
  S.forEach((r,j)=>{const p=PK[r[1]];if(!p)return;const fr=F.r[j]||[-1,-1];const g=fr[0]>=0?F.g[fr[0]]:'',pub=fr[1]>=0?F.p[fr[1]]:'';
   out.push({t:r[0],k:'g',mks:[GMK[gmOf(p)].cat],href:`#g-${r[1]}-${r[2]}`,sub:p.short,y:r[3]||0,pop:r[4]||0,mc:MAKERC[p.maker]||'#999',f:{genre:g,maker:pub,platform:p.short,decade:dec(r[3])},s:DA(r[0]+' '+p.short+' '+pub)})});
@@ -7168,6 +7337,7 @@ async function srIndex(){
  CA.forEach(e=>out.push({t:e.mk+' '+e.md,k:'c',mks:e.col?['cars-and-trucks','classic-and-collector-cars']:['cars-and-trucks'],href:`#car-${e.s}`,sub:carBody(e),y:carY1(e),pop:e.col?50:0,mc:carC(e.mk),yrs:carYears(e),cy:e.y,f:{maker:e.mk,decade:carDecs(e).map(d=>d+'s'),body:carBody(e)},s:DA(e.mk+' '+e.md)}));
  FK.forEach(m=>out.push({t:m.t,k:'f',mks:['funko-pop'],href:`#fk-${m.i}`,sub:'Funko Pop, '+m.l+(m.n?' #'+m.n:''),y:m.y||0,pop:m.x?20:0,mc:fkC(m),f:{series:m.l,decade:dec(m.y)},s:DA(m.t+' '+m.n+' '+m.l+' '+m.s+' funko pop '+(m.x||''))}));
  FXM.forEach(m=>out.push({t:m.t,k:'x',mks:[FXT[m.k].s],href:`#fxi-${m.i}`,sub:FXT[m.k].n+(m.l!=='Other'?', '+m.l:''),y:m.y||0,pop:m.x?10:0,mc:fxC(m),f:{series:FXT[m.k].n,decade:dec(m.y)},s:DA(m.t+' '+m.l+' '+FXT[m.k].n+' funko '+(m.x||''))}));
+ if(PKD)PKD.C.forEach(c=>out.push({t:c.t,k:'k',mks:['pokemon-tcg'],href:'#pkmn-'+c.id,sub:'Pokémon, '+pkmnSub(c),y:c.s.y,pop:PKCHASE(c.r)?15:0,mc:tcCol(c),f:{tset:c.s.n,rarity:c.r||'No rarity',ptype:c.sup==='Pokémon'?(c.ty.split(', ')[0]||'Colorless'):c.sup,decade:dec(c.s.y)},s:PKSRCH(c,DA)}));
  out.forEach(it=>{it.a=X0(it.t);it.nl=/^[^\p{L}\p{N}]*[\p{Script=Latin}\p{N}]/u.test(it.t)?0:1});return st.srIdx={items:out,DA};
 }
 async function viewSearch(){
@@ -7183,8 +7353,8 @@ async function viewSearch(){
  const qOn=(it,W)=>W.every(w=>it.s.includes(w)||(/^(18|19|20)\d\d$/.test(w)&&(it.cy?it.cy.some(r=>+w>=r[0]&&+w<=r[1]):String(it.y)===w)));
  const fOn=(it,skip)=>Object.entries(st.srF).every(([k,S])=>{if(k===skip||!S||!S.size)return true;const v=it.f[k];return Array.isArray(v)?v.some(x=>S.has(x)):S.has(v)});
  const base=skip=>{const W=words();return X.items.filter(it=>mkOn(it)&&qOn(it,W)&&fOn(it,skip))};
- const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s));
-  return SRF.filter(([k])=>k==='genre'||k==='platform'?g:k==='era'?p:k==='body'?c:k==='series'?fk:k==='maker'?(g||p||c):(g||p||c||fk))};
+ const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s)),pk=!!L&&L.includes('pokemon-tcg');
+  return SRF.filter(([k])=>k==='tset'||k==='rarity'||k==='ptype'?pk:k==='genre'||k==='platform'?g:k==='era'?p:k==='body'?c:k==='series'?fk:k==='maker'?(g||p||c):(g||p||c||fk||pk))};
  const mkLabel=()=>{const L=[...st.srMk];return !L.length?'All markets':L.length===1?(I.names[L[0]]||L[0]):`${I.names[L[0]]||L[0]} +${L.length-1}`};
  const drawBars=()=>{const FS=facetsShown();const act=Object.entries(st.srF).filter(([k,S])=>S&&S.size&&FS.some(f=>f[0]===k));
   bars.innerHTML=`<div class="srbar"><button type="button" class="srbtn${st.srMk.size?' on':''}" data-srmk="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>${esc(mkLabel())}<i aria-hidden="true">▾</i></button>
@@ -7291,6 +7461,7 @@ const GEN_CONDS=['New','Like new','Good','Fair','For parts or repair'];
 /* review chips: what people love on the Like side, what bugs them on the Dislike side, per kind of thing; pl = sample lines */
 const CARTAGS={like:['Fun to drive','Comfortable ride','Reliable','Good on gas','Looks great','Holds its value'],dis:['Rough ride','Costly repairs','Poor gas mileage','Rust','Cramped inside','Overpriced'],pl:['Still pulls hard after 100k miles','The transmission went at 80k']};
 const RATE_TAGS={
+ 'pokemon-tcg':{like:['Beautiful art','Iconic card','Holds its value','Great in a deck','Hard to pull'],dis:['Centering is often off','Easy to find','Prone to whitening','Overpriced','Lots of fakes'],pl:['The holo looks amazing in person','Every copy I pulled was off-center']},
  'video-games':{like:['Fun gameplay','Great music','Great graphics','Lots of replay value','Just the right challenge','Worth the price'],dis:['Clunky controls','Too hard','Too short','Slowdown or glitches','Dated graphics','Overpriced'],pl:['The music still gets stuck in my head','The last level is unfair']},
  'modern-video-games':{like:['Fun gameplay','Great story','Stunning graphics','Lots to do','Well paced','Worth the price'],dis:['Bugs and crashes','Weak story','Too short','Grindy','Pay to win extras','Overpriced'],pl:['The open world never gets old','Crashed twice in the first hour']},
  'pinball-machines':{like:['Fun to play','Deep rules','Great art and theme','Great music and callouts','Rock-solid reliable','Holds its value'],dis:['Shallow rules','Gets repetitive','Weak art or theme','Annoying callouts','Breaks down often','Hard to find parts','Overpriced'],pl:['Every game plays out differently','The ramps break all the time']},
@@ -7358,7 +7529,7 @@ async function openPost(ctx){
   ${f.open?`<div class="pblk"><p class="small popen">${bid?'Your want shows on the board as Open to price, below the priced wants. You are not matched automatically. Sellers who have one can message you with an offer.':'Your listing shows on the board as Open to offers, below the priced listings. Buyers can message you with an offer, and nothing sells until you agree.'}</p>${M?`<div class="pmkt"><span>Top want<b class="ka">${TW!=null?money(TW):'None yet'}</b></span><span>Lowest ask<b class="kb">${LA!=null?money(LA):'None yet'}</b></span><span>Fair value<b>${money(M.fair)}</b></span></div><p class="small">For reference, here is where the market is right now.</p>`:''}</div>`:`<div class="pblk"><label class="plab" for="pprice">${bid?'Your bid':'Your asking price'}</label>
    <div class="pprow"><button type="button" class="pstep" data-step="-1" aria-label="Lower price by $${fmt(INCS[f.inc])}"${p>0?'':' disabled'}>−</button><div class="pprice"><span aria-hidden="true">$</span><input id="pprice" type="text" inputmode="numeric" data-f="price" value="${esc(f.price)}" placeholder="0" autocomplete="off" aria-describedby="pstat"></div><button type="button" class="pstep" data-step="1" aria-label="Raise price by $${fmt(INCS[f.inc])}">+</button><button type="button" class="pinc" data-inc="1" aria-label="Increment $${fmt(INCS[f.inc])}. Click for a bigger step"><i class="qf">Increment</i><i class="qk">Step</i><b>$${fmt(INCS[f.inc])}</b></button>${M?`<div class="pmq pmqin">${TW!=null?`<button type="button" data-q="${R0(TW)}" aria-label="Use top want ${money(TW)}"><small>Top want</small><b class="ka"><i class="qf">${money(TW)}</i><i class="qk">${KM(TW)}</i></b></button>`:'<button type="button" disabled aria-label="No wants yet"><small>Top want</small><b class="ka">None</b></button>'}${LA!=null?`<button type="button" data-q="${R0(LA)}" aria-label="Use lowest ask ${money(LA)}"><small><i class="qf">Lowest ask</i><i class="qk">Low ask</i></small><b class="kb"><i class="qf">${money(LA)}</i><i class="qk">${KM(LA)}</i></b></button>`:'<button type="button" disabled aria-label="Nothing for sale yet"><small><i class="qf">Lowest ask</i><i class="qk">Low ask</i></small><b class="kb">None</b></button>'}<button type="button" data-q="${R0(M.fair)}" aria-label="Use fair value ${money(M.fair)}"><small><i class="qf">Fair value</i><i class="qk">Fair</i></small><b><i class="qf">${money(M.fair)}</i><i class="qk">${KM(M.fair)}</i></b></button></div>`:''}</div>${M?`<p class="small pmqh">Tap a market price to use it.</p>`:''}
    <p class="pstat small" id="pstat" aria-live="polite">${status}</p></div>`}
-  ${ctx.eds&&ctx.eds.length>1&&!ctx.years?`<div class="pblk"><p class="plab">Edition</p><div class="pchips">${ctx.eds.map((e,k)=>`<button type="button" class="pill${k===f.ed?' on':''}" data-ed="${k}" aria-pressed="${k===f.ed}">${esc(e)}</button>`).join('')}</div></div>`:''}
+  ${ctx.eds&&ctx.eds.length>1&&!ctx.years?`<div class="pblk"><p class="plab">${esc(ctx.edName||'Edition')}</p><div class="pchips">${ctx.eds.map((e,k)=>`<button type="button" class="pill${k===f.ed?' on':''}" data-ed="${k}" aria-pressed="${k===f.ed}">${esc(e)}</button>`).join('')}</div></div>`:''}
   ${conds.length&&!(carMode&&!bid&&milesBand)?`<div class="pblk"><p class="plab">${carMode&&milesBand?'Mileage you will accept':'Condition'}${bid&&!(carMode&&milesBand)?' you will accept':''}</p><div class="pchips">${bid&&anyOK?`<button type="button" class="pill${f.cond===-1?' on':''}" data-cond="-1" aria-pressed="${f.cond===-1}">Any</button><span class="psep" aria-hidden="true"></span>`:''}${conds.map((c,k)=>`<button type="button" class="pill${k===f.cond?' on':''}" data-cond="${k}" aria-pressed="${k===f.cond}">${esc(c)}</button>`).join('')}</div></div>`:''}
   <div class="pgrid pstack"><div class="pblk"><p class="plab">${bid?'Pickup or delivery':'Delivery'}</p><div class="pchips">${DLS(bid).map(d=>`<button type="button" class="pill${f.deliver===d?' on':''}" data-dl="${d}" aria-pressed="${f.deliver===d}">${d}</button>`).join('')}</div></div>
   <div class="pblk"><p class="plab">Keep it up for</p><div class="pchips">${['7 days','30 days','Until I cancel'].map(d=>`<button type="button" class="pill${f.days===d?' on':''}" data-days="${d}" aria-pressed="${f.days===d}">${d}</button>`).join('')}</div></div></div>
@@ -7591,7 +7762,7 @@ async function viewPost(key){
  try{localStorage.setItem('ck-lastpost',JSON.stringify(x))}catch(e){}
  const I=await aggIndex();const R=rng('post'+key);
  const cat=x.tags.find(t=>I.catTab[t])||(/^#pm-/.test(x.href)?'pinball-machines':/^#g-/.test(x.href)?gmCat((x.href.match(/^#g-([a-z0-9_]+)-/)||[])[1]):'');const tab=cat?I.catTab[cat]:'items';const T=TABS.find(t=>t[0]===tab);
- const want=x.side==='want',itemLink=/^#(g-|pm-|car-|fk-)/.test(x.href)?x.href:'';
+ const want=x.side==='want',itemLink=/^#(g-|pm-|car-|fk-|pkmn-)/.test(x.href)?x.href:'';
  const generalTab=['jobs','services','community'].includes(tab);
  const me=x.mine;const myPost=me?st.posts.find(p=>p.title===x.t&&p.price===x.price&&((p.side==='bid')===want)):null;
  const who=me?{n:st.prof.name||'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4}:x.nm?{n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3}:(()=>{const n=PEOPLE[Math.floor(R()*PEOPLE.length)];return {n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}})();
@@ -7603,7 +7774,7 @@ async function viewPost(key){
  const desc=myPost?(myPost.note||''):x.note?x.note:generalTab?(want?`Looking for ${x.t.toLowerCase()}. Send me a message with details and when you are free.`:`${x.t}. Message me with any questions and a good time to talk.`)
   :postNotes(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const ltitle=myPost&&myPost.ltitle?myPost.ltitle:x.ltitle?x.ltitle:generalTab?x.t:postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
- const facts=[['Category',cat?I.names[cat]:T[1]],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
+ const facts=[['Category',cat?I.names[cat]:T[1]],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
  const saved=st.saved.has(key);
  const tint=GTINT[hash(cat||tab)%GTINT.length];
  const shots=want?[]:[0,1,2,3];
@@ -7718,13 +7889,14 @@ async function itemCtx(kind,ref){
   mk:(c,e)=>pinMarket(m,modern?c:c+1,e||0)};
 }
 /* which catalog search (finder) serves a category, if any */
-function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='funko-pop')return 'funko';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
+function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='funko-pop')return 'funko';if(c==='pokemon-tcg')return 'pokemon';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
  const k=typeof FXT!=='undefined'&&Object.keys(FXT).find(k=>FXT[k].s===c);return k?'fx:'+k:''}
 async function findPrefilled(kind,side,then,q){await openFinder(kind,side,then,{noGen:true});const inp=document.querySelector('#intm #fdq');if(inp&&q){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));if(inp.oninput)inp.oninput()}}
 const hwFirst=W=>W.some(w=>/^(console|system|controller|pad|accessor|add-?on|gun|zapper|adapter|cable|pak|hardware)/.test(w));
 async function openFinder(kind,side,then,opts){
  if(kind==='cars')return openCarFinder(side,then,opts);
  if(kind==='funko')return openFunkoFinder(side,then,opts);
+ if(kind==='pokemon')return openPkmnFinder(side,then,opts);
  if(String(kind).startsWith('fx:'))return openFxFinder(kind.slice(3),side,then,opts);
  const box=$('#intm');const games=kind==='games';
  const [S,PB]=await Promise.all([games?load('data/search.json'):null,games?null:load('data/pinball.json')]);
@@ -7815,8 +7987,8 @@ function openAddCatalog(kind,title,onSent){
  draw();box.hidden=false;(box.querySelector('[data-cf="title"]')).focus();
 }
 function openAddPhoto(it){
- const box=$('#intm');let photo='',label=it.kind==='pinball'?'Whole machine':'Box front',own=false;
- const labels=it.kind==='pinball'?['Whole machine','Backglass','Playfield','Cabinet art','Other']:['Box front','Box back','Cartridge or disc','Manual','Other'];
+ const box=$('#intm');let photo='',label=it.kind==='pokemon'?'Card front':it.kind==='pinball'?'Whole machine':'Box front',own=false;
+ const labels=it.kind==='pokemon'?['Card front','Card back','Graded slab','Other']:it.kind==='pinball'?['Whole machine','Backglass','Playfield','Cabinet art','Other']:['Box front','Box back','Cartridge or disc','Manual','Other'];
  const draw=()=>{box.innerHTML=`<div class="sheet post addcat" role="dialog" aria-modal="true" aria-labelledby="ap-h"><div class="sheethd"><h2 id="ap-h">Add a Stock Photo for this Market</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem"><div><b>${esc(it.title)}</b><span class="small">${esc(it.sub)}</span></div></div>
   <div class="pexp n"><b>Thank you for helping out!</b><span>This market doesn't have a photo yet, so yours could be the first. Every stock photo is reviewed before it shows. Once it's approved, it becomes the picture for ${esc(it.title)} across Cobra Kind.</span></div>
@@ -8148,6 +8320,7 @@ function mktOf(href){const s=String(href||'');let m;
  if((m=s.match(/^#(?:g|p)-([a-z0-9_]+)/))){const gm=gmOf(PK[m[1]]);return gm==='modern'?{k:'mgames',n:'Modern video games',href:'#modern'}:{k:'games',n:'Retro video games',href:'#games'}}
  if(/^#pm-/.test(s)||/^#pinball/.test(s))return {k:'pinball',n:'Pinball',href:'#pinball'};
  if(/^#car-/.test(s)||/^#cars/.test(s))return {k:'cars',n:'Cars and trucks',href:'#cars'};
+ if(/^#pkmn-/.test(s)||/^#pokemon/.test(s))return {k:'pokemon',n:'Pokémon cards',href:'#pokemon'};
  if(/^#(fk|fs|fxi|fx)-/.test(s)||/^#funko/.test(s))return {k:'funko',n:'Funko',href:'#funko'};
  if((m=s.match(/^#c-([a-z0-9-]+?)-i/)))return {k:'c-'+m[1],n:'m/'+m[1],href:'#c-'+m[1]};
  if(/^#cx-/.test(s))return {k:'adds',n:'Member additions',href:'#m-aggregator'};
@@ -9193,14 +9366,15 @@ const COMMC=[
  {id:'w1',owner:'Dana K.',side:'want',vis:'want',sale:{pieces:true},sold:[0],name:'Every Zelda, boxed',desc:'Finishing the shelf. Happy to buy them one at a time.',likes:37,days:4,refs:['g:nes:1849','g:nes:2092','g:snes:1887','g:n64:429','g:n64:428','g:gameboy:1196','g:gba:1906']},
  {id:'w2',owner:'Luis G.',side:'want',vis:'want',sale:{pieces:false},name:'Castlevania, the 8 and 16-bit years',desc:'Looking for a collection in one go. Loose is fine if it works.',likes:22,days:8,refs:['g:nes:264','g:nes:265','g:nes:266','g:snes:1562','g:snes:216','g:gameboy:158','g:gameboy:159','g:genesis:157']},
  {id:'w3',owner:'Noah P.',side:'want',vis:'show',name:'Next machines for the garage',desc:'Saving up. Tell me if you are selling one of these.',likes:48,days:11,refs:['pm:4445','pm:6263','pm:6571','pm:6841','pm:90018']}];
-const refHref=r=>{const a=r.split(':');return a[0]==='hw'?'#hw-'+a[1]+'-'+a[2]:a[0]==='car'?'#car-'+a[1]:a[0]==='cx'?'#cx-'+a[1]:a[0]==='pm'?'#pm-'+a[1]:'#g-'+a[1]+'-'+a[2]};
-const hrefRef=h=>{let m;if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];if((m=h.match(/^#?hw-([a-z0-9_]+)-(\d+)/)))return 'hw:'+m[1]+':'+m[2];return ''};
+const refHref=r=>{const a=r.split(':');return a[0]==='pkmn'?'#pkmn-'+a[1]:a[0]==='hw'?'#hw-'+a[1]+'-'+a[2]:a[0]==='car'?'#car-'+a[1]:a[0]==='cx'?'#cx-'+a[1]:a[0]==='pm'?'#pm-'+a[1]:'#g-'+a[1]+'-'+a[2]};
+const hrefRef=h=>{let m;if((m=h.match(/^#?pkmn-(?!set-)(.+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkmn:'+m[1];if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];if((m=h.match(/^#?hw-([a-z0-9_]+)-(\d+)/)))return 'hw:'+m[1]+':'+m[2];return ''};
 async function collInfo(refs){
  const out={};const gk=[...new Set(refs.filter(r=>r[0]==='g').map(r=>r.split(':')[1]))];
- const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;
+ const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;const PKD=refs.some(r=>r.startsWith('pkmn:'))?await pkmnData():null;
  const [PB,...GD]=await Promise.all([refs.some(r=>r.startsWith('pm:'))?load('data/pinball.json'):null,...gk.map(k=>load('data/p/'+k+'.json'))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
  refs.forEach(r=>{const a=r.split(':');
+  if(a[0]==='pkmn'){const c=PKD&&PKD.byId.get(a[1]);if(!c)return;out[r]={t:c.t,sub:pkmnSub(c),grp:c.s.n,href:'#pkmn-'+c.id,kind:'Pokémon cards',art:`<div class="clfk">${tcObj(c)}</div>`,fair:pkmnMarket(c,TCNM,0).fair};return}
   if(a[0]==='fx'){const m=FXD&&FXD.find(x=>x.i===+a[1]);if(!m)return;out[r]={t:m.t,sub:fxSub(m),grp:FXT[m.k].n,href:'#fxi-'+m.i,kind:FXT[m.k].n,art:`<div class="clfk">${fxObj(m)}</div>`,fair:fxMarket(m,0).fair};return}
   if(a[0]==='cb'){boardsInit();const b=bFind(a[1]),it=b&&b.items.find(x=>x.id===+a[2]);if(!it)return;out[r]={t:it.t,sub:bItSub(b,it),grp:b.name,href:`#c-${b.h}-i${it.id}`,kind:b.name,art:`<div class="clpend live" style="--mc:${bColor(b)}"><b>${esc(it.t)}</b><small>m/${esc(b.h)}</small></div>`,fair:bM(b,it,1).fair};return}
   if(a[0]==='fk'){const m=FK&&FK.find(x=>x.i===+a[1]);if(!m)return;out[r]={t:m.t,sub:fkSub(m),grp:m.s,href:'#fk-'+m.i,kind:'Funko Pop',art:`<div class="clfk">${fkObj(m)}</div>`,fair:fkMarket(m,1).fair};return}
@@ -9626,9 +9800,10 @@ async function mkIndex(){if(mkIndex.c)return mkIndex.c;
  (PM&&PM.makers||[]).filter(m=>m.n&&m.n!=='Unknown').forEach(m=>L.push({k:'pinball',id:'m:'+m.n,n:m.n+' pinball',sub:`${fmt(m.c)} machine${m.c===1?'':'s'}`,q:m.n,grp:'Pinball makers',pop:m.c,words:mkToks(m.n)}));
  const cm=new Map();CA.forEach(c=>cm.set(c.mk,(cm.get(c.mk)||0)+1));[...cm].forEach(([n,c])=>L.push({k:'cars',id:'c:'+n,n,sub:`${fmt(c)} model${c===1?'':'s'}`,q:n,grp:'Makes',pop:c,words:mkToks(n)}));
  const fm=new Map();FK.forEach(f=>fm.set(f.l,(fm.get(f.l)||0)+1));[...fm].forEach(([n,c])=>L.push({k:'funko',id:'f:'+n,n:n+' Pops',sub:`${fmt(c)} Pops`,q:n,grp:'Lines',pop:c,words:mkToks(n)}));
+ const PKD=await pkmnData().catch(()=>null);if(PKD)PKD.S.forEach(s=>L.push({k:'pokemon',id:'k:'+s.id,n:s.n,sub:`Pokémon, ${fmt(s.cards.length)} cards, ${s.y}`,q:s.n,grp:s.se,pop:s.k,words:mkToks(s.n+' pokemon cards '+s.se)}));
  return mkIndex.c=L}
-const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog']];
-function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w))}}
+const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog'],['pokemon','Pokémon cards','Every card from every set']];
+function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w)),pokemon:t.some(w=>/^(pokemon|pkmn|tcg|charizard|pikachu|holos?)$/.test(w))}}
 function mkScore(c,T,H,boost){let s=0;T.forEach(t=>{let b=0;c.words.forEach(w=>{const v=mkSim(t,w);if(v>b)b=v});s+=b});if(!s&&!boost)return 0;const anyH=Object.values(H).some(Boolean);if(anyH)s=H[c.k]?s+.5:s*.5;return s+(boost||0)}
 /* adding to one basket: pick, set condition, note and photos, Add, then a list of what is ready with Add another and Save basket */
 function bkSess(coll){if(!st.bkSess||st.bkSess.id!==coll.id)st.bkSess={id:coll.id,items:[]};return st.bkSess}
@@ -9681,13 +9856,14 @@ async function openCollAddItem(coll,done,fromSess){
  if(!H.hw){const out=[];sugg.forEach((c,k)=>{out.push(c);if(c.k==='games'&&k<3){const h=I.find(x=>x.id==='h:'+c.pk);if(h)out.push(h)}});sugg=out.slice(0,13)}
  const f={view:'kinds',q:''};
  const row=(c,tag)=>`<button type="button" class="mkrow" data-mk="${esc(c.id)}"><span><b>${esc(c.n)}</b><small>${esc(c.sub)}</small></span>${tag?`<i class="mkk">${esc(tag)}</i>`:''}${CHEV}</button>`;
- const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',cars:'Cars',funko:'Funko'};
+ const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',cars:'Cars',funko:'Funko',pokemon:'Pokémon'};
  const right=()=>{const v=f.q.trim();
   if(v){const Q=mkToks(v);const R=I.map(c=>({c,s:Q.reduce((a,t)=>{let b=0;c.words.forEach(w=>{const x=mkSim(t,w);if(x>b)b=x});return a+(b||-5)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,24);
    return `<div class="mkph"><span>Markets matching "${esc(v)}"</span></div><div class="mklist">${R.length?R.map(x=>row(x.c,KL[x.c.k])).join(''):'<p class="small mknone">No market matches. Try a shorter word, or search a whole kind below.</p>'}</div>`}
   if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${MKKINDS.map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
   let groups;if(f.view==='games'||f.view==='hw'){const G=new Map();[...L].sort((a,b)=>a.yr-b.yr).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>b[1].reduce((s,c)=>s+c.pop,0)-a[1].reduce((s,c)=>s+c.pop,0))}
+  else if(f.view==='pokemon'){const G=new Map();[...L].sort((a,b)=>b.pop-a.pop).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G]}
   else groups=[[f.view==='pinball'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',[...L].sort((a,b)=>f.view==='cars'?a.n.localeCompare(b.n):b.pop-a.pop).slice(0,f.view==='cars'?200:30)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const draw=()=>{box.innerHTML=`<div class="sheet post mkpick" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -9789,7 +9965,14 @@ const SETS=[
  {id:'fk-esb',n:'Funko Pop, The Empire Strikes Back',short:'Empire Strikes Back Pops',mk:'funko-pop',mkn:'Funko Pop',home:'#funko',blurb:'The Empire Strikes Back series of Pops.',m:['fk:93','fk:127','fk:146','fk:231','fk:232','fk:355','fk:414','fk:418']},
  {id:'fk-kotor',n:'Funko Pop, Knights of the Old Republic',short:'Knights of the Old Republic Pops',mk:'funko-pop',mkn:'Funko Pop',home:'#funko',blurb:'The Knights of the Old Republic series of Pops.',m:['fk:564','fk:565','fk:566','fk:567','fk:602','fk:603','fk:632','fk:633','fk:635','fk:636']},
  {id:'fk-retro',n:'Funko Pop, Star Wars Retro Series',short:'Star Wars Retro Series Pops',mk:'funko-pop',mkn:'Funko Pop',home:'#funko',blurb:'The Star Wars Retro Series of Pops.',m:['fk:628','fk:629','fk:630','fk:631','fk:749','fk:750','fk:751','fk:752','fk:838']},
- {id:'fk-gpk',n:'Funko Pop, Garbage Pail Kids',short:'Garbage Pail Kids Pops',mk:'funko-pop',mkn:'Funko Pop',home:'#funko',blurb:'The Garbage Pail Kids series of Pops.',m:['fk:5280','fk:6133','fk:6134','fk:6135','fk:6136','fk:6137']}];
+ {id:'fk-gpk',n:'Funko Pop, Garbage Pail Kids',short:'Garbage Pail Kids Pops',mk:'funko-pop',mkn:'Funko Pop',home:'#funko',blurb:'The Garbage Pail Kids series of Pops.',m:['fk:5280','fk:6133','fk:6134','fk:6135','fk:6136','fk:6137']},
+ {id:'pk-base1',n:'Pokémon, Base Set',short:'Base Set',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-base1',blurb:'All 102 cards of the 1999 Base Set, Charizard included.',m:pkRange('base1',102)},
+ {id:'pk-base2',n:'Pokémon, Jungle',short:'Jungle',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-base2',blurb:'All 64 cards of Jungle (1999).',m:pkRange('base2',64)},
+ {id:'pk-base3',n:'Pokémon, Fossil',short:'Fossil',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-base3',blurb:'All 62 cards of Fossil (1999).',m:pkRange('base3',62)},
+ {id:'pk-base5',n:'Pokémon, Team Rocket',short:'Team Rocket',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-base5',blurb:'All 83 cards of Team Rocket (2000), with the secret Dark Raichu.',m:pkRange('base5',83)},
+ {id:'pk-neo1',n:'Pokémon, Neo Genesis',short:'Neo Genesis',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-neo1',blurb:'All 111 cards of Neo Genesis (2000).',m:pkRange('neo1',111)},
+ {id:'pk-swsh7',n:'Pokémon, Evolving Skies',short:'Evolving Skies',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-swsh7',blurb:'The 203 cards of the Evolving Skies main set (2021).',m:pkRange('swsh7',203)},
+ {id:'pk-sv3pt5',n:'Pokémon, 151',short:'Pokémon 151',mk:'pokemon-tcg',mkn:'Pokémon cards',home:'#pkmn-set-sv3pt5',blurb:'The 165 cards of the 151 main set (2023), one for each original Pokémon.',m:pkRange('sv3pt5',165)}];
 SETS.forEach(S=>{S.size=S.m.length;S.has=new Set(S.m)});
 const setsOf=ref=>SETS.filter(S=>S.has.has(ref));
 async function setMembers(S){return S.m.map(ref=>({ref}))}
@@ -9899,15 +10082,15 @@ function saveWlClosed(){try{localStorage.setItem('ck-wlclosed',JSON.stringify([.
 const wlKey=(r,c,e)=>r+'|'+c+'|'+(e||0);
 const wlFind=(r,c,e)=>st.watch.findIndex(x=>wlKey(x.ref,x.c,x.e)===wlKey(r,c,e));
 const WLSORTS=[['mine','My order'],['added','Recently added'],['move','Biggest move'],['tight','Closest to a deal'],['value','Highest value'],['wanted','Most wanted'],['name','Name, A to Z']];
-const WLORDER=['video-games','modern-video-games','pinball-machines','funko-pop','cars-and-trucks','classic-and-collector-cars'];
-const WLLINK={'funko-pop':['#funko','Pop'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
+const WLORDER=['video-games','modern-video-games','pinball-machines','funko-pop','pokemon-tcg','cars-and-trucks','classic-and-collector-cars'];
+const WLLINK={'funko-pop':['#funko','Pop'],'pokemon-tcg':['#pokemon','card'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
 function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(market|ratings|reviews)$/,'')!==g.h)return;st.cond=g.c;st.ed=g.e;st.mode='market'}
 async function wlData(){
  const W=st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];
- const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;
+ const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;const PKD=W.some(x=>x.ref.startsWith('pkmn:'))?await pkmnData():null;
  const [PB,CA,...GD]=await Promise.all([W.some(x=>x.ref.startsWith('pm:'))?load('data/pinball.json'):null,W.some(x=>x.ref.startsWith('car:'))?load('data/cars.json'):null,...gk.map(k=>load('data/p/'+k+'.json').catch(()=>null))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
- return W.map((x,idx)=>{try{return wlCalc(x,idx,{PB,CA,G,FK,FXD})}catch(e){return null}}).filter(Boolean);
+ return W.map((x,idx)=>{try{return wlCalc(x,idx,{PB,CA,G,FK,FXD,PKD})}catch(e){return null}}).filter(Boolean);
 }
 function wlCalc(x,idx,D){
  const a=x.ref.split(':');let M0,id,cat,t,sub,href,CL,c,e=0,eds=null,edl='';
@@ -9918,6 +10101,7 @@ function wlCalc(x,idx,D){
   eds=(m.ed||[]).map(y=>y.n);e=x.e<Math.max(1,eds.length)?x.e:0;M0=pinMarket(m,modern?c:c+1,e);
   if(PHOTOS[m.i]){const o=M0.offers[0];M0.offers[0]={...o,n:'You',ini:'JD',ac:'#9C7A2E',st:4,self:1,p:Math.round(M0.fair*1.04/50)*50};M0.offers.sort((p,q)=>p.p-q.p)}
   if(eds.length>1)edl=eds[e];id='pm'+m.i;cat='pinball-machines';t=m.t;sub=m.mf+(m.y?' '+m.y:'');href='#pm-'+m.i}
+ else if(a[0]==='pkmn'){const cc=D.PKD&&D.PKD.byId.get(a[1]);if(!cc)return null;CL=TCL;c=Math.min(x.c,CL.length-1);eds=pkmnEds(cc);const ne=eds?eds.length:0;e=x.e<Math.max(1,ne)?x.e:0;M0=pkmnMarket(cc,c,e);if(ne>1)edl=eds[e];id='pkmn'+cc.id;cat='pokemon-tcg';t=cc.t;sub=pkmnSub(cc);href='#pkmn-'+cc.id}
  else if(a[0]==='fx'){const m=D.FXD&&D.FXD.find(y=>y.i===+a[1]);if(!m)return null;CL=fxCL(m.k);c=Math.min(x.c,CL.length-1);M0=fxMarket(m,c);id='fx'+m.i;cat=FXT[m.k].s;t=m.t;sub=fxSub(m);href='#fxi-'+m.i}
  else if(a[0]==='cb'){const b=bFind(a[1]),it=b&&b.items.find(y=>y.id===+a[2]);if(!it)return null;CL=bConds(b);c=Math.min(x.c,CL.length-1);M0=bM(b,it,c);id='cb'+b.h+'-'+it.id;cat='c-'+b.h;t=it.t;sub=bItSub(b,it);href=`#c-${b.h}-i${it.id}`}
  else if(a[0]==='fk'){const m=D.FK&&D.FK.find(y=>y.i===+a[1]);if(!m)return null;CL=FCL;c=Math.min(x.c,CL.length-1);M0=fkMarket(m,c);id='fk'+m.i;cat='funko-pop';t=m.t;sub=fkSub(m);href='#fk-'+m.i}
@@ -10044,7 +10228,7 @@ const hexRgb=h=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(x
 const L2BASE=[20,20,19],L2END=[9,9,8],L2K=.18,L2TIERS=5;
 const l2Start=hex=>hexRgb(hex).map((v,i)=>Math.round(L2BASE[i]+(v-L2BASE[i])*L2K));
 function l2Swatch(hex,n=6){const a=l2Start(hex);return [...Array(n)].map((_,k)=>{const t=k/(n-1);return `rgb(${a.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`})}
-function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
+function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^pkmn(.+)$/)))return '#pkmn-'+m[1];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
 function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=rateHref(r);
  if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else NAV.h=to}
  else openRate({side:r.side,edit:r})}
@@ -10114,7 +10298,7 @@ async function route(){try{sweepPosts()}catch(e){}
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
- const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-)/.test(h)?'home':'';
+ const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-|pokemon|pkmn-)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
@@ -10159,6 +10343,13 @@ async function route(){try{sweepPosts()}catch(e){}
   else if((m=h.match(/^c-([a-z0-9-]+?)-i(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[3])st.mode=m[3]==='market'?'market':'ratings';wlApply(h);await viewBoardItem(m[1],+m[2]);if(m[3]&&m[3]!=='market'&&last!==h)jump=1}
   else if((m=h.match(/^c-([a-z0-9-]+?)(?:-(about|mod))?$/))){if(last.replace(/^#/,'').split('-').slice(0,2).join('-')!==h.split('-').slice(0,2).join('-'))st.bq='';await viewBoard(m[1],m[2]||'items')}
   else if(h==='funko'){await viewFunko()}
+   else if(h==='pokemon')await viewPokemon();
+   else if(h==='pokemon-all')await viewPkmnAll(last!==h&&!/^pkmn-/.test(last.replace(/^#/,''))?{}:null);
+   else if(h==='pokemon-chase')await viewPkmnAll({r:'chase',sort:'val'});
+   else if(h==='pokemon-sets')await viewPkmnSets('');
+   else if((m=h.match(/^pokemon-era-([a-z0-9-]+)$/)))await viewPkmnSets(m[1]);
+   else if((m=h.match(/^pkmn-set-([A-Za-z0-9]+)$/)))await viewPkmnSet(m[1]);
+   else if((m=h.match(/^pkmn-(.+?)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=TCNM;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewPkmn(m[1]);if(m[2]&&m[2]!=='market'&&last!==h)jump=1}
   else if(h==='funko-all')await viewFunkoAll(last!==h&&!/^fk-/.test(last.replace(/^#/,''))?{}:null);
   else if(h==='funko-ex')await viewFunkoAll({x:'any'});
   else if(h==='fseries')await viewFSeries();
@@ -10216,7 +10407,8 @@ function fitChips(){if(!matchMedia('(min-width:1000px)').matches){app.querySelec
  app.querySelectorAll('.ghead .chipdds.dsk').forEach(x=>x.remove());app.querySelectorAll('.ghead .gpb.asdd').forEach(g=>g.classList.remove('asdd'));
  const G=[...app.querySelectorAll('.ghead .ctlrow .gp .gpb')];G.forEach(g=>g.classList.remove('tight','tighter'));
  G.forEach(g=>{if(g.scrollWidth>g.clientWidth+1){g.classList.add('tight');if(g.scrollWidth>g.clientWidth+1)g.classList.add('tighter')}});
- G.filter(g=>!g.classList.contains('ghost')&&g.closest('.gpcur')&&g.children.length>1&&g.scrollWidth>g.clientWidth+1).forEach(g=>{g.classList.remove('tight','tighter');deskDD(g)});
+ /* the hidden copy of the other mode's chips (.gpalt) turns into dropdowns too, so the bar keeps one size in both modes */
+ G.filter(g=>!g.classList.contains('ghost')&&g.closest('.gpcur,.gpalt')&&g.children.length>1&&g.scrollWidth>g.clientWidth+1).forEach(g=>{g.classList.remove('tight','tighter');deskDD(g)});
  const on=app.querySelector('.ghead .ctlrow .gpcur .pill.on');if(on){const g=on.parentElement;if(g.scrollWidth>g.clientWidth+1)g.scrollLeft=Math.max(0,on.offsetLeft-g.offsetLeft-24)}}
 /* phone: a chip row too wide for the screen becomes an even grid instead of running off the edge */
 function wrapChips(){app.querySelectorAll('.ghead .chipdds').forEach(x=>x.remove());app.querySelectorAll('.ghead .gpb.ddhide').forEach(g=>g.classList.remove('ddhide'));
