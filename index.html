@@ -5542,6 +5542,11 @@ html body #app .stile:hover{border-color:rgba(255,255,255,.26);background:rgba(2
 html body #app .stile b{font:600 15px/1.3 'Space Grotesk',sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
 html body #app .stile span{font-size:12.5px;line-height:1.3;color:var(--smoke)}
 @media(max-width:760px){html body #app .slchips{flex-wrap:nowrap!important;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 2px 4px;margin:0 -16px 12px!important;padding-left:16px;padding-right:16px}html body #app .slchips::-webkit-scrollbar{display:none}html body #app .slchips>a{flex:none}html body #app .stiles{grid-template-columns:1fr 1fr;gap:8px}html body #app .slall{padding:0 14px;font-size:13px}html body #app .slsec>summary h2{font-size:17px}html body #app .stile{padding:10px 12px}html body #app .stile b{font-size:14px}}
+/* review sheet: reviewer's name and View profile go to their member page (Dec 7) */
+html body .rvsheet .rvby>div{flex:1;min-width:0}
+html body .rvsheet .rvwho{color:inherit;text-decoration:none}
+html body .rvsheet .rvwho:hover{text-decoration:underline}
+html body .rvsheet .rvprof{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -6088,7 +6093,7 @@ function openReview(r){const box=$('#intm');const ag=()=>st.agreed.has(r.agKey);
  const draw=()=>{const on=ag();box.innerHTML=`<div class="sheet post rvsheet ${r.like?'islike':'isdis'}" role="dialog" aria-modal="true" aria-labelledby="rv-h"><div class="sheethd"><h2 id="rv-h">Review <span class="rtag ${r.like?'lk':'dk'}">${r.like?'Good Stuff':esc(r.neg)}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <p class="rvitem small">${esc(r.item)}</p>
   <blockquote class="rvq">${esc(r.text)}</blockquote>
-  <div class="rvby">${r.avh}<div><b>${esc(r.who)}${r.self?' <span class="metag">You</span>':''}</b><small>${r.meta}</small></div></div>
+  <div class="rvby">${r.avh}<div><b>${r.prof?`<a class="rvwho" href="${r.prof}" data-close="1">${esc(r.who)}</a>`:esc(r.who)}${r.self?' <span class="metag">You</span>':''}</b><small>${r.meta}</small></div>${r.prof?`<a class="pbtn sm rvprof" href="${r.prof}" data-close="1">View profile</a>`:''}</div>
   <div class="sheetft">${r.self?`<span class="rvagn">▲ ${fmt(r.p)} agree</span>`:`<button type="button" class="pbtn rvag${on?' on':''}" data-rvag="1" aria-pressed="${on}">▲ ${fmt(r.p+(on?1:0))} ${on?'You agree':'Agree'}</button>`}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Close</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   const a=box.querySelector('[data-rvag]');if(a)a.onclick=()=>{const rb=app.querySelector(r.agSel);if(rb)rb.click();else{ag()?st.agreed.delete(r.agKey):st.agreed.add(r.agKey)}draw()}};
@@ -6186,7 +6191,7 @@ ${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good St
      {label:st.follows.includes(n)?'Following':'Follow',on:st.follows.includes(n),pressed:st.follows.includes(n),run:()=>{const i=st.follows.indexOf(n);i<0?st.follows.push(n):st.follows.splice(i,1);try{saveFollows()}catch(_){}return 'stay'}}]}))})})}
  app.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{const k=id+b.dataset.ag;st.agreed.has(k)?st.agreed.delete(k):st.agreed.add(k);keep()});
  if(rt)app.querySelectorAll('[data-rv]').forEach(el=>{const open=e=>{if(e.target.closest('[data-ag],a'))return;const s=el.dataset.rv[0],k=+el.dataset.rv.slice(1),like=s==='l',x=(like?L:Rt)[k];if(!x)return;
-  openReview({like,text:revText(x,like),avh:av(x),who:x.self?'You':x.n,meta:x.self?'just now':`${stars(x)} ${esc(x.w||'')}`,item:o.title,neg:negWord(o.cat),p:x.p||0,self:!!x.self,agKey:id+s+k,agSel:`[data-ag="${s}${k}"]`})};
+  openReview({like,text:revText(x,like),avh:av(x),who:x.self?'You':x.n,prof:!x.self&&x.n&&memberNames().some(m=>uslug(m)===uslug(x.n))?'#u-'+uslug(x.n):'',meta:x.self?'just now':`${stars(x)} ${esc(x.w||'')}`,item:o.title,neg:negWord(o.cat),p:x.p||0,self:!!x.self,agKey:id+s+k,agSel:`[data-ag="${s}${k}"]`})};
   el.onclick=open;el.onkeydown=e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}}});
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.cond=+b.dataset.c;keep()});
  app.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{st.ed=+b.dataset.ed;keep()});
