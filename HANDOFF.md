@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796703037-592c
+  - Latest version: 1796703395-29fc
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1018,21 +1018,22 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - **Reviews stall, the cause:** Reviews on the retro games board drew 3,074 rows (58k page elements) at once. Laying them out, then the header helpers measuring the page, took about 1.4 s per switch. This was already true before Dec 7.
 - **Reviews stall, the fix:** each board column now draws its first 100 rows (`BANDLIM`), and a "Show more" button at the end adds 100 at a time in place (`bandMore`, rows kept in `BAND.rows`). `paintBand` skips the button. The switch now takes 0.15–0.25 s on every market.
 
-## 1796703037-592c — Map pill pinned to the centre; Markets title centred
+## 1796703395-29fc — Map pill pinned to the centre; Markets title centred
 - **Board Map pill:** horizontal centring is now pure CSS (`left:50%` + `translateX(-50%)`). `placeBandMap` no longer writes `left`, because the late pixel value made the pill lag and jump while the window was resized. Only its height is set by script, every animation frame during a resize (it used to wait 80 ms).
 - **Item-page Map pill:** `placeL2Map` also runs every frame on resize.
 - **Measured:** 0px off centre at every width from 1280px down to 780px and back, read straight after each step, in both themes.
 - **Markets mode:** the title menu and the line under it are centred on the board, and the menu opens centred under the title. Title font is 21px on desktop, 17px on phones (it was 24px / 19px).
 
-## Dec 7 — Set lists (live 1796703037-592c)
+## Dec 7 — Set lists (live 1796703395-29fc)
 - Magic and Pokémon set pages: `SLBAR` (centred find field + Expand/Collapse all pill) and `setLists()` render year/era groups as `<details class="slsec">`; newest two open by default, open state kept in `st.msOpen<ty>` / `st.psOpen<era>`, a search opens every matching group.
 - Set cards `.stiles/.stile` replace the old `.tiles` row (which overflowed at `--t-xl`): grid minmax(220px), name clamps to two lines, meta below. Phone: 2 columns, type/era chips scroll sideways in one row.
 
-## Dec 7 — Review sheet profile link (live 1796703037-592c)
+## Dec 7 — Review sheet profile link (live 1796703395-29fc)
 - `openReview(r)` takes `r.prof` ('#u-<slug>' when the reviewer is a known member, blank for your own review). The name becomes a link and a "View profile" pill sits right of the byline; both close the sheet and open `viewMember`.
 
-## Dec 7 — New logo (live 1796703037-592c)
+## Dec 7 — New logo (live 1796703395-29fc)
 - JD picked option W, the "square board": two columns of five market rows, wants in --cobra and offers in --kind, dim row bodies (.42 opacity) with bright price tabs at the centre spread, like the L2 board. Header `.logo` svg (class `ckmark`, viewBox 4 4.7 56 56) uses the theme vars so light mode follows the wordmark; old skull-like hood mark and its light-mode recolour rules removed.
 - SVG favicon added as a data URI link after <title>.
 - Logo files (SVG/PNG marks, lockups for dark/light, app icons, favicons): brand/logo/. Design history: canvas "Cobra Kind logo options" (artifact 75795fdd-d688-47c2-b8da-a750de5ea2e0), rounds 1-5.
-- Dec 7 (live 1796703037-592c): the hamburger lines are gone; the menu button `#hamb` now shows the ckmark (30px) and still opens the drawer, badge kept. The `.logo` home link is the wordmark only.
+- Dec 7 (live 1796703395-29fc): the hamburger lines are gone; the menu button `#hamb` now shows the ckmark (30px) and still opens the drawer, badge kept. The `.logo` home link is the wordmark only.
+- Dec 7 (live 1796703395-29fc): logo rows now tilt 8° down and away from the centre spread (each row rotates about its inner end; wants side -8°, offers side +8°), like a hood. Header mark, favicon and brand/logo files all updated.
