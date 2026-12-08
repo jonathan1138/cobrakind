@@ -9259,10 +9259,10 @@ function mapPlace(home,d,seed,D){const R=rng('map'+seed),a0=R()*Math.PI*2,dd=Mat
 function nearCity(D,ll){let b=null,bd=1e9;D.cities.forEach(c=>{const dy=(c.c[1]-ll[0])*69,dx=(c.c[0]-ll[1])*69*Math.cos(ll[0]*Math.PI/180),dd=dx*dx+dy*dy;if(dd<bd){bd=dd;b=c}});return b?b.n:''}
 async function drawBase(L,el,D,opts){
  /* real site: the provider's street tiles, whole country, no region edge; everything drawn on top is unchanged */
- if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:4,maxZoom:c.maxZoom||14,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:39,zoomDelta:1.55});
+ if(opts.live){const c=opts.live,P=MAPPROV[c.provider];const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:3.75,maxZoom:Math.min(c.maxZoom||14,13.5),renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:35,zoomDelta:1.7});
   const sz=c.provider==='custom'?(c.size||256):(P.size||256);L.tileLayer(P.tiles(c),{tileSize:sz,zoomOffset:sz===512?-1:0,maxZoom:c.maxZoom||14,attribution:c.attribution||P.attr,className:'cktiles'}).addTo(m);
   if(!opts.mini)m.attributionControl.setPrefix('');return m}
- const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:8,maxZoom:13,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:39,zoomDelta:1.55,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
+ const m=L.map(el,{zoomControl:!opts.mini,attributionControl:!opts.mini,dragging:!opts.mini,scrollWheelZoom:!opts.mini,doubleClickZoom:!opts.mini,boxZoom:false,keyboard:!opts.mini,touchZoom:!opts.mini,minZoom:7.75,maxZoom:12.5,renderer:L.canvas({tolerance:matchMedia('(pointer: coarse)').matches?16:6}),preferCanvas:true,zoomSnap:.25,wheelPxPerZoomLevel:35,zoomDelta:1.7,maxBounds:[[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]],maxBoundsViscosity:.8});
  if(!opts.mini)m.attributionControl.setPrefix('').addAttribution('Map data: Natural Earth, US Census');
  const ll=r=>r.map(p=>[p[1],p[0]]);
  D.urban.forEach(u=>L.polygon(u.p.map(P=>P.map(ll)),{stroke:false,fillColor:'#1d2840',fillOpacity:.75,interactive:false}).addTo(m));
@@ -9272,8 +9272,8 @@ async function drawBase(L,el,D,opts){
  D.roads.forEach(r=>L.polyline(ll(r.c),{color:r.t==='i'?'#4a5672':'#36405a',weight:r.t==='i'?2.2:1.4,opacity:.95,interactive:false}).addTo(m));
  const labs=D.cities.map(c=>({c,t:L.tooltip({permanent:true,direction:'center',className:'mapcity r'+c.r,interactive:false}).setLatLng([c.c[1],c.c[0]]).setContent(esc(c.n))}));
  const showLabs=()=>{const z=m.getZoom();labs.forEach(({c,t})=>{const on=c.r===0||(c.r===1&&z>=9)||(c.r===2&&z>=10.25);if(on&&!m.hasLayer(t))t.addTo(m);if(!on&&m.hasLayer(t))m.removeLayer(t)})};
- /* never zoom out past the edge of the data: the view always stays inside it */
- const fitIn=()=>{const z=m.getBoundsZoom(L.latLngBounds([[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]]),true);if(isFinite(z)){if(m.getZoom()<z)m.setZoom(z,{animate:false});m.setMinZoom(Math.max(6,z))}};m.whenReady(fitIn);m.on('resize',fitIn);
+ /* zoom-out limit: the region filling the view, plus 25% (Dec 8) */
+ const fitIn=()=>{const z=m.getBoundsZoom(L.latLngBounds([[D.bbox[1],D.bbox[0]],[D.bbox[3],D.bbox[2]]]),true);if(isFinite(z)){const zm=Math.max(6,z-.32);if(m.getZoom()<zm)m.setZoom(zm,{animate:false});m.setMinZoom(zm)}};   /* Dec 8: you can zoom out 25% past the region filling the view */m.whenReady(fitIn);m.on('resize',fitIn);
  m.on('zoomend',showLabs);setTimeout(showLabs,0);return m}
 /* a whole board on a map, with a list beside it */
 /* a still copy of an open sheet (map canvases become pictures), laid under the page when you pull back to it */
