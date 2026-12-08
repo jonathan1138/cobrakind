@@ -219,6 +219,8 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 6. Funko data stops at Jan 2021. Check hobbyDB / Funko terms before a public launch.
 7. The bad-language filter now covers every member text field (Dec 7). In Stage 2 the same check must also run on the server.
 8. **Trading cards:** Pokémon and Magic are live. Next could be Yu-Gi-Oh!, Lorcana or One Piece (Scrydex covers them; YGOPRODeck is free for Yu-Gi-Oh!). Refresh Magic prices by rerunning `tools/tcg/build_mtg.py` on a new Scryfall file.
+10. **Reminder for JD (asked Dec 8): come back to the card characteristics we may not have.** Raise it when we return to trading cards.
+11. **Images plan (Dec 8, planning, nothing built):** drawn art is primary in every market, with a switch to flip to real images. Image references on hand today: games 19,667 of 63,971 (libretro-thumbnails box-art names in `img`); pinball 6,281 IPDB ids; Pokémon about 95% by URL pattern; Magic by set+number only (Scryfall ID not kept); Funko and cars none.
 9. Earlier backlog:
    - Rent / Buy split for real estate
    - replace the Twilight Zone placeholder photo
