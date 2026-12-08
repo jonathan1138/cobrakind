@@ -6435,14 +6435,14 @@ const IMGM=[
  {k:'pinball',n:'Pinball',page:'#admin-pinball',kind:'Backglass, flyer or render',src:'virtual pinball community (vpinmediadb, VPS)',next:'The rest need an OPDB API token, or IPDB permission.'},
  {k:'funko',n:'Funko Pop! Vinyl',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Needs a hobbyDB licence; the Funko affiliate feed would cover new releases.'},
  {k:'funko_more',n:'Other Funko lines',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Same as Pop! Vinyl: hobbyDB licence or the Funko affiliate feed.'},
- {k:'pokemon',n:'Pokémon cards',page:'',kind:'Card scans',src:'TCGdex (reachable)',next:'Ready to gather once we decide to host copies or show TCGdex images directly.'},
- {k:'magic',n:'Magic: The Gathering cards',page:'',kind:'Card scans',src:'Scryfall (reachable)',next:'Ready to gather once we decide to host copies or show Scryfall images directly.'},
+ {k:'pokemon',n:'Pokémon cards',page:'',kind:'Card fronts',src:'TCGdex',next:'Stored, not hosted yet. Every card shares one back. Newest promos and a few sets have no scan at TCGdex yet.'},
+ {k:'magic',n:'Magic: The Gathering cards',page:'',kind:'Card faces, both sides of double-faced cards',src:'Scryfall',next:'Stored, not hosted yet. Both faces for 2,650 double-faced cards; 570 foreign printings show Scryfall\u2019s English stand-in. Full card faces only, never cropped or recoloured. Public display needs a check against Wizards\u2019 Fan Content Policy.'},
  {k:'cars',n:'Cars and trucks',page:'',kind:'Model photos',src:'none yet',next:'Drawings only. No photo source chosen yet.'}];
 async function viewAdminImages(){
- const [S,PB,R,M,P,FK,FX,PKD,MS,CA]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json')]);
+ const [S,PB,R,M,P,FK,FX,PKD,MS,CA,APK,AMT]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json'),load('data/art/pokemon.json').catch(()=>({})),load('data/art/mtg.json').catch(()=>({}))]);
  const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
  const T={retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),0],pinball:[PB.length,Object.keys(P).length],
-  funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,0],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),0],cars:[CA.length,0]};
+  funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,c(APK)],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),c(AMT)],cars:[CA.length,0]};
  const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
  const Q=st.imgq||(st.imgq={});
  app.innerHTML=`<div class="w adm imr"><p class="crumb"><a href="#home">Markets</a> / Admin: images</p><h1>Images by market</h1>

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796763176-ef8a
+  - Latest version: 1796767612-f142
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1081,3 +1081,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - #admin-images (account menu "Admin: market images") is now the report: one row per market (`IMGM`: retro, modern, hardware, pinball, Funko Pop!, other Funko, Pokémon, Magic, cars) with items, real picture, no real picture, drawn fallback (always 100%), kind, source, next step; totals; CSV. Counts are computed in the page from the data files.
 - Each row: Open (its image page where one exists) and Request a fill / Cancel request. Requests are db docs `fills/img-<market>` `{kind:'images', at, state:'queued'|'canceled'}`; Claude answers with `state:'done'` + result, or `state:'blocked'` + result (shown as "Waiting: …") when a licence/key is needed.
 - Totals Dec 8: 227,743 items, 51,779 with a real picture (23%).
+
+## Dec 8 — Pokémon and Magic card images stored (live 1796767612-f142)
+- **Pokémon:** tools/cards/pokemon_images.py, TCGdex (api + assets.tcgdex.net high.webp), our pokemontcg.io set ids matched to TCGdex sets by id/name/date/code/count, cards by localId. 19,774 of 20,776 (95%); the rest have no scan at TCGdex (shiny vault, trainer/galarian gallery, some e-Card and Shining Legends). WebP at most 488x680 q82. data/art/pokemon.json {set: {number: tcgdex id}}. Zip work/boxart/cards-pokemon.zip (1.2 GB) + data/art/pokemon-manifest.csv. Paths pokemon/<set>/<number>.webp.
+- **Magic:** tools/cards/mtg_images.py, Scryfall bulk default.jsonl.gz (work/tcg/mtg) 'normal' 488x680 from cards.scryfall.io, full card only (Scryfall image rules: no crop/recolour/watermark). Both faces for double-faced cards: <cn>.webp and <cn>-b.webp (2,650 cards). 1,489 art-series "Reverse face not yet available" placeholders removed; 570 foreign printings are Scryfall's English stand-in ("Localized image not available"), flagged 'L' in data/art/mtg.json {set: {cn: 1|2|'L'}}. 110,947 of 111,114. Zips work/boxart/cards-mtg-part1..5.zip (8.8 GB) + data/art/mtg-manifest.csv. Paths mtg/<set>/<cn>.webp.
+- Card backs (one shared back per game) not stored: backs.scryfall.io not allowed and Wikipedia's API rate-limits this workspace. On ACCOUNT_FOR_LATER.md.
+- Freed disk: deleted work/pin/media (vpinmediadb originals) and work/tgdb/img (TGDB jpgs); both re-downloadable, web copies and zips kept.
+- Not wired into card pages (JD's hold). Legal: Scryfall images are for Magic software/community content, no paywall; Wizards' Fan Content Policy says fan content must be free; Pokémon images are licensed by The Pokémon Company. Lawyer review before public display.
