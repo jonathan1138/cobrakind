@@ -5505,6 +5505,18 @@ html body .aglist.tcl .agy{text-align:right;white-space:nowrap}
 .mtob .tcft{color:#E8E4DA}.mtob.wb .tcft{color:#222}
 .mtnhd{max-width:170px;margin:6px 0 14px}
 .tcreal{position:relative}.tcreal>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:4.5%/3.2%}
+/* SOLID HEADS (Dec 7) — the column headers on market boards (MC) and item boards (L2) are solid, not see-through glass,
+   so rows no longer show under them while the list scrolls. Same navy as the board (--pg), both themes. */
+html body #band .split .half.ghd>h3::before,html body .w .book.gbk>.bkh::before{background:var(--pg,#0E1524)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* SELL SIDE (Dec 7) — desktop: "For sale near you" (and "Most Negatives") sits right-justified in its colour, with its sort menu just to the left */
+@media(min-width:761px){html body #band .split .half.b>h3{justify-content:flex-end!important}html body #band .split .half.b>h3 .sortw{order:-1}}
+/* the Markets-mode title menu ("Hottest", "Most wanted"…) is larger, and so are its choices */
+html body #band .hoth .hsw .sortb{font-size:24px!important;line-height:36px!important}
+html body #band .hoth .hsw .menu button{font-size:16px!important;padding-top:10px!important;padding-bottom:10px!important}
+@media(max-width:760px){html body #band .hoth .hsw .sortb{font-size:19px!important;line-height:30px!important}}
+/* "Show more" at the end of a long board column */
+html body #band .list>.bmore{display:block;width:calc(100% - 8px);margin:6px 4px 10px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--bone);font:600 14px Inter,sans-serif;cursor:pointer}
+html body #band .list>.bmore:hover{background:rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
@@ -5744,14 +5756,20 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 const OPEN_TXT='Open to price',OPEN_SELL='Open to offers';const OT=sell=>sell?OPEN_SELL:OPEN_TXT;
 function withOpen(d){if(!d||d.opened)return d;const pick=(L,seed)=>{const R=rng('open'+seed+L.length);const C=L.filter(x=>!x.np&&!x.mine);return C.filter((x,k)=>k%7===3).slice(0,3).map(x=>({...x,np:1,open:1,pt:OT(seed==='b'),gap:9,gapAbs:0,vs:9,d:1+Math.floor(R()*60),age:1+Math.floor(R()*120),n:1}))};
  return {a:[...d.a,...pick(d.a,'a')],b:[...d.b,...pick(d.b,'b')],opened:1}}
+/* each column draws its first 100 rows; "Show more" adds the next 100 in place (Reviews on big markets had 3,000+ rows,
+   which stalled the switch for over a second while the page laid them all out) */
+const BANDLIM=100;
+function bandMore(L,btn){const R=(BAND.rows||{})[btn.dataset.bmore];if(!R)return;const n=+btn.dataset.n||BANDLIM,next=R.slice(n,n+BANDLIM);
+ btn.insertAdjacentHTML('beforebegin',next.map(x=>bandRow(R.kind,R.key,x)).join(''));const m=n+next.length;
+ if(m>=R.length)btn.remove();else{btn.dataset.n=m;btn.textContent=`Show ${fmt(Math.min(BANDLIM,R.length-m))} more`}paintBand()}
 function half(side,kind,title,rows){
  const opts=SORTS[kind].filter(o=>o[0]!=='deliver'||BAND.deliver);
  if(!opts.some(o=>o[0]===st.sort[kind]))st.sort[kind]=opts[0][0];
- const key=st.sort[kind],lab=opts.find(o=>o[0]===key)[1],R=sortRows(kind,key,rows);
+ const key=st.sort[kind],lab=opts.find(o=>o[0]===key)[1],R=sortRows(kind,key,rows);R.kind=kind;R.key=key;(BAND.rows=BAND.rows||{})[side]=R;
  return `<div class="half ${side}"><h3>${esc(title)}<span class="sortw"><button type="button" class="sortb" data-sk="${kind}" aria-haspopup="listbox" aria-expanded="false">${esc(lab)}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></button>
  <span class="menu" role="listbox" aria-label="Sort ${esc(title)}" hidden>${opts.map(([k,l])=>`<button type="button" role="option" data-sk="${kind}" data-sv="${k}" aria-selected="${k===key}">${esc(l)}${k==='interest'?` <small>${st.interests.size} picked</small>`:''}</button>`).join('')}
  ${opts.some(o=>o[0]==='interest')?'<button type="button" class="edit" data-edit="1">Edit my interests</button>':''}</span></span></h3>
- <div class="list" tabindex="0" aria-label="${esc(title)}">${R.length?R.map(x=>bandRow(kind,key,x)).join(''):`<p class="bempty">Nothing posted here yet. Be the first.</p>`}</div></div>`;
+ <div class="list" tabindex="0" aria-label="${esc(title)}">${R.length?R.slice(0,BANDLIM).map(x=>bandRow(kind,key,x)).join('')+(R.length>BANDLIM?`<button type="button" class="bmore" data-bmore="${side}" data-n="${BANDLIM}">Show ${fmt(Math.min(BANDLIM,R.length-BANDLIM))} more</button>`:''):`<p class="bempty">Nothing posted here yet. Be the first.</p>`}</div></div>`;
 }
 let BANDRER=null;
 function bandTabsIn(el){if(!el||!BAND)return;const f=el.querySelector('.bframe,.hotb');if(!f||f.querySelector('.lmtabs'))return;
@@ -5775,11 +5793,12 @@ async function renderBand0(){
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();NAV.h='me-favorites'});
+ el.querySelectorAll('[data-bmore]').forEach(b=>b.onclick=()=>bandMore(b.closest('.list'),b));
  bindScope(el);paintBand();placeBandMap();requestAnimationFrame(placeBandMap);setTimeout(placeBandMap,300);
 }
 /* the market board's posts as a map: same rows, same post keys, nearest first, at most 150 a side */
-/* the board's Map pill: level with the two headings and centred in the space between them (not on the centre line,
-   which runs a little off that space when one heading is longer); the divider starts below the headings */
+/* the board's Map pill: level with the two headings and always on the board's centre line (JD, Dec 7); it only gets
+   tighter when a heading would run into it. The divider starts below the headings */
 function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');if(!sp)return;const m=sp.querySelector('.bmapc'),ha=sp.querySelector('.half.a>h3'),hb=sp.querySelector('.half.b>h3');if(!m||!ha||!hb)return;
  const tr=h=>{const n=[...h.childNodes].find(c=>c.nodeType===3&&c.textContent.trim());if(!n)return null;const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()};
  const A=tr(ha),B=tr(hb);if(!A||!B||!A.width)return;const s=sp.getBoundingClientRect();
@@ -5787,16 +5806,15 @@ function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');i
  const la=[A,...[...ha.querySelectorAll('.sortw')].map(e=>e.getBoundingClientRect()).filter(r=>row(r,A))].reduce((v,r)=>Math.max(v,r.right),-1e9);
  const rb=[B,...[...hb.querySelectorAll('.sortw')].map(e=>e.getBoundingClientRect()).filter(r=>row(r,B))].reduce((v,r)=>Math.min(v,r.left),1e9);
  m.classList.remove('tight');if(rb-la<m.offsetWidth+24)m.classList.add('tight');
- m.style.left=((la+rb)/2-s.left)+'px';m.style.top=((A.top+A.bottom)/2-s.top-m.offsetHeight/2)+'px';
+ m.style.left=(s.width/2)+'px';if(Math.min(s.left+s.width/2-la,rb-s.left-s.width/2)<m.offsetWidth/2+12)m.classList.add('tight');m.style.top=((A.top+A.bottom)/2-s.top-m.offsetHeight/2)+'px';
  sp.style.setProperty('--dvt',Math.round(Math.max(ha.getBoundingClientRect().bottom,hb.getBoundingClientRect().bottom)-s.top-9)+'px')}
 addEventListener('resize',()=>{clearTimeout(placeBandMap.t);placeBandMap.t=setTimeout(placeBandMap,80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeBandMap);
-/* the item board's Map pill: centred in the space between "Wants Highest first" and "Offers Lowest first", not on the
-   board's middle (the two headings are different widths), and level with them */
+/* the item board's Map pill: on the board's centre line (JD, Dec 7), level with "Wants Highest first" / "Offers Lowest first" */
 function placeL2Map(){const h=document.querySelector('#app .book>.bkh'),m=h&&h.querySelector('.smap .mapcta');if(!m)return;const ka=h.querySelector('.ka'),kb=h.querySelector('.kb');if(!ka||!kb)return;
  m.style.transform='';const ext=el=>{const r=document.createRange();r.selectNodeContents(el);const R=[...r.getClientRects()].filter(x=>x.width>0);return R.length?{l:Math.min(...R.map(x=>x.left)),r:Math.max(...R.map(x=>x.right)),t:Math.min(...R.map(x=>x.top)),b:Math.max(...R.map(x=>x.bottom))}:null};
- const A=ext(ka),B=ext(kb);if(!A||!B)return;const M=m.getBoundingClientRect();if(B.l-A.r<M.width+8)return;
- const dx=(A.r+B.l)/2-(M.left+M.right)/2,dy=((A.t+A.b)/2+(B.t+B.b)/2)/2-(M.top+M.bottom)/2;m.style.transform=`translate(${Math.round(dx*2)/2}px,${Math.round(dy*2)/2}px)`}
+ const A=ext(ka),B=ext(kb);if(!A||!B)return;const M=m.getBoundingClientRect(),H=h.getBoundingClientRect();if(B.l-A.r<M.width+8)return;
+ const dx=(H.left+H.right)/2-(M.left+M.right)/2,dy=((A.t+A.b)/2+(B.t+B.b)/2)/2-(M.top+M.bottom)/2;m.style.transform=`translate(${Math.round(dx*2)/2}px,${Math.round(dy*2)/2}px)`}
 addEventListener('resize',()=>{clearTimeout(placeL2Map.t);placeL2Map.t=setTimeout(placeL2Map,80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeL2Map);
 function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>(t||'').replace(/ near you$/,'');
@@ -5812,8 +5830,8 @@ function paintBand(){const el=$('#band');if(!el||!BAND)return;const c=BAND.mk||(
  el.style.setProperty('--mka',a);el.style.setProperty('--mkb',b);
  const mix=(S,t)=>`rgb(${S.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`;
  const G=[37,36,34];const pt=(rows,hex)=>{let k=-1,prev=null;rows.forEach(r=>{const px=r.querySelector('.px, .hsd b');const v=px?px.textContent.trim():Math.random();if(v!==prev){k++;prev=v}const t=Math.pow(Math.min(1,k/L2TIERS),.7);r.style.background='';r.style.backgroundColor=mix(G,t);r.style.setProperty('--tier',t.toFixed(3))})};
- el.querySelectorAll('.half.a .list').forEach(L=>pt([...L.children].filter(x=>!x.matches('.bempty')),a));
- el.querySelectorAll('.half.b .list').forEach(L=>pt([...L.children].filter(x=>!x.matches('.bempty')),b));
+ el.querySelectorAll('.half.a .list').forEach(L=>pt([...L.children].filter(x=>!x.matches('.bempty,.bmore')),a));
+ el.querySelectorAll('.half.b .list').forEach(L=>pt([...L.children].filter(x=>!x.matches('.bempty,.bmore')),b));
  el.querySelectorAll('.hlist').forEach(L=>pt([...L.querySelectorAll(':scope>.hrow')],a))}
 
 // ---------- hot markets board ----------

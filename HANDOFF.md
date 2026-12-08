@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796691276-6a60
+  - Latest version: 1796697968-f4e3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1006,3 +1006,14 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - **Checks:**
   - `tools/tcg/test_mtg.py` (22 checks).
   - `tools/check/jump.py` now covers two Magic printings too and prints **32**.
+
+## 1796697968-f4e3 — Solid board headers, centred Map, sell side flipped, faster Reviews
+- **Solid headers** (block "SOLID HEADS", both themes): the column headers on market boards (`#band .half.ghd>h3::before`) and item boards (`.book.gbk>.bkh::before`) are solid `--pg` navy with no blur. Rows no longer show through while a list scrolls. The glass layout (`glassHeads`) is unchanged; only the layer is solid.
+- **Map pill is always centred:**
+  - `placeBandMap` sets `left` to half the board's width and only adds `.tight` when a heading would reach it.
+  - `placeL2Map` centres on the item board's header.
+  - Measured offset: 0px on desktop and phone.
+- **Sell side** (desktop): "For sale near you" / "Most Negatives" are right-justified in their colour, with the sort menu just to their left (`justify-content:flex-end`, `.sortw{order:-1}`). Phones are unchanged (sort centred under the heading).
+- **Markets-mode title menu** ("Most wanted", "Hottest"…): 24px desktop, 19px phone. Menu choices are 16px.
+- **Reviews stall, the cause:** Reviews on the retro games board drew 3,074 rows (58k page elements) at once. Laying them out, then the header helpers measuring the page, took about 1.4 s per switch. This was already true before Dec 7.
+- **Reviews stall, the fix:** each board column now draws its first 100 rows (`BANDLIM`), and a "Show more" button at the end adds 100 at a time in place (`bandMore`, rows kept in `BAND.rows`). `paintBand` skips the button. The switch now takes 0.15–0.25 s on every market.
