@@ -5625,14 +5625,20 @@ html body #app .imr .imseg button.on{background:var(--bone);color:var(--pg)}html
 html body #app .imr .imsrcs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 html body #app .imr .imsrc{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;min-height:30px}html body #app .imr .imsrc input{width:16px;height:16px;accent-color:#4ADE80}
 html body #app .admnav{margin:4px 0 12px}
+.hasdrw{position:relative}
+.hasdrw>.drwov{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:#141311;border-radius:6px;overflow:hidden}
+.hasdrw>.drwov>svg{width:100%;height:100%;display:block}
+html body #app .adm .admdrw{width:86px;height:117px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border-radius:4px}html body #app .adm .admdrw svg{width:100%;height:100%}
+html body #app .adm .admlist.pinl .admdrw{width:104px;height:114px}html body #app .adm .admlist.fkl .admdrw{width:96px;height:128px}
 .isgen,.hasreal{position:relative}
 .isgen>.genov{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#1E1D1B;border-radius:6px;color:#77716A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .isgen>.genov svg{width:30%;max-width:60px;height:auto}
 .isgen>.genov{grid-template-rows:1fr auto;padding:12% 8% 10%;box-sizing:border-box}.isgen>.genov svg{align-self:end;justify-self:center;margin-bottom:8%}
 .isgen>.genov b{font:600 12px/1.2 Inter,sans-serif;color:#A8A196;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:start}
 .isgen.big>.genov b{font-size:16px}
-html[data-theme=light] .hasreal>img.rimg{filter:none!important}
-.hasreal>img.rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;background:#141311;border-radius:6px}
+html[data-theme=light] .hasdrw>img.rimg,html[data-theme=light] .hasdrw>.drwov svg,html[data-theme=light] .adm .admdrw svg{filter:none!important}
+html[data-theme=light] .adm .admdrw{filter:invert(1) hue-rotate(180deg)}
+.hasdrw>img.rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;background:#141311;border-radius:6px}
 html body #app .adm .admhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
 html body #app .adm .admhub a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:12px;color:var(--bone);text-decoration:none}
 html body #app .adm .admhub a:hover{border-color:rgba(255,255,255,.35)}
@@ -5718,25 +5724,124 @@ const imgMode=mk=>IMGP.mode[mk]||'drawn';
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
 const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json'};
-async function imgPrep(){if(!imgBase())return;await Promise.all(Object.entries(IMGARTF).filter(([k])=>imgMode(k)==='real'&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})))}
+async function imgPrep(){await Promise.all(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})))}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
-const GENICO={game:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 10h5"/>',pin:'<path d="M5 3h14v8H5z"/><path d="M7 11l-1 10M17 11l1 10M6 17h12"/>',
- funko:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="12" cy="10" r="3.2"/><path d="M8.5 18c.8-2.4 2-3.4 3.5-3.4s2.7 1 3.5 3.4"/>',card:'<rect x="6" y="3" width="12" height="18" rx="1.8"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
- car:'<path d="M3 15l2-5h14l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/>',hw:'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/>'};
-const GENK={retro:'game',modern:'game',hw:'hw',pinball:'pin',funko:'funko',funko_more:'funko',pokemon:'card',magic:'card',cars:'car'};
-function imgWrap(h,mk,url,src){const m=imgMode(mk);
- if(m==='generic'){const lab=((h.match(/aria-label="([^"]*)"/)||[])[1]||'').split(', ')[0];return h.replace(/^<div class="/,'<div class="isgen ').replace(/<\/div>\s*$/,`<span class="genov" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${GENICO[GENK[mk]]}</svg><b>${lab}</b></span></div>`)}
- if(m==='real'&&url&&!(src&&imgOff(mk,src)))return h.replace(/^<div class="/,'<div class="hasreal ').replace(/<\/div>\s*$/,`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>`);
+/* Generic = the market's stand-in (cartridge, cabinet, box, card tile…), which is the original drawing function (objD etc.).
+   Drawn = the item's own drawing laid over it (gbox, pinDraw, popDraw, hwDraw, carDraw, cardDraw). Real = the real picture over that,
+   which falls back to the drawing when it's missing, taken down or fails to load. The stand-in stays underneath as the layout frame. */
+function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!draw)return gen;
+ let d='';try{d=draw()}catch(e){return gen}
+ let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
+ if(m==='real'&&url&&!(src&&imgOff(mk,src)))h=h.replace(/<\/div>\s*$/,`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>`);
  return h}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
-function obj(g,p,big,i){const mk=gmOf(p),A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return imgWrap(objD(g,p,big,i),mk,a?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null)}
-function hwObj(p,j,big){return imgWrap(hwObjD(p,j,big),'hw')}
-function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const A=IMGART.pinball,a=A&&A[m.i];return imgWrap(pinObjD(m,big),'pinball',a?`${imgBase()}/pinball/${m.i}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])?'vpinmediadb':'vps'):null)}
-function fkObj(m,big){return imgWrap(fkObjD(m,big),'funko')}
-function fxObj(m,big){return imgWrap(fxObjD(m,big),'funko_more')}
-function carObj(e,big){return imgWrap(carObjD(e,big),'cars')}
-function tcObj(c,big,ei){const A=IMGART.pokemon,a=A&&A[c.s.id]&&A[c.s.id][c.n];return imgWrap(tcObjD(c,big,ei),'pokemon',a?`${imgBase()}/pokemon/${c.s.id}/${imgFile(c.n)}.webp`:null,a?'tcgdex':null)}
-function mtgObj(c,big,ei){const A=IMGART.magic,a=A&&A[c.s.code]&&A[c.s.code][c.cn];return imgWrap(mtgObjD(c,big,ei),'magic',a?`${imgBase()}/mtg/${c.s.code}/${imgFile(c.cn)}.webp`:null,a?(a==='L'?'scryfall-standin':'scryfall'):null)}
+const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
+function obj(g,p,big,i){const mk=gmOf(p),A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null)}
+function hwObj(p,j,big){return imgShow(hwObjD(p,j,big),'hw',()=>hwDraw(p,j))}
+function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const A=IMGART.pinball,a=A&&A[m.i];return imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])?'vpinmediadb':'vps'):null)}
+function fkObj(m,big){return imgShow(fkObjD(m,big),'funko',()=>popDraw(m,m.l,fkNum(m)))}
+function fxObj(m,big){return imgShow(fxObjD(m,big),'funko_more',()=>popDraw(m,FXT[m.k]?FXT[m.k].n:m.l,''))}
+function carObj(e,big){return imgShow(carObjD(e,big),'cars',()=>carDraw(e))}
+function tcObj(c,big,ei){const A=IMGART.pokemon,a=A&&A[c.s.id]&&A[c.s.id][c.n];return imgShow(tcObjD(c,big,ei),'pokemon',()=>cardDraw(c,imgPal(a),0),a&&imgBase()?`${imgBase()}/pokemon/${c.s.id}/${imgFile(c.n)}.webp`:null,a?'tcgdex':null)}
+function mtgObj(c,big,ei){const A=IMGART.magic,a=A&&A[c.s.code]&&A[c.s.code][c.cn],fl=Array.isArray(a)?a[0]:a;return imgShow(mtgObjD(c,big,ei),'magic',()=>cardDraw(c,imgPal(a),1),a&&imgBase()?`${imgBase()}/mtg/${c.s.code}/${imgFile(c.cn)}.webp`:null,a?(fl==='L'?'scryfall-standin':'scryfall'):null)}
+/* ---------- DRAWN PICTURES (Dec 8): each market's best-effort drawing of the item itself. Games use gbox (above).
+   Where we hold the real picture's colours (data/art/*.json) the drawing takes them; otherwise colours come from the item.
+   Only colours ever come from real art: no shapes, logos or text are copied. ---------- */
+const DPAL=['#E07A5F','#3D405B','#81B29A','#F2CC8F','#6D597A','#B56576','#355070','#E56B6F','#4EA8DE','#F4A261','#2A9D8F','#E9C46A','#9B5DE5','#00BBF9','#F15BB5','#8AC926'];
+const dpal=(seed,n=3)=>{const h=hash(String(seed));return Array.from({length:n},(_,k)=>DPAL[(h>>>(k*4))%DPAL.length])};
+const dTxt=(t,x,y,fs,fill,anchor='middle',w=700,extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Space Grotesk,sans-serif" font-weight="${w}" font-size="${fs}" fill="${fill}"${extra}>${esc(t)}</text>`;
+const dLines=(t,n,max)=>{let L=gbWrap(String(t),n);if(L.length>max){L=L.slice(0,max);L[max-1]=L[max-1].replace(/.{0,2}$/,'…')}return L};
+const dId=(p)=>p+(dId.n=(dId.n||0)+1).toString(36);
+
+/* pinball: a backglass, with the title in display lettering over art shaped by the machine's genre, and a score display from its era */
+const PGLY={sports:'ball',racing:'road',space:'space',fantasy:'castle',horror:'moon',licensed:'film',music:'notes',cards:'suit',billiards:'eight',west:'sun',travel:'key',circus:'tent',history:'shield',beach:'sun',animals:'paw'};
+function pinArt(k,c1,c2,h){switch(k){
+ case 'space':return Array.from({length:14},(_,i)=>`<circle cx="${(h>>>i)%100}" cy="${((h>>>(i+3))%46)+4}" r="${.5+(i%3)*.35}" fill="#fff" opacity=".8"/>`).join('')+`<circle cx="${70-h%30}" cy="26" r="13" fill="${c2}"/><ellipse cx="${70-h%30}" cy="26" rx="20" ry="4" fill="none" stroke="${c1}" stroke-width="1.6"/>`;
+ case 'moon':return `<circle cx="${74-h%20}" cy="18" r="11" fill="#F1E9C9"/><circle cx="${78-h%20}" cy="15" r="10" fill="${c1}"/>`+[0,1,2].map(i=>`<path d="M${18+i*16} ${30+i*4} q4 -5 8 0 q4 -5 8 0" stroke="#111" stroke-width="1.6" fill="none"/>`).join('')+`<path d="M0 52 L14 40 L22 46 L34 30 L46 44 L60 36 L76 48 L100 38 V60 H0Z" fill="#111" opacity=".55"/>`;
+ case 'castle':return `<path d="M26 56 V30 h6 v-5 h4 v5 h6 v-5 h4 v5 h6 V22 h4 v-6 h4 v6 h4 v8 h6 v-5 h4 v5 h6 V56 Z" fill="${c2}"/><path d="M47 56 v-10 a3 3 0 0 1 6 0 v10" fill="#111" opacity=".6"/>`;
+ case 'film':return `<rect x="6" y="18" width="88" height="22" fill="#111" opacity=".75"/>`+Array.from({length:10},(_,i)=>`<rect x="${9+i*9}" y="20" width="4" height="3" fill="#ddd"/><rect x="${9+i*9}" y="35" width="4" height="3" fill="#ddd"/>`).join('')+[0,1,2].map(i=>`<rect x="${12+i*27}" y="25" width="22" height="8" fill="${i%2?c1:c2}"/>`).join('')+`<path d="M10 60 L30 8 L36 8 Z M90 60 L70 8 L64 8 Z" fill="#fff" opacity=".18"/>`;
+ case 'notes':return [0,1,2].map(i=>`<g transform="translate(${18+i*26} ${20+(i%2)*10})"><ellipse cx="0" cy="18" rx="5" ry="3.6" fill="${i%2?c1:c2}"/><path d="M4.6 18 V0 l9 3" stroke="${i%2?c1:c2}" stroke-width="2" fill="none"/></g>`).join('');
+ case 'eight':return [[30,30,'#111'],[52,24,c2],[70,34,c1]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="10" fill="${c}"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join('');
+ case 'tent':return Array.from({length:8},(_,i)=>`<path d="M50 10 L${10+i*10} 56 L${20+i*10} 56 Z" fill="${i%2?c1:'#F6F3EA'}"/>`).join('')+`<circle cx="50" cy="9" r="2.5" fill="${c2}"/>`;
+ case 'shield':return `<path d="M50 10 L70 16 V32 C70 44 60 52 50 56 C40 52 30 44 30 32 V16 Z" fill="${c2}" stroke="#111" stroke-width="1.4"/><path d="M50 16 V50 M36 30 H64" stroke="${c1}" stroke-width="3"/>`;
+ case 'paw':return `<ellipse cx="50" cy="38" rx="11" ry="9" fill="${c2}"/>`+[[36,24],[46,18],[56,18],[66,24]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="5.5" fill="${c2}"/>`).join('');
+ case 'sun':return `<circle cx="50" cy="40" r="16" fill="${c2}"/><path d="M0 46 H100 V60 H0Z" fill="${c1}" opacity=".7"/><path d="M0 50 q12 -4 25 0 t25 0 t25 0 t25 0" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6"/>`;
+ default:return gbGlyph(k||'stick',c2,50,32,2.2)}}
+function pinDraw(m,pal){
+ const h=hash('pd'+m.i),base=pinColor(m).startsWith('#')?pinColor(m):(dpal(m.mf,1)[0]),G=(typeof pinGen==='function'?pinGen(m):[])[0];
+ const [q0,q1,q2]=dpal(m.t+m.mf),fr=pal&&pal[1]||gbMix(q0,'#14161C',.45),a0=pal&&pal[2]||gbMix(q1,'#14161C',.35),a1=pal&&pal[3]||q2,a2=pal&&pal[4]||gbMix(q0,'#ffffff',.25);
+ const cid=dId('pg'),L=dLines(m.t,13,2),fs=Math.min(13,Math.max(7,96/Math.max(...L.map(x=>x.length))*1.45)),ink=gbInk(a0);
+ const era=m.era||'',disp=/Mechanical|Woodrail/.test(era)?'':/Electro/.test(era)?[0,1,2,3].map(i=>`<rect x="${14+i*19}" y="69" width="15" height="7" rx="1.5" fill="#F3EEDD"/><text x="${21.5+i*19}" y="74.6" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="5.2" fill="#222">${(h>>>i*3)%10}0</text>`).join('')
+  :/Early solid/.test(era)?[0,1].map(i=>`<rect x="${12+i*40}" y="69" width="36" height="7" rx="1" fill="#0A0A0A"/><text x="${30+i*40}" y="74.8" text-anchor="middle" font-family="monospace" font-size="5.6" fill="#FF5A3C" letter-spacing="1">${String(1e5+(h>>>i*5)%899999).slice(0,6)}</text>`).join('')
+  :/Dot matrix/.test(era)?`<rect x="26" y="68" width="48" height="10" rx="1" fill="#120800"/><text x="50" y="75.4" text-anchor="middle" font-family="monospace" font-size="5" fill="#FF8A1E" letter-spacing=".6">${esc(m.t.toUpperCase().slice(0,14))}</text>`
+  :`<rect x="22" y="67" width="56" height="12" rx="1.5" fill="#06121E"/><rect x="24" y="69" width="52" height="8" fill="${a1}" opacity=".55"/>`;
+ return `<svg viewBox="0 0 100 84" role="img" aria-label="${esc(m.t)} backglass (drawn)"><rect width="100" height="84" rx="3" fill="${fr}"/><defs><clipPath id="${cid}"><rect x="5" y="5" width="90" height="58" rx="1.5"/></clipPath><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a0}"/><stop offset="1" stop-color="${gbMix(a0,a1,.55)}"/></linearGradient></defs>
+  <rect x="5" y="5" width="90" height="58" fill="url(#${cid}g)"/><g clip-path="url(#${cid})">${pinArt(PGLY[G]||((h%3)?'space':'sun'),a1,a2,h)}</g>
+  ${L.map((x,k)=>`<text x="50" y="${(23+k*fs*1.05-(L.length-1)*fs*.4).toFixed(1)}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="${a2}" stroke="${gbInk(a2)==='#14161C'?'#14161C':'#F6F3EA'}" stroke-width=".7" paint-order="stroke" letter-spacing="-.2">${esc(x.toUpperCase())}</text>`).join('')}
+  <text x="8" y="60" font-family="Inter,sans-serif" font-size="3.6" font-weight="700" fill="${ink}" opacity=".85">${esc(m.mf.toUpperCase().slice(0,26))}${m.y?' · '+m.y:''}</text>${disp}
+  ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${7+i*9.6}" cy="81" r=".9" fill="#E8C35A" opacity=".7"/>`).join('')}</svg>`}
+
+/* Funko: a Pop! box with a drawn figure: big head, colours from the line, features from words in the title */
+const FKLINE={'Star Wars':['#1B1B1B','#F2C94C'],'Marvel':['#C8102E','#F6F3EA'],'DC':['#1E4FA8','#F6F3EA'],'DC Comics':['#1E4FA8','#F6F3EA'],'Disney':['#2563A8','#F6F3EA'],'Harry Potter':['#6B1E2B','#D8B45A'],
+ 'Animation':['#F08A24','#1B1B1B'],'Games':['#2E8B57','#F6F3EA'],'Television':['#5B3F8C','#F6F3EA'],'Movies':['#B3122E','#F6F3EA'],'Rocks':['#2B2B2B','#E0457B'],'Music':['#2B2B2B','#E0457B'],
+ 'WWE':['#151515','#D62828'],'Sports':['#0B5394','#F6F3EA'],'Anime':['#E8522F','#F6F3EA'],'Ad Icons':['#D9372B','#F7D046'],'Freddy Funko':['#F28C28','#1B1B1B'],'Pokémon':['#F2C94C','#2A75BB'],'Heroes':['#1E4FA8','#F6F3EA']};
+const SKIN=['#F5D2B8','#E8B894','#C98E6B','#9C6644','#6B4430','#F1C27D'],HAIRC=['#2B1B12','#5A3A22','#C9A26B','#E8D27A','#9A9A9A','#B8392F','#1B1B1B'];
+function popDraw(m,line,num){
+ const L0=line||m.l||'Pop!',h=hash('pop'+m.i+m.t),fl=FKLINE[L0]||FKLINE[(m.s||'')]||null,[q0,q1,q2]=dpal(L0+m.t);
+ const box=fl?fl[0]:gbMix(q0,'#14161C',.25),acc=fl?fl[1]:'#F6F3EA',t=m.t.toLowerCase(),skin=SKIN[h%SKIN.length],hair=HAIRC[(h>>>3)%HAIRC.length],suit=gbLum(q1)>.45?gbMix(q1,'#14161C',.35):q1,suit2=q2;
+ const helm=/helmet|trooper|robot|iron man|mask|droid|astronaut|knight|armor|armour|mandalorian|vader|ghost face|stormtrooper/.test(t),hat=/hat|cowboy|wizard|witch|pirate|captain|santa|chef|cap\b/.test(t),cape=/cape|super|batman|superman|thor|dracula|vampire/.test(t);
+ const glow=/glow/.test(t),metal=/metallic|gold|chrome|silver|diamond/.test(t),flock=/flocked/.test(t),ride=/ride|car|bike|vehicle|w\/ /.test(t)&&/ride/.test((m.k||'')+t);
+ const cid=dId('pp'),hc=helm?suit2:skin,eye='#141414',sk=metal?`url(#${cid}m)`:glow?'#B6F5A8':hc;
+ const cs=metal?`url(#${cid}m)`:suit,ol='stroke="#14161C" stroke-width=".7"';
+ const fig=`<ellipse cx="50" cy="101" rx="20" ry="3" fill="#000" opacity=".25"/>${cape?`<path d="M38 66 L31 98 H69 L62 66 Z" fill="${suit2}" ${ol}/>`:''}
+  <rect x="31" y="67" width="9" height="20" rx="4.5" fill="${cs}" ${ol}/><rect x="60" y="67" width="9" height="20" rx="4.5" fill="${cs}" ${ol}/><circle cx="35.5" cy="88" r="3.6" fill="${helm||glow?cs:skin}" ${ol}/><circle cx="64.5" cy="88" r="3.6" fill="${helm||glow?cs:skin}" ${ol}/>
+  <rect x="39" y="64" width="22" height="28" rx="5" fill="${cs}" ${ol}/><rect x="39" y="80" width="22" height="3" fill="${suit2}" opacity=".8"/><rect x="39.5" y="91" width="9.5" height="8" rx="2.5" fill="${gbMix(suit,'#111',.55)}" ${ol}/><rect x="51" y="91" width="9.5" height="8" rx="2.5" fill="${gbMix(suit,'#111',.55)}" ${ol}/>
+  <rect x="29" y="28" width="42" height="38" rx="13" fill="${sk}" ${ol}/>${helm?`<rect x="34" y="42" width="32" height="9" rx="4.5" fill="#141414" opacity=".88"/><path d="M38 58 H62" stroke="#14161C" stroke-width="1.2" opacity=".5"/>`:`<ellipse cx="41.5" cy="49" rx="3.6" ry="4.3" fill="${eye}"/><ellipse cx="58.5" cy="49" rx="3.6" ry="4.3" fill="${eye}"/><ellipse cx="50" cy="55" rx="1.2" ry=".8" fill="#14161C" opacity=".35"/>`}
+  ${!helm&&!hat?`<path d="M29 44 C28 24 72 24 71 44 C66 34 57 31 50 33 C43 31 34 34 29 44Z" fill="${hair}" ${ol}/>`:''}${hat?`<path d="M23 35 H77 L69 31 C67 18 33 18 31 31 Z" fill="${suit2}" ${ol}/>`:''}${flock?`<rect x="29" y="28" width="42" height="38" rx="13" fill="#fff" opacity=".2"/>`:''}`;
+ const title=dLines(m.t.replace(/\s*\(.*?\)\s*/g,' ').trim()||m.t,16,2);
+ return `<svg viewBox="0 0 100 125" role="img" aria-label="${esc(m.t)}, Funko box (drawn)"><defs><linearGradient id="${cid}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E7A0"/><stop offset=".5" stop-color="#C9A23A"/><stop offset="1" stop-color="#FFF4C4"/></linearGradient></defs>
+  <rect width="100" height="125" rx="4" fill="${box}"/><rect x="4" y="4" width="92" height="15" rx="2" fill="${acc}"/>${dTxt(L0.toUpperCase().slice(0,18),8,14.6,7,box,'start')}
+  <circle cx="86" cy="11.5" r="8" fill="${box}" stroke="${acc}" stroke-width="1.2"/>${dTxt(num||'POP',86,14.2,num&&String(num).length>3?5:6.5,acc)}
+  <rect x="9" y="23" width="82" height="${title.length>1?78:84}" rx="3" fill="${gbMix(acc,box,.15)}" opacity=".92"/><g>${fig}</g>
+  ${title.map((x,k)=>dTxt(x,50,(title.length>1?111:115)+k*8,6.6,acc)).join('')}${m.x?`<circle cx="18" cy="96" r="9" fill="${['#F2C94C','#E0457B','#4EA8DE','#81B29A'][h%4]}"/>${dTxt(String(m.x).slice(0,7).toUpperCase(),18,97.8,3.4,'#141414')}`:''}</svg>`}
+
+/* game hardware: the retail box, with the device drawn on the front */
+function hwDraw(p,j){const hw=p.hw[j],c=MAKERC[p.maker]||'#8A8F99',[q0,q1]=dpal(p.key+hw.n),k=hw.k,ink='#F6F3EA',body=gbMix(c,'#1A1A1A',.55);
+ const dev=k==='controller'?`<path d="M28 52 C20 52 16 62 18 70 C20 78 27 80 32 74 L38 68 H62 L68 74 C73 80 80 78 82 70 C84 62 80 52 72 52 Z" fill="${body}"/><path d="M30 60 h8 M34 56 v8" stroke="${ink}" stroke-width="2.4"/><circle cx="66" cy="58" r="2.6" fill="${q0}"/><circle cx="72" cy="63" r="2.6" fill="${q1}"/>`
+  :k==='handheld'?`<rect x="34" y="40" width="32" height="46" rx="5" fill="${body}"/><rect x="38" y="44" width="24" height="18" rx="1.5" fill="${gbMix(q0,'#9FD8A8',.5)}"/><path d="M40 72 h7 M43.5 68.5 v7" stroke="${ink}" stroke-width="2"/><circle cx="56" cy="71" r="2.2" fill="${q1}"/><circle cx="60" cy="67" r="2.2" fill="${q0}"/>`
+  :k==='console'?`<rect x="18" y="52" width="64" height="24" rx="4" fill="${body}"/><rect x="34" y="46" width="32" height="8" rx="2" fill="${gbMix(body,'#000',.3)}"/><rect x="24" y="66" width="10" height="4" rx="1" fill="${q0}"/><circle cx="72" cy="64" r="3" fill="${q1}"/>`
+  :`<rect x="26" y="48" width="48" height="30" rx="4" fill="${body}"/><path d="M50 48 V40 M44 40 H56" stroke="${body}" stroke-width="3"/><rect x="32" y="56" width="20" height="4" rx="1" fill="${q0}"/>`;
+ const L=dLines(hw.n,16,2);
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(hw.n)} box (drawn)"><rect width="100" height="100" rx="3" fill="${gbMix(c,'#F6F3EA',.82)}"/><rect width="100" height="${L.length>1?28:20}" rx="3" fill="${c}"/>${L.map((x,i)=>dTxt(x,50,(L.length>1?11:13)+i*9,8,gbInk(c))).join('')}
+  <circle cx="50" cy="62" r="30" fill="${gbMix(q0,'#ffffff',.7)}"/>${dev}<rect y="88" width="100" height="12" fill="${gbMix(c,'#14161C',.35)}"/>${dTxt((p.maker+' · '+(HWK[k]||'')+(hw.y?' · '+hw.y:'')).toUpperCase(),50,96,4.4,'#F6F3EA','middle',600)}</svg>`}
+
+/* cars: the model drawn in profile by body style, in a paint colour, on a showroom backdrop */
+const CARPAINT=['#C8102E','#1E4FA8','#111111','#F2F2F2','#8A8F99','#2E8B57','#F2C94C','#F08A24','#5B3F8C','#7A1E2B','#4EA8DE','#C0C4C8'];
+function carDraw(e){const h=hash('car'+e.s),paint=CARPAINT[h%CARPAINT.length],bs=(e.bs&&e.bs[0])||'Sedan',dk=gbMix(paint,'#000',.35),gl='#BFD8E8';
+ const S={Sedan:'M10 54 L18 46 L34 44 L44 34 H66 L76 44 L90 46 L92 54 Z',Coupe:'M10 54 L18 46 L38 44 L48 35 H64 L78 46 L91 48 L92 54 Z',Convertible:'M10 54 L18 46 L40 44 L46 40 H52 L56 44 L80 45 L91 48 L92 54 Z',
+  SUV:'M10 54 V44 L18 40 L30 38 L38 28 H76 L84 38 L92 41 V54 Z',Pickup:'M8 54 V42 L16 40 L28 38 L36 28 H54 L56 38 H92 V54 Z','Van/Minivan':'M10 54 V36 L22 26 H86 L92 34 V54 Z',Hatchback:'M12 54 L18 46 L34 43 L44 33 H70 L84 44 L90 47 V54 Z',Wagon:'M10 54 L18 46 L34 43 L42 33 H84 L90 44 V54 Z'};
+ const win={Sedan:'M36 44 L45 36 H64 L72 44 Z',Coupe:'M40 44 L49 37 H63 L74 45 Z',Convertible:'',SUV:'M34 38 L40 31 H74 L80 38 Z',Pickup:'M34 38 L38 31 H52 V38 Z','Van/Minivan':'M26 34 L32 29 H84 L88 34 Z',Hatchback:'M36 43 L45 35 H69 L79 44 Z',Wagon:'M36 43 L44 35 H82 L86 43 Z'};
+ const L=dLines(e.md,14,1),y0=carY0(e),y1=carY1(e);
+ return `<svg viewBox="0 0 100 75" role="img" aria-label="${esc(e.mk+' '+e.md)} (drawn)"><defs><linearGradient id="${dId('cg')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E36"/><stop offset="1" stop-color="#14161C"/></linearGradient></defs>
+  <rect width="100" height="75" rx="3" fill="#1B1E25"/><rect y="56" width="100" height="19" fill="#262A31"/><ellipse cx="51" cy="60" rx="42" ry="3" fill="#000" opacity=".45"/>
+  <path d="${S[bs]||S.Sedan}" fill="${paint}" stroke="${dk}" stroke-width=".8"/>${win[bs]?`<path d="${win[bs]}" fill="${gl}" opacity=".85"/>`:''}<path d="M12 50 H90" stroke="${dk}" stroke-width=".8"/>
+  ${[26,76].map(x=>`<circle cx="${x}" cy="55" r="7.5" fill="#111"/><circle cx="${x}" cy="55" r="3.6" fill="#B9BDC4"/>`).join('')}
+  ${dTxt(e.mk.toUpperCase(),6,10,5,'#C9C5BB','start',600)}${dTxt(L[0],6,21,10,'#F6F3EA','start')}${dTxt(y0+(y1!==y0?'–'+y1:''),94,70.5,5,'#C9C5BB','end',600)}${dTxt(bs.toUpperCase(),6,70.5,4.4,'#8D877C','start',600)}</svg>`}
+
+/* trading cards: the card's frame, name and type, with the art window painted in the real card's colours */
+function cardDraw(c,pal,mtg){const h=hash((mtg?c.s.code+c.cn:c.id)+'cd'),fr=pal&&pal[1]||(mtg?mtgCol(c):tcCol(c)),a0=pal&&pal[2]||gbMix(fr,'#ffffff',.3),a1=pal&&pal[3]||gbMix(fr,'#14161C',.3),a2=pal&&pal[4]||'#F2CC8F';
+ const cid=dId('cd'),bd=mtg?(c.b==='w'?'#F2F0EA':'#141414'):(c.s&&c.s.y>=2023?'#C9CDD2':'#F2C94C'),ink=gbInk(fr),name=String(c.t).split(' // ')[0];
+ const L=dLines(name,mtg?20:17,1),sub=mtg?(String(c.tl||'').split(' — ')[0]||''):(c.hp?c.hp+' HP':c.sup||'');
+ const art=(h%3===0)?`<circle cx="${16+h%30}" cy="${23+h%8}" r="${6+h%5}" fill="${a2}"/><path d="M6 ${mtg?44:42} Q20 ${34+h%6} 32 40 T57 ${36+h%6} V52 H6Z" fill="${a1}"/>`
+  :(h%3===1)?`<path d="M6 52 L19 30 L28 40 L40 24 L57 44 V52Z" fill="${a1}"/><circle cx="${46-h%20}" cy="21" r="4" fill="${a2}"/>`
+  :`<ellipse cx="31.5" cy="${33+h%4}" rx="${11+h%5}" ry="${9+h%4}" fill="${a2}"/><ellipse cx="${27+h%8}" cy="${30+h%4}" rx="5" ry="4" fill="${a1}" opacity=".85"/><path d="M6 ${mtg?46:44} H57 V52 H6Z" fill="${a1}" opacity=".6"/>`;
+ return `<svg viewBox="0 0 63 88" role="img" aria-label="${esc(name)} card (drawn)"><rect width="63" height="88" rx="3.2" fill="${bd}"/><rect x="2.6" y="2.6" width="57.8" height="82.8" rx="2" fill="${fr}"/>
+  <rect x="5" y="5" width="53" height="7" rx="1.4" fill="${gbMix(fr,'#ffffff',.35)}"/>${dTxt(L[0],7,10.3,mtg?4:4.4,gbInk(gbMix(fr,'#ffffff',.35)),'start')}${sub?dTxt(String(sub).slice(0,10),56,10.3,3.2,gbInk(gbMix(fr,'#ffffff',.35)),'end',600):''}
+  <defs><clipPath id="${cid}"><rect x="6" y="14" width="51" height="${mtg?36:34}" rx="1"/></clipPath></defs><rect x="6" y="14" width="51" height="${mtg?36:34}" fill="${a0}"/><g clip-path="url(#${cid})">${art}</g>
+  ${mtg?`<rect x="5" y="52" width="53" height="5.6" rx="1" fill="${gbMix(fr,'#ffffff',.35)}"/>${dTxt(String(c.tl||'').slice(0,30),7,56,3,'#14161C','start',600)}<rect x="6" y="59" width="51" height="23" rx="1" fill="#EFE9DA"/>`
+  :`<rect x="6" y="50" width="51" height="30" rx="1" fill="${gbMix(fr,'#ffffff',.55)}"/>`}
+  ${[0,1,2].map(i=>`<rect x="9" y="${(mtg?63:55)+i*5}" width="${40-i*9}" height="1.6" rx=".8" fill="#14161C" opacity=".3"/>`).join('')}</svg>`}
+
 /* every viewer follows the shared policy: watch settings/images and redraw when it changes */
 async function imgPolicyWatch(){const db=await frDb();if(!db)return;
  try{db.doc('settings/images').onSnapshot(async sn=>{if(!sn.exists)return;const v=sn.data()||{};const nv={mode:Object.assign({},v.mode||{}),off:Object.assign({},v.off||{}),at:v.at||'',by:v.by||''};
@@ -6472,7 +6577,7 @@ async function viewAdminPinball(){
  const pick=()=>{const q=A.q.trim().toLowerCase();return PB.filter(m=>(A.era==='all'||m.era===A.era)&&(!q||m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||(m.ab||'').toLowerCase()===q)&&(A.f==='all'||(A.f==='real'?stat(m)!=='n':stat(m)===A.f)))};
  const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} machine${L.length===1?'':'s'}`;
   $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(m=>{const a=ART[m.i],k=a?PIN_K[a[0]]:['No real picture','none'],ex=a?[...a[5]].map(c=>PIN_X[c]).filter(Boolean):[];
-   return `<div class="admrow"><div class="admpics"><figure>${pinObj(m,false,a)}<figcaption>Drawn</figcaption></figure><figure>${admPinReal(m.i,a)}<figcaption>Real</figcaption></figure></div>
+   return `<div class="admrow"><div class="admpics"><figure><div class="admdrw">${pinDraw(m,a)}</div><figcaption>Drawn</figcaption></figure><figure>${admPinReal(m.i,a)}<figcaption>Real</figcaption></figure></div>
    <div class="admtx"><a href="#pm-${m.i}"><b>${esc(m.t)}</b></a><span>${esc(m.mf)}${m.y?' · '+m.y:''} · IPDB ${m.i}</span><i class="admtag ${k[1]}">${k[0]}</i>${ex.length?`<small>Also: ${ex.join(', ')}</small>`:''}</div></div>`}).join(''):'<p class="empty">No machines match.</p>';
   $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
   const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
@@ -6501,18 +6606,18 @@ async function viewAdminImages(){
  const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
  const Q=st.imgq||(st.imgq={});
  app.innerHTML=`<div class="w adm imr"><p class="crumb"><a href="#me">Profile</a> / <a href="#admin" data-goadm="catalog">Admin console</a> / Market images</p>${admNav('images')}<h1>Images by market</h1>
- <p class="lede">Every live market: how many items have a real picture, how many don't, and how many show the drawn picture instead. Every item has a drawing, so nothing is ever blank. Open a market's image page to see each item, or send a request to gather more real pictures.</p>
- <div class="admstats"><div><b>${fmt(tot)}</b><span>items in ${IMGM.length} markets</span></div><div><b>${fmt(has)}</b><span>with a real picture (${pc(has,tot)}%)</span></div><div><b>${fmt(tot-has)}</b><span>without one (${pc(tot-has,tot)}%)</span></div><div><b>${fmt(tot)}</b><span>with a drawn fallback (100%)</span></div></div>
- <div class="imgset"><p><b>What people see.</b> For each market pick <b>Generic</b> (one plain stand-in for every item), <b>Drawn</b> (each item's own drawing) or <b>Real</b> (the real picture, with the drawing wherever one is missing). Untick a source to take its pictures down at once; those items fall back to the drawing. Changes apply to everyone.</p>
+ <p class="lede">Every live market: how many items have a real picture, how many don't, and how many have a drawing. Every item has a drawing and a generic stand-in, so nothing is ever blank. Open a market's image page to see each item, or send a request to gather more real pictures.</p>
+ <div class="admstats"><div><b>${fmt(tot)}</b><span>items in ${IMGM.length} markets</span></div><div><b>${fmt(has)}</b><span>with a real picture (${pc(has,tot)}%)</span></div><div><b>${fmt(tot-has)}</b><span>without one (${pc(tot-has,tot)}%)</span></div><div><b>${fmt(tot)}</b><span>with a drawing (100%)</span></div></div>
+ <div class="imgset"><p><b>What people see.</b> For each market pick <b>Generic</b> (the market's stand-in: cartridge, cabinet, Pop box, card or car tile), <b>Drawn</b> (each item's own drawing, coloured from its real picture where we have one) or <b>Real</b> (the real picture, with the drawing wherever one is missing). Untick a source to take its pictures down at once; those items fall back to the drawing. Changes apply to everyone.</p>
  ${imgBase()?'':'<p class="small imwarn">Real pictures are not hosted yet, so markets set to Real keep showing the drawings until the image host is set up.</p>'}
  <label class="imsrc"><input type="checkbox" data-imsrc="*:members"${imgOff('*','members')?'':' checked'}><span>Member photos (shown first on an item when a member added one)</span></label><span class="small" id="immsg">${IMGP.at?`Last changed ${new Date(IMGP.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${IMGP.by?' by '+esc(IMGP.by):''}.`:''}</span></div>
  <div class="admbar"><button type="button" class="pbtn sm" id="imcsv">Download this report (CSV)</button></div>
- <div class="imtab" role="table" aria-label="Images by market"><div class="imr0" role="row"><span role="columnheader">Market</span><span role="columnheader">Items</span><span role="columnheader">Real picture</span><span role="columnheader">No real picture</span><span role="columnheader">Drawn fallback</span><span role="columnheader">Request</span></div>
+ <div class="imtab" role="table" aria-label="Images by market"><div class="imr0" role="row"><span role="columnheader">Market</span><span role="columnheader">Items</span><span role="columnheader">Real picture</span><span role="columnheader">No real picture</span><span role="columnheader">Drawn</span><span role="columnheader">Request</span></div>
  ${IMGM.map(m=>{const [t,h]=T[m.k],p=pc(h,t);return `<div class="imrow" role="row" data-k="${m.k}">
   <div class="imn" role="cell"><b>${m.page?`<a href="${m.page}">${esc(m.n)}</a>`:esc(m.n)}</b><small>${esc(m.kind)} · source: ${esc(m.src)}</small><div class="imbar" aria-hidden="true"><i style="width:${p}%"></i></div><small class="imnx">${esc(m.next)}</small>
   <div class="imset"><span class="imsl">Show</span><div class="imseg" role="group" aria-label="Pictures shown for ${esc(m.n)}">${[['generic','Generic'],['drawn','Drawn'],['real','Real']].map(([v,l])=>`<button type="button" data-imm="${m.k}" data-v="${v}" class="${imgMode(m.k)===v?'on':''}" aria-pressed="${imgMode(m.k)===v}"${v==='real'&&!h?' disabled title="No real pictures yet"':''}>${l}</button>`).join('')}</div>
   ${(IMSRC[m.k]||[]).length?`<div class="imsrcs"><span class="imsl">Sources</span>${IMSRC[m.k].map(([sk,sl])=>`<label class="imsrc"><input type="checkbox" data-imsrc="${m.k}:${sk}"${imgOff(m.k,sk)?'':' checked'}><span>${esc(sl)}</span></label>`).join('')}</div>`:''}</div></div>
-  <span role="cell" data-l="Items">${fmt(t)}</span><span role="cell" data-l="Real picture">${fmt(h)} <small>${p}%</small></span><span role="cell" data-l="No real picture">${fmt(t-h)} <small>${100-p}%</small></span><span role="cell" data-l="Drawn fallback">${fmt(t)} <small>100%</small></span>
+  <span role="cell" data-l="Items">${fmt(t)}</span><span role="cell" data-l="Real picture">${fmt(h)} <small>${p}%</small></span><span role="cell" data-l="No real picture">${fmt(t-h)} <small>${100-p}%</small></span><span role="cell" data-l="Drawn">${fmt(t)} <small>100%</small></span>
   <div class="imact" role="cell">${m.page?`<a class="pbtn sm" href="${m.page}">Open</a>`:''}<button type="button" class="pbtn sm" data-imq="${m.k}">Request a fill</button><small class="imst" data-ims="${m.k}"></small></div></div>`}).join('')}</div>
  <p class="small admnote">A request goes to the next pass (by Claude now, by the server once hosted). Where a source needs a licence or a key, the request stays open until that is in place. Member photos always show first on an item when there is one.</p></div>`;
  const fmtT=x=>new Date(x).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -6532,7 +6637,7 @@ async function viewAdminImages(){
   try{if(open){await db.doc('fills/img-'+k).set({kind:'images',state:'canceled',at:new Date().toISOString()});Q[k]={state:'canceled'};show();Q[k]=null;show()}
    else{const at=new Date().toISOString();Q[k]={kind:'images',at,state:'queued'};show();await db.doc('fills/img-'+k).set({kind:'images',at,state:'queued'})}}catch(e){Q[k]={state:'local',msg:'The request did not go through. Try again.'};show()}});
  $('#imcsv').onclick=()=>{const qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  admCsv('images-by-market.csv',[['Market','Items','Real picture','No real picture','Drawn fallback','Real picture %','Kind','Source','Next step'].join(',')].concat(IMGM.map(m=>{const [t,h]=T[m.k];return [qq(m.n),t,h,t-h,t,pc(h,t),qq(m.kind),qq(m.src),qq(m.next)].join(',')})))};
+  admCsv('images-by-market.csv',[['Market','Items','Real picture','No real picture','Drawn','Real picture %','Kind','Source','Next step'].join(',')].concat(IMGM.map(m=>{const [t,h]=T[m.k];return [qq(m.n),t,h,t-h,t,pc(h,t),qq(m.kind),qq(m.src),qq(m.next)].join(',')})))};
  show()}
 async function viewAdminFunko(){
  const SA=st.adm||(st.adm={}),A=SA.fk||(SA.fk={q:'',ln:'pop',n:60});
@@ -6549,7 +6654,7 @@ async function viewAdminFunko(){
  <p class="small admnote">Members can still add a photo to any item. Once a box-photo source is allowed or licensed, real photos are gathered the same way as games and pinball.</p></div>`;
  const pick=()=>{const q=A.q.trim().toLowerCase();return ALL.filter(x=>(A.ln==='all'||(A.ln==='pop')===!!x.pop)&&(!q||x.m.t.toLowerCase().includes(q)||(x.m.l||'').toLowerCase().includes(q)||String(x.m.n||'')===q))};
  const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} item${L.length===1?'':'s'}`;
-  $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(({m,pop})=>`<div class="admrow"><div class="admpics"><figure>${pop?fkObjD(m):fxObjD(m)}<figcaption>Drawn</figcaption></figure><figure><div class="admnone"><span>No real photo yet</span></div><figcaption>Real</figcaption></figure></div>
+  $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(({m,pop})=>`<div class="admrow"><div class="admpics"><figure><div class="admdrw">${pop?popDraw(m,m.l,fkNum(m)):popDraw(m,FXT[m.k]?FXT[m.k].n:m.l,'')}</div><figcaption>Drawn</figcaption></figure><figure><div class="admnone"><span>No real photo yet</span></div><figcaption>Real</figcaption></figure></div>
    <div class="admtx"><a href="#${pop?'fk':'fxi'}-${m.i}"><b>${esc(m.t)}</b></a><span>${pop?esc(m.l)+(m.n?' · #'+esc(m.n):''):esc(FXT[m.k].n)}${m.y?' · '+m.y:''}${m.x?' · '+esc(m.x):''}</span><i class="admtag none">No real photo</i></div></div>`).join(''):'<p class="empty">Nothing matches.</p>';
   $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
   const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};

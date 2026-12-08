@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796768707-d981
+  - Latest version: 1796769771-d8c8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1099,3 +1099,11 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - #admin-images rows now have Show: Generic / Drawn / Real (Real disabled when a market has no real pictures) and Sources checkboxes; plus a Member photos checkbox. Saves to settings/images; warns that Real shows drawings until the image host is set.
 - Light mode: `.hasreal>img.rimg` filter none (its parent is already counter-flipped).
 - Testing: a local `testimg/` folder (gitignored) with a few image sets; window.CK_IMG={base:'http://localhost:8765/testimg'} + localStorage ck-imgp to try Real/Generic (/tmp/modeshot.py).
+
+## Dec 8 — Generic vs Drawn redefined (JD); drawings for every market (live 1796769771-d8c8)
+- JD's meaning: **Generic** = the market's stand-in we always had (the "micro chip" cartridge, pinball cabinet, Pop box with silhouette, card tile, car tile, device); **Drawn** = the item's own best-effort drawing (the earlier gbox attempt), now made for every market; **Real** = the real picture.
+- `imgShow(gen, market, drawFn, url, src)`: generic returns the stand-in; drawn lays `.drwov` (the drawing SVG) over the stand-in (`hasdrw`, the stand-in stays as layout frame); real adds `<img class="rimg">` on top, removed on error so the drawing shows. The old genov overlay is gone.
+- Drawings: games gbox (real box colours from data/art/games*.json); pinball `pinDraw` (backglass: genre art from pinGen slug via PGLY, display lettering, era score display: reels / 7-seg / DMD / LCD; real backglass colours where held); Funko `popDraw` (Pop box, line colours FKLINE, figure with head/hair/hat/helmet/cape/metallic/flocked/glow from title words, number badge, exclusive sticker); hardware `hwDraw` (retail box with the device: console/handheld/controller/add-on); cars `carDraw` (profile by body style, paint from hash, showroom); cards `cardDraw` (frame, name, HP/type line, art window in the real scan's colours).
+- `imgPrep()` now loads data/art/* for markets in Drawn too (colours), and for Real only when CK_IMG.base is set. Card art files change shape: pokemon {set:{num:[tcgdex id, frame, a0,a1,a2]}}, mtg {set:{cn:[flag, frame, a0,a1,a2]}} via tools/cards/palettes.py (running; the code accepts both shapes).
+- Admin: per-market image pages show the new drawing in the Drawn column (`.admdrw`); report column renamed "Drawn".
+- settings/images is "drawn" for every market, so everyone now sees the drawings.
