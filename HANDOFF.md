@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796835062-5346
+  - Latest version: 1796835385-7541
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1245,3 +1245,5 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - The board-tap sheet's "market" colour is `--like`, so it is now gold (orange in light), still distinct from both sides.
 - Listing page: the coloured action is last (right): Message, then Offer to sell; Bid for it, then Request to buy; and the same order in the inline buttons.
 - Markets a member recoloured in Settings keep their own pair (`ck-mktcolors`).
+
+- 1796835385-7541: review colours swapped at JD's ask: `--like` (positives) cyan #67E8F9 / #4CB2CE, `--dislike` (negatives) gold #F5B82E / #EE8D43. The board-tap "market" word follows `--like`, so it is cyan now. JD: the green / red market colours stay.
