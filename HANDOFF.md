@@ -1193,3 +1193,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Sheet options: white/black edges and text (live 1796789998-42fa)
 - Listing / Market options: edge and description text white in dark mode, black in light mode (set as #fff, flipped by the light-mode invert). Only the titles keep colour: Listing = side colour (`--tn`), Market = reviews green (`--mk3`). Light mode background stays white.
+
+## Dec 8 — Sheet: lighter type (live 1796790114-8b7a)
+- Listing-or-market sheet: question regular weight with the two coloured words semibold (600); option titles 600, descriptions 400; edges 1px (1.5px on hover).
