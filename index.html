@@ -8280,7 +8280,7 @@ function deepen(o){const M=o.M;const R=rng('deep'+o.id+'-'+st.cond+'-'+st.ed);co
 /* a nearly empty market to show what a new board looks like (JD, Dec 8): Stray on PS5 has only 2 wants and 1 offer (your own posts still show) */
 const SPARSE={'#g-ps5-1728':[2,1]};
 const L2BAR='<button type="button" class="l2pull" aria-label="Pull the board up"><i></i></button>';
-const L2MIN=4;   /* phones: a board gets its pull-up bar when one side has more than this many posts */
+const L2MIN=Infinity;   /* JD, Dec 8: the pull-up bar is removed from the item board and the market board. Set back to 4 (a board gets the bar when one side has more than this many posts) to bring it back */
 function mergeMine(o){
  const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);const R=mergeMine2({...o,M:M0});
  const sp=SPARSE[o.href||location.hash];if(!sp)return R;const cut=(L,n)=>{let k=0;return L.filter(x=>x.self||k++<n)};return {...R,wants:cut(R.wants,sp[0]),offers:cut(R.offers,sp[1])};

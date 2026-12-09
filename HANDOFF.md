@@ -1155,3 +1155,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Logo arrow tried and reverted (live 1796781515-b549)
 - JD asked to revert the logo-bar arrow entirely (the "pop on tap, arrow turns down" version, Map moved to the icon strip, no-blur sheet). The page is back to the previous state: thin blue pull bar in the board header that follows the finger, Map in the board header. The arrow code is in git history (commit 59e145e) if it is wanted again.
+
+## Dec 8 — Pull bar removed (live 1796782303-2651)
+- JD: remove the line (the blue pull bar) from the item board and the market board. `L2MIN` is now Infinity, so neither board draws the bar or its extra header row (`l2on`); the sheet code is still there, unused. Set `L2MIN` back to 4 to bring it back.
