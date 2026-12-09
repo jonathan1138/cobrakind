@@ -1202,3 +1202,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Sheet: poster and price in the listing colour; muted edges (live 1796790771-6939)
 - Listing option: "wanted by / sold by <name> · <price>" in the side colour (`.gowho`); "This one post:" stays plain. Option edges muted grey (rgba(255,255,255,.26) in dark, black at the same strength in light; .5 on hover).
+
+## Dec 8 — Reviews board titles (live 1796791100-a2e4)
+- Market board in Reviews: titles "Most Positive Reviews" / "Most Negative Reviews" (were Most Positives / Most Negatives), in renderBand0 and ratedBand. Phones: the title shrinks with the width (clamp 11.5–15px) and stays on one line.
