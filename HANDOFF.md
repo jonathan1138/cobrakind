@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796853446-b759
+  - Latest version: 1796854404-46a7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1257,3 +1257,7 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 ## Member star ratings yellow (1796853446-b759)
 
 - JD: star ratings on users are yellow. `--star` is #FACC15 in dark; light is pre-flip #AF870F (shows dark yellow #A07800; the flip cannot make a bright yellow). One rule near the end of the main stylesheet colours `.stars`, `.rbys`, `.sts`, `.l2st`, `.rmst`, `.cmst` (new span around the star in the celebration sheet's member list) and the chosen stars in the deal rating (`.rstars button.on`); `:is(...,#zzstar)` lifts it above the older board star rules. Empty stars keep their dim colour.
+
+## Prices in plain text colour (1796854404-46a7)
+
+- JD: prices on the market boards, the L2 listing cards and the listing post are plain text colour (white in dark, black in light; `#fff` flips to black). One rule right after the star rule covers `#band` board ticks, `.hsd b` (market lists), `.lvl .px` (book levels and L2 cards), the home sample market (`.hmbook .hmc b`), and the post's `.ppprice b`, `.ppwant b`, `.ppwtag b`. Open (no price) prices, review counts in rated boards and the deal-change arrows keep their colours; side labels, buttons and bars stay green and red. Member stars stay yellow everywhere (JD).
