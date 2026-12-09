@@ -1123,3 +1123,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - `goTo`: flyTo duration .9 → .78 (about 15% faster); zoom on arrival max(current, 9.6) on screens under 600px wide (was 10.5 everywhere).
 - Markets hero icon: grid `minmax(0,max-content) auto`, justify start, gap clamp(28px,4.5vw,88px), text column max 640px, icon clamp(170px,19vw,260px), so it sits just after the words at every width.
 - tools/maps/test_map_sheet.py fails at its last step before and after this change (pre-existing).
+
+## Dec 8 — Hero icon height capped to the word block (live 1796774985-aa5a)
+- JD: at 1280px and wider the hero icon was too tall for the headline and lede. `.hubmark .ckbig` width now clamp(170px,19vw,196px) (was max 260px). The drawn mark now spans about the same height as the words at every width (words ~97–265px, mark ~104–270px at 1280+). 800 and 1000 widths unchanged.
