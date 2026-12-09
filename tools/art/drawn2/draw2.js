@@ -208,18 +208,18 @@
 
   function pop(m) {
     const id = 'f' + (++N), t = dec(m.t), h = hsh(t + m.i), line = m.l || 'Pop!', L = LINE[line] || [SPARE[hsh(line) % SPARE.length], '#F6F3EA'];
-    const box = L[0], acc = L[1], side = mix(box, '#000000', .28), win = mix(box, '#FFFFFF', .8);
+    const box = L[0], acc = L[1], win = mix(box, '#FFFFFF', .86);
     const main = t.replace(/\s*[\(\[].*$/, '') || t, extra = (t.match(/[\(\[]([^\)\]]+)[\)\]]/g) || []).map(x => x.slice(1, -1)).filter(x => !/^(2-pack|sdcc|nycc|eccc)$/i.test(x)).slice(0, 2).join(' · ');
     const v = (m.v || (t.match(/glow|flocked|metallic|chrome|diamond|glitter|chase/i) || [''])[0]).toString();
     const two = m.pk || /2-pack|&/.test(t), ride = /ride/i.test(line);
-    let s = `<rect x="0" y="0" width="100" height="128" rx="3" fill="${side}"/><rect x="6" y="0" width="94" height="128" rx="3" fill="${box}"/>`;
-    // header strip with the line name and the number badge
-    const hb = acc, htx = Math.abs(lum(box) - lum(acc)) > .25 ? box : ink(acc);
-    s += `<rect x="10" y="4" width="86" height="15" rx="2.5" fill="${hb}"/><text x="14" y="14.6" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${Math.min(8.4, 60 / Math.max(6, line.length) * 1.5).toFixed(1)}" fill="${htx}" letter-spacing=".2">${esc(line.toUpperCase().slice(0, 18))}</text>`;
-    if (m.n) s += `<circle cx="88" cy="11.5" r="8.4" fill="${box}" stroke="${hb}" stroke-width="1.2"/><text x="88" y="${14.4}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${m.n.length > 3 ? 6 : 8}" fill="${ink(box)}">${esc(m.n)}</text>`;
+    // white box: the line's colour on the side panel, the header band, the window frame and the name
+    const paper = '#F4F2EC', lc = lum(box) > .7 ? mix(box, '#000000', .35) : box, hdText = lum(acc) > .4 && Math.abs(lum(acc) - lum(lc)) > .25 ? acc : '#F6F3EA';
+    let s = `<rect x="0" y="0" width="100" height="128" rx="3" fill="${lc}"/><rect x="6" y="0" width="94" height="128" rx="3" fill="${paper}"/><rect x="6" y="0" width="94" height="128" rx="3" fill="none" stroke="#000000" stroke-opacity=".12" stroke-width=".6"/>`;
+    s += `<rect x="10" y="4" width="86" height="15" rx="2.5" fill="${lc}"/><text x="14" y="14.6" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${Math.min(8.4, 60 / Math.max(6, line.length) * 1.5).toFixed(1)}" fill="${hdText}" letter-spacing=".2">${esc(line.toUpperCase().slice(0, 18))}</text>`;
+    if (m.n) s += `<circle cx="88" cy="11.5" r="8.4" fill="${paper}" stroke="${lc}" stroke-width="1.4"/><text x="88" y="${14.4}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${m.n.length > 3 ? 6 : 8}" fill="${lc}">${esc(m.n)}</text>`;
     // window with the figure(s)
     s += `<defs><clipPath id="${id}w"><rect x="12" y="23" width="82" height="76" rx="4"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(win, '#FFFFFF', .35)}"/><stop offset="1" stop-color="${mix(win, box, .25)}"/></linearGradient></defs>`;
-    s += `<rect x="12" y="23" width="82" height="76" rx="4" fill="url(#${id}g)" stroke="${mix(box, '#000000', .4)}" stroke-width="1.1"/><g clip-path="url(#${id}w)">`;
+    s += `<rect x="12" y="23" width="82" height="76" rx="4" fill="url(#${id}g)" stroke="${lc}" stroke-width="1.6"/><g clip-path="url(#${id}w)">`;
     if (ride) s += `<path d="M20 91 Q22 78 34 76 L46 68 H66 L76 76 Q88 78 88 91 Z" fill="${OUT[h % OUT.length]}" stroke="#17181B" stroke-width=".8"/><circle cx="34" cy="92" r="5.5" fill="#24252A"/><circle cx="74" cy="92" r="5.5" fill="#24252A"/>` + figure(56, 74, .62, h, { glow: /glow/i.test(v) });
     else if (two) s += figure(36, 93, .8, h, { glow: /glow/i.test(v) }) + figure(70, 93, .8, hsh(t + 'b'), { glow: /glow/i.test(v) });
     else s += figure(53, 94, 1.08, h, { glow: /glow/i.test(v) });
@@ -231,7 +231,7 @@
       const a1 = l1.join(' ') || l2.shift() || '', a2 = l2.join(' ').slice(0, 10);
       s += `<circle cx="23" cy="88" r="10.5" fill="${bg}" stroke="${mix(bg, '#000000', .3)}" stroke-width=".8"/><text x="23" y="${a2 ? 87 : 89.4}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${fit(a1, 4.4).toFixed(2)}" fill="${fg}">${esc(a1)}</text>${a2 ? `<text x="23" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${fit(a2, 4).toFixed(2)}" fill="${fg}">${esc(a2)}</text>` : ''}` }
     // name panel
-    const ti = ink(box), fs = Math.min(9, 80 / Math.max(8, main.length) * 1.7);
+    const ti = lum(box) > .7 ? mix(box, '#000000', .45) : box, fs = Math.min(9, 80 / Math.max(8, main.length) * 1.7);
     s += `<text x="53" y="${extra ? 110 : 113}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="${ti}"${main.length * fs * .55 > 82 ? ' textLength="82" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(main)}</text>`;
     if (extra) s += `<text x="53" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="4.2" fill="${ti}" opacity=".85">${esc(extra.slice(0, 34))}</text>`;
     s += `<text x="53" y="124.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="3.4" fill="${ti}" opacity=".6" letter-spacing=".5">${esc([m.s && m.s !== line ? m.s : '', m.y || ''].filter(Boolean).join(' · ').toUpperCase().slice(0, 40))}</text>`;
