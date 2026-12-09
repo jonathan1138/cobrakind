@@ -1181,3 +1181,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Listing-or-market sheet: both options now have the L2 tile background (#112233, light-blue grey in light mode) with bold text in the side colour (`--tn`: wants orange/gold, offers teal/cyan) and a thin side-colour edge.
 - By year: the maker / count line on each console (`.plt span`) is cut with an ellipsis instead of running into the next console ("The 3DO Company, 400" overlapped "Tiger, 22").
 - Logo: JD has not picked a direction; concepts so far are in brand/cobra9 (gen9–gen16). Latest he reacted to: rearing profile cobra with the market as its chest (gen16) — "Nah, let's come back" to it later.
+
+## Dec 8 — Sheet options white in light mode (live 1796788185-53d6)
+- Light mode only: the Listing / Market options are white (`html[data-theme=light] .gosheet .goopt{background:#000}`, shown as white through the light-mode invert). Dark mode keeps the tile colour.
