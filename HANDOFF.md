@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796829667-0001
+  - Latest version: 1796835062-5346
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1236,3 +1236,12 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Colour data is lazy now: `data/art/v2/<group>.json` (12 MB in 120 files): `g/<platform>` (50,540 games), `pinball` (1,239), `pk/<0-15>` (19,774 cards), `mtg/<0-31>` (110,947 cards), bucket = sum of char codes. `d2get` loads a group on first use; drawings made before it lands use `D2.synth` and are tagged `data-d2`, then redrawn in place by `d2redraw`. The startup files `retro_v2.json` and `pinball_v2.json` were removed.
 - Tools: `tools/art/drawn2/batch2.py` (+ `batch2b.py` for modern TheGamesDB art) rebuild the groups from the work-folder pictures; `reinsert.py` rebuilds the app module from `draw2.js` + `app_extra.js` and swaps it into index.html.
 - Not changed: hardware (no photos; old drawings) and cars (photos not downloaded yet; once `car_photos.py` has run, a cars group can be added the same way).
+
+## Wants green, offers red (1796835062-5346)
+
+- JD: buys (wants) green, sells (offers) red; reviews take the old market colours. `--cobra` (wants, also the brand's first half) is now #4ADE80 dark / rgb(24,165,76) light (shows #16A34A); `--kind` (offers) #FB7185 / rgb(255,125,105) (shows brick red). `--like` is now the old gold (#F5B82E / #EE8D43) and `--dislike` the old cyan (#67E8F9 / #4CB2CE).
+- Same swap in: `mkDefault` and the band fallback (market pairs), the light `--mka/--mkb` and L2 price overrides, the board map dots, the hub demo market gradients, the favicon, and every brand gold / cyan tint (rgba 245,184,46 → 74,222,128; the brand cyan glows → 251,113,133). The admin "check" tag keeps amber; ::selection and the eligibility/segment cyan tints are not market colours and stay.
+- Logo: bars follow `--cobra`/`--kind`; the snake is `--snake` slate #C7D0DC in dark and #CAD6F0 pre-flip in light (shows navy ink #1E2A44). The AggreGator gator stays green (now `--cobra`).
+- The board-tap sheet's "market" colour is `--like`, so it is now gold (orange in light), still distinct from both sides.
+- Listing page: the coloured action is last (right): Message, then Offer to sell; Bid for it, then Request to buy; and the same order in the inline buttons.
+- Markets a member recoloured in Settings keep their own pair (`ck-mktcolors`).
