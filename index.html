@@ -5639,13 +5639,21 @@ html body #app .adm .admlist.pinl .admdrw{width:104px;height:114px}html body #ap
 html[data-theme=light] .hasdrw>img.rimg,html[data-theme=light] .hasdrw>.drwov svg,html[data-theme=light] .adm .admdrw svg{filter:none!important}
 html[data-theme=light] .adm .admdrw{filter:invert(1) hue-rotate(180deg)}
 .hasdrw>img.rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;background:#141311;border-radius:6px}
-html body #app .w.hero.hubhd.hasmark{display:grid!important;grid-template-columns:fit-content(680px) minmax(0,1fr)!important;align-items:center!important;column-gap:40px}
-html body #app .hubmark{display:flex;justify-content:center;align-items:center}
-html body #app .hubmark .ckbig{width:clamp(150px,15vw,230px);height:auto;display:block}
+html body #app .w.hero.hubhd.hasmark{display:grid!important;grid-template-columns:minmax(0,max-content) auto!important;justify-content:start!important;align-items:center!important;column-gap:clamp(28px,4.5vw,88px)}
+html body #app .w.hero.hubhd.hasmark>div:first-child{max-width:640px}
+html body #app .hubmark{display:flex;justify-content:flex-start;align-items:center}
+html body #app .hubmark .ckbig{width:clamp(170px,19vw,260px);height:auto;display:block}
 @media(max-width:760px){html body #app .hubmark{display:none!important}html body #app .w.hero.hubhd.hasmark{grid-template-columns:1fr!important}}
 .admtools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0 6px}
 .admtool{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--hair);border-radius:12px;color:var(--bone);text-decoration:none}
 .admtool:hover{border-color:rgba(255,255,255,.4)}.admtool b{font:700 17px 'Space Grotesk',sans-serif}.admtool span{font-size:13px;color:var(--smoke)}
+html body .leaflet-container .leaflet-popup.mpop .leaflet-popup-content-wrapper{box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 2px var(--mpb)}
+html body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#000)}html body .leaflet-popup.mpop.b{--mpb:color-mix(in srgb,var(--kind) 62%,#000)}
+html[data-theme=light] body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#fff)}html[data-theme=light] body .leaflet-popup.mpop.b{--mpb:color-mix(in srgb,var(--kind) 62%,#fff)}
+html body .leaflet-popup.mpop .leaflet-popup-tip{box-shadow:0 0 0 2px var(--mpb)}
+.mappop.mpd{position:relative}.mappop.mpd .mpdh{padding-right:30px}
+.mappop .mpx{position:absolute;top:-4px;right:-6px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mist);display:grid;place-items:center;cursor:pointer;padding:0}
+.mappop .mpx:hover{background:rgba(255,255,255,.1);color:var(--bone)}
 html body #app .adm .admhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
 html body #app .adm .admhub a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--hair);border-radius:12px;color:var(--bone);text-decoration:none}
 html body #app .adm .admhub a:hover{border-color:rgba(255,255,255,.35)}
@@ -9669,7 +9677,9 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  const home=zp||homeCity(D),hc=home.c,R0=+st.prof.radius||25,GD=!live||inBox(D,hc[0],hc[1])?D:null;
  const P=[...o.wants.map(x=>({...x,s:'a'})),...o.offers.map(x=>({...x,s:'b'}))].filter(x=>!x.remote).map(x=>{const ll=mapPlace(hc,x.d,o.seed+'|'+x.s+'|'+(x.k||x.who+x.p),GD);return {...x,ll,near:GD?nearCity(GD,ll):''}});
  const remote=[...o.wants,...o.offers].filter(x=>x.remote).length;
- map=await drawBase(L,$('#mpbox'),D,{live});$('#mpbox')._ckmap=map;if(live){const nt=box.querySelector('.mapnote');if(nt)nt.textContent='Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.'}
+ map=await drawBase(L,$('#mpbox'),D,{live});$('#mpbox')._ckmap=map;
+  /* the open item card: an × closes it and clears its row */
+  map.on('popupopen',e=>{const b=e.popup.getElement()&&e.popup.getElement().querySelector('[data-mpx]');if(b)b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();map.closePopup();$('#mplist').querySelectorAll('.maprow.on').forEach(r=>r.classList.remove('on'))}});if(live){const nt=box.querySelector('.mapnote');if(nt)nt.textContent='Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.'}
  L.circle([hc[1],hc[0]],{radius:R0*1609,color:'#ffffff',opacity:.35,weight:1,dashArray:'5 6',fill:false,interactive:false}).addTo(map);
  map.createPane('you').style.zIndex=640;
  /* drawn as SVG, not on a full-size canvas: a canvas in its own pane sits over the whole map and swallowed every tap on the post dots */
@@ -9684,7 +9694,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
    return {t:g(':scope>b').replace(/^You\s+/,'')||x.t,cond:g('.smk')||g('small').split(',')[0],who:g('.rbyn'),st:g('.rbys'),r4:g('.r4')}}
   if(c.classList.contains('jobc'))return {t:q('.jobch b').replace(/^You\s+/,''),who:q('.jobcb>small').replace(/·.*$/,'').trim(),r4:(q('.jobcb>small').match(/[^·]+$/)||[''])[0].trim(),tags:[...c.querySelectorAll('.jobtags span')].map(e=>e.textContent.trim()).filter(Boolean),note:q('.jobnote')};
   return {t:q('.l2t').replace(/^You\s+/,''),cond:q('.l2c').replace(/[·\s]+$/,''),who:q('.l2by b'),st:q('.l2st'),r4:q('.l2r4')}};
- const pop=(x,i)=>{const d=det(x),A=x.s==='a';return `<div class="mappop mpd ${x.s}${o.itemFirst?' itf':''}"><div class="mpdh"><b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mpdtag ${x.s}">${esc(A?(o.labA||'Want'):(o.labB||'Offer'))}</span></div>
+ const pop=(x,i)=>{const d=det(x),A=x.s==='a';return `<div class="mappop mpd ${x.s}${o.itemFirst?' itf':''}"><button type="button" class="mpx" data-mpx aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="mpdh"><b class="${x.s}">${esc(x.pt||money(x.p))}</b><span class="mpdtag ${x.s}">${esc(A?(o.labA||'Want'):(o.labB||'Offer'))}</span></div>
   ${d.t?`<p class="mpdt">${esc(d.t)}</p>`:''}
   <p class="mpdm">${d.cond?esc(d.cond)+' · ':''}about ${x.d||1} mi${x.near?', near '+esc(x.near):''}</p>
   <p class="mpdw"><b>${esc(d.who||x.who)}</b>${d.st?` <span>${esc(d.st)}</span>`:''}</p>
@@ -9699,7 +9709,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
   else{el.scrollIntoView({block:'center'});el.click()}};
  const draw=()=>{lay.clearLayers();marks=[];const V=vis();
   V.forEach((x,i)=>{const col=isLight()?(x.s==='a'?'#EE8D43':'#4CB2CE'):(x.s==='a'?'#F5B82E':'#67E8F9');L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
-   const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(()=>pop(x,i),{closeButton:false,offset:[0,-4],minWidth:Math.min(230,map.getSize().x-110),maxWidth:Math.min(280,map.getSize().x-100),autoPanPaddingTopLeft:[52,12],autoPanPaddingBottomRight:[12,12]}).addTo(lay);mk.on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);mk.closePopup();goTo(i)});marks.push(mk)});
+   const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(()=>pop(x,i),{closeButton:false,className:'mpop '+x.s,offset:[0,-4],minWidth:Math.min(230,map.getSize().x-110),maxWidth:Math.min(280,map.getSize().x-100),autoPanPaddingTopLeft:[52,12],autoPanPaddingBottomRight:[12,12]}).addTo(lay);mk.on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);mk.closePopup();goTo(i)});marks.push(mk)});
   $('#mplist').innerHTML=`<div class="mlgrab" aria-hidden="true"><i></i></div><div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
    <div class="mapmi" role="group" aria-label="Distance">${MAPRAD.map(k=>`<button type="button" class="${f.mi===k?'on':''}" data-mm="${k}" aria-pressed="${f.mi===k}">${k?k+' mi':'Any'}</button>`).join('')}</div></div>
    <div class="maprows">${V.length?V.map((x,i)=>`<div class="maprow ${x.s}" data-mr="${i}" role="button" tabindex="0" aria-label="${esc(x.who)}, ${esc(x.pt||money(x.p))}, about ${x.d||1} miles. Show on the map">${card(x)}${x.sel?`<button type="button" class="mrview" data-mv="${i}" aria-label="${vLab(x)} the post from ${esc(x.who)}">${vLab(x)} <span aria-hidden="true">›</span></button>`:''}</div>`).join(''):'<p class="small" style="padding:10px 14px">Nothing within that distance.</p>'}${remote?`<p class="small" style="padding:8px 14px">${remote} remote post${remote===1?'':'s'} not on the map.</p>`:''}<p class="small maprnote">Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.</p></div>`;
@@ -9710,9 +9720,9 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  /* a row or a dot: zoom in on it, mark its row, open its details */
  const goTo=(i,now)=>{const V=vis(),x=V[i];if(!x||!marks[i])return;hl(i);map.closePopup();if(lcard&&lcard.dataset.state==='max')cardTo('min');
   /* the dot lands low and a touch right of centre, so its card opens above it clear of the zoom buttons */
-  const z=Math.max(map.getZoom(),10.5),sz=map.getSize(),c=map.unproject(map.project(L.latLng(x.ll),z).subtract(L.point(Math.min(24,sz.x*.06),sz.y*.24)),z);
+  const sz=map.getSize(),z=Math.max(map.getZoom(),sz.x<600?9.6:10.5),c=map.unproject(map.project(L.latLng(x.ll),z).subtract(L.point(Math.min(24,sz.x*.06),sz.y*.24)),z);
   if(now){map.setView(c,z,{animate:false});marks[i].openPopup();return}
-  map.flyTo(c,z,{duration:.9});map.once('moveend',()=>{if(marks[i])marks[i].openPopup()})};
+  map.flyTo(c,z,{duration:.78});map.once('moveend',()=>{if(marks[i])marks[i].openPopup()})};
  const hl=i=>{$('#mplist').querySelectorAll('.maprow').forEach((b,j)=>b.classList.toggle('on',j===i));const b=$('#mplist').querySelector(`[data-mr="${i}"]`);if(b)b.scrollIntoView({block:'nearest'})};
  draw();
  map.on('popupclose',()=>{popK=null});

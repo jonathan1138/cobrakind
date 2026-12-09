@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796773680-a1f2
+  - Latest version: 1796774506-0061
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1117,3 +1117,9 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 ## Dec 8 — Logo hidden body redone; hero icon centred (live 1796773680-a1f2)
 - JD: the hidden green should follow the line from tail to body, not run down the middle. gen8 `X_peek_thru` now draws a gentle curve (quadratic 12,47 → 27,41.5 → 44,30, width 2.6→3.4) under the rows, unclipped: it shows only in the small gaps between rows and where it meets the third blue row. Header mark, favicon, brand/logo and brand/finalists/x2-peeking-snake re-exported; logo zip resent.
 - Markets hero icon: grid `fit-content(680px) minmax(0,1fr)`, `.hubmark` centred in the open space on the right (not right-aligned).
+
+## Dec 8 — Map item card border and ×; faster, gentler zoom; hero icon follows the words (live 1796774506-0061)
+- Map item card (Leaflet popup from `pop(x,i)`): popup className `mpop a|b`; 2px inner border `--mpb` = the side colour darkened (color-mix with #000; with #fff in light mode, which shows darker after the flip), tip ringed too. An × (`.mpx`, `[data-mpx]`) top right closes it and clears the row highlight (bound on `popupopen`).
+- `goTo`: flyTo duration .9 → .78 (about 15% faster); zoom on arrival max(current, 9.6) on screens under 600px wide (was 10.5 everywhere).
+- Markets hero icon: grid `minmax(0,max-content) auto`, justify start, gap clamp(28px,4.5vw,88px), text column max 640px, icon clamp(170px,19vw,260px), so it sits just after the words at every width.
+- tools/maps/test_map_sheet.py fails at its last step before and after this change (pre-existing).
