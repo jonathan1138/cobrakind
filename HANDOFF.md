@@ -1176,3 +1176,8 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Sheet wording and equal options (live 1796784752-cc4b)
 - Question now (JD's words): "Open just this listing you clicked, or do you want to see the whole market for <item>?" Both options (Listing, Market) are filled in the side colour (`.goopt.pri` on both).
+
+## Dec 8 — Sheet options on the tile colour; By year labels (live 1796787608-8568)
+- Listing-or-market sheet: both options now have the L2 tile background (#112233, light-blue grey in light mode) with bold text in the side colour (`--tn`: wants orange/gold, offers teal/cyan) and a thin side-colour edge.
+- By year: the maker / count line on each console (`.plt span`) is cut with an ellipsis instead of running into the next console ("The 3DO Company, 400" overlapped "Tiger, 22").
+- Logo: JD has not picked a direction; concepts so far are in brand/cobra9 (gen9–gen16). Latest he reacted to: rearing profile cobra with the market as its chest (gen16) — "Nah, let's come back" to it later.
