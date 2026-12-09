@@ -5684,14 +5684,15 @@ html body .gosheet .gohd span{display:block;margin-top:4px;font:600 13px Inter,s
 html body .gosheet .gohd .x{flex:none;margin:-4px -4px 0 0}
 html body .gosheet .golead{margin:16px 20px 12px;font:400 16px/1.4 Inter,sans-serif;color:var(--bone)}
 html body .gosheet .goopts{display:grid;gap:10px;margin:0 20px 14px}
-html body .gosheet .goopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:12px 16px;border-radius:12px;text-align:left;cursor:pointer;background:#112233;border:0;box-shadow:inset 0 0 0 1px #fff;font:inherit}
+html body .gosheet .goopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:12px 16px;border-radius:12px;text-align:left;cursor:pointer;background:#112233;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);font:inherit}
 html body .gosheet .goopt b{font:600 16px Inter,sans-serif;color:var(--tn)}
 html body .gosheet .goopt span{font:400 13px/1.35 Inter,sans-serif;color:#fff;opacity:1}
-html body .gosheet .goopt:hover{box-shadow:inset 0 0 0 1.5px #fff;background:color-mix(in srgb,var(--tn) 10%,#112233)}
+html body .gosheet .goopt:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);background:color-mix(in srgb,var(--tn) 10%,#112233)}
 /* the listing is the side's colour; the market has its own colour (the reviews green, --like), in the question and on its button. JD: never violet */
 html body .gosheet{--mk3:var(--like,#4ADE80)}
 html body .gosheet .golead b{font-weight:600}html body .gosheet .golead .gol{color:var(--tn)}html body .gosheet .golead .gom{color:var(--mk3)}
 html body .gosheet .goopt.gomk{--tn:var(--mk3)}
+html body .gosheet .goopt .gowho{font-style:normal;color:var(--tn)}
 /* buttons: white edge and white text in dark mode, which the light-mode invert turns into black edge and black text; only the titles keep their colour (Listing = side colour, Market = green) */
 /* light mode: white buttons (the page is drawn inverted in light mode, so black here shows as white) */
 html[data-theme=light] body .gosheet .goopt{background:#000}html[data-theme=light] body .gosheet .goopt:hover{background:color-mix(in srgb,var(--tn) 8%,#000)}
@@ -6116,7 +6117,7 @@ function openBoardGo(pk){const P=POSTREG[pk];if(!P)return;const box=$('#intm');c
  box.innerHTML=`<div class="sheet post dtsheet gosheet t-${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="go-h" aria-describedby="go-d">
   <div class="gohd"><div><h2 id="go-h">${esc(item)}</h2><span>${esc(what)}${price?' · '+esc(price):''}${P.plat?' · '+esc(P.plat):''}</span></div><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <p class="golead" id="go-d">Open just this <b class="gol">listing</b> you clicked, or do you want to see the whole <b class="gom">market</b> for ${esc(item)}?</p>
-  <div class="goopts"><button type="button" class="goopt pri" data-go="listing"><b>Listing</b><span>This one post: ${esc(who)}${price?' · '+esc(price):''}</span></button><button type="button" class="goopt pri gomk" data-go="market"><b>Market</b><span>Every want and offer for ${esc(item)}</span></button></div>
+  <div class="goopts"><button type="button" class="goopt pri" data-go="listing"><b>Listing</b><span>This one post: <i class="gowho">${esc(who)}${price?' · '+esc(price):''}</i></span></button><button type="button" class="goopt pri gomk" data-go="market"><b>Market</b><span>Every want and offer for ${esc(item)}</span></button></div>
   <div class="goal" role="group" aria-label="Remember my choice"><label><input type="checkbox" data-al="listing"> Always open the listing</label><label><input type="checkbox" data-al="market"> Always open the market</label></div>
   <p class="gonote small">Change this anytime in Settings.</p></div>`;
  const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};

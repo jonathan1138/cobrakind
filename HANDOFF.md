@@ -1199,3 +1199,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Sheet: only "market" in green (live 1796790238-6e57)
 - The question now reads "…see the whole market for <item>?" with only "market" green; "whole" is plain.
+
+## Dec 8 — Sheet: poster and price in the listing colour; muted edges (live 1796790771-6939)
+- Listing option: "wanted by / sold by <name> · <price>" in the side colour (`.gowho`); "This one post:" stays plain. Option edges muted grey (rgba(255,255,255,.26) in dark, black at the same strength in light; .5 on hover).
