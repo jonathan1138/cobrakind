@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796795461-2b80
+  - Latest version: 1796826960-d50d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1216,3 +1216,12 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - `data/art/cars.json` = `{slug: [author, licence, commons file page]}` (published). `data/art/cars-manifest.csv` holds the image URLs and upload paths.
 - Downloading from the workspace is throttled hard by upload.wikimedia.org (about 1.5 images/min), so `tools/art/car_photos.py` is the downloader to run elsewhere: `pip install pillow && python3 tools/art/car_photos.py` writes `out/cars/<slug>.webp` (640px, q80, resumable). Upload the `cars/` folder to `<CK_IMG.base>/cars/`.
 - App: `carObj` uses the real photo in Real mode when a base is set; `carCredit` adds "Photo: author, licence, via Wikimedia Commons" under the car lede. Images admin shows the cars row with the Wikimedia source switch.
+
+## Drawn v2 live for retro games and pinball (1796826960-d50d)
+
+- `gbox` now hands every retro game to `gbox2`, and `pinDraw` is replaced: both draw through `D2` (the item's own box form or the era's backglass, real title, publisher and year, a genre or theme symbol, and an art panel of faceted shapes in the real picture's colours, placed where they sit). The old retro and pinball drawings are gone; modern games still use the old `gbox`.
+- Data: `data/art/retro_v2.json` ({platform:{index:str}}, 41,567 games, 3.8 MB, 1.9 MB gzipped) and `data/art/pinball_v2.json` ({ipdb:str}, 1,239). One string per item: cols, rows, palette size, 12-bit palette, grid indices, title, left band, frame. Made by `tools/art/drawn2/batch.py` from the work-folder picture zips (colours only; pictures never committed). Loaded by `imgPrep` through `IMGARTF2` whenever the market is not on Generic.
+- Items with no real picture get `D2.synth`: a made-up colour layout from their own colours, so every item has the new form.
+- Box forms so far: NES, SNES, Genesis, N64, Game Boy, GBC, GBA, PlayStation, Atari 2600; other retro platforms get a plain box.
+- No violet (JD's rule): the violet entries in DPAL, MAKERC (Magnavox, Emerson, 3DO), the Funko Television colour, Psychic type, Magic special rarity, pinball and Funko palettes, the browse-tile accents and one gradient were all moved to blue, teal or red. `D2` also moves any violet input to blue.
+- Funko drawn v2 exists only as samples (`DRAWN2.pop` in `tools/art/drawn2/draw2.js`, sheet from `funko_items.json`); not wired in.

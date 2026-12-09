@@ -5793,9 +5793,9 @@ const cache={};
 const BRC={};
 const load=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}));
 const DISC=new Set(['tgcd','cdi','segacd','3do','neogeocd','pcfx','saturn','psx','jaguarcd','dreamcast','ps2','gc','xbox','psp','x360','ps3','wii','wiiu','ps4','xone','ps5','xsx']);
-const MAKERC={Magnavox:'#A99BE0',Fairchild:'#D29B6C',RCA:'#86A9CF',Atari:'#E07F5A',Bally:'#C9A64C',Interton:'#8FBF93',Mattel:'#CF9E70',VTech:'#7CC3BE',
-Emerson:'#BB98C9',Coleco:'#6FA6E3',GCE:'#B3B3B3',Entex:'#C4B66E',Casio:'#6DBBAA',Philips:'#5E9DE6',Sega:'#4E8FF0',Nintendo:'#E8695F',Epoch:'#D98E6E',
-NEC:'#F09048',SNK:'#5DBB92',Watara:'#AAB76A','The 3DO Company':'#B888D2',Tiger:'#E2AC4A',Bandai:'#6E9EDD',Sony:'#98A8BC',Microsoft:'#6CC24A',Nokia:'#5B8FD6'};
+const MAKERC={Magnavox:'#9BB4E0',Fairchild:'#D29B6C',RCA:'#86A9CF',Atari:'#E07F5A',Bally:'#C9A64C',Interton:'#8FBF93',Mattel:'#CF9E70',VTech:'#7CC3BE',
+Emerson:'#C9A098',Coleco:'#6FA6E3',GCE:'#B3B3B3',Entex:'#C4B66E',Casio:'#6DBBAA',Philips:'#5E9DE6',Sega:'#4E8FF0',Nintendo:'#E8695F',Epoch:'#D98E6E',
+NEC:'#F09048',SNK:'#5DBB92',Watara:'#AAB76A','The 3DO Company':'#88A8D2',Tiger:'#E2AC4A',Bandai:'#6E9EDD',Sony:'#98A8BC',Microsoft:'#6CC24A',Nokia:'#5B8FD6'};
 const st={lmode:'market',sel:{},tabsOn:new Set(),sort:{wants:'top',offers:'low',best:'like',worst:'dislike',cwants:'new',coffers:'new',jwants:'new',joffers:'pay'},interests:new Set(),ed:0,pf:{q:'',era:'all',mk:'all',pl:'all',sort:'prod'},agreed:new Set(),mode:'market',cond:1,shown:72,q:'',f:{q:'',reg:'all',gen:'all',sort:'az'},tab:'games'};
 let P=[],PK={};
 
@@ -5804,7 +5804,7 @@ function rng(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
 const REG={NA:'North America',PAL:'Europe',JP:'Japan',ASIA:'Asia',OTHER:'Other'};
 
-const TINT=['#ffffff 0%','#000 22%','#F5B82E 32%','#67E8F9 30%','#6FB4F2 30%','#B888D2 30%','#ffffff 25%','#F2845C 28%'];
+const TINT=['#ffffff 0%','#000 22%','#F5B82E 32%','#67E8F9 30%','#6FB4F2 30%','#88A8D2 30%','#ffffff 25%','#F2845C 28%'];
 const CODE={odyssey:'ODY',channel_f:'CHF',studio2:'ST2',atari2600:'A2600',astrocade:'ASTRO',odyssey2:'ODY2',vc4000:'VC4K',intellivision:'INTV',creativision:'CRV',arcadia2001:'ARC',atari5200:'A5200',colecovision:'CV',vectrex:'VEC',adventurevision:'ADV',pv1000:'PV1K',videopacplus:'VPP',sg1000:'SG1K',nes:'NES',scv:'SCV',fds:'FDS',sms:'SMS',atari7800:'A7800',tg16:'TG16',supergrafx:'SGX',tgcd:'TGCD',genesis:'GEN',gameboy:'DMG',lynx:'LYNX',neogeo:'NEO',gamegear:'GG',snes:'SNES',cdi:'CDI',segacd:'SCD',supervision:'SV',jaguar:'JAG','3do':'3DO','32x':'32X',neogeocd:'NGCD',pcfx:'PCFX',saturn:'SAT',psx:'PSX',jaguarcd:'JAGCD',virtualboy:'VB',loopy:'LOOPY',n64:'N64',gamecom:'GCOM',gbc:'CGB',ngp:'NGP',ngpc:'NGPC','64dd':'64DD',wonderswan:'WS',dreamcast:'DC',wsc:'WSC',ps2:'PS2',gba:'AGB',gc:'DOL',xbox:'XBX',pokemini:'MIN',ngage:'NGE',nds:'NTR',psp:'PSP',x360:'X360',ps3:'PS3',wii:'RVL','3ds':'CTR',vita:'PCH',wiiu:'WUP',ps4:'CUH',xone:'XB1',switch:'HAC',ps5:'CFI',xsx:'XSX',switch2:'BEE'};
 /* ---------- IMAGE DISPLAY POLICY (Dec 8): per market Generic / Drawn / Real, and per-source take-down.
    Set by an admin on #admin-images; shared with every viewer through the db doc settings/images, cached in localStorage ck-imgp.
@@ -5820,7 +5820,8 @@ const imgMode=mk=>IMGP.mode[mk]||'drawn';
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
 const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json',cars:'data/art/cars.json'};
-async function imgPrep(){await Promise.all(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})))}
+const IMGART2={};const IMGARTF2={retro:'data/art/retro_v2.json',pinball:'data/art/pinball_v2.json'};
+async function imgPrep(){await Promise.all(Object.entries(IMGARTF2).filter(([k])=>imgMode(k)!=='generic'&&!IMGART2[k]).map(([k,f])=>load(f).then(d=>{IMGART2[k]=d}).catch(()=>{})).concat(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{}))))}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
 /* Generic = the market's stand-in (cartridge, cabinet, box, card tile…), which is the original drawing function (objD etc.).
    Drawn = the item's own drawing laid over it (gbox, pinDraw, popDraw, hwDraw, carDraw, cardDraw). Real = the real picture over that,
@@ -5846,7 +5847,7 @@ function mtgObj(c,big,ei){const A=IMGART.magic,a=A&&A[c.s.code]&&A[c.s.code][c.c
 /* ---------- DRAWN PICTURES (Dec 8): each market's best-effort drawing of the item itself. Games use gbox (above).
    Where we hold the real picture's colours (data/art/*.json) the drawing takes them; otherwise colours come from the item.
    Only colours ever come from real art: no shapes, logos or text are copied. ---------- */
-const DPAL=['#E07A5F','#3D405B','#81B29A','#F2CC8F','#6D597A','#B56576','#355070','#E56B6F','#4EA8DE','#F4A261','#2A9D8F','#E9C46A','#9B5DE5','#00BBF9','#F15BB5','#8AC926'];
+const DPAL=['#E07A5F','#3D405B','#81B29A','#F2CC8F','#5A6B7A','#B56576','#355070','#E56B6F','#4EA8DE','#F4A261','#2A9D8F','#E9C46A','#5D8BE5','#00BBF9','#F15B6E','#8AC926'];
 const dpal=(seed,n=3)=>{const h=hash(String(seed));return Array.from({length:n},(_,k)=>DPAL[(h>>>(k*4))%DPAL.length])};
 const dTxt=(t,x,y,fs,fill,anchor='middle',w=700,extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Space Grotesk,sans-serif" font-weight="${w}" font-size="${fs}" fill="${fill}"${extra}>${esc(t)}</text>`;
 const dLines=(t,n,max)=>{let L=gbWrap(String(t),n);if(L.length>max){L=L.slice(0,max);L[max-1]=L[max-1].replace(/.{0,2}$/,'…')}return L};
@@ -5866,23 +5867,13 @@ function pinArt(k,c1,c2,h){switch(k){
  case 'paw':return `<ellipse cx="50" cy="38" rx="11" ry="9" fill="${c2}"/>`+[[36,24],[46,18],[56,18],[66,24]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="5.5" fill="${c2}"/>`).join('');
  case 'sun':return `<circle cx="50" cy="40" r="16" fill="${c2}"/><path d="M0 46 H100 V60 H0Z" fill="${c1}" opacity=".7"/><path d="M0 50 q12 -4 25 0 t25 0 t25 0 t25 0" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6"/>`;
  default:return gbGlyph(k||'stick',c2,50,32,2.2)}}
-function pinDraw(m,pal){
- const h=hash('pd'+m.i),base=pinColor(m).startsWith('#')?pinColor(m):(dpal(m.mf,1)[0]),G=(typeof pinGen==='function'?pinGen(m):[])[0];
- const [q0,q1,q2]=dpal(m.t+m.mf),fr=pal&&pal[1]||gbMix(q0,'#14161C',.45),a0=pal&&pal[2]||gbMix(q1,'#14161C',.35),a1=pal&&pal[3]||q2,a2=pal&&pal[4]||gbMix(q0,'#ffffff',.25);
- const cid=dId('pg'),L=dLines(m.t,13,2),fs=Math.min(13,Math.max(7,96/Math.max(...L.map(x=>x.length))*1.45)),ink=gbInk(a0);
- const era=m.era||'',disp=/Mechanical|Woodrail/.test(era)?'':/Electro/.test(era)?[0,1,2,3].map(i=>`<rect x="${14+i*19}" y="69" width="15" height="7" rx="1.5" fill="#F3EEDD"/><text x="${21.5+i*19}" y="74.6" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="5.2" fill="#222">${(h>>>i*3)%10}0</text>`).join('')
-  :/Early solid/.test(era)?[0,1].map(i=>`<rect x="${12+i*40}" y="69" width="36" height="7" rx="1" fill="#0A0A0A"/><text x="${30+i*40}" y="74.8" text-anchor="middle" font-family="monospace" font-size="5.6" fill="#FF5A3C" letter-spacing="1">${String(1e5+(h>>>i*5)%899999).slice(0,6)}</text>`).join('')
-  :/Dot matrix/.test(era)?`<rect x="26" y="68" width="48" height="10" rx="1" fill="#120800"/><text x="50" y="75.4" text-anchor="middle" font-family="monospace" font-size="5" fill="#FF8A1E" letter-spacing=".6">${esc(m.t.toUpperCase().slice(0,14))}</text>`
-  :`<rect x="22" y="67" width="56" height="12" rx="1.5" fill="#06121E"/><rect x="24" y="69" width="52" height="8" fill="${a1}" opacity=".55"/>`;
- return `<svg viewBox="0 0 100 84" role="img" aria-label="${esc(m.t)} backglass (drawn)"><rect width="100" height="84" rx="3" fill="${fr}"/><defs><clipPath id="${cid}"><rect x="5" y="5" width="90" height="58" rx="1.5"/></clipPath><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a0}"/><stop offset="1" stop-color="${gbMix(a0,a1,.55)}"/></linearGradient></defs>
-  <rect x="5" y="5" width="90" height="58" fill="url(#${cid}g)"/><g clip-path="url(#${cid})">${pinArt(PGLY[G]||((h%3)?'space':'sun'),a1,a2,h)}</g>
-  ${L.map((x,k)=>`<text x="50" y="${(23+k*fs*1.05-(L.length-1)*fs*.4).toFixed(1)}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="${a2}" stroke="${gbInk(a2)==='#14161C'?'#14161C':'#F6F3EA'}" stroke-width=".7" paint-order="stroke" letter-spacing="-.2">${esc(x.toUpperCase())}</text>`).join('')}
-  <text x="8" y="60" font-family="Inter,sans-serif" font-size="3.6" font-weight="700" fill="${ink}" opacity=".85">${esc(m.mf.toUpperCase().slice(0,26))}${m.y?' · '+m.y:''}</text>${disp}
-  ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${7+i*9.6}" cy="81" r=".9" fill="#E8C35A" opacity=".7"/>`).join('')}</svg>`}
+function pinDraw(m,pal){const str=(IMGART2.pinball||{})[m.i];let lay=null;try{lay=str?D2.dec(str):null}catch(e){}
+ if(!lay){const [q0,q1,q2]=dpal(m.t+m.mf);lay=D2.synth('pd'+m.i,[pal&&pal[1]||gbMix(q0,'#14161C',.45),pal&&pal[2]||gbMix(q1,'#14161C',.35),pal&&pal[3]||q2,pal&&pal[4]||gbMix(q0,'#ffffff',.25)],false)}
+ return D2.pin({t:m.t,mf:m.mf,y:m.y,era:m.era,th:m.th},lay)}
 
 /* Funko: a Pop! box with a drawn figure: big head, colours from the line, features from words in the title */
 const FKLINE={'Star Wars':['#1B1B1B','#F2C94C'],'Marvel':['#C8102E','#F6F3EA'],'DC':['#1E4FA8','#F6F3EA'],'DC Comics':['#1E4FA8','#F6F3EA'],'Disney':['#2563A8','#F6F3EA'],'Harry Potter':['#6B1E2B','#D8B45A'],
- 'Animation':['#F08A24','#1B1B1B'],'Games':['#2E8B57','#F6F3EA'],'Television':['#5B3F8C','#F6F3EA'],'Movies':['#B3122E','#F6F3EA'],'Rocks':['#2B2B2B','#E0457B'],'Music':['#2B2B2B','#E0457B'],
+ 'Animation':['#F08A24','#1B1B1B'],'Games':['#2E8B57','#F6F3EA'],'Television':['#1F6F8B','#F6F3EA'],'Movies':['#B3122E','#F6F3EA'],'Rocks':['#2B2B2B','#E0457B'],'Music':['#2B2B2B','#E0457B'],
  'WWE':['#151515','#D62828'],'Sports':['#0B5394','#F6F3EA'],'Anime':['#E8522F','#F6F3EA'],'Ad Icons':['#D9372B','#F7D046'],'Freddy Funko':['#F28C28','#1B1B1B'],'Pokémon':['#F2C94C','#2A75BB'],'Heroes':['#1E4FA8','#F6F3EA']};
 const SKIN=['#F5D2B8','#E8B894','#C98E6B','#9C6644','#6B4430','#F1C27D'],HAIRC=['#2B1B12','#5A3A22','#C9A26B','#E8D27A','#9A9A9A','#B8392F','#1B1B1B'];
 function popDraw(m,line,num){
@@ -5915,7 +5906,7 @@ function hwDraw(p,j){const hw=p.hw[j],c=MAKERC[p.maker]||'#8A8F99',[q0,q1]=dpal(
   <circle cx="50" cy="62" r="30" fill="${gbMix(q0,'#ffffff',.7)}"/>${dev}<rect y="88" width="100" height="12" fill="${gbMix(c,'#14161C',.35)}"/>${dTxt((p.maker+' · '+(HWK[k]||'')+(hw.y?' · '+hw.y:'')).toUpperCase(),50,96,4.4,'#F6F3EA','middle',600)}</svg>`}
 
 /* cars: the model drawn in profile by body style, in a paint colour, on a showroom backdrop */
-const CARPAINT=['#C8102E','#1E4FA8','#111111','#F2F2F2','#8A8F99','#2E8B57','#F2C94C','#F08A24','#5B3F8C','#7A1E2B','#4EA8DE','#C0C4C8'];
+const CARPAINT=['#C8102E','#1E4FA8','#111111','#F2F2F2','#8A8F99','#2E8B57','#F2C94C','#F08A24','#1F6F8B','#7A1E2B','#4EA8DE','#C0C4C8'];
 function carDraw(e){const h=hash('car'+e.s),paint=CARPAINT[h%CARPAINT.length],bs=(e.bs&&e.bs[0])||'Sedan',dk=gbMix(paint,'#000',.35),gl='#BFD8E8';
  const S={Sedan:'M10 54 L18 46 L34 44 L44 34 H66 L76 44 L90 46 L92 54 Z',Coupe:'M10 54 L18 46 L38 44 L48 35 H64 L78 46 L91 48 L92 54 Z',Convertible:'M10 54 L18 46 L40 44 L46 40 H52 L56 44 L80 45 L91 48 L92 54 Z',
   SUV:'M10 54 V44 L18 40 L30 38 L38 28 H76 L84 38 L92 41 V54 Z',Pickup:'M8 54 V42 L16 40 L28 38 L36 28 H54 L56 38 H92 V54 Z','Van/Minivan':'M10 54 V36 L22 26 H86 L92 34 V54 Z',Hatchback:'M12 54 L18 46 L34 43 L44 33 H70 L84 44 L90 47 V54 Z',Wagon:'M10 54 L18 46 L34 43 L42 33 H84 L90 44 V54 Z'};
@@ -5967,7 +5958,7 @@ const PM=m=>P.filter(p=>gmOf(p)===m);
 const FAME={'snes|Chrono Trigger':150,'saturn|Panzer Dragoon Saga':330,'nes|Super Mario Bros. 3':24,"n64|Conker's Bad Fur Day":90,'psx|Castlevania - Symphony of the Night':45,'dreamcast|Shenmue':22,'snes|EarthBound':190,'genesis|Sonic the Hedgehog':12,'nes|Little Samson':900,'atari2600|Pitfall!':8};
 const PEOPLE=['Mike R.','Dana K.','Luis G.','Priya S.','Tom W.','Jess M.','Andre B.','Kim L.','Sam T.','Rosa V.','Ben H.','Noah P.','Gwen A.','Raj D.'];
 const SHOPS=[['Retro Corner','RC'],['Cream City Games','CC'],['Pixel Pawn','PP']];
-const AVC=['#8C7A5B','#5B7A8C','#7A5B8C','#5B8C6E','#8C5B5B','#6E6A8C','#8C845B','#5B848C'];
+const AVC=['#8C7A5B','#5B7A8C','#8C5B5B','#5B8C6E','#8C5B5B','#6E6A8C','#8C845B','#5B848C'];
 function person(R,tags,shopTag,shops=SHOPS){
  const st=1+Math.floor(R()*4);
  if(shopTag&&R()<.22){const s=shops[Math.floor(R()*shops.length)];return {n:s[0],ini:s[1],shop:1,ac:'#77726A',w:shopTag,st}}
@@ -6029,7 +6020,7 @@ const DEFS=`<defs><linearGradient id="chipb" x1="0" y1="0" x2="0" y2="1"><stop o
 <linearGradient id="scrB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52CDBA"/><stop offset="1" stop-color="#1D6E63"/></linearGradient>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".18"/></pattern>
 <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F5B82E" stop-opacity=".35"/><stop offset="1" stop-color="#F5B82E" stop-opacity="0"/></radialGradient>
-<radialGradient id="discg" cx=".5" cy=".5" r=".5"><stop offset=".14" stop-color="#000"/><stop offset=".16" stop-color="#8F8A80"/><stop offset=".3" stop-color="#C9C3B6"/><stop offset=".55" stop-color="#7FA9C9"/><stop offset=".75" stop-color="#C7A7D6"/><stop offset=".97" stop-color="#B9B3A6"/><stop offset="1" stop-color="#5A554C"/></radialGradient></defs>`;
+<radialGradient id="discg" cx=".5" cy=".5" r=".5"><stop offset=".14" stop-color="#000"/><stop offset=".16" stop-color="#8F8A80"/><stop offset=".3" stop-color="#C9C3B6"/><stop offset=".55" stop-color="#7FA9C9"/><stop offset=".75" stop-color="#A7C0D6"/><stop offset=".97" stop-color="#B9B3A6"/><stop offset="1" stop-color="#5A554C"/></radialGradient></defs>`;
 function tvScene(){
  const bars=(x,dir,fill)=>[0,1,2,3].map(k=>`<rect x="${dir<0?x-(78-k*14):x}" y="${88+k*24}" width="${78-k*14}" height="16" rx="2" fill="${fill}" opacity="${.9-k*.15}"/>`).join('');
  return `<svg viewBox="0 0 520 330" role="img" aria-label="A CRT television showing a gold and jade order book, with game chips and a disc in front">${DEFS}
@@ -6369,7 +6360,7 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const data=await Promise.all(rows.map(r=>load('data/p/'+r[1]+'.json')));
  const M=rows.map((r,k)=>{const p=PK[r[1]],g=data[k].games[r[2]];return {p,g,i:r[2],m:market(p,r[2],g,1)}});
  const tk=(x,side)=>{const o=side==='a'?x.m.wants[0]:x.m.offers[0];return `<a class="tick" href="#g-${x.p.key}-${x.i}-market"><b>${esc(x.g.t)}</b><span class="px">${money(o.p)}</span><small>${esc(x.p.short)}, ${o.d} mi away</small></a>`};
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick ${gm==='modern'?'b6':'b5'}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a><a href="#${X.yr}" style="--mc:#8FBF93"><b>By year</b><small>${gm==='modern'?'Consoles since 2011':'Consoles since 1972'}</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick ${gm==='modern'?'b6':'b5'}"><a href="#${X.all}" style="--mc:#9BB4E0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a><a href="#${X.yr}" style="--mc:#8FBF93"><b>By year</b><small>${gm==='modern'?'Consoles since 2011':'Consoles since 1972'}</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#8BB0D9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -6490,7 +6481,7 @@ function itemPage(o){
  const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${stars(x)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
  const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(revText(x,side==='wl')):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
  /* L2 photo cards (market mode): a picture of the copy on the outer side, four lines like the MC rows, price toward the spread */
- const L2SURF=[['#3a2a1f','#5b4332'],['#1d2a37','#344a60'],['#1c3226','#2f4f3d'],['#29233f','#433a66'],['#37332d','#5a544b'],['#2e1e25','#4d323d'],['#203235','#36575b']];
+ const L2SURF=[['#3a2a1f','#5b4332'],['#1d2a37','#344a60'],['#1c3226','#2f4f3d'],['#232a3f','#3a4a66'],['#37332d','#5a544b'],['#2e1e25','#4d323d'],['#203235','#36575b']];
  const l2ph=(x,side,k)=>{const sell=side==='r';let a='';if(x.photo)a=`<img class="l2img" src="${x.photo}" alt="">`;else{try{a=o.th?o.th():''}catch(e){a=''}if(!a)a=thumb(o.tc,o.thumbKind)}
   const h=hash((x.self?'me':x.n||'')+side+k+o.id),S=L2SURF[h%L2SURF.length];
   return `<span class="l2ph ${sell?'o':'w'} k-${o.thumbKind||'game'}${x.photo?' up':''}" style="--s1:${S[0]};--s2:${S[1]};--rot:${sell?((h>>>4)%9)-4:0}deg;--sc:${sell?(.86+((h>>>8)%9)/100).toFixed(2):.9};--lx:${20+(h>>>12)%60}%" aria-hidden="true"><span class="l2pi">${a}</span></span>`};
@@ -6605,7 +6596,198 @@ function gbGlyph(k,c,x,y,s){const P=(a)=>a.map(v=>+(v).toFixed(1));
  default:return `<rect x="${x-7*s}" y="${y+3*s}" width="${14*s}" height="${5*s}" rx="${s}" fill="${c}"/><path d="M${x} ${y+3*s} V${y-6*s}" stroke="${c}" stroke-width="${2*s}"/><circle cx="${x}" cy="${y-7*s}" r="${2.6*s}" fill="${c}"/>`}}
 function gbWrap(t,n){const L=[];let cur='';t.split(/\s+/).forEach(w=>{if((cur+' '+w).trim().length<=n)cur=(cur+' '+w).trim();else{if(cur)L.push(cur);cur=w}});if(cur)L.push(cur);return L}
 function gbMix(a,b,t){const A=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),B=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
-function gbox(g,p,i,pal){
+/* DRAWN v2 (Dec 9): the item's own box or backglass form, drawn from its facts plus the colour layout of the real picture
+   (data/art/retro_v2.json, pinball_v2.json: colours only, never the artwork). Items without a real picture get a made-up layout
+   from their own colours. Prototype and tools: tools/art/drawn2. */
+const D2=(function(){
+  let N = 0;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+  const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  const ink = h => lum(h) > .42 ? '#14161C' : '#F6F3EA';
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) };
+  // title colour that reads on the band: the real stand-out colour, or nudged until it does
+  const titleCol = (t, band, need = 4.5) => { let c = t; for (let k = 0; k < 8 && contrast(c, band) < need; k++) c = mix(c, lum(band) > .4 ? '#0B0C10' : '#FFFFFF', .3); return c };
+  function split(t) { // "Pitfall! - Pitfall Harry's Jungle Adventure" -> main + sub; "Legend of Zelda, The" style already flipped in data
+    const m = String(t).split(/ - | – |: /); return m.length > 1 ? [m[0], m.slice(1).join(' · ')] : [t, ''] }
+  function wrap(t, n) { const w = t.split(/\s+/), L = []; let c = ''; for (const x of w) { if (c && (c + ' ' + x).length > n) { L.push(c); c = x } else c = c ? c + ' ' + x : x } if (c) L.push(c); return L }
+  function titleSvg(t, x, y, w, maxFs, col, stroke, anchor = 'middle', upper = false, lines = 2, font = 'Space Grotesk') {
+    let L = wrap(upper ? t.toUpperCase() : t, Math.max(6, Math.round(w / (maxFs * .55))));
+    if (L.length > lines) { L = wrap(t, Math.round(t.length / lines) + 3).slice(0, lines) }
+    const longest = Math.max(...L.map(s => s.length));
+    let fs = Math.min(maxFs, w / (longest * .56)); if (L.length > 1) fs = Math.min(fs, maxFs * .86);
+    const ax = anchor === 'middle' ? x + w / 2 : x;
+    return L.map((s, k) => { const est = s.length * fs * .56; const fit = est > w ? ` textLength="${w.toFixed(1)}" lengthAdjust="spacingAndGlyphs"` : '';
+      return `<text x="${ax.toFixed(1)}" y="${(y + fs * .82 + k * fs * 1.02).toFixed(1)}" text-anchor="${anchor}" font-family="${font},sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" letter-spacing="-.3" fill="${col}"${stroke ? ` stroke="${stroke}" stroke-width="${(fs * .14).toFixed(2)}" paint-order="stroke" stroke-linejoin="round"` : ''}${fit}>${esc(s)}</text>` }).join('')
+      + `<!--h:${(L.length * fs * 1.02).toFixed(1)}-->`
+  }
+  const th = s => +((s.match(/<!--h:([\d.]+)-->/) || [0, 0])[1]);
+
+  // the colour field: the real picture's grid of main colours as crisp faceted shapes (low-poly), in the places they sit
+  function hsh(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
+  function field(lay, x, y, w, h, id, opt = {}) {
+    field.last = [x, y, w, h];
+    const c = lay.cols, r = lay.rows, cw = w / c, rh = h / r, H = hsh(id + lay.grid.join(''));
+    const P = []; // jittered vertex lattice (edges stay on the panel's border)
+    for (let j = 0; j <= r; j++) for (let i = 0; i <= c; i++) {
+      const k = j * (c + 1) + i, jx = (i > 0 && i < c) ? (((H >>> (k % 24)) % 100) / 100 - .5) * cw * .55 : 0, jy = (j > 0 && j < r) ? (((H >>> ((k * 7) % 24)) % 100) / 100 - .5) * rh * .55 : 0;
+      P.push([x + i * cw + jx, y + j * rh + jy]) }
+    const V = (i, j) => P[j * (c + 1) + i], col = (i, j) => lay.grid[Math.min(r - 1, j) * c + Math.min(c - 1, i)];
+    const tri = (a, b, d, f) => `<path d="M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}L${d[0].toFixed(2)} ${d[1].toFixed(2)}Z" fill="${f}" stroke="${f}" stroke-width=".35" stroke-linejoin="round"/>`;
+    let t = '';
+    for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) {
+      const me = col(i, j), rt = col(i + 1, j), dn = col(i, j + 1), flip = (H >>> ((i + j * c) % 20)) & 1;
+      const A = V(i, j), B = V(i + 1, j), C = V(i + 1, j + 1), Dd = V(i, j + 1);
+      const f1 = mix(me, '#FFFFFF', .07), f2 = mix(mix(me, flip ? rt : dn, .28), '#000000', .08);
+      t += flip ? tri(A, B, C, f1) + tri(A, C, Dd, f2) : tri(A, B, Dd, f1) + tri(B, C, Dd, f2) }
+    return `<defs><clipPath id="${id}c"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${opt.rx || 0}"/></clipPath>
+      <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+      <g clip-path="url(#${id}c)">${t}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}s)"/></g>`
+  }
+
+
+  /* our own symbol set: genre (games) or theme (pinball), drawn in a 24-unit box */
+  const ICON = {
+    bolt: ['f', 'M13 2L4 14h7l-1 8 10-13h-7z'],
+    steps: ['s', 'M2 20h6v-5h5v-5h5V5h4'],
+    sword: ['s', 'M5 19L18 6M18 6l1-3-3 1M8 13l3 3M4 20l2-2'],
+    aim: ['s', 'M12 5a7 7 0 1 0 .01 0M12 1v6M12 17v6M1 12h6M17 12h6'],
+    versus: ['s', 'M4 6l6 6-6 6M20 6l-6 6 6 6'],
+    blocks: ['f', 'M3 13h8v8H3zM13 13h8v8h-8zM8 3h8v8H8z'],
+    compass: ['s', 'M12 3a9 9 0 1 0 .01 0M15.5 8.5l-2 5-5 2 2-5z'],
+    ball: ['s', 'M12 3a9 9 0 1 0 .01 0M3.5 9c5 2 12 2 17 0M3.5 15c5-2 12-2 17 0'],
+    flag: ['s', 'M5 21V3M5 4h13l-3 4 3 4H5'],
+    pad: ['s', 'M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 3H9a4 4 0 0 1-7-3v-1a4 4 0 0 1 4-4zM7 11v4M5 13h4M16 12h.01M18 14h.01'],
+    moon: ['f', 'M15 3a9 9 0 1 0 6 12 7 7 0 1 1-6-12z'],
+    tower: ['f', 'M5 21V9h2V6h2v3h2V6h2v3h2V6h2v3h2v12h-5v-4a2 2 0 0 0-4 0v4z'],
+    planet: ['s', 'M12 6a6 6 0 1 0 .01 0M2 15c3 3 17-2 20-8'],
+    eight: ['f', 'M12 3a9 9 0 1 0 .01 0zM12 7.5a3.6 3.6 0 1 0 .01 0z'],
+    tent: ['s', 'M12 4L3 20h18zM12 4v16M12 4V1l3 1-3 1'],
+    cactus: ['s', 'M12 21V4a2 2 0 0 1 4 0v17M12 13H8a2 2 0 0 1-2-2V8M16 11h2a2 2 0 0 0 2-2V7M4 21h16'],
+    star: ['f', 'M12 2l3 7 7 .6-5.4 4.6 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.6 9 9z'],
+    flip: ['s', 'M4 17l11-6a2.5 2.5 0 1 1 2 4L5 19zM19 5a2 2 0 1 0 .01 0']
+  };
+  const GENRE = g => /platform/i.test(g) ? 'steps' : /role|rpg/i.test(g) ? 'sword' : /shoot/i.test(g) ? 'aim' : /fight|beat/i.test(g) ? 'versus' : /puzzle/i.test(g) ? 'blocks'
+    : /adventure/i.test(g) ? 'compass' : /sport/i.test(g) ? 'ball' : /racing|driving/i.test(g) ? 'flag' : /action/i.test(g) ? 'bolt' : 'pad';
+  const THEME = t => /billiard/i.test(t) ? 'eight' : /horror|supernatural|monster/i.test(t) ? 'moon' : /space|alien|martian|science/i.test(t) ? 'planet'
+    : /medieval|knight|castle|fantasy/i.test(t) ? 'tower' : /circus|carnival/i.test(t) ? 'tent' : /west/i.test(t) ? 'cactus' : /show business|magic|music/i.test(t) ? 'star' : 'flip';
+  function chip(name, cx, cy, r, bg) {
+    const [k, p] = ICON[name] || ICON.pad, fg = ink(bg), sc = (r * 1.25) / 24;
+    return `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="${bg}" stroke="${fg}" stroke-opacity=".35" stroke-width=".5"/><g transform="translate(${(cx - 12 * sc).toFixed(2)} ${(cy - 12 * sc).toFixed(2)}) scale(${sc.toFixed(3)})"><path d="${p}" ${k === 'f' ? `fill="${fg}" fill-rule="evenodd"` : `fill="none" stroke="${fg}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`}/></g></g>` }
+
+  /* ---------------- game boxes ---------------- */
+  const FORMS = {
+    nes: { w: 100, h: 136 }, snes: { w: 136, h: 100 }, genesis: { w: 100, h: 136 }, n64: { w: 136, h: 100 },
+    gameboy: { w: 100, h: 100 }, gbc: { w: 100, h: 100 }, gba: { w: 100, h: 100 }, psx: { w: 100, h: 100 }, atari2600: { w: 100, h: 136 }
+  };
+  function box(it, lay) {
+    const f = FORMS[it.plat] || { w: 100, h: 136 }, id = 'b' + (++N), [main, sub] = split(it.t);
+    const avg = L => '#' + [0, 1, 2].map(i => Math.round(L.reduce((a, g) => a + rgb(g)[i], 0) / L.length).toString(16).padStart(2, '0')).join('');
+    const band = avg(lay.grid.slice(0, lay.cols * 2)), tc = titleCol(lay.title, band), st = lum(tc) > .45 ? '#101114' : (lum(band) < .45 ? '#F6F3EA' : null);
+    const meta = esc([it.p, it.y].filter(Boolean).join(' · '));
+    let s = '';
+    const T = (x, y, w, fs, o = {}) => { const a = titleSvg(main, x, y, w, fs, o.col || tc, o.stroke === undefined ? st : o.stroke, o.anchor, o.upper, o.lines || 2);
+      return a + (sub ? `<text x="${(o.anchor === 'start' ? x : x + w / 2).toFixed(1)}" y="${(y + th(a) + fs * .42).toFixed(1)}" text-anchor="${o.anchor || 'middle'}" font-family="Inter,sans-serif" font-weight="700" font-size="${(fs * .4).toFixed(1)}" fill="${o.col || tc}"${st ? ` stroke="${st}" stroke-width="${(fs * .09).toFixed(2)}" paint-order="stroke" stroke-linejoin="round"` : ''}>${esc(sub.slice(0, 40))}</text>` : '') };
+    switch (it.plat) {
+      case 'nes': { // black box, art window up top, the black lower field with fine grid lines
+        s += `<rect width="100" height="136" fill="#0E0E10"/>` + field(lay, 6, 6, 88, 98, id);
+        s += [0, 1, 2, 3, 4, 5].map(k => `<line x1="6" x2="${46 - k * 5}" y1="${109 + k * 3.6}" y2="${109 + k * 3.6}" stroke="#5B5E66" stroke-width=".55"/>`).join('')
+          + [0, 1, 2, 3, 4].map(k => `<line x1="${8 + k * 7}" x2="${8 + k * 7}" y1="108" y2="${130 - k * 3}" stroke="#5B5E66" stroke-width=".55"/>`).join('');
+        s += T(9, 9, 82, 16, {}) + `<text x="94" y="131" text-anchor="end" font-family="Inter,sans-serif" font-size="4" font-weight="700" fill="#C9CBD1">${meta}</text>`;
+        s += `<rect x="72" y="108" width="20" height="13" rx="6.5" fill="none" stroke="#C9CBD1" stroke-width=".7"/><text x="82" y="116" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.2" font-weight="800" fill="#C9CBD1">${esc(it.plat.toUpperCase())}</text>`;
+        break }
+      case 'snes': { // landscape box, art across, silver lower band with a coloured stripe
+        s += `<rect width="136" height="100" fill="#D9DADD"/>` + field(lay, 0, 0, 136, 80, id);
+        s += `<path d="M0 80 H136 V100 H0 Z" fill="#C7C9CD"/><path d="M0 84 H70 L64 96 H0 Z" fill="#9EA1A8"/><rect x="0" y="80" width="136" height="1.3" fill="${mix(lay.frame, '#E23B3B', .6)}"/>`;
+        s += T(8, 6, 120, 19, {}) + `<text x="130" y="93" text-anchor="end" font-family="Inter,sans-serif" font-size="4.4" font-weight="700" fill="#2A2C31">${meta}</text><text x="6" y="92.5" font-family="Inter,sans-serif" font-size="4.4" font-weight="800" fill="#F6F3EA" letter-spacing=".6">SUPER NES</text>`;
+        break }
+      case 'genesis': { // black box, the lattice band across the top, art below
+        s += `<rect width="100" height="136" fill="#0C0C0E"/>`;
+        let g = ''; for (let k = 0; k < 14; k++) g += `<line x1="${k * 7.6}" x2="${k * 7.6}" y1="0" y2="20" stroke="#B3262B" stroke-width=".6"/>`; for (let k = 0; k < 4; k++) g += `<line x1="0" x2="100" y1="${2 + k * 5.6}" y2="${2 + k * 5.6}" stroke="#B3262B" stroke-width=".6"/>`;
+        s += g + `<rect x="0" y="9" width="100" height="5" fill="#0C0C0E"/><text x="50" y="13" text-anchor="middle" font-family="Inter,sans-serif" font-size="4.4" font-weight="800" fill="#F6F3EA" letter-spacing="1.2">GENESIS</text>`;
+        s += field(lay, 4, 22, 92, 104, id) + T(7, 25, 86, 15, {}) + `<text x="96" y="132.5" text-anchor="end" font-family="Inter,sans-serif" font-size="4" font-weight="700" fill="#C9CBD1">${meta}</text>`;
+        break }
+      case 'n64': { // landscape, art with the black bottom bar and a left stripe
+        s += `<rect width="136" height="100" fill="#0D0D0F"/>` + field(lay, 6, 0, 130, 84, id) + `<rect x="0" y="0" width="6" height="100" fill="${mix(lay.frame, '#0D0D0F', .2)}"/>`;
+        s += T(12, 5, 118, 19, {}) + `<text x="12" y="94" font-family="Inter,sans-serif" font-size="4.6" font-weight="800" fill="#F6F3EA" letter-spacing=".8">NINTENDO 64</text><text x="130" y="94" text-anchor="end" font-family="Inter,sans-serif" font-size="4.4" font-weight="700" fill="#C9CBD1">${meta}</text>`;
+        break }
+      case 'gameboy': case 'gbc': { // square box, the platform band down the left in the box's own colour, art right
+        const sp = lay.left || lay.frame, si = ink(sp);
+        s += `<rect width="100" height="100" fill="#F2F2F0"/><rect x="0" y="0" width="17" height="100" fill="${sp}"/><text transform="translate(12 95) rotate(-90)" font-family="Inter,sans-serif" font-size="8" font-weight="800" fill="${si}" letter-spacing=".2">GAME BOY${it.plat === 'gbc' ? ' COLOR' : ''}</text>`;
+        s += field(lay, 17, 0, 83, 92, id) + T(20, 4, 77, 14, {}) + `<text x="97" y="97.6" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="#2A2C31">${meta}</text>`;
+        break }
+      case 'gba': { // square box, coloured spine band down the left, art right
+        const sp = lay.left || '#1F3A8A';
+        s += `<rect width="100" height="100" fill="#F2F2F0"/><rect x="0" y="0" width="16" height="100" fill="${sp}"/><text transform="translate(10.8 95) rotate(-90)" font-family="Inter,sans-serif" font-size="5.6" font-weight="800" fill="${ink(sp)}" letter-spacing=".6">GAME BOY ADVANCE</text>`;
+        s += field(lay, 19, 3, 78, 86, id) + T(22, 6, 72, 14, {}) + `<text x="97" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="#2A2C31">${meta}</text>`;
+        break }
+      case 'psx': { // jewel case: black spine with the stripe, square art
+        s += `<rect width="100" height="100" fill="#0C0C0E"/>` + field(lay, 12, 0, 88, 100, id);
+        s += `<rect x="0" y="0" width="12" height="100" fill="#0C0C0E"/><rect x="10.4" y="0" width=".8" height="100" fill="#5B5E66"/>`;
+        s += `<text transform="translate(8.6 94) rotate(-90)" font-family="Inter,sans-serif" font-size="4.2" font-weight="800" fill="#F6F3EA" letter-spacing=".8">PLAYSTATION</text>` + T(16, 5, 80, 15, {}) + `<text x="96" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${ink(lay.grid[lay.grid.length - 1])}">${meta}</text>`;
+        break }
+      case 'atari2600': { // box in the publisher's colour, title band on top, art below
+        const fr = lay.frame, fi = ink(fr);
+        s += `<rect width="100" height="136" fill="${fr}"/>` + field(lay, 6, 30, 88, 92, id);
+        s += T(6, 6, 88, 15, { col: titleCol(lay.title, fr), stroke: null }) + `<text x="94" y="131.5" text-anchor="end" font-family="Inter,sans-serif" font-size="4" font-weight="700" fill="${fi}">${meta}</text><text x="6" y="131.5" font-family="Inter,sans-serif" font-size="4" font-weight="800" fill="${fi}" letter-spacing=".6">ATARI 2600</text>`;
+        break }
+      default: { s += `<rect width="100" height="136" fill="${lay.frame}"/>` + field(lay, 6, 6, 88, 114, id) + T(9, 9, 82, 15, {}) }
+    }
+    { const [px, py, pw, ph] = field.last, dk = mix(lay.grid[lay.grid.length - 1], '#0B0C10', .55); s += chip(GENRE(it.g), px + pw - 10, py + ph - 10, 7.6, dk) }
+    return `<svg class="gbox" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(it.t)} box (drawn)">${s}</svg>`
+  }
+
+  /* ---------------- pinball backglass ---------------- */
+  function seg(n, x, y, w, col) { // a 7-segment style score
+    return `<rect x="${x}" y="${y}" width="${w}" height="7.4" rx="1" fill="#070707"/><text x="${x + w / 2}" y="${y + 5.9}" text-anchor="middle" font-family="DSEG7,monospace" font-size="6" font-weight="700" fill="${col}" letter-spacing="1.2">${n}</text>` }
+  function pin(it, lay) {
+    const id = 'p' + (++N), era = it.era || '', [main, sub] = split(it.t);
+    const avg = L => '#' + [0, 1, 2].map(i => Math.round(L.reduce((a, g) => a + rgb(g)[i], 0) / L.length).toString(16).padStart(2, '0')).join(''), band = avg(lay.grid.slice(0, lay.cols * 2)), tc = titleCol(lay.title, band), st = lum(tc) > .45 ? '#0B0B0D' : '#F6F3EA', meta = esc([it.mf.toUpperCase(), it.y].join(' · '));
+    let s = `<rect width="100" height="100" rx="3" fill="#121214"/><rect x="2.5" y="2.5" width="95" height="95" rx="2" fill="none" stroke="${mix(lay.frame, '#3A3A40', .55)}" stroke-width="1"/>`;
+    if (/Dot matrix/.test(era)) {
+      { const a = titleSvg(main, 9, 8, 82, 17, tc, st, 'middle', true, 2, 'Space Grotesk');
+        s += field(lay, 6, 6, 88, 58, id, { rx: 1.5 }) + a + (sub ? `<text x="50" y="${(8 + th(a) + 5).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="5" fill="${tc}" stroke="${st}" stroke-width=".7" paint-order="stroke" stroke-linejoin="round" letter-spacing=".3">${esc(sub.toUpperCase().slice(0, 30))}</text>` : '') }
+      // speaker panel with the dot-matrix display
+      s += `<rect x="6" y="68" width="88" height="26" rx="1.5" fill="#0A0A0B"/>` + [16, 84].map(cx => `<circle cx="${cx}" cy="81" r="7.5" fill="#18181B" stroke="#2A2A2F" stroke-width=".8"/><circle cx="${cx}" cy="81" r="2.2" fill="#2A2A2F"/>`).join('');
+      let d = ''; for (let yy = 0; yy < 8; yy++) for (let xx = 0; xx < 32; xx++) d += `<circle cx="${(30.4 + xx * 1.25).toFixed(2)}" cy="${(74.6 + yy * 1.25).toFixed(2)}" r=".42" fill="#3A1A04"/>`;
+      s += `<rect x="29" y="73" width="42" height="11.6" fill="#120700"/>${d}<text x="50" y="81.6" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="4.2" fill="#FF8A1E" textLength="${Math.min(38, main.length * 3.3).toFixed(1)}" lengthAdjust="spacingAndGlyphs">${esc(main.toUpperCase().slice(0, 16))}</text>`;
+      s += `<text x="50" y="91" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.4" font-weight="800" fill="#9A9AA2" letter-spacing=".8">${meta}</text>`;
+    } else if (/Early solid|Solid/.test(era)) {
+      s += field(lay, 6, 6, 88, 86, id, { rx: 1.5 }) + titleSvg(main, 9, 8, 82, 17, tc, st, 'middle', true, 2);
+      s += seg('000000', 10, 56, 36, '#FF5A3C') + seg('000000', 54, 56, 36, '#FF5A3C') + seg('000000', 10, 66, 36, '#FF5A3C') + seg('000000', 54, 66, 36, '#FF5A3C');
+      s += `<rect x="38" y="77" width="24" height="6" rx="1" fill="#070707"/><text x="50" y="81.6" text-anchor="middle" font-family="monospace" font-size="4" fill="#FF5A3C">BALL 1</text><text x="50" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.4" font-weight="800" fill="${ink(lay.grid[lay.grid.length - 3])}" letter-spacing=".8">${meta}</text>`;
+    } else { // electro-mechanical: score reels and the title arc
+      s += field(lay, 6, 6, 88, 86, id, { rx: 1.5 }) + titleSvg(main, 9, 8, 82, 16, tc, st, 'middle', true, 2);
+      s += [0, 1, 2, 3].map(i => `<rect x="${12 + i * 20}" y="66" width="16" height="7" rx="1" fill="#F3EEDD" stroke="#0B0B0D" stroke-width=".6"/><text x="${20 + i * 20}" y="71.4" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="5" fill="#1A1A1A">0000</text>`).join('')
+        + `<text x="50" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.4" font-weight="800" fill="${ink(lay.grid[lay.grid.length - 3])}">${meta}</text>`;
+    }
+    { const [px, py, pw, ph] = field.last; s += /Dot matrix/.test(era) ? chip(THEME(it.th || ''), px + pw - 9, py + ph - 9, 6.6, mix(lay.grid[0], '#0B0C10', .6)) : chip(THEME(it.th || ''), px + pw - 8.5, py + ph - 8.5, 6, mix(lay.grid[0], '#0B0C10', .6)) }
+    return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(it.t)} backglass (drawn)">${s}</svg>`
+  }
+  // compact layout string -> layout: C R n PAL(n*3) GRID(C*R) TITLE(3) LEFT(3) FRAME(3); 12-bit colours
+  const x3 = s => '#' + s.split('').map(c => c + c).join('');
+  function dec(s) {
+    const cols = +s[0], rows = +s[1], n = parseInt(s[2], 16), pal = [];
+    let k = 3; for (let j = 0; j < n; j++, k += 3) pal.push(x3(s.slice(k, k + 3)));
+    const grid = []; for (let j = 0; j < cols * rows; j++) grid.push(pal[parseInt(s[k++], 16)] || pal[0]);
+    return { cols, rows, grid, title: x3(s.slice(k, k + 3)), left: x3(s.slice(k + 3, k + 6)), frame: x3(s.slice(k + 6, k + 9)) } }
+  // no real picture: a made-up layout from the item's own colours (never violet), so every item still gets the new form
+  const novi = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < .12) return h;
+    let H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) H += 360;
+    return H >= 252 && H <= 324 ? mix(h, '#3F6FB8', .7) : h };
+  function synth(seed, C, tall = true) {
+    C = C.map(novi); const h = hsh(String(seed)), cols = tall ? 5 : 8, rows = tall ? 7 : 5, grid = [], ang = (h % 4);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const t = ang === 0 ? j / rows : ang === 1 ? (i + j) / (cols + rows) : ang === 2 ? Math.hypot(i - cols / 2, j - rows / 2) / Math.hypot(cols / 2, rows / 2) : (cols - i + j) / (cols + rows);
+      const b = Math.min(2, Math.floor(t * 3 + ((h >>> ((i * 3 + j) % 24)) % 100) / 260)); grid.push(C[1 + b] || C[1]) }
+    return { cols, rows, grid, title: C[3] || '#F6F3EA', left: C[0], frame: C[0] } }
+  return { box, pin, dec, synth };
+})();
+function gbox2(g,p,i,pal){const S=(IMGART2.retro||{})[p.key],str=S&&S[i];let lay=null;try{lay=str?D2.dec(str):null}catch(e){}
+ if(!lay){const base=MAKERC[p.maker]||'#8A8F99',[q0,q1,q2]=dpal(g.t+p.key);lay=D2.synth(p.key+'-'+i+g.t,[pal&&pal[1]||gbMix(base,'#14161C',.25),pal&&pal[2]||q0,pal&&pal[3]||q1,pal&&pal[4]||q2])}
+ return D2.box({plat:p.key,t:g.t,p:g.p,y:g.y,g:g.g},lay)}
+function gbox(g,p,i,pal){if(gmOf(p)==='retro')return gbox2(g,p,i,pal);
  const id=g.i||(p.key+'-'+(i+1)),h=hash(id),base=(MAKERC[p.maker]||'#8A8F99');
  const fr=pal&&pal[1]||gbMix(base,'#14161C',.25),a0=pal&&pal[2]||gbMix(base,'#14161C',.62),a1=pal&&pal[3]||gbMix(base,'#ffffff',.35),a2=pal&&pal[4]||gbMix(base,'#F5B82E',.5);
  const top=34,px=8,py=top,pw=84,ph=124-top-6,cid='gb'+h.toString(36)+(gbox.n=(gbox.n||0)+1);
@@ -6886,7 +7068,7 @@ async function viewHw(key,j){
 }
 
 /* ---------- pinball ---------- */
-const PINC=['#B98A5E','#6F93B8','#9B7FB5','#6FA78A','#B57B6F','#8A86B5','#B5A46F','#6FA5AD'];
+const PINC=['#B98A5E','#6F93B8','#7F9BB5','#6FA78A','#B57B6F','#8A86B5','#B5A46F','#6FA5AD'];
 const ERAS=[['Mechanical','Pure mechanical, before electricity'],['Woodrail','Early electric, before flippers (to 1947)'],['Electro-mechanical','Relays and score reels, 1947 on'],['Early solid state','First electronic boards, 1977 to 1990'],['Dot matrix','DMD displays, 1991 to 2012'],['Modern','LCD and new boards, 2013 on']];
 const ERAC={'Mechanical':'#6E6860','Woodrail':'#837C71','Electro-mechanical':'#989184','Early solid state':'#ADA699','Dot matrix':'#C3BCAF','Modern':'#DAD4C8','Unknown':'#4E4A44'};
 function pinColor(m){return `color-mix(in srgb,${PINC[hash(m.mf)%PINC.length]},${TINT[hash(m.t)%TINT.length]})`}
@@ -6968,7 +7150,7 @@ async function viewPinball(){
  let L=PB;if(f.q){const q=f.q.toLowerCase();L=L.filter(m=>m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||(m.ab||'').toLowerCase()===q||(m.th||'').toLowerCase().includes(q))}
  if(!f.g)f.g='all';if(f.era!=='all')L=L.filter(m=>m.era===f.era);if(f.mk!=='all')L=L.filter(m=>m.mf===f.mk);if(f.g!=='all')L=L.filter(m=>pinGen(m).includes(f.g));if(f.pl!=='all')L=L.filter(m=>f.pl==='4'?m.pl>=4:String(m.pl)===f.pl);
  L=[...L];if(f.sort==='az'){const k=t=>t.replace(/^[^A-Za-z0-9]+/,'').toLowerCase();L.sort((a,b)=>k(a.t).localeCompare(k(b.t)))}else if(f.sort==='new')L.sort((a,b)=>(b.y||0)-(a.y||0));else if(f.sort==='old')L.sort((a,b)=>(a.y||9999)-(b.y||9999));else if(f.sort==='prod')L.sort((a,b)=>(b.pr||0)-(a.pr||0));
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b5"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a><a href="#pgenres" style="--mc:#8FBF93"><b>By genre</b><small>Sports, space, horror</small></a><a href="#pdesigners" style="--mc:#B888D2"><b>By designer</b><small>Lawlor, Ritchie and more</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pinball</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#pinball" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick b5"><a href="#pinball-all" style="--mc:#7CC3BE"><b>All machines</b><small>Search ${fmt(tot)}</small></a><a href="#pmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(meta.makers.length)} companies</small></a><a href="#peras" style="--mc:#E07F5A"><b>By era</b><small>Woodrail to modern</small></a><a href="#pgenres" style="--mc:#8FBF93"><b>By genre</b><small>Sports, space, horror</small></a><a href="#pdesigners" style="--mc:#88A8D2"><b>By designer</b><small>Lawlor, Ritchie and more</small></a></div></div></div><h1>Every pinball machine, 1871 to today.</h1>
  <p class="lede">${fmt(tot)} machines from ${fmt(meta.makers.length)} makers<span class="ldx">, from parlor bagatelles to this year's Sterns. Big, heavy and local, so the market shows how far away each one is</span>.</p></div><div class="heroart">${pinSvg()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
@@ -7029,7 +7211,7 @@ async function viewMachine(id){
 
 
 /* ---------- Funko Pop ---------- */
-const FKC=['#C9A23A','#5B8FB0','#B85C4A','#6FA78A','#8B6FB0','#C27A3E','#4F9BDB','#A04F6C','#7E9E4E','#5E6FB0'];
+const FKC=['#C9A23A','#5B8FB0','#B85C4A','#6FA78A','#6F8FB0','#C27A3E','#4F9BDB','#A04F6C','#7E9E4E','#5E6FB0'];
 const fkC=m=>FKC[hash(m.s||m.l)%FKC.length];
 const FCL=['Mint box','Near mint','Box wear','Damaged box','Out of box'],FMULT=[1.25,1,.8,.55,.4];
 const FFAME={'Ned Stark (Headless)':1400,'Clockwork Orange (Glow in the Dark)':1800,'Spider-Man (Metallic)':1100,'Freddy Funko (Boba Fett) (Red Hair)':1100,'Freddy Funko (Boba Fett) (Green Hair)':1300,'Freddy Funko (Clone Trooper) (Blue Hair)':900,'Freddy Funko (Clone Trooper) (Red Hair)':900,'Shadow Trooper':420,'Boba Fett (Gold Chrome)':260,'Darth Vader (Holographic)':180,'Han Solo (Hoth)':60};
@@ -7408,7 +7590,7 @@ async function viewFxItem(id){
    Routes: #pokemon (home), #pokemon-all, #pokemon-chase, #pokemon-sets, #pokemon-era-<series>, #pkmn-set-<set>, #pkmn-<card id>.
    Refs (baskets, watchlist): pkmn:<card id>. Item id: 'pkmn'+<card id>. Variants are editions (st.ed), conditions are TCL. */
 LIVE['pokemon-tcg']='pokemon';
-const TCTYPE={Grass:'#4E9A4A',Fire:'#D9553A',Water:'#3A86CF',Lightning:'#E2B526',Psychic:'#9A5DB0',Fighting:'#B4643A',Darkness:'#3B4352',Metal:'#7F8C98',Fairy:'#D77FAE',Dragon:'#A88A2A',Colorless:'#B9B4A6'};
+const TCTYPE={Grass:'#4E9A4A',Fire:'#D9553A',Water:'#3A86CF',Lightning:'#E2B526',Psychic:'#D0577E',Fighting:'#B4643A',Darkness:'#3B4352',Metal:'#7F8C98',Fairy:'#D77FAE',Dragon:'#A88A2A',Colorless:'#B9B4A6'};
 const TCL=['Graded 10','Graded 9','Graded 8','Near mint','Lightly played','Played','Damaged'],TCNM=3,TCGF=[30,20,15];
 const PK1ST=new Set(['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4']);
 const PKRH_SER=new Set(['E-Card','EX','Diamond & Pearl','Platinum','HeartGold & SoulSilver','Black & White','XY','Sun & Moon','Sword & Shield','Scarlet & Violet','Mega Evolution']);
@@ -7600,7 +7782,7 @@ const MTGDISLIKES=['Reprinted so often it lost its shine','Centering is all over
 function mtgRatings(c){const R=rng('mtr'+c.s.code+c.key),v=mtgFair(c),fm=v>=20,like=fm?80+Math.floor(R()*18):52+Math.floor(R()*38),n=(fm?80:6)+Math.floor(R()*(fm?380:120));
  const tags=['collector','player','commander player','cube builder','grader'],TG=RATE_TAGS['magic-the-gathering']||RATE_TAGS._,[P,Q]=revSplit(like,n);
  return {like,n,likes:pickMore(MTGLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(MTGDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:45+Math.floor(R()*40)}}
-const MTGRC={c:'#1A1A1A',u:'#9AA3AD',r:'#C9A64A',m:'#E06A2A',s:'#9A5DB0',b:'#9A5DB0'};
+const MTGRC={c:'#1A1A1A',u:'#9AA3AD',r:'#C9A64A',m:'#E06A2A',s:'#D0577E',b:'#D0577E'};
 /* the drawn card: border (black / white / borderless), frame colour from the card's colours, a name bar with mana pips, art, type line and rules box */
 function mtgObjD(c,big,ei){const col=mtgCol(c),eds=mtgEds(c),e=eds?eds[ei||0]:'',foil=e&&e!=='Nonfoil',h=hash(c.s.code+c.key),border=c.b==='w'?'#F2F0EA':c.b==='b'||!c.b?'#141414':c.b==='g'?'#C9A64A':c.b==='s'?'#C0C4C8':'#141414';
  const pips=(c.mc||'').match(/\{[^}]+\}/g)||[];const PC={W:'#F4EFD8',U:'#6FA8DC',B:'#5A5250',R:'#E07A5F',G:'#6FB07F'};
@@ -7754,7 +7936,7 @@ const TAB_ICON={items:'<path d="M4 8 L12 4 L20 8 V16 L12 20 L4 16 Z M4 8 L12 12 
  jobs:'<path d="M3 8 H21 V19 H3 Z M8 8 V5 H16 V8 M3 13 H21"/>',
  services:'<path d="M14 6 A4 4 0 0 0 19 11 L11 19 A2 2 0 0 1 8 16 L16 8 Z"/>',
  community:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 19 C2 15 5 13 8 13 C11 13 14 15 14 19 M14 13 C17 13 22 14 22 19"/>'};
-const TAB_TINT={items:'#C9A23A','vehicles':'#6FA5AD','real-estate':'#6FA78A',jobs:'#9B7FB5',services:'#B98A5E',community:'#6F93B8'};
+const TAB_TINT={items:'#C9A23A','vehicles':'#6FA5AD','real-estate':'#6FA78A',jobs:'#7F9BB5',services:'#B98A5E',community:'#6F93B8'};
 const ROWS={
  electronics:[['iPhone 15 Pro, 256 GB','iPhone 15 Pro, 256 GB, unlocked','Cell phones','cell-phones',600,680,''],['MacBook Air M2, 16 GB','MacBook Air M2, 16 GB, 512 GB','Computers','computers-and-parts',750,860,''],
   ['Samsung 65 inch OLED TV','Samsung S90C 65 inch OLED','TVs','electronics',900,1050,''],['AirPods Pro, 2nd gen','AirPods Pro 2, sealed','Audio','electronics',150,185,''],
@@ -7995,7 +8177,7 @@ function openJobPost(ctx){const box=$('#intm');const roles=jobRoles();
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
 }
 
-const GTINT=['#2B2414','#14292A','#251E2E','#2C1D1A','#172331','#24281A','#2A1F28','#1C2A1F'];
+const GTINT=['#2B2414','#14292A','#1E2A2E','#2C1D1A','#172331','#24281A','#2A1F28','#1C2A1F'];
 function rowsFrom(list,seed){
  const A=[],B=[];
  list.forEach((o,k)=>{const R=rng(seed+k);const comm=typeof o[4]==='string';
@@ -8849,7 +9031,7 @@ function loadJ(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');retu
 function saveRev(){try{localStorage.setItem('ck-reqs',JSON.stringify(st.reqs));localStorage.setItem('ck-cat',JSON.stringify(st.catalog));localStorage.setItem('ck-uph',JSON.stringify(st.uphotos))}catch(e){toast('This browser is out of room for photos. Remove a few and try again')}}
 function samplePhoto(c1,c2,label){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="480" fill="url(#g)"/><rect x="150" y="70" width="340" height="300" rx="14" fill="rgba(0,0,0,.35)"/><rect x="180" y="100" width="280" height="160" rx="8" fill="rgba(255,255,255,.18)"/><text x="320" y="430" font-family="Inter,Arial" font-size="22" fill="rgba(255,255,255,.75)" text-anchor="middle">${label}</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg)}
 function seedReqs(){const now=Date.now(),h=3600e3;return [
- {id:101,type:'catalog',kind:'pinball',status:'pending',by:'Ben H.',ts:now-5*h,fields:{title:'Bone Busters Inc. (prototype)',maker:'Gottlieb',year:'1989',era:'Early solid state',players:'4',made:'',designer:'',source:'',notes:'Saw one at a show in Madison. Owner says it is a factory test unit.'},photo:samplePhoto('#3a2a4a','#1a1424','Sample photo from member')},
+ {id:101,type:'catalog',kind:'pinball',status:'pending',by:'Ben H.',ts:now-5*h,fields:{title:'Bone Busters Inc. (prototype)',maker:'Gottlieb',year:'1989',era:'Early solid state',players:'4',made:'',designer:'',source:'',notes:'Saw one at a show in Madison. Owner says it is a factory test unit.'},photo:samplePhoto('#2a3a4a','#141a24','Sample photo from member')},
  {id:102,type:'catalog',kind:'games',status:'pending',by:'Priya S.',ts:now-26*h,fields:{title:'Street Fighter II Turbo (Not for Resale)',console:'snes',year:'1993',region:'NA',publisher:'Capcom',developer:'Capcom',genre:'Fighting',notes:'Rental copy with the gray label. Not the same as the retail cart.'},photo:''},
  {id:104,type:'catalog',kind:'funko',status:'pending',by:'Jess M.',ts:now-8*h,fields:{title:'Grogu with Cookie (Flocked)',license:'Star Wars',number:'378',series:'The Mandalorian',year:'2021',exclusive:'Target',variant:'Flocked',source:'',notes:'Target-only flocked version. Not the same as the plain one.'},photo:''},
  {id:103,type:'catalog',kind:'games',status:'pending',by:'Tom W.',ts:now-50*h,fields:{title:'Tetris',console:'gameboy',year:'1989',region:'NA',publisher:'Nintendo',developer:'Nintendo',genre:'Puzzle',notes:'Players Choice re-release'},photo:''},
@@ -8922,7 +9104,7 @@ function customM(c,ci,kind){const R=rng('cx'+c.id+'-'+ci);const mult=kind==='pin
  const O=[0,1].map(k=>({p:Math.round(fair*(1.04+k*.08+R()*.03)),d:3+Math.floor(R()*60),dl:R()<.4?1:0,...pp(['seller'])}));
  return {fair,sales:1+Math.floor(R()*3),wants:W.sort((a,b)=>b.p-a.p),offers:O.sort((a,b)=>a.p-b.p),prints:[0,1].map(k=>({p:Math.round(fair*(.94+R()*.1)),w:['Nov 21','Oct 30'][k],d:4+Math.floor(R()*80)}))}}
 function customCtx(c){const games=c.kind==='games';const CL=cxCL(c.kind);
- return {finder:c.kind,item:'cx'+c.id,href:'#cx-'+c.id,title:c.title,sub:cxSub(c),cat:KN[c.kind][2],conds:CL,eds:null,thumb:thumb(games?'#8C7A5B':c.kind==='funko'?'#7A5B8C':'#5B7A8C',games?'cart':c.kind==='funko'?'fk':'pin'),mk:cc=>customM(c,cc,c.kind)}}
+ return {finder:c.kind,item:'cx'+c.id,href:'#cx-'+c.id,title:c.title,sub:cxSub(c),cat:KN[c.kind][2],conds:CL,eds:null,thumb:thumb(games?'#8C7A5B':c.kind==='funko'?'#8C5B5B':'#5B7A8C',games?'cart':c.kind==='funko'?'fk':'pin'),mk:cc=>customM(c,cc,c.kind)}}
 async function viewCustom(id){
  const c=st.catalog.find(x=>String(x.id)===String(id));if(!c)return notFound();
  const games=c.kind==='games',fk=c.kind==='funko',p=games?PK[c.console]:null,CL=cxCL(c.kind);if(st.cond>=CL.length)st.cond=1;
@@ -8934,7 +9116,7 @@ async function viewCustom(id){
   title:c.title,lede:`${esc(games?(p?p.name:''):fk?(c.license||'')+' Pop!':c.maker)}${c.year?', '+esc(c.year):''}. Added by a member and approved by our team.`,
   facts:(games?[['Publisher',c.publisher],['Developer',c.developer],['Genre',c.genre],['Region',c.region]]:fk?[['Number',c.number],['Series',c.series],['Exclusive',c.exclusive],['Variant',c.variant]]:[['Era',c.era],['Players',c.players],['Made',c.made],['Design',c.designer]]).filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Member addition</b></span>${c.notes?`<span>${esc(c.notes)}</span>`:''}${ph?'':photoChip({id:'cx'+c.id,title:c.title,sub:cxSub(c),kind:c.kind,href:'#cx-'+c.id})}</div>`,
-  CL,condLabel:CL[st.cond],M:customM(c,st.cond,c.kind),Rr,tc:games?'#8C7A5B':fk?'#7A5B8C':'#5B7A8C',thumbKind:games?'cart':fk?'fk':'pin',
+  CL,condLabel:CL[st.cond],M:customM(c,st.cond,c.kind),Rr,tc:games?'#8C7A5B':fk?'#8C5B5B':'#5B7A8C',thumbKind:games?'cart':fk?'fk':'pin',
   note:'Added by a member. Prices, people and distances are sample data.',rerender:()=>viewCustom(id)});
  bindPhotoChip();
 }
@@ -9007,7 +9189,7 @@ const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox=
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
 const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
-const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#A99BE0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],[X.yr,'By year','Consoles by launch year','#8FBF93'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#B98BD9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
+const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#9BB4E0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],[X.yr,'By year','Consoles by launch year','#8FBF93'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#8BB0D9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
 /* a console card opens the market for the console itself; its page links on to the games */
 const conIdx=p=>{let j=p.hw.findIndex(h=>hwIsCon(h.k));if(j<0)j=p.hw.findIndex(h=>h.k==='add-on');return j};
 const conHref=p=>{const j=conIdx(p);return j>=0?`#hw-${p.key}-${j}`:'#p-'+p.key};
@@ -9364,7 +9546,7 @@ function viewDeal(id){
 function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',d.role==='buyer'?'pay':'confirm payment','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
 
 // ---------- pinball browse ----------
-const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A'],['pgenres','By genre','Sports, space, horror','#8FBF93'],['pdesigners','By designer','Lawlor, Ritchie and more','#B888D2']]);
+const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A'],['pgenres','By genre','Sports, space, horror','#8FBF93'],['pdesigners','By designer','Lawlor, Ritchie and more','#88A8D2']]);
 /* pinball genres: IPDB's free-text themes grouped into a few genres (a machine can sit in more than one) */
 const PGEN=[['sports','Sports',/sport|baseball|football|basketball|bowling|golf|soccer|futbol|hockey|boxing|tennis|ski|olympic|darts|wrestling|surf|skating|bicycl/i,'Baseball, bowling, golf and every other game'],
  ['racing','Cars and racing',/racing|automobile|motorcycle|cars\b|hot rod|trucks|speed/i,'Race cars, motorcycles, trucks'],
@@ -9460,7 +9642,7 @@ async function viewPinAll(){
 }
 
 /* ---------- cars ---------- */
-const CARC=['#B85C4A','#4E7FB0','#C9A23A','#5E9E7E','#8B6FB0','#C27A3E','#6F8E9E','#A04F6C','#7E9E4E','#4F5E9E','#B08A5E','#9E4E4E'];
+const CARC=['#B85C4A','#4E7FB0','#C9A23A','#5E9E7E','#6F8FB0','#C27A3E','#6F8E9E','#A04F6C','#7E9E4E','#4F5E9E','#B08A5E','#9E4E4E'];
 const carC=mk=>CARC[hash(mk)%CARC.length];
 const CTIER={luxe:['Ferrari','Lamborghini','McLaren','Rolls-Royce','Bentley','Aston Martin','Bugatti','Maybach','Koenigsegg','Pagani'],prem:['Porsche','Mercedes-Benz','BMW','Audi','Lexus','Land Rover','Maserati','Tesla','Lucid','Rivian','Genesis','Cadillac','Lincoln','Jaguar','Polestar','Acura','INFINITI','Infiniti','Alfa Romeo','Lotus','Volvo','Fisker','Hummer','Shelby','De Tomaso','DeLorean']};
 const CBASE={Ferrari:260000,Lamborghini:300000,McLaren:240000,'Rolls-Royce':360000,Bentley:230000,'Aston Martin':180000,Porsche:95000};
