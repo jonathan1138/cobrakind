@@ -1152,3 +1152,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Market board, Reviews: "N positive / N negative" back in --like / --dislike.
 - Item board, Reviews: review text is exactly 2 lines on phones (clamp 2, min-height 2 lines) and 3 on desktops, so the two sides line up (Double Dragon III - The Sacred Stones was off).
 - The pulled-up sheet's slot copies `rt` from the page's `.w`, so reviews keep their look in the sheet.
+
+## Dec 8 — Logo arrow tried and reverted (live 1796781515-b549)
+- JD asked to revert the logo-bar arrow entirely (the "pop on tap, arrow turns down" version, Map moved to the icon strip, no-blur sheet). The page is back to the previous state: thin blue pull bar in the board header that follows the finger, Map in the board header. The arrow code is in git history (commit 59e145e) if it is wanted again.
