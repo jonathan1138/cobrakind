@@ -1196,3 +1196,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Sheet: lighter type (live 1796790114-8b7a)
 - Listing-or-market sheet: question regular weight with the two coloured words semibold (600); option titles 600, descriptions 400; edges 1px (1.5px on hover).
+
+## Dec 8 — Sheet: only "market" in green (live 1796790238-6e57)
+- The question now reads "…see the whole market for <item>?" with only "market" green; "whole" is plain.
