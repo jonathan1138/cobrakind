@@ -1129,3 +1129,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Hero logo centred over Start a market (live 1796775903-93bd)
 - JD: centre the hero logo on the Start a market button when there is room. `placeHubMark()` (next to fitAggTip) measures `.hubbtns .hubnew` and moves `.hubmark` with translateX so the logo's centre sits over the button's centre, but only when that leaves at least 40px after the words block; otherwise the logo keeps following the words (about 1000px and narrower). Runs on #app render (MutationObserver), resize and fonts.ready. Hidden at 760px and under as before.
+
+## Dec 8 — Map card View button text centred (live 1796776202-186a)
+- JD: the "View post/want/offer ›" text sat high in its button on the map item card. `.mpd .mpview` (display:flex, min-height 32px) now has align-items:center and line-height 1.2; the text centre is within 1px of the button centre on desktop and phone.
