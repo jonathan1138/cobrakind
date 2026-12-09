@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796826960-d50d
+  - Latest version: 1796827272-42ff
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1225,3 +1225,5 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Box forms so far: NES, SNES, Genesis, N64, Game Boy, GBC, GBA, PlayStation, Atari 2600; other retro platforms get a plain box.
 - No violet (JD's rule): the violet entries in DPAL, MAKERC (Magnavox, Emerson, 3DO), the Funko Television colour, Psychic type, Magic special rarity, pinball and Funko palettes, the browse-tile accents and one gradient were all moved to blue, teal or red. `D2` also moves any violet input to blue.
 - Funko drawn v2 exists only as samples (`DRAWN2.pop` in `tools/art/drawn2/draw2.js`, sheet from `funko_items.json`); not wired in.
+
+- 1796827272-42ff: `D2` also moves muted violet greys (hue 250-330, low saturation) to slate, and runs every decoded palette colour through it.

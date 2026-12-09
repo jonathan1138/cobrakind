@@ -6765,17 +6765,17 @@ const D2=(function(){
     { const [px, py, pw, ph] = field.last; s += /Dot matrix/.test(era) ? chip(THEME(it.th || ''), px + pw - 9, py + ph - 9, 6.6, mix(lay.grid[0], '#0B0C10', .6)) : chip(THEME(it.th || ''), px + pw - 8.5, py + ph - 8.5, 6, mix(lay.grid[0], '#0B0C10', .6)) }
     return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(it.t)} backglass (drawn)">${s}</svg>`
   }
+  const novi = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < .035) return h;
+    let H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) H += 360;
+    return H >= 250 && H <= 330 ? mix(h, d < .15 ? '#5A6470' : '#3F6FB8', .75) : h };
   // compact layout string -> layout: C R n PAL(n*3) GRID(C*R) TITLE(3) LEFT(3) FRAME(3); 12-bit colours
   const x3 = s => '#' + s.split('').map(c => c + c).join('');
   function dec(s) {
     const cols = +s[0], rows = +s[1], n = parseInt(s[2], 16), pal = [];
-    let k = 3; for (let j = 0; j < n; j++, k += 3) pal.push(x3(s.slice(k, k + 3)));
+    let k = 3; for (let j = 0; j < n; j++, k += 3) pal.push(novi(x3(s.slice(k, k + 3))));
     const grid = []; for (let j = 0; j < cols * rows; j++) grid.push(pal[parseInt(s[k++], 16)] || pal[0]);
     return { cols, rows, grid, title: x3(s.slice(k, k + 3)), left: x3(s.slice(k + 3, k + 6)), frame: x3(s.slice(k + 6, k + 9)) } }
   // no real picture: a made-up layout from the item's own colours (never violet), so every item still gets the new form
-  const novi = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < .12) return h;
-    let H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) H += 360;
-    return H >= 252 && H <= 324 ? mix(h, '#3F6FB8', .7) : h };
   function synth(seed, C, tall = true) {
     C = C.map(novi); const h = hsh(String(seed)), cols = tall ? 5 : 8, rows = tall ? 7 : 5, grid = [], ang = (h % 4);
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
