@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796855555-f79c
+  - Latest version: 1796857861-9e6b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1272,3 +1272,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Colours are `--lg*` vars: dark snake abyss light #1A7F96, bars green/pink as before; light (pre-flip) snake abyss #155E75, buy green, sell tips oxblood #6D1A1F with rose-red tinted bodies.
 - Favicon: the dark mark on the navy rounded square.
 - Rebuild with `brand/cobra23` (needs the VectorStock SVG, kept out of the repo). Still to do: a simpler mark for header/favicon sizes (at 30px the snake reads as a blob).
+
+## Markets marigold/cyan again; reviews green/red; buy and sell actions green/red (1796857861-9e6b)
+
+- JD reversed the market colours: `--cobra` (wants) marigold #F5B82E and `--kind` (offers) cyan #67E8F9 again (light #EE8D43 / #4CB2CE pre-flip); boards, L2, band, map dots, `mkDefault`, hub demo and home sample market follow, as before a63760a (that commit's colour lines were reversed; its button order and the logo were kept).
+- Reviews: `--like` green #4ADE80 / `--dislike` red #FB7185 (light rgb(24,165,76) / rgb(255,110,130) rose).
+- New `--buy` / `--sell` (green / red; light green and rose red). The buy/sell action buttons (`.deal`, `.bdock`, `.bkd`, `.bkb`, `.dock .btn`, `.pa.a/.b`, `.pside` and the post sheets `.sheet.isbid/.issell`) re-point `--cobra/--kind/--a/--b/--mka/--mkb/--like/--dislike` to them, so they stay green/red everywhere, review boards included.
+- The wordmark is `--buy`/`--sell`, matching the logo's bars. Prices stay plain text colour (the price rule now also covers `.half .tick .px` on category listing cards and uses `#zzpx#zzpx` to outrank the older board rules).
