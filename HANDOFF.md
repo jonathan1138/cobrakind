@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796855296-3e2a
+  - Latest version: 1796855555-f79c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1265,3 +1265,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 ## Board tap sheet heading (1796855296-3e2a)
 
 - The "Listing or Market?" sheet (`openBoardGo`, `.gosheet`): no heading band any more (the grey band in 1796854939-bc64 cut the drag handle off). The title sits on the sheet, centred vertically with the close x (`align-items:center`). Only the side word ("For sale" / "Wanted", `b.gosd`) keeps the side colour; price and platform are plain (`--mist`).
+
+## New cobra logo in the app (1796855555-f79c)
+
+- `svg.ckmark` (header, ☰ button) is the new mark: licensed VectorStock 56905917 head (Pro), stripes and tongue removed, both eyes deep abyss #06262E with a grey dot glint, coil behind a 4° market block, tail wrapped over the 3rd buy bar. The Markets hub copies it (`hubHead`) and now keeps its own viewBox.
+- Colours are `--lg*` vars: dark snake abyss light #1A7F96, bars green/pink as before; light (pre-flip) snake abyss #155E75, buy green, sell tips oxblood #6D1A1F with rose-red tinted bodies.
+- Favicon: the dark mark on the navy rounded square.
+- Rebuild with `brand/cobra23` (needs the VectorStock SVG, kept out of the repo). Still to do: a simpler mark for header/favicon sizes (at 30px the snake reads as a blob).
