@@ -5772,7 +5772,24 @@ html body :is(#band .split:not(.rated) .tick .px:not(.open),.half .tick .px:not(
 html body .gosheet .gohd{background:none!important;border-bottom:0!important;align-items:center!important;padding:18px 14px 4px 20px!important}
 @media(max-width:760px){html body .gosheet .gohd{padding-top:12px!important}}
 html body .gosheet .gohd .x{margin:0!important}
-html body .gosheet .gohd span{color:var(--mist)!important}html body .gosheet .gohd span .gosd{font-weight:700;color:var(--tn)}
+html body .gosheet .gohd span{color:var(--mist)!important}
+/* phone market boards (Dec 9): one colour-coded "Join the ... market" row instead of the big want / sell buttons */
+html body #app>.dock.jdock{display:none!important}
+html body .joinrow{display:none}
+@media(max-width:760px){
+ html body #app .joinrow[data-join=item],html body #band .bdock.bjoin .joinrow{display:flex!important;align-items:center;gap:12px;width:100%;margin:12px 0 12px;padding:11px 14px!important;min-height:52px;height:auto!important;border-radius:12px!important;border:0!important;cursor:pointer;text-align:left;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--buy) 22%,var(--pg)),color-mix(in srgb,var(--sell) 22%,var(--pg)))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--buy) 45%,transparent),0 6px 18px -10px rgba(0,0,0,.6)!important}
+ html body #app .joinrow.rt,html body #band .bdock.bjoin .joinrow.rt{background:linear-gradient(90deg,color-mix(in srgb,var(--like) 22%,var(--pg)),color-mix(in srgb,var(--dislike) 22%,var(--pg)))!important}
+ html body .joinrow .jt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+ html body .joinrow .jt b{font:700 15px/1.25 Inter,sans-serif!important;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .joinrow .jt small{font:500 12.5px Inter,sans-serif;color:var(--mist)}
+ html body .joinrow>i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font:700 18px Inter,sans-serif;color:#0B0A08;background:linear-gradient(135deg,var(--buy),var(--sell))}
+ html body #band .bdock.bjoin{grid-template-columns:1fr!important;padding:2px 0 6px!important}
+ html body #band .bdock.bjoin>div{display:block!important}
+ html body #band .bdock.bjoin .joinrow{width:calc(100% - 20px)!important;margin:6px 10px 2px!important}
+}
+html body .joinsheet .goopt.ja{--tn:var(--buy)}html body .joinsheet .goopt.jb{--tn:var(--sell)}
+html body .gosheet .gohd span .gosd{font-weight:700;color:var(--tn)}
 /* buy and sell actions stay green and red everywhere (Dec 9), while the market colours (boards, L2) are marigold and cyan
    again and reviews are green (good) and red (bad). The action buttons re-point the side colours to --buy/--sell, so
    they stay green/red on review boards too. The wordmark matches the logo's green and red bars. */
@@ -6114,6 +6131,21 @@ function boardGo(){try{const v=localStorage.getItem('ck-boardgo');return v==='li
 function setBoardGo(v){try{v?localStorage.setItem('ck-boardgo',v):localStorage.removeItem('ck-boardgo')}catch(e){}}
 function goListing(pk){NAV.h='post-'+pk}
 function goMarket(P){if(P&&P.href)NAV.h=P.href.replace(/^#/,'')}
+/* Join sheet (Dec 9): the phone boards show one "Join the ... market" row; it opens this sheet with the two actions.
+   a / b are the page's own want and sell buttons, so everything after (finder, post form) is unchanged. */
+function openJoin(o){const box=$('#intm');if(!box)return;const lab=(b,d)=>b?(b.querySelector('b')||b).textContent.trim():d;
+ const A=lab(o.a,o.rt?'Good Stuff':'Post a want'),Bl=lab(o.b,o.rt?'Not for me':'Place a sell');
+ box.innerHTML=`<div class="sheet post dtsheet gosheet joinsheet" role="dialog" aria-modal="true" aria-labelledby="jn-h" aria-describedby="jn-d">
+  <div class="gohd"><div><h2 id="jn-h">${esc(o.title)}</h2></div><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="golead" id="jn-d">${esc(o.lead)}</p>
+  <div class="goopts"><button type="button" class="goopt pri ja" data-j="a"><b>${esc(o.rt?A:'Post a want')}</b><span>${o.rt?'Say what you like':'I want one. Say what you will pay'}</span></button><button type="button" class="goopt pri jb" data-j="b"><b>${esc(o.rt?Bl:'Place a sell')}</b><span>${o.rt?'Say what bugs you':'I have one. Set your price'}</span></button></div>
+  <p class="gonote small">${o.rt?'Reviews show on this market for everyone.':'Your post shows on the market right away.'}</p></div>`;
+ const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
+ box.querySelector('[data-j=a]').onclick=()=>{close();if(o.a)o.a.click()};box.querySelector('[data-j=b]').onclick=()=>{close();if(o.b)o.b.click()};
+ box.hidden=false;setTimeout(()=>{const f=box.querySelector('[data-j=a]');if(f)f.focus()},30)}
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.joinrow[data-join="item"]');if(!r)return;e.preventDefault();const rt=r.classList.contains('rt'),t=r.dataset.jt||'this item';
+ const pick=k=>app.querySelector('.deal [data-act="'+k+'"]')||app.querySelector('.bkd[data-act="'+k+'"]')||app.querySelector('[data-act="'+k+'"]');
+ openJoin({title:rt?'Review '+t:'Join the '+t+' market',lead:rt?'Tell people what you think of '+t+'.':'Post a want if you are looking for one, or place a sell if you have one.',rt,a:pick('a'),b:pick('b')})});
 function openBoardGo(pk){const P=POSTREG[pk];if(!P)return;const box=$('#intm');const want=P.side==='want';
  const item=P.t||'this item',price=P.open?(P.pt||''):(P.pt||money(P.price)),what=want?'Wanted':'For sale';const by=byOf(P,pk).n,who=(want?'wanted by ':'sold by ')+(by==='You'?'you':by);
  box.innerHTML=`<div class="sheet post dtsheet gosheet t-${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="go-h" aria-describedby="go-d">
@@ -6522,7 +6554,7 @@ const la=[],lb=[];
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
- <div class="book${n>L2MIN?' l2on':''}${L2HB?'':' bkdon'}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>${L2HB?'':`<button type="button" class="bkd a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>`}
+ ${L2HB?'':`<button type="button" class="joinrow${rt?' rt':''}" data-join="item" data-jt="${esc(o.title)}"><span class="jt"><b>${rt?'Review '+esc(o.title):'Join the '+esc(o.title)+' market'}</b><small>${rt?'Say what you like or what bugs you':'Post a bid or offer'}</small></span><i aria-hidden="true">＋</i></button>`}<div class="book${n>L2MIN?' l2on':''}${L2HB?'':' bkdon'}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>${L2HB?'':`<button type="button" class="bkd a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>`}
  ${rt?`<div class="spine"><small>Split</small><b>${PN+' / '+NN}</b></div>`:(()=>{const n=st.mapCtx?(st.mapCtx.wants||[]).length+(st.mapCtx.offers||[]).length:0;return `<div class="spine smap"><button type="button" class="mapcta" data-mapit="1" aria-label="See ${n} wants and offers on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span>${n?`<i>${n}</i>`:''}</button></div>`})()}
  ${L2HB?'':`<button type="button" class="bkd b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button>`}<div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
@@ -6534,7 +6566,7 @@ ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff'
   return `<details class="sec rdeals cown" open><summary><h2>Collectors who own this</h2><span class="small">${O.length+(mineIn.length?1:0)} on Cobra Kind</span></summary><div class="cownl">${mineIn.length?`<a class="cowc me" href="#basket-${mineIn[0].id}"><span class="av" style="--ac:#9C7A2E" aria-hidden="true">${esc((st.prof.name||'JD').slice(0,2).toUpperCase())}</span><span><b>You</b><small>In ${esc(mineIn[0].name)}</small></span></a>`:''}${O.map(x=>{const oo=collOwner(x.n),f=st.follows.includes(x.n);return `<a class="cowc" data-own="${esc(x.n)}" href="${x.coll?'#basket-'+x.coll.id:'#u-'+uslug(x.n)}"><span class="av" style="--ac:${oo.ac}" aria-hidden="true">${esc(oo.ini)}</span><span><b>${esc(x.n)}${f?' <i class="cowf">Following</i>':''}</b><small>${x.coll?'In '+esc(x.coll.name):'Owns one'}</small></span></a>`}).join('')}</div><p class="small cownote">Owners may be open to offers even when nothing is listed. Message them from their profile.</p></details>`})()}
  ${o.after||''}
  <p class="note">${o.note}</p></div>
-${L2HB?'':`<div class="dock"><button class="btn a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}`;
+${L2HB?'':`<div class="dock jdock"><button class="btn a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button><button class="btn b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}`;
  const keep=()=>{const y=scrollY;return Promise.resolve(o.rerender()).then(()=>scrollTo(0,y))};
  {const r=hrefRef(location.hash);if(r&&!rt)fillBkHold(r)}
  gDrop(o);
@@ -11626,7 +11658,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else await viewHub(st.hubTab||'items');
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
- try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
+ try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock:not(.jdock)'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null)scrollTo(0,backY);else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
@@ -11718,9 +11750,12 @@ function dockDeal(){const band=document.getElementById('band');if(!band)return;c
  /* desktop with room beside the centred tabs: the two buttons sit in the board's top corners instead of a bottom strip */
  const tb=f.querySelector(':scope>.lmtabs');let room=0;if(tb&&matchMedia('(min-width:761px)').matches){room=Math.round(tb.getBoundingClientRect().left-f.getBoundingClientRect().left)}
  const corner=room>=140,cw=Math.min(124,room-40);
- const key=src.innerHTML+(corner?'|c'+cw+'|'+tb.offsetTop:'');let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
+ const key=src.innerHTML+(corner?'|c'+cw+'|'+tb.offsetTop:'')+(matchMedia('(max-width:760px)').matches?'|j':'');let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
  d=document.createElement('div');d.className='bdock'+(corner?' bcorner':'')+(src.classList.contains('rt')?' rt':'');d.dataset.k=key;
- src.querySelectorAll('button').forEach(b=>{const w=document.createElement('div');const c=document.createElement('button');c.type='button';c.className=b.className;c.innerHTML=b.innerHTML;c.addEventListener('click',e=>{e.preventDefault();b.click()});w.appendChild(c);d.appendChild(w)});
+ if(!corner&&matchMedia('(max-width:760px)').matches){const rt=src.classList.contains('rt'),cr=app.querySelector('.crumb'),cat=cr?cr.textContent.split('/').pop().trim():'';d.classList.add('bjoin');const w=document.createElement('div'),c=document.createElement('button');c.type='button';c.className='joinrow'+(rt?' rt':'');
+  c.innerHTML=`<span class="jt"><b>${rt?'Review in the '+esc(cat||'this')+' marketplace':'Join the '+esc(cat||'this')+' marketplace'}</b><small>${rt?'Find it, then say what you like or what bugs you':'Find your item, then post a bid or offer'}</small></span><i aria-hidden="true">＋</i>`;
+  const B=[...src.querySelectorAll('button')];c.addEventListener('click',e=>{e.preventDefault();openJoin({title:rt?'Review in the '+(cat||'this')+' marketplace':'Join the '+(cat||'this')+' marketplace',lead:rt?'Pick the item, then say what you like or what bugs you.':'Search for the item, then post your bid or your offer.',rt,a:B[0],b:B[1]})});w.appendChild(c);d.appendChild(w)}
+ else src.querySelectorAll('button').forEach(b=>{const w=document.createElement('div');const c=document.createElement('button');c.type='button';c.className=b.className;c.innerHTML=b.innerHTML;c.addEventListener('click',e=>{e.preventDefault();b.click()});w.appendChild(c);d.appendChild(w)});
  if(corner){d.style.setProperty('--ct',tb.offsetTop+'px');d.style.setProperty('--ch',tb.offsetHeight+'px');d.style.setProperty('--cw',cw+'px');f.appendChild(d);f.classList.remove('hasdock');f.classList.add('hascorner');
   {const mo=f.querySelector(':scope>.hlist>.more.inlist');if(mo){f.querySelector(':scope>.hlist').after(mo);mo.classList.remove('inlist')}}
   const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');f.style.setProperty('--dk','0px');return}
