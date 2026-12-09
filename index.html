@@ -5676,6 +5676,24 @@ html body #band .split.rated .half.b .tick .px.rvn,html body #band .split.rated 
 /* item board, reviews: every review shows the same number of lines, so the two sides line up (phones 2, desktops 3) */
 html body .w.rt .lvl>div .txt{-webkit-line-clamp:3!important;min-height:calc(3 * 1.3em)}
 @media(max-width:760px){html body .w.rt .lvl>div .txt{-webkit-line-clamp:2!important;min-height:calc(2 * 1.3em);line-height:1.3!important}}
+/* market board tap: where to go (listing or market) */
+html body .gosheet{padding:0!important;overflow:hidden}
+html body .gosheet .gohd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 14px 14px 20px;background:color-mix(in srgb,var(--tn) 22%,var(--pg));border-bottom:2px solid color-mix(in srgb,var(--tn) 70%,transparent)}
+html body .gosheet .gohd h2{margin:0;font:700 21px/1.2 'Space Grotesk',sans-serif;color:var(--bone)}
+html body .gosheet .gohd span{display:block;margin-top:4px;font:600 13px Inter,sans-serif;color:var(--tn)}
+html body .gosheet .gohd .x{flex:none;margin:-4px -4px 0 0}
+html body .gosheet .golead{margin:16px 20px 4px;font:500 16px/1.4 Inter,sans-serif;color:var(--bone)}
+html body .gosheet .golead b{color:var(--tn);font-weight:700}
+html body .gosheet .gohow{margin:0 20px 16px;color:var(--smoke);line-height:1.45}
+html body .gosheet .gobtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 20px 14px}
+html body .gosheet .gobtns .pbtn{min-height:46px;justify-content:center;font-size:15px;font-weight:600}
+html body #intm .gosheet .gobtns .pbtn.dtpri{background:var(--tn)!important;color:#0B0A08!important;border-color:transparent!important;box-shadow:none!important}
+html body .gosheet .gobtns .pbtn:not(.dtpri){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tn) 60%,transparent)!important;color:var(--bone)!important}
+html body .gosheet .goal{display:flex;flex-direction:column;gap:2px;margin:0 20px;padding:10px 0 0;border-top:1px solid var(--hair)}
+html body .gosheet .goal label{display:flex;align-items:center;gap:10px;min-height:38px;font:500 14px Inter,sans-serif;color:var(--mist);cursor:pointer}
+html body .gosheet .goal input{width:18px;height:18px;margin:0;accent-color:var(--tn);flex:none}
+html body .gosheet .gonote{margin:4px 20px calc(18px + env(safe-area-inset-bottom));color:var(--smoke)}
+@media(max-width:760px){html body .gosheet{padding-top:0!important}html body .gosheet::before{margin:8px auto 0!important;position:relative;z-index:1}html body .gosheet .gohd{padding-top:10px}}
 /* item board: the header's backing sits inside the board's 1px edge, so the edge runs all the way round (JD, Dec 8) */
 html body .w .book.gbk>.bkh::before{inset:1px 1px 0 1px!important;border-radius:11px 11px 0 0!important}
 /* phones: grab bar above a board that pulls it up into a tall sheet */
@@ -6080,7 +6098,31 @@ function sortRows(kind,key,rows){
 function rowThumb(x){let a='';try{a=x.th?x.th():''}catch(e){a=''}
  if(!a){const c=GTINT[hash(x.t||'')%GTINT.length];a=`<span class="rgen" style="--gt:${c}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`}
  return `<span class="rth" aria-hidden="true"><span class="rthi">${a}</span></span>`}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#band .tick .rth');if(!t)return;const a=t.closest('.tick');const pk=a&&a.dataset.from;if(!pk)return;e.preventDefault();e.stopPropagation();NAV.h='post-'+pk},true);
+/* MARKET BOARD TAPS (JD, Dec 8): tapping a listing on a market board asks where to go, the listing or the item's market,
+   in a sheet from the bottom. Two checkboxes remember the answer ("ck-boardgo": 'listing' or 'market'); Settings has a
+   switch to ask again. Replaces the old arrival tip on the item page and its "Show board tips" setting. */
+function boardGo(){try{const v=localStorage.getItem('ck-boardgo');return v==='listing'||v==='market'?v:''}catch(e){return ''}}
+function setBoardGo(v){try{v?localStorage.setItem('ck-boardgo',v):localStorage.removeItem('ck-boardgo')}catch(e){}}
+function goListing(pk){NAV.h='post-'+pk}
+function goMarket(P){if(P&&P.href)NAV.h=P.href.replace(/^#/,'')}
+function openBoardGo(pk){const P=POSTREG[pk];if(!P)return;const box=$('#intm');const want=P.side==='want';
+ const item=P.t||'this item',price=P.open?(P.pt||''):(P.pt||money(P.price)),what=want?'Wanted':'For sale';
+ box.innerHTML=`<div class="sheet post dtsheet gosheet t-${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="go-h" aria-describedby="go-d">
+  <div class="gohd"><div><h2 id="go-h">${esc(item)}</h2><span>${esc(what)}${price?' · '+esc(price):''}${P.plat?' · '+esc(P.plat):''}</span></div><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="golead" id="go-d">You picked a listing in the <b>${esc(item)}</b> market.</p>
+  <p class="gohow small">The listing is this one post. The market shows every want and offer for ${esc(item)}.</p>
+  <div class="gobtns"><button type="button" class="pbtn dtpri" data-go="listing">Go to listing</button><button type="button" class="pbtn" data-go="market">Go to market</button></div>
+  <div class="goal" role="group" aria-label="Remember my choice"><label><input type="checkbox" data-al="listing"> Always go to the listing</label><label><input type="checkbox" data-al="market"> Always go to the market</label></div>
+  <p class="gonote small">You can change this later in Settings.</p></div>`;
+ const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
+ const cbs=[...box.querySelectorAll('[data-al]')];
+ cbs.forEach(c=>c.onchange=()=>{if(c.checked)cbs.forEach(o=>{if(o!==c)o.checked=false});setBoardGo(c.checked?c.dataset.al:'')});
+ box.querySelector('[data-go=listing]').onclick=()=>{close();goListing(pk)};
+ box.querySelector('[data-go=market]').onclick=()=>{close();goMarket(P)};
+ box.hidden=false}
+document.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('a.tick[data-from]');if(!a)return;
+ const pk=a.dataset.from;if(!pk||!POSTREG[pk])return;e.preventDefault();e.stopPropagation();
+ const g=boardGo();if(g==='listing')goListing(pk);else if(g==='market')goMarket(POSTREG[pk]);else openBoardGo(pk)},true);
 function byOf(x,pk){if(x.mine)return {n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4};
  if(x.nm)return {n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3};
  const R=rng('post'+pk);const n=PEOPLE[Math.floor(R()*PEOPLE.length)];return {n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}}
@@ -6101,7 +6143,6 @@ function bandRow(kind,key,x){
  const pk2=rated?'':regPost(kind,x);return `<a class="tick${x.mine?' mine':''}" href="${rated?x.href:'#post-'+pk2}">${rowThumb(x)}${rated?'':rowBy(x,pk2,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b>${rated?`<span class="px rvn"><b>${kind==='best'?x.pos:x.neg}</b><small>${kind==='best'?'positive':'negative'}</small></span>`:`<span class="px${x.open?' open':''}">${esc(val)}</span>`}<small>${esc(x.plat)}, ${sub.includes('<span')?sub:esc(sub)}</small></a>`;
 }
 let BAND=null;
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.tick[data-from]');if(a)st.fromPost=a.dataset.from},true);
 const OPEN_TXT='Open to price',OPEN_SELL='Open to offers';const OT=sell=>sell?OPEN_SELL:OPEN_TXT;
 function withOpen(d){if(!d||d.opened)return d;const pick=(L,seed)=>{const R=rng('open'+seed+L.length);const C=L.filter(x=>!x.np&&!x.mine);return C.filter((x,k)=>k%7===3).slice(0,3).map(x=>({...x,np:1,open:1,pt:OT(seed==='b'),gap:9,gapAbs:0,vs:9,d:1+Math.floor(R()*60),age:1+Math.floor(R()*120),n:1}))};
  return {a:[...d.a,...pick(d.a,'a')],b:[...d.b,...pick(d.b,'b')],opened:1}}
@@ -9637,7 +9678,7 @@ async function profSection(sec){
   +card('Messages and blocking',`${fld.sel('msgfrom','Who can message me',['Anyone','Members with ratings','Only people I deal with'])}${fld.act('Blocked members','None blocked','Manage','blk')}`,GTINT[2]);
  if(sec==='notifications')return card('Tell me when',`${fld.tog('n_match','A new listing matches one of my wants')}${fld.tog('n_price','A price drops on something on my watchlist')}${fld.tog('n_bids','Someone bids on what I listed')}${fld.tog('n_msgs','I get a message')}${fld.tog('n_digest','Weekly digest of my markets and watchlist')}`,GTINT[1])
   +card('How to reach me',`${fld.tog('ch_push','Push notifications')}${fld.tog('ch_email','Email')}${fld.tog('ch_text','Text messages','Needs a mobile number on your account')}${fld.sel('quiet','Quiet hours',['Off','10 pm to 7 am','11 pm to 8 am','9 pm to 9 am'])}`,GTINT[4])
-  +card('Tips',`<label class="pf tg"><span>Show board tips<small>When you open an item from a market board, point out the post you tapped and explain the board</small></span><input type="checkbox" role="switch" data-tipsw${(()=>{try{return localStorage.getItem('ck-notip')==='1'}catch(e){return false}})()?'':' checked'}><i aria-hidden="true"></i></label>`,GTINT[2]);
+  +card('Market boards',`<label class="pf tg"><span>Ask where to go when I pick a listing<small data-gosm>${(()=>{const g=boardGo();return g==='listing'?'Off: you always go straight to the listing. Turn on to choose each time':g==='market'?'Off: you always go straight to the item\'s market. Turn on to choose each time':'Choose each time: the listing, or the item\'s market'})()}</small></span><input type="checkbox" role="switch" data-gosw${boardGo()?'':' checked'}><i aria-hidden="true"></i></label>`,GTINT[2]);
  if(sec==='contact')return card('Contact and meetups',`${fld.sel('contact','How people reach me',['In-app messages','In-app messages and text','In-app messages and email'])}${fld.sel('meet','Where I meet',['Public meetup spots only','Public spots or my driveway','Anywhere we agree on'])}${fld.sel('ship','Delivery',['Local pickup only','Local pickup or delivery','Pickup, delivery or shipping'])}${fld.act('Shipping address','Only shared with a buyer after a deal is confirmed','Add address','addr')}`,GTINT[5]);
  if(sec==='payments')return card('Payments and payouts',`<p class="small">Payments run through a secure payments provider. Cobra Kind never stores card or bank numbers.</p>${fld.act('Payout account','Where money from your sales goes','Connect payout account','pay')}${fld.act('Payment method','How you pay for things you win','Add payment method','card')}${fld.act('Payment history','Bids paid, sales received and refunds','View history','hist')}`,GTINT[0]);
  if(sec==='following'){const F=st.follows;return F.length?`<ul class="rlist">${F.map(n=>{const o=collOwner(n),S=memberStats(n),c=COMMC.filter(x=>x.owner===n).length;return `<li class="rli rone rav"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><a class="mpt" href="#u-${uslug(n)}"><b>${esc(n)}</b><small>${S.deals} deals, ${c} basket${c===1?'':'s'}</small></a><button type="button" class="pbtn sm" data-unfol="${esc(n)}">Unfollow</button></li>`}).join('')}</ul>`:card('Not following anyone yet','<p class="small">Open a member profile from a listing, a basket, or Collectors who own this, and tap Follow.</p>',GTINT[2]);}
@@ -9945,7 +9986,7 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='coll-'+id}));
  app.querySelectorAll('[data-unfol]').forEach(b=>b.onclick=()=>{toggleFollow(b.dataset.unfol);rer()});
  app.querySelectorAll('details[data-pc]').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.pcolClosed.delete(d.dataset.pc):st.pcolClosed.add(d.dataset.pc)}));
- app.querySelectorAll('[data-tipsw]').forEach(i=>i.onchange=()=>{try{i.checked?localStorage.removeItem('ck-notip'):localStorage.setItem('ck-notip','1')}catch(e){}toast(i.checked?'Board tips on':'Board tips off')});
+ app.querySelectorAll('[data-gosw]').forEach(i=>i.onchange=()=>{if(i.checked)setBoardGo('');else if(!boardGo())setBoardGo('market');const sm=i.closest('label').querySelector('[data-gosm]'),g=boardGo();if(sm)sm.textContent=g==='listing'?'Off: you always go straight to the listing. Turn on to choose each time':g==='market'?"Off: you always go straight to the item's market. Turn on to choose each time":"Choose each time: the listing, or the item's market";toast(i.checked?"We'll ask each time":"Going straight to the "+(g==='listing'?'listing':'market'))});
  app.querySelectorAll('[data-pk]').forEach(i=>{const k=i.dataset.pk;i.onchange=()=>{if(['name','handle','bio'].includes(k)&&langBlock(null,[[i]],{verb:'save'}))return;st.prof[k]=i.type==='checkbox'?i.checked:i.value.trim();saveProf();toast('Saved');if(['name','handle','bio'].includes(k))rer();if(k==='name')updMe()}});
  app.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>{const v=b.dataset.iv;st.interests.has(v)?st.interests.delete(v):st.interests.add(v);saveInterests();rer()});
  app.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{st.favTab=b.dataset.ft;rer()});
@@ -11016,7 +11057,7 @@ function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove
 new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Place.f)return;l2Place.f=requestAnimationFrame(()=>{l2Place.f=0;try{l2Place()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{if(l2Open)l2Close()});
 addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(l2Place.t);l2Place.t=setTimeout(()=>{try{l2Place()}catch(e){}},200)});
-{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}try{fromBanner()}catch(e){}return r}}
+{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}return r}}
 
 /* ---------- watchlist ---------- */
 const ICO_STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/></svg>';
@@ -11181,38 +11222,6 @@ function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=
 function editPost(id){const p=st.posts.find(x=>x.id===+id);if(!p)return;
  if(p.item&&p.href){st.editPost=p.id;st.mode='market';st.wlGo={h:p.href.replace(/^#/,'').replace(/-(market|ratings|reviews)$/,''),c:p.cond>=0?p.cond:1,e:p.ed||0};st.autoPost={h:p.href.replace(/^#/,''),side:p.side==='bid'?'a':'b'};const h=p.href.replace(/-(market|ratings|reviews)$/,'');if(location.hash===h)route();else NAV.h=h.replace(/^#/,'')}
  else openPost({side:p.side,cat:p.cat,title:p.title,edit:p})}
-function fromBanner(){const k=st.fromPost;if(!k)return;const P=POSTREG[k];const nh=x=>String(x||'').replace(/^#?/,'#').replace(/-(reviews|ratings|market)$/,'');if(!P||!P.href||nh(P.href)!==nh(location.hash)){st.fromPost=null;return}
- if(st.mode==='ratings'||app.querySelector('.fromhit'))return;const want=P.side==='want';
- const cells=[...app.querySelectorAll('.lvls .lvl>.'+(want?'l':'r'))];const pr=money(P.price),dd=P.d?P.d+' mi':'';
- const hit=cells.find(c=>{const px=c.querySelector('.px'),d=c.querySelector('.txd');return px&&px.textContent.trim()===pr&&(!dd||(d&&d.textContent.trim()===dd))})||cells.find(c=>{const px=c.querySelector('.px');return px&&px.textContent.trim()===pr});
- if(!hit)return;hit.classList.add('fromhit',want?'fa':'fb');hit.insertAdjacentHTML('afterbegin','<span class="fromglow" aria-hidden="true"></span>');
- const box=hit.closest('.lvcol')||hit.closest('.lvls');if(box){const r=hit.parentNode;box.scrollTop=Math.max(0,r.offsetTop-box.offsetTop-box.clientHeight/2+r.offsetHeight/2)}
- const book=app.querySelector('.book');if(!book)return;
- const ack=()=>{st.fromAck=k;hit.classList.add('acked');const t=book.querySelector('.fromtip');if(t)t.remove();if(box)box.removeEventListener('scroll',place);removeEventListener('resize',place)};
- if(st.fromAck===k){hit.classList.add('acked');return}
- let noTip=false;try{noTip=localStorage.getItem('ck-notip')==='1'}catch(e){}if(noTip){hit.classList.add('acked');return}
- const nm=P.mine?'Yours':[P.plat,P.d?P.d+' mi away':''].filter(Boolean).join(', ');
- const itn=(app.querySelector('.ghead h1')||{}).textContent||'this item';const who=((hit.innerText||'').match(/\b([A-Z][a-z]+ [A-Z]\.)/)||[])[1]||'';const amt=esc(P.pt||pr);
- book.insertAdjacentHTML('beforeend',`<div class="fromtip ${want?'a':'b'}" role="alertdialog" aria-labelledby="fromtt" aria-describedby="fromtd"><i class="fromarr" aria-hidden="true"></i>
-  <div class="fromwel"><b>Welcome to the ${esc(itn)} Marketplace</b><span>Every buyer and seller for this item is here: buyers on the left, sellers on the right.</span></div>
-  <div class="frompost"><div class="fromhd"><span class="fromico" aria-hidden="true">!</span><b id="fromtt">${want?"This is the buyer's post you tapped":'This is the item for sale you tapped'}</b></div>
-  <p id="fromtd">${want?`${who?esc(who)+' wants':'A buyer wants'} to buy it for <strong>${amt}</strong>.`:`${who?esc(who)+' is selling':'For sale'} it for <strong>${amt}</strong>.`}<span>${esc(nm)}</span></p>
-  <div class="frombtns"><button type="button" class="fromopen">${want?'See the post':'See the listing'}</button><button type="button" class="fromok">Got it</button></div></div>
-  <label class="fromnever"><input type="checkbox"> Don't show me this again</label></div>`);
- const tip=book.querySelector('.fromtip');
- function place(){if(!tip.isConnected)return;const B=book.getBoundingClientRect(),R=hit.getBoundingClientRect(),V=(box||book).getBoundingClientRect();
-  const vis=R.bottom>V.top+4&&R.top<V.bottom-4;tip.classList.toggle('off',!vis);if(!vis)return;
-  const th=tip.offsetHeight,below=R.top-th-14<76;tip.classList.toggle('up',!below);
-  tip.style.top=(below?R.bottom-B.top+10:R.top-B.top-th-10)+'px';
-  const w=tip.offsetWidth;let x=want?R.left-B.left+6:R.right-B.left-w-6;x=Math.max(6,Math.min(B.width-w-6,x));tip.style.left=x+'px';
-  const ax=Math.max(14,Math.min(w-14,(want?R.left+44:R.right-44)-B.left-x));tip.style.setProperty('--ax',ax+'px')}
- place();requestAnimationFrame(place);if(box)box.addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
- const nv=tip.querySelector('.fromnever input');nv.onchange=()=>{try{nv.checked?localStorage.setItem('ck-notip','1'):localStorage.removeItem('ck-notip')}catch(e){}};
- tip.querySelector('.fromnever').onclick=e=>e.stopPropagation();
- tip.querySelector('.fromok').onclick=e=>{e.stopPropagation();ack()};
- tip.querySelector('.fromopen').onclick=e=>{e.stopPropagation();ack();const t=hit.querySelector('[data-lk],a[href]')||hit;t.click()};
- hit.addEventListener('click',ack,{once:true,capture:true});
-}
 function addBack(h){h=h==null?(location.hash||'#home').slice(1):h;const cr=app.querySelector('.crumb');if(!cr||h==='home'||cr.querySelector('.back'))return;const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
 /* sample replies that fit the question (prototype only) */
 function sampleReply(t,th){const R=[[/still available|availab/i,"Yes, it's still available."],[/photo|picture/i,"Sure, I'll send a few more tonight."],[/weekend|come see|tomorrow|today/i,'That should work. What day and time suit you?'],[/where.*meet|meet.*where|where should/i,"Let's work that out. What's easiest for you?"],[/halfway/i,"Halfway works. Let's pick a spot."],[/located|where are you/i,"Not far. Where are you, roughly?"],[/lowest|best price|firm|take/i,'I could come down a little if you can pick it up this week. Make me an offer.'],[/work|included|complete|box/i,"It works, and everything shown in the photos is included."],[/have one|great shape/i,'Great, can you send a couple of photos?'],[/time works|what time/i,'Tell me what suits you and I will make it work.'],[/thanks|see you/i,'See you then!']];
@@ -11341,7 +11350,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else await viewHub(st.hubTab||'items');
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
- try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{fromBanner()}catch(e){}try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
+ try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null)scrollTo(0,backY);else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
