@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796854939-bc64
+  - Latest version: 1796855296-3e2a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1262,6 +1262,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 - JD: prices on the market boards, the L2 listing cards and the listing post are plain text colour (white in dark, black in light; `#fff` flips to black). One rule right after the star rule covers `#band` board ticks, `.hsd b` (market lists), `.lvl .px` (book levels and L2 cards), the home sample market (`.hmbook .hmc b`), and the post's `.ppprice b`, `.ppwant b`, `.ppwtag b`. Open (no price) prices, review counts in rated boards and the deal-change arrows keep their colours; side labels, buttons and bars stay green and red. Member stars stay yellow everywhere (JD).
 
-## Board tap sheet: neutral heading (1796854939-bc64)
+## Board tap sheet heading (1796855296-3e2a)
 
-- The "Listing or Market?" sheet (`openBoardGo`, `.gosheet`): the heading band is neutral dark grey in both modes (#222A37 dark; light pre-flip #272D37, shows #CDD3DD) with a thin neutral line, not the side tint. Only the side word ("For sale" / "Wanted", new `b.gosd`) keeps the side colour; price and platform are plain (`--mist`).
+- The "Listing or Market?" sheet (`openBoardGo`, `.gosheet`): no heading band any more (the grey band in 1796854939-bc64 cut the drag handle off). The title sits on the sheet, centred vertically with the close x (`align-items:center`). Only the side word ("For sale" / "Wanted", `b.gosd`) keeps the side colour; price and platform are plain (`--mist`).
