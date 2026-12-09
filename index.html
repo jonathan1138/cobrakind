@@ -5652,6 +5652,30 @@ html body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#000)}h
 html[data-theme=light] body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#fff)}html[data-theme=light] body .leaflet-popup.mpop.b{--mpb:color-mix(in srgb,var(--kind) 62%,#fff)}
 html body .leaflet-popup.mpop .leaflet-popup-tip{box-shadow:0 0 0 2px var(--mpb)}
 html body .leaflet-popup.mpop .leaflet-popup-content-wrapper{transform:translateX(var(--mpdx,0px))}
+/* the want / offer buttons stand out (JD, Dec 8): tinted in their side's colour with a coloured edge, on the page bar,
+   the market board's dock and, on desktops, in the board's header between each side's title and the Map button */
+html body #app .deal button.a,html body #app .bkd.a,html body #band .bdock button.a,html body #app>.dock:not(.ppdock) .btn.a{--dc:var(--a)}
+html body #app .deal button.b,html body #app .bkd.b,html body #band .bdock button.b,html body #app>.dock:not(.ppdock) .btn.b{--dc:var(--b)}
+html body #app .w.rt .deal button.a,html body #app .w.rt .bkd.a,html body #app .deal.rt button.a,html body #band .bframe.rated .bdock button.a,html body #app:has(>.w.rt)>.dock:not(.ppdock) .btn.a{--dc:var(--like)}
+html body #app .w.rt .deal button.b,html body #app .w.rt .bkd.b,html body #app .deal.rt button.b,html body #band .bframe.rated .bdock button.b,html body #app:has(>.w.rt)>.dock:not(.ppdock) .btn.b{--dc:var(--dislike)}
+html body #app .deal button.a,html body #app .deal button.b,html body #app .bkd,html body #band .bdock button.a,html body #band .bdock button.b,html body #app>.dock:not(.ppdock) .btn.a,html body #app>.dock:not(.ppdock) .btn.b{background:color-mix(in srgb,var(--dc) 15%,var(--pg,#0E1524))!important;background-image:linear-gradient(180deg,color-mix(in srgb,var(--dc) 14%,transparent),transparent 70%)!important;border:1.5px solid color-mix(in srgb,var(--dc) 62%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--dc) 8%,transparent),0 6px 16px rgba(0,0,0,.28)!important}
+html body #app .deal button.a:hover,html body #app .deal button.b:hover,html body #app .bkd:hover,html body #band .bdock button.a:hover,html body #band .bdock button.b:hover,html body #app>.dock:not(.ppdock) .btn.a:hover,html body #app>.dock:not(.ppdock) .btn.b:hover{background:color-mix(in srgb,var(--dc) 24%,var(--pg,#0E1524))!important;border-color:var(--dc)!important}
+html body #app .deal button.a b,html body #app .deal button.b b,html body #app .bkd b,html body #band .bdock button.a b,html body #band .bdock button.b b,html body #app>.dock:not(.ppdock) .btn.a b,html body #app>.dock:not(.ppdock) .btn.b b{color:var(--dc)!important}
+html body #app .bkd span{color:var(--smoke)!important;opacity:1!important}
+.bkd{display:none}
+@media(min-width:761px){
+ html body .w .book.bkdon>.bkh{grid-template-columns:auto minmax(0,1fr) 150px minmax(0,1fr) auto!important;column-gap:12px}
+ html body .w .book.bkdon>.bkh>.bkd{display:flex;flex-direction:column;align-items:center;justify-self:center;align-self:center;gap:1px;padding:6px 24px;min-width:170px;border-radius:12px;cursor:pointer;font:inherit;line-height:1.2}
+ html body .w .book.bkdon>.bkh>.bkd b{font:600 16px Inter,sans-serif}
+ html body .w .book.bkdon>.bkh>.bkd span{font-size:12px}
+ html body .w .book.bkdon~.deal{display:none!important}
+}
+/* market board, reviews: the counts take the positive / negative colour again */
+html body #band .split.rated .half.a .tick .px.rvn,html body #band .split.rated .half.a .tick .px.rvn b,html body #band .split.rated .half.a .tick .px.rvn small{color:var(--like)!important}
+html body #band .split.rated .half.b .tick .px.rvn,html body #band .split.rated .half.b .tick .px.rvn b,html body #band .split.rated .half.b .tick .px.rvn small{color:var(--dislike)!important}
+/* item board, reviews: every review shows the same number of lines, so the two sides line up (phones 2, desktops 3) */
+html body .w.rt .lvl>div .txt{-webkit-line-clamp:3!important;min-height:calc(3 * 1.3em)}
+@media(max-width:760px){html body .w.rt .lvl>div .txt{-webkit-line-clamp:2!important;min-height:calc(2 * 1.3em);line-height:1.3!important}}
 /* item board: the header's backing sits inside the board's 1px edge, so the edge runs all the way round (JD, Dec 8) */
 html body .w .book.gbk>.bkh::before{inset:1px 1px 0 1px!important;border-radius:11px 11px 0 0!important}
 /* phones: grab bar above a board that pulls it up into a tall sheet */
@@ -6454,9 +6478,9 @@ const la=[],lb=[];
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
- <div class="book${n>L2MIN?' l2on':''}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>
+ <div class="book${n>L2MIN?' l2on':''}${L2HB?'':' bkdon'}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>${L2HB?'':`<button type="button" class="bkd a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>`}
  ${rt?`<div class="spine"><small>Split</small><b>${PN+' / '+NN}</b></div>`:(()=>{const n=st.mapCtx?(st.mapCtx.wants||[]).length+(st.mapCtx.offers||[]).length:0;return `<div class="spine smap"><button type="button" class="mapcta" data-mapit="1" aria-label="See ${n} wants and offers on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span>${n?`<i>${n}</i>`:''}</button></div>`})()}
- <div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}</p>`:''}</div>
+ ${L2HB?'':`<button type="button" class="bkd b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button>`}<div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}
@@ -10960,7 +10984,7 @@ function l2OpenSheet(el,drag){if(!el||l2Open||innerWidth>760||!el.isConnected)re
  let box=document.getElementById('l2m');if(box&&!app.contains(box)){box.remove();box=null}if(!box){box=document.createElement('div');box.className='modal';box.id='l2m';box.hidden=true;app.appendChild(box);sheetDrag(box)}
  const ph=document.createElement('div');ph.className='l2hold';ph.style.height=el.offsetHeight+'px';el.before(ph);
  box.innerHTML=`<div class="sheet l2sheet${drag?' l2drag':''}" role="dialog" aria-modal="true" aria-labelledby="l2-h"><div class="sheethd"><h2 id="l2-h">${esc(l2Title(el))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="l2slot w"></div></div>`;
- box.querySelector('.l2slot').appendChild(el);el.classList.add('inl2');box.hidden=false;
+ {const sl=box.querySelector('.l2slot'),pw=ph.closest('.w');if(pw&&pw.classList.contains('rt'))sl.classList.add('rt');sl.appendChild(el)}el.classList.add('inl2');box.hidden=false;
  const sh=box.querySelector('.l2sheet');let off=0;
  if(drag){const r=el.getBoundingClientRect();off=Math.max(0,Math.round(top0-r.top));sh.style.transform=`translateY(${off}px)`;box.style.setProperty('--l2f','0')}
  l2Open={el,ph,box,sh,off};

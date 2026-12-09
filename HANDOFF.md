@@ -1145,3 +1145,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - JD: the bar sat above the board; it now sits inside the board's header, under the Map button, centred: thinner (40×4) and blue (`color-mix(var(--kind) 55%)`). Drawn in the templates (`L2BAR`): item book gets class `l2on` + the bar as the last child of `.bkh` (bkh padding-bottom 22px on phones); a market board's `.split` gets `l2on` + the bar (h3 padding-bottom 30px; `l2Place()` sets its top under the sort row). Shown only when one side has more than `L2MIN` (4, defined next to SPARSE). Hidden above 760px.
 - Like the map's list: a drag up on the bar opens the sheet at once, starting where the board sits on the page, and moves it with the finger (`l2To`); let go past 25% of the way (or flick) and it settles, otherwise it sinks back and closes. Tap opens. In the sheet the bar is a handle (in SHEET_HANDLES): drag it down or tap it to put the board back. Backdrop darkens with the pull (`--l2f`).
 - Old page-level bar (`l2Pulls`, `l2Count`, `l2Bind`) removed.
+
+## Dec 8 — Want/offer buttons stand out; desktop buttons in the board header; review colours; reviews line up (live 1796779196-c398)
+- Want / offer buttons (item page phone dock `#app>.dock:not(.ppdock) .btn`, desktop header `.bkd`, the `.deal` bar, the market board's `.bdock`): tinted in their side colour `--dc` (var(--a)/var(--b); --like/--dislike in reviews), 1.5px coloured edge, soft ring; title in the side colour. Light mode follows through the invert.
+- Desktop item page: the two buttons sit in the board header, each centred between its side's title and the Map pill (`.book.bkdon>.bkh` grid auto 1fr 150px 1fr auto); the `.deal` bar under the board is hidden there. Phones keep the dock.
+- Market board, Reviews: "N positive / N negative" back in --like / --dislike.
+- Item board, Reviews: review text is exactly 2 lines on phones (clamp 2, min-height 2 lines) and 3 on desktops, so the two sides line up (Double Dragon III - The Sacred Stones was off).
+- The pulled-up sheet's slot copies `rt` from the page's `.w`, so reviews keep their look in the sheet.
