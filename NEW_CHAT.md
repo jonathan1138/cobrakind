@@ -36,7 +36,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796789236-8b34** (Sheet: market in the reviews green; never violet). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796789998-42fa** (Sheet options: white/black edges and text). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |

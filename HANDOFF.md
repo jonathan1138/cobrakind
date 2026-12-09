@@ -1190,3 +1190,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Market in the reviews green; never violet (live 1796789236-8b34)
 - JD: no violet, ever. The sheet's market colour (`--mk3`) is now the reviews green `var(--like)` in both modes ("whole market" and the Market option). Don't use violet/purple anywhere.
+
+## Dec 8 — Sheet options: white/black edges and text (live 1796789998-42fa)
+- Listing / Market options: edge and description text white in dark mode, black in light mode (set as #fff, flipped by the light-mode invert). Only the titles keep colour: Listing = side colour (`--tn`), Market = reviews green (`--mk3`). Light mode background stays white.
