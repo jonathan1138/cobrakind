@@ -5652,6 +5652,29 @@ html body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#000)}h
 html[data-theme=light] body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#fff)}html[data-theme=light] body .leaflet-popup.mpop.b{--mpb:color-mix(in srgb,var(--kind) 62%,#fff)}
 html body .leaflet-popup.mpop .leaflet-popup-tip{box-shadow:0 0 0 2px var(--mpb)}
 html body .leaflet-popup.mpop .leaflet-popup-content-wrapper{transform:translateX(var(--mpdx,0px))}
+/* item board: the header's backing sits inside the board's 1px edge, so the edge runs all the way round (JD, Dec 8) */
+html body .w .book.gbk>.bkh::before{inset:1px 1px 0 1px!important;border-radius:11px 11px 0 0!important}
+/* phones: grab bar above a board that pulls it up into a tall sheet */
+.l2pull{display:none}
+@media(max-width:760px){
+ html body #app .l2pull.on{display:flex;justify-content:center;align-items:center;width:64px;height:24px;margin:2px auto -4px;padding:0;border:0;background:transparent;box-shadow:none;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+ html body #app .l2pull i{display:block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+ html body #app .w>.l2pull.on{margin-bottom:2px}
+ html body #l2m .l2sheet{height:min(92vh,calc(100dvh - 16px))!important;max-height:none!important;display:flex;flex-direction:column;overflow:hidden!important;padding:10px 8px calc(8px + env(safe-area-inset-bottom))!important;animation:l2up .28s cubic-bezier(.2,.8,.2,1)}
+ html body #l2m .l2sheet .sheethd{flex:none;padding:0 6px 8px}
+ html body #l2m .l2sheet .sheethd h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ html body #l2m .l2slot{flex:1;min-height:0;display:flex;flex-direction:column;padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+ html body #l2m .l2slot>.book{flex:1;min-height:0;display:flex;flex-direction:column;margin:0!important;transform:none!important}
+ html body #l2m .book>.lvls.two{flex:1;min-height:0}
+ html body #l2m .book .lvcol{max-height:none!important;height:100%;overscroll-behavior:contain}
+ html body #l2m .l2slot>#band{flex:1;min-height:0;display:flex;flex-direction:column;transform:none!important}
+ html body #l2m #band>.w{flex:1;min-height:0;display:flex;flex-direction:column;padding:0!important;margin:0!important;max-width:none!important;width:auto!important}
+ html body #l2m #band .bframe{flex:1;min-height:0;display:flex;flex-direction:column;margin:0!important}
+ html body #l2m #band .split{flex:1;min-height:0}
+ html body #l2m #band .split>.half{min-height:0;display:flex;flex-direction:column}
+ html body #l2m #band .split>.half>.list{flex:1;min-height:0;max-height:none!important;overscroll-behavior:contain}
+}
+@keyframes l2up{from{transform:translateY(30%);opacity:.4}to{transform:none;opacity:1}}
 html body .leaflet-popup.mpop.mpflip .leaflet-popup-tip-container{top:-19px;transform:rotate(180deg)}
 .mappop.mpd{position:relative}.mappop.mpd .mpdh{padding-right:30px}
 .mappop .mpx{position:absolute;top:-4px;right:-6px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mist);display:grid;place-items:center;cursor:pointer;padding:0}
@@ -6419,7 +6442,7 @@ const la=[],lb=[];
   pillsM=(o.eds&&o.eds.length>1?`<span class="gpl">${esc(o.edName||'Decade')}</span>`+'<span class="gpb eds">'+o.eds.map((e,k)=>`<button class="pill ed${k===st.ed?' on':''}" data-ed="${k}">${esc(e)}</button>`).join('')+'</span><span class="psep" aria-hidden="true"></span>':'')+`<span class="gpl">${esc(o.condName||'Condition')}</span>`+'<span class="gpb">'+CL.map((c,k)=>`<button class="pill${k===st.cond?' on':''}" data-c="${k}">${esc(c)}</button>`).join('')+'</span>',
   pills=`<span class="gpcur">${rt?pillsR:pillsM}</span><span class="gpalt" aria-hidden="true">${(rt?pillsM:pillsR).replace(/ data-(c|ed|who)="/g,' data-x="').replace(/<button /g,'<button tabindex="-1" ')}</span>`;
  setTimeout(()=>{try{addBack()}catch(e){}},0);
- const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} wants · ${fmt(M.offers.length)} offers</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${Rr.likes.length} recommend · ${Rr.dis.length} don't</small></button></div>`;
+ const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} want${M.wants.length===1?'':'s'} · ${fmt(M.offers.length)} offer${M.offers.length===1?'':'s'}</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${Rr.likes.length} recommend · ${Rr.dis.length} don't</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
  <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
@@ -8225,8 +8248,11 @@ function deepen(o){const M=o.M;const R=rng('deep'+o.id+'-'+st.cond+'-'+st.ed);co
  let lw=Math.min(...W.map(x=>x.p));while(W.length<nW){lw=lw*(.94+R()*.05);W.push({p:lw,d:2+Math.floor(R()*80),dl:R()<.25?1:0,...person(R,['collector','new member','collector'])})}
  let lo=Math.max(...O.map(x=>x.p));while(O.length<nO){lo=lo*(1.02+R()*.07);O.push({p:lo,d:2+Math.floor(R()*80),dl:R()<.3?1:0,...person(R,['collector','seller','store'])})}
  return {...M,wants:W,offers:O}}
+/* a nearly empty market to show what a new board looks like (JD, Dec 8): Stray on PS5 has only 2 wants and 1 offer (your own posts still show) */
+const SPARSE={'#g-ps5-1728':[2,1]};
 function mergeMine(o){
- const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);return mergeMine2({...o,M:M0});
+ const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);const R=mergeMine2({...o,M:M0});
+ const sp=SPARSE[o.href||location.hash];if(!sp)return R;const cut=(L,n)=>{let k=0;return L.filter(x=>x.self||k++<n)};return {...R,wants:cut(R.wants,sp[0]),offers:cut(R.offers,sp[1])};
 }
 /* BASKET LISTINGS (Dec 8): every basket for sale holding an item it hasn't sold is a listing on that item's board, from
    the basket's owner, and says so with a link to the basket. An owner who already lists the item has that listing tagged
@@ -10096,7 +10122,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
    way its own × does; otherwise it springs back. A drag never counts as a tap */
 const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft';
-(()=>{const box=document.getElementById('intm');if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
+function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
  box.addEventListener('touchstart',e=>{S=null;if(innerWidth>760||e.touches.length!==1)return;const sh=e.target.closest&&e.target.closest('.sheet');if(!sh||!box.contains(sh))return;
@@ -10117,7 +10143,8 @@ const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft';
   if(dy>sh.offsetHeight*.3||(v>.4&&dy>40)){sh.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
   else{sh.style.transform='';setTimeout(()=>reset(sh),240)}};
  box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;pts=[{y:0,t:0}];end()}},{passive:true});
-})();
+}
+sheetDrag(document.getElementById('intm'));
 /* desktop market heroes: if the browse panel would cover more than 30% of the picture's width, the picture
    panel starts just below the browse panel instead (same width, same bottom edge), so nothing overlaps */
 function fitHeroArt(){document.querySelectorAll('#app .w.hero:not(.hubhd)').forEach(h=>{const a=h.querySelector(':scope>.heroart'),b=h.querySelector(':scope>div>.brbar.brtop');if(!a||!b)return;
@@ -10906,8 +10933,40 @@ function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.query
   bk.classList.add('gbk');bk.dataset.w=String(innerWidth);bk.dataset.gh=String(hh);H.style.setProperty('padding-top',(pt+EX)+'px','important');
   C.forEach((c,i)=>{c.style.paddingTop=hh+'px';c.style.scrollPaddingTop=hh+'px';if(M[i]!=null)c.style.maxHeight=(M[i]+hh)+'px'})})}
 addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
-function placeGrab(){app.querySelectorAll('.book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
+function placeGrab(){document.querySelectorAll('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
 addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
+/* PHONES: PULL A BOARD UP (JD, Dec 8). A grab bar sits just above the item page's Wants / Offers book and above a market's
+   board. Drag it up (or tap it) and the board opens in a tall sheet where each side scrolls on its own; drag the sheet down
+   or tap × to put it back. The board itself moves into the sheet and back, so everything on it keeps working. The bar shows
+   only when one side has more than L2MIN posts: a short board already fits on the page. */
+const L2MIN=4;let l2Open=null;
+function l2Count(el){const n=s=>el.querySelectorAll(s).length;
+ if(el.classList.contains('book'))return Math.max(n('.lvcol.ca>:not(p)'),n('.lvcol.cb>:not(p)'));
+ return Math.max(n('.split .half.a .list>:not(.bmore):not(.bempty)'),n('.split .half.b .list>:not(.bmore):not(.bempty)'))}
+function l2Pulls(){if(l2Open)return;[app.querySelector('.w>.book'),app.querySelector('#band')].forEach(el=>{if(!el)return;
+ let p=el.previousElementSibling;if(!p||!p.classList.contains('l2pull')){p=document.createElement('button');p.type='button';p.className='l2pull';p.setAttribute('aria-label','Pull the board up to see more');p.innerHTML='<i></i>';el.before(p);l2Bind(p)}
+ const on=l2Count(el)>L2MIN;if(p.classList.contains('on')!==on)p.classList.toggle('on',on)})}
+function l2Bind(p){let y0=null,dy=0,moved=false,t0=0,tg=null;
+ const reset=()=>{if(tg){tg.style.transition='transform .22s ease';tg.style.transform='';const t=tg;setTimeout(()=>{t.style.transition=''},240)}tg=null;y0=null};
+ p.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;y0=e.touches[0].clientY;dy=0;moved=false;t0=e.timeStamp;tg=p.nextElementSibling},{passive:true});
+ p.addEventListener('touchmove',e=>{if(y0==null)return;dy=y0-e.touches[0].clientY;if(Math.abs(dy)>4)moved=true;if(e.cancelable)e.preventDefault();if(tg&&dy>0){tg.style.transition='none';tg.style.transform=`translateY(${-Math.round(Math.min(dy,160)*.55)}px)`}},{passive:false});
+ p.addEventListener('touchend',e=>{if(y0==null)return;const v=dy/Math.max(1,e.timeStamp-t0),go=dy>36||(v>.35&&dy>14),el=tg;if(go){if(el){el.style.transition='';el.style.transform=''}tg=null;y0=null;l2OpenSheet(el)}else reset();if(moved){p.dataset.skip='1';setTimeout(()=>{delete p.dataset.skip},400)}},{passive:true});
+ p.addEventListener('touchcancel',reset,{passive:true});
+ p.addEventListener('click',()=>{if(p.dataset.skip)return;l2OpenSheet(p.nextElementSibling)})}
+function l2Title(el){if(el.classList.contains('book')){const h=app.querySelector('.ghead h1')||app.querySelector('h1');return h?h.textContent.trim():'Wants and offers'}
+ const c=app.querySelector('p.crumb'),t=c&&c.textContent.split('/').pop().trim();return t||'Board'}
+function l2OpenSheet(el){if(!el||l2Open||innerWidth>760||!el.isConnected)return;
+ let box=document.getElementById('l2m');if(box&&!app.contains(box)){box.remove();box=null}if(!box){box=document.createElement('div');box.className='modal';box.id='l2m';box.hidden=true;app.appendChild(box);sheetDrag(box)}
+ const ph=document.createElement('div');ph.className='l2hold';ph.style.height=el.offsetHeight+'px';el.before(ph);
+ box.innerHTML=`<div class="sheet l2sheet" role="dialog" aria-modal="true" aria-labelledby="l2-h"><div class="sheethd"><h2 id="l2-h">${esc(l2Title(el))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="l2slot w"></div></div>`;
+ box.querySelector('.l2slot').appendChild(el);el.classList.add('inl2');l2Open={el,ph,box};box.hidden=false;
+ box.querySelector('[data-close]').onclick=l2Close;box.onclick=e=>{if(e.target===box)l2Close()};
+ requestAnimationFrame(()=>{try{placeGrab()}catch(e){}})}
+function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove('inl2');if(o.ph.isConnected)o.ph.replaceWith(o.el);else o.el.remove();o.box.hidden=true;o.box.innerHTML='';
+ requestAnimationFrame(()=>{try{placeGrab()}catch(e){}l2Pulls()})}
+new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Pulls.f)return;l2Pulls.f=requestAnimationFrame(()=>{l2Pulls.f=0;try{l2Pulls()}catch(e){}})}).observe(app,{childList:true,subtree:true});
+addEventListener('hashchange',()=>{if(l2Open)l2Close()});
+addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close()});
 {const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}try{fromBanner()}catch(e){}return r}}
 
 /* ---------- watchlist ---------- */
