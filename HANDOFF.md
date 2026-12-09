@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796835385-7541
+  - Latest version: 1796852231-51e0
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1247,3 +1247,9 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Markets a member recoloured in Settings keep their own pair (`ck-mktcolors`).
 
 - 1796835385-7541: review colours swapped at JD's ask: `--like` (positives) cyan #67E8F9 / #4CB2CE, `--dislike` (negatives) gold #F5B82E / #EE8D43. The board-tap "market" word follows `--like`, so it is cyan now. JD: the green / red market colours stay.
+
+## Light mode sell colour: rose red (1796852231-51e0)
+
+- JD asked for a brighter red that goes with the green in light mode. `--kind` light (and `--mkb`, the L2 price override and the board map dots) is now pre-flip rgb(255,110,130), which shows rose red #E15064 (was rgb(255,125,105), brick #CF4D39). Dark mode unchanged.
+- The light-mode flip caps how vivid a red can be (about #EE5849 / #E15064 at most). A pure red like #DC2626 would need the sell colour exempted from the flip.
+- Logo work (not in the app): JD bought VectorStock 56905917 (Pro). Scripts in `brand/cobra23/`; the source file and traced art stay out of the repo. Current pick is in that README.

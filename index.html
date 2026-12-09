@@ -5397,10 +5397,10 @@ html[data-theme=light] body #band .split:not(.rated) .half .list a.tick .px,html
    Light mode uses mid-tones made for light backgrounds instead: Cobra = burnt amber #B45309, Kind = ocean cyan #0E7490
    (both reach 3:1+ on the cards for bold prices and buttons, 4.2-4.5:1 on the page), logo mark = amber #D97706.
    Values below are pre-flip (they show as the colours named). Market boards use the same pair in light mode. */
-html[data-theme=light]{--cobra:rgb(24,165,76);--kind:rgb(255,125,105);--snake:#CAD6F0;--tongue:#FF7F8A}
-html[data-theme=light] body :is(#band,.book){--mka:rgb(24,165,76)!important;--mkb:rgb(255,125,105)!important}
+html[data-theme=light]{--cobra:rgb(24,165,76);--kind:rgb(255,110,130);--snake:#CAD6F0;--tongue:#FF7F8A}
+html[data-theme=light] body :is(#band,.book){--mka:rgb(24,165,76)!important;--mkb:rgb(255,110,130)!important}
 html[data-theme=light] body #app .book .lvl>.l .px{color:rgb(24,165,76)!important}
-html[data-theme=light] body #app .book .lvl>.r .px{color:rgb(255,125,105)!important}
+html[data-theme=light] body #app .book .lvl>.r .px{color:rgb(255,110,130)!important}
 
 /* ☰ on desktop too, left of the logo; it opens the menu as a pop-out panel over the page */
 @media(min-width:761px){
@@ -5482,7 +5482,7 @@ html body #band .split.rated>.half.a>h3::after{left:-8px}html body #band .split.
 @media(min-width:761px){html body #band .split.rated>.half.b>h3{padding-left:16px!important}}
 @media(max-width:760px){html body #band .split.rated>.half>h3 .sortw{margin-top:6px}html body #band .split.rated>.half.a>h3::after{left:-5px}html body #band .split.rated>.half.b>h3::after{right:-5px}}
 /* REVIEW COLOURS, LIGHT (Dec 7) — stronger like / dislike in light mode, written pre-flip and measured on screen:
-   rgb(24,165,76) shows as #16A34A (green), rgb(255,125,105) shows as #CF4D39 (brick red) */
+   rgb(24,165,76) shows as #16A34A (green), rgb(255,110,130) shows as #E15064 (rose red) */
 html[data-theme=light]{--like:#4CB2CE;--dislike:#EE8D43}
 /* CARD LISTS (Dec 7) — card rows have a long set, number and rarity line: give it room and cut it with an ellipsis, price right */
 @media(min-width:761px){html body .aglist.tcl a{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 84px 90px!important}}
@@ -10084,7 +10084,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
   if(x.show){const c=el.closest('.jobc')||el;c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('mapflash');setTimeout(()=>c.classList.remove('mapflash'),1600)}
   else{el.scrollIntoView({block:'center'});el.click()}};
  const draw=()=>{lay.clearLayers();marks=[];const V=vis();
-  V.forEach((x,i)=>{const col=isLight()?(x.s==='a'?'rgb(24,165,76)':'rgb(255,125,105)'):(x.s==='a'?'#4ADE80':'#FB7185');L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
+  V.forEach((x,i)=>{const col=isLight()?(x.s==='a'?'rgb(24,165,76)':'rgb(255,110,130)'):(x.s==='a'?'#4ADE80':'#FB7185');L.circle(x.ll,{radius:900,stroke:false,fillColor:col,fillOpacity:.14,interactive:false}).addTo(lay);
    const mk=L.circleMarker(x.ll,{radius:7,color:'#0E1524',weight:2,fillColor:col,fillOpacity:1}).bindPopup(()=>pop(x,i),{closeButton:false,className:'mpop '+x.s,offset:[0,-4],minWidth:Math.min(230,map.getSize().x-110),maxWidth:Math.min(280,map.getSize().x-100),autoPanPaddingTopLeft:[52,12],autoPanPaddingBottomRight:[12,12]}).addTo(lay);mk.on('click',e=>{if(e.originalEvent)L.DomEvent.stop(e.originalEvent);mk.closePopup();goTo(i)});marks.push(mk)});
   $('#mplist').innerHTML=`<div class="mlgrab" aria-hidden="true"><i></i></div><div class="mapctl"><div class="mapsd" role="group" aria-label="Show">${[['all','All'],['a',o.labA||'Wants'],['b',o.labB||'Offers']].map(([k,l])=>`<button type="button" class="${f.side===k?'on':''}" data-ms="${k}" aria-pressed="${f.side===k}">${l}</button>`).join('')}</div>
    <div class="mapmi" role="group" aria-label="Distance">${MAPRAD.map(k=>`<button type="button" class="${f.mi===k?'on':''}" data-mm="${k}" aria-pressed="${f.mi===k}">${k?k+' mi':'Any'}</button>`).join('')}</div></div>
