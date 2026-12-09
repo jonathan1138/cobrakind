@@ -1158,3 +1158,9 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Pull bar removed (live 1796782303-2651)
 - JD: remove the line (the blue pull bar) from the item board and the market board. `L2MIN` is now Infinity, so neither board draws the bar or its extra header row (`l2on`); the sheet code is still there, unused. Set `L2MIN` back to 4 to bring it back.
+
+## Dec 8 — Flash under the market board fixed; consoles timeline is a By year browse page (live 1796783124-b796)
+- Cause: `dockDeal()` hides the whole `.w` that holds the page's deal bar (`.dealdocked`), and on many market pages that `.w` also holds sections, so they are invisible (since Dec 4). Before the board loads, nothing was hidden yet, so those sections flashed below the empty board.
+- Fix: `preDock()` runs straight from the #app MutationObserver (before paint): while `#band` is still empty it hides the deal bar's block at once; `dockDeal()` also pre-hides while loading and un-hides if the board ends up with no frame. Flash frames measured 0 on 8 market pages, desktop and phone.
+- The "Consoles by launch year" timeline was one of those hidden sections (games / modern). It is now its own page: `viewYears(gm)` at `#years` and `#myears` (GMK `yr`), linked as "By year" in the hero's quick links (retro b5, modern b6 — new 6-column desktop rule) and in the games browse panel; parent() and the games section regex know the routes. Removed from viewGames.
+- Still hidden by the same docking (not changed, ask JD): Pinball (Eras, Makers, Browse every machine), Pokémon (Grails, Newest sets, Eras), Magic (Grails, Newest sets, Kinds of set), Funko (Grails, More Funko markets, Lines), each Funko line (Browse all N, More Funko markets).

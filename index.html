@@ -4676,7 +4676,7 @@ html body .w .book .lvmore{border-top:1px solid rgba(255,255,255,.14);margin:0 -
 html body .agbar select.on{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.5)!important;color:#fff!important}
 .jobsep{display:inline-block;width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 4px;vertical-align:middle;align-self:center}
 /* five browse choices (pinball) sit on one row on wider screens */
-@media(min-width:761px){html body .brquick.b5{grid-template-columns:repeat(5,minmax(0,1fr))}html body .brbar:has(.brquick.b5){max-width:960px}html body .brgrp:has(>.brquick.b5){max-width:none}}
+@media(min-width:761px){html body .brquick.b5{grid-template-columns:repeat(5,minmax(0,1fr))}html body .brbar:has(.brquick.b5){max-width:960px}html body .brgrp:has(>.brquick.b5){max-width:none}html body .brquick.b6{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}html body .brbar:has(.brquick.b6){max-width:1100px}html body .brgrp:has(>.brquick.b6){max-width:none}}
 /* job role page: schedule and place pills share a row on desktop, and get a row each on phones */
 @media(min-width:761px){html body .jobpills{display:flex;justify-content:center;flex-wrap:wrap;gap:0 6px;margin:0 0 14px}html body .jobpills>.jobsch{margin:0}}
 @media(max-width:760px){html body .jobsch .jobsep{display:none}}
@@ -5928,8 +5928,8 @@ function item(g,p,i,extra){
 /* sample market and ratings, seeded by game id so they stay put */
 const CONDS={cart:['Sealed','Complete in box','Game and box','Loose'],disc:['Sealed','Complete in case','Disc and case','Disc only'],card:['Complete set','Loose']};
 const MULT=[6,2.2,1.6,1],MULTM=[1.45,1.12,1.04,1];
-const GMK={retro:{cat:'video-games',n:'Retro video games',short:'Retro games',home:'games',all:'all-games',con:'consoles',fr:'franchises',frp:'fr-'},
- modern:{cat:'modern-video-games',n:'Modern video games',short:'Modern games',home:'modern',all:'mall-games',con:'mconsoles',fr:'mfranchises',frp:'mfr-'}};
+const GMK={retro:{cat:'video-games',n:'Retro video games',short:'Retro games',home:'games',all:'all-games',con:'consoles',fr:'franchises',frp:'fr-',yr:'years'},
+ modern:{cat:'modern-video-games',n:'Modern video games',short:'Modern games',home:'modern',all:'mall-games',con:'mconsoles',fr:'mfranchises',frp:'mfr-',yr:'myears'}};
 const gmOf=p=>p&&p.mk==='modern'?'modern':'retro';
 const gmCat=key=>GMK[gmOf(PK[key])].cat;
 const PM=m=>P.filter(p=>gmOf(p)===m);
@@ -6315,16 +6315,10 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const data=await Promise.all(rows.map(r=>load('data/p/'+r[1]+'.json')));
  const M=rows.map((r,k)=>{const p=PK[r[1]],g=data[k].games[r[2]];return {p,g,i:r[2],m:market(p,r[2],g,1)}});
  const tk=(x,side)=>{const o=side==='a'?x.m.wants[0]:x.m.offers[0];return `<a class="tick" href="#g-${x.p.key}-${x.i}-market"><b>${esc(x.g.t)}</b><span class="px">${money(o.p)}</span><small>${esc(x.p.short)}, ${o.d} mi away</small></a>`};
- const max=Math.log(Math.max(...PL.map(p=>p.games))+1),Y0=Math.min(...PL.map(p=>p.year)),Y1=Math.max(...PL.map(p=>p.year)),TC=Y1-Y0+4,yev=TC>24?4:2;
- const lane=[...PL].sort((a,b)=>a.year-b.year||b.games-a.games).map(p=>{const c=Math.max(1,p.year-Y0+1);
-  return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
- const yrs=[];for(let y=Y0;y<Y0+TC;y++)yrs.push(`<span>${(y-Y0)%yev===0&&y<=2026?y:''}</span>`);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick${gm==='modern'?' b5':''}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><div class="brquick ${gm==='modern'?'b6':'b5'}"><a href="#${X.all}" style="--mc:#A99BE0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a><a href="#${X.yr}" style="--mc:#8FBF93"><b>By year</b><small>${gm==='modern'?'Consoles since 2011':'Consoles since 1972'}</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#B98BD9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
  ${bandToggle()}<div id="band"></div>
  <div class="w">${dealBar()}
- <section class="sec"><div class="sechd"><h2>Consoles by launch year</h2><p class="small">Bar length shows library size</p></div>
- <div class="tl" style="--tlc:${TC}"><div class="years">${yrs.join('')}</div><div class="lane">${lane}</div></div></section>
  <p class="note">${gm==='modern'?'Games from the No-Intro lists (3DS, Vita), the Nintendo Revised Switch cart list, the PlayStation and Xbox store catalogs and VGChartz, and Wikipedia for Switch 2. Store titles are limited to established publishers. Covers are stand-ins.':'Games from the No-Intro and Redump lists in the libretro database, GameDB and VGChartz for release years, plus hand-built Magnavox Odyssey and Bally Astrocade lists. Covers are stand-ins.'}</p></div>`;
  st.gscope=st.gscope||{};const sc=()=>st.gscope[gm]||'games';
  mountBand({mk:X.cat,titles:['Wanted near you','For sale near you'],scopes:[['games','Games'],['consoles','Consoles'],['acc','Accessories'],['baskets','Baskets']],scope:sc,setScope:k=>{st.gscope[gm]=k},
@@ -8959,11 +8953,21 @@ const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox=
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
 const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
-const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#A99BE0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#B98BD9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
+const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#A99BE0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],[X.yr,'By year','Consoles by launch year','#8FBF93'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#B98BD9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
 /* a console card opens the market for the console itself; its page links on to the games */
 const conIdx=p=>{let j=p.hw.findIndex(h=>hwIsCon(h.k));if(j<0)j=p.hw.findIndex(h=>h.k==='add-on');return j};
 const conHref=p=>{const j=conIdx(p);return j>=0?`#hw-${p.key}-${j}`:'#p-'+p.key};
 const conFair=p=>{const j=conIdx(p);return j>=0?hwMarket(p,j,1).fair:null};
+/* BY YEAR (JD, Dec 8): every console on its launch year, bar length = library size. It used to sit under the market
+   board, where it was hidden by the docked deal bar and only flashed while the board loaded; now it is a browse page */
+function viewYears(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
+ const max=Math.log(Math.max(...PL.map(p=>p.games))+1),Y0=Math.min(...PL.map(p=>p.year)),Y1=Math.max(...PL.map(p=>p.year)),TC=Y1-Y0+4,yev=TC>24?4:2;
+ const lane=[...PL].sort((a,b)=>a.year-b.year||b.games-a.games).map(p=>{const c=Math.max(1,p.year-Y0+1);
+  return `<a class="plt" href="#p-${p.key}" style="--mc:${MAKERC[p.maker]||'#999'};grid-column:${c} / span 4"><b>${esc(p.short)}</b><span>${esc(p.maker)}, ${fmt(p.games)}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i></a>`}).join('');
+ const yrs=[];for(let y=Y0;y<Y0+TC;y++)yrs.push(`<span>${(y-Y0)%yev===0&&y<=2026?y:''}</span>`);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / By year</p>${gameLinks(X.yr,gm)}${BHEAD(X.home,'Consoles by launch year',`${PL.length} consoles and handhelds from ${Y0} to ${Y1}, each on the year it came out. Bar length shows how many games it has. Pick one to see its games.`,'')}
+ <section class="sec"><div class="tl" style="--tlc:${TC}"><div class="years">${yrs.join('')}</div><div class="lane">${lane}</div></div></section></div>`;
+}
 function viewConsoles(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const M={};PL.forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));
  const groups=Object.entries(M).sort((a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
@@ -10007,7 +10011,7 @@ async function openFav(){NAV.h='watchlist';return;
 
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
-function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
+function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
@@ -11240,7 +11244,7 @@ async function route(){try{sweepPosts()}catch(e){}
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
- const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-|pokemon|pkmn-|mtg)/.test(h)?'home':'';
+ const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers|years|myears)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-|pokemon|pkmn-|mtg)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
@@ -11266,6 +11270,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='admin-fresh')await viewAdminFresh();
   else if(h==='modern')await viewGames('modern');
   else if(h==='mconsoles')viewConsoles('modern');
+  else if(h==='myears')viewYears('modern');
   else if(h==='mall-games')await viewAllGames('modern');
   else if(h==='mgenres')await viewMGenres();
   else if(h==='mpublishers')await viewMPublishers();
@@ -11278,6 +11283,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='welcome')await viewWelcome();
   else if(h==='admin'){await catsFlat();viewAdmin()}
   else if(h==='consoles')viewConsoles();
+  else if(h==='years')viewYears();
   else if(h==='messages')viewMessages();
   else if((m=h.match(/^messages-(\d+)$/)))viewMessages(m[1]);
   else if((m=h.match(/^deal-(\d+)$/)))viewDeal(m[1]);
@@ -11421,6 +11427,8 @@ addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeou
    The real buttons stay where the page drew them (hidden); the docked copies click them. */
 function dockDeal(){const band=document.getElementById('band');if(!band)return;const f=band.querySelector(':scope .bframe, :scope .hotb');
  let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');
+ /* the board is still loading: hide the bar's block now, as it will be once the bar docks, so nothing flashes below the empty board (JD, Dec 8) */
+ if(!f&&src){const w=src.closest('.w'),h=w&&w!==app?w:src;if(!band.children.length){h.classList.add('dealdocked');return}h.classList.remove('dealdocked')}
  if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock','hascorner')}return}
  /* desktop with room beside the centred tabs: the two buttons sit in the board's top corners instead of a bottom strip */
  const tb=f.querySelector(':scope>.lmtabs');let room=0;if(tb&&matchMedia('(min-width:761px)').matches){room=Math.round(tb.getBoundingClientRect().left-f.getBoundingClientRect().left)}
@@ -11434,7 +11442,9 @@ function dockDeal(){const band=document.getElementById('band');if(!band)return;c
  f.classList.remove('hascorner');
  f.appendChild(d);f.classList.add('hasdock');{const mo=f.querySelector(':scope>.more'),hl=f.querySelector(':scope>.hlist');if(mo&&hl){hl.appendChild(mo);mo.classList.add('inlist')}}const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');
  f.style.setProperty('--dk',Math.round(d.offsetHeight)+'px')}
-new MutationObserver(()=>requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})).observe(app,{childList:true,subtree:true});
+/* the pre-hide runs straight away (before the page paints); the docking itself waits a frame */
+function preDock(){const band=document.getElementById('band');if(!band||band.children.length)return;let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');if(!src)return;const w=src.closest('.w');(w&&w!==app?w:src).classList.add('dealdocked')}
+new MutationObserver(()=>{try{preDock()}catch(e){}requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}try{dockDeal()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();loadJobs();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.postsArc=loadPosts('ck-postsarc');st.rates=loadPosts('ck-rates');sweepPosts();updMe();updFav();updAdmin();updMsg();
