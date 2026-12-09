@@ -5757,6 +5757,12 @@ html body .bktag .bks{display:none}
 html body .bkframe .bksh{margin-top:18px}
 html body #app .bkr.show .bkrp b,html body .bkr.show .bkrp b{font-size:14px!important;font-weight:600!important;color:var(--smoke)!important}
 html body .bkpv{margin:14px 2px 0}html body .bkpv a{color:var(--cobra)}
+
+/* member star ratings (Dec 9): yellow everywhere. Light mode is pre-flip #AF870F, which shows dark yellow #A07800 (the flip
+   cannot make a bright yellow, and bright yellow would not read on the light page anyway). :is(...,#zzstar) lifts the
+   specificity above the older market-board star rules. Empty stars keep their dim colour. */
+:root{--star:#FACC15}html[data-theme=light]{--star:#AF870F}
+html body :is(.stars,.rbys,.sts,.l2st,.rmst,.cmst,.rstars button.on,#zzstar){color:var(--star)!important}
 </style>
 </head>
 <body>
@@ -8803,7 +8809,7 @@ async function celebratePost(x,cross){cross=cross||[];
   <h2 id="celh">${h}</h2><p>${line}</p>
   <div class="celbtns"><a class="celgo" href="${mkt}">Go to the market</a>${pk?`<a class="celsee" href="#post-${pk}">See your listing</a>`:''}</div>
   ${C.length?`<div class="celmx ${want?'b':'a'}"><p class="celmxh"><b>Match candidates</b><span>Your price crosses ${C.length===1?'1 '+(want?'seller':'buyer'):C.length+' '+(want?'sellers':'buyers')}. We gave ${C.length===1?'them':'each of them'} a heads-up. Say hi to agree on a deal.</span></p>
-  <ul>${C.map(({o,th})=>`<li><span class="av" style="--ac:${o.ac||'#3a4560'}" aria-hidden="true">${esc(o.ini||o.n.slice(0,2))}</span><span class="cmw"><b>${esc(o.n)}</b><small>★${o.st||3}${o.d?` · ${o.d} mi away`:''}</small></span><b class="cmp">${money(o.p)}</b><a class="cmgo" href="#messages-${th.id}">Message</a></li>`).join('')}</ul></div>`:''}
+  <ul>${C.map(({o,th})=>`<li><span class="av" style="--ac:${o.ac||'#3a4560'}" aria-hidden="true">${esc(o.ini||o.n.slice(0,2))}</span><span class="cmw"><b>${esc(o.n)}</b><small><span class="cmst">★${o.st||3}</span>${o.d?` · ${o.d} mi away`:''}</small></span><b class="cmp">${money(o.p)}</b><a class="cmgo" href="#messages-${th.id}">Message</a></li>`).join('')}</ul></div>`:''}
   <button type="button" class="celstay">Stay here</button></div></div>`);
  bg=document.getElementById('celeb');const close=()=>{bg.classList.add('out');setTimeout(()=>bg.remove(),180);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.celx').onclick=close;bg.querySelector('.celstay').onclick=close;bg.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.remove();removeEventListener('keydown',k)}));
