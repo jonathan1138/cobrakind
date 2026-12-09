@@ -5820,8 +5820,7 @@ const imgMode=mk=>IMGP.mode[mk]||'drawn';
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
 const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json',cars:'data/art/cars.json'};
-const IMGART2={};const IMGARTF2={retro:'data/art/retro_v2.json',pinball:'data/art/pinball_v2.json'};
-async function imgPrep(){await Promise.all(Object.entries(IMGARTF2).filter(([k])=>imgMode(k)!=='generic'&&!IMGART2[k]).map(([k,f])=>load(f).then(d=>{IMGART2[k]=d}).catch(()=>{})).concat(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{}))))}
+async function imgPrep(){await Promise.all(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})))}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
 /* Generic = the market's stand-in (cartridge, cabinet, box, card tile…), which is the original drawing function (objD etc.).
    Drawn = the item's own drawing laid over it (gbox, pinDraw, popDraw, hwDraw, carDraw, cardDraw). Real = the real picture over that,
@@ -5867,33 +5866,16 @@ function pinArt(k,c1,c2,h){switch(k){
  case 'paw':return `<ellipse cx="50" cy="38" rx="11" ry="9" fill="${c2}"/>`+[[36,24],[46,18],[56,18],[66,24]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4.5" ry="5.5" fill="${c2}"/>`).join('');
  case 'sun':return `<circle cx="50" cy="40" r="16" fill="${c2}"/><path d="M0 46 H100 V60 H0Z" fill="${c1}" opacity=".7"/><path d="M0 50 q12 -4 25 0 t25 0 t25 0 t25 0" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6"/>`;
  default:return gbGlyph(k||'stick',c2,50,32,2.2)}}
-function pinDraw(m,pal){const str=(IMGART2.pinball||{})[m.i];let lay=null;try{lay=str?D2.dec(str):null}catch(e){}
+function pinDraw(m,pal){let lay=d2lay('pinball',m.i);
  if(!lay){const [q0,q1,q2]=dpal(m.t+m.mf);lay=D2.synth('pd'+m.i,[pal&&pal[1]||gbMix(q0,'#14161C',.45),pal&&pal[2]||gbMix(q1,'#14161C',.35),pal&&pal[3]||q2,pal&&pal[4]||gbMix(q0,'#ffffff',.25)],false)}
- return D2.pin({t:m.t,mf:m.mf,y:m.y,era:m.era,th:m.th},lay)}
+ return d2tag(D2.pin({t:m.t,mf:m.mf,y:m.y,era:m.era,th:m.th},lay),'pinball|'+m.i,()=>pinDraw(m,pal))}
 
 /* Funko: a Pop! box with a drawn figure: big head, colours from the line, features from words in the title */
 const FKLINE={'Star Wars':['#1B1B1B','#F2C94C'],'Marvel':['#C8102E','#F6F3EA'],'DC':['#1E4FA8','#F6F3EA'],'DC Comics':['#1E4FA8','#F6F3EA'],'Disney':['#2563A8','#F6F3EA'],'Harry Potter':['#6B1E2B','#D8B45A'],
  'Animation':['#F08A24','#1B1B1B'],'Games':['#2E8B57','#F6F3EA'],'Television':['#1F6F8B','#F6F3EA'],'Movies':['#B3122E','#F6F3EA'],'Rocks':['#2B2B2B','#E0457B'],'Music':['#2B2B2B','#E0457B'],
  'WWE':['#151515','#D62828'],'Sports':['#0B5394','#F6F3EA'],'Anime':['#E8522F','#F6F3EA'],'Ad Icons':['#D9372B','#F7D046'],'Freddy Funko':['#F28C28','#1B1B1B'],'Pokémon':['#F2C94C','#2A75BB'],'Heroes':['#1E4FA8','#F6F3EA']};
 const SKIN=['#F5D2B8','#E8B894','#C98E6B','#9C6644','#6B4430','#F1C27D'],HAIRC=['#2B1B12','#5A3A22','#C9A26B','#E8D27A','#9A9A9A','#B8392F','#1B1B1B'];
-function popDraw(m,line,num){
- const L0=line||m.l||'Pop!',h=hash('pop'+m.i+m.t),fl=FKLINE[L0]||FKLINE[(m.s||'')]||null,[q0,q1,q2]=dpal(L0+m.t);
- const box=fl?fl[0]:gbMix(q0,'#14161C',.25),acc=fl?fl[1]:'#F6F3EA',t=m.t.toLowerCase(),skin=SKIN[h%SKIN.length],hair=HAIRC[(h>>>3)%HAIRC.length],suit=gbLum(q1)>.45?gbMix(q1,'#14161C',.35):q1,suit2=q2;
- const helm=/helmet|trooper|robot|iron man|mask|droid|astronaut|knight|armor|armour|mandalorian|vader|ghost face|stormtrooper/.test(t),hat=/hat|cowboy|wizard|witch|pirate|captain|santa|chef|cap\b/.test(t),cape=/cape|super|batman|superman|thor|dracula|vampire/.test(t);
- const glow=/glow/.test(t),metal=/metallic|gold|chrome|silver|diamond/.test(t),flock=/flocked/.test(t),ride=/ride|car|bike|vehicle|w\/ /.test(t)&&/ride/.test((m.k||'')+t);
- const cid=dId('pp'),hc=helm?suit2:skin,eye='#141414',sk=metal?`url(#${cid}m)`:glow?'#B6F5A8':hc;
- const cs=metal?`url(#${cid}m)`:suit,ol='stroke="#14161C" stroke-width=".7"';
- const fig=`<ellipse cx="50" cy="101" rx="20" ry="3" fill="#000" opacity=".25"/>${cape?`<path d="M38 66 L31 98 H69 L62 66 Z" fill="${suit2}" ${ol}/>`:''}
-  <rect x="31" y="67" width="9" height="20" rx="4.5" fill="${cs}" ${ol}/><rect x="60" y="67" width="9" height="20" rx="4.5" fill="${cs}" ${ol}/><circle cx="35.5" cy="88" r="3.6" fill="${helm||glow?cs:skin}" ${ol}/><circle cx="64.5" cy="88" r="3.6" fill="${helm||glow?cs:skin}" ${ol}/>
-  <rect x="39" y="64" width="22" height="28" rx="5" fill="${cs}" ${ol}/><rect x="39" y="80" width="22" height="3" fill="${suit2}" opacity=".8"/><rect x="39.5" y="91" width="9.5" height="8" rx="2.5" fill="${gbMix(suit,'#111',.55)}" ${ol}/><rect x="51" y="91" width="9.5" height="8" rx="2.5" fill="${gbMix(suit,'#111',.55)}" ${ol}/>
-  <rect x="29" y="28" width="42" height="38" rx="13" fill="${sk}" ${ol}/>${helm?`<rect x="34" y="42" width="32" height="9" rx="4.5" fill="#141414" opacity=".88"/><path d="M38 58 H62" stroke="#14161C" stroke-width="1.2" opacity=".5"/>`:`<ellipse cx="41.5" cy="49" rx="3.6" ry="4.3" fill="${eye}"/><ellipse cx="58.5" cy="49" rx="3.6" ry="4.3" fill="${eye}"/><ellipse cx="50" cy="55" rx="1.2" ry=".8" fill="#14161C" opacity=".35"/>`}
-  ${!helm&&!hat?`<path d="M29 44 C28 24 72 24 71 44 C66 34 57 31 50 33 C43 31 34 34 29 44Z" fill="${hair}" ${ol}/>`:''}${hat?`<path d="M23 35 H77 L69 31 C67 18 33 18 31 31 Z" fill="${suit2}" ${ol}/>`:''}${flock?`<rect x="29" y="28" width="42" height="38" rx="13" fill="#fff" opacity=".2"/>`:''}`;
- const title=dLines(m.t.replace(/\s*\(.*?\)\s*/g,' ').trim()||m.t,16,2);
- return `<svg viewBox="0 0 100 125" role="img" aria-label="${esc(m.t)}, Funko box (drawn)"><defs><linearGradient id="${cid}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E7A0"/><stop offset=".5" stop-color="#C9A23A"/><stop offset="1" stop-color="#FFF4C4"/></linearGradient></defs>
-  <rect width="100" height="125" rx="4" fill="${box}"/><rect x="4" y="4" width="92" height="15" rx="2" fill="${acc}"/>${dTxt(L0.toUpperCase().slice(0,18),8,14.6,7,box,'start')}
-  <circle cx="86" cy="11.5" r="8" fill="${box}" stroke="${acc}" stroke-width="1.2"/>${dTxt(num||'POP',86,14.2,num&&String(num).length>3?5:6.5,acc)}
-  <rect x="9" y="23" width="82" height="${title.length>1?78:84}" rx="3" fill="${gbMix(acc,box,.15)}" opacity=".92"/><g>${fig}</g>
-  ${title.map((x,k)=>dTxt(x,50,(title.length>1?111:115)+k*8,6.6,acc)).join('')}${m.x?`<circle cx="18" cy="96" r="9" fill="${['#F2C94C','#E0457B','#4EA8DE','#81B29A'][h%4]}"/>${dTxt(String(m.x).slice(0,7).toUpperCase(),18,97.8,3.4,'#141414')}`:''}</svg>`}
+function popDraw(m,line,num){return D2.pop(Object.assign({},m,{l:line||m.l,n:num||''}))}
 
 /* game hardware: the retail box, with the device drawn on the front */
 function hwDraw(p,j){const hw=p.hw[j],c=MAKERC[p.maker]||'#8A8F99',[q0,q1]=dpal(p.key+hw.n),k=hw.k,ink='#F6F3EA',body=gbMix(c,'#1A1A1A',.55);
@@ -5922,15 +5904,13 @@ function carDraw(e){const h=hash('car'+e.s),paint=CARPAINT[h%CARPAINT.length],bs
 function cardDraw(c,pal,mtg){const h=hash((mtg?c.s.code+c.cn:c.id)+'cd'),fr=pal&&pal[1]||(mtg?mtgCol(c):tcCol(c)),a0=pal&&pal[2]||gbMix(fr,'#ffffff',.3),a1=pal&&pal[3]||gbMix(fr,'#14161C',.3),a2=pal&&pal[4]||'#F2CC8F';
  const cid=dId('cd'),bd=mtg?(c.b==='w'?'#F2F0EA':'#141414'):(c.s&&c.s.y>=2023?'#C9CDD2':'#F2C94C'),ink=gbInk(fr),name=String(c.t).split(' // ')[0];
  const L=dLines(name,mtg?20:17,1),sub=mtg?(String(c.tl||'').split(' — ')[0]||''):(c.hp?c.hp+' HP':c.sup||'');
- const art=(h%3===0)?`<circle cx="${16+h%30}" cy="${23+h%8}" r="${6+h%5}" fill="${a2}"/><path d="M6 ${mtg?44:42} Q20 ${34+h%6} 32 40 T57 ${36+h%6} V52 H6Z" fill="${a1}"/>`
-  :(h%3===1)?`<path d="M6 52 L19 30 L28 40 L40 24 L57 44 V52Z" fill="${a1}"/><circle cx="${46-h%20}" cy="21" r="4" fill="${a2}"/>`
-  :`<ellipse cx="31.5" cy="${33+h%4}" rx="${11+h%5}" ry="${9+h%4}" fill="${a2}"/><ellipse cx="${27+h%8}" cy="${30+h%4}" rx="5" ry="4" fill="${a1}" opacity=".85"/><path d="M6 ${mtg?46:44} H57 V52 H6Z" fill="${a1}" opacity=".6"/>`;
- return `<svg viewBox="0 0 63 88" role="img" aria-label="${esc(name)} card (drawn)"><rect width="63" height="88" rx="3.2" fill="${bd}"/><rect x="2.6" y="2.6" width="57.8" height="82.8" rx="2" fill="${fr}"/>
+ const G=mtg?'mtg/'+d2b(c.s.code,32):'pk/'+d2b(c.s.id,16),id=mtg?c.s.code+'/'+c.cn:c.s.id+'/'+c.n;let lay=d2lay(G,id);if(!lay)lay=D2.synth(id+'cd',[fr,a0,a1,a2],[5,3]);
+ return d2tag(`<svg viewBox="0 0 63 88" role="img" aria-label="${esc(name)} card (drawn)"><rect width="63" height="88" rx="3.2" fill="${bd}"/><rect x="2.6" y="2.6" width="57.8" height="82.8" rx="2" fill="${fr}"/>
   <rect x="5" y="5" width="53" height="7" rx="1.4" fill="${gbMix(fr,'#ffffff',.35)}"/>${dTxt(L[0],7,10.3,mtg?4:4.4,gbInk(gbMix(fr,'#ffffff',.35)),'start')}${sub?dTxt(String(sub).slice(0,10),56,10.3,3.2,gbInk(gbMix(fr,'#ffffff',.35)),'end',600):''}
-  <defs><clipPath id="${cid}"><rect x="6" y="14" width="51" height="${mtg?36:34}" rx="1"/></clipPath></defs><rect x="6" y="14" width="51" height="${mtg?36:34}" fill="${a0}"/><g clip-path="url(#${cid})">${art}</g>
+  ${D2.field(lay,6,14,51,mtg?36:34,cid,{rx:1})}
   ${mtg?`<rect x="5" y="52" width="53" height="5.6" rx="1" fill="${gbMix(fr,'#ffffff',.35)}"/>${dTxt(String(c.tl||'').slice(0,30),7,56,3,'#14161C','start',600)}<rect x="6" y="59" width="51" height="23" rx="1" fill="#EFE9DA"/>`
   :`<rect x="6" y="50" width="51" height="30" rx="1" fill="${gbMix(fr,'#ffffff',.55)}"/>`}
-  ${[0,1,2].map(i=>`<rect x="9" y="${(mtg?63:55)+i*5}" width="${40-i*9}" height="1.6" rx=".8" fill="#14161C" opacity=".3"/>`).join('')}</svg>`}
+  ${[0,1,2].map(i=>`<rect x="9" y="${(mtg?63:55)+i*5}" width="${40-i*9}" height="1.6" rx=".8" fill="#14161C" opacity=".3"/>`).join('')}</svg>`,G+'|'+id,()=>cardDraw(c,pal,mtg))}
 
 /* every viewer follows the shared policy: watch settings/images and redraw when it changes */
 async function imgPolicyWatch(){const db=await frDb();if(!db)return;
@@ -6597,7 +6577,7 @@ function gbGlyph(k,c,x,y,s){const P=(a)=>a.map(v=>+(v).toFixed(1));
 function gbWrap(t,n){const L=[];let cur='';t.split(/\s+/).forEach(w=>{if((cur+' '+w).trim().length<=n)cur=(cur+' '+w).trim();else{if(cur)L.push(cur);cur=w}});if(cur)L.push(cur);return L}
 function gbMix(a,b,t){const A=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)),B=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 /* DRAWN v2 (Dec 9): the item's own box or backglass form, drawn from its facts plus the colour layout of the real picture
-   (data/art/retro_v2.json, pinball_v2.json: colours only, never the artwork). Items without a real picture get a made-up layout
+   (data/art/v2/<group>.json, loaded lazily: colours only, never the artwork). Items without a real picture get a made-up layout
    from their own colours. Prototype and tools: tools/art/drawn2. */
 const D2=(function(){
   let N = 0;
@@ -6681,8 +6661,16 @@ const D2=(function(){
     nes: { w: 100, h: 136 }, snes: { w: 136, h: 100 }, genesis: { w: 100, h: 136 }, n64: { w: 136, h: 100 },
     gameboy: { w: 100, h: 100 }, gbc: { w: 100, h: 100 }, gba: { w: 100, h: 100 }, psx: { w: 100, h: 100 }, atari2600: { w: 100, h: 136 }
   };
+  // keep cases: [banner, banner text, label, height, case colour]
+  const CASEB = { ps2: ['#111214', '#F6F3EA', 'PlayStation 2', 140, '#111214'], xbox: ['#1B1B1B', '#6CC24A', 'XBOX', 140, '#111214'], x360: ['#7AC142', '#FFFFFF', 'XBOX 360', 140, '#E6E7E9'],
+    ps3: ['#111214', '#F6F3EA', 'PS3', 140, '#111214'], wii: ['#F2F2F2', '#2A2C31', 'Wii', 140, '#F2F2F2'], gc: ['#1A1A1D', '#F6F3EA', 'GAMECUBE', 136, '#1A1A1D'],
+    nds: ['#F2F2F2', '#2A2C31', 'NINTENDO DS', 110, '#F2F2F2'], '3ds': ['#F2F2F2', '#C8102E', 'NINTENDO 3DS', 110, '#F2F2F2'], psp: ['#D8DCE0', '#2A2C31', 'PSP', 160, '#D8DCE0'],
+    vita: ['#1F4FA8', '#FFFFFF', 'PS VITA', 160, '#1F4FA8'], wiiu: ['#1E9BD7', '#FFFFFF', 'Wii U', 140, '#1E9BD7'], ps4: ['#1F4FA8', '#FFFFFF', 'PS4', 140, '#1F4FA8'],
+    xone: ['#107C10', '#FFFFFF', 'XBOX ONE', 140, '#107C10'], switch: ['#E60012', '#FFFFFF', 'NINTENDO SWITCH', 160, '#E60012'], ps5: ['#F2F2F2', '#111214', 'PS5', 140, '#F2F2F2'],
+    xsx: ['#107C10', '#FFFFFF', 'XBOX SERIES X|S', 140, '#111214'], switch2: ['#E60012', '#FFFFFF', 'NINTENDO SWITCH 2', 160, '#E60012'] };
+  const JEWEL = { psx: 'PLAYSTATION', dreamcast: 'DREAMCAST', saturn: 'SEGA SATURN', segacd: 'SEGA CD', '3do': '3DO', tgcd: 'TURBOGRAFX-CD', neogeocd: 'NEO GEO CD', cdi: 'CD-i', pcfx: 'PC-FX', jaguarcd: 'JAGUAR CD' };
   function box(it, lay) {
-    const f = FORMS[it.plat] || { w: 100, h: 136 }, id = 'b' + (++N), [main, sub] = split(it.t);
+    const f = FORMS[it.plat] || (CASEB[it.plat] ? { w: 100, h: CASEB[it.plat][3] } : JEWEL[it.plat] ? { w: 100, h: 100 } : { w: 100, h: 136 }), id = 'b' + (++N), [main, sub] = split(it.t);
     const avg = L => '#' + [0, 1, 2].map(i => Math.round(L.reduce((a, g) => a + rgb(g)[i], 0) / L.length).toString(16).padStart(2, '0')).join('');
     const band = avg(lay.grid.slice(0, lay.cols * 2)), tc = titleCol(lay.title, band), st = lum(tc) > .45 ? '#101114' : (lum(band) < .45 ? '#F6F3EA' : null);
     const meta = esc([it.p, it.y].filter(Boolean).join(' · '));
@@ -6722,17 +6710,23 @@ const D2=(function(){
         s += `<rect width="100" height="100" fill="#F2F2F0"/><rect x="0" y="0" width="16" height="100" fill="${sp}"/><text transform="translate(10.8 95) rotate(-90)" font-family="Inter,sans-serif" font-size="5.6" font-weight="800" fill="${ink(sp)}" letter-spacing=".6">GAME BOY ADVANCE</text>`;
         s += field(lay, 19, 3, 78, 86, id) + T(22, 6, 72, 14, {}) + `<text x="97" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="#2A2C31">${meta}</text>`;
         break }
-      case 'psx': { // jewel case: black spine with the stripe, square art
-        s += `<rect width="100" height="100" fill="#0C0C0E"/>` + field(lay, 12, 0, 88, 100, id);
-        s += `<rect x="0" y="0" width="12" height="100" fill="#0C0C0E"/><rect x="10.4" y="0" width=".8" height="100" fill="#5B5E66"/>`;
-        s += `<text transform="translate(8.6 94) rotate(-90)" font-family="Inter,sans-serif" font-size="4.2" font-weight="800" fill="#F6F3EA" letter-spacing=".8">PLAYSTATION</text>` + T(16, 5, 80, 15, {}) + `<text x="96" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${ink(lay.grid[lay.grid.length - 1])}">${meta}</text>`;
-        break }
       case 'atari2600': { // box in the publisher's colour, title band on top, art below
         const fr = lay.frame, fi = ink(fr);
         s += `<rect width="100" height="136" fill="${fr}"/>` + field(lay, 6, 30, 88, 92, id);
         s += T(6, 6, 88, 15, { col: titleCol(lay.title, fr), stroke: null }) + `<text x="94" y="131.5" text-anchor="end" font-family="Inter,sans-serif" font-size="4" font-weight="700" fill="${fi}">${meta}</text><text x="6" y="131.5" font-family="Inter,sans-serif" font-size="4" font-weight="800" fill="${fi}" letter-spacing=".6">ATARI 2600</text>`;
         break }
-      default: { s += `<rect width="100" height="136" fill="${lay.frame}"/>` + field(lay, 6, 6, 88, 114, id) + T(9, 9, 82, 15, {}) }
+      default: {
+        if (CASEB[it.plat]) { // keep case: platform banner across the top, art below
+          const [bn, bt, lab, H, cc] = CASEB[it.plat], bh = H > 120 ? 12 : 10, mi = ink(cc);
+          s += `<rect width="100" height="${H}" rx="3" fill="${cc}"/><rect x="0" y="0" width="3" height="${H}" fill="#000" opacity=".18"/><rect x="3" y="3" width="94" height="${bh}" fill="${bn}"/>`
+            + `<text x="6" y="${3 + bh * .72}" font-family="Inter,sans-serif" font-size="${bh * .56}" font-weight="800" fill="${bt}" letter-spacing=".4">${esc(lab)}</text>`
+            + field(lay, 3, 3 + bh, 94, H - bh - 13, id) + T(6, 6 + bh, 88, H > 150 ? 15 : 13, {})
+            + `<text x="96" y="${H - 3.6}" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${mi}">${meta}</text>`;
+        } else if (JEWEL[it.plat]) { // jewel case: dark spine with the platform name, square art
+          s += `<rect width="100" height="100" fill="#0C0C0E"/>` + field(lay, 12, 0, 88, 100, id) + `<rect x="0" y="0" width="12" height="100" fill="#0C0C0E"/><rect x="10.4" y="0" width=".8" height="100" fill="#5B5E66"/>`
+            + `<text transform="translate(8.6 96) rotate(-90)" font-family="Inter,sans-serif" font-size="${JEWEL[it.plat].length > 11 ? 3.6 : 4.2}" font-weight="800" fill="#F6F3EA" letter-spacing=".6">${esc(JEWEL[it.plat])}</text>` + T(16, 5, 80, 15, {})
+            + `<text x="96" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${ink(lay.grid[lay.grid.length - 1])}">${meta}</text>`;
+        } else s += `<rect width="100" height="136" fill="${lay.frame}"/>` + field(lay, 6, 6, 88, 114, id) + T(9, 9, 82, 15, {}) }
     }
     { const [px, py, pw, ph] = field.last, dk = mix(lay.grid[lay.grid.length - 1], '#0B0C10', .55); s += chip(GENRE(it.g), px + pw - 10, py + ph - 10, 7.6, dk) }
     return `<svg class="gbox" viewBox="0 0 ${f.w} ${f.h}" role="img" aria-label="${esc(it.t)} box (drawn)">${s}</svg>`
@@ -6765,42 +6759,104 @@ const D2=(function(){
     { const [px, py, pw, ph] = field.last; s += /Dot matrix/.test(era) ? chip(THEME(it.th || ''), px + pw - 9, py + ph - 9, 6.6, mix(lay.grid[0], '#0B0C10', .6)) : chip(THEME(it.th || ''), px + pw - 8.5, py + ph - 8.5, 6, mix(lay.grid[0], '#0B0C10', .6)) }
     return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(it.t)} backglass (drawn)">${s}</svg>`
   }
-  const novi = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < .035) return h;
-    let H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) H += 360;
-    return H >= 250 && H <= 330 ? mix(h, d < .15 ? '#5A6470' : '#3F6FB8', .75) : h };
   // compact layout string -> layout: C R n PAL(n*3) GRID(C*R) TITLE(3) LEFT(3) FRAME(3); 12-bit colours
   const x3 = s => '#' + s.split('').map(c => c + c).join('');
   function dec(s) {
     const cols = +s[0], rows = +s[1], n = parseInt(s[2], 16), pal = [];
-    let k = 3; for (let j = 0; j < n; j++, k += 3) pal.push(novi(x3(s.slice(k, k + 3))));
+    let k = 3; for (let j = 0; j < n; j++, k += 3) pal.push(x3(s.slice(k, k + 3)));
     const grid = []; for (let j = 0; j < cols * rows; j++) grid.push(pal[parseInt(s[k++], 16)] || pal[0]);
     return { cols, rows, grid, title: x3(s.slice(k, k + 3)), left: x3(s.slice(k + 3, k + 6)), frame: x3(s.slice(k + 6, k + 9)) } }
   // no real picture: a made-up layout from the item's own colours (never violet), so every item still gets the new form
+  const novi = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; if (d < .12) return h;
+    let H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H *= 60; if (H < 0) H += 360;
+    return H >= 252 && H <= 324 ? mix(h, '#3F6FB8', .7) : h };
   function synth(seed, C, tall = true) {
-    C = C.map(novi); const h = hsh(String(seed)), cols = tall ? 5 : 8, rows = tall ? 7 : 5, grid = [], ang = (h % 4);
+    C = C.map(novi); const h = hsh(String(seed)), [cols, rows] = Array.isArray(tall) ? tall : tall ? [5, 7] : [8, 5], grid = [], ang = (h % 4);
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const t = ang === 0 ? j / rows : ang === 1 ? (i + j) / (cols + rows) : ang === 2 ? Math.hypot(i - cols / 2, j - rows / 2) / Math.hypot(cols / 2, rows / 2) : (cols - i + j) / (cols + rows);
       const b = Math.min(2, Math.floor(t * 3 + ((h >>> ((i * 3 + j) % 24)) % 100) / 260)); grid.push(C[1 + b] || C[1]) }
     return { cols, rows, grid, title: C[3] || '#F6F3EA', left: C[0], frame: C[0] } }
-  return { box, pin, dec, synth };
+  const pop = (function () {
+  let N = 0;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const dec = s => String(s ?? '').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+  const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  const ink = h => lum(h) > .42 ? '#14161C' : '#F6F3EA';
+  const hsh = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 };
+  // line colours: [box, header text / accent]; none violet
+  const LINE = { 'Star Wars': ['#17181B', '#F2C94C'], 'Marvel': ['#C8102E', '#F6F3EA'], 'Disney': ['#2563A8', '#F6F3EA'], 'Television': ['#1F6F8B', '#F6F3EA'],
+    'Movies': ['#B3122E', '#F6F3EA'], 'Animation': ['#F08A24', '#17181B'], 'Games': ['#2E8B57', '#F6F3EA'], 'DC Heroes': ['#1E4FA8', '#F6F3EA'], 'Music': ['#24252A', '#F0A0B8'],
+    'Harry Potter': ['#6B1E2B', '#D8B45A'], 'Ad Icons': ['#D9372B', '#F7D046'], 'Rides': ['#0E7C86', '#F6F3EA'], 'WWE': ['#151515', '#D62828'], 'Freddy Funko': ['#F28C28', '#17181B'],
+    'Football': ['#0B5394', '#F6F3EA'], 'Game of Thrones': ['#2B2B2B', '#C9B37E'], 'Pop! Asia': ['#D84A3A', '#F6F3EA'], 'Icons': ['#2B2B2B', '#E6C35C'], 'Retro Toys': ['#E9503A', '#F7D046'], '8-Bit': ['#2C6E49', '#F6F3EA'] };
+  const SPARE = ['#2563A8', '#B3122E', '#2E8B57', '#F08A24', '#1F6F8B', '#C8102E', '#0E7C86', '#24252A'];
+  const SHOP = [[/sdcc|nycc|eccc|wondercon|convention|fall con|summer con/i, '#E8B83A', '#17181B'], [/hot topic/i, '#111111', '#E23B3B'], [/walmart/i, '#1E5BB8', '#F7D046'],
+    [/amazon/i, '#232F3E', '#F29A2E'], [/target/i, '#CC0000', '#F6F3EA'], [/gamestop/i, '#111111', '#E23B3B'], [/funko shop|funko/i, '#F28C28', '#17181B'], [/boxlunch/i, '#2C8C8C', '#F6F3EA'],
+    [/collector corps/i, '#C8102E', '#F6F3EA'], [/barnes/i, '#2F5D3A', '#F6F3EA'], [/walgreens/i, '#E31837', '#F6F3EA'], [/best buy/i, '#0046BE', '#FFE000'], [/.*/, '#F6F3EA', '#17181B']];
+  const SKIN = ['#F5D2B8', '#E8B894', '#C98E6B', '#9C6644', '#6B4430', '#F1C27D'], HAIR = ['#2B1B12', '#5A3A22', '#C9A26B', '#E8D27A', '#9A9A9A', '#B8392F', '#1B1B1B'];
+  const OUT = ['#2E6FB8', '#C8102E', '#2E8B57', '#E8B83A', '#1F6F8B', '#E9503A', '#3A3F4A', '#F6F3EA', '#0E7C86', '#8B5A2B'];
+
+  function figure(cx, base, s, h, o) { // a generic vinyl figure: big head, small body; colours only
+    const skin = o.glow ? '#BDF5B0' : SKIN[h % SKIN.length], hair = o.glow ? '#8BE07A' : HAIR[(h >>> 3) % HAIR.length], suit = o.glow ? '#9EEB8E' : OUT[(h >>> 6) % OUT.length], suit2 = OUT[(h >>> 9) % OUT.length];
+    const st = 'stroke="#17181B" stroke-width=".8" stroke-linejoin="round"', y = base;
+    const hw = 17 * s, hh = 15 * s, hy = y - 36 * s;
+    return `<ellipse cx="${cx}" cy="${y + 1}" rx="${13 * s}" ry="${2.4 * s}" fill="#000" opacity=".18"/>
+      <rect x="${cx - 7.5 * s}" y="${y - 7 * s}" width="${6.6 * s}" height="${7 * s}" rx="${1.5 * s}" fill="${mix(suit2, '#17181B', .45)}" ${st}/><rect x="${cx + .9 * s}" y="${y - 7 * s}" width="${6.6 * s}" height="${7 * s}" rx="${1.5 * s}" fill="${mix(suit2, '#17181B', .45)}" ${st}/>
+      <rect x="${cx - 12 * s}" y="${y - 22 * s}" width="${5 * s}" height="${13 * s}" rx="${2.5 * s}" fill="${suit}" ${st}/><rect x="${cx + 7 * s}" y="${y - 22 * s}" width="${5 * s}" height="${13 * s}" rx="${2.5 * s}" fill="${suit}" ${st}/>
+      <rect x="${cx - 8.5 * s}" y="${y - 23 * s}" width="${17 * s}" height="${17 * s}" rx="${3 * s}" fill="${suit}" ${st}/><rect x="${cx - 8.5 * s}" y="${y - 12 * s}" width="${17 * s}" height="${2.4 * s}" fill="${suit2}"/>
+      <ellipse cx="${cx}" cy="${hy}" rx="${hw}" ry="${hh}" fill="${skin}" ${st}/>
+      <path d="M${cx - hw} ${hy - 1 * s} Q${cx - hw} ${hy - hh - 3 * s} ${cx} ${hy - hh - 1 * s} Q${cx + hw} ${hy - hh - 3 * s} ${cx + hw} ${hy - 1 * s} Q${cx + hw * .55} ${hy - hh * .55} ${cx} ${hy - hh * .62} Q${cx - hw * .55} ${hy - hh * .55} ${cx - hw} ${hy - 1 * s}Z" fill="${hair}" ${st}/>
+      <ellipse cx="${cx - 6.2 * s}" cy="${hy + 2.5 * s}" rx="${2.6 * s}" ry="${3 * s}" fill="#17181B"/><ellipse cx="${cx + 6.2 * s}" cy="${hy + 2.5 * s}" rx="${2.6 * s}" ry="${3 * s}" fill="#17181B"/>
+      <ellipse cx="${cx - 8 * s}" cy="${hy - 6 * s}" rx="${5 * s}" ry="${2.4 * s}" fill="#fff" opacity=".28"/>`
+  }
+
+  function pop(m) {
+    const id = 'f' + (++N), t = dec(m.t), h = hsh(t + m.i), line = m.l || 'Pop!', L = LINE[line] || [SPARE[hsh(line) % SPARE.length], '#F6F3EA'];
+    const box = L[0], acc = L[1], win = mix(box, '#FFFFFF', .86);
+    const main = t.replace(/\s*[\(\[].*$/, '') || t, extra = (t.match(/[\(\[]([^\)\]]+)[\)\]]/g) || []).map(x => x.slice(1, -1)).filter(x => !/^(2-pack|sdcc|nycc|eccc)$/i.test(x)).slice(0, 2).join(' · ');
+    const v = (m.v || (t.match(/glow|flocked|metallic|chrome|diamond|glitter|chase/i) || [''])[0]).toString();
+    const two = m.pk || /2-pack|&/.test(t), ride = /ride/i.test(line);
+    // white box: the line's colour on the side panel, the header band, the window frame and the name
+    const paper = '#F4F2EC', lc = lum(box) > .7 ? mix(box, '#000000', .35) : box, hdText = lum(acc) > .4 && Math.abs(lum(acc) - lum(lc)) > .25 ? acc : '#F6F3EA';
+    let s = `<rect x="0" y="0" width="100" height="128" rx="3" fill="${lc}"/><rect x="6" y="0" width="94" height="128" rx="3" fill="${paper}"/><rect x="6" y="0" width="94" height="128" rx="3" fill="none" stroke="#000000" stroke-opacity=".12" stroke-width=".6"/>`;
+    s += `<rect x="10" y="4" width="86" height="15" rx="2.5" fill="${lc}"/><text x="14" y="14.6" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${Math.min(8.4, 60 / Math.max(6, line.length) * 1.5).toFixed(1)}" fill="${hdText}" letter-spacing=".2">${esc(line.toUpperCase().slice(0, 18))}</text>`;
+    if (m.n) s += `<circle cx="88" cy="11.5" r="8.4" fill="${paper}" stroke="${lc}" stroke-width="1.4"/><text x="88" y="${14.4}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${m.n.length > 3 ? 6 : 8}" fill="${lc}">${esc(m.n)}</text>`;
+    // window with the figure(s)
+    s += `<defs><clipPath id="${id}w"><rect x="12" y="23" width="82" height="76" rx="4"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(win, '#FFFFFF', .35)}"/><stop offset="1" stop-color="${mix(win, box, .25)}"/></linearGradient></defs>`;
+    s += `<rect x="12" y="23" width="82" height="76" rx="4" fill="url(#${id}g)" stroke="${lc}" stroke-width="1.6"/><g clip-path="url(#${id}w)">`;
+    if (ride) s += `<path d="M20 91 Q22 78 34 76 L46 68 H66 L76 76 Q88 78 88 91 Z" fill="${OUT[h % OUT.length]}" stroke="#17181B" stroke-width=".8"/><circle cx="34" cy="92" r="5.5" fill="#24252A"/><circle cx="74" cy="92" r="5.5" fill="#24252A"/>` + figure(56, 74, .62, h, { glow: /glow/i.test(v) });
+    else if (two) s += figure(36, 93, .8, h, { glow: /glow/i.test(v) }) + figure(70, 93, .8, hsh(t + 'b'), { glow: /glow/i.test(v) });
+    else s += figure(53, 94, 1.08, h, { glow: /glow/i.test(v) });
+    s += `<path d="M12 23 L48 23 L12 64 Z" fill="#fff" opacity=".10"/></g>`;
+    if (v) s += `<g clip-path="url(#${id}w)"><path d="M70 23 L94 23 L94 47 Z" fill="${/glow/i.test(v) ? '#6EE05A' : /metal|chrome|gold/i.test(v) ? '#D9B44A' : /diamond|glitter/i.test(v) ? '#9FD6F0' : /chase/i.test(v) ? '#17181B' : '#E9503A'}"/><text transform="translate(86.5 31.5) rotate(45)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${Math.min(4.4, 26 / Math.max(1, v.split(/\s/)[0].slice(0, 9).length)).toFixed(2)}" fill="${/chase/i.test(v) ? '#F2C94C' : '#17181B'}">${esc(v.split(/\s/)[0].toUpperCase().slice(0, 9))}</text></g>`;
+    if (m.x) { const [, bg, fg] = SHOP.find(r => r[0].test(m.x)), w = String(m.x).toUpperCase().replace(/MARVEL COLLECTOR CORPS/, 'COLLECTOR CORPS').split(/\s+/), l1 = [], l2 = [];
+      w.forEach(x => (!l2.length && (l1.join(' ') + ' ' + x).trim().length <= 8 ? l1 : l2).push(x));
+      const fit = (s, mx) => { const n = s.length; return Math.min(mx, 15.5 / Math.max(1, n) * 1.75) };
+      const a1 = l1.join(' ') || l2.shift() || '', a2 = l2.join(' ').slice(0, 10);
+      s += `<circle cx="23" cy="88" r="10.5" fill="${bg}" stroke="${mix(bg, '#000000', .3)}" stroke-width=".8"/><text x="23" y="${a2 ? 87 : 89.4}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${fit(a1, 4.4).toFixed(2)}" fill="${fg}">${esc(a1)}</text>${a2 ? `<text x="23" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${fit(a2, 4).toFixed(2)}" fill="${fg}">${esc(a2)}</text>` : ''}` }
+    // name panel
+    const ti = lum(box) > .7 ? mix(box, '#000000', .45) : box, fs = Math.min(9, 80 / Math.max(8, main.length) * 1.7);
+    s += `<text x="53" y="${extra ? 110 : 113}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="${ti}"${main.length * fs * .55 > 82 ? ' textLength="82" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(main)}</text>`;
+    if (extra) s += `<text x="53" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="4.2" fill="${ti}" opacity=".85">${esc(extra.slice(0, 34))}</text>`;
+    s += `<text x="53" y="124.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="3.4" fill="${ti}" opacity=".6" letter-spacing=".5">${esc([m.s && m.s !== line ? m.s : '', m.y || ''].filter(Boolean).join(' · ').toUpperCase().slice(0, 40))}</text>`;
+    return `<svg viewBox="0 0 100 128" role="img" aria-label="${esc(t)} box (drawn)">${s}</svg>`
+  }
+  return pop })();
+  return { box, pin, dec, synth, field, pop };
 })();
-function gbox2(g,p,i,pal){const S=(IMGART2.retro||{})[p.key],str=S&&S[i];let lay=null;try{lay=str?D2.dec(str):null}catch(e){}
+/* lazy colour layouts: data/art/v2/<group>.json, groups g/<platform>, pinball, pk/<0-15>, mtg/<0-31> (sum of char codes).
+   A drawing made before its group arrives uses a made-up layout; when the group lands, tagged drawings redraw in place. */
+const D2L={},D2P={},D2R=new Map();
+const d2b=(s,n)=>{let t=0;for(const ch of String(s))t+=ch.codePointAt(0);return t%n};
+function d2redraw(g){document.querySelectorAll('svg[data-d2^="'+g+'|"]').forEach(el=>{const fn=D2R.get(el.getAttribute('data-d2'));if(!fn)return;let h;try{h=fn()}catch(e){return}if(el.classList.contains('drw'))h=h.replace('class="gbox"','class="drw"');el.outerHTML=h})}
+function d2get(g,id){const d=D2L[g];if(d)return d[id];if(!D2P[g])D2P[g]=load('data/art/v2/'+g+'.json').then(x=>{D2L[g]=x||{}},()=>{D2L[g]={}}).then(()=>d2redraw(g));return undefined}
+function d2lay(g,id){const s=d2get(g,id);try{return s?D2.dec(s):null}catch(e){return null}}
+function d2tag(svg,key,fn){if(D2R.size>5000)D2R.delete(D2R.keys().next().value);D2R.set(key,fn);return svg.replace('<svg ','<svg data-d2="'+esc(key)+'" ')}
+function gbox2(g,p,i,pal){const G='g/'+p.key;let lay=d2lay(G,i);
  if(!lay){const base=MAKERC[p.maker]||'#8A8F99',[q0,q1,q2]=dpal(g.t+p.key);lay=D2.synth(p.key+'-'+i+g.t,[pal&&pal[1]||gbMix(base,'#14161C',.25),pal&&pal[2]||q0,pal&&pal[3]||q1,pal&&pal[4]||q2])}
- return D2.box({plat:p.key,t:g.t,p:g.p,y:g.y,g:g.g},lay)}
-function gbox(g,p,i,pal){if(gmOf(p)==='retro')return gbox2(g,p,i,pal);
- const id=g.i||(p.key+'-'+(i+1)),h=hash(id),base=(MAKERC[p.maker]||'#8A8F99');
- const fr=pal&&pal[1]||gbMix(base,'#14161C',.25),a0=pal&&pal[2]||gbMix(base,'#14161C',.62),a1=pal&&pal[3]||gbMix(base,'#ffffff',.35),a2=pal&&pal[4]||gbMix(base,'#F5B82E',.5);
- const top=34,px=8,py=top,pw=84,ph=124-top-6,cid='gb'+h.toString(36)+(gbox.n=(gbox.n||0)+1);
- let art='';const lay=h%4;
- if(lay===0)art=`<circle cx="${px+20+h%44}" cy="${py+28+h%10}" r="${13+h%7}" fill="${a2}"/><path d="M${px} ${py+ph*.72} L${px+18+h%18} ${py+ph*.5} L${px+46+h%12} ${py+ph*.7} L${px+66} ${py+ph*.55} L${px+pw} ${py+ph*.66} V${py+ph} H${px} Z" fill="${a1}"/>`;
- else if(lay===1)art=[0,1,2,3,4].map(k=>`<rect x="${px}" y="${(py+ph*.42+k*9).toFixed(1)}" width="${pw}" height="${6-k}" fill="${k%2?a2:a1}"/>`).join('');
- else if(lay===2){const cx=px+pw/2,cy=py+ph*(h%2?.72:.35);for(let k=0;k<12;k+=2){const a=(k*30+h%30)*Math.PI/180,b=(k*30+14+h%30)*Math.PI/180;art+=`<path d="M${cx} ${cy.toFixed(1)} L${(cx+90*Math.cos(a)).toFixed(1)} ${(cy+90*Math.sin(a)).toFixed(1)} L${(cx+90*Math.cos(b)).toFixed(1)} ${(cy+90*Math.sin(b)).toFixed(1)} Z" fill="${a1}"/>`}art+=`<circle cx="${cx}" cy="${cy.toFixed(1)}" r="7" fill="${a2}"/>`}
- else for(let k=0;k<7;k++)art+=`<rect x="${px+((h>>>k)%9)*9}" y="${py+((h>>>(k+3))%8)*10}" width="${6+(h>>>k)%10}" height="${6+(h>>>(k+1))%10}" fill="${k%2?a2:a1}"/>`;
- let L=g.t.length>13?gbWrap(g.t,13):[g.t];if(L.length>2)L=gbWrap(g.t,18).slice(0,3);
- let fs=Math.min(15,Math.max(7.5,84/Math.max(...L.map(x=>x.length))*1.72));if(L.length>=3)fs=Math.min(fs,9.5);
- const tc=gbInk(fr),y0=top/2-(L.length-1)*fs*.55+fs*.36;
- const plat=esc(p.name.toUpperCase().slice(0,22)),pub=esc((g.p||'').slice(0,22))+(g.y?' · '+g.y:'');
- return `<svg class="gbox" viewBox="0 0 100 136" role="img" aria-label="${esc(g.t)}, ${esc(p.name)} box (drawn)"><rect width="100" height="136" fill="${fr}"/><defs><clipPath id="${cid}"><rect x="${px}" y="${py}" width="${pw}" height="${ph}"/></clipPath></defs><rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${a0}"/><g clip-path="url(#${cid})">${art}</g>${gbGlyph(GBGLY[g.g]||'stick',gbInk(a0),px+pw/2,py+ph*.55,1.4)}${L.map((x,k)=>`<text x="50" y="${(y0+k*fs*1.1).toFixed(1)}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${fs.toFixed(1)}" fill="${tc}" letter-spacing="-.3">${esc(x)}</text>`).join('')}<text x="${px}" y="131.4" font-family="Inter,sans-serif" font-weight="700" font-size="4.8" fill="${tc}" letter-spacing=".4">${plat}</text><text x="${px+pw}" y="131.4" text-anchor="end" font-family="Inter,sans-serif" font-size="4.4" fill="${tc}" opacity=".8">${pub}</text><rect x=".5" y=".5" width="99" height="135" fill="none" stroke="#000" stroke-opacity=".25"/></svg>`}
+ return d2tag(D2.box({plat:p.key,t:g.t,p:g.p,y:g.y,g:g.g},lay),G+'|'+i,()=>gbox2(g,p,i,pal))}
+function gbox(g,p,i,pal){return gbox2(g,p,i,pal)}
 
 /* IMAGES ADMIN (Dec 8): one page per master market listing every item with its two pictures, the drawn box and the real
    box art, plus a missing report. Real art lives off the app: once it's hosted, set window.CK_IMG={base:'https://…'} and the

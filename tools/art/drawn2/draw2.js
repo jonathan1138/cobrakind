@@ -83,8 +83,16 @@
     nes: { w: 100, h: 136 }, snes: { w: 136, h: 100 }, genesis: { w: 100, h: 136 }, n64: { w: 136, h: 100 },
     gameboy: { w: 100, h: 100 }, gbc: { w: 100, h: 100 }, gba: { w: 100, h: 100 }, psx: { w: 100, h: 100 }, atari2600: { w: 100, h: 136 }
   };
+  // keep cases: [banner, banner text, label, height, case colour]
+  const CASEB = { ps2: ['#111214', '#F6F3EA', 'PlayStation 2', 140, '#111214'], xbox: ['#1B1B1B', '#6CC24A', 'XBOX', 140, '#111214'], x360: ['#7AC142', '#FFFFFF', 'XBOX 360', 140, '#E6E7E9'],
+    ps3: ['#111214', '#F6F3EA', 'PS3', 140, '#111214'], wii: ['#F2F2F2', '#2A2C31', 'Wii', 140, '#F2F2F2'], gc: ['#1A1A1D', '#F6F3EA', 'GAMECUBE', 136, '#1A1A1D'],
+    nds: ['#F2F2F2', '#2A2C31', 'NINTENDO DS', 110, '#F2F2F2'], '3ds': ['#F2F2F2', '#C8102E', 'NINTENDO 3DS', 110, '#F2F2F2'], psp: ['#D8DCE0', '#2A2C31', 'PSP', 160, '#D8DCE0'],
+    vita: ['#1F4FA8', '#FFFFFF', 'PS VITA', 160, '#1F4FA8'], wiiu: ['#1E9BD7', '#FFFFFF', 'Wii U', 140, '#1E9BD7'], ps4: ['#1F4FA8', '#FFFFFF', 'PS4', 140, '#1F4FA8'],
+    xone: ['#107C10', '#FFFFFF', 'XBOX ONE', 140, '#107C10'], switch: ['#E60012', '#FFFFFF', 'NINTENDO SWITCH', 160, '#E60012'], ps5: ['#F2F2F2', '#111214', 'PS5', 140, '#F2F2F2'],
+    xsx: ['#107C10', '#FFFFFF', 'XBOX SERIES X|S', 140, '#111214'], switch2: ['#E60012', '#FFFFFF', 'NINTENDO SWITCH 2', 160, '#E60012'] };
+  const JEWEL = { psx: 'PLAYSTATION', dreamcast: 'DREAMCAST', saturn: 'SEGA SATURN', segacd: 'SEGA CD', '3do': '3DO', tgcd: 'TURBOGRAFX-CD', neogeocd: 'NEO GEO CD', cdi: 'CD-i', pcfx: 'PC-FX', jaguarcd: 'JAGUAR CD' };
   function box(it, lay) {
-    const f = FORMS[it.plat] || { w: 100, h: 136 }, id = 'b' + (++N), [main, sub] = split(it.t);
+    const f = FORMS[it.plat] || (CASEB[it.plat] ? { w: 100, h: CASEB[it.plat][3] } : JEWEL[it.plat] ? { w: 100, h: 100 } : { w: 100, h: 136 }), id = 'b' + (++N), [main, sub] = split(it.t);
     const avg = L => '#' + [0, 1, 2].map(i => Math.round(L.reduce((a, g) => a + rgb(g)[i], 0) / L.length).toString(16).padStart(2, '0')).join('');
     const band = avg(lay.grid.slice(0, lay.cols * 2)), tc = titleCol(lay.title, band), st = lum(tc) > .45 ? '#101114' : (lum(band) < .45 ? '#F6F3EA' : null);
     const meta = esc([it.p, it.y].filter(Boolean).join(' · '));
@@ -124,17 +132,23 @@
         s += `<rect width="100" height="100" fill="#F2F2F0"/><rect x="0" y="0" width="16" height="100" fill="${sp}"/><text transform="translate(10.8 95) rotate(-90)" font-family="Inter,sans-serif" font-size="5.6" font-weight="800" fill="${ink(sp)}" letter-spacing=".6">GAME BOY ADVANCE</text>`;
         s += field(lay, 19, 3, 78, 86, id) + T(22, 6, 72, 14, {}) + `<text x="97" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="#2A2C31">${meta}</text>`;
         break }
-      case 'psx': { // jewel case: black spine with the stripe, square art
-        s += `<rect width="100" height="100" fill="#0C0C0E"/>` + field(lay, 12, 0, 88, 100, id);
-        s += `<rect x="0" y="0" width="12" height="100" fill="#0C0C0E"/><rect x="10.4" y="0" width=".8" height="100" fill="#5B5E66"/>`;
-        s += `<text transform="translate(8.6 94) rotate(-90)" font-family="Inter,sans-serif" font-size="4.2" font-weight="800" fill="#F6F3EA" letter-spacing=".8">PLAYSTATION</text>` + T(16, 5, 80, 15, {}) + `<text x="96" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${ink(lay.grid[lay.grid.length - 1])}">${meta}</text>`;
-        break }
       case 'atari2600': { // box in the publisher's colour, title band on top, art below
         const fr = lay.frame, fi = ink(fr);
         s += `<rect width="100" height="136" fill="${fr}"/>` + field(lay, 6, 30, 88, 92, id);
         s += T(6, 6, 88, 15, { col: titleCol(lay.title, fr), stroke: null }) + `<text x="94" y="131.5" text-anchor="end" font-family="Inter,sans-serif" font-size="4" font-weight="700" fill="${fi}">${meta}</text><text x="6" y="131.5" font-family="Inter,sans-serif" font-size="4" font-weight="800" fill="${fi}" letter-spacing=".6">ATARI 2600</text>`;
         break }
-      default: { s += `<rect width="100" height="136" fill="${lay.frame}"/>` + field(lay, 6, 6, 88, 114, id) + T(9, 9, 82, 15, {}) }
+      default: {
+        if (CASEB[it.plat]) { // keep case: platform banner across the top, art below
+          const [bn, bt, lab, H, cc] = CASEB[it.plat], bh = H > 120 ? 12 : 10, mi = ink(cc);
+          s += `<rect width="100" height="${H}" rx="3" fill="${cc}"/><rect x="0" y="0" width="3" height="${H}" fill="#000" opacity=".18"/><rect x="3" y="3" width="94" height="${bh}" fill="${bn}"/>`
+            + `<text x="6" y="${3 + bh * .72}" font-family="Inter,sans-serif" font-size="${bh * .56}" font-weight="800" fill="${bt}" letter-spacing=".4">${esc(lab)}</text>`
+            + field(lay, 3, 3 + bh, 94, H - bh - 13, id) + T(6, 6 + bh, 88, H > 150 ? 15 : 13, {})
+            + `<text x="96" y="${H - 3.6}" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${mi}">${meta}</text>`;
+        } else if (JEWEL[it.plat]) { // jewel case: dark spine with the platform name, square art
+          s += `<rect width="100" height="100" fill="#0C0C0E"/>` + field(lay, 12, 0, 88, 100, id) + `<rect x="0" y="0" width="12" height="100" fill="#0C0C0E"/><rect x="10.4" y="0" width=".8" height="100" fill="#5B5E66"/>`
+            + `<text transform="translate(8.6 96) rotate(-90)" font-family="Inter,sans-serif" font-size="${JEWEL[it.plat].length > 11 ? 3.6 : 4.2}" font-weight="800" fill="#F6F3EA" letter-spacing=".6">${esc(JEWEL[it.plat])}</text>` + T(16, 5, 80, 15, {})
+            + `<text x="96" y="96" text-anchor="end" font-family="Inter,sans-serif" font-size="3.8" font-weight="700" fill="${ink(lay.grid[lay.grid.length - 1])}">${meta}</text>`;
+        } else s += `<rect width="100" height="136" fill="${lay.frame}"/>` + field(lay, 6, 6, 88, 114, id) + T(9, 9, 82, 15, {}) }
     }
     { const [px, py, pw, ph] = field.last, dk = mix(lay.grid[lay.grid.length - 1], '#0B0C10', .55); s += chip(GENRE(it.g), px + pw - 10, py + ph - 10, 7.6, dk) }
     return `<svg viewBox="0 0 ${f.w} ${f.h}" width="${f.w * 2.4}" height="${f.h * 2.4}" role="img" aria-label="${esc(it.t)} box (drawn)">${s}</svg>`
@@ -224,7 +238,7 @@
     else if (two) s += figure(36, 93, .8, h, { glow: /glow/i.test(v) }) + figure(70, 93, .8, hsh(t + 'b'), { glow: /glow/i.test(v) });
     else s += figure(53, 94, 1.08, h, { glow: /glow/i.test(v) });
     s += `<path d="M12 23 L48 23 L12 64 Z" fill="#fff" opacity=".10"/></g>`;
-    if (v) s += `<g clip-path="url(#${id}w)"><path d="M70 23 L94 23 L94 47 Z" fill="${/glow/i.test(v) ? '#6EE05A' : /metal|chrome|gold/i.test(v) ? '#D9B44A' : /diamond|glitter/i.test(v) ? '#9FD6F0' : /chase/i.test(v) ? '#17181B' : '#E9503A'}"/><text transform="translate(86.5 31.5) rotate(45)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="4.4" fill="${/chase/i.test(v) ? '#F2C94C' : '#17181B'}">${esc(v.split(/\s/)[0].toUpperCase().slice(0, 9))}</text></g>`;
+    if (v) s += `<g clip-path="url(#${id}w)"><path d="M70 23 L94 23 L94 47 Z" fill="${/glow/i.test(v) ? '#6EE05A' : /metal|chrome|gold/i.test(v) ? '#D9B44A' : /diamond|glitter/i.test(v) ? '#9FD6F0' : /chase/i.test(v) ? '#17181B' : '#E9503A'}"/><text transform="translate(86.5 31.5) rotate(45)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${Math.min(4.4, 26 / Math.max(1, v.split(/\s/)[0].slice(0, 9).length)).toFixed(2)}" fill="${/chase/i.test(v) ? '#F2C94C' : '#17181B'}">${esc(v.split(/\s/)[0].toUpperCase().slice(0, 9))}</text></g>`;
     if (m.x) { const [, bg, fg] = SHOP.find(r => r[0].test(m.x)), w = String(m.x).toUpperCase().replace(/MARVEL COLLECTOR CORPS/, 'COLLECTOR CORPS').split(/\s+/), l1 = [], l2 = [];
       w.forEach(x => (!l2.length && (l1.join(' ') + ' ' + x).trim().length <= 8 ? l1 : l2).push(x));
       const fit = (s, mx) => { const n = s.length; return Math.min(mx, 15.5 / Math.max(1, n) * 1.75) };

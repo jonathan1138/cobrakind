@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796827272-42ff
+  - Latest version: 1796829667-0001
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1227,3 +1227,12 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Funko drawn v2 exists only as samples (`DRAWN2.pop` in `tools/art/drawn2/draw2.js`, sheet from `funko_items.json`); not wired in.
 
 - 1796827272-42ff: `D2` also moves muted violet greys (hue 250-330, low saturation) to slate, and runs every decoded palette colour through it.
+
+## Drawn v2 in every market with real pictures (1796829667-0001)
+
+- All games (retro and modern), pinball, both Funko markets, Pokémon and Magic now draw through `D2`. Old `gbox` body, `pinDraw` and `popDraw` bodies are gone; `cardDraw` keeps its frame and now fills the art window with `D2.field`.
+- New box forms: keep cases with the platform's banner (PS2, PS3, PS4, PS5, Xbox, 360, One, Series, Wii, Wii U, GameCube, DS, 3DS, PSP, Vita, Switch, Switch 2) and jewel cases with a named spine (PlayStation, Dreamcast, Saturn, Sega CD, 3DO, TurboGrafx-CD, Neo Geo CD, CD-i, PC-FX, Jaguar CD).
+- Funko: white Pop-style window box with the line colour on side, header, window frame, number and name; exclusive sticker, variant ribbon, 2-packs and rides. Figures generic.
+- Colour data is lazy now: `data/art/v2/<group>.json` (12 MB in 120 files): `g/<platform>` (50,540 games), `pinball` (1,239), `pk/<0-15>` (19,774 cards), `mtg/<0-31>` (~102,000 cards), bucket = sum of char codes. `d2get` loads a group on first use; drawings made before it lands use `D2.synth` and are tagged `data-d2`, then redrawn in place by `d2redraw`. The startup files `retro_v2.json` and `pinball_v2.json` were removed.
+- Tools: `tools/art/drawn2/batch2.py` (+ `batch2b.py` for modern TheGamesDB art) rebuild the groups from the work-folder pictures; `reinsert.py` rebuilds the app module from `draw2.js` + `app_extra.js` and swaps it into index.html.
+- Not changed: hardware (no photos; old drawings) and cars (photos not downloaded yet; once `car_photos.py` has run, a cars group can be added the same way).
