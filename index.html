@@ -8006,6 +8006,12 @@ function aggChips(I){
  });
  return out;
 }
+/* Markets hero logo: centred over the Start a market button when there is room for it beside the words; otherwise it follows the words */
+function placeHubMark(){const m=document.querySelector('#app .hubhd.hasmark .hubmark');if(!m)return;m.style.transform='';const b=document.querySelector('#app .hubbtns .hubnew'),w=document.querySelector('#app .hubhd.hasmark>div:first-child'),g=m.firstElementChild;if(!b||!w||!g||innerWidth<=760)return;
+ const r=b.getBoundingClientRect(),s=g.getBoundingClientRect(),want=r.left+r.width/2-s.width/2;if(want-w.getBoundingClientRect().right>=40)m.style.transform=`translateX(${Math.round(want-s.left)}px)`}
+addEventListener('resize',()=>{if(placeHubMark.f)return;placeHubMark.f=requestAnimationFrame(()=>{placeHubMark.f=0;placeHubMark()})});
+new MutationObserver(()=>{if(document.querySelector('#app .hubmark'))requestAnimationFrame(placeHubMark)}).observe(document.getElementById('app'),{childList:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeHubMark());
 /* the tip under the AggreGator bar: description + open links; drop the description, then the whole row, when it no longer fits on one line */
 function fitAggTip(){const fb=document.querySelector('#app .aggtip');if(!fb)return;fb.classList.remove('nodesc','gone');const over=()=>fb.scrollWidth>fb.clientWidth+1;if(over())fb.classList.add('nodesc');if(over()){fb.classList.add('gone')}}
 addEventListener('resize',()=>{clearTimeout(fitAggTip.t);fitAggTip.t=setTimeout(fitAggTip,120)});
