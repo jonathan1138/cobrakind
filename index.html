@@ -5657,9 +5657,13 @@ html body .w .book.gbk>.bkh::before{inset:1px 1px 0 1px!important;border-radius:
 /* phones: grab bar above a board that pulls it up into a tall sheet */
 .l2pull{display:none}
 @media(max-width:760px){
- html body #app .l2pull.on{display:flex;justify-content:center;align-items:center;width:64px;height:24px;margin:2px auto -4px;padding:0;border:0;background:transparent;box-shadow:none;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
- html body #app .l2pull i{display:block;width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
- html body #app .w>.l2pull.on{margin-bottom:2px}
+ html body .w .book.l2on>.bkh{padding-bottom:22px!important}
+ html body #band .split.l2on>.half>h3{padding-bottom:30px!important}
+ html body .l2pull{display:flex;position:absolute;z-index:6;left:50%;transform:translateX(-50%);width:88px;height:20px;align-items:center;justify-content:center;padding:0;margin:0;border:0;border-radius:10px;background:transparent!important;box-shadow:none!important;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+ html body .w .book>.bkh>.l2pull{bottom:2px;top:auto}
+ html body .l2pull i{display:block;width:40px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--kind) 55%,transparent)}
+ html body #l2m{background:rgba(5,9,16,calc(.35*var(--l2f,1)))}
+ html body #l2m .l2sheet.l2drag{animation:none}
  html body #l2m .l2sheet{height:min(92vh,calc(100dvh - 16px))!important;max-height:none!important;display:flex;flex-direction:column;overflow:hidden!important;padding:10px 8px calc(8px + env(safe-area-inset-bottom))!important;animation:l2up .28s cubic-bezier(.2,.8,.2,1)}
  html body #l2m .l2sheet .sheethd{flex:none;padding:0 6px 8px}
  html body #l2m .l2sheet .sheethd h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -6115,7 +6119,8 @@ async function renderBand0(){
  const d0=r?BAND.rcache:BAND.mcache;const fl=BAND.sel&&BAND.sel.size?L=>L.filter(x=>x.tags.some(t=>BAND.sel.has(t))):L=>L;const d={a:fl(d0.a),b:fl(d0.b)};
  const K=BAND.kinds||['wants','offers'];
  const MC=r?null:bandMapCtx(K,d);BAND.mapCtx=MC;const nM=MC?MC.wants.length+MC.offers.length:0;
- el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}${nM?' hasmap':''}">${half('a',r?'best':K[0],r?'Most Positives':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most Negatives':BAND.titles[1],d.b)}${nM?`<button type="button" class="mapcta bmapc" data-mapit="band" aria-label="See ${nM} posts on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span><i>${nM}</i></button>`:''}</div></div></div>`;
+ const l2=Math.max(d.a.length,d.b.length)>L2MIN;
+ el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}${nM?' hasmap':''}${l2?' l2on':''}">${l2?L2BAR:''}${half('a',r?'best':K[0],r?'Most Positives':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most Negatives':BAND.titles[1],d.b)}${nM?`<button type="button" class="mapcta bmapc" data-mapit="band" aria-label="See ${nM} posts on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span><i>${nM}</i></button>`:''}</div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();NAV.h='me-favorites'});
@@ -6449,9 +6454,9 @@ const la=[],lb=[];
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
- <div class="book" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>
+ <div class="book${n>L2MIN?' l2on':''}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>
  ${rt?`<div class="spine"><small>Split</small><b>${PN+' / '+NN}</b></div>`:(()=>{const n=st.mapCtx?(st.mapCtx.wants||[]).length+(st.mapCtx.offers||[]).length:0;return `<div class="spine smap"><button type="button" class="mapcta" data-mapit="1" aria-label="See ${n} wants and offers on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span>${n?`<i>${n}</i>`:''}</button></div>`})()}
- <div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}</p>`:''}</div>
+ <div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}</p>`:''}</div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}
@@ -8250,6 +8255,8 @@ function deepen(o){const M=o.M;const R=rng('deep'+o.id+'-'+st.cond+'-'+st.ed);co
  return {...M,wants:W,offers:O}}
 /* a nearly empty market to show what a new board looks like (JD, Dec 8): Stray on PS5 has only 2 wants and 1 offer (your own posts still show) */
 const SPARSE={'#g-ps5-1728':[2,1]};
+const L2BAR='<button type="button" class="l2pull" aria-label="Pull the board up"><i></i></button>';
+const L2MIN=4;   /* phones: a board gets its pull-up bar when one side has more than this many posts */
 function mergeMine(o){
  const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);const R=mergeMine2({...o,M:M0});
  const sp=SPARSE[o.href||location.hash];if(!sp)return R;const cut=(L,n)=>{let k=0;return L.filter(x=>x.self||k++<n)};return {...R,wants:cut(R.wants,sp[0]),offers:cut(R.offers,sp[1])};
@@ -10121,7 +10128,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
 /* phones: drag a sheet down to close it. Start anywhere but the map, a text box or a sideways row; if what is under the
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
    way its own × does; otherwise it springs back. A drag never counts as a tap */
-const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft';
+const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull';
 function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
@@ -10935,38 +10942,52 @@ function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.query
 addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
 function placeGrab(){document.querySelectorAll('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
 addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
-/* PHONES: PULL A BOARD UP (JD, Dec 8). A grab bar sits just above the item page's Wants / Offers book and above a market's
-   board. Drag it up (or tap it) and the board opens in a tall sheet where each side scrolls on its own; drag the sheet down
-   or tap × to put it back. The board itself moves into the sheet and back, so everything on it keeps working. The bar shows
-   only when one side has more than L2MIN posts: a short board already fits on the page. */
-const L2MIN=4;let l2Open=null;
-function l2Count(el){const n=s=>el.querySelectorAll(s).length;
- if(el.classList.contains('book'))return Math.max(n('.lvcol.ca>:not(p)'),n('.lvcol.cb>:not(p)'));
- return Math.max(n('.split .half.a .list>:not(.bmore):not(.bempty)'),n('.split .half.b .list>:not(.bmore):not(.bempty)'))}
-function l2Pulls(){if(l2Open)return;[app.querySelector('.w>.book'),app.querySelector('#band')].forEach(el=>{if(!el)return;
- let p=el.previousElementSibling;if(!p||!p.classList.contains('l2pull')){p=document.createElement('button');p.type='button';p.className='l2pull';p.setAttribute('aria-label','Pull the board up to see more');p.innerHTML='<i></i>';el.before(p);l2Bind(p)}
- const on=l2Count(el)>L2MIN;if(p.classList.contains('on')!==on)p.classList.toggle('on',on)})}
-function l2Bind(p){let y0=null,dy=0,moved=false,t0=0,tg=null;
- const reset=()=>{if(tg){tg.style.transition='transform .22s ease';tg.style.transform='';const t=tg;setTimeout(()=>{t.style.transition=''},240)}tg=null;y0=null};
- p.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;y0=e.touches[0].clientY;dy=0;moved=false;t0=e.timeStamp;tg=p.nextElementSibling},{passive:true});
- p.addEventListener('touchmove',e=>{if(y0==null)return;dy=y0-e.touches[0].clientY;if(Math.abs(dy)>4)moved=true;if(e.cancelable)e.preventDefault();if(tg&&dy>0){tg.style.transition='none';tg.style.transform=`translateY(${-Math.round(Math.min(dy,160)*.55)}px)`}},{passive:false});
- p.addEventListener('touchend',e=>{if(y0==null)return;const v=dy/Math.max(1,e.timeStamp-t0),go=dy>36||(v>.35&&dy>14),el=tg;if(go){if(el){el.style.transition='';el.style.transform=''}tg=null;y0=null;l2OpenSheet(el)}else reset();if(moved){p.dataset.skip='1';setTimeout(()=>{delete p.dataset.skip},400)}},{passive:true});
- p.addEventListener('touchcancel',reset,{passive:true});
- p.addEventListener('click',()=>{if(p.dataset.skip)return;l2OpenSheet(p.nextElementSibling)})}
+/* PHONES: PULL A BOARD UP (JD, Dec 8). A thin blue grab bar sits in the board's own header, under the Map button: on the
+   item page's Wants / Offers book and on a market's board. Drag it up and the board rises with your finger into a tall sheet,
+   like the list on the map; let go past a quarter of the way (or flick) and it settles there, otherwise it sinks back.
+   A tap opens it too. In the sheet each side scrolls on its own; drag the bar (or the sheet's title) down, tap the bar or ×
+   to put it back. The board itself moves into the sheet and back, so everything on it keeps working. The bar is in the
+   board only when one side has more than L2MIN posts (set where the board is drawn): a short board fits on the page. */
+let l2Open=null;
+function l2Place(){app.querySelectorAll('#band .split.l2on').forEach(sp=>{const b=sp.querySelector(':scope>.l2pull'),h=sp.querySelector(':scope>.half.a>h3');if(!b||!h)return;
+ const t=Math.round(h.getBoundingClientRect().bottom-sp.getBoundingClientRect().top-25)+'px';if(b.style.top!==t)b.style.top=t})}
 function l2Title(el){if(el.classList.contains('book')){const h=app.querySelector('.ghead h1')||app.querySelector('h1');return h?h.textContent.trim():'Wants and offers'}
  const c=app.querySelector('p.crumb'),t=c&&c.textContent.split('/').pop().trim();return t||'Board'}
-function l2OpenSheet(el){if(!el||l2Open||innerWidth>760||!el.isConnected)return;
+function l2Board(p){return p.closest('.book')||p.closest('#band')}
+/* opens the sheet; with drag, it starts where the board sits on the page and l2To moves it */
+function l2OpenSheet(el,drag){if(!el||l2Open||innerWidth>760||!el.isConnected)return null;
+ const top0=el.getBoundingClientRect().top;
  let box=document.getElementById('l2m');if(box&&!app.contains(box)){box.remove();box=null}if(!box){box=document.createElement('div');box.className='modal';box.id='l2m';box.hidden=true;app.appendChild(box);sheetDrag(box)}
  const ph=document.createElement('div');ph.className='l2hold';ph.style.height=el.offsetHeight+'px';el.before(ph);
- box.innerHTML=`<div class="sheet l2sheet" role="dialog" aria-modal="true" aria-labelledby="l2-h"><div class="sheethd"><h2 id="l2-h">${esc(l2Title(el))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="l2slot w"></div></div>`;
- box.querySelector('.l2slot').appendChild(el);el.classList.add('inl2');l2Open={el,ph,box};box.hidden=false;
+ box.innerHTML=`<div class="sheet l2sheet${drag?' l2drag':''}" role="dialog" aria-modal="true" aria-labelledby="l2-h"><div class="sheethd"><h2 id="l2-h">${esc(l2Title(el))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="l2slot w"></div></div>`;
+ box.querySelector('.l2slot').appendChild(el);el.classList.add('inl2');box.hidden=false;
+ const sh=box.querySelector('.l2sheet');let off=0;
+ if(drag){const r=el.getBoundingClientRect();off=Math.max(0,Math.round(top0-r.top));sh.style.transform=`translateY(${off}px)`;box.style.setProperty('--l2f','0')}
+ l2Open={el,ph,box,sh,off};
  box.querySelector('[data-close]').onclick=l2Close;box.onclick=e=>{if(e.target===box)l2Close()};
- requestAnimationFrame(()=>{try{placeGrab()}catch(e){}})}
-function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove('inl2');if(o.ph.isConnected)o.ph.replaceWith(o.el);else o.el.remove();o.box.hidden=true;o.box.innerHTML='';
- requestAnimationFrame(()=>{try{placeGrab()}catch(e){}l2Pulls()})}
-new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Pulls.f)return;l2Pulls.f=requestAnimationFrame(()=>{l2Pulls.f=0;try{l2Pulls()}catch(e){}})}).observe(app,{childList:true,subtree:true});
+ requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}});return l2Open}
+function l2To(y,anim,done){const o=l2Open;if(!o)return;const sh=o.sh;sh.style.transition=anim?'transform .26s cubic-bezier(.2,.8,.2,1)':'none';sh.style.transform=y>0?`translateY(${y}px)`:'';
+ o.box.style.setProperty('--l2f',o.off?String(Math.max(0,Math.min(1,1-y/o.off))):'1');
+ if(done)setTimeout(done,anim?270:0)}
+function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove('inl2');if(o.ph.isConnected)o.ph.replaceWith(o.el);else o.el.remove();o.box.hidden=true;o.box.innerHTML='';o.box.style.removeProperty('--l2f');
+ requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}})}
+/* the pull on the page (a drag that starts on the bar inside the sheet is the sheet's own drag-down, see sheetDrag) */
+(()=>{let D=null;
+ document.addEventListener('touchstart',e=>{D=null;const p=e.target.closest&&e.target.closest('.l2pull');if(!p||innerWidth>760||e.touches.length!==1||l2Open||p.closest('#l2m'))return;
+  D={p,el:l2Board(p),y0:e.touches[0].clientY,dy:0,pts:[{y:e.touches[0].clientY,t:e.timeStamp}],open:false}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!D)return;const y=e.touches[0].clientY;D.dy=D.y0-y;D.pts.push({y,t:e.timeStamp});if(D.pts.length>5)D.pts.shift();if(e.cancelable)e.preventDefault();
+  if(!D.open){if(D.dy<4)return;if(!l2OpenSheet(D.el,true)){D=null;return}D.open=true}
+  const o=l2Open;if(o)l2To(Math.max(0,o.off-Math.max(0,D.dy)),false)},{passive:false});
+ const end=()=>{if(!D)return;const d=D;D=null;if(!d.open)return;const o=l2Open;if(!o)return;d.p.dataset.skip='1';setTimeout(()=>{delete d.p.dataset.skip},400);
+  const a=d.pts[0],b=d.pts[d.pts.length-1],v=(a.y-b.y)/Math.max(1,b.t-a.t);o.sh.classList.remove('l2drag');
+  if(d.dy>o.off*.25||(v>.35&&d.dy>16))l2To(0,true,()=>{if(l2Open===o){o.sh.style.transition='';o.sh.style.transform=''}});
+  else l2To(o.off,true,()=>{if(l2Open===o)l2Close()})};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull');if(!p||p.dataset.skip)return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close();else l2OpenSheet(l2Board(p),false)},true);
+})();
+new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Place.f)return;l2Place.f=requestAnimationFrame(()=>{l2Place.f=0;try{l2Place()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{if(l2Open)l2Close()});
-addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close()});
+addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(l2Place.t);l2Place.t=setTimeout(()=>{try{l2Place()}catch(e){}},200)});
 {const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}try{fromBanner()}catch(e){}return r}}
 
 /* ---------- watchlist ---------- */
