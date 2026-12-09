@@ -1187,3 +1187,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Sheet: listing in the side colour, market in violet (live 1796788659-8e82)
 - Question: "listing" bold in the side colour (`.gol`), "whole market" bold in violet (`.gom`, `--mk3:#A78BFA` on `.gosheet`). The Market option uses the violet (`.goopt.gomk`); the Listing option keeps the side colour. (Class `.mk` was avoided: it is an old header class that hides spans on phones.)
+
+## Dec 8 — Market in the reviews green; never violet (live 1796789236-8b34)
+- JD: no violet, ever. The sheet's market colour (`--mk3`) is now the reviews green `var(--like)` in both modes ("whole market" and the Market option). Don't use violet/purple anywhere.
