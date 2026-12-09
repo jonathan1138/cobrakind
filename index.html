@@ -5676,8 +5676,6 @@ html body #band .split.rated .half.b .tick .px.rvn,html body #band .split.rated 
 /* item board, reviews: every review shows the same number of lines, so the two sides line up (phones 2, desktops 3) */
 html body .w.rt .lvl>div .txt{-webkit-line-clamp:3!important;min-height:calc(3 * 1.3em)}
 @media(max-width:760px){html body .w.rt .lvl>div .txt{-webkit-line-clamp:2!important;min-height:calc(2 * 1.3em);line-height:1.3!important}}
-/* reviews board titles ("Most Positive Reviews" / "Most Negative Reviews") stay on one line on phones */
-@media(max-width:760px){html body #band .split.rated>.half>h3{font-size:clamp(11.5px,3.45vw,15px)!important;white-space:nowrap}}
 /* market board tap: where to go (listing or market) */
 html body .gosheet{padding:0!important;overflow:hidden}
 html body .gosheet .gohd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 14px 14px 20px;background:color-mix(in srgb,var(--tn) 22%,var(--pg));border-bottom:2px solid color-mix(in srgb,var(--tn) 70%,transparent)}
@@ -6193,7 +6191,7 @@ async function renderBand0(){
  const K=BAND.kinds||['wants','offers'];
  const MC=r?null:bandMapCtx(K,d);BAND.mapCtx=MC;const nM=MC?MC.wants.length+MC.offers.length:0;
  const l2=Math.max(d.a.length,d.b.length)>L2MIN;
- el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}${nM?' hasmap':''}${l2?' l2on':''}">${l2?L2BAR:''}${half('a',r?'best':K[0],r?'Most Positive Reviews':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Most Negative Reviews':BAND.titles[1],d.b)}${nM?`<button type="button" class="mapcta bmapc" data-mapit="band" aria-label="See ${nM} posts on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span><i>${nM}</i></button>`:''}</div></div></div>`;
+ el.innerHTML=`<div class="w"><div class="bframe${r?' rated':''}">${scopeRow()}<div class="split${r?' rated':''}${BAND.kinds?' comm':''}${nM?' hasmap':''}${l2?' l2on':''}">${l2?L2BAR:''}${half('a',r?'best':K[0],r?'Positives':BAND.titles[0],d.a)}${half('b',r?'worst':K[1],r?'Negatives':BAND.titles[1],d.b)}${nM?`<button type="button" class="mapcta bmapc" data-mapit="band" aria-label="See ${nM} posts on a map">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span><i>${nM}</i></button>`:''}</div></div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{st.sort[b.dataset.sk]=b.dataset.sv;renderBand()});
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{closeMenus();NAV.h='me-favorites'});
@@ -6203,7 +6201,8 @@ async function renderBand0(){
 /* the market board's posts as a map: same rows, same post keys, nearest first, at most 150 a side */
 /* the board's Map pill: level with the two headings and always on the board's centre line (JD, Dec 7); it only gets
    tighter when a heading would run into it. The divider starts below the headings */
-function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');if(!sp)return;const m=sp.querySelector('.bmapc'),ha=sp.querySelector('.half.a>h3'),hb=sp.querySelector('.half.b>h3');if(!m||!ha||!hb)return;
+function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');if(!sp)return;try{glassHeads()}catch(e){}   /* measure the headings as they will be drawn, so the pill does not hop when their glass is applied */
+ const m=sp.querySelector('.bmapc'),ha=sp.querySelector('.half.a>h3'),hb=sp.querySelector('.half.b>h3');if(!m||!ha||!hb)return;
  const tr=h=>{const n=[...h.childNodes].find(c=>c.nodeType===3&&c.textContent.trim());if(!n)return null;const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()};
  const A=tr(ha),B=tr(hb);if(!A||!B||!A.width)return;const s=sp.getBoundingClientRect();
  const row=(r,T)=>r.top<T.bottom&&r.bottom>T.top;
@@ -6350,8 +6349,8 @@ const MODEBTNS=()=>{const m=st.lmode;return [['hot','Markets'],['market','Listin
 function bandToggle(){return ''}
 function ratedBand(best,worst){
  const row=(x,v,lab)=>`<a class="tick" href="${x.href}"><b>${esc(x.t)}</b><span class="px">${v}</span><small>${esc(x.sub)}, ${x.rv} reviews</small></a>`;
- return `<div class="split rated"><div class="half a"><h3>Most Positive Reviews <span>Good Stuff</span></h3>${best.map(x=>row(x,x.pos+' positive')).join('')}</div>
- <div class="half b"><h3>Most Negative Reviews <span>Ugh</span></h3>${worst.map(x=>row(x,x.neg+' negative')).join('')}</div></div>`;
+ return `<div class="split rated"><div class="half a"><h3>Positives <span>Good Stuff</span></h3>${best.map(x=>row(x,x.pos+' positive')).join('')}</div>
+ <div class="half b"><h3>Negatives <span>Ugh</span></h3>${worst.map(x=>row(x,x.neg+' negative')).join('')}</div></div>`;
 }
 function rankRated(list){const L=[...list].sort((a,b)=>(b.pos/b.rv-a.pos/a.rv)||b.rv-a.rv);return [L.slice(0,6),L.slice(-6).reverse()]}
 function bindBand(rer){BANDRER=rer;app.querySelectorAll('[data-lm]').forEach(b=>b.onclick=()=>{st.lmode=b.dataset.lm;const y=scrollY;Promise.resolve(rer()).then(()=>scrollTo(0,y))})}

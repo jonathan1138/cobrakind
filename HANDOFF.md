@@ -1205,3 +1205,7 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Reviews board titles (live 1796791100-a2e4)
 - Market board in Reviews: titles "Most Positive Reviews" / "Most Negative Reviews" (were Most Positives / Most Negatives), in renderBand0 and ratedBand. Phones: the title shrinks with the width (clamp 11.5–15px) and stays on one line.
+
+## Dec 8 — Map pill steady; Reviews titles Positives / Negatives (live 1796791641-9d97)
+- The board's Map pill hopped 4px up and back on desktop when the sort, tab or scope changed: `placeBandMap()` measured the headings in the frame before `glassHeads()` restyled them, then fixed itself 300ms later. It now runs `glassHeads()` first, so every placement uses the final layout (traced: one position, no hop).
+- Reviews board titles are now "Positives" / "Negatives" (JD). The phone shrink rule for the longer titles is removed.
