@@ -5676,6 +5676,8 @@ html body #band .split.rated .half.b .tick .px.rvn,html body #band .split.rated 
 /* item board, reviews: every review shows the same number of lines, so the two sides line up (phones 2, desktops 3) */
 html body .w.rt .lvl>div .txt{-webkit-line-clamp:3!important;min-height:calc(3 * 1.3em)}
 @media(max-width:760px){html body .w.rt .lvl>div .txt{-webkit-line-clamp:2!important;min-height:calc(2 * 1.3em);line-height:1.3!important}}
+/* car photo credit (Wikimedia Commons) */
+html body .phcr{display:block;margin-top:4px;font-size:11.5px;color:var(--smoke)}html body .phcr a{color:inherit;text-decoration:underline}
 /* market board tap: where to go (listing or market) */
 html body .gosheet{padding:0!important;overflow:hidden}
 html body .gosheet .gohd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 14px 14px 20px;background:color-mix(in srgb,var(--tn) 22%,var(--pg));border-bottom:2px solid color-mix(in srgb,var(--tn) 70%,transparent)}
@@ -5811,12 +5813,13 @@ const CODE={odyssey:'ODY',channel_f:'CHF',studio2:'ST2',atari2600:'A2600',astroc
 const IMK=['retro','modern','hw','pinball','funko','funko_more','pokemon','magic','cars'];
 const IMSRC={retro:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']],modern:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']],
  pinball:[['vpinmediadb','vpinmediadb: backglass, flyer and cabinet'],['vps','Virtual Pinball Spreadsheet: B2S screens and playfield renders']],
- pokemon:[['tcgdex','TCGdex card scans']],magic:[['scryfall','Scryfall card scans'],['scryfall-standin','Scryfall English stand-ins for foreign printings']]};
+ pokemon:[['tcgdex','TCGdex card scans']],magic:[['scryfall','Scryfall card scans'],['scryfall-standin','Scryfall English stand-ins for foreign printings']],
+ cars:[['wikimedia','Wikimedia Commons photos (free licences, credited)']]};
 let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};
 const imgMode=mk=>IMGP.mode[mk]||'drawn';
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
-const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json'};
+const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json',cars:'data/art/cars.json'};
 async function imgPrep(){await Promise.all(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})))}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
 /* Generic = the market's stand-in (cartridge, cabinet, box, card tile…), which is the original drawing function (objD etc.).
@@ -5834,7 +5837,10 @@ function hwObj(p,j,big){return imgShow(hwObjD(p,j,big),'hw',()=>hwDraw(p,j))}
 function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const A=IMGART.pinball,a=A&&A[m.i];return imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])?'vpinmediadb':'vps'):null)}
 function fkObj(m,big){return imgShow(fkObjD(m,big),'funko',()=>popDraw(m,m.l,fkNum(m)))}
 function fxObj(m,big){return imgShow(fxObjD(m,big),'funko_more',()=>popDraw(m,FXT[m.k]?FXT[m.k].n:m.l,''))}
-function carObj(e,big){return imgShow(carObjD(e,big),'cars',()=>carDraw(e))}
+function carObj(e,big){const A=IMGART.cars,a=A&&A[e.s];return imgShow(carObjD(e,big),'cars',()=>carDraw(e),a&&imgBase()?`${imgBase()}/cars/${e.s}.webp`:null,a?'wikimedia':null)}
+/* Commons photos need their credit: shown under the car's name on its page whenever the real photo is what people see */
+function carCredit(e){const A=IMGART.cars,a=A&&A[e.s];if(!a||imgMode('cars')!=='real'||!imgBase()||imgOff('cars','wikimedia'))return '';
+ return ` <span class="phcr">Photo: ${a[0]?esc(a[0])+', ':''}<a href="${esc(a[2])}" target="_blank" rel="noopener">${esc(a[1])}</a>, via Wikimedia Commons</span>`}
 function tcObj(c,big,ei){const A=IMGART.pokemon,a=A&&A[c.s.id]&&A[c.s.id][c.n];return imgShow(tcObjD(c,big,ei),'pokemon',()=>cardDraw(c,imgPal(a),0),a&&imgBase()?`${imgBase()}/pokemon/${c.s.id}/${imgFile(c.n)}.webp`:null,a?'tcgdex':null)}
 function mtgObj(c,big,ei){const A=IMGART.magic,a=A&&A[c.s.code]&&A[c.s.code][c.cn],fl=Array.isArray(a)?a[0]:a;return imgShow(mtgObjD(c,big,ei),'magic',()=>cardDraw(c,imgPal(a),1),a&&imgBase()?`${imgBase()}/mtg/${c.s.code}/${imgFile(c.cn)}.webp`:null,a?(fl==='L'?'scryfall-standin':'scryfall'):null)}
 /* ---------- DRAWN PICTURES (Dec 8): each market's best-effort drawing of the item itself. Games use gbox (above).
@@ -6708,12 +6714,12 @@ const IMGM=[
  {k:'funko_more',n:'Other Funko lines',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Same as Pop! Vinyl: hobbyDB licence or the Funko affiliate feed.'},
  {k:'pokemon',n:'Pokémon cards',page:'',kind:'Card fronts',src:'TCGdex',next:'Stored, not hosted yet. Every card shares one back. Newest promos and a few sets have no scan at TCGdex yet.'},
  {k:'magic',n:'Magic: The Gathering cards',page:'',kind:'Card faces, both sides of double-faced cards',src:'Scryfall',next:'Stored, not hosted yet. Both faces for 2,650 double-faced cards; 570 foreign printings show Scryfall\u2019s English stand-in. Full card faces only, never cropped or recoloured. Public display needs a check against Wizards\u2019 Fan Content Policy.'},
- {k:'cars',n:'Cars and trucks',page:'',kind:'Model photos',src:'none yet',next:'Drawings only. No photo source chosen yet.'}];
+ {k:'cars',n:'Cars and trucks',page:'',kind:'Model photos',src:'Wikimedia Commons (credited)',next:'Models with no free photo on their Wikipedia article keep the drawing.'}];
 async function viewAdminImages(){
- const [S,PB,R,M,P,FK,FX,PKD,MS,CA,APK,AMT]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json'),load('data/art/pokemon.json').catch(()=>({})),load('data/art/mtg.json').catch(()=>({}))]);
+ const [S,PB,R,M,P,FK,FX,PKD,MS,CA,APK,AMT,ACA]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json'),load('data/art/pokemon.json').catch(()=>({})),load('data/art/mtg.json').catch(()=>({})),load('data/art/cars.json').catch(()=>({}))]);
  const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
  const T={retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),0],pinball:[PB.length,Object.keys(P).length],
-  funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,c(APK)],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),c(AMT)],cars:[CA.length,0]};
+  funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,c(APK)],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),c(AMT)],cars:[CA.length,Object.keys(ACA).length]};
  const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
  const Q=st.imgq||(st.imgq={});
  app.innerHTML=`<div class="w adm imr"><p class="crumb"><a href="#me">Profile</a> / <a href="#admin" data-goadm="catalog">Admin console</a> / Market images</p>${admNav('images')}<h1>Images by market</h1>
@@ -9563,7 +9569,7 @@ async function viewCar(s){const CA=await load('data/cars.json');const e=CA.find(
  const decs=carDecs(e);if(st.ed>=decs.length)st.ed=0;const dec=decs[st.ed],classic=dec<1990,CL=classic?CCLASSIC:CMILES;if(st.cond>=CL.length)st.cond=1;
  const M=carMarket(e,dec,st.cond);
  itemPage({condName:dec<1990?'Condition':'Mileage',cat:e.col&&dec<1990?'classic-and-collector-cars':'cars-and-trucks',sub:`${e.mk}, ${dec}s`,id:'car'+e.s,crumb:`<a href="#cars">Cars</a> / <a href="#cmk-${slug(e.mk)}">${esc(e.mk)}</a>`,art:userPhoto('car'+e.s)?photoFig(userPhoto('car'+e.s),e.md,'Member photo'):carObj(e,true),th:()=>carObj(e),title:`${e.mk} ${e.md}`,
-  lede:`Model years ${esc(carYears(e))}. ${esc(e.bs.join(', '))}.${e.col?' A collector favorite.':''}`,
+  lede:`Model years ${esc(carYears(e))}. ${esc(e.bs.join(', '))}.${e.col?' A collector favorite.':''}${carCredit(e)}`,
   facts:[['Make',e.mk],['Years',carYears(e)],['Body',e.bs.join(', ')],['Decades',decs.map(d=>d+'s').join(', ')]],
   rels:`<div class="rels">${photoChip({id:'car'+e.s,title:e.mk+' '+e.md,sub:carYears(e),kind:'cars',href:'#car-'+e.s})}</div>`,
   CL,condLabel:`${dec}s, ${CL[st.cond]}`,eds:decs.map(d=>d+'s'),M,Rr:carRatings(e),tc:carC(e.mk),thumbKind:'car',years:carYearList(e),mkFn:(c,ed)=>carMarket(e,decs[ed||0],Math.min(Math.max(0,c),3)),sub:e.mk,

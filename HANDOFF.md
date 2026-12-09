@@ -1209,3 +1209,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 ## Dec 8 — Map pill steady; Reviews titles Positives / Negatives (live 1796791641-9d97)
 - The board's Map pill hopped 4px up and back on desktop when the sort, tab or scope changed: `placeBandMap()` measured the headings in the frame before `glassHeads()` restyled them, then fixed itself 300ms later. It now runs `glassHeads()` first, so every placement uses the final layout (traced: one position, no hop).
 - Reviews board titles are now "Positives" / "Negatives" (JD). The phone shrink rule for the longer titles is removed.
+
+## Car photos from Wikimedia Commons (1796795461-2b80)
+
+- `tools/art/car_commons.py` matched 1,433 of 1,613 car models to a freely licensed photo (CC0, PD, CC BY, CC BY-SA) on each model's English Wikipedia article, through the en.wikipedia API. 177 have no matching article; 156 still need the slower search pass (`python3 tools/art/car_commons.py match`, then `info`).
+- `data/art/cars.json` = `{slug: [author, licence, commons file page]}` (published). `data/art/cars-manifest.csv` holds the image URLs and upload paths.
+- Downloading from the workspace is throttled hard by upload.wikimedia.org (about 1.5 images/min), so `tools/art/car_photos.py` is the downloader to run elsewhere: `pip install pillow && python3 tools/art/car_photos.py` writes `out/cars/<slug>.webp` (640px, q80, resumable). Upload the `cars/` folder to `<CK_IMG.base>/cars/`.
+- App: `carObj` uses the real photo in Real mode when a base is set; `carCredit` adds "Photo: author, licence, via Wikimedia Commons" under the car lede. Images admin shows the cars row with the Wikimedia source switch.
