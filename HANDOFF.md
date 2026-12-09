@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796857861-9e6b
+  - Latest version: 1796858170-41ea
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1279,3 +1279,7 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Reviews: `--like` green #4ADE80 / `--dislike` red #FB7185 (light rgb(24,165,76) / rgb(255,110,130) rose).
 - New `--buy` / `--sell` (green / red; light green and rose red). The buy/sell action buttons (`.deal`, `.bdock`, `.bkd`, `.bkb`, `.dock .btn`, `.pa.a/.b`, `.pside` and the post sheets `.sheet.isbid/.issell`) re-point `--cobra/--kind/--a/--b/--mka/--mkb/--like/--dislike` to them, so they stay green/red everywhere, review boards included.
 - The wordmark is `--buy`/`--sell`, matching the logo's bars. Prices stay plain text colour (the price rule now also covers `.half .tick .px` on category listing cards and uses `#zzpx#zzpx` to outrank the older board rules).
+
+## Logo and wordmark marigold/cyan (1796858170-41ea)
+
+- JD: logos back to marigold and cyan. Logo bars `--lga/--lgad` marigold #F5B82E with a dim marigold body, `--lgb/--lgbd` cyan #67E8F9 with a dim cyan body; light (pre-flip) shows burnt amber #B45309 / ocean cyan #0E7490 tips with pale tints. Favicon the same. The wordmark follows `--cobra`/`--kind` again. Snake unchanged (abyss); it sits close to the cyan side, so a contrasting snake colour may be worth a look.
