@@ -1132,3 +1132,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 
 ## Dec 8 — Map card View button text centred (live 1796776202-186a)
 - JD: the "View post/want/offer ›" text sat high in its button on the map item card. `.mpd .mpview` (display:flex, min-height 32px) now has align-items:center and line-height 1.2; the text centre is within 1px of the button centre on desktop and phone.
+
+## Dec 8 — Map card stays inside the map (live 1796776544-d62c)
+- JD: zoomed right out, a card for a dot near the top opened off the top of the map and could not be reached (the map is held to its data bounds, so it cannot pan further). `fitPop(p)` (next to the popupopen handler in the board map) runs on popupopen, zoomend, moveend and resize: if the card's top is cut off and there is more room below the dot, the popup gets class `mpflip` and an offset that opens it below the dot (tip moved to the top and turned over); it also slides the card sideways within the map with `--mpdx` (translateX on the content wrapper, the tip stays on the dot). It repositions with Leaflet's `_updatePosition()` so the card content (and its × handler) is not rebuilt.

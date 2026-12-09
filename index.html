@@ -5651,6 +5651,8 @@ html body .leaflet-container .leaflet-popup.mpop .leaflet-popup-content-wrapper{
 html body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#000)}html body .leaflet-popup.mpop.b{--mpb:color-mix(in srgb,var(--kind) 62%,#000)}
 html[data-theme=light] body .leaflet-popup.mpop.a{--mpb:color-mix(in srgb,var(--cobra) 68%,#fff)}html[data-theme=light] body .leaflet-popup.mpop.b{--mpb:color-mix(in srgb,var(--kind) 62%,#fff)}
 html body .leaflet-popup.mpop .leaflet-popup-tip{box-shadow:0 0 0 2px var(--mpb)}
+html body .leaflet-popup.mpop .leaflet-popup-content-wrapper{transform:translateX(var(--mpdx,0px))}
+html body .leaflet-popup.mpop.mpflip .leaflet-popup-tip-container{top:-19px;transform:rotate(180deg)}
 .mappop.mpd{position:relative}.mappop.mpd .mpdh{padding-right:30px}
 .mappop .mpx{position:absolute;top:-4px;right:-6px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--mist);display:grid;place-items:center;cursor:pointer;padding:0}
 .mappop .mpx:hover{background:rgba(255,255,255,.1);color:var(--bone)}
@@ -9684,6 +9686,21 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  const P=[...o.wants.map(x=>({...x,s:'a'})),...o.offers.map(x=>({...x,s:'b'}))].filter(x=>!x.remote).map(x=>{const ll=mapPlace(hc,x.d,o.seed+'|'+x.s+'|'+(x.k||x.who+x.p),GD);return {...x,ll,near:GD?nearCity(GD,ll):''}});
  const remote=[...o.wants,...o.offers].filter(x=>x.remote).length;
  map=await drawBase(L,$('#mpbox'),D,{live});$('#mpbox')._ckmap=map;
+  /* keep the open item card inside the map: when it would run off the top (for example zoomed right out, where the map cannot pan any further), it opens below its dot instead, and it slides sideways to stay clear of the edges, its pointer still on the dot */
+  let mpOpen=null,mpBusy=false;
+  const mpUpd=p=>{if(p._updatePosition)p._updatePosition();else{const ap=p.options.autoPan;p.options.autoPan=false;p.update();p.options.autoPan=ap}};
+  const fitPop=p=>{const el=p&&p.getElement&&p.getElement();if(!el||mpBusy||!p.isOpen())return;mpBusy=true;try{
+   const W=el.querySelector('.leaflet-popup-content-wrapper'),M=map.getContainer().getBoundingClientRect(),pad=8;
+   el.classList.remove('mpflip');el.style.setProperty('--mpdx','0px');p.options.offset=[0,-4];mpUpd(p);
+   const pt=map.latLngToContainerPoint(p.getLatLng()),my=M.top+pt.y;let r=W.getBoundingClientRect();
+   const above=my-12-M.top,below=M.bottom-my-12;
+   if(r.top<M.top+pad&&below>above){el.classList.add('mpflip');p.options.offset=[0,r.height+40];mpUpd(p);r=W.getBoundingClientRect();
+    p.options.offset=[0,p.options.offset[1]+Math.round(my+20-r.top)];mpUpd(p);r=W.getBoundingClientRect()}
+   let dx=0;if(r.left<M.left+pad)dx=M.left+pad-r.left;else if(r.right>M.right-pad)dx=M.right-pad-r.right;
+   dx=Math.max(-(r.width/2-26),Math.min(r.width/2-26,dx));el.style.setProperty('--mpdx',Math.round(dx)+'px');
+  }finally{mpBusy=false}};
+  map.on('popupopen',e=>{mpOpen=e.popup;requestAnimationFrame(()=>fitPop(e.popup))});map.on('popupclose',e=>{if(mpOpen===e.popup)mpOpen=null});
+  map.on('zoomend moveend resize',()=>{if(mpOpen)fitPop(mpOpen)});
   /* the open item card: an × closes it and clears its row */
   map.on('popupopen',e=>{const b=e.popup.getElement()&&e.popup.getElement().querySelector('[data-mpx]');if(b)b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();map.closePopup();$('#mplist').querySelectorAll('.maprow.on').forEach(r=>r.classList.remove('on'))}});if(live){const nt=box.querySelector('.mapnote');if(nt)nt.textContent='Areas are approximate: each post shows within about a mile of where it is, never an address. People and posts are sample data.'}
  L.circle([hc[1],hc[0]],{radius:R0*1609,color:'#ffffff',opacity:.35,weight:1,dashArray:'5 6',fill:false,interactive:false}).addTo(map);
