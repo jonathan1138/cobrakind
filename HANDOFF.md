@@ -1173,3 +1173,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 ## Dec 8 — Solid want/offer buttons; clearer listing-or-market sheet (live 1796784293-6fc5)
 - JD didn't like the tinted buttons: the want/offer buttons (phone dock, desktop header `.bkd`, `.deal`, market board `.bdock`) are now solid in their side colour (`--dc`) with near-black text, no edge or glow. Shows as deep orange / deep teal with white text in light mode, gold / cyan with dark text in dark mode.
 - Listing-or-market sheet wording: "Open just this post, or the whole market for <item>?" with two option buttons, each with a line saying what it is: Listing — "This one post: wanted by <name> · $price" (filled), Market — "Every want and offer for <item>". Checkboxes "Always open the listing / the market"; "Change this anytime in Settings."
+
+## Dec 8 — Sheet wording and equal options (live 1796784752-cc4b)
+- Question now (JD's words): "Open just this listing you clicked, or do you want to see the whole market for <item>?" Both options (Listing, Market) are filled in the side colour (`.goopt.pri` on both).

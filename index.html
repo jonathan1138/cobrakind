@@ -6110,8 +6110,8 @@ function openBoardGo(pk){const P=POSTREG[pk];if(!P)return;const box=$('#intm');c
  const item=P.t||'this item',price=P.open?(P.pt||''):(P.pt||money(P.price)),what=want?'Wanted':'For sale';const by=byOf(P,pk).n,who=(want?'wanted by ':'sold by ')+(by==='You'?'you':by);
  box.innerHTML=`<div class="sheet post dtsheet gosheet t-${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="go-h" aria-describedby="go-d">
   <div class="gohd"><div><h2 id="go-h">${esc(item)}</h2><span>${esc(what)}${price?' · '+esc(price):''}${P.plat?' · '+esc(P.plat):''}</span></div><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
-  <p class="golead" id="go-d">Open just this post, or the whole market for ${esc(item)}?</p>
-  <div class="goopts"><button type="button" class="goopt pri" data-go="listing"><b>Listing</b><span>This one post: ${esc(who)}${price?' · '+esc(price):''}</span></button><button type="button" class="goopt" data-go="market"><b>Market</b><span>Every want and offer for ${esc(item)}</span></button></div>
+  <p class="golead" id="go-d">Open just this listing you clicked, or do you want to see the whole market for ${esc(item)}?</p>
+  <div class="goopts"><button type="button" class="goopt pri" data-go="listing"><b>Listing</b><span>This one post: ${esc(who)}${price?' · '+esc(price):''}</span></button><button type="button" class="goopt pri" data-go="market"><b>Market</b><span>Every want and offer for ${esc(item)}</span></button></div>
   <div class="goal" role="group" aria-label="Remember my choice"><label><input type="checkbox" data-al="listing"> Always open the listing</label><label><input type="checkbox" data-al="market"> Always open the market</label></div>
   <p class="gonote small">Change this anytime in Settings.</p></div>`;
  const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
