@@ -5679,24 +5679,15 @@ html body .w.rt .lvl>div .txt{-webkit-line-clamp:3!important;min-height:calc(3 *
 /* item board: the header's backing sits inside the board's 1px edge, so the edge runs all the way round (JD, Dec 8) */
 html body .w .book.gbk>.bkh::before{inset:1px 1px 0 1px!important;border-radius:11px 11px 0 0!important}
 /* phones: grab bar above a board that pulls it up into a tall sheet */
-.l2pull{display:none}.gmapb{display:none!important}
+.l2pull{display:none}
 @media(max-width:760px){
- html body .ghead .gicons .icob.gmapb{display:inline-flex!important}
- html body .w .book>.bkh>.spine.smap{visibility:hidden}
- html body .w .book.l2on>.bkh>.spine{visibility:hidden}
- html body #band .split.l2on>.half>h3{padding-bottom:46px!important}
- html body .l2pull{display:flex;position:absolute;z-index:6;left:50%;transform:translateX(-50%);width:58px;height:40px;align-items:center;justify-content:center;padding:0;margin:0;border:0;border-radius:12px;background:transparent!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
- html body .w .book>.bkh>.l2pull{top:50%;transform:translate(-50%,-50%)}
- html body .l2pull .l2arr{display:block;overflow:visible;transform:translateY(-3px);transition:transform .34s cubic-bezier(.3,.8,.25,1)}
- html body .l2pull.dn .l2arr{transform:translateY(3px)}
- html body .l2pull .l2arr g{transition:transform .34s cubic-bezier(.3,.8,.25,1)}
- html body .l2pull .l2arr .la{transform:rotate(-24deg)}html body .l2pull .l2arr .lb{transform:rotate(24deg)}
- html body .l2pull.dn .l2arr .la{transform:rotate(24deg)}html body .l2pull.dn .l2arr .lb{transform:rotate(-24deg)}
- html body .l2pull:active{opacity:.75}
- /* the board sheet: no glass blur (it made the slide stutter) */
- html body #l2m{background:rgba(5,9,16,.4);-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- html body #l2m .l2sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:transform}
- html body #l2m .l2sheet.l2out{transition:transform .22s cubic-bezier(.4,0,1,1);transform:translateY(105%)!important}
+ html body .w .book.l2on>.bkh{padding-bottom:22px!important}
+ html body #band .split.l2on>.half>h3{padding-bottom:30px!important}
+ html body .l2pull{display:flex;position:absolute;z-index:6;left:50%;transform:translateX(-50%);width:88px;height:20px;align-items:center;justify-content:center;padding:0;margin:0;border:0;border-radius:10px;background:transparent!important;box-shadow:none!important;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+ html body .w .book>.bkh>.l2pull{bottom:2px;top:auto}
+ html body .l2pull i{display:block;width:40px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--kind) 55%,transparent)}
+ html body #l2m{background:rgba(5,9,16,calc(.35*var(--l2f,1)))}
+ html body #l2m .l2sheet.l2drag{animation:none}
  html body #l2m .l2sheet{height:min(92vh,calc(100dvh - 16px))!important;max-height:none!important;display:flex;flex-direction:column;overflow:hidden!important;padding:10px 8px calc(8px + env(safe-area-inset-bottom))!important;animation:l2up .28s cubic-bezier(.2,.8,.2,1)}
  html body #l2m .l2sheet .sheethd{flex:none;padding:0 6px 8px}
  html body #l2m .l2sheet .sheethd h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -6482,7 +6473,7 @@ const la=[],lb=[];
  setTimeout(()=>{try{addBack()}catch(e){}},0);
  const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} want${M.wants.length===1?'':'s'} · ${fmt(M.offers.length)} offer${M.offers.length===1?'':'s'}</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${Rr.likes.length} recommend · ${Rr.dis.length} don't</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
- <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button>${st.mode==='ratings'?'':`<button type="button" class="icob gmapb" data-mapit="1" aria-label="See wants and offers on a map"><span class="icoc">${MAPIC.replace('width="14" height="14"','width="20" height="20"')}</span></button>`}</div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
+ <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
@@ -8288,10 +8279,7 @@ function deepen(o){const M=o.M;const R=rng('deep'+o.id+'-'+st.cond+'-'+st.ed);co
  return {...M,wants:W,offers:O}}
 /* a nearly empty market to show what a new board looks like (JD, Dec 8): Stray on PS5 has only 2 wants and 1 offer (your own posts still show) */
 const SPARSE={'#g-ps5-1728':[2,1]};
-/* the pull-up arrow: three rows of the logo's bars, tilted into an up chevron; it turns into a down chevron when the board is up */
-const L2ARR=(()=>{const row=y=>`<g class="la" style="transform-origin:31px ${y+3}px"><rect x="7" y="${y}" width="24" height="6" rx="1.6" fill="var(--cobra-dim)"/><rect x="25.5" y="${y}" width="5.5" height="6" rx="1.6" fill="var(--cobra)"/></g><g class="lb" style="transform-origin:33px ${y+3}px"><rect x="33" y="${y}" width="24" height="6" rx="1.6" fill="var(--kind-dim)"/><rect x="33" y="${y}" width="5.5" height="6" rx="1.6" fill="var(--kind)"/></g>`;
- return `<svg class="l2arr" viewBox="0 -4 64 46" width="46" height="33" aria-hidden="true">${[5,16,27].map(row).join('')}</svg>`})();
-const L2BAR=`<button type="button" class="l2pull" aria-label="Open the board full screen" aria-expanded="false">${L2ARR}</button>`;
+const L2BAR='<button type="button" class="l2pull" aria-label="Pull the board up"><i></i></button>';
 const L2MIN=4;   /* phones: a board gets its pull-up bar when one side has more than this many posts */
 function mergeMine(o){
  const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);const R=mergeMine2({...o,M:M0});
@@ -10978,33 +10966,49 @@ function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.query
 addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
 function placeGrab(){document.querySelectorAll('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
 addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
-/* PHONES: POP A BOARD UP (JD, Dec 8). An arrow made of the logo's bars sits in the board's header: in the middle of the
-   item page's Wants / Offers header (Map moves up to the icon strip on phones) and under the Map button on a market's
-   board. Tap it and the board slides up into a tall sheet while the arrow turns to point down; tap it again (or ×, or drag
-   the sheet down firmly) and the board slides back. No drag to open: that felt janky. In the sheet each side scrolls on
-   its own. The board itself moves into the sheet and back, so everything on it keeps working. The arrow is there only
-   when one side has more than L2MIN posts (set where the board is drawn): a short board fits on the page. */
+/* PHONES: PULL A BOARD UP (JD, Dec 8). A thin blue grab bar sits in the board's own header, under the Map button: on the
+   item page's Wants / Offers book and on a market's board. Drag it up and the board rises with your finger into a tall sheet,
+   like the list on the map; let go past a quarter of the way (or flick) and it settles there, otherwise it sinks back.
+   A tap opens it too. In the sheet each side scrolls on its own; drag the bar (or the sheet's title) down, tap the bar or ×
+   to put it back. The board itself moves into the sheet and back, so everything on it keeps working. The bar is in the
+   board only when one side has more than L2MIN posts (set where the board is drawn): a short board fits on the page. */
 let l2Open=null;
 function l2Place(){app.querySelectorAll('#band .split.l2on').forEach(sp=>{const b=sp.querySelector(':scope>.l2pull'),h=sp.querySelector(':scope>.half.a>h3');if(!b||!h)return;
- const t=Math.round(h.getBoundingClientRect().bottom-sp.getBoundingClientRect().top-40)+'px';if(b.style.top!==t)b.style.top=t})}
+ const t=Math.round(h.getBoundingClientRect().bottom-sp.getBoundingClientRect().top-25)+'px';if(b.style.top!==t)b.style.top=t})}
 function l2Title(el){if(el.classList.contains('book')){const h=app.querySelector('.ghead h1')||app.querySelector('h1');return h?h.textContent.trim():'Wants and offers'}
  const c=app.querySelector('p.crumb'),t=c&&c.textContent.split('/').pop().trim();return t||'Board'}
 function l2Board(p){return p.closest('.book')||p.closest('#band')}
-function l2Arrow(el,dn){const b=el&&el.querySelector('.l2pull');if(!b)return;b.classList.toggle('dn',dn);b.setAttribute('aria-expanded',dn);b.setAttribute('aria-label',dn?'Put the board back':'Open the board full screen')}
-function l2OpenSheet(el){if(!el||l2Open||innerWidth>760||!el.isConnected)return null;
+/* opens the sheet; with drag, it starts where the board sits on the page and l2To moves it */
+function l2OpenSheet(el,drag){if(!el||l2Open||innerWidth>760||!el.isConnected)return null;
+ const top0=el.getBoundingClientRect().top;
  let box=document.getElementById('l2m');if(box&&!app.contains(box)){box.remove();box=null}if(!box){box=document.createElement('div');box.className='modal';box.id='l2m';box.hidden=true;app.appendChild(box);sheetDrag(box)}
  const ph=document.createElement('div');ph.className='l2hold';ph.style.height=el.offsetHeight+'px';el.before(ph);
- box.innerHTML=`<div class="sheet l2sheet" role="dialog" aria-modal="true" aria-labelledby="l2-h"><div class="sheethd"><h2 id="l2-h">${esc(l2Title(el))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="l2slot w"></div></div>`;
+ box.innerHTML=`<div class="sheet l2sheet${drag?' l2drag':''}" role="dialog" aria-modal="true" aria-labelledby="l2-h"><div class="sheethd"><h2 id="l2-h">${esc(l2Title(el))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="l2slot w"></div></div>`;
  {const sl=box.querySelector('.l2slot'),pw=ph.closest('.w');if(pw&&pw.classList.contains('rt'))sl.classList.add('rt');sl.appendChild(el)}el.classList.add('inl2');box.hidden=false;
- const sh=box.querySelector('.l2sheet');l2Open={el,ph,box,sh};
- box.querySelector('[data-close]').onclick=()=>l2Close(true);box.onclick=e=>{if(e.target===box)l2Close(true)};
- requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}requestAnimationFrame(()=>l2Arrow(el,true))});return l2Open}
-/* anim: slide the sheet down first (a drag-down has already moved it off, so it closes at once) */
-function l2Close(anim){const o=l2Open;if(!o)return;
- if(anim&&!o.closing&&!o.sh.style.transform){o.closing=1;l2Arrow(o.el,false);o.sh.classList.add('l2out');setTimeout(()=>{if(l2Open===o)l2Close(false)},230);return}
- l2Open=null;o.el.classList.remove('inl2');if(o.ph.isConnected)o.ph.replaceWith(o.el);else o.el.remove();o.box.hidden=true;o.box.innerHTML='';
- l2Arrow(o.el,false);requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}})}
-document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull');if(!p)return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close(true);else l2OpenSheet(l2Board(p))},true);
+ const sh=box.querySelector('.l2sheet');let off=0;
+ if(drag){const r=el.getBoundingClientRect();off=Math.max(0,Math.round(top0-r.top));sh.style.transform=`translateY(${off}px)`;box.style.setProperty('--l2f','0')}
+ l2Open={el,ph,box,sh,off};
+ box.querySelector('[data-close]').onclick=l2Close;box.onclick=e=>{if(e.target===box)l2Close()};
+ requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}});return l2Open}
+function l2To(y,anim,done){const o=l2Open;if(!o)return;const sh=o.sh;sh.style.transition=anim?'transform .26s cubic-bezier(.2,.8,.2,1)':'none';sh.style.transform=y>0?`translateY(${y}px)`:'';
+ o.box.style.setProperty('--l2f',o.off?String(Math.max(0,Math.min(1,1-y/o.off))):'1');
+ if(done)setTimeout(done,anim?270:0)}
+function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove('inl2');if(o.ph.isConnected)o.ph.replaceWith(o.el);else o.el.remove();o.box.hidden=true;o.box.innerHTML='';o.box.style.removeProperty('--l2f');
+ requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}})}
+/* the pull on the page (a drag that starts on the bar inside the sheet is the sheet's own drag-down, see sheetDrag) */
+(()=>{let D=null;
+ document.addEventListener('touchstart',e=>{D=null;const p=e.target.closest&&e.target.closest('.l2pull');if(!p||innerWidth>760||e.touches.length!==1||l2Open||p.closest('#l2m'))return;
+  D={p,el:l2Board(p),y0:e.touches[0].clientY,dy:0,pts:[{y:e.touches[0].clientY,t:e.timeStamp}],open:false}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!D)return;const y=e.touches[0].clientY;D.dy=D.y0-y;D.pts.push({y,t:e.timeStamp});if(D.pts.length>5)D.pts.shift();if(e.cancelable)e.preventDefault();
+  if(!D.open){if(D.dy<4)return;if(!l2OpenSheet(D.el,true)){D=null;return}D.open=true}
+  const o=l2Open;if(o)l2To(Math.max(0,o.off-Math.max(0,D.dy)),false)},{passive:false});
+ const end=()=>{if(!D)return;const d=D;D=null;if(!d.open)return;const o=l2Open;if(!o)return;d.p.dataset.skip='1';setTimeout(()=>{delete d.p.dataset.skip},400);
+  const a=d.pts[0],b=d.pts[d.pts.length-1],v=(a.y-b.y)/Math.max(1,b.t-a.t);o.sh.classList.remove('l2drag');
+  if(d.dy>o.off*.25||(v>.35&&d.dy>16))l2To(0,true,()=>{if(l2Open===o){o.sh.style.transition='';o.sh.style.transform=''}});
+  else l2To(o.off,true,()=>{if(l2Open===o)l2Close()})};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull');if(!p||p.dataset.skip)return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close();else l2OpenSheet(l2Board(p),false)},true);
+})();
 new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Place.f)return;l2Place.f=requestAnimationFrame(()=>{l2Place.f=0;try{l2Place()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{if(l2Open)l2Close()});
 addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(l2Place.t);l2Place.t=setTimeout(()=>{try{l2Place()}catch(e){}},200)});

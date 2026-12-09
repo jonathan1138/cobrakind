@@ -1152,8 +1152,3 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - Market board, Reviews: "N positive / N negative" back in --like / --dislike.
 - Item board, Reviews: review text is exactly 2 lines on phones (clamp 2, min-height 2 lines) and 3 on desktops, so the two sides line up (Double Dragon III - The Sacred Stones was off).
 - The pulled-up sheet's slot copies `rt` from the page's `.w`, so reviews keep their look in the sheet.
-
-## Dec 8 — Logo arrow pops the board up (live 1796780367-f282)
-- JD: the grab bar is replaced by an arrow made of the logo's bars (`L2ARR`: three rows, wants bars on the left and offers bars on the right, each pair tilted ±24° into an up chevron). Tap it (no drag; finger-follow pull removed, it was janky) and the board slides up into the sheet while the bars swing into a down chevron (`.l2pull.dn`, CSS transition on each `<g>`); tap it again, ×, the backdrop, or drag the sheet down firmly and it slides back (`l2Close(true)` → `.l2out` slide, then restore) and the arrow swings back up.
-- Phones, item page: Map moves into the icon strip (`.icob.gmapb`, after Share; market mode only) and the arrow sits in the middle of the Wants / Offers header (the spine is hidden there on phones). Market board: the arrow sits under the Map pill and sort row (h3 padding-bottom 46px; `l2Place()` sets its top). Desktop unchanged (Map in the header, no arrow).
-- The board sheet has no glass blur (sheet or backdrop) so the slide is smooth.
