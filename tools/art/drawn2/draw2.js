@@ -29,6 +29,7 @@
   // the colour field: the real picture's grid of main colours as crisp faceted shapes (low-poly), in the places they sit
   function hsh(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
   function field(lay, x, y, w, h, id, opt = {}) {
+    field.last = [x, y, w, h];
     const c = lay.cols, r = lay.rows, cw = w / c, rh = h / r, H = hsh(id + lay.grid.join(''));
     const P = []; // jittered vertex lattice (edges stay on the panel's border)
     for (let j = 0; j <= r; j++) for (let i = 0; i <= c; i++) {
@@ -46,6 +47,36 @@
       <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
       <g clip-path="url(#${id}c)">${t}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}s)"/></g>`
   }
+
+
+  /* our own symbol set: genre (games) or theme (pinball), drawn in a 24-unit box */
+  const ICON = {
+    bolt: ['f', 'M13 2L4 14h7l-1 8 10-13h-7z'],
+    steps: ['s', 'M2 20h6v-5h5v-5h5V5h4'],
+    sword: ['s', 'M5 19L18 6M18 6l1-3-3 1M8 13l3 3M4 20l2-2'],
+    aim: ['s', 'M12 5a7 7 0 1 0 .01 0M12 1v6M12 17v6M1 12h6M17 12h6'],
+    versus: ['s', 'M4 6l6 6-6 6M20 6l-6 6 6 6'],
+    blocks: ['f', 'M3 13h8v8H3zM13 13h8v8h-8zM8 3h8v8H8z'],
+    compass: ['s', 'M12 3a9 9 0 1 0 .01 0M15.5 8.5l-2 5-5 2 2-5z'],
+    ball: ['s', 'M12 3a9 9 0 1 0 .01 0M3.5 9c5 2 12 2 17 0M3.5 15c5-2 12-2 17 0'],
+    flag: ['s', 'M5 21V3M5 4h13l-3 4 3 4H5'],
+    pad: ['s', 'M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 3H9a4 4 0 0 1-7-3v-1a4 4 0 0 1 4-4zM7 11v4M5 13h4M16 12h.01M18 14h.01'],
+    moon: ['f', 'M15 3a9 9 0 1 0 6 12 7 7 0 1 1-6-12z'],
+    tower: ['f', 'M5 21V9h2V6h2v3h2V6h2v3h2V6h2v3h2v12h-5v-4a2 2 0 0 0-4 0v4z'],
+    planet: ['s', 'M12 6a6 6 0 1 0 .01 0M2 15c3 3 17-2 20-8'],
+    eight: ['f', 'M12 3a9 9 0 1 0 .01 0zM12 7.5a3.6 3.6 0 1 0 .01 0z'],
+    tent: ['s', 'M12 4L3 20h18zM12 4v16M12 4V1l3 1-3 1'],
+    cactus: ['s', 'M12 21V4a2 2 0 0 1 4 0v17M12 13H8a2 2 0 0 1-2-2V8M16 11h2a2 2 0 0 0 2-2V7M4 21h16'],
+    star: ['f', 'M12 2l3 7 7 .6-5.4 4.6 1.7 7.3L12 17.6 5.7 21.5l1.7-7.3L2 9.6 9 9z'],
+    flip: ['s', 'M4 17l11-6a2.5 2.5 0 1 1 2 4L5 19zM19 5a2 2 0 1 0 .01 0']
+  };
+  const GENRE = g => /platform/i.test(g) ? 'steps' : /role|rpg/i.test(g) ? 'sword' : /shoot/i.test(g) ? 'aim' : /fight|beat/i.test(g) ? 'versus' : /puzzle/i.test(g) ? 'blocks'
+    : /adventure/i.test(g) ? 'compass' : /sport/i.test(g) ? 'ball' : /racing|driving/i.test(g) ? 'flag' : /action/i.test(g) ? 'bolt' : 'pad';
+  const THEME = t => /billiard/i.test(t) ? 'eight' : /horror|supernatural|monster/i.test(t) ? 'moon' : /space|alien|martian|science/i.test(t) ? 'planet'
+    : /medieval|knight|castle|fantasy/i.test(t) ? 'tower' : /circus|carnival/i.test(t) ? 'tent' : /west/i.test(t) ? 'cactus' : /show business|magic|music/i.test(t) ? 'star' : 'flip';
+  function chip(name, cx, cy, r, bg) {
+    const [k, p] = ICON[name] || ICON.pad, fg = ink(bg), sc = (r * 1.25) / 24;
+    return `<g><circle cx="${cx}" cy="${cy}" r="${r}" fill="${bg}" stroke="${fg}" stroke-opacity=".35" stroke-width=".5"/><g transform="translate(${(cx - 12 * sc).toFixed(2)} ${(cy - 12 * sc).toFixed(2)}) scale(${sc.toFixed(3)})"><path d="${p}" ${k === 'f' ? `fill="${fg}" fill-rule="evenodd"` : `fill="none" stroke="${fg}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`}/></g></g>` }
 
   /* ---------------- game boxes ---------------- */
   const FORMS = {
@@ -105,6 +136,7 @@
         break }
       default: { s += `<rect width="100" height="136" fill="${lay.frame}"/>` + field(lay, 6, 6, 88, 114, id) + T(9, 9, 82, 15, {}) }
     }
+    { const [px, py, pw, ph] = field.last, dk = mix(lay.grid[lay.grid.length - 1], '#0B0C10', .55); s += chip(GENRE(it.g), px + pw - 10, py + ph - 10, 7.6, dk) }
     return `<svg viewBox="0 0 ${f.w} ${f.h}" width="${f.w * 2.4}" height="${f.h * 2.4}" role="img" aria-label="${esc(it.t)} box (drawn)">${s}</svg>`
   }
 
@@ -112,11 +144,12 @@
   function seg(n, x, y, w, col) { // a 7-segment style score
     return `<rect x="${x}" y="${y}" width="${w}" height="7.4" rx="1" fill="#070707"/><text x="${x + w / 2}" y="${y + 5.9}" text-anchor="middle" font-family="DSEG7,monospace" font-size="6" font-weight="700" fill="${col}" letter-spacing="1.2">${n}</text>` }
   function pin(it, lay) {
-    const id = 'p' + (++N), era = it.era || '', [main] = split(it.t);
+    const id = 'p' + (++N), era = it.era || '', [main, sub] = split(it.t);
     const tc = titleCol(lay.title, lay.band), st = lum(tc) > .45 ? '#0B0B0D' : '#F6F3EA', meta = esc([it.mf.toUpperCase(), it.y].join(' · '));
     let s = `<rect width="100" height="100" rx="3" fill="#121214"/><rect x="2.5" y="2.5" width="95" height="95" rx="2" fill="none" stroke="${mix(lay.frame, '#3A3A40', .55)}" stroke-width="1"/>`;
     if (/Dot matrix/.test(era)) {
-      s += field(lay, 6, 6, 88, 58, id, { rx: 1.5 }) + titleSvg(main, 9, 8, 82, 17, tc, st, 'middle', true, 2, 'Space Grotesk');
+      { const a = titleSvg(main, 9, 8, 82, 17, tc, st, 'middle', true, 2, 'Space Grotesk');
+        s += field(lay, 6, 6, 88, 58, id, { rx: 1.5 }) + a + (sub ? `<text x="50" y="${(8 + th(a) + 5).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="5" fill="${tc}" stroke="${st}" stroke-width=".7" paint-order="stroke" stroke-linejoin="round" letter-spacing=".3">${esc(sub.toUpperCase().slice(0, 30))}</text>` : '') }
       // speaker panel with the dot-matrix display
       s += `<rect x="6" y="68" width="88" height="26" rx="1.5" fill="#0A0A0B"/>` + [16, 84].map(cx => `<circle cx="${cx}" cy="81" r="7.5" fill="#18181B" stroke="#2A2A2F" stroke-width=".8"/><circle cx="${cx}" cy="81" r="2.2" fill="#2A2A2F"/>`).join('');
       let d = ''; for (let yy = 0; yy < 8; yy++) for (let xx = 0; xx < 32; xx++) d += `<circle cx="${(30.4 + xx * 1.25).toFixed(2)}" cy="${(74.6 + yy * 1.25).toFixed(2)}" r=".42" fill="#3A1A04"/>`;
@@ -131,6 +164,7 @@
       s += [0, 1, 2, 3].map(i => `<rect x="${12 + i * 20}" y="66" width="16" height="7" rx="1" fill="#F3EEDD" stroke="#0B0B0D" stroke-width=".6"/><text x="${20 + i * 20}" y="71.4" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="5" fill="#1A1A1A">0000</text>`).join('')
         + `<text x="50" y="88" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.4" font-weight="800" fill="${ink(lay.grid[lay.grid.length - 3])}">${meta}</text>`;
     }
+    { const [px, py, pw, ph] = field.last; s += /Dot matrix/.test(era) ? chip(THEME(it.th || ''), px + pw - 9, py + ph - 9, 6.6, mix(lay.grid[0], '#0B0C10', .6)) : chip(THEME(it.th || ''), px + pw - 8.5, py + ph - 8.5, 6, mix(lay.grid[0], '#0B0C10', .6)) }
     return `<svg viewBox="0 0 100 100" width="240" height="240" role="img" aria-label="${esc(it.t)} backglass (drawn)">${s}</svg>`
   }
   window.DRAWN2 = { box, pin };

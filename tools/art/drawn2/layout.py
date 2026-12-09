@@ -25,9 +25,16 @@ def main_col(px, k=3):
     n = np.bincount(lab.ravel(), minlength=k)
     return cen, n / n.sum()
 
-def layout(path, cols, rows, vivid=False):
-    im = np.array(Image.open(path).convert('RGB'))
+CROP = {'snes': (0, 0, 1, .82), 'genesis': (0, .1, 1, 1), 'gameboy': (.15, 0, 1, 1), 'gbc': (.15, 0, 1, 1), 'gba': (.14, 0, 1, 1), 'psx': (.11, 0, 1, 1)}
+
+def layout(path, cols, rows, vivid=False, plat=None):
+    full = np.array(Image.open(path).convert('RGB'))
+    H0, W0 = full.shape[:2]
+    x0, y0, x1, y1 = CROP.get(plat, (0, 0, 1, 1))
+    im = full[int(y0 * H0):int(y1 * H0), int(x0 * W0):int(x1 * W0)]
     h, w = im.shape[:2]
+    if cols is None:  # follow the picture's shape
+        cols, rows = (7, 5) if w > h * 1.15 else (5, 7) if h > w * 1.15 else (6, 6)
     im = cv2.GaussianBlur(im, (0, 0), 1.2)
     grid = []
     for r in range(rows):
@@ -40,7 +47,9 @@ def layout(path, cols, rows, vivid=False):
                     return share[i] ** .6 * (0.25 + sat * (mx / 255) + .35 * mx / 255) if share[i] >= .12 else -1
                 pick = max(range(len(share)), key=score)
             else: pick = share.argmax()
-            grid.append(hx(tuple(int(x) for x in cen[pick])))
+            cc = cen[pick]
+            if vivid: cc = 255 * (np.clip(cc, 0, 255) / 255) ** .82   # lift dark backglasses a touch
+            grid.append(hx(tuple(int(x) for x in cc)))
     # frame: thin ring just inside the edge
     m = max(3, min(h, w) // 40)
     ring = np.concatenate([im[:m].reshape(-1, 3), im[-m:].reshape(-1, 3), im[:, :m].reshape(-1, 3), im[:, -m:].reshape(-1, 3)])
@@ -62,7 +71,7 @@ def layout(path, cols, rows, vivid=False):
         sc = (abs(lum(c) - lum(band)) / 255 + .6 * np.linalg.norm(c - band) / 441) * (0.6 + sat(c)) * np.sqrt(s)
         if sc > bs: best, bs = c, sc
     if best is None: best = np.array([255, 255, 255]) if lum(band) < 128 else np.array([20, 20, 20])
-    lc, ls = main_col(im[:, : max(4, w // 12)])
+    lc, ls = main_col(full[:, : max(4, W0 // 12)])
     def sat3(c): mx, mn = max(c), min(c); return (mx - mn) / (mx + 1e-3)
     cand = [i for i in range(len(ls)) if ls[i] >= .2] or [int(ls.argmax())]
     left = hx(tuple(int(x) for x in lc[max(cand, key=lambda i: sat3(lc[i]))]))
@@ -73,7 +82,7 @@ if __name__ == '__main__':
     items = json.load(open(sys.argv[1]))
     out = {}
     for it in items:
-        cols, rows = (4, 5) if it['kind'] == 'game' else (6, 4)
-        out[it['id']] = layout(it['src'], cols, rows, vivid=it['kind'] == 'pin')
+        cols, rows = (None, None) if it['kind'] == 'game' else (8, 5)
+        out[it['id']] = layout(it['src'], cols, rows, vivid=it['kind'] == 'pin', plat=it.get('plat'))
     json.dump(out, open(sys.argv[2], 'w'), indent=0)
     print(len(out))
