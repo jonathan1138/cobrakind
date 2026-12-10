@@ -5364,6 +5364,14 @@ html[data-theme=light] body .modal:not([hidden]){background:rgba(14,21,36,.28)}
 html[data-theme=light] #band .list>.tickw>a.tick{background:transparent!important}
 html[data-theme=light] #band .list>:is(.tickw,a.tick,.hrow),html[data-theme=light] .book .lvl>div.l2p>.fill{background:rgb(calc(27 - 7*var(--tier,1)) calc(44 - 11*var(--tier,1)) calc(66 - 15*var(--tier,1)))!important;opacity:1!important}
 html[data-theme=light] #band .list>:is(.tickw,a.tick,.hrow),html[data-theme=light] .book .lvl>div.l2p{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.08),0 6px 16px -8px rgba(255,255,255,.22)!important}
+/* LIGHT MODE SURFACES (Dec 10, JD, after Reddit): the page and every frame you can't tap are one light grey (#EBECEF, a
+   shade under Reddit's); everything you can tap (tiles, cards, rows, pills, pickers, fields) is white with its hairline.
+   Selected pills and tabs keep their tint. Written pre-flip: #121316 shows #EBECEF and #000 shows white. */
+html[data-theme=light]{background:#121316;--pg:#121316;--board:#121316;--hubboard:#121316;--hdsolid:#121316}
+html[data-theme=light] body :is(a.cat,.brquick a,button.pill:not(.on),a.setcard,a.btmk,a.cowc,a.pbtn,a.pa.ghost,.bkbtn,.joinrow,.mkp,.bsc:not(.on),.sortb,a.hmcard,a.brbrowse:not(.on),.srbtn:not(.on),.prints>div,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,.bkrv,.seg>button:not(.on),.bkdims>button:not(.on),.btn.ghost,a.aggbtn,a.hubnew,.modesw>button:not(.on),.addph,.pngrp>a:not(.on),a.hmbtn,label.favsrch,.srselw,.chipddb,a.wlsearch,.clcard,.clit,.srres,.inbox,.aglist,#zz#zz){background-color:#000!important}
+html[data-theme=light] body .tabbar{background:#121316!important}
+html[data-theme=light] body .dock .btn{background:#121316!important}
+html[data-theme=light] body .w>.joinrow{box-shadow:0 -1px 0 rgba(255,255,255,.12),0 -8px 18px -12px rgba(255,255,255,.35)!important}
 /* the Map pill and the map's Close keep their dark-mode look (navy glass, bright marigold-to-cyan edge) so the blend reads */
 html[data-theme=light] :is(.mapcta,.mapft .mapclose){filter:invert(1) hue-rotate(180deg)}
 html[data-theme=light] .mapcta{background:linear-gradient(#141e30,#141e30) padding-box,linear-gradient(90deg,var(--cobra),var(--kind)) border-box!important}
@@ -5992,8 +6000,6 @@ html.cksh body :is(#band .half .list>.tickw>a.tick,#zzbg#zzbg#zzbg){box-shadow:n
    market cards is a 24px tall target */
 html body .crumb a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(148,163,184,.55)}
 html body .crumb a:hover{text-decoration-color:currentColor}
-/* the join bar is grey in light mode: its bid / offer words go one more step darker there (AA on the bar) */
-html[data-theme=light] body .joinrow .jbid{color:#F2AD77}html[data-theme=light] body .joinrow .joff{color:#7AC6DC}
 html body #app .tlist{min-height:24px;box-sizing:border-box;padding-top:0;padding-bottom:0}
 .cklab h3 .ckmore{margin:0 0 0 auto;display:inline-flex;align-items:center;font:600 12px/1 Inter,sans-serif;border:1px solid rgba(128,128,128,.55);border-radius:12px;padding:6px 12px;background:none;color:var(--bone);cursor:pointer}
 .cklab h3 .ckmore+.x{margin-left:4px}
@@ -10602,7 +10608,7 @@ function updDot(){const d=document.querySelector('.medot');if(d)d.hidden=!unread
 const isLight=()=>document.documentElement.dataset.theme==='light';
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='lightsw')setTheme(e.target.checked?'light':'dark')});
 function setTheme(t){const L=t==='light',h=document.documentElement;if(L)h.dataset.theme='light';else delete h.dataset.theme;
- try{localStorage.setItem('ck.theme',L?'light':'dark')}catch(e){}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=L?'#E4EBFA':'#0E1524';try{ckApply()}catch(e){}}
+ try{localStorage.setItem('ck.theme',L?'light':'dark')}catch(e){}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=L?'#EBECEF':'#0E1524';try{ckApply()}catch(e){}}
 async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').setAttribute('aria-expanded','false');return}
  const F=await favList();const u=unread();const act=st.deals.filter(d=>!d.canceled&&d.step<4).length;
  const ic=p=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;

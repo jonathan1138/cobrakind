@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796915982-392e
+  - Latest version: 1796917667-7f79
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1404,3 +1404,10 @@ Scorecard (Data artifact 47d4dc41-4fe3-4229-af96-21693bee0a94) now shows before/
 4. Light-mode colours one step darker for AA (pre-flip values): cobra #EF9753 (shows #A44C08), kind #55B6D1 (#0D6E89), buy/like #55BD7C (#107837), sell/dislike #FF92A9 (#A83B52), star #BD9C39 (#846300), price-down #FF9580 (#AA402B); join bar bid/offer #F2AD77 / #7AC6DC. Logo --lga/--lgb unchanged. Dark mode unchanged.
 5. Stand-in label text (cartridge/pinball codes) 10px #A39D92 (was 9px #6F695F).
 6. `.tlist` Listing links min-height 24px. 7. Sort headers: `role=group`, buttons with `aria-pressed` and a `.sr` sort note (no aria-sort). 8. Breadcrumb links underlined. 9. Account circle gold #80621F (was #9C7A2E). 10. Google Fonts stylesheet preloaded (non-blocking); `ckFontsIn()` re-runs placements when it lands. 11. Meta description added. Also: Listings/Reviews column headings `aria-level=2` (heading order).
+
+## Dec 10: light mode surfaces after Reddit (1796917667-7f79)
+- JD: page and non-tappable frames light grey, everything tappable white. Light mode only; dark untouched.
+- Block "LIGHT MODE SURFACES" (before the Map pill rules): `html[data-theme=light]{--pg/--board/--hubboard/--hdsolid:#121316}` (shows #EBECEF, a shade under Reddit's #F1F2F4) plus html background; tab bar and dock buttons solid #121316; theme-color meta #EBECEF.
+- White (pre-flip #000) list: market tiles `a.cat`, quick links, unselected pills/segments/scope buttons, sort buttons, header picker, home cards and buttons, inputs/selects/textareas, search and basket buttons, set cards, co-owner chips, basket cards, search/inbox/aglist lists, join bars. Selected (`.on`) pills keep their tint. Board cards come from the card colour lab (light default white).
+- The bid/offer darker override on the join bar was removed (bar is white now; standard amber/teal pass on white).
+- Checks: err/err_light clean, jump 32, contrast scan clean apart from the known pinball outline-layer false positive.
