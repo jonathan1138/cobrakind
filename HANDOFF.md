@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796928720-b5b1
+  - Latest version: 1796929552-5679
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1479,3 +1479,10 @@ Built on top of 1796922100-de63.
 - Without the shared db (GitHub Pages, or db unavailable) it counts in localStorage `ck-views` and reads "Viewed 3 times on this device".
 - Market home pages (category boards) have no counter yet.
 - Checks: err / err_light `ERR []`, jump 40; counter tested with and without a db.
+
+## Dec 10 — Views once per person per day; counters on market pages; makers fold (live 1796929552-5679)
+- **Repeat visits (JD: same user spoiling counts):** each person counts at most once per item per 24 hours (`VWDAY`). A private note in their own account, db `data/users/<id>/view_<key>` = `{t}` (private even from the owner; id from the `user` capability, `vwMe()`), says when they were last counted, so reloading, coming back or another device the same day adds nothing. The browser keeps the same note (`ck-viewlast`, trimmed after a day), which also covers GitHub Pages and anyone the app can't identify. Tested: same person again, same person on a fresh device: no change; second person: +1; same person after 24 h: +1.
+  - Limits: on GitHub Pages (device count) clearing site data counts again. Anyone with write access could in principle write the shared number directly. A tamper-proof count (unique accounts, IP rate limits) belongs on the Stage 2 server.
+- **Category market pages:** `mountBand()` now calls `vwMarket(cfg.mk)`, which puts the same counter under the page title (`.vwc.vwm`, keyed `mk-<category slug>`): Arcade, Pinball, games, Funko, cards, cars, jobs, member markets, and every other page that mounts a board with a category. Tab switches on the board don't count.
+- **Makers pages fold:** `cgEnhance()` also takes `section.azsec` (A to Z letters on pinball, arcade and games makers pages): the letter row is the header, with the number of makers and the chevron, all closed to start, Expand all / Collapse all above. Tapping a letter in the jump bar opens that letter first. Any find field with text on the page opens every group (makers search re-renders, so all matches show).
+- Checks: err / err_light `ERR []`, jump 40.

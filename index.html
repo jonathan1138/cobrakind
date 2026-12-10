@@ -6112,10 +6112,20 @@ html[data-theme=light] body :is(#app .wlg .wlr,#zz#zz#zz){border-top-color:#181A
 html[data-theme=light] body :is(#app .wlg .wlgb>.wlr:first-child,#zz#zz#zz){border-top:0!important}
 
 /* VIEW COUNTER (Dec 10): a quiet line under the item title; its height is kept while the count loads so nothing moves */
+html body #app .vwc.vwm{margin:-2px 0 6px;min-height:1.4em;font:500 var(--t-sm,12.5px)/1.4 Inter,sans-serif;color:var(--smoke);letter-spacing:.01em}
 html body #app .ghead .gi>.vwc{margin:2px 0 4px;min-height:1.4em;font:500 var(--t-sm,12.5px)/1.4 Inter,sans-serif;color:var(--smoke);letter-spacing:.01em}
-html body #app .ghead .gi>.vwc.on::before{content:'';display:inline-block;width:13px;height:9px;margin-right:6px;vertical-align:-.5px;background:currentColor;opacity:.85;
+html body #app .vwc.on::before{content:'';display:inline-block;width:13px;height:9px;margin-right:6px;vertical-align:-.5px;background:currentColor;opacity:.85;
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M12 1C6.5 1 2.3 4.6 1 8c1.3 3.4 5.5 7 11 7s9.7-3.6 11-7C21.7 4.6 17.5 1 12 1zm0 11.5A4.5 4.5 0 1 1 12 3.5a4.5 4.5 0 0 1 0 9zm0-7A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 0 0 12 5.5z'/%3E%3C/svg%3E") center/contain no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M12 1C6.5 1 2.3 4.6 1 8c1.3 3.4 5.5 7 11 7s9.7-3.6 11-7C21.7 4.6 17.5 1 12 1zm0 11.5A4.5 4.5 0 1 1 12 3.5a4.5 4.5 0 0 1 0 9zm0-7A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 0 0 12 5.5z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* makers A to Z sections fold too: the letter row is the header, with how many makers it holds and the chevron */
+section.azsec.cg>h3{display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+section.azsec.cg>h3>.cgn{margin-left:auto;font:500 var(--t-sm,12.5px) Inter,sans-serif;color:var(--smoke)}
+section.azsec.cg>h3>.cgt{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--bone);display:grid;place-items:center;cursor:pointer;padding:0}
+section.azsec.cg>h3>.cgt svg{transition:transform .2s ease}
+section.azsec.cg.open>h3>.cgt svg{transform:rotate(180deg)}
+section.azsec.cg:not(.open)>.cgb{display:none}
+html[data-theme=light] section.azsec.cg>h3>.cgt{background:#000;border-color:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -6625,7 +6635,11 @@ function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>(t||'').replace
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;const b=m.previousElementSibling;b&&b.setAttribute('aria-expanded','false')})}
 document.addEventListener('click',e=>{if(!e.target.closest('.sortw'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();closeInterests();const m=$('#favm');if(m&&!m.hidden){m.hidden=true;$('#fav').focus()}}});
-function mountBand(cfg){BAND=cfg;renderBand()}
+function mountBand(cfg){BAND=cfg;renderBand();vwMarket(cfg.mk)}
+/* the same counter on a category market page (Arcade machines, Pinball…), keyed mk-<category slug>, under its title */
+function vwMarket(mk){if(!mk||typeof mk!=='string')return;const id='mk-'+mk,h=app.querySelector('.hero h1, .bhd h1, h1');if(!h)return;
+ let el=app.querySelector('.vwc');if(!el){el=document.createElement('p');el.className='vwc vwm';el.setAttribute('aria-live','polite');h.after(el)}
+ el.dataset.vw=id;el.textContent=vwText(id);el.classList.toggle('on',!!VW.n[id]);vwOn(id)}
 function paintBand(){const el=$('#band');if(!el||!BAND)return;const c=BAND.mk||(BAND.sel&&BAND.sel.size===1?[...BAND.sel][0]:'');const [a,b]=c?mkColors(c):['#F5B82E','#67E8F9'];
  el.style.setProperty('--mka',a);el.style.setProperty('--mkb',b);
  const mix=(S,t)=>`rgb(${S.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`;
@@ -6869,12 +6883,24 @@ const VW={base:'',n:{}};
 const vwKey=id=>String(id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,120);
 const vwText=id=>{const v=VW.n[id];if(!v)return '';const t=v.n===1?'once':fmt(v.n)+' times';return `Viewed ${t}${v.local?' on this device':''}`};
 function vwShow(id){document.querySelectorAll('.vwc').forEach(el=>{if(el.dataset.vw===id){el.textContent=vwText(id);el.classList.toggle('on',!!VW.n[id])}})}
-async function vwOn(id){const base=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'');const inc=base!==VW.base;VW.base=base;if(!inc&&VW.n[id])return;
- const k=vwKey(id),db=await frDb().catch(()=>null);
- if(!db){let L={};try{L=JSON.parse(localStorage.getItem('ck-views')||'{}')||{}}catch(e){}if(inc){L[k]=(L[k]||0)+1;try{localStorage.setItem('ck-views',JSON.stringify(L))}catch(e){}}VW.n[id]={n:L[k]||1,local:1};vwShow(id);return}
- try{const ref=db.doc('views/'+k);const sn=await ref.get();const fresh=!(sn.metadata&&sn.metadata.fromCache);let n=sn.exists?(+((sn.data()||{}).n)||0):0;
-  if(inc&&(sn.exists||fresh)){try{await ref.set({n:n+1});n++}catch(e){}}
-  VW.n[id]={n:Math.max(n,inc?1:0)};vwShow(id)}catch(e){}}
+/* Repeat visits (Dec 10, JD): each person counts at most once per item per day (VWDAY). A private note in their own
+   account (data/users/<id>/view_<key> = {t}, readable by nobody else, not even the owner) says when they were last
+   counted, so reloading, coming back or switching devices the same day adds nothing. The browser keeps the same note
+   (ck-viewlast), which also covers GitHub Pages and anyone the app can't identify. Clearing it is the only way around,
+   and only for the device count; a real per-person limit across accounts needs the Stage 2 server. */
+const VWDAY=864e5;
+async function vwMe(){if(vwMe.p)return vwMe.p;return vwMe.p=(async()=>{try{const u=window.claude&&typeof claude.use==='function'?await Promise.race([claude.use('user'),new Promise(r=>setTimeout(()=>r(null),8000))]):null;return u?await u.id():null}catch(e){return null}})()}
+const vwLast=()=>{try{return JSON.parse(localStorage.getItem('ck-viewlast')||'{}')||{}}catch(e){return {}}};
+function vwStamp(k){const L=vwLast(),now=Date.now();L[k]=now;for(const x in L)if(now-L[x]>VWDAY)delete L[x];try{localStorage.setItem('ck-viewlast',JSON.stringify(L))}catch(e){}}
+async function vwOn(id){const base=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'');let inc=base!==VW.base;VW.base=base;if(!inc&&VW.n[id])return;
+ const k=vwKey(id),now=Date.now();if(inc&&now-(vwLast()[k]||0)<VWDAY)inc=false;
+ const db=await frDb().catch(()=>null);
+ if(!db){let L={};try{L=JSON.parse(localStorage.getItem('ck-views')||'{}')||{}}catch(e){}if(inc){L[k]=(L[k]||0)+1;try{localStorage.setItem('ck-views',JSON.stringify(L))}catch(e){}vwStamp(k)}VW.n[id]={n:L[k]||1,local:1};vwShow(id);return}
+ try{const uid=inc?await vwMe():null,mine=uid?db.collection('data/users/'+uid).doc('view_'+k):null;
+  if(mine){try{const m=await mine.get();const t=m.exists?+((m.data()||{}).t)||0:0;if(now-t<VWDAY){inc=false;vwStamp(k)}}catch(e){}}
+  const ref=db.doc('views/'+k);const sn=await ref.get();const fresh=!(sn.metadata&&sn.metadata.fromCache);let n=sn.exists?(+((sn.data()||{}).n)||0):0;
+  if(inc&&(sn.exists||fresh)){try{await ref.set({n:n+1});n++;vwStamp(k);if(mine)mine.set({t:now}).catch(()=>{})}catch(e){}}
+  VW.n[id]={n:Math.max(n,1)};vwShow(id)}catch(e){}}
 addEventListener('ck:routed',()=>{if(!document.querySelector('#app .vwc'))VW.base=''});
 function itemPage(o){
  const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;vwOn(id);
@@ -8589,10 +8615,11 @@ function setLists(box,btn,stKey,G,searching){const O=st[stKey]||(st[stKey]=new S
    consoles by maker) folds. All start closed; an Expand all / Collapse all button sits above the grid. What you open is
    kept for the page during the visit (CGO, by hash). While a find field on the page has text, every group is open. */
 const CGO={};
-function cgEnhance(){const S=[...app.querySelectorAll('section.mgrp:not([data-cg])')];if(!S.length)return;
+function cgEnhance(){const S=[...app.querySelectorAll('section.mgrp:not([data-cg]),section.azsec:not([data-cg])')];if(!S.length)return;
  const hk=(location.hash||'#home'),O=CGO[hk]||(CGO[hk]=new Set());
- const finding=()=>[...app.querySelectorAll('.bsr input')].some(i=>i.value.trim()&&i.id==='conq');
- S.forEach(sec=>{const hd=sec.querySelector(':scope>.mgh');if(!hd)return;sec.dataset.cg='1';sec.classList.add('cg');
+ const finding=()=>[...app.querySelectorAll('.bsr input')].some(i=>i.value.trim());
+ S.forEach(sec=>{const hd=sec.querySelector(':scope>.mgh')||sec.querySelector(':scope>h3');if(!hd)return;sec.dataset.cg='1';sec.classList.add('cg');
+  if(hd.tagName==='H3'&&!hd.querySelector('.cgn')){const g=sec.querySelector('.mkgrid'),c=g?g.children.length:0;const n=document.createElement('span');n.className='cgn';n.textContent=c?String(c):'';hd.appendChild(n)}
   const key=(hd.querySelector('h2')||hd).textContent.trim(),body=document.createElement('div');body.className='cgb';
   [...sec.children].filter(c=>c!==hd).forEach(c=>body.appendChild(c));sec.appendChild(body);
   const id='cgb'+(++cgEnhance.n);body.id=id;
@@ -8601,11 +8628,12 @@ function cgEnhance(){const S=[...app.querySelectorAll('section.mgrp:not([data-cg
   const set=(on,keep)=>{sec.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));b.setAttribute('aria-label',(on?'Hide ':'Show ')+key);if(keep){if(on)O.add(key);else O.delete(key)}};
   sec._cg=set;set(finding()||O.has(key),false);
   hd.addEventListener('click',e=>{if(e.target.closest('a'))return;set(!sec.classList.contains('open'),true);cgSync(sec.parentElement)})});
+ app.querySelectorAll('[data-az]:not([data-cgaz])').forEach(a=>{a.dataset.cgaz='1';a.addEventListener('click',()=>{const t=document.getElementById('az-'+(a.dataset.az==='#'?'num':a.dataset.az));if(t&&t._cg&&!t.classList.contains('open')){t._cg(true,true);cgSync(t.parentElement)}},true)});
  [...new Set(S.map(x=>x.parentElement))].forEach(box=>{if(!box)return;box.classList.add('cggrid');
   let bar=box.previousElementSibling;if(!bar||!bar.classList.contains('cgbar')){bar=document.createElement('div');bar.className='cgbar';bar.innerHTML='<button type="button" class="slall"></button>';box.before(bar)}
-  bar.firstElementChild.onclick=()=>{const L=[...box.querySelectorAll(':scope>section.mgrp.cg')],on=!L.every(x=>x.classList.contains('open'));L.forEach(x=>x._cg(on,true));cgSync(box)};cgSync(box)})}
+  bar.firstElementChild.onclick=()=>{const L=[...box.querySelectorAll(':scope>section.cg')],on=!L.every(x=>x.classList.contains('open'));L.forEach(x=>x._cg(on,true));cgSync(box)};cgSync(box)})}
 cgEnhance.n=0;
-function cgSync(box){if(!box)return;const bar=box.previousElementSibling;if(!bar||!bar.classList.contains('cgbar'))return;const L=[...box.querySelectorAll(':scope>section.mgrp.cg')],all=L.length>0&&L.every(x=>x.classList.contains('open'));
+function cgSync(box){if(!box)return;const bar=box.previousElementSibling;if(!bar||!bar.classList.contains('cgbar'))return;const L=[...box.querySelectorAll(':scope>section.cg')],all=L.length>0&&L.every(x=>x.classList.contains('open'));
  bar.hidden=!L.length;const b=bar.firstElementChild;b.textContent=all?'Collapse all':'Expand all';b.setAttribute('aria-pressed',String(all))}
 {let cgT=0;new MutationObserver(()=>{if(cgT)return;cgT=requestAnimationFrame(()=>{cgT=0;cgEnhance()})}).observe(document.getElementById('app'),{childList:true,subtree:true})}
 async function viewMtgSets(ty){const SS=await mtgSets();if(ty&&!SS.S.some(s=>s.ty===ty))return notFound();const v=st.msQ||'';const title=ty?MTGTYN[ty]||ty:'Sets';
