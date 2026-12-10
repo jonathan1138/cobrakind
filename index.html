@@ -5850,6 +5850,21 @@ html body :is(.deal button,.bdock button,.bkd,.bkb,.dock .btn,.pa.a,.pa.b,.pside
 /* cobra logo mark (Dec 9; bars marigold/cyan like the wordmark): licensed VectorStock 56905917 head (Pro), coil behind a 4 deg market block, tail over the 3rd buy bar.
    Built by brand/cobra23 scripts; the source art stays out of the repo. Light values are pre-flip. */
 :root{--lga:#F5B82E;--lgad:#665328;--lgb:#67E8F9;--lgbd:#306575;--lgsn:#14897A;--lgeye:#06262E;--lggl:#4F5A66}html[data-theme=light]{--lga:#EE8D43;--lgad:#60391C;--lgb:#4CB2CE;--lgbd:#1F4753;--lgsn:#79BBE7;--lgeye:#C5E5ED;--lggl:#9DA8B4}
+
+/* Dec 9 (JD): the market component keeps the same frame on all three tabs. Markets gets the same two rules as Listings and
+   Reviews (under the scope row, under the header), and every tab's header is the same height, so the rows start at the same
+   place and flipping tabs does not jump. Desktop: 70px header, rule 8px above its foot. Phones: 104px (Listings needs two rows). */
+html body #band .hotb>.hoth{position:relative;box-sizing:border-box;height:62px!important;flex:none!important;margin-bottom:6px!important;align-items:center!important}
+html body #band .hotb>.hoth>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center}
+html body #band .hotb>.hoth .hsw{align-self:center!important}
+html body #band .hotb>.hoth::before,html body #band .hotb>.hoth::after{content:'';position:absolute;left:-11px;right:-11px;height:1px;background:rgba(255,255,255,.14);pointer-events:none}
+html body #band .hotb>.hoth::before{top:-2px}
+html body #band .hotb>.hoth::after{bottom:0}
+@media(max-width:760px){
+ html body #band .hotb>.hoth{height:96px!important}
+ html body #band .hotb>.hoth .small{display:block!important;margin:4px 12px 0!important;text-align:center;line-height:1.35}
+ html body #band .hotb>.hoth::before,html body #band .hotb>.hoth::after{left:-8px;right:-8px}
+}
 </style>
 </head>
 <body>

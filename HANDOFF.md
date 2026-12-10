@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796872548-1b1f
+  - Latest version: 1796874402-b3a8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1307,3 +1307,4 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - 1796866025-4763: ticket: an empty price status line (`.pstat:empty`) takes no room, so Photos sits right under "Tap a market price to use it".
 - 1796866897-1ec3: the post celebration (`.celeb`, "Out in the wild." etc.) is a compact centred card on every screen: 340px wide, smaller burst (54px), 21px heading, 13.5px text, 36px buttons, tighter padding.
 - 1796872548-1b1f: logo has a hidden heart: soft V bottom, thinner coil, right side one step in (brand/cobra23/vheart.py, ship.py). Snake deep teal #14897A dark, ocean #185A86 light (`--lgsn`, light pre #79BBE7); the colour change on theme switch is wanted. Favicon matches dark.
+- 1796874402-b3a8: market component: the Markets tab now has the same two rules as Listings and Reviews (under the scope row, under the header: `.hotb>.hoth::before/::after`), and its header is fixed to the Listings header height (62px + 6px desktop, 96px + 6px phones; the subtitle shows on phones), so the first row starts at the same y on all three tabs (checked at 360, 390, 430, 820, 1280, 1440 on games, pinball, funko, pokemon).
