@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796934077-53c7
+  - Latest version: 1796935821-2f71
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1505,3 +1505,4 @@ Built on top of 1796922100-de63.
 - Hooked like arcade: Electronics board and reviews in the AggreGator (`elecBand`, `tabRated`), site search (k 'h'), watchlist, baskets, market picker, finder, listings ('Storage'), photo labels, Messages market links.
 - Photos: `tools/art/phone_commons.py` (famous phones first; `PHMAX` limits a run). Wikipedia answered 429 most of the session, so only part of the famous phones are matched; finish with `match info out` then `dl N out` somewhere less throttled, and host the webp files.
 - Checks: err / err_light include the phone pages; jump.py now prints 48.
+- Photos (live 1796935821-2f71): 67 phones have a free Commons photo with credit in `data/art/phones.json` / `phones-manifest.csv` (iPhone 3G to 4S, DynaTAC, IBM Simon, RAZR V3, Nokia 8110 / 8800 / N95 / N-Gage / 9000, Nexus One, HTC Dream, Sidekick, Treo, Galaxy S22 to S26 and Z Fold / Flip 4 to 6, Xperia 1 IV to VI and more). Galaxy S models share their series' article photo. Not downloaded here (upload.wikimedia.org allowed about 4 files in 9 minutes): run `python3 tools/art/phone_commons.py dl 100` elsewhere and host the files at `<CK_IMG.base>/phones/<id>.webp`. Matching stopped at 320 of the famous-first queue.
