@@ -6110,6 +6110,12 @@ html[data-theme=light] body :is(#app .wlg.open .wlgb,#zz#zz#zz){box-shadow:inset
 html[data-theme=light] body :is(#app .wlg .wlrow,#zz#zz#zz){background-color:transparent!important;border-radius:0!important;box-shadow:none!important;border-color:transparent!important}
 html[data-theme=light] body :is(#app .wlg .wlr,#zz#zz#zz){border-top-color:#181A1D!important}
 html[data-theme=light] body :is(#app .wlg .wlgb>.wlr:first-child,#zz#zz#zz){border-top:0!important}
+
+/* VIEW COUNTER (Dec 10): a quiet line under the item title; its height is kept while the count loads so nothing moves */
+html body #app .ghead .gi>.vwc{margin:2px 0 4px;min-height:1.4em;font:500 var(--t-sm,12.5px)/1.4 Inter,sans-serif;color:var(--smoke);letter-spacing:.01em}
+html body #app .ghead .gi>.vwc.on::before{content:'';display:inline-block;width:13px;height:9px;margin-right:6px;vertical-align:-.5px;background:currentColor;opacity:.85;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M12 1C6.5 1 2.3 4.6 1 8c1.3 3.4 5.5 7 11 7s9.7-3.6 11-7C21.7 4.6 17.5 1 12 1zm0 11.5A4.5 4.5 0 1 1 12 3.5a4.5 4.5 0 0 1 0 9zm0-7A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 0 0 12 5.5z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M12 1C6.5 1 2.3 4.6 1 8c1.3 3.4 5.5 7 11 7s9.7-3.6 11-7C21.7 4.6 17.5 1 12 1zm0 11.5A4.5 4.5 0 1 1 12 3.5a4.5 4.5 0 0 1 0 9zm0-7A2.5 2.5 0 1 0 12 10.5 2.5 2.5 0 0 0 12 5.5z'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -6855,8 +6861,23 @@ function openReview(r){const box=$('#intm');const ag=()=>st.agreed.has(r.agKey);
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   const a=box.querySelector('[data-rvag]');if(a)a.onclick=()=>{const rb=app.querySelector(r.agSel);if(rb)rb.click();else{ag()?st.agreed.delete(r.agKey):st.agreed.add(r.agKey)}draw()}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;box.querySelector('.x').focus({preventScroll:true})}
+/* VIEW COUNTER (Dec 10, JD): every item market page shows how often it was opened, under its title. Counts live in the
+   app's shared db as views/<item id> = {n}; opening an item's market adds one. Switching This market / Reviews, chips or
+   other redraws of the same page don't count; leaving and coming back does. People who can only view the app (no write
+   access) see the count without adding to it. Without the shared db (GitHub Pages) it counts on this device, and says so. */
+const VW={base:'',n:{}};
+const vwKey=id=>String(id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,120);
+const vwText=id=>{const v=VW.n[id];if(!v)return '';const t=v.n===1?'once':fmt(v.n)+' times';return `Viewed ${t}${v.local?' on this device':''}`};
+function vwShow(id){document.querySelectorAll('.vwc').forEach(el=>{if(el.dataset.vw===id){el.textContent=vwText(id);el.classList.toggle('on',!!VW.n[id])}})}
+async function vwOn(id){const base=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'');const inc=base!==VW.base;VW.base=base;if(!inc&&VW.n[id])return;
+ const k=vwKey(id),db=await frDb().catch(()=>null);
+ if(!db){let L={};try{L=JSON.parse(localStorage.getItem('ck-views')||'{}')||{}}catch(e){}if(inc){L[k]=(L[k]||0)+1;try{localStorage.setItem('ck-views',JSON.stringify(L))}catch(e){}}VW.n[id]={n:L[k]||1,local:1};vwShow(id);return}
+ try{const ref=db.doc('views/'+k);const sn=await ref.get();const fresh=!(sn.metadata&&sn.metadata.fromCache);let n=sn.exists?(+((sn.data()||{}).n)||0):0;
+  if(inc&&(sn.exists||fresh)){try{await ref.set({n:n+1});n++}catch(e){}}
+  VW.n[id]={n:Math.max(n,inc?1:0)};vwShow(id)}catch(e){}}
+addEventListener('ck:routed',()=>{if(!document.querySelector('#app .vwc'))VW.base=''});
 function itemPage(o){
- const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;
+ const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;vwOn(id);
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
  const TWp=(M.wants.find(x=>x.p!=null)||{}).p,LAp=(M.offers.find(x=>x.p!=null)||{}).p,spread=TWp!=null&&LAp!=null?LAp-TWp:null;
  const L=rt?Rr.likes:M.wants,Rt=rt?Rr.dis:M.offers,n=Math.max(L.length,Rt.length);
@@ -6905,7 +6926,7 @@ const la=[],lb=[];
  setTimeout(()=>{try{addBack()}catch(e){}},0);
  const MSW=cls=>`<div class="modesw${cls}" role="tablist" aria-label="View"><button role="tab" data-mode="market" class="msm${rt?'':' on'}" aria-selected="${!rt}"><b><i class="msd" aria-hidden="true"></i>This market</b><small>${fmt(M.wants.length)} want${M.wants.length===1?'':'s'} · ${fmt(M.offers.length)} offer${M.offers.length===1?'':'s'}</small></button><button role="tab" data-mode="ratings" class="msr${rt?' on':''}" aria-selected="${rt}"><b><i class="msd" aria-hidden="true"></i>Reviews</b><small>${Rr.likes.length} recommend · ${Rr.dis.length} don't</small></button></div>`;
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
- <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
+ <div class="ghead">${o.art}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="vwc${VW.n[o.id]?' on':''}" data-vw="${esc(o.id)}" aria-live="polite">${vwText(o.id)}</p><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
  <div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>

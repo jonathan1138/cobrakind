@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796928268-cf1e
+  - Latest version: 1796928720-b5b1
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1471,3 +1471,11 @@ Built on top of 1796922100-de63.
 
 ## Dec 10 — Watchlist groups as white cards in light mode (live 1796928268-cf1e)
 - JD: the open watchlist group went from a grey header straight into white rows. Light mode now matches the home sections (option C): each market group (`.wlg`) is one white card with the hairline edge and soft shadow; the header sits on white; the rows are transparent on it, separated by the rows' own top border in the hairline colour (`.wlr` border-top #181A1D pre-flip), none above the first row, plus a hairline under the open header (`.wlgb` inset). Dark mode unchanged.
+
+## Dec 10 — View counter on item market pages (live 1796928720-b5b1)
+- JD: each market page shows how often it was viewed, near the title. Every item page (`itemPage`) now has a quiet line under the title with an eye icon: "Viewed once" / "Viewed 23 times" (`.vwc`, its height kept while loading so nothing moves).
+- Counts are real and shared: db doc `views/<item id>` = `{n}` (item id = `o.id`, e.g. `arcpacman`, `pm2684`, `pkmnbase1-4`; non-alphanumerics become `_`). Declared rule (1796928466-3c3a): `{path:"views",read:"view",write:"interact"}`. The platform does not let view-only people write shared data at all, so on a shared copy viewers see the count but only Contributors and up (and the owner) add to it.
+- What counts: opening an item's market (`vwOn(id)` at the top of `itemPage`). This market / Reviews, chips and other redraws of the same page don't count; leaving the item and coming back does (`VW.base`, reset on `ck:routed` when the page has no counter). Reads then writes n+1 (no atomic increment; two people at the same second can lose one). Skips the write when the read came from cache and found nothing.
+- Without the shared db (GitHub Pages, or db unavailable) it counts in localStorage `ck-views` and reads "Viewed 3 times on this device".
+- Market home pages (category boards) have no counter yet.
+- Checks: err / err_light `ERR []`, jump 40; counter tested with and without a db.
