@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796876013-0188
+  - Latest version: 1796878320-1918
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1340,4 +1340,8 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - Failures fall back to the drawn card (`onerror` removes the img). The old hidden switch `window.CK_IMG={mtg:1,pokemon:1}` (card pages only, pokemontcg.io) is replaced by this.
 - The Claude artifact preview blocks outside images; vendor pictures only show on the GitHub Pages site (jonathan1138.github.io/cobrakind) or a real domain.
 - Terms: Scryfall: show whole cards (no crop/cover of artist or copyright), credit, add value, don't just republish. Card art belongs to Wizards of the Coast / The Pokémon Company either way (linking or hosting); lawyer review still open.
+
+## 1796878320-1918: pull a market list at its top to move the page; back-to-top button
+- Market component lists (`#band .hlist`, `#band .half .list`): when a list is **already at its top as the pull starts** and the finger moves down, the page scrolls up instead (touch handler, `preventDefault` + `scrollBy`, small momentum). A list scrolled mid-way scrolls as before, and the page never follows a flick that reaches the top mid-gesture (the Dec 4 version that hijacked scrolling stays removed). The lists keep `overscroll-behavior:none`. Not applied to the item board (L2 `.book`) yet.
+- `#totop`: a small round glass button, bottom-right. It shows when the page is more than 1.2 screens down, or a market list is more than 600px deep and on screen. It sits above the tab bar, the fixed item Join bar, and the market's own Join row (`--ttb`). A tap scrolls the market lists and the page to the top.
 

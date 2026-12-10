@@ -5925,6 +5925,14 @@ html body header .srch{display:none!important}
  .mkp .mkpic{display:none}
  .mkpm{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);width:min(340px,calc(100vw - 20px))}
 }
+
+/* Dec 9 (JD): small back-to-top button that floats in when you are deep in a long page or a market list */
+.totop{position:fixed;right:14px;bottom:calc(var(--ttb,24px));z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--bone);
+ background:rgba(17,27,46,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.45);
+ opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:rgba(255,255,255,.4)}
+@media(min-width:761px){.totop{right:24px;width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -5940,6 +5948,7 @@ html body header .srch{display:none!important}
 <div class="mew"><button type="button" class="me" id="me" aria-haspopup="true" aria-expanded="false" aria-label="Your account menu"><span id="mei">JD</span><i class="medot" hidden></i></button><div class="memenu" id="mem" hidden></div></div>
 </div></header>
 <main id="app" aria-live="polite"><div class="w"><p class="empty">Loading the catalog</p></div></main>
+<button type="button" class="totop" id="totop" aria-label="Back to top" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 V5"/><path d="M6 11 L12 5 L18 11"/></svg></button>
 <nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a><a href="#me-posts" data-tab="me-posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 H17 L13.5 4.5 M20 16 H7 L10.5 19.5"/></svg><span>Blotter</span></a></nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="intm" hidden></div>
@@ -11805,6 +11814,35 @@ async function route(){try{sweepPosts()}catch(e){}
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
+
+/* Dec 9 (JD): market component lists (#band). When a list is already at its top as you start pulling down, the
+   page scrolls up instead, with a little momentum. Only then: a list that is mid-way scrolls as before, and the page
+   never follows a flick that reaches the top mid-gesture (that version hijacked scrolling and was removed on Dec 4). */
+(()=>{const SEL='#band .hlist, #band .half .list';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0;
+ const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}};
+ document.addEventListener('touchstart',e=>{stop();mode=0;L=null;if(e.touches.length!==1)return;const l=e.target.closest&&e.target.closest(SEL);if(!l||l.scrollTop>1||scrollY<=0)return;
+  L=l;x0=e.touches[0].clientX;y0=ly=e.touches[0].clientY;V=[]},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!L)return;const t=e.touches[0];
+  if(!mode){const dx=t.clientX-x0,dy=t.clientY-y0;if(!dx&&!dy)return;if(dy>0&&dy>=Math.abs(dx)&&L.scrollTop<=1)mode=1;else{L=null;return}}
+  if(e.cancelable)e.preventDefault();const d=t.clientY-ly;ly=t.clientY;window.scrollBy(0,-d);V.push([performance.now(),d]);if(V.length>8)V.shift()},{passive:false});
+ const end=()=>{if(mode!==1){L=null;mode=0;return}L=null;mode=0;const now=performance.now(),R=V.filter(v=>now-v[0]<100);if(R.length<2)return;
+  let v=R.reduce((a,b)=>a+b[1],0)/Math.max(16,now-R[0][0]);let last=now;
+  const step=t=>{const dt=Math.min(32,t-last);last=t;window.scrollBy(0,-v*dt);v*=Math.pow(.95,dt/16);if(Math.abs(v)>.02&&scrollY>0)raf=requestAnimationFrame(step);else raf=0};raf=requestAnimationFrame(step)};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+})();
+/* back to top: shows when the page is well down, or a market list is deep and on screen; sits above the tab bar and the join bar */
+(()=>{const b=document.getElementById('totop');if(!b)return;let tk=0;
+ const deepList=()=>[...document.querySelectorAll('#band .hlist, #band .half .list')].find(l=>{if(l.scrollTop<=600)return false;const r=l.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight});
+ const place=()=>{let top=innerHeight;['#tabbar','#app .joinrow[data-join=item]'].forEach(q=>{const el=document.querySelector(q);if(el&&el.getClientRects().length&&getComputedStyle(el).position==='fixed'&&getComputedStyle(el).visibility!=='hidden'){const r=el.getBoundingClientRect();if(r.height&&r.top<top)top=r.top}});
+  /* the market list's own Join row (not fixed) can sit right where the button would be: rise above it while it does */
+  const dk=document.querySelector('#band .bdock');if(dk){const r=dk.getBoundingClientRect();if(r.height&&r.top<top&&r.bottom>top-70)top=r.top}
+  document.documentElement.style.setProperty('--ttb',Math.round(innerHeight-top+(top<innerHeight?12:24))+'px')};
+ const upd=()=>{tk=0;place();const on=scrollY>innerHeight*1.2||!!deepList();b.classList.toggle('on',on);b.tabIndex=on?0:-1};
+ const q=()=>{if(!tk)tk=requestAnimationFrame(upd)};
+ addEventListener('scroll',q,{passive:true});document.addEventListener('scroll',e=>{if(e.target&&e.target.matches&&e.target.matches('#band .hlist, #band .half .list'))q()},{passive:true,capture:true});
+ addEventListener('resize',q);addEventListener('ck:routed',()=>setTimeout(q,50));
+ b.onclick=()=>{document.querySelectorAll('#band .hlist, #band .half .list').forEach(l=>{if(l.scrollTop)l.scrollTo({top:0,behavior:'smooth'})});window.scrollTo({top:0,behavior:'smooth'});b.classList.remove('on')};
+ q()})();
 
 /* Dec 9 (JD): header market picker. The market you are in is always first; then markets you visited lately; then your
    pinned markets. "You're in" comes from the page: its own market, the board it shows, or the market in its crumb trail. */
