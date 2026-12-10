@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796878891-adb4
+  - Latest version: 1796879380-3a08
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1350,4 +1350,10 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - The page now moves once per frame (touch deltas batched with requestAnimationFrame), and while it follows the pull `#band` gets `.bpull`, which drops the live backdrop blur on the two column headers (`.half.ghd>h3::before`). Nothing sits under them while the list is at its top, so the change is invisible. The class comes off when the glide stops.
 - The back-to-top button no longer reads layout on every scroll frame: scrollY plus a cached "market list is deep" flag (updated at most every 120 ms on list scroll); its position is re-measured at most every 150 ms while it shows.
 - Headless Chrome (4x CPU throttle) shows no dropped frames on any tab; the iPhone feel still needs JD's check.
+
+## 1796879380-3a08: market component prices in brand colours; white listing cards; L2 pull
+- Market component prices are back in the brand colours: wants marigold (`var(--cobra)`), for sale cyan (`var(--kind)`), on the Markets tab (`.hlist .hsd.a/.b>b`, not the "Be first" boxes) and the Listings tab (`.half.a/.b .tick .px`). Reviews, item pages (L2) and the rest keep plain prices (the `#zzpx#zzpx` rule); the new rules win with `#zzca`/`#zzcb` in `:is()`.
+- Listings tab cards are plain white in light mode (pre-flip `#000` on `.list>:is(.tickw,a.tick)`). Dark mode cards unchanged.
+- Pull-to-page now also works on the item board's columns (`#app .book .lvcol`, not the full-screen `#l2m`); `.bpull` goes on the board being pulled. The back-to-top button also counts deep L2 columns.
+- Note: the column headers' blur was already off (`backdrop-filter:none` on `.half.ghd>h3::before` and `.bkh::before`), so the earlier stutter fix that matters is the once-per-frame page move.
 

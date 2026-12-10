@@ -12,7 +12,7 @@ Cobra Kind is JD's two-sided marketplace prototype, "Reddit for markets". Every 
 - **Wants (bids)** sit on the **left** in **marigold** (`--cobra`).
 - **Haves (offers)** sit on the **right** in **cyan** (`--kind`).
 - There's also a Reviews mode, with the sides **Good Stuff** and **Ugh**. People markets (jobs, services, community, real estate) say "Not Great" instead of "Ugh".
-- **Colour roles (Dec 9):** markets and the logo are marigold / cyan; reviews are green / red (`--like #4ADE80`, `--dislike #FB7185`); every buy / sell *action* button is green / red (`--buy` / `--sell`); member stars are yellow (`--star #FACC15`); prices are plain white (dark) / black (light). **Never violet.**
+- **Colour roles (Dec 9):** markets and the logo are marigold / cyan; reviews are green / red (`--like #4ADE80`, `--dislike #FB7185`); every buy / sell *action* button is green / red (`--buy` / `--sell`); member stars are yellow (`--star #FACC15`); prices are plain white (dark) / black (light), except the market component (Markets and Listings tabs), where wants are marigold and for-sale cyan (Dec 9 night). **Never violet.**
 
 Live markets:
 - Retro video games and modern video games (about 64k games, plus 421 hardware markets)
@@ -37,7 +37,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796878891-adb4** (smoother pull on Listings; pull a market list at its top to move the page; back-to-top button; deal step "Paid", no escrow wording; header market picker, centred on phones instead of search; sortable search columns; ☰ icon marigold outside, cyan inside; market tabs equal height with the same frame rules; logo: hidden heart, snake deep teal in dark / ocean in light; markets marigold and cyan; reviews and buy/sell green and red). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796879380-3a08** (MC prices marigold/cyan again, white listing cards in light mode, pull-to-page on L2 too; smoother pull on Listings; pull a market list at its top to move the page; back-to-top button; deal step "Paid", no escrow wording; header market picker, centred on phones instead of search; sortable search columns; ☰ icon marigold outside, cyan inside; market tabs equal height with the same frame rules; logo: hidden heart, snake deep teal in dark / ocean in light; markets marigold and cyan; reviews and buy/sell green and red). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |

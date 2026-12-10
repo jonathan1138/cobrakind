@@ -5936,6 +5936,16 @@ html body header .srch{display:none!important}
 
 /* pull-to-page on the market lists: column headers without live blur while the page follows (see the touch handler) */
 html body #band.bpull .split .half.ghd>h3::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+html body .book.bpull>.bkh::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Dec 9 (JD): market component prices in the brand colours again: wants marigold, for sale cyan (Markets and Listings tabs).
+   Item pages (L2) and Reviews keep plain prices. */
+html body :is(#band .hlist .hsd.a:not(.hfirst)>b,#zzca#zzca){color:var(--cobra)!important}
+html body :is(#band .hlist .hsd.b:not(.hfirst)>b,#zzcb#zzcb){color:var(--kind)!important}
+html body :is(#band .split:not(.rated) .half.a .tick .px:not(.open),#zzca#zzca#zzca){color:var(--cobra)!important}
+html body :is(#band .split:not(.rated) .half.b .tick .px:not(.open),#zzcb#zzcb#zzcb){color:var(--kind)!important}
+/* Listings tab in light mode: plain white cards (pre-flip black) */
+html[data-theme=light] body #band .split:not(.rated) .half .list>:is(.tickw,a.tick){background:#000!important}
 </style>
 </head>
 <body>
@@ -11821,14 +11831,14 @@ $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm
 /* Dec 9 (JD): market component lists (#band). When a list is already at its top as you start pulling down, the
    page scrolls up instead, with a little momentum. Only then: a list that is mid-way scrolls as before, and the page
    never follows a flick that reaches the top mid-gesture (that version hijacked scrolling and was removed on Dec 4). */
-(()=>{const SEL='#band .hlist, #band .half .list';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0,pend=0,pr=0;
+(()=>{const SEL='#band .hlist, #band .half .list, #app .book .lvcol';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0,pend=0,pr=0;
  /* the page moves once per frame (touch events can come faster than frames on 120 Hz phones) */
  const flush=()=>{pr=0;if(pend){const d=pend;pend=0;window.scrollBy(0,-d)}};
  /* while the page follows, the column headers drop their live blur (nothing sits under them with the list at its top),
     so iPhone isn't re-blurring two glass panes every frame */
- const band=on=>{const b=document.getElementById('band');if(b)b.classList.toggle('bpull',on)};
+ let B=null;const band=on=>{if(on){B=L&&L.closest('#band,.book')}if(B)B.classList.toggle('bpull',on);if(!on)B=null};
  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;band(false)}};
- document.addEventListener('touchstart',e=>{stop();mode=0;L=null;if(e.touches.length!==1)return;const l=e.target.closest&&e.target.closest(SEL);if(!l||l.scrollTop>1||scrollY<=0)return;
+ document.addEventListener('touchstart',e=>{stop();mode=0;L=null;if(e.touches.length!==1)return;const l=e.target.closest&&e.target.closest(SEL);if(!l||l.closest('#l2m')||l.scrollTop>1||scrollY<=0)return;
   L=l;x0=e.touches[0].clientX;y0=ly=e.touches[0].clientY;V=[]},{passive:true});
  document.addEventListener('touchmove',e=>{if(!L)return;const t=e.touches[0];
   if(!mode){const dx=t.clientX-x0,dy=t.clientY-y0;if(!dx&&!dy)return;if(dy>0&&dy>=Math.abs(dx)&&L.scrollTop<=1){mode=1;band(true)}else{L=null;return}}
@@ -11841,7 +11851,7 @@ $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm
 /* back to top: shows when the page is well down, or a market list is deep and on screen; sits above the tab bar and the join bar */
 (()=>{const b=document.getElementById('totop');if(!b)return;let tk=0,on=false,deep=false,pt=0;
  /* cheap on scroll: only scrollY and a cached "a market list is deep" flag; layout is read at most every 150 ms while it shows */
- const lists=()=>document.querySelectorAll('#band .hlist, #band .half .list');
+ const lists=()=>document.querySelectorAll('#band .hlist, #band .half .list, #app .book .lvcol');
  const deepNow=()=>[...lists()].some(l=>{if(l.scrollTop<=600)return false;const r=l.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight});
  const place=()=>{pt=0;let top=innerHeight;['#tabbar','#app .joinrow[data-join=item]'].forEach(q=>{const el=document.querySelector(q);if(el&&el.getClientRects().length&&getComputedStyle(el).position==='fixed'&&getComputedStyle(el).visibility!=='hidden'){const r=el.getBoundingClientRect();if(r.height&&r.top<top)top=r.top}});
   /* the market list's own Join row (not fixed) can sit right where the button would be: rise above it while it does */
@@ -11850,7 +11860,7 @@ $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm
  const upd=()=>{tk=0;const n=scrollY>innerHeight*1.2||deep;if(n!==on){on=n;b.classList.toggle('on',on);b.tabIndex=on?0:-1;if(on)place()}if(on&&!pt)pt=setTimeout(place,150)};
  const q=()=>{if(!tk)tk=requestAnimationFrame(upd)};
  addEventListener('scroll',q,{passive:true});
- let lt=0;document.addEventListener('scroll',e=>{if(e.target&&e.target.matches&&e.target.matches('#band .hlist, #band .half .list')&&!lt)lt=setTimeout(()=>{lt=0;deep=deepNow();q()},120)},{passive:true,capture:true});
+ let lt=0;document.addEventListener('scroll',e=>{if(e.target&&e.target.matches&&e.target.matches('#band .hlist, #band .half .list, #app .book .lvcol')&&!lt)lt=setTimeout(()=>{lt=0;deep=deepNow();q()},120)},{passive:true,capture:true});
  addEventListener('resize',()=>{place();q()});addEventListener('ck:routed',()=>setTimeout(()=>{deep=deepNow();place();q()},50));
  b.onclick=()=>{lists().forEach(l=>{if(l.scrollTop)l.scrollTo({top:0,behavior:'smooth'})});window.scrollTo({top:0,behavior:'smooth'});deep=false;on=false;b.classList.remove('on')};
  place();q()})();
