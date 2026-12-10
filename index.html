@@ -5797,6 +5797,15 @@ html body .joinrow{display:none}
  html body #app .joinrow[data-join=item]>i{width:26px;height:26px;font-size:16px}
  html body:has(#app .joinrow[data-join=item]){padding-bottom:calc(var(--tbh,calc(55px + env(safe-area-inset-bottom))) + 52px)}
 }
+/* the bar is a solid colour, not a gradient (JD): light silver on dark, dark grey on light (light values pre-flip) */
+@media(max-width:760px){
+ html body #app .joinrow[data-join=item]{background:#E6EAF0!important;box-shadow:0 -8px 20px -10px rgba(0,0,0,.6)!important}
+ html body #app .joinrow[data-join=item] .jt b{color:#0E1524!important}html body #app .joinrow[data-join=item] .jt small{color:#3A4352!important}
+ html body #app .joinrow[data-join=item]>i{background:#0E1524!important;color:#E6EAF0!important}
+ html[data-theme=light] body #app .joinrow[data-join=item]{background:#D7DCE4!important;box-shadow:0 -8px 20px -10px rgba(255,255,255,.5)!important}
+ html[data-theme=light] body #app .joinrow[data-join=item] .jt b{color:#000000!important}html[data-theme=light] body #app .joinrow[data-join=item] .jt small{color:#313740!important}
+ html[data-theme=light] body #app .joinrow[data-join=item]>i{background:#000000!important;color:#D7DCE4!important}
+}
 html body .joinsheet .goopt.ja{--tn:var(--buy)}html body .joinsheet .goopt.jb{--tn:var(--sell)}
 html body .gosheet .gohd span .gosd{font-weight:700;color:var(--tn)}
 /* buy and sell actions stay green and red everywhere (Dec 9), while the market colours (boards, L2) are marigold and cyan
