@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796880377-034e
+  - Latest version: 1796881001-ceff
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1333,7 +1333,7 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 
 **Logo pack** — `Logo - Cobra Kind.zip`: the hidden-heart mark as SVG (dark, light, with and without page background), PNG at 1024/512/180/64, wordmark lockups (dark/light, transparent and on background), 512 app icons, README with every colour. Built by work/logo/v/pack.py from `vheart.py`. Derived from the licensed VectorStock head: keep it out of public repos.
 
-**Vendor-link switch (JD: build it in the old chat after this handoff; treat as done). Spec:**
+**Vendor-link switch — built and live in 1796881001-ceff (see the note at the end). Spec:**
 - Admin → Market images: Pokémon and Magic each get "Real pictures from: Our hosting / Vendor link". Stored with the image policy (`IMGP.host = {pokemon:'ours'|'vendor', magic:'ours'|'vendor'}`, db doc `settings/images`, cached in `ck-imgp`). **Default Our hosting; nothing links until JD flips it.** Per-source take-downs (`tcgdex`, `scryfall`, `scryfall-standin`) still win.
 - Magic, Vendor: card pages use `https://api.scryfall.com/cards/<set>/<cn>?format=image&version=normal` (one redirect per page; API limit 10/s). Lists and tiles use the image CDN (no rate limit) `https://cards.scryfall.io/normal/front/<id[0]>/<id[1]>/<id>.jpg`, with Scryfall IDs from `mtg-manifest.csv` shipped as small per-set files loaded on demand.
 - Pokémon, Vendor: `https://assets.tcgdex.net/en/<serie>/<tcgdex set>/<localId>/high.webp` (low.webp for tiles), using the TCGdex card id already in `data/art/pokemon.json` plus a small set → series table built from TCGdex's GitHub data. Cards without a TCGdex scan (about 5%) keep the drawn card.
@@ -1364,4 +1364,14 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 
 ## 1796880377-034e: desktop pull-to-page with the wheel / trackpad
 - Same rule as the phone pull, for wheel events on the market-component lists and L2 columns: a wheel gesture (events under 160 ms apart) that **starts** upward on a list already at its top scrolls the page (`preventDefault` + `scrollBy`, deltaMode lines ×16, pages ×innerHeight); a gesture that starts inside the list stays in the list even when it reaches the top part-way. Ctrl-wheel (zoom) and sideways gestures are left alone.
+
+## 1796881001-ceff: vendor-link switch for Pokémon and Magic pictures (ships off)
+- Admin → Market images: Pokémon and Magic rows have "Real pictures from: Our hosting / Vendor link" (`data-imh`). Stored in the image policy as `IMGP.host = {pokemon|magic: 'vendor'}` (absent = Our hosting), saved to db `settings/images` with mode/off, followed by `imgPolicyWatch`. **Default Our hosting: nothing links out.** To show vendor pictures, set the market to **Real** and **Vendor link**.
+- Helpers next to `imgMode`: `imgHost(mk)`, `imgLive(mk)` (Real and either a base or vendor), `pkVendor(c,a,big)`, `mtgVendor(c,big)`, `sfGet/sfFill/sfUrl`.
+- Pokémon: `https://assets.tcgdex.net/en/<series>/<TCGdex set>/<localId>/high.webp` (low.webp for tiles). localId = the TCGdex card id in `data/art/pokemon.json` minus its set prefix; series and set from `data/art/pk_tcgdex.json` (151 sets, loaded by `imgPrep` only when Pokémon is Real + Vendor).
+- Magic: Scryfall's image CDN (no rate limit) `https://cards.scryfall.io/<small|normal>/front/<a>/<b>/<id>.jpg`. IDs in `data/art/sf/<0-31>.json` (110,947 front faces, 5 MB in all), bucket `d2b(set,32)`, so a set page loads one file. Until a bucket arrives the img carries `data-sf` and no src; `sfFill` sets the src when it lands. Back faces are not linked.
+- Take-down switches (`tcgdex`, `scryfall`, `scryfall-standin`) still win; a failed picture is removed and the drawing shows. Vendor imgs use `referrerpolicy="no-referrer"`.
+- The old hidden switch `window.CK_IMG={mtg:1,pokemon:1}` (card pages only, pokemontcg.io / Scryfall API) is gone; card pages get real pictures through `tcObj`/`mtgObj` like every tile.
+- Rebuild the tables: `python3 tools/cards/build_vendor_links.py <tcgdex_sets.json>` (the set cache from pokemon_images.py).
+- Tested with the vendor hosts routed to a stand-in image: switch off = no outside requests; switch on = correct URLs on set pages, card pages and tiles (checked base1-4 and blb/280 against the manifests). The Claude preview blocks outside images, so on the artifact the drawings stay; the GitHub Pages site will show the scans.
 

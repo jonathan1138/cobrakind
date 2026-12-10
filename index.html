@@ -5951,6 +5951,10 @@ html[data-theme=light] body #app .w .book .lvl>div.l2p{background:#000!important
 html[data-theme=light] body #app .w .book .lvl>div.l2p>.fill{background:transparent!important}
 html:not([data-theme=light]) body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,#zzbg#zzbg#zzbg){background:#112233!important;background-color:#112233!important}
 html:not([data-theme=light]) body #band .half .list>.tickw>a.tick{background:transparent!important}
+
+/* Admin → Market images: where Pokémon and Magic real pictures come from */
+.imset.imhost{flex-wrap:wrap;margin-top:6px}
+.imset.imhost .imhn{flex-basis:100%;color:var(--smoke);margin-top:2px}
 </style>
 </head>
 <body>
@@ -6011,12 +6015,27 @@ const IMSRC={retro:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']]
  pinball:[['vpinmediadb','vpinmediadb: backglass, flyer and cabinet'],['vps','Virtual Pinball Spreadsheet: B2S screens and playfield renders']],
  pokemon:[['tcgdex','TCGdex card scans']],magic:[['scryfall','Scryfall card scans'],['scryfall-standin','Scryfall English stand-ins for foreign printings']],
  cars:[['wikimedia','Wikimedia Commons photos (free licences, credited)']]};
-let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};
+let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};IMGP.host=IMGP.host||{};
 const imgMode=mk=>IMGP.mode[mk]||'drawn';
+/* VENDOR LINKS (Dec 9, JD): Pokémon and Magic can take their Real pictures straight from the card databases instead of our
+   hosting: TCGdex (assets.tcgdex.net) and Scryfall's image CDN (cards.scryfall.io, no rate limit). Admin → Market images,
+   "Real pictures from". Default Our hosting: nothing links out until an admin flips it. Take-down switches still win, and a
+   picture that fails to load drops back to the drawing. Data: data/art/pk_tcgdex.json {our set: [series, TCGdex set]};
+   data/art/sf/<0-31>.json {"set/cn": scryfall id without dashes}, bucket = d2b(set code, 32), loaded per set on demand. */
+const IMHOST=['pokemon','magic'];
+const imgHost=mk=>IMHOST.includes(mk)&&IMGP.host[mk]==='vendor'?'vendor':'ours';
+const imgLive=mk=>imgMode(mk)==='real'&&(imgBase()||imgHost(mk)==='vendor');
+let PKTD=null;const SFB={},SFP={};
+function sfGet(set,cn){const b=d2b(set,32),d=SFB[b];if(d)return d[set+'/'+cn]||'';if(!SFP[b])SFP[b]=load('data/art/sf/'+b+'.json').then(x=>{SFB[b]=x||{}},()=>{SFB[b]={}}).then(()=>sfFill(b));return null}
+function sfFill(b){document.querySelectorAll('img.rimg[data-sf^="'+b+'|"]').forEach(im=>{const k=im.getAttribute('data-sf').slice(String(b).length+1),i=k.indexOf('/'),id=SFB[b][k];if(id)im.src=sfUrl(id,im.dataset.big==='1');else im.remove()})}
+const sfUrl=(id,big)=>{const u=id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');return `https://cards.scryfall.io/${big?'normal':'small'}/front/${u[0]}/${u[1]}/${u}.jpg`};
+function pkVendor(c,a,big){const t=PKTD&&PKTD[c.s.id];if(!t||!a||!a[0])return null;const lid=String(a[0]).slice(t[1].length+1);return `https://assets.tcgdex.net/en/${t[0]}/${t[1]}/${encodeURIComponent(lid)}/${big?'high':'low'}.webp`}
+function mtgVendor(c,big){const id=sfGet(c.s.code,c.cn);if(id==='')return null;if(id)return sfUrl(id,big);return 'sf:'+d2b(c.s.code,32)+'|'+c.s.code+'/'+c.cn+(big?'|1':'')}
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
 const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json',cars:'data/art/cars.json'};
-async function imgPrep(){await Promise.all(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||(imgMode(k)==='real'&&imgBase()))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})))}
+async function imgPrep(){await Promise.all(Object.entries(IMGARTF).filter(([k])=>(imgMode(k)==='drawn'||imgLive(k))&&!IMGART[k]).map(([k,f])=>load(f).then(d=>{IMGART[k]=d}).catch(()=>{})));
+ if(imgLive('pokemon')&&imgHost('pokemon')==='vendor'&&!PKTD){try{PKTD=await load('data/art/pk_tcgdex.json')}catch(e){PKTD={}}}}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
 /* Generic = the market's stand-in (cartridge, cabinet, box, card tile…), which is the original drawing function (objD etc.).
    Drawn = the item's own drawing laid over it (gbox, pinDraw, popDraw, hwDraw, carDraw, cardDraw). Real = the real picture over that,
@@ -6024,7 +6043,8 @@ const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
 function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!draw)return gen;
  let d='';try{d=draw()}catch(e){return gen}
  let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
- if(m==='real'&&url&&!(src&&imgOff(mk,src)))h=h.replace(/<\/div>\s*$/,`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>`);
+ if(m==='real'&&url&&!(src&&imgOff(mk,src))){const sf=url.startsWith('sf:')?url.slice(3).split('|'):null;
+  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async"${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onerror="this.remove()"></div>`)}
  return h}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
@@ -6037,8 +6057,8 @@ function carObj(e,big){const A=IMGART.cars,a=A&&A[e.s];return imgShow(carObjD(e,
 /* Commons photos need their credit: shown under the car's name on its page whenever the real photo is what people see */
 function carCredit(e){const A=IMGART.cars,a=A&&A[e.s];if(!a||imgMode('cars')!=='real'||!imgBase()||imgOff('cars','wikimedia'))return '';
  return ` <span class="phcr">Photo: ${a[0]?esc(a[0])+', ':''}<a href="${esc(a[2])}" target="_blank" rel="noopener">${esc(a[1])}</a>, via Wikimedia Commons</span>`}
-function tcObj(c,big,ei){const A=IMGART.pokemon,a=A&&A[c.s.id]&&A[c.s.id][c.n];return imgShow(tcObjD(c,big,ei),'pokemon',()=>cardDraw(c,imgPal(a),0),a&&imgBase()?`${imgBase()}/pokemon/${c.s.id}/${imgFile(c.n)}.webp`:null,a?'tcgdex':null)}
-function mtgObj(c,big,ei){const A=IMGART.magic,a=A&&A[c.s.code]&&A[c.s.code][c.cn],fl=Array.isArray(a)?a[0]:a;return imgShow(mtgObjD(c,big,ei),'magic',()=>cardDraw(c,imgPal(a),1),a&&imgBase()?`${imgBase()}/mtg/${c.s.code}/${imgFile(c.cn)}.webp`:null,a?(fl==='L'?'scryfall-standin':'scryfall'):null)}
+function tcObj(c,big,ei){const A=IMGART.pokemon,a=A&&A[c.s.id]&&A[c.s.id][c.n];const u=!a?null:imgHost('pokemon')==='vendor'?pkVendor(c,a,big):imgBase()?`${imgBase()}/pokemon/${c.s.id}/${imgFile(c.n)}.webp`:null;return imgShow(tcObjD(c,big,ei),'pokemon',()=>cardDraw(c,imgPal(a),0),u,a?'tcgdex':null)}
+function mtgObj(c,big,ei){const A=IMGART.magic,a=A&&A[c.s.code]&&A[c.s.code][c.cn],fl=Array.isArray(a)?a[0]:a;const u=!a?null:imgHost('magic')==='vendor'?(imgMode('magic')==='real'?mtgVendor(c,big):null):imgBase()?`${imgBase()}/mtg/${c.s.code}/${imgFile(c.cn)}.webp`:null;return imgShow(mtgObjD(c,big,ei),'magic',()=>cardDraw(c,imgPal(a),1),u,a?(fl==='L'?'scryfall-standin':'scryfall'):null)}
 /* ---------- DRAWN PICTURES (Dec 8): each market's best-effort drawing of the item itself. Games use gbox (above).
    Where we hold the real picture's colours (data/art/*.json) the drawing takes them; otherwise colours come from the item.
    Only colours ever come from real art: no shapes, logos or text are copied. ---------- */
@@ -6110,8 +6130,8 @@ function cardDraw(c,pal,mtg){const h=hash((mtg?c.s.code+c.cn:c.id)+'cd'),fr=pal&
 
 /* every viewer follows the shared policy: watch settings/images and redraw when it changes */
 async function imgPolicyWatch(){const db=await frDb();if(!db)return;
- try{db.doc('settings/images').onSnapshot(async sn=>{if(!sn.exists)return;const v=sn.data()||{};const nv={mode:Object.assign({},v.mode||{}),off:Object.assign({},v.off||{}),at:v.at||'',by:v.by||''};
-  if(JSON.stringify([nv.mode,nv.off])===JSON.stringify([IMGP.mode,IMGP.off]))return;IMGP=nv;try{localStorage.setItem('ck-imgp',JSON.stringify(IMGP))}catch(e){}
+ try{db.doc('settings/images').onSnapshot(async sn=>{if(!sn.exists)return;const v=sn.data()||{};const nv={mode:Object.assign({},v.mode||{}),off:Object.assign({},v.off||{}),host:Object.assign({},v.host||{}),at:v.at||'',by:v.by||''};
+  if(JSON.stringify([nv.mode,nv.off,nv.host])===JSON.stringify([IMGP.mode,IMGP.off,IMGP.host]))return;IMGP=nv;try{localStorage.setItem('ck-imgp',JSON.stringify(IMGP))}catch(e){}
   await imgPrep().catch(()=>{});if(!/^#admin/.test(location.hash))route()},()=>{})}catch(e){}}
 function objD(g,p,big,i){
  const c=`color-mix(in srgb,${MAKERC[p.maker]||'#999'},${TINT[hash(g.t)%TINT.length]})`,lab=`${esc(g.t)}, ${esc(p.name)}`;
@@ -7180,13 +7200,14 @@ async function viewAdminImages(){
  <p class="lede">Every live market: how many items have a real picture, how many don't, and how many have a drawing. Every item has a drawing and a generic stand-in, so nothing is ever blank. Open a market's image page to see each item, or send a request to gather more real pictures.</p>
  <div class="admstats"><div><b>${fmt(tot)}</b><span>items in ${IMGM.length} markets</span></div><div><b>${fmt(has)}</b><span>with a real picture (${pc(has,tot)}%)</span></div><div><b>${fmt(tot-has)}</b><span>without one (${pc(tot-has,tot)}%)</span></div><div><b>${fmt(tot)}</b><span>with a drawing (100%)</span></div></div>
  <div class="imgset"><p><b>What people see.</b> For each market pick <b>Generic</b> (the market's stand-in: cartridge, cabinet, Pop box, card or car tile), <b>Drawn</b> (each item's own drawing, coloured from its real picture where we have one) or <b>Real</b> (the real picture, with the drawing wherever one is missing). Untick a source to take its pictures down at once; those items fall back to the drawing. Changes apply to everyone.</p>
- ${imgBase()?'':'<p class="small imwarn">Real pictures are not hosted yet, so markets set to Real keep showing the drawings until the image host is set up.</p>'}
+ ${imgBase()?'':'<p class="small imwarn">Real pictures are not hosted yet, so markets set to Real keep showing the drawings until the image host is set up. Pokémon and Magic can use a vendor link instead (below).</p>'}
  <label class="imsrc"><input type="checkbox" data-imsrc="*:members"${imgOff('*','members')?'':' checked'}><span>Member photos (shown first on an item when a member added one)</span></label><span class="small" id="immsg">${IMGP.at?`Last changed ${new Date(IMGP.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${IMGP.by?' by '+esc(IMGP.by):''}.`:''}</span></div>
  <div class="admbar"><button type="button" class="pbtn sm" id="imcsv">Download this report (CSV)</button></div>
  <div class="imtab" role="table" aria-label="Images by market"><div class="imr0" role="row"><span role="columnheader">Market</span><span role="columnheader">Items</span><span role="columnheader">Real picture</span><span role="columnheader">No real picture</span><span role="columnheader">Drawn</span><span role="columnheader">Request</span></div>
  ${IMGM.map(m=>{const [t,h]=T[m.k],p=pc(h,t);return `<div class="imrow" role="row" data-k="${m.k}">
   <div class="imn" role="cell"><b>${m.page?`<a href="${m.page}">${esc(m.n)}</a>`:esc(m.n)}</b><small>${esc(m.kind)} · source: ${esc(m.src)}</small><div class="imbar" aria-hidden="true"><i style="width:${p}%"></i></div><small class="imnx">${esc(m.next)}</small>
   <div class="imset"><span class="imsl">Show</span><div class="imseg" role="group" aria-label="Pictures shown for ${esc(m.n)}">${[['generic','Generic'],['drawn','Drawn'],['real','Real']].map(([v,l])=>`<button type="button" data-imm="${m.k}" data-v="${v}" class="${imgMode(m.k)===v?'on':''}" aria-pressed="${imgMode(m.k)===v}"${v==='real'&&!h?' disabled title="No real pictures yet"':''}>${l}</button>`).join('')}</div>
+  ${IMHOST.includes(m.k)?`<div class="imset imhost"><span class="imsl">Real pictures from</span><div class="imseg" role="group" aria-label="Where ${esc(m.n)} real pictures come from">${[['ours','Our hosting'],['vendor','Vendor link']].map(([v,l])=>`<button type="button" data-imh="${m.k}" data-v="${v}" class="${imgHost(m.k)===v?'on':''}" aria-pressed="${imgHost(m.k)===v}">${l}</button>`).join('')}</div><small class="imhn">${m.k==='pokemon'?'Vendor link loads card scans from TCGdex (assets.tcgdex.net).':'Vendor link loads card scans from Scryfall\u2019s image server (cards.scryfall.io).'} Shows only on the public site, not in the Claude preview.</small></div>`:''}
   ${(IMSRC[m.k]||[]).length?`<div class="imsrcs"><span class="imsl">Sources</span>${IMSRC[m.k].map(([sk,sl])=>`<label class="imsrc"><input type="checkbox" data-imsrc="${m.k}:${sk}"${imgOff(m.k,sk)?'':' checked'}><span>${esc(sl)}</span></label>`).join('')}</div>`:''}</div></div>
   <span role="cell" data-l="Items">${fmt(t)}</span><span role="cell" data-l="Real picture">${fmt(h)} <small>${p}%</small></span><span role="cell" data-l="No real picture">${fmt(t-h)} <small>${100-p}%</small></span><span role="cell" data-l="Drawn">${fmt(t)} <small>100%</small></span>
   <div class="imact" role="cell">${m.page?`<a class="pbtn sm" href="${m.page}">Open</a>`:''}<button type="button" class="pbtn sm" data-imq="${m.k}">Request a fill</button><small class="imst" data-ims="${m.k}"></small></div></div>`}).join('')}</div>
@@ -7199,8 +7220,9 @@ async function viewAdminImages(){
  const saveP=async()=>{const who=db?await claude.use('user').then(u=>u&&u.name?u.name():'').catch(()=>''):'';IMGP.at=new Date().toISOString();IMGP.by=who||'';
   try{localStorage.setItem('ck-imgp',JSON.stringify(IMGP))}catch(e){}await imgPrep().catch(()=>{});
   const el=$('#immsg');if(!db){if(el)el.textContent='Saved on this device only: the shared setting needs the hosted app.';return}
-  try{await db.doc('settings/images').set({mode:IMGP.mode,off:IMGP.off,at:IMGP.at,by:IMGP.by});if(el)el.textContent='Saved. Everyone now sees this.'}catch(e){if(el)el.textContent='Not saved for everyone (no permission or offline). This device only.'}};
+  try{await db.doc('settings/images').set({mode:IMGP.mode,off:IMGP.off,host:IMGP.host,at:IMGP.at,by:IMGP.by});if(el)el.textContent='Saved. Everyone now sees this.'}catch(e){if(el)el.textContent='Not saved for everyone (no permission or offline). This device only.'}};
  app.querySelectorAll('[data-imm]').forEach(b=>b.onclick=()=>{const k=b.dataset.imm,v=b.dataset.v;IMGP.mode[k]=v;app.querySelectorAll(`[data-imm="${k}"]`).forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});saveP()});
+ app.querySelectorAll('[data-imh]').forEach(b=>b.onclick=()=>{const k=b.dataset.imh,v=b.dataset.v;if(v==='vendor')IMGP.host[k]='vendor';else delete IMGP.host[k];app.querySelectorAll(`[data-imh="${k}"]`).forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});saveP()});
  app.querySelectorAll('[data-imsrc]').forEach(c=>c.onchange=()=>{const k=c.dataset.imsrc;if(c.checked)delete IMGP.off[k];else IMGP.off[k]=true;saveP()});
  if(db){try{db.collection('fills').onSnapshot(sn=>{sn.docs.forEach(d=>{if(d.id.startsWith('img-')){const v=d.data();if(v)Q[d.id.slice(4)]=Object.assign({},v)}});if(location.hash==='#admin-images')show()},()=>{})}catch(e){}}
  app.querySelectorAll('[data-imq]').forEach(b=>b.onclick=async()=>{const k=b.dataset.imq,q=Q[k],open=q&&(q.state==='queued'||q.state==='blocked');
@@ -7979,7 +8001,7 @@ async function viewPkmnAll(preset){
 async function viewPkmn(id){
  const D=await pkmnData();const c=D.byId.get(id);if(!c)return notFound();const CL=TCL;if(st.cond>=CL.length)st.cond=TCNM;const eds=pkmnEds(c)||[];if(st.ed>=Math.max(1,eds.length))st.ed=0;
  const M=pkmnMarket(c,st.cond,st.ed),uph=userPhoto('pkmn'+id);
- itemPage({cat:'pokemon-tcg',sub:pkmnSub(c),id:'pkmn'+id,crumb:`<a href="#pokemon">Pokémon cards</a> / <a href="#pkmn-set-${c.s.id}">${esc(c.s.n)}</a>`,art:uph?photoFig(uph,c.t,'Member photo'):tcReal(tcObj(c,true,st.ed),window.CK_IMG&&CK_IMG.pokemon?`https://images.pokemontcg.io/${c.s.id}/${c.n}_hires.png`:'',c.t),th:()=>tcObj(c,false,st.ed),title:c.t,
+ itemPage({cat:'pokemon-tcg',sub:pkmnSub(c),id:'pkmn'+id,crumb:`<a href="#pokemon">Pokémon cards</a> / <a href="#pkmn-set-${c.s.id}">${esc(c.s.n)}</a>`,art:uph?photoFig(uph,c.t,'Member photo'):tcReal(tcObj(c,true,st.ed),'',c.t),th:()=>tcObj(c,false,st.ed),title:c.t,
   lede:`${esc(c.s.n)} ${esc(pkmnNum(c))}, ${esc(c.r||'no rarity mark')}. ${esc(c.s.se)} era, ${c.s.y}.`,
   facts:[['Set',c.s.n],['Number',pkmnNum(c)],['Rarity',c.r],['Card',c.sup+(c.sub?', '+c.sub:'')],['Type',c.ty],['HP',c.hp?String(c.hp):''],['Illustrator',c.a],['Pokédex',c.dex?'#'+c.dex:''],['Released',c.s.d]].filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Set</b> <a href="#pkmn-set-${c.s.id}">${esc(c.s.n)}</a></span>${setChip('pkmn:'+id)}${uph?'':photoChip({id:'pkmn'+id,title:c.t,sub:pkmnSub(c),kind:'pokemon',href:'#pkmn-'+id})}</div>`,
@@ -8145,7 +8167,7 @@ async function viewMtgName(slugv){const NM=await mtgNames();const e=NM.bySlug.ge
 async function viewMtgCard(code,key){
  const c=await mtgCard(code,key);if(!c)return notFound();const CL=TCL;if(st.cond>=CL.length)st.cond=TCNM;const eds=mtgEds(c)||[];if(st.ed>=Math.max(1,eds.length))st.ed=0;
  const id='mtgc'+code+'-'+key,M=mtgMarket(c,st.cond,st.ed),uph=userPhoto(id);const np=c.e?c.e.p.length:1;
- const art=uph?photoFig(uph,c.t,'Member photo'):tcReal(mtgObj(c,true,st.ed),window.CK_IMG&&CK_IMG.mtg?`https://api.scryfall.com/cards/${code}/${encodeURIComponent(c.cn)}?format=image&version=normal`:'',c.t);
+ const art=uph?photoFig(uph,c.t,'Member photo'):tcReal(mtgObj(c,true,st.ed),'',c.t);
  itemPage({cat:'magic-the-gathering',sub:mtgSub(c),id,crumb:`<a href="#mtg">Magic</a> / <a href="#mtg-set-${code}">${esc(c.s.n)}</a>`,art,th:()=>mtgObj(c,false,st.ed),title:c.t,
   lede:`${esc(c.s.n)} #${esc(c.cn)}, ${esc((MTGRN[c.r]||'').toLowerCase())}. ${esc(c.tl)}.${c.lang?' Printed in '+esc(c.lang.toUpperCase())+'.':''}`,
   facts:[['Set',c.s.n],['Number',c.cn],['Rarity',MTGRN[c.r]||''],['Type',c.tl],['Mana cost',(c.mc||'').replace(/[{}]/g,'')],['Colors',c.col?c.col.split('').map(x=>MTGCN[x]).join(', '):'Colorless'],['Artist',c.a],['Finishes',c.fin.split('').map(x=>MTGFN[x]).join(', ')],['Border',{b:'Black',w:'White',s:'Silver',g:'Gold'}[c.b]||'Borderless'],['Released',c.s.d]].filter(x=>x[1]),
@@ -8174,7 +8196,7 @@ async function openMtgFinder(side,then,opts){
 /* load the printings behind a list of refs (watchlist, baskets): returns a Map of "code:key" to full cards */
 async function mtgCardsFor(refs){const out=new Map();const R=refs.filter(r=>r.startsWith('mtg:'));if(!R.length)return out;const SS=await mtgSets();
  const codes=[...new Set(R.map(r=>r.split(':')[1]))];await Promise.all(codes.map(async cd=>{const C=await mtgSetCards(cd).catch(()=>null);(C||[]).forEach(c=>out.set(cd+':'+c.key,c))}));return out}
-/* real card pictures on the real domain: window.CK_IMG={mtg:1,pokemon:1}. The drawn card stays underneath and shows if the picture fails. */
+/* tcReal: kept for member photos and old callers. Real card pictures now come through imgShow (our hosting or the vendor link, set in Admin → Market images). */
 function tcReal(drawn,src,alt){return src?`<div class="tcreal">${drawn}<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()"></div>`:drawn}
 async function openFxFinder(k,side,then,opts){
  const box=$('#intm');const T=FXT[k];const F=(await fxData()).filter(m=>m.k===k);const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
