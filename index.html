@@ -12329,6 +12329,74 @@ addEventListener('hashchange',()=>{if(l2Open)l2Close()});
 addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(l2Place.t);l2Place.t=setTimeout(()=>{try{l2Place()}catch(e){}},200)});
 {const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}return r}}
 
+/* L2 ACCORDION (JD, Dec 10). Phones, item page (L2): everything above the Wants / Offers board, from the condition bar up
+   (breadcrumb, picture and title, price figures, This market / Reviews, storage / edition and condition pills), folds shut
+   like an accordion as the board rises to dock under the app header, and opens again as it comes back down.
+   - Scroll-linked: the fold follows the page scroll (f = scrollY / distance to dock), so it is exactly as fast as your
+     finger. Each row compresses toward the board with a 3D tilt, alternating up / down like pleats, and fades; the folded
+     stack stays pinned between the header and the board until it is flat. Transforms and opacity only (no layout).
+   - Dragging up on a board column while the board is not docked moves the page first (folding the rows); once docked,
+     the rest of the same drag and its fling scroll the column. Pulling a column at its top back down already moves the
+     page (pull-to-page, Dec 9), which unfolds it.
+   - When scrolling stops part-way, the accordion settles open or shut (past 40% it closes).
+   Phones only (760px and narrower); off with reduced motion; not on the full-screen board sheet (#l2m). */
+const LF={on:false,els:[],S:0,f:-1,bk:null,touch:0,anim:0,mom:0};
+function lfMeasure(){
+ LF.els.forEach(x=>{x.el.style.transform='';x.el.style.opacity='';x.el.style.transformOrigin='';x.el.style.willChange=''});LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;
+ if(innerWidth>760||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||!bk.parentElement)return;
+ const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
+  if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky')return;const r=el.getBoundingClientRect();if(r.height<1)return;L.push({el,t:r.top+scrollY,b:r.bottom+scrollY})};
+ for(let n=bk.parentElement.firstElementChild;n&&n!==bk;n=n.nextElementSibling){if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
+ if(!L.length)return;
+ const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
+ const top=bk.getBoundingClientRect().top+scrollY;LF.S=Math.round(top-hb);if(LF.S<40)return;
+ /* rows: boxes side by side (the picture and the title block) share a row and its tilt */
+ L.sort((a,b)=>a.t-b.t);let row=-1,rb=-1e9;L.forEach(x=>{if(x.t>=rb-2){row++;rb=x.b}else rb=Math.max(rb,x.b);x.row=row;x.D=Math.max(0,top-x.b);x.el.style.transformOrigin='50% 100%'});
+ /* the tallest row (the picture) tips away from you, so it shrinks; the rows either side tip toward you, like pleats */
+ {const big=L.reduce((a,x)=>x.b-x.t>a.b-a.t?x:a,L[0]).row;L.forEach(x=>x.s=(x.row-big)%2?-1:1)}
+ LF.els=L;LF.bk=bk;LF.on=true;lfApply(true)}
+function lfApply(force){if(!LF.on)return;const f=Math.max(0,Math.min(1,scrollY/LF.S));if(!force&&Math.abs(f-LF.f)<.0005)return;LF.f=f;
+ const th=Math.acos(1-f)*180/Math.PI,fade=f>.82?(1-f)/.18:1;
+ LF.els.forEach(x=>{const s=x.s;
+  x.el.style.transform=f?`translateY(${(x.D*f).toFixed(1)}px) perspective(${s>0?1000:1800}px) rotateX(${(s*th).toFixed(2)}deg)`:'';
+  x.el.style.opacity=f?String(((1-f*(s>0?.5:.1))*fade).toFixed(3)):'';x.el.style.willChange=f>0&&f<1?'transform,opacity':'';
+  x.el.style.pointerEvents=f>.5?'none':''})}
+(()=>{let raf=0;const q=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;lfApply()})};addEventListener('scroll',q,{passive:true});
+ let mt=0;const re=()=>{clearTimeout(mt);mt=setTimeout(()=>{try{lfMeasure()}catch(e){}},60)};
+ addEventListener('ck:routed',re);addEventListener('resize',re);
+ /* a re-render (condition, storage, tab) builds new rows: measure again; ignore our own style writes */
+ new MutationObserver(M=>{if(M.some(m=>m.type==='childList'&&[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&!(n.closest&&n.closest('.lvcol')))))re()}).observe(app,{childList:true,subtree:true});
+ /* settle open or shut once scrolling stops part-way */
+ const ease=t=>1-Math.pow(1-t,3);
+ const settle=()=>{if(!LF.on||LF.touch||LF.mom)return;const y=scrollY;if(y<=0||y>=LF.S)return;const to=y/LF.S>.4?LF.S:0,t0=performance.now(),dur=280;
+  cancelAnimationFrame(LF.anim);const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo({top:y+(to-y)*ease(k),behavior:'instant'});if(k<1)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)};
+ let st=0;addEventListener('scroll',()=>{if(LF.anim)return;clearTimeout(st);st=setTimeout(settle,150)},{passive:true});
+ /* a drag up on a board column while the board is below the header moves the page first, then the column */
+ let T=null,pr=0;
+ const flush=()=>{pr=0;if(!T&&!LF.mom)return;const o=T||LF.mom;window.scrollTo({top:o.py,behavior:'instant'});o.l.scrollTop=o.ly};
+ const move=(o,a)=>{const lmax=o.l.scrollHeight-o.l.clientHeight;
+  if(a>0){const p=Math.min(a,Math.max(0,LF.S-o.py));o.py+=p;o.ly=Math.min(lmax,o.ly+a-p)}
+  else{const b=-a,lr=Math.min(b,o.ly);o.ly-=lr;o.py=Math.max(0,o.py-(b-lr))}
+  if(!pr)pr=requestAnimationFrame(flush)};
+ const stopMom=()=>{if(LF.mom){cancelAnimationFrame(LF.mom.raf);LF.mom=0}};
+ document.addEventListener('touchstart',e=>{LF.touch=e.touches.length;cancelAnimationFrame(LF.anim);LF.anim=0;stopMom();T=null;
+  if(!LF.on||e.touches.length!==1)return;const l=e.target.closest&&e.target.closest('#app .book.gbk .lvcol');if(!l||l.closest('#l2m')||scrollY>=LF.S-1)return;
+  const t=e.touches[0];T={l,x0:t.clientX,y0:t.clientY,fy:t.clientY,mode:0,V:[],py:scrollY,ly:l.scrollTop}},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!T)return;const t=e.touches[0];
+  if(!T.mode){const dx=t.clientX-T.x0,dy=t.clientY-T.y0;if(!dx&&!dy)return;if(dy<0&&-dy>=Math.abs(dx)){T.mode=1;T.py=scrollY;T.ly=T.l.scrollTop}else{T=null;return}}
+  if(e.cancelable)e.preventDefault();const a=T.fy-t.clientY;T.fy=t.clientY;move(T,a);T.V.push([performance.now(),a]);if(T.V.length>8)T.V.shift()},{passive:false});
+ const end=e=>{LF.touch=e.touches?e.touches.length:0;if(!T){return}const o=T;T=null;if(!o.mode)return;if(pr){cancelAnimationFrame(pr);pr=0}window.scrollTo({top:o.py,behavior:'instant'});o.l.scrollTop=o.ly;
+  const now=performance.now(),R=o.V.filter(v=>now-v[0]<100);let v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
+  if(Math.abs(v)<.05){setTimeout(settle,0);return}
+  let last=now;LF.mom={l:o.l,py:o.py,ly:o.ly,raf:0};
+  const step=t=>{const m=LF.mom;if(!m)return;const dt=Math.min(32,t-last);last=t;move(m,v*dt);v*=Math.pow(.95,dt/16);
+   const lmax=m.l.scrollHeight-m.l.clientHeight,stuck=(v>0&&m.py>=LF.S&&m.ly>=lmax)||(v<0&&m.py<=0&&m.ly<=0);
+   if(Math.abs(v)>.02&&!stuck)m.raf=requestAnimationFrame(step);else{LF.mom=0;setTimeout(settle,0)}};
+  LF.mom.raf=requestAnimationFrame(step)};
+ document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+})();
+
 /* ---------- watchlist ---------- */
 const ICO_STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/></svg>';
 const ICO_COLL=on=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11 H15.5 L14 19.5 H4 Z M5.5 11 L8 6 M12.5 11 L10 6"/>${on?'<path d="M16.5 8.5 L18.6 10.6 L22 6.5"/>':'<path d="M19.5 4.5 V10.5 M16.5 7.5 H22.5"/>'}</svg>`;

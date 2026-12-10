@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796935821-2f71
+  - Latest version: 1796938287-accd
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1506,3 +1506,12 @@ Built on top of 1796922100-de63.
 - Photos: `tools/art/phone_commons.py` (famous phones first; `PHMAX` limits a run). Wikipedia answered 429 most of the session, so only part of the famous phones are matched; finish with `match info out` then `dl N out` somewhere less throttled, and host the webp files.
 - Checks: err / err_light include the phone pages; jump.py now prints 48.
 - Photos (live 1796935821-2f71): 67 phones have a free Commons photo with credit in `data/art/phones.json` / `phones-manifest.csv` (iPhone 3G to 4S, DynaTAC, IBM Simon, RAZR V3, Nokia 8110 / 8800 / N95 / N-Gage / 9000, Nexus One, HTC Dream, Sidekick, Treo, Galaxy S22 to S26 and Z Fold / Flip 4 to 6, Xperia 1 IV to VI and more). Galaxy S models share their series' article photo. Not downloaded here (upload.wikimedia.org allowed about 4 files in 9 minutes): run `python3 tools/art/phone_commons.py dl 100` elsewhere and host the files at `<CK_IMG.base>/phones/<id>.webp`. Matching stopped at 320 of the famous-first queue.
+
+## Dec 10 — L2 accordion fold (live 1796938287-accd)
+- JD: on the item page (L2), scrolling up should fold everything from the condition bar up, accordion style, as a cool effect.
+- Code block "L2 ACCORDION (JD, Dec 10)" just before the watchlist block: `LF`, `lfMeasure()`, `lfApply()`. Phones only (≤760px), off with reduced motion, not in the full-screen board sheet (#l2m).
+- Scroll-linked: f = scrollY / S, where S = the page scroll at which the board docks under the app header. Every box above the board (crumb, picture, title block, price figures, This market / Reviews, edition and condition pills; `display:contents` wrappers expanded) gets `translateY(D·f) perspective() rotateX(±acos(1−f))` around its bottom edge, where D is its distance to the board. So the stack compresses toward the board and stays pinned between the header and the board until flat. Rows alternate tilt like pleats: the tallest row (the picture) tips away (perspective 1000px), its neighbours tip toward you (1800px, so they don't grow over the title). Away rows fade more (opacity 1−0.5f vs 1−0.1f), and everything fades out over the last 18%. Pointer events are off past half-folded. Transforms and opacity only.
+- Touch: a drag that starts upward on a board column (`#app .book.gbk .lvcol`) while the board isn't docked moves the page first; the rest of the drag, and its fling, go to the column (both moved once per frame). Pulling back down uses the existing pull-to-page (list at its top).
+- Settle: when scrolling stops part-way (150 ms, no finger down, no fling), it eases (280 ms) shut if past 40%, else open.
+- Re-measured on route, resize and re-render (MutationObserver on #app; ignores rows added inside the columns).
+- Test helper (not in repo): drags simulated with CDP `Input.dispatchTouchEvent`. A held touch stops the settle for screenshots.
