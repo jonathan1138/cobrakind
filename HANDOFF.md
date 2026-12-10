@@ -1317,3 +1317,27 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - 1796876013-0188: two changes.
   - Deals: Cobra Kind does not take or hold money. Step 3 card is "Paid": "When you have the item in hand and paid, click here to complete the deal." (seller: "When <name> has the item in hand and has paid you, ...") with a "Paid" button (`data-ds=pay`). The prototype note, the escrow wording in How deals work, step 4, the problem toast, the log and the turn lines are reworded to match.
   - Phone header: wordmark back to full size (17px). The picker is pinned to the header's centre (absolute, `translate(-50%,-50%)`), is as wide as its name, and is capped by `--mkpmax` (twice the room between the logo and the centre, set by `mkpCentre`, rerun when fonts load). Its menu hangs from it (absolute, centred).
+
+## Dec 9 night — handoff to a new chat (live 1796876013-0188)
+JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old chat:
+
+**Image zips (sent again, renamed to start with "Image")** — 38 files, about 12 GB. Unzipped they keep the upload paths the app expects under `CK_IMG.base`:
+- `Image - Retro games box art 1, 2a, 2b, 3a, 3b, 4.zip`: libretro box art, `games/<key>/<i>.webp` (manifest `data/art/boxart-manifest.csv`).
+- `Image - Games box art TheGamesDB a, b.zip`: TheGamesDB box art, same `games/` layout (`data/art/boxart-tgdb-manifest.csv`).
+- `Image - Modern games box art.zip`: `games/` layout, 1,385 games (`data/art/boxart-modern-manifest.csv`).
+- `Image - Pinball art.zip`: `pinball/<ipdb>.webp` plus `-flyer`, `-cab`, `-pf` (`data/art/boxart-pinball-manifest.csv`).
+- `Image - Pokemon cards 1 of 3 … 3 of 3.zip`: TCGdex scans, `pokemon/<set>/<number>.webp`, 19,774 cards (`data/art/pokemon-manifest.csv`).
+- `Image - Magic cards 1-1 … 5-3.zip`: Scryfall 'normal' scans, `mtg/<set>/<cn>.webp` (+ `-b` back faces), 110,947 printings (`data/art/mtg-manifest.csv`, has each Scryfall ID).
+- Not included: car photos (only 15 downloaded; run `tools/art/car_photos.py` elsewhere), Funko (no source), hardware (drawn only).
+- In the workspace the same files are hard links in /home/claude/work/imgsend (originals in work/boxart and work/send).
+
+**Logo pack** — `Logo - Cobra Kind.zip`: the hidden-heart mark as SVG (dark, light, with and without page background), PNG at 1024/512/180/64, wordmark lockups (dark/light, transparent and on background), 512 app icons, README with every colour. Built by work/logo/v/pack.py from `vheart.py`. Derived from the licensed VectorStock head: keep it out of public repos.
+
+**Vendor-link switch (JD: build it in the old chat after this handoff; treat as done). Spec:**
+- Admin → Market images: Pokémon and Magic each get "Real pictures from: Our hosting / Vendor link". Stored with the image policy (`IMGP.host = {pokemon:'ours'|'vendor', magic:'ours'|'vendor'}`, db doc `settings/images`, cached in `ck-imgp`). **Default Our hosting; nothing links until JD flips it.** Per-source take-downs (`tcgdex`, `scryfall`, `scryfall-standin`) still win.
+- Magic, Vendor: card pages use `https://api.scryfall.com/cards/<set>/<cn>?format=image&version=normal` (one redirect per page; API limit 10/s). Lists and tiles use the image CDN (no rate limit) `https://cards.scryfall.io/normal/front/<id[0]>/<id[1]>/<id>.jpg`, with Scryfall IDs from `mtg-manifest.csv` shipped as small per-set files loaded on demand.
+- Pokémon, Vendor: `https://assets.tcgdex.net/en/<serie>/<tcgdex set>/<localId>/high.webp` (low.webp for tiles), using the TCGdex card id already in `data/art/pokemon.json` plus a small set → series table built from TCGdex's GitHub data. Cards without a TCGdex scan (about 5%) keep the drawn card.
+- Failures fall back to the drawn card (`onerror` removes the img). The old hidden switch `window.CK_IMG={mtg:1,pokemon:1}` (card pages only, pokemontcg.io) is replaced by this.
+- The Claude artifact preview blocks outside images; vendor pictures only show on the GitHub Pages site (jonathan1138.github.io/cobrakind) or a real domain.
+- Terms: Scryfall: show whole cards (no crop/cover of artist or copyright), credit, add value, don't just republish. Card art belongs to Wizards of the Coast / The Pokémon Company either way (linking or hosting); lawyer review still open.
+

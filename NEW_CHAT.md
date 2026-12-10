@@ -1,4 +1,4 @@
-# Cobra Kind: start here (new chat handoff, Dec 7 2026)
+# Cobra Kind: start here (new chat handoff, updated Dec 9 2026, night)
 
 Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on and what is still open.
 
@@ -12,6 +12,7 @@ Cobra Kind is JD's two-sided marketplace prototype, "Reddit for markets". Every 
 - **Wants (bids)** sit on the **left** in **marigold** (`--cobra`).
 - **Haves (offers)** sit on the **right** in **cyan** (`--kind`).
 - There's also a Reviews mode, with the sides **Good Stuff** and **Ugh**. People markets (jobs, services, community, real estate) say "Not Great" instead of "Ugh".
+- **Colour roles (Dec 9):** markets and the logo are marigold / cyan; reviews are green / red (`--like #4ADE80`, `--dislike #FB7185`); every buy / sell *action* button is green / red (`--buy` / `--sell`); member stars are yellow (`--star #FACC15`); prices are plain white (dark) / black (light). **Never violet.**
 
 Live markets:
 - Retro video games and modern video games (about 64k games, plus 421 hardware markets)
@@ -77,7 +78,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 
 **Colours**
 - Navy ink `--pg #0E1524` is the base.
-- Marigold `--cobra #F5B82E` marks wants. Cyan `--kind #67E8F9` marks haves.
+- Marigold `--cobra #F5B82E` marks wants. Cyan `--kind #67E8F9` marks haves. Reviews green/red, buy/sell actions green/red, stars yellow, prices plain (see section 1). **No violet, ever.**
 - Per-market colour pairs were tried and rejected.
 
 **Type**
@@ -149,9 +150,20 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 - `viewMember(slug, tab)` builds it: `.mhead`, `.mhact`, `.mstats`, `.mtabs2`, `.mlist>.mrow`.
 - Watch out: a section-header `.mrow` rule elsewhere in the CSS clashes with this class. It's neutralised by `.mlist>.mrow{margin:0}`.
 
+**Header (Dec 9)**
+- ☰ (`.hbic`): top and bottom lines marigold (wants, `var(--lga)`), middle cyan (haves, `var(--lgb)`). The logo mark (`.ckmark`) is hidden in the header but kept: the Markets hero clones it (`hubHead`, ids `ckl*` → `ckh*`).
+- The search box (`#sf`) is hidden (still in the DOM). In its place is the **market picker** (`#mkpw` / `#mkp` / `#mkpm`): "You're in" (`mkpCurrent`: the page's market, `BAND.mk`, the crumb trail, then route prefixes `MKP_SEC`), "Recently visited" (localStorage `ck.rmk`, updated on `ck:routed`), "My markets" (`favList`), then All markets / Search every market. Desktop: in the search box's place. Phones: pinned to the header's centre, as wide as its name, capped by `--mkpmax` (set by `mkpCentre`) so the full-size wordmark is never squeezed.
+
+**Search lists (Dec 9)**
+- Column headings on every `.aglist` search list (pinball, cars, Funko, fx, Pokémon, Magic, retro and modern games): `colHead` / `colSort` / `bindCols`, columns per list in `CC`. Tap to sort, again to flip; the Sort menu returns to its own order. Phones show them as sort pills. Not yet on the hardware lists (`.hwlist`).
+
+**Logo (Dec 9)**
+- Hidden-heart cobra on the 4° market block; drawn from the licensed VectorStock 56905917 head. Snake deep teal `#14897A` (dark) / ocean `#185A86` (light, pre-flip `--lgsn:#79BBE7`); eyes `#06262E`, glint `#4F5A66`.
+- Rebuild scripts in `brand/cobra23` (`vheart.py` with `SHIFT=1.3`, `v=2.6`, `hw=2.5`; `ship.py` writes the header mark and favicon). The VectorStock source and traced files stay **out of the repo** (licence).
+
 **Other features**
 - **Messages:** `viewMessages(id, soft)`. Soft updates keep the keyboard up. Conversations are grouped by market; the bell marks ones that need action.
-- **Deals:** `createDeal`, `dealLog`, `cancelDeal`. Steps go Matched → Confirmed → Handoff arranged → Paid → Done.
+- **Deals:** `createDeal`, `dealLog`, `cancelDeal`. Steps go Matched → Confirmed → Handoff arranged → Paid → Done. **Cobra Kind never takes or holds money** (Dec 9): the step card is "Paid" ("When you have the item in hand and paid, click here to complete the deal."), button "Paid"; then both rate.
 - **Baskets:** `st.colls` (`ck-colls`), `bkCalc`, `SETS`, photo stage and carousels.
 - **Active / Archived switches:** `arcSw` / `bindArc` / `arcTable`.
 
@@ -172,6 +184,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 - Board tiles on the MC and L2 are a light blue stepping by tier: #C6D7ED to #D4E1F3, set via `--tier`.
 - MC titles are 600 and **all prices bold**.
 - Brand colours show as burnt amber #B45309 and ocean cyan #0E7490. Written pre-flip they are `--cobra:#EE8D43; --kind:#4CB2CE`, with `--mka/--mkb` overridden on `#band` and `.book`.
+- Pre-flip maths lives in `brand/cobra23/flip.py` (`pre(shown)`, `shown(pre)`).
 - Map dots: `isLight()?(a?'#EE8D43':'#4CB2CE'):(a?'#F5B82E':'#67E8F9')`.
 - The Map pill and the Close button are flipped back to navy with the spectrum border.
 - The logo is pre-coloured: amber shows #D97706.
@@ -220,18 +233,33 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 7. The bad-language filter now covers every member text field (Dec 7). In Stage 2 the same check must also run on the server.
 8. **Trading cards:** Pokémon and Magic are live. Next could be Yu-Gi-Oh!, Lorcana or One Piece (Scrydex covers them; YGOPRODeck is free for Yu-Gi-Oh!). Refresh Magic prices by rerunning `tools/tcg/build_mtg.py` on a new Scryfall file.
 10. **Reminder for JD (asked Dec 8): come back to the card characteristics we may not have.** Raise it when we return to trading cards.
-11. **Images plan (Dec 8, planning, nothing built):** drawn art is primary in every market, with a switch to flip to real images. Image references on hand today: games 19,667 of 63,971 (libretro-thumbnails box-art names in `img`); pinball 6,281 IPDB ids; Pokémon about 95% by URL pattern; Magic by set+number only (Scryfall ID not kept); Funko and cars none.
-12. **Image hosting (JD to do within ~30 days of Dec 8; about 14 GB in all, card zips included: cards-pokemon.zip, cards-mtg-part1..5.zip):** web copies are packaged in the workspace /home/claude/work/boxart: retro boxart-web-part1..4.zip (~1.3 GB, `games/<key>/<i>.webp`), modern boxart-modern.zip (48 MB, same `games/` layout, 1,385 games), pinball boxart-pinball.zip (210 MB, `pinball/<ipdb>.webp` plus `-flyer`, `-cab`, `-pf` extras, 1,239 machines). Each zip has its manifest CSV. Walk JD through a DigitalOcean Spaces bucket + CDN, upload, then set CK_IMG.base. See HANDOFF Dec 8.
+11. **Images (status Dec 9):** per market Generic / Drawn / Real and per-source take-downs live on `#admin-images`. Real loads from our hosting (`window.CK_IMG.base`), not set up yet. Old plan note:  drawn art is primary in every market, with a switch to flip to real images. Image references on hand today: games 19,667 of 63,971 (libretro-thumbnails box-art names in `img`); pinball 6,281 IPDB ids; Pokémon about 95% by URL pattern; Magic by set+number only (Scryfall ID not kept); Funko and cars none.
+12. **Image hosting.** All image zips were sent to JD again on Dec 9, each named `Image - …zip` (38 files, about 12 GB; list in HANDOFF, last section). Still to do: upload to a DigitalOcean Spaces bucket + CDN, then set `CK_IMG.base`. Earlier note (JD to do within ~30 days of Dec 8; about 14 GB in all, card zips included: cards-pokemon.zip, cards-mtg-part1..5.zip):** web copies are packaged in the workspace /home/claude/work/boxart: retro boxart-web-part1..4.zip (~1.3 GB, `games/<key>/<i>.webp`), modern boxart-modern.zip (48 MB, same `games/` layout, 1,385 games), pinball boxart-pinball.zip (210 MB, `pinball/<ipdb>.webp` plus `-flyer`, `-cab`, `-pf` extras, 1,239 machines). Each zip has its manifest CSV. Walk JD through a DigitalOcean Spaces bucket + CDN, upload, then set CK_IMG.base. See HANDOFF Dec 8.
 15. **Waiting on JD:** ACCOUNT_FOR_LATER.md lists the sources still blocked and what he needs to do (licences, OPDB token, Twitch/IGDB keys, Funko permission).
 14. **Catalogue freshness pass:** when JD asks (or presses Check/Fill/Request a fill), read `db_list fills` on the app (docs `img-<market>` are image requests), run tools/fresh/check.py (web-search pinball and Switch 2 first, write pending), fill.py, republish data, write `state:'done'` + result to each fills doc. See HANDOFF Dec 8.
 13. **Image gaps:** modern box art came only from libretro-thumbnails (3DS 96%, Wii U 33%, PS4/Vita under 1%, none for Switch, Switch 2, PS5, Xbox One, Series X|S). Pinball came from the virtual pinball community (vpinmediadb backglass/flyer/cabinet, VPS screenshots), 20% of IPDB machines. Better sources (IPDB, OPDB, TheGamesDB, IGDB) are blocked from the workspace; JD can allow them in claude.ai settings.
+16. **Vendor-link framework for Pokémon and Magic pictures:** JD asked for it on Dec 9 night and said to treat it as done in this handoff; it is being built in the old chat right after. Check with `grep -c imgHost index.html` and the last note in HANDOFF.md. If it is missing, build it to the spec in HANDOFF ("Vendor-link switch"). It ships **off** (Our hosting); JD does not want to link yet.
+17. **Car photos:** only 15 are downloaded; `tools/art/car_photos.py` must run off the workspace (Wikimedia throttles it).
+18. **Logo pack:** `Logo - Cobra Kind.zip` was sent to JD on Dec 9 (SVG + PNG marks, lockups, app icons). Header/favicon at very small sizes may still want a simpler mark.
 9. Earlier backlog:
    - Rent / Buy split for real estate
    - replace the Twilight Zone placeholder photo
    - profile collection cards in one row
    - maybe trim the hub hero
 
-## 9. Recent run of work (Dec 6–7, newest last)
+## 9. Recent run of work
+
+**Dec 8–9 (newest)**
+- New cobra logo (licensed head), hidden heart in the coil, deep teal / ocean snake; logo and wordmark marigold / cyan.
+- Colour roles reset: markets marigold / cyan, reviews green / red, buy / sell actions green / red, stars yellow, prices plain.
+- Phone boards: one "Join this market" bar (item) / "Join the … market" row (category) opening a sheet with the two actions.
+- Market component: same frame on all three tabs; equal header height so flipping tabs never jumps.
+- ☰ menu icon in brand colours; header market picker instead of search.
+- Sortable columns on search lists; genre cards: tags bold, names regular.
+- Deals: "Paid" step, no escrow wording.
+- Ticket: price under the description; chips in one row; compact post celebration.
+
+**Dec 6–7**
 
 **Swipe back**
 - Fixed swipe back for baskets.
