@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796919709-9429
+  - Latest version: 1796919918-12be
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1424,3 +1424,6 @@ Scorecard (Data artifact 47d4dc41-4fe3-4229-af96-21693bee0a94) now shows before/
 
 ## Dec 10: review board cards (1796919709-9429)
 - `.w.rt .book .lvl>div.rvopen:not(:empty)` now uses the card colour: `var(--ckd-bg)` dark, `var(--ckl-bg)` light (white). Before, the first row was see-through and the rest light blue in light mode. The card colour lab now drives review cards too.
+
+## Dec 10: watchlist rows white (1796919918-12be)
+- `.wlrow` added to the light-mode white list; the group header (`.wlgh`) stays on the grey frame.
