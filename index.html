@@ -5915,14 +5915,15 @@ html body header .srch{display:none!important}
 .mkpm .mkpe{margin:6px 10px 8px;font-size:13px;color:var(--smoke)}
 @media(min-width:761px) and (max-width:879px){.mkpw{max-width:250px}.mkp .mkpic{display:none}.mkp{padding:0 12px 0 14px}}
 @media(max-width:760px){
- html body header .mkpw{display:flex!important;flex:1 1 auto;max-width:none;justify-content:center;margin:0 4px}
+ html body header .hd{position:relative}
+ html body header .mkpw{display:flex!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;max-width:var(--mkpmax,150px);width:max-content;margin:0;z-index:2}
+ html body header .mew{margin-left:auto}
  .mkp{width:auto;max-width:100%;height:38px;padding:0 12px 0 14px;gap:6px;border-radius:19px;font-size:14.5px;justify-content:center}
  .mkp .mkpl{flex:0 1 auto}
- html body header .logo span,html body header .logo b{font-size:14.5px}
  html body header .hd>.hamb{margin-right:-6px;width:30px}
  html body header .w.hd{padding-left:10px;padding-right:10px}
  .mkp .mkpic{display:none}
- .mkpm{position:fixed;left:50%;top:58px;transform:translateX(-50%);width:min(340px,calc(100vw - 20px))}
+ .mkpm{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);width:min(340px,calc(100vw - 20px))}
 }
 </style>
 </head>
@@ -9738,7 +9739,7 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
 function dealHow(name,iSell){const n=esc(name||'the other person');return `<ol class="dhowl">
  <li><b>Agree on a price.</b> ${iSell?`Send ${n} an offer, or answer theirs.`:`Request to buy at the asking price, or send ${n} an offer.`}</li>
  <li><b>Both confirm.</b> When ${n} agrees, tap <b>Confirm deal</b>. If they send a counter, tap <b>Accept</b>. Nothing is a deal until you both agree.</li>
- <li><b>Arrange the handoff and ${iSell?'get paid':'pay'}.</b> Work out the handoff together in Messages. ${iSell?'You get paid':'Pay'} through Cobra Kind, and the money is held until the item is marked received.</li>
+ <li><b>Arrange the handoff and settle up.</b> Work out the handoff and payment together in Messages. Cobra Kind does not take or hold the money. When the item is in hand and paid, mark it paid.</li>
  <li><b>Mark it done.</b> Rate each other. The price is recorded as what this item really sells for.</li></ol>`}
 function dealSheet(name,iSell,onOffer){let bg=document.getElementById('dsheet');if(bg)bg.remove();
  document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">How deals work</h2><p class="dslead">A deal is a price you and ${esc(name)} both agree on. Making it official keeps you both covered and tracks what this item is really worth.</p>${dealHow(name,iSell)}<div class="dsbtns"><button type="button" class="dsgo">${iSell?'Send an offer':'Make an offer'}</button><button type="button" class="dsok">Got it</button></div></div></div>`);
@@ -9763,13 +9764,13 @@ function viewDeal(id){
  const act=canceled?`<p class="lede">This deal was canceled${d.reason?': '+esc(d.reason):''}.</p>`
  :step===0?`<h3>Confirm the deal</h3><p class="small">You agreed on ${money(d.price)}. Confirm to lock it in. ${esc(first)} confirms on their side too.</p><div class="admact"><button type="button" class="pgo b" data-ds="confirm">Confirm the deal</button></div>`
  :step===1?`<h3>Arrange the handoff</h3><p class="small">Work out with ${esc(first)} how it changes hands: in person or shipped, where and when. Agree on it in Messages, then mark it arranged.</p><div class="admact">${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}<button type="button" class="pgo b" data-ds="meet">We've arranged it</button></div>`
- :step===2?`<h3>${buyer?'Pay':'Get paid'}</h3><p class="small">${buyer?`Pay ${money(d.price)} through Cobra Kind when you have the item in hand. The money is held until you mark it received.`:`${esc(first)} pays through Cobra Kind when you hand it over. The money is held until they mark it received.`}</p><div class="admact">${buyer?`<button type="button" class="pgo a" data-ds="pay">Pay ${money(d.price)}</button>`:`<button type="button" class="pgo b" data-ds="pay">Mark payment received</button>`}</div><p class="small">Payments are a stand-in in the prototype. No money moves.</p>`
- :step===3?`<h3>${buyer?'Got it? Finish the deal':'Wrap it up'}</h3><p class="small">${buyer?`If the item is as described, mark it done. That releases your payment to ${esc(first)}. Then rate them.`:`${esc(first)} marks it received to release your payment. Rate them when you are ready.`}</p><p class="plab">Your rating</p><div class="rstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${d.stars===n}" data-star="${n}" class="${(d.stars||0)>=n?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea class="pin" id="dnote" rows="2" placeholder="Like: Smooth deal, exactly as described">${esc(d.note||'')}</textarea><div class="admact"><button type="button" class="pgo b" data-ds="done"${d.stars?'':' disabled'}>${buyer?'Mark done and release payment':'Mark done and post rating'}</button>${buyer?'<button type="button" class="pbtn danger" data-ds="problem">Report a problem</button>':''}</div>`
+ :step===2?`<h3>Paid</h3><p class="small">${buyer?'When you have the item in hand and paid, click here to complete the deal.':'When '+esc(first)+' has the item in hand and has paid you, click here to complete the deal.'}</p><div class="admact"><button type="button" class="pgo ${buyer?'a':'b'}" data-ds="pay">Paid</button></div>`
+ :step===3?`<h3>${buyer?'Finish the deal':'Wrap it up'}</h3><p class="small">Rate ${esc(first)} to finish the deal.</p><p class="plab">Your rating</p><div class="rstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${d.stars===n}" data-star="${n}" class="${(d.stars||0)>=n?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea class="pin" id="dnote" rows="2" placeholder="Like: Smooth deal, exactly as described">${esc(d.note||'')}</textarea><div class="admact"><button type="button" class="pgo b" data-ds="done"${d.stars?'':' disabled'}>Finish and post rating</button>${buyer?'<button type="button" class="pbtn danger" data-ds="problem">Report a problem</button>':''}</div>`
  :`<h3>Done</h3><p class="small">Nice deal. You rated ${esc(first)} ${'★'.repeat(d.stars||0)}${d.note?`: "${esc(d.note)}"`:''}.</p>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me-deals">Deals</a> / ${esc(d.item.t)}</p>
  <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside">${buyer?'You are buying':'You are selling'}</span><h1 class="clip" title="${esc(d.item.t)}">${esc(d.item.t)}</h1><p class="lede">${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b></p></div>
  <div class="dealwho"><span class="av big" style="--ac:${d.with.ac}" aria-hidden="true">${esc(d.with.ini)}</span><div><b>${esc(d.with.n)}</b>${stars(d.with)}</div>${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}</div></div>
- ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), buyer?'pay '+money(d.price):'mark the payment received', buyer?'mark it received and rate '+esc(first):'rate '+esc(first)][step]}</p>`}
+ ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), 'mark it paid', 'rate '+esc(first)][step]}</p>`}
  <details class="dhow"${st.dealHowSeen?'':' open'}><summary>How deals work</summary>${dealHow(first,!buyer)}</details>
  <ol class="dsteps">${DSTEPS.map((s,k)=>`<li class="${canceled?'x':k<step?'done':k===step?'now':''}"><span>${k<step&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
  <div class="dealgrid"><section class="pcard dact" style="--gt:#141312">${act}</section>
@@ -9780,14 +9781,14 @@ function viewDeal(id){
  app.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{d.note=($('#dnote')||{}).value||d.note;d.stars=+b.dataset.star;re()});
  app.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{const a=b.dataset.ds;
   if(a==='cancel'){cancelDeal(d,first,re);return}
-  if(a==='problem'){toast('Opens a case with Cobra Kind in the real app. Your payment stays held');return}
+  if(a==='problem'){toast('Opens a case with Cobra Kind in the real app');return}
   if(a==='confirm'){d.step=1;dealLog(d,`Deal confirmed by both of you at ${money(d.price)}.`)}
   if(a==='meet'){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${first} sees it in your chat`)}
-  if(a==='pay'){d.step=3;dealLog(d,buyer?`Payment of ${money(d.price)} sent. Held until the item is marked received.`:'Payment received.');toast(buyer?'Paid. Money is held until you mark it received':'Payment received')}
+  if(a==='pay'){d.step=3;dealLog(d,`Marked paid at ${money(d.price)}, item in hand.`);toast('Marked paid')}
   if(a==='done'){if(langBlock(app,[['#dnote']],{allow:(d.item&&d.item.t)||''}))return;d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
   re()});
 }
-function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',d.role==='buyer'?'pay':'confirm payment','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
+function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff','mark paid','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
 
 // ---------- pinball browse ----------
 const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A'],['pgenres','By genre','Sports, space, horror','#8FBF93'],['pdesigners','By designer','Lawlor, Ritchie and more','#88A8D2']]);
@@ -11822,12 +11823,12 @@ function mkpPush(s){if(!s)return;const L=[s,...mkpRecent().filter(x=>x!==s)].sli
 async function mkpUpdate(){let s=null;try{s=await mkpCurrent()}catch(e){}MKP.cur=s;let n='Markets';if(s){const I=await aggIndex();n=I.names[s]||n;mkpPush(s)}
  const l=$('#mkpl');if(l){l.textContent=s?n:'Choose a market';$('#mkp').setAttribute('aria-label',s?'Market: '+n+'. Switch market':'Choose a market')}mkpCentre()}
 /* phones: the pill sits in the middle of the screen when it fits; a long name slides it right, never over the logo */
-function mkpCentre(){const b=$('#mkp'),w=$('#mkpw');if(!b||!w)return;b.style.transform='';b.style.width='';if(!matchMedia('(max-width:760px)').matches)return;
- /* phones (JD, Dec 9): dead centre, as wide as the room on the logo's side allows (the avatar side mirrors it) */
+function mkpCentre(){const b=$('#mkp'),w=$('#mkpw');if(!b||!w)return;b.style.transform='';b.style.width='';if(!matchMedia('(max-width:760px)').matches){w.style.removeProperty('--mkpmax');return}
+ /* phones (JD, Dec 9): the picker is pinned to the header's centre (CSS) and as wide as its name needs, but never wider
+    than the room on the logo's side allows (the avatar side mirrors it), so the full-size wordmark is never squeezed */
  const lg=document.querySelector('header .logo'),me=document.querySelector('header .mew');
  const lo=(lg?lg.getBoundingClientRect().right:0)+8,hi=(me?me.getBoundingClientRect().left:innerWidth)-8,c=innerWidth/2;
- const half=Math.max(60,Math.min(c-lo,hi-c));b.style.width=Math.round(half*2)+'px';
- const r=b.getBoundingClientRect();if(!r.width)return;const dx=c-(r.left+r.width/2);if(Math.abs(dx)>.5)b.style.transform=`translateX(${Math.round(dx)}px)`}
+ w.style.setProperty('--mkpmax',Math.round(Math.max(120,2*Math.min(c-lo,hi-c)))+'px')}
 async function mkpOpen(){const m=$('#mkpm'),b=$('#mkp');const I=await aggIndex();const fav=await favList().catch(()=>[]);
  const row=(s,cls)=>{const t=TABS.find(x=>x[0]===I.catTab[s]);return `<a href="${mkpHref(s)}" class="${cls||''}" role="menuitem"${cls?' aria-current="page"':''}><span><b>${esc(I.names[s])}</b><small>${esc(t?t[1]:'')}</small></span>${LIVE[s]?'<i class="ld" aria-label="Open now"></i>':''}</a>`};
  const cur=MKP.cur&&I.names[MKP.cur]?MKP.cur:null;const seen=new Set(cur?[cur]:[]);
@@ -11840,7 +11841,7 @@ async function mkpOpen(){const m=$('#mkpm'),b=$('#mkp');const I=await aggIndex()
 function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false')}
 {const b=$('#mkp');if(b){b.onclick=e=>{e.stopPropagation();if($('#mkpm').hidden)mkpOpen();else mkpClose()};
  document.addEventListener('click',e=>{if(!e.target.closest('#mkpw'))mkpClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mkpm').hidden){mkpClose();b.focus()}});
- addEventListener('ck:routed',()=>{mkpClose();mkpUpdate()});addEventListener('resize',()=>{clearTimeout(mkpCentre.t);mkpCentre.t=setTimeout(mkpCentre,100)});mkpUpdate()}}
+ addEventListener('ck:routed',()=>{mkpClose();mkpUpdate()});addEventListener('resize',()=>{clearTimeout(mkpCentre.t);mkpCentre.t=setTimeout(mkpCentre,100)});try{document.fonts&&document.fonts.ready.then(mkpCentre)}catch(e){}mkpUpdate()}}
 $('#sf').onsubmit=e=>{e.preventDefault();st.q=$('#q').value;st.srShown=50;st.srTab=null;$('#q').blur();if(location.hash==='#search')route();else NAV.h='search'};
 window.addEventListener('hashchange',route);
 /* a filter that is set (not "all") is lit; the sort menu never is */

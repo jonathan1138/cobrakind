@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796875300-ad76
+  - Latest version: 1796876013-0188
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1314,3 +1314,6 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
   - Search lists (pinball, cars, funko, fx, pokemon, mtg, retro and modern games) have column headings: `colHead` / `colSort` / `bindCols`, columns per list in `CC`. Tap to sort, tap again to flip; the Sort menu goes back to its own order. Phones show the headings as small sort pills.
   - Genre cards (`.gengrid`, pinball and modern games): the tags line is bold, the names are regular.
 - 1796875300-ad76: phone header: market picker dead centre and as wide as the logo side allows (`mkpCentre` sets its width to twice the room between the logo and the centre), 38px tall, 14.5px text. To make room the wordmark is 14.5px, the ☰ is 30px wide and the header's side padding is 10px. About 180px wide at 390px, 150px at 360px.
+- 1796876013-0188: two changes.
+  - Deals: Cobra Kind does not take or hold money. Step 3 card is "Paid": "When you have the item in hand and paid, click here to complete the deal." (seller: "When <name> has the item in hand and has paid you, ...") with a "Paid" button (`data-ds=pay`). The prototype note, the escrow wording in How deals work, step 4, the problem toast, the log and the turn lines are reworded to match.
+  - Phone header: wordmark back to full size (17px). The picker is pinned to the header's centre (absolute, `translate(-50%,-50%)`), is as wide as its name, and is capped by `--mkpmax` (twice the room between the logo and the centre, set by `mkpCentre`, rerun when fonts load). Its menu hangs from it (absolute, centred).
