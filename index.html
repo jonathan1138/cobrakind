@@ -5368,9 +5368,25 @@ html[data-theme=light] #band .list>:is(.tickw,a.tick,.hrow),html[data-theme=ligh
    shade under Reddit's); everything you can tap (tiles, cards, rows, pills, pickers, fields) is white with its hairline.
    Selected pills and tabs keep their tint. Written pre-flip: #121316 shows #EBECEF and #000 shows white. */
 html[data-theme=light]{background:#121316;--pg:#121316;--board:#121316;--hubboard:#121316;--hdsolid:#121316}
-html[data-theme=light] body :is(a.cat,.brquick a,button.pill:not(.on),a.setcard,a.btmk,a.cowc,a.pbtn,a.pa.ghost,.bkbtn,.joinrow,.mkp,.sortb,a.hmcard,a.brbrowse:not(.on),.srbtn:not(.on),.prints>div,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,.bkrv,.seg>button:not(.on),.bkdims>button:not(.on),.btn.ghost,a.aggbtn,a.hubnew,.modesw>button:not(.on),.addph,.pngrp>a:not(.on),a.hmbtn,label.favsrch,.srselw,.chipddb,a.wlsearch,.clcard,.clit,.srres,.inbox,.aglist,#zz#zz){background-color:#000!important}
+html[data-theme=light] body :is(a.cat,.brquick a,a.setcard,a.btmk,a.cowc,a.pbtn,a.pa.ghost,.bkbtn,.joinrow,.mkp,a.hmcard,a.brbrowse:not(.on),.prints>div,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,.bkrv,.btn.ghost,.addph,a.hmbtn,label.favsrch,a.wlsearch,.clcard,.clit,.srres,.inbox,.aglist,#zz#zz){background-color:#000!important}
+/* (Dec 10, JD) tabs, segments, chips and drop-down buttons stay unfilled on the grey: only the header market picker is white */
+/* pop-ups in light mode: sheets, the listing-or-market chooser, drop-down menus, the avatar menu, the market picker list and the
+   tapped-row tip all sit on the page grey; option cards inside them are white */
+html[data-theme=light] body :is(.sheet,.sheet.gosheet,.mkpm,#mem.memenu.memenu,.gdrop .menu,.mapsheet .maplist,#zz#zz){background:#121316!important}
+html[data-theme=light] body :is(.ckpick,.menu,.memenu,.favm,.fromtip,#zz){background:rgba(18,19,22,.94)!important}
+html[data-theme=light] body .fromtip .fromarr{background:rgba(18,19,22,.98)!important}
+html[data-theme=light] body :is(.gosheet .goopt,#zz#zz){background:#000!important}
+html[data-theme=light] body :is(.gosheet .goopt:hover,#zz#zz){background:color-mix(in srgb,var(--tn) 8%,#000)!important}
+@media(max-width:760px){html[data-theme=light] body :is(.sheet,#zz#zz){background:#121316!important}}
 html[data-theme=light] body .tabbar{background:#121316!important}
 html[data-theme=light] body .dock .btn{background:#121316!important}
+/* Dec 10 (JD): item board (L2) card prices in the market colours, like the market component: wants marigold, offers cyan */
+html body :is(.w:not(.rt) .book .lvl>div.l.l2p .px,#zzca#zzca#zzca){color:var(--cobra)!important}
+html body :is(.w:not(.rt) .book .lvl>div.r.l2p .px,#zzcb#zzcb#zzcb){color:var(--kind)!important}
+/* Dec 10 (JD): AggreGator and Start a market are quiet text actions now, not pills: icon + label, no box, one on each side */
+html body .hubbtns .aggbtn,html body .hubbtns .hubnew{width:auto!important;min-width:0!important;height:auto!important;padding:6px 2px!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;font:600 14px Inter,sans-serif!important;gap:8px!important}
+html body .hubbtns .aggbtn{color:var(--kind)!important}html body .hubbtns .hubnew{color:var(--cobra)!important}
+html body .hubbtns .aggbtn:hover,html body .hubbtns .hubnew:hover{text-decoration:underline;text-underline-offset:3px}
 /* Dec 10 (JD): the Search group's shortcut row scrolls from border to border, so cards slide out under the group's
    edge on both sides (it used to clip 10px inside the left edge and at the right border). The row keeps 10px of
    padding at each end, and the "Search" label lines up with the first card's edge. */
