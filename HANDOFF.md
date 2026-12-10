@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796924454-11dc
+  - Latest version: 1796928039-f493
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1458,3 +1458,13 @@ Built on top of 1796922100-de63.
 **Checks:** syntax, `err.py` / `err_light.py` `ERR []` (both now also visit arcade, arcade-all, armakers, argenres, arc-pacman, admin-arcade), `jump.py` **40** (now also arc-pacman and arc-sf2 at all four widths), and `tools/arcade/tests/func.py` 33 of 33 (Reviews switch moves nothing above the board on Pac-Man, Street Fighter II and Metal Slug; Board only changes the figures; finder → post sheet; watchlist; basket; search; admin; Live markets; every browse page), `err_sweep.py --all` clean in desktop/phone × dark/light.
 - **New: `tools/check/local.py`** runs any check without a server: `python3 tools/check/local.py tools/check/jump.py`. It answers http://localhost:8765 from the repo folder inside the browser. Use it when `srv.sh` can't start its background server (that was refused in this chat).
 - Known: board height still changes between This market and Reviews on every item page (Pinball and NES too); nothing above the board moves. Market-home sections below the board are hidden by the docking, same as Pinball and Pokémon (open item).
+
+## Dec 10 — Folding groups on browse pages (live 1796928039-f493)
+- JD: every grouped section on the browse pages folds, all closed to start, with Expand all / Collapse all.
+- `cgEnhance()` (block "FOLDING GROUPS", before `viewMtgSets`) runs from a MutationObserver on `#app`, so it covers every `section.mgrp` without touching the views: arcade, pinball and modern-games genres, arcade and pinball eras, car decades, consoles by maker (`conGroups`, retro and modern), and anything new built with `.mgrp`/`.mgh`.
+  - The header row (`.mgh`) toggles (links in it still navigate) and gets a round chevron button (`.cgt`, aria-expanded); everything after it moves into `.cgb`. Closed cards show only the header.
+  - One `.cgbar` with a `.slall` button above each grid (`.cggrid`, `align-items:start`).
+  - Open groups are remembered for the page during the visit (`CGO`, by hash). While the consoles find field (`#conq`) has text, every group is open.
+- Set and series lists (`setLists`: Pokémon and Magic sets, arcade series) now start all closed too (they opened the first two).
+- Light mode: the chevron buttons are white like other tappables.
+- Checks: err / err_light `ERR []`, jump 40.

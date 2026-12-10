@@ -6087,6 +6087,20 @@ html body .aglist.arl .agy{text-align:right;white-space:nowrap}
 html body .aglist.arl>.aghead{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 84px 90px}
 .aglist.arl>.aghead>.aghc:nth-child(3){justify-self:end}}
 .aglist.arl>.aghead{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 10px}
+
+/* FOLDING GROUPS (Dec 10): group cards on the browse pages fold; closed cards keep only their header row */
+html body #app .cgbar{display:flex;justify-content:flex-end;margin:4px 0 10px}
+.cggrid{align-items:start}
+section.mgrp.cg>.mgh{cursor:pointer;align-items:center;-webkit-tap-highlight-color:transparent}
+section.mgrp.cg:not(.open)>.mgh{padding-bottom:0}
+section.mgrp.cg:not(.open)>.cgb{display:none}
+section.mgrp.cg>.cgb{display:flex;flex-direction:column;gap:10px}
+.mgh>.cgt{flex:none;width:30px;height:30px;margin-left:6px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--bone);display:grid;place-items:center;cursor:pointer;padding:0}
+.mgh>.cgt svg{transition:transform .2s ease}
+section.mgrp.cg.open>.mgh>.cgt svg{transform:rotate(180deg)}
+.mgh>.small{margin-left:auto!important}
+@media (prefers-reduced-motion:reduce){.mgh>.cgt svg{transition:none}}
+html[data-theme=light] .mgh>.cgt{background:#000;border-color:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -8535,12 +8549,35 @@ async function viewMtg(){
    era groups that fold open and shut (the newest two start open, choices are kept while you browse, a search opens every
    group with a match); set cards that wrap long names onto two lines instead of running into the next column. */
 const SLBAR=(id,ph,val)=>`<div class="slbar">${BSRCH(id,ph,val,ph)}<button type="button" class="slall" id="${id}all" aria-pressed="false">Collapse all</button></div>`;
-function setLists(box,btn,stKey,G,searching){const O=st[stKey]||(st[stKey]=new Set(G.slice(0,2).map(g=>g.key)));
+function setLists(box,btn,stKey,G,searching){const O=st[stKey]||(st[stKey]=new Set());
  box.innerHTML=G.length?G.map(g=>`<details class="slsec" data-sg="${esc(g.key)}"${searching||O.has(g.key)?' open':''}><summary><h2>${esc(g.title)}</h2><span class="slsub">${esc(g.sub)}</span><svg class="slchev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></summary><div class="stiles">${g.items.map(x=>`<a class="stile" href="${x.href}"><b>${esc(x.n)}</b><span>${esc(x.meta)}</span></a>`).join('')}</div></details>`).join(''):'<p class="empty">No set matches that.</p>';
  const D=[...box.querySelectorAll('details.slsec')];btn.hidden=!D.length;
  const sync=()=>{const all=D.length>0&&D.every(d=>d.open);btn.textContent=all?'Collapse all':'Expand all';btn.setAttribute('aria-pressed',String(all))};
  D.forEach(d=>d.addEventListener('toggle',()=>{if(!searching){if(d.open)O.add(d.dataset.sg);else O.delete(d.dataset.sg)}sync()}));
  btn.onclick=()=>{const open=!D.every(d=>d.open);D.forEach(d=>{d.open=open})};sync()}
+/* FOLDING GROUPS (Dec 10, JD): on the browse pages every group card (section.mgrp: genres, eras, decades, publishers,
+   consoles by maker) folds. All start closed; an Expand all / Collapse all button sits above the grid. What you open is
+   kept for the page during the visit (CGO, by hash). While a find field on the page has text, every group is open. */
+const CGO={};
+function cgEnhance(){const S=[...app.querySelectorAll('section.mgrp:not([data-cg])')];if(!S.length)return;
+ const hk=(location.hash||'#home'),O=CGO[hk]||(CGO[hk]=new Set());
+ const finding=()=>[...app.querySelectorAll('.bsr input')].some(i=>i.value.trim()&&i.id==='conq');
+ S.forEach(sec=>{const hd=sec.querySelector(':scope>.mgh');if(!hd)return;sec.dataset.cg='1';sec.classList.add('cg');
+  const key=(hd.querySelector('h2')||hd).textContent.trim(),body=document.createElement('div');body.className='cgb';
+  [...sec.children].filter(c=>c!==hd).forEach(c=>body.appendChild(c));sec.appendChild(body);
+  const id='cgb'+(++cgEnhance.n);body.id=id;
+  const b=document.createElement('button');b.type='button';b.className='cgt';b.setAttribute('aria-controls',id);
+  b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';hd.appendChild(b);
+  const set=(on,keep)=>{sec.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));b.setAttribute('aria-label',(on?'Hide ':'Show ')+key);if(keep){if(on)O.add(key);else O.delete(key)}};
+  sec._cg=set;set(finding()||O.has(key),false);
+  hd.addEventListener('click',e=>{if(e.target.closest('a'))return;set(!sec.classList.contains('open'),true);cgSync(sec.parentElement)})});
+ [...new Set(S.map(x=>x.parentElement))].forEach(box=>{if(!box)return;box.classList.add('cggrid');
+  let bar=box.previousElementSibling;if(!bar||!bar.classList.contains('cgbar')){bar=document.createElement('div');bar.className='cgbar';bar.innerHTML='<button type="button" class="slall"></button>';box.before(bar)}
+  bar.firstElementChild.onclick=()=>{const L=[...box.querySelectorAll(':scope>section.mgrp.cg')],on=!L.every(x=>x.classList.contains('open'));L.forEach(x=>x._cg(on,true));cgSync(box)};cgSync(box)})}
+cgEnhance.n=0;
+function cgSync(box){if(!box)return;const bar=box.previousElementSibling;if(!bar||!bar.classList.contains('cgbar'))return;const L=[...box.querySelectorAll(':scope>section.mgrp.cg')],all=L.length>0&&L.every(x=>x.classList.contains('open'));
+ bar.hidden=!L.length;const b=bar.firstElementChild;b.textContent=all?'Collapse all':'Expand all';b.setAttribute('aria-pressed',String(all))}
+{let cgT=0;new MutationObserver(()=>{if(cgT)return;cgT=requestAnimationFrame(()=>{cgT=0;cgEnhance()})}).observe(document.getElementById('app'),{childList:true,subtree:true})}
 async function viewMtgSets(ty){const SS=await mtgSets();if(ty&&!SS.S.some(s=>s.ty===ty))return notFound();const v=st.msQ||'';const title=ty?MTGTYN[ty]||ty:'Sets';
  const TY=[...new Set(SS.S.map(s=>s.ty))].sort((a,b)=>SS.S.filter(s=>s.ty===b).length-SS.S.filter(s=>s.ty===a).length);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#mtg">Magic</a> / ${ty?`<a href="#mtg-sets">Sets</a> / ${esc(title)}`:'Sets'}</p>${BHEAD('mtg',esc(title),`${fmt(ty?SS.S.filter(s=>s.ty===ty).length:SS.S.length)} sets, newest first. Pick one to see its cards.`,'')}
