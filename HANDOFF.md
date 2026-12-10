@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796864248-9f10
+  - Latest version: 1796865411-b88a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1297,3 +1297,10 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - 1796862788-bf91: join bars (item and category) use the grey of the selected This market / Reviews tab (#262C3A = white 10% on the page), a little darker: #1F2430 in dark, pre-flip #353A47 in light (shows #C0C5D2); plain text colour, white + circle (black in light). The join sheet background is the tab grey #262C3A (shows #CED4E2 in light).
 - 1796863161-56e7: the join sheet background is almost the page colour: #151C2B (30% of the tab grey on the page; shows #DDE4F3 in light).
 - 1796864248-9f10: both phone dialogs (the Listing-or-Market sheet and the join sheet) share the near-page background #151C2B; their option cards are halfway between the old fill and that (#131F2F dark; pre-flip #0A0E16, shows #EEF2FA in light). The item bar's + sits right after the words. The category bar says "Join the {category} market" (not marketplace), 14px so it fits on 375px phones.
+
+## Menu icon, centred join bar, ticket order and chips (1796865411-b88a)
+
+- Header: the menu button (`.hamb`) shows a ☰ (`svg.hbic`) instead of the logo mark; the mark stays in the button hidden because the Markets hub copies it (`hubHead`), and that copy now renames its clip ids (`ckl*` → `ckh*`) so it draws on its own.
+- Item join bar (phones): text centred, "Post a bid or offer" with bid in marigold (`--cobra`) and offer in cyan (`--kind`); the + is centred over the last tab (`--jpx`, measured by `setTbh`).
+- Post ticket: the price block comes right under the note / description for both want and sell (sell photos moved below the price).
+- Ticket chips (phones): 12px with tighter padding so Condition, Delivery and Keep it up for fit one row; a group that still wraps gets `.wrapped` and centres (`postChipWrap`, run on `#intm` changes and resize); titles stay left.
