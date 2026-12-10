@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796928039-f493
+  - Latest version: 1796928268-cf1e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1468,3 +1468,6 @@ Built on top of 1796922100-de63.
 - Set and series lists (`setLists`: Pokémon and Magic sets, arcade series) now start all closed too (they opened the first two).
 - Light mode: the chevron buttons are white like other tappables.
 - Checks: err / err_light `ERR []`, jump 40.
+
+## Dec 10 — Watchlist groups as white cards in light mode (live 1796928268-cf1e)
+- JD: the open watchlist group went from a grey header straight into white rows. Light mode now matches the home sections (option C): each market group (`.wlg`) is one white card with the hairline edge and soft shadow; the header sits on white; the rows are transparent on it, separated by the rows' own top border in the hairline colour (`.wlr` border-top #181A1D pre-flip), none above the first row, plus a hairline under the open header (`.wlgb` inset). Dark mode unchanged.
