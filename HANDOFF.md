@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796919918-12be
+  - Latest version: 1796920453-e7a9
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1427,3 +1427,6 @@ Scorecard (Data artifact 47d4dc41-4fe3-4229-af96-21693bee0a94) now shows before/
 
 ## Dec 10: watchlist rows white (1796919918-12be)
 - `.wlrow` added to the light-mode white list; the group header (`.wlgh`) stays on the grey frame.
+
+## Dec 10: Blotter / profile tabs white content (1796920453-e7a9)
+- Light-mode white list adds `.pbody .pcard` (every content panel on the 17 profile tabs: Blotter, Deals, Listings, Baskets, Following, rating, Profile, Account, Privacy, Notifications, Contact, Payments, Safety, Help, My markets), `a.admtool` and `.admrow` (admin console). Tab bar (`.pnav`) and Active/Archived segments stay on the grey.
