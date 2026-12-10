@@ -12343,7 +12343,7 @@ addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(
 const LF={on:false,els:[],S:0,f:-1,bk:null,touch:0,anim:0,mom:0};
 function lfMeasure(){
  LF.els.forEach(x=>{x.el.style.transform='';x.el.style.opacity='';x.el.style.transformOrigin='';x.el.style.willChange=''});LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;
- if(innerWidth>760||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(innerWidth>760)return;LF.flat=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||!bk.parentElement)return;
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
   if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky')return;const r=el.getBoundingClientRect();if(r.height<1)return;L.push({el,t:r.top+scrollY,b:r.bottom+scrollY})};
@@ -12359,22 +12359,24 @@ function lfMeasure(){
 function lfApply(force){if(!LF.on)return;const f=Math.max(0,Math.min(1,scrollY/LF.S));if(!force&&Math.abs(f-LF.f)<.0005)return;LF.f=f;
  const th=Math.acos(1-f)*180/Math.PI,fade=f>.82?(1-f)/.18:1;
  LF.els.forEach(x=>{const s=x.s;
-  x.el.style.transform=f?`translateY(${(x.D*f).toFixed(1)}px) perspective(${s>0?1000:1800}px) rotateX(${(s*th).toFixed(2)}deg)`:'';
+  x.el.style.transform=f?(LF.flat?`translateY(${(x.D*f).toFixed(1)}px) scaleY(${(1-f).toFixed(4)})`:`translateY(${(x.D*f).toFixed(1)}px) perspective(${s>0?1000:1800}px) rotateX(${(s*th).toFixed(2)}deg)`):'';
   x.el.style.opacity=f?String(((1-f*(s>0?.5:.1))*fade).toFixed(3)):'';x.el.style.willChange=f>0&&f<1?'transform,opacity':'';
   x.el.style.pointerEvents=f>.5?'none':''})}
 (()=>{let raf=0;const q=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;lfApply()})};addEventListener('scroll',q,{passive:true});
  let mt=0;const re=()=>{clearTimeout(mt);mt=setTimeout(()=>{try{lfMeasure()}catch(e){}},60)};
- addEventListener('ck:routed',re);addEventListener('resize',re);
+ addEventListener('ck:routed',re);addEventListener('resize',re);addEventListener('load',re);try{document.fonts.ready.then(re)}catch(e){}
+ app.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG'&&!(e.target.closest&&e.target.closest('.lvcol')))re()},true);
+ addEventListener('scroll',()=>{if(!LF.on&&!LF.els.length&&innerWidth<=760&&app.querySelector('.book.gbk'))re()},{passive:true});
  /* a re-render (condition, storage, tab) builds new rows: measure again; ignore our own style writes */
  new MutationObserver(M=>{if(M.some(m=>m.type==='childList'&&[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&!(n.closest&&n.closest('.lvcol')))))re()}).observe(app,{childList:true,subtree:true});
  /* settle open or shut once scrolling stops part-way */
  const ease=t=>1-Math.pow(1-t,3);
  const settle=()=>{if(!LF.on||LF.touch||LF.mom)return;const y=scrollY;if(y<=0||y>=LF.S)return;const to=y/LF.S>.4?LF.S:0,t0=performance.now(),dur=280;
-  cancelAnimationFrame(LF.anim);const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo({top:y+(to-y)*ease(k),behavior:'instant'});if(k<1)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)};
+  cancelAnimationFrame(LF.anim);const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,Math.round(y+(to-y)*ease(k)));if(k<1)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)};
  let st=0;addEventListener('scroll',()=>{if(LF.anim)return;clearTimeout(st);st=setTimeout(settle,150)},{passive:true});
  /* a drag up on a board column while the board is below the header moves the page first, then the column */
  let T=null,pr=0;
- const flush=()=>{pr=0;if(!T&&!LF.mom)return;const o=T||LF.mom;window.scrollTo({top:o.py,behavior:'instant'});o.l.scrollTop=o.ly};
+ const flush=()=>{pr=0;if(!T&&!LF.mom)return;const o=T||LF.mom;try{window.scrollTo(0,o.py);o.l.scrollTop=o.ly}catch(e){T=null;LF.mom=0}};
  const move=(o,a)=>{const lmax=o.l.scrollHeight-o.l.clientHeight;
   if(a>0){const p=Math.min(a,Math.max(0,LF.S-o.py));o.py+=p;o.ly=Math.min(lmax,o.ly+a-p)}
   else{const b=-a,lr=Math.min(b,o.ly);o.ly-=lr;o.py=Math.max(0,o.py-(b-lr))}
@@ -12386,7 +12388,7 @@ function lfApply(force){if(!LF.on)return;const f=Math.max(0,Math.min(1,scrollY/L
  document.addEventListener('touchmove',e=>{if(!T)return;const t=e.touches[0];
   if(!T.mode){const dx=t.clientX-T.x0,dy=t.clientY-T.y0;if(!dx&&!dy)return;if(dy<0&&-dy>=Math.abs(dx)){T.mode=1;T.py=scrollY;T.ly=T.l.scrollTop}else{T=null;return}}
   if(e.cancelable)e.preventDefault();const a=T.fy-t.clientY;T.fy=t.clientY;move(T,a);T.V.push([performance.now(),a]);if(T.V.length>8)T.V.shift()},{passive:false});
- const end=e=>{LF.touch=e.touches?e.touches.length:0;if(!T){return}const o=T;T=null;if(!o.mode)return;if(pr){cancelAnimationFrame(pr);pr=0}window.scrollTo({top:o.py,behavior:'instant'});o.l.scrollTop=o.ly;
+ const end=e=>{LF.touch=e.touches?e.touches.length:0;if(!T){return}const o=T;T=null;if(!o.mode)return;if(pr){cancelAnimationFrame(pr);pr=0}window.scrollTo(0,o.py);o.l.scrollTop=o.ly;
   const now=performance.now(),R=o.V.filter(v=>now-v[0]<100);let v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
   if(Math.abs(v)<.05){setTimeout(settle,0);return}
   let last=now;LF.mom={l:o.l,py:o.py,ly:o.ly,raf:0};

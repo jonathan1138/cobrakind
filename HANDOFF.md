@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796938287-accd
+  - Latest version: 1796938713-5d0e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1515,3 +1515,9 @@ Built on top of 1796922100-de63.
 - Settle: when scrolling stops part-way (150 ms, no finger down, no fling), it eases (280 ms) shut if past 40%, else open.
 - Re-measured on route, resize and re-render (MutationObserver on #app; ignores rows added inside the columns).
 - Test helper (not in repo): drags simulated with CDP `Input.dispatchTouchEvent`. A held touch stops the settle for screenshots.
+- Fix (live 1796938713-5d0e), after JD: "Doesn't work? iPhone?". Fixes made without an iPhone test (the WebKit engine can't be downloaded here):
+  - The page and column moves now use `scrollTo(0,y)` instead of `scrollTo({behavior:'instant'})`, which older Safari rejects. That would have frozen the drag, because the handler cancels the native scroll first.
+  - The flush is wrapped in try/catch and lets go of the gesture on failure.
+  - It re-measures on window load, fonts ready, picture loads, and the first scroll if it never measured.
+  - Reduce Motion now gets a flat fold (`scaleY`, no 3D tilt) instead of none.
+  - If it still does nothing on JD's iPhone, ask him: Reduce Motion? Where does the swipe start? Does the header area (dragging the page itself) fold?
