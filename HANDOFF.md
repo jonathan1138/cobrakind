@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796881001-ceff
+  - Latest version: 1796909072-0257
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1374,4 +1374,10 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - The old hidden switch `window.CK_IMG={mtg:1,pokemon:1}` (card pages only, pokemontcg.io / Scryfall API) is gone; card pages get real pictures through `tcObj`/`mtgObj` like every tile.
 - Rebuild the tables: `python3 tools/cards/build_vendor_links.py <tcgdex_sets.json>` (the set cache from pokemon_images.py).
 - Tested with the vendor hosts routed to a stand-in image: switch off = no outside requests; switch on = correct URLs on set pages, card pages and tiles (checked base1-4 and blb/280 against the manifests). The Claude preview blocks outside images, so on the artifact the drawings stay; the GitHub Pages site will show the scans.
+
+## 1796909072-0257: card colour lab — one card colour per mode across every board (Dec 10)
+- All cards on the market component (Markets `.hlist>.hrow`, Listings/Reviews `.half .list>.tickw / a.tick`) and the item board (`.lvl>div.l2p`, also the full-screen `#l2m`) now share one colour per mode: `--ckd-bg` (dark, default #112233) and `--ckl-bg` (light, pre-flip, default white). L2 dark lost its price-tier shading.
+- Lab: ☰ menu → "Card colours (lab)" (admins). Floating panel: Mode (Dark/Light, flips the app), six presets per mode + any colour, Outline (As now / None / Soft / Strong → `html.ckol`, `--ck-ol`), Shadow (None / Soft / Lifted → `html.cksh`, `--ck-sh`), Reset, "Use for everyone", minimise to a pill.
+- Storage: `ck.cards` in localStorage (`{d:{bg,ol,sh},l:{…},at,draft}`, shown colours); "Use for everyone" writes db `settings/cards` and `ckWatch` makes every viewer follow it (a local draft newer than the shared one wins on that device only). `ckPre(hex)` flips a light-mode colour (1 − M·c, the hue-rotate(180) matrix is its own inverse); `ckApply()` also runs from `setTheme`.
+- Presets — dark: Page #0E1524, Ink #121A2B, Off-blue #112233, Slate #1A2231, Lifted navy #18233A, Graphite #1E2128. Light: White, Paper #FBFAF7, Mist #F5F7FA, Cloud #EEF2F7, Ice #EAF1FB, Sand #F6F1E8.
 

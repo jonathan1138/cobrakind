@@ -5944,13 +5944,43 @@ html body :is(#band .hlist .hsd.a:not(.hfirst)>b,#zzca#zzca){color:var(--cobra)!
 html body :is(#band .hlist .hsd.b:not(.hfirst)>b,#zzcb#zzcb){color:var(--kind)!important}
 html body :is(#band .split:not(.rated) .half.a .tick .px:not(.open),#zzca#zzca#zzca){color:var(--cobra)!important}
 html body :is(#band .split:not(.rated) .half.b .tick .px:not(.open),#zzcb#zzcb#zzcb){color:var(--kind)!important}
-/* Dec 9 (JD): card backgrounds. Light mode: every market-component card (Markets, Listings, Reviews) and every item-board
-   (L2) card is plain white (pre-flip black). Dark mode: the market-component cards take the L2 board's off-blue #112233. */
-html[data-theme=light] body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,#zzbg#zzbg#zzbg){background:#000!important;background-color:#000!important}
-html[data-theme=light] body #app .w .book .lvl>div.l2p{background:#000!important}
-html[data-theme=light] body #app .w .book .lvl>div.l2p>.fill{background:transparent!important}
-html:not([data-theme=light]) body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,#zzbg#zzbg#zzbg){background:#112233!important;background-color:#112233!important}
-html:not([data-theme=light]) body #band .half .list>.tickw>a.tick{background:transparent!important}
+/* CARD COLOURS (Dec 10, JD): one card colour per mode across every board: the market component (Markets, Listings,
+   Reviews) and the item board (L2, also full screen). Set from the Card colour lab (☰ menu → Card colours) and shared with
+   everyone through db settings/cards. Light-mode values are written pre-flip (the page is inverted), so --ckl-* hold the
+   flipped colour. Outline and shadow: 'auto' keeps each card's own border, the others override it. */
+:root{--ckd-bg:#112233;--ckl-bg:#000000}
+html:not([data-theme=light]) body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,.lvl>div.l2p,#zzbg#zzbg#zzbg){background:var(--ckd-bg)!important;background-color:var(--ckd-bg)!important}
+html[data-theme=light] body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,.lvl>div.l2p,#zzbg#zzbg#zzbg){background:var(--ckl-bg)!important;background-color:var(--ckl-bg)!important}
+html body :is(#band .half .list>.tickw>a.tick,.lvl>div.l2p>.fill,#zzbg#zzbg#zzbg){background:transparent!important}
+html.ckol body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,.lvl>div.l2p,#zzbg#zzbg#zzbg){border:1px solid var(--ck-ol)!important}
+html.ckol body :is(#band .half .list>.tickw>a.tick,#zzbg#zzbg#zzbg){border-color:transparent!important}
+html.cksh body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,.lvl>div.l2p,#zzbg#zzbg#zzbg){box-shadow:var(--ck-sh)!important}
+html.cksh body :is(#band .half .list>.tickw>a.tick,#zzbg#zzbg#zzbg){box-shadow:none!important}
+
+/* the lab panel (admins only) */
+.cklab{position:fixed;z-index:60;left:12px;bottom:calc(var(--tbh,0px) + 12px);width:min(360px,calc(100vw - 24px));max-height:min(62vh,520px);overflow-y:auto;box-sizing:border-box;padding:12px 14px 14px;border-radius:16px;
+ background:rgba(14,21,36,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.55);color:var(--bone);font:500 14px Inter,sans-serif}
+.cklab[hidden]{display:none}
+.cklab h3{margin:0 0 2px;font:700 15px Inter,sans-serif;display:flex;align-items:center;gap:8px}
+.cklab h3 .x{margin-left:auto;background:none;border:0;color:var(--mist);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.cklab .lab-sub{margin:0 0 10px;font-size:12px;color:var(--smoke)}
+.cklab .seg{display:inline-flex;border:1px solid var(--hair);border-radius:18px;padding:2px;gap:2px}
+.cklab .seg button{background:none;border:0;color:var(--mist);font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:15px;cursor:pointer}
+.cklab .seg button.on{background:rgba(255,255,255,.14);color:var(--bone)}
+.cklab .row{margin:10px 0 0}
+.cklab .lbl{display:block;font-size:12px;color:var(--smoke);margin-bottom:5px;letter-spacing:.02em}
+.cklab .sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cklab .sw button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(128,128,128,.55);cursor:pointer;padding:0;position:relative}
+.cklab .sw button.on{outline:2px solid var(--kind);outline-offset:2px}
+.cklab .sw input[type=color]{width:38px;height:36px;border:0;padding:0;background:none;cursor:pointer}
+.cklab .sw code{font-size:12px;color:var(--mist)}
+.cklab .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cklab .acts button{flex:1 1 auto;padding:9px 10px;border-radius:12px;border:1px solid var(--hair);background:rgba(255,255,255,.06);color:var(--bone);font:600 13px Inter,sans-serif;cursor:pointer}
+.cklab .acts button.pri{background:var(--bone);color:#0E1524;border-color:transparent}
+.cklab .msg{margin:8px 0 0;font-size:12px;color:var(--smoke);min-height:1em}
+.cklabpill{position:fixed;z-index:60;left:12px;bottom:calc(var(--tbh,0px) + 12px);padding:9px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.25);background:rgba(14,21,36,.9);color:var(--bone);font:600 13px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.cklabpill[hidden]{display:none}
+@media(min-width:761px){.cklab,.cklabpill{bottom:20px;left:20px}}
 
 /* Admin → Market images: where Pokémon and Magic real pictures come from */
 .imset.imhost{flex-wrap:wrap;margin-top:6px}
@@ -10518,7 +10548,7 @@ function updDot(){const d=document.querySelector('.medot');if(d)d.hidden=!unread
 const isLight=()=>document.documentElement.dataset.theme==='light';
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='lightsw')setTheme(e.target.checked?'light':'dark')});
 function setTheme(t){const L=t==='light',h=document.documentElement;if(L)h.dataset.theme='light';else delete h.dataset.theme;
- try{localStorage.setItem('ck.theme',L?'light':'dark')}catch(e){}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=L?'#E4EBFA':'#0E1524'}
+ try{localStorage.setItem('ck.theme',L?'light':'dark')}catch(e){}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=L?'#E4EBFA':'#0E1524';try{ckApply()}catch(e){}}
 async function openMe(){const m=$('#mem');if(!m.hidden){m.hidden=true;$('#me').setAttribute('aria-expanded','false');return}
  const F=await favList();const u=unread();const act=st.deals.filter(d=>!d.canceled&&d.step<4).length;
  const ic=p=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
@@ -10639,8 +10669,9 @@ function drawerHTML(){
  <div class="dkgrp"><p>Account</p>
  ${row('#me',/^me$|^me-profile$/,'<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>','Profile and settings','')}
  <button type="button" class="dki mtheme" role="switch" aria-checked="${isLight()}" data-theme-sw="1">${ic('<path d="M12 3.5 A8.5 8.5 0 1 0 20.5 12 A6.5 6.5 0 0 1 12 3.5 Z"/>')}<b>Light mode</b><span class="thsw" aria-hidden="true"><i></i></span></button>
+ ${isAdmin()?`<button type="button" class="dki" data-cklab="1">${ic('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M7 15.5 H12"/>')}<span>Card colours <small style="color:var(--smoke)">(lab)</small></span></button>`:''}
  </div>`}
-async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();{const tb=d.querySelector('[data-theme-sw]');if(tb)tb.onclick=e=>{e.stopPropagation();setTheme(isLight()?'dark':'light');tb.setAttribute('aria-checked',isLight())}}try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
+async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();{const lb=d.querySelector('[data-cklab]');if(lb)lb.onclick=e=>{e.stopPropagation();try{closeDrawer()}catch(x){}cardLab(true)}}{const tb=d.querySelector('[data-theme-sw]');if(tb)tb.onclick=e=>{e.stopPropagation();setTheme(isLight()?'dark':'light');tb.setAttribute('aria-checked',isLight())}}try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
 function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
 function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}freeze('ckdraw')}
 const drawerTo=(to,done)=>tween(curP,to,tms(to-curP,DW(),260,700),EIO,drawerPos,done);
@@ -11854,6 +11885,56 @@ async function route(){try{sweepPosts()}catch(e){}
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
 $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm');b.onclick=async e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden){const L=await favList();const box=$('#mkmine');box.innerHTML=`<p class="mkmh">My markets</p>${L.map(x=>`<a class="mkmi" href="${x.href}"><span><b>${esc(x.n)}</b></span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')}<a class="mkme" href="#me-favorites">${L.length?'Edit my markets':'Pin the markets you visit most'}</a>`;box.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')})}};m.querySelectorAll('a').forEach(a=>a.onclick=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')});document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mkw')){m.hidden=true;b.setAttribute('aria-expanded','false')}})}$('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};{const q=$('#q');const ph=()=>{q.placeholder=innerWidth<=760?'Search every market':'Search every market'};ph();addEventListener('resize',ph)}document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{const m=$('#favm');if(m&&!m.hidden&&!e.target.closest('.favw')){m.hidden=true;$('#fav').setAttribute('aria-expanded','false')}});
+
+/* CARD COLOUR LAB (Dec 10, JD). One card colour per mode for every board. Try colours live from the ☰ menu (admins);
+   "Use for everyone" saves to db settings/cards and every viewer follows it. Stored as shown colours; light mode is
+   flipped to its pre-invert value here (the page renders through invert + hue-rotate(180), whose matrix is its own inverse). */
+const CKC_DEF={d:{bg:'#112233',ol:'auto',sh:'none'},l:{bg:'#FFFFFF',ol:'auto',sh:'none'}};
+const CKC_PRE={d:[['Page','#0E1524'],['Ink','#121A2B'],['Off-blue','#112233'],['Slate','#1A2231'],['Lifted navy','#18233A'],['Graphite','#1E2128']],
+ l:[['White','#FFFFFF'],['Paper','#FBFAF7'],['Mist','#F5F7FA'],['Cloud','#EEF2F7'],['Ice','#EAF1FB'],['Sand','#F6F1E8']]};
+let CKC=(()=>{try{const v=JSON.parse(localStorage.getItem('ck.cards'));if(v&&v.d&&v.l)return v}catch(e){}return JSON.parse(JSON.stringify(CKC_DEF))})();
+function ckPre(hex){const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),M=[[-0.574,1.43,0.144],[0.426,0.43,0.144],[0.426,1.43,-0.856]];
+ return '#'+M.map(r=>{const v=1-(r[0]*c[0]+r[1]*c[1]+r[2]*c[2]);return Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')}).join('').toUpperCase()}
+function ckApply(){const R=document.documentElement,m=isLight()?'l':'d',v=CKC[m];
+ R.style.setProperty('--ckd-bg',CKC.d.bg);R.style.setProperty('--ckl-bg',ckPre(CKC.l.bg));
+ const OL={none:'transparent',soft:'rgba(255,255,255,.13)',strong:'rgba(255,255,255,.3)'},SH={soft:'0 1px 3px rgba(0,0,0,.35),0 6px 18px -8px rgba(0,0,0,.5)',lifted:'0 2px 6px rgba(0,0,0,.4),0 14px 30px -10px rgba(0,0,0,.6)'};
+ const SHL={soft:'0 1px 3px rgba(255,255,255,.14),0 6px 18px -8px rgba(255,255,255,.3)',lifted:'0 2px 6px rgba(255,255,255,.18),0 14px 30px -10px rgba(255,255,255,.42)'};
+ R.classList.toggle('ckol',v.ol!=='auto');if(v.ol!=='auto')R.style.setProperty('--ck-ol',OL[v.ol]);
+ R.classList.toggle('cksh',v.sh!=='none');if(v.sh!=='none')R.style.setProperty('--ck-sh',(m==='l'?SHL:SH)[v.sh])}
+function ckSaveLocal(){try{localStorage.setItem('ck.cards',JSON.stringify(CKC))}catch(e){}}
+async function ckWatch(){const db=await frDb().catch(()=>null);if(!db)return;try{db.doc('settings/cards').onSnapshot(sn=>{if(!sn.exists)return;const v=sn.data()||{};if(!v.d||!v.l)return;
+ if(CKC.at&&v.at&&CKC.at>v.at&&CKC.draft)return;CKC={d:Object.assign({},CKC_DEF.d,v.d),l:Object.assign({},CKC_DEF.l,v.l),at:v.at||''};ckSaveLocal();ckApply();const p=document.getElementById('cklab');if(p&&!p.hidden)cardLab(true)},()=>{})}catch(e){}}
+function cardLab(open){let p=document.getElementById('cklab'),pill=document.getElementById('cklabpill');
+ if(!p){p=document.createElement('div');p.id='cklab';p.className='cklab';p.setAttribute('role','dialog');p.setAttribute('aria-label','Card colour lab');p.hidden=true;document.body.appendChild(p);
+  pill=document.createElement('button');pill.type='button';pill.id='cklabpill';pill.className='cklabpill';pill.textContent='Card colours';pill.hidden=true;document.body.appendChild(pill);pill.onclick=()=>cardLab(true)}
+ if(!open){p.hidden=true;pill.hidden=true;return}
+ const m=isLight()?'l':'d',v=CKC[m],ML={d:'Dark mode',l:'Light mode'};
+ const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([val,l])=>`<button type="button" data-ck${k}="${val}" class="${v[k]===val?'on':''}" aria-pressed="${v[k]===val}">${l}</button>`).join('')}</div>`;
+ p.innerHTML=`<h3>Card colours <small style="font-weight:500;color:var(--smoke)">lab</small><button type="button" class="x" data-ckmin aria-label="Hide the lab">–</button><button type="button" class="x" data-ckx aria-label="Close the lab">×</button></h3>
+ <p class="lab-sub">One colour for every card: Markets, Listings, Reviews and item boards. Editing <b>${ML[m]}</b>; switch the mode to set the other.</p>
+ <div class="row"><span class="lbl">Mode</span><div class="seg" role="group"><button type="button" data-ckmode="d" class="${m==='d'?'on':''}">Dark</button><button type="button" data-ckmode="l" class="${m==='l'?'on':''}">Light</button></div></div>
+ <div class="row"><span class="lbl">Card colour</span><div class="sw">${CKC_PRE[m].map(([n,h])=>`<button type="button" data-ckbg="${h}" class="${v.bg.toUpperCase()===h?'on':''}" title="${n} ${h}" aria-label="${n}" style="background:${m==='l'?ckPre(h):h}"></button>`).join('')}
+  <input type="color" data-ckpick value="${v.bg}" aria-label="Any colour"><code>${v.bg.toUpperCase()}</code></div></div>
+ <div class="row"><span class="lbl">Outline</span>${seg('ol',[['auto','As now'],['none','None'],['soft','Soft'],['strong','Strong']])}</div>
+ <div class="row"><span class="lbl">Shadow</span>${seg('sh',[['none','None'],['soft','Soft'],['lifted','Lifted']])}</div>
+ <div class="acts"><button type="button" data-ckreset>Reset ${m==='l'?'light':'dark'}</button><button type="button" class="pri" data-cksave>Use for everyone</button></div>
+ <p class="msg" id="ckmsg">${CKC.draft?'Trying on this device only.':CKC.at?'Everyone sees these colours.':''}</p>`;
+ // the light-mode swatch preview must be pre-flipped too, since the panel itself is inverted
+ const set=(k,val)=>{CKC[m][k]=val;CKC.draft=true;ckSaveLocal();ckApply();cardLab(true)};
+ p.querySelectorAll('[data-ckbg]').forEach(b=>b.onclick=()=>set('bg',b.dataset.ckbg));
+ const pk=p.querySelector('[data-ckpick]');pk.oninput=()=>{CKC[m].bg=pk.value.toUpperCase();CKC.draft=true;ckSaveLocal();ckApply();p.querySelector('.sw code').textContent=CKC[m].bg};pk.onchange=()=>cardLab(true);
+ if(m==='l')pk.style.filter='invert(1) hue-rotate(180deg)';
+ p.querySelectorAll('[data-ckol]').forEach(b=>b.onclick=()=>set('ol',b.dataset.ckol));
+ p.querySelectorAll('[data-cksh]').forEach(b=>b.onclick=()=>set('sh',b.dataset.cksh));
+ p.querySelectorAll('[data-ckmode]').forEach(b=>b.onclick=()=>{const want=b.dataset.ckmode==='l';if(want!==isLight()){setTheme(want?'light':'dark')}ckApply();cardLab(true)});
+ p.querySelector('[data-ckreset]').onclick=()=>{CKC[m]=Object.assign({},CKC_DEF[m]);CKC.draft=true;ckSaveLocal();ckApply();cardLab(true)};
+ p.querySelector('[data-cksave]').onclick=async()=>{const msg=$('#ckmsg');CKC.at=new Date().toISOString();delete CKC.draft;ckSaveLocal();const db=await frDb().catch(()=>null);
+  if(!db){msg.textContent='Saved on this device. Sharing with everyone needs the hosted app.';return}
+  try{await db.doc('settings/cards').set({d:CKC.d,l:CKC.l,at:CKC.at});msg.textContent='Saved. Everyone now sees these colours.'}catch(e){msg.textContent='Not shared (no permission or offline). Saved on this device.'}};
+ p.querySelector('[data-ckx]').onclick=()=>cardLab(false);
+ p.querySelector('[data-ckmin]').onclick=()=>{p.hidden=true;pill.hidden=false};
+ p.hidden=false;pill.hidden=true}
+ckApply();ckWatch();
 
 /* Dec 9 (JD): market component lists (#band). When a list is already at its top as you start pulling down, the
    page scrolls up instead, with a little momentum. Only then: a list that is mid-way scrolls as before, and the page
