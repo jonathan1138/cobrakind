@@ -5984,6 +5984,17 @@ html.cksh body :is(#band .half .list>.tickw>a.tick,#zzbg#zzbg#zzbg){box-shadow:n
 .cklab .ckmx i{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.5);pointer-events:none;box-sizing:border-box}
 .cklab .ckmx .hue i{top:50%;background:transparent}
 .cklab .ckmx :focus-visible{outline:2px solid var(--kind);outline-offset:2px}
+.cklab h3 .ckmore{margin:0 0 0 auto;display:inline-flex;align-items:center;font:600 12px/1 Inter,sans-serif;border:1px solid rgba(128,128,128,.55);border-radius:12px;padding:6px 12px;background:none;color:var(--bone);cursor:pointer}
+.cklab h3 .ckmore+.x{margin-left:4px}
+.cklab.mini{padding:8px 12px 10px;max-height:none;overflow:visible}
+.cklab.mini h3{font-size:13px;margin:0}
+.cklab.mini :is(.lab-sub,.r-mode,.r-ext,.acts,.msg,.lbl){display:none!important}
+.cklab.mini .row{margin:6px 0 0}
+.cklab.mini .sw{gap:6px}.cklab.mini .sw button{width:26px;height:26px;border-radius:8px}
+.cklab.mini .ckmx{gap:8px;margin-top:8px}.cklab.mini .ckmx .sv{height:64px;border-radius:10px}.cklab.mini .ckmx .hue{height:20px}
+/* finger on the matrix: only the matrix stays, so the cards behind show */
+.cklab.mxdrag{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.cklab.mxdrag>:not(.row.r-col),.cklab.mxdrag .r-col>:not(.ckmx){visibility:hidden}
 .cklab .sw code{font-size:12px;color:var(--mist)}
 .cklab .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .cklab .acts button{flex:1 1 auto;padding:9px 10px;border-radius:12px;border:1px solid var(--hair);background:rgba(255,255,255,.06);color:var(--bone);font:600 13px Inter,sans-serif;cursor:pointer}
@@ -11921,14 +11932,14 @@ function cardLab(open){let p=document.getElementById('cklab'),pill=document.getE
  if(!open){p.hidden=true;pill.hidden=true;return}
  const m=isLight()?'l':'d',v=CKC[m],ML={d:'Dark mode',l:'Light mode'};
  const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([val,l])=>`<button type="button" data-ck${k}="${val}" class="${v[k]===val?'on':''}" aria-pressed="${v[k]===val}">${l}</button>`).join('')}</div>`;
- p.innerHTML=`<h3>Card colours <small style="font-weight:500;color:var(--smoke)">lab</small><button type="button" class="x" data-ckmin aria-label="Hide the lab">–</button><button type="button" class="x" data-ckx aria-label="Close the lab">×</button></h3>
+ p.innerHTML=`<h3>Card colours <small style="font-weight:500;color:var(--smoke)">lab</small><button type="button" class="ckmore" data-ckmore aria-expanded="${!ckMini()}">${ckMini()?'More':'Less'}</button><button type="button" class="x" data-ckmin aria-label="Hide the lab">–</button><button type="button" class="x" data-ckx aria-label="Close the lab">×</button></h3>
  <p class="lab-sub">One colour for every card: Markets, Listings, Reviews and item boards. Editing <b>${ML[m]}</b>; switch the mode to set the other.</p>
- <div class="row"><span class="lbl">Mode</span><div class="seg" role="group"><button type="button" data-ckmode="d" class="${m==='d'?'on':''}">Dark</button><button type="button" data-ckmode="l" class="${m==='l'?'on':''}">Light</button></div></div>
- <div class="row"><span class="lbl">Card colour</span><div class="sw">${CKC_PRE[m].map(([n,h])=>`<button type="button" data-ckbg="${h}" class="${v.bg.toUpperCase()===h?'on':''}" title="${n} ${h}" aria-label="${n}" style="background:${m==='l'?ckPre(h):h}"></button>`).join('')}
+ <div class="row r-mode"><span class="lbl">Mode</span><div class="seg" role="group"><button type="button" data-ckmode="d" class="${m==='d'?'on':''}">Dark</button><button type="button" data-ckmode="l" class="${m==='l'?'on':''}">Light</button></div></div>
+ <div class="row r-col"><span class="lbl">Card colour</span><div class="sw">${CKC_PRE[m].map(([n,h])=>`<button type="button" data-ckbg="${h}" class="${v.bg.toUpperCase()===h?'on':''}" title="${n} ${h}" aria-label="${n}" style="background:${m==='l'?ckPre(h):h}"></button>`).join('')}
   <code>${v.bg.toUpperCase()}</code></div>
   <div class="ckmx"><div class="sv" data-cksv role="slider" aria-label="Colour: drag for shade and strength" tabindex="0"><i></i></div><div class="hue" data-ckhue role="slider" aria-label="Colour: drag for hue" tabindex="0"><i></i></div></div></div>
- <div class="row"><span class="lbl">Outline</span>${seg('ol',[['auto','As now'],['none','None'],['soft','Soft'],['strong','Strong']])}</div>
- <div class="row"><span class="lbl">Shadow</span>${seg('sh',[['none','None'],['soft','Soft'],['lifted','Lifted']])}</div>
+ <div class="row r-ext"><span class="lbl">Outline</span>${seg('ol',[['auto','As now'],['none','None'],['soft','Soft'],['strong','Strong']])}</div>
+ <div class="row r-ext"><span class="lbl">Shadow</span>${seg('sh',[['none','None'],['soft','Soft'],['lifted','Lifted']])}</div>
  <div class="acts"><button type="button" data-ckreset>Reset ${m==='l'?'light':'dark'}</button><button type="button" class="pri" data-cksave>Use for everyone</button></div>
  <p class="msg" id="ckmsg">${CKC.draft?'Trying on this device only.':CKC.at?'Everyone sees these colours.':''}</p>`;
  // the light-mode swatch preview must be pre-flipped too, since the panel itself is inverted
@@ -11944,7 +11955,11 @@ function cardLab(open){let p=document.getElementById('cklab'),pill=document.getE
   try{await db.doc('settings/cards').set({d:CKC.d,l:CKC.l,at:CKC.at});msg.textContent='Saved. Everyone now sees these colours.'}catch(e){msg.textContent='Not shared (no permission or offline). Saved on this device.'}};
  p.querySelector('[data-ckx]').onclick=()=>cardLab(false);
  p.querySelector('[data-ckmin]').onclick=()=>{p.hidden=true;pill.hidden=false};
+ p.classList.toggle('mini',ckMini());p.querySelector('[data-ckmore]').onclick=()=>{try{localStorage.setItem('ck.labfull',ckMini()?'1':'0')}catch(x){}cardLab(true)};
  ckDragPanel(p);p.hidden=false;pill.hidden=true;ckPlace(p)}
+/* Dec 10 (JD): the lab opens small on phones (colour row and matrix only) so the cards stay in view; More shows the rest.
+   While a finger is on the matrix the rest of the window fades away. */
+function ckMini(){let v=null;try{v=localStorage.getItem('ck.labfull')}catch(e){}return v==null?innerWidth<=760:v!=='1'}
 /* Dec 10 (JD): the lab's own colour matrix (the phone's colour picker closed on every tap, because the lab redrew).
    Drag on the square for shade/strength and on the strip for hue; the colour stays where you let go, nothing redraws.
    In light mode the matrix is pre-flipped like the swatches, so what you see is what the cards get. */
@@ -11960,8 +11975,8 @@ function ckMatrix(p,m){const sv=p.querySelector('[data-cksv]'),hu=p.querySelecto
   p.querySelectorAll('[data-ckbg]').forEach(b=>b.classList.toggle('on',b.dataset.ckbg===CKC[m].bg));const g=p.querySelector('#ckmsg');if(g)g.textContent='Trying on this device only.';
   clearTimeout(sT);sT=setTimeout(ckSaveLocal,200)};
  const drag=(el,fn)=>{const go=e=>{const r=el.getBoundingClientRect();fn(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)));put()};
-  el.onpointerdown=e=>{e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId)}catch(x){}go(e);el.onpointermove=go;
-   el.onpointerup=el.onpointercancel=ev=>{el.onpointermove=null;try{el.releasePointerCapture(ev.pointerId)}catch(x){}ckSaveLocal()}};
+  el.onpointerdown=e=>{e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId)}catch(x){}p.classList.add('mxdrag');go(e);el.onpointermove=go;
+   el.onpointerup=el.onpointercancel=ev=>{el.onpointermove=null;p.classList.remove('mxdrag');try{el.releasePointerCapture(ev.pointerId)}catch(x){}ckSaveLocal()}};
   el.onclick=e=>e.stopPropagation()};
  drag(sv,(x,y)=>{S=x;V=1-y});drag(hu,x=>{H=Math.min(359.9,x*360)});
  sv.onkeydown=e=>{const k={ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,.03],ArrowDown:[0,-.03]}[e.key];if(!k)return;e.preventDefault();S=Math.max(0,Math.min(1,S+k[0]));V=Math.max(0,Math.min(1,V+k[1]));put();ckSaveLocal()};

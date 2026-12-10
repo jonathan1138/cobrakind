@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796911909-c6d7
+  - Latest version: 1796914319-bf39
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1391,3 +1391,7 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - The phone's native colour picker closed on every tap because the lab redrew on `change`. It is replaced by the lab's own matrix: a shade/strength square plus a hue strip (`ckMatrix`, `ckHex2Hsv`, `ckHsv2Hex`). Pointer-capture drag; the colour stays where you let go; no redraw while dragging; saved to `ck.cards` 200ms after the last move. Arrow keys work too.
 - Light mode: the matrix is pre-flipped like the swatches (CSS invert + hue-rotate on the square and strip). Very saturated hues can't pass through the page's light-mode filter exactly, so the hue strip looks a little off in light mode (yellow is pale). Pale card colours are accurate.
 - The lab window drags by its title bar and stays put (`ck.labpos`, clamped to the screen; double-click the title to send it back to the corner): `ckDragPanel`, `ckPlace`.
+
+## Dec 10: compact colour lab (1796914319-bf39)
+- On phones the lab opens compact (`.cklab.mini`, about 184px tall): title, More, hide, close; swatch row; a 64px shade square and the hue strip. More/Less (`[data-ckmore]`, class `.ckmore` because global `.x` and `.more` rules exist) shows mode, outline, shadow, Reset and "Use for everyone"; the choice is kept in `ck.labfull`. Desktop opens full by default (`ckMini()`).
+- With a finger on the matrix, `.mxdrag` hides everything but the square and strip and drops the panel background, so the cards behind show while you drag.
