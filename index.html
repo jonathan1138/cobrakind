@@ -6136,6 +6136,19 @@ html body #intm>.sheet.aggf{max-height:90vh!important;max-height:90dvh!important
 /* Dec 10 (JD), light mode: the AggreGator pick field is white like the other tappable fields (pre-flip #000) */
 html[data-theme=light] body :is(#app .mtabw.aggline,#zz#zz#zz){background:#000!important;background-color:#000!important}
 html[data-theme=light] body :is(#app .mtabw.aggline .gear,#zz#zz#zz){background:transparent!important}
+
+/* PHONES (Dec 10): the phone picture (.pnob) fits every slot like the cabinet and card tiles */
+.pnob{--mc:#888;position:relative;aspect-ratio:68/122;width:100%;max-width:96px;margin:0 auto;display:block}
+.pnob>svg{width:100%;height:100%;display:block}
+.pnob.big{max-width:200px}
+.pnhero{display:flex;align-items:center;justify-content:center;padding:10px}
+.pnhero .pnob{max-width:150px}
+.pnshelf .fkcard{flex:0 0 108px}
+.pnshelf .pnob{max-width:none}
+.clfk .pnob{max-width:56px}
+.bkst-art .clfk .pnob{max-width:120px}
+html body .l2p .l2pi>.pnob{max-width:none;width:100%}
+html[data-theme=light] .pnob{filter:invert(1) hue-rotate(180deg)}
 </style>
 </head>
 <body>
@@ -6191,10 +6204,11 @@ const CODE={odyssey:'ODY',channel_f:'CHF',studio2:'ST2',atari2600:'A2600',astroc
    Set by an admin on #admin-images; shared with every viewer through the db doc settings/images, cached in localStorage ck-imgp.
    Real pictures load from window.CK_IMG.base (DigitalOcean, once hosted); until then, and whenever a picture is missing,
    taken down or fails to load, the drawn picture shows. Generic shows one plain stand-in for every item of the market. ---------- */
-const IMK=['retro','modern','hw','pinball','arcade','funko','funko_more','pokemon','magic','cars'];
+const IMK=['retro','modern','hw','pinball','arcade','phones','funko','funko_more','pokemon','magic','cars'];
 const IMSRC={retro:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']],modern:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']],
  pinball:[['vpinmediadb','vpinmediadb: backglass, flyer and cabinet'],['vps','Virtual Pinball Spreadsheet: B2S screens and playfield renders']],
  arcade:[['libretro','libretro-thumbnails MAME: flyers and title screens']],
+ phones:[['wikimedia','Wikimedia Commons photos (free licences, credited)']],
  pokemon:[['tcgdex','TCGdex card scans']],magic:[['scryfall','Scryfall card scans'],['scryfall-standin','Scryfall English stand-ins for foreign printings']],
  cars:[['wikimedia','Wikimedia Commons photos (free licences, credited)']]};
 let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};IMGP.host=IMGP.host||{};
@@ -6215,7 +6229,7 @@ function pkVendor(c,a,big){const t=PKTD&&PKTD[c.s.id];if(!t||!a||!a[0])return nu
 function mtgVendor(c,big){const id=sfGet(c.s.code,c.cn);if(id==='')return null;if(id)return sfUrl(id,big);return 'sf:'+d2b(c.s.code,32)+'|'+c.s.code+'/'+c.cn+(big?'|1':'')}
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
-const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',arcade:'data/art/arcade.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json',cars:'data/art/cars.json'};
+const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/games_modern.json',pinball:'data/art/pinball.json',arcade:'data/art/arcade.json',phones:'data/art/phones.json',pokemon:'data/art/pokemon.json',magic:'data/art/mtg.json',cars:'data/art/cars.json'};
 /* Dec 10 (audit): picture lists load in small pieces, only for what a page shows: one file per platform for games
    (data/art/g, gm), 16 and 64 buckets by set for Pokémon and Magic (pk, mt; same sum-of-char-codes rule as d2b), and the
    whole small file for pinball and cars. A picture drawn before its piece arrives is tagged and redrawn in place when it
@@ -6223,7 +6237,7 @@ const IMGART={};const IMGARTF={retro:'data/art/games.json',modern:'data/art/game
 const ARTF=(mk,g)=>mk==='retro'?'g/'+g:mk==='modern'?'gm/'+g:mk==='pokemon'?'pk/'+d2b(g,16):mk==='magic'?'mt/'+d2b(g,64):mk;
 const ARTL={},ARTP={},ARTR=new Map();let ARTI=0;
 function artReady(mk,g){if(!(imgMode(mk)==='drawn'||imgLive(mk)))return '';const f=ARTF(mk,g);if(ARTL[f])return '';
- if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
+ if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
  return f}
 function artTag(h,f,fn){if(!f)return h;if(ARTR.size>6000)ARTR.delete(ARTR.keys().next().value);const k=f+'|'+(++ARTI);ARTR.set(k,fn);return h.replace(/^<([a-z0-9]+)/i,'<$1 data-art="'+k+'"')}
 function artRedraw(f){document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);ARTR.delete(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
@@ -7419,6 +7433,7 @@ const IMGM=[
  {k:'hw',n:'Game hardware',page:'',kind:'Product photos',src:'none yet',next:'Consoles, controllers and add-ons have drawings only. No source chosen yet.'},
  {k:'pinball',n:'Pinball',page:'#admin-pinball',kind:'Backglass, flyer or render',src:'virtual pinball community (vpinmediadb, VPS)',next:'The rest need an OPDB API token, or IPDB permission.'},
  {k:'arcade',n:'Arcade machines',page:'#admin-arcade',kind:'Flyer or title screen',src:'libretro-thumbnails MAME',next:'Stored, not hosted yet. Mostly obscure Japanese games are missing; member photos can fill them.'},
+ {k:'phones',n:'Phones',page:'#admin-phones',kind:'Phone photos',src:'Wikimedia Commons (credited)',next:'Matched from Wikipedia articles; downloads are throttled here, so tools/art/phone_commons.py dl finishes them elsewhere. Most budget and regional models have no free photo.'},
  {k:'funko',n:'Funko Pop! Vinyl',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Needs a hobbyDB licence; the Funko affiliate feed would cover new releases.'},
  {k:'funko_more',n:'Other Funko lines',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Same as Pop! Vinyl: hobbyDB licence or the Funko affiliate feed.'},
  {k:'pokemon',n:'Pokémon cards',page:'',kind:'Card fronts',src:'TCGdex',next:'Stored, not hosted yet. Every card shares one back. Newest promos and a few sets have no scan at TCGdex yet.'},
@@ -7428,7 +7443,8 @@ async function viewAdminImages(){
  const [S,PB,R,M,P,FK,FX,PKD,MS,CA,APK,AMT,ACA]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json'),load('data/art/pokemon.json').catch(()=>({})),load('data/art/mtg.json').catch(()=>({})),load('data/art/cars.json').catch(()=>({}))]);
  const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
  const [ARD0,AAR]=await Promise.all([load('data/arcade.json'),load('data/art/arcade.json').catch(()=>({}))]);
- const T={arcade:[ARD0.r.length,Object.keys(AAR).length],retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),0],pinball:[PB.length,Object.keys(P).length],
+ const [PND0,PNA]=await Promise.all([load('data/phones.json'),load('data/art/phones.json').catch(()=>({}))]);
+ const T={phones:[PND0.r.length,Object.keys(PNA).length],arcade:[ARD0.r.length,Object.keys(AAR).length],retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),0],pinball:[PB.length,Object.keys(P).length],
   funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,c(APK)],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),c(AMT)],cars:[CA.length,Object.keys(ACA).length]};
  const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
  const Q=st.imgq||(st.imgq={});
@@ -8378,6 +8394,220 @@ async function viewAdminArcade(){
  $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
   admCsv('arcade-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='s'?'title-screen-only':'real')+'.csv',[['MAME set','Game','Maker','Year','Genre','Real picture','Source file','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.k];return [m.k,qq(m.t),qq(m.mf),m.y||'',qq(m.g),qq(a?ARC_K[a[0]][0]:'Missing'),qq(a?a[5]:''),qq(a?'arcade/'+m.k+'.webp':''),qq('#arc-'+m.k)].join(',')})))};
  draw()}
+/* ---------- Phones (Dec 10): every phone, one market per model, in Electronics ----------
+   Data: data/phones.json, built by tools/art/build_phones.py: the GSMArena listing from github.com/ilyasozkurt/
+   mobilephone-brands-and-models (mined Sept 2021, GPL-3.0 repository; facts only, no pictures) plus phones from late 2021 to
+   2026 and early classics added by hand (tools/art/phones/added.json, flag 1). Tablets, watches and cancelled phones left out.
+   Routes: #phones (home), #phones-all, #phones-brands, #phones-brand-<slug>, #phones-years, #phones-types, #phone-<id>.
+   Refs (baskets, watchlist): phn:<id>. Item id 'phn'+<id>. Storage is the edition (st.ed) where a phone came in more than
+   one size; conditions PNCL. Pictures: generic phone (phnObjD), drawn phone by its own shape, colour and era (phnDraw), real
+   photo from Wikimedia Commons with its credit (<CK_IMG.base>/phones/<id>.webp, data/art/phones.json). */
+LIVE['cell-phones']='phones';
+const PNCL=['Sealed','Like new','Good','Fair','For parts'],PNCM=[1,1.12,1,.74,.3],PNW=2;
+const PNFORM={touch:'Touchscreen',bar:'Classic bar',flip:'Flip',qwerty:'Keyboard',slider:'Slider',fold:'Foldable',flipfold:'Flip foldable',brick:'Brick'};
+const PNFORMD={touch:'Slabs of glass, from the first iPhone to today',bar:'Keypad phones, Nokia to Siemens',flip:'Clamshells: StarTAC, RAZR and friends',qwerty:'BlackBerry, Treo, Sidekick and other thumb keyboards',slider:'Screens that slide over a keypad',fold:'Phones that open into a tablet',flipfold:'Folding-screen flips: Z Flip, new Razr',brick:'The first mobile phones'};
+const PNERAS=[['Analog and early digital','Bricks and first pocket phones, to 1999',0,1999],['Feature phones','Colour screens, cameras and ringtones, 2000 to 2006',2000,2006],['Smartphone dawn','iPhone, Android and BlackBerry, 2007 to 2012',2007,2012],['Big screens','Phablets, fingerprints and notches, 2013 to 2019',2013,2019],['Foldables and AI','5G, foldables and today, 2020 on',2020,9999]];
+const pnEra=m=>!m.y?'':(PNERAS.find(e=>m.y>=e[2]&&m.y<=e[3])||PNERAS[4])[0];
+const PNBC={Apple:'#A9ADB3',Samsung:'#5B7FB5',Nokia:'#3E6FA8',Motorola:'#6E8CA8',BlackBerry:'#3A3D44',Google:'#7AA36F',Sony:'#8C8F95',LG:'#B5566F',HTC:'#6F9C83',Huawei:'#C46B4F',Xiaomi:'#E07F3A',OnePlus:'#C9403A',Palm:'#6F86A8','T-Mobile':'#C45A8E',Siemens:'#4F9BA8',Ericsson:'#5F7FA8',Nothing:'#D9D9D9'};
+const pnColor=m=>PNBC[m.b]||['#7C9CC0','#B58A6F','#7FA88C','#A8A47C','#8C9BB5','#B57B7B'][hash(m.b)%6];
+/* body colour from the colour name the maker used (no violet: purples and lavenders become slate) */
+function pnBody(m){const c=(m.col[0]||'').toLowerCase();
+ return /black|graphite|midnight|onyx|obsidian|space|carbon|jet|noir|ebony|dark/.test(c)?'#1E2024':/white|starlight|pearl|snow|ceramic|cream|ivory/.test(c)?'#E8E8EA':/silver|natural|titanium|platinum|chrome|mercury/.test(c)?'#B9BBBF':/gold|champagne|desert|bronze|copper|sunrise/.test(c)?'#D6BE8E':/pink|rose|blush|coral/.test(c)?'#E7B3BC':/red|crimson|ruby/.test(c)?'#B3262B':/green|mint|alpine|olive|teal|sage/.test(c)?'#5A8A6E':/blue|navy|ocean|sky|pacific|sierra|ultramarine|aqua|cyan/.test(c)?'#4B6F9E':/purple|violet|lavender|lilac|plum|mauve/.test(c)?'#6F7C94':/yellow|lemon/.test(c)?'#E6C94A':/orange|amber/.test(c)?'#DE7A3A':/grey|gray|slate|steel|gunmetal/.test(c)?'#6B6E74':/brown|mocha|coffee/.test(c)?'#6E5444':
+  m.y&&m.y<2007?'#3B3F46':'#2A2C31'}
+const pnSto=g=>g>=1024?(g/1024)+' TB':g+' GB';
+const pnEds=m=>m.st.length>1?m.st.map(pnSto):null;
+const PNFAME={'apple-iphone':700,'apple-iphone-3g':140,'apple-iphone-3gs':120,'apple-iphone-4':120,'motorola-razr-v3':90,'motorola-dynatac-8000x':1900,'motorola-microtac-9800x':380,'motorola-startac-130':150,'motorola-startac-85':160,
+ 'nokia-3310':55,'nokia-8110':190,'nokia-9000-communicator':320,'nokia-n-gage':95,'nokia-n95':85,'ibm-simon-personal-communicator':1400,'htc-google-nexus-one':130,'t-mobile-sidekick':90,'blackberry-bold-9000':80,'palm-treo-650':70,'nokia-8800':240,'nokia-n9':110,'nokia-5110':70,'nokia-8210':110,'nokia-6110':80,'motorola-v70':120,'ericsson-t28-world':90,'siemens-s10':80,'sony-ericsson-w800':70,'sony-ericsson-k750':60,'samsung-galaxy-fold':300,'apple-iphone-x':160,'htc-dream':160};
+const PNLAUNCH=m=>{let v={Apple:849,Samsung:699,Google:699,Sony:849,OnePlus:649,Huawei:599,Xiaomi:399,Nothing:449,Motorola:399,LG:499,HTC:499,BlackBerry:499,Nokia:299,Palm:399}[m.b]||229;const n=m.n;
+ if(m.os===0)v=Math.min(v,180);if(/ultra|pro max|pro xl|note/i.test(n))v*=1.35;else if(/\bpro\b|\+|plus|edge\b/i.test(n))v*=1.15;if(/mini|\ba\d|\d+e$|lite|\bfe\b|\bgo\b|neo|play|\bc\d/i.test(n))v*=.66;
+ if(m.f==='fold')v*=2.3;if(m.f==='flipfold')v*=1.3;return v};
+function pnFair(m,ei){const key=ei||0;m._f=m._f||[];if(m._f[key]!=null)return m._f[key];const R=rng('pnf'+m.id),age=Math.max(0,2026-(m.y||2010));
+ let v=PNFAME[m.id];if(!v){const dep=[.86,.64,.5,.4,.32,.26,.21,.17,.14,.12][age]??Math.max(.05,.12-(age-9)*.008);v=PNLAUNCH(m)*dep*(.85+R()*.3);if(m.y&&m.y<=2004)v=Math.max(v,25+R()*40)}
+ if(m.st.length>1)v*=1+.12*key;return m._f[key]=Math.max(12,v)}
+const pnSealed=m=>PNFAME[m.id]&&m.y<=2012?(m.id==='apple-iphone'?40:7):m.y&&m.y<=2012?2.4:m.y<=2019?1.5:1.18;
+function pnMarket(m,ci,ei){ci=Math.min(Math.max(0,ci),PNCL.length-1);const R=rng('pnm'+m.id+'-'+ci+'-'+(ei||0));const fair=pnFair(m,ei)*(ci===0?pnSealed(m):PNCM[ci]);
+ const tags=['collector','daily driver','reseller','repair shop','new member'];
+ const nw=2+Math.floor(R()*4),nk=1+Math.floor(R()*4);
+ const wants=[...Array(nw)].map(()=>({p:fair*(.62+R()*.28),d:2+Math.floor(R()*60),dl:R()<.6?1:0,...person(R,tags,'buy list')})).sort((a,b)=>b.p-a.p);
+ const wmax=wants[0].p;const offers=[...Array(nk)].map(()=>{let p=fair*(.94+R()*.4);if(p<=wmax)p=wmax*(1.04+R()*.08);return {p,d:2+Math.floor(R()*60),dl:R()<.7?1:0,...person(R,tags,'store')}}).sort((a,b)=>a.p-b.p);
+ const days=['Dec 7','Nov 29','Nov 20','Nov 9','Oct 30'];const prints=[0,1,2].map(k=>({p:fair*(.88+R()*.22),w:days[k+Math.floor(R()*2)],d:2+Math.floor(R()*50)}));
+ const r=x=>x>=500?Math.round(x/10)*10:x>100?Math.round(x/5)*5:Math.max(1,Math.round(x));[...wants,...offers,...prints].forEach(o=>o.p=r(o.p));
+ const bw=wants[0].p;offers.forEach(o=>{if(o.p<=bw)o.p=bw+(bw>=500?10:bw>100?5:1)});
+ return {fair:r(fair),wants,offers,prints,sales:2+Math.floor(R()*(m.y>=2018?120:30))}}
+const PNLIKES=['Battery still lasts all day.','Feels great in the hand.','The camera holds up well.','Built like a tank.','Still my favourite design.','Screen looks fantastic.','Snappy even years later.','A classic I wanted for my collection.'];
+const PNDISLIKES=['Battery health drops fast on used ones.','Check for screen burn-in.','Updates ended a while ago.','Carrier-locked copies are everywhere.','Hinge wear on used ones.','Back glass cracks easily.'];
+function pnRatings(m){const R=rng('pnr'+m.id),fm=!!PNFAME[m.id]||/iphone|galaxy s|pixel/i.test(m.n),like=fm?82+Math.floor(R()*15):55+Math.floor(R()*36),n=(fm?120:8)+Math.floor(R()*(fm?600:150));
+ const tags=['owns it','owned one','daily driver','collector','repair tech'],TG=RATE_TAGS['cell-phones']||RATE_TAGS._,[P,Q]=revSplit(like,n);
+ return {like,n,likes:pickMore(PNLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(PNDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
+const pnSub=m=>[m.b,m.y?String(m.y):''].filter(Boolean).join(' ');
+const pnName=m=>m.n.toLowerCase().startsWith(m.b.toLowerCase()+' ')?m.n.slice(m.b.length+1):m.n;
+async function pnData(){if(pnData.c)return pnData.c;const D=await load('data/phones.json');
+ const R=D.r.map((r,i)=>({i,id:r[0],n:r[1],b:D.b[r[2]],y:r[3],f:r[4],sc:r[5]/10,os:r[6],osn:D.os[r[6]],st:r[7],col:r[8],h:r[9],w:r[10],t:r[11]/10,g:r[12],add:r[13]&1}));
+ const BM=new Map();R.forEach(m=>{let x=BM.get(m.b);if(!x)BM.set(m.b,x={n:m.b,c:0,y0:9999,y1:0,L:[]});x.c++;x.L.push(m);if(m.y){x.y0=Math.min(x.y0,m.y);x.y1=Math.max(x.y1,m.y)}});
+ return pnData.c={R,byId:new Map(R.map(m=>[m.id,m])),brands:[...BM.values()].sort((a,b)=>b.c-a.c),src:D.v}}
+/* ---- pictures ---- */
+/* Generic: one plain phone for every model, tinted by the maker, with the maker and model on its screen */
+function phnObjD(m,big){const c=pnColor(m),old=m.f==='bar'||m.f==='flip'||m.f==='slider'||m.f==='brick'||m.f==='qwerty';
+ const scr=old?`<rect x="16" y="14" width="36" height="34" rx="3" fill="#0B0C10"/><g fill="rgba(255,255,255,.24)">${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${18+k*11.5}" y="${56+r*9.4}" width="9" height="6.4" rx="2"/>`).join('')).join('')}</g>`:`<rect x="9" y="9" width="50" height="104" rx="6" fill="#0B0C10"/>`;
+ const tx=old?{x:34,y:28,w:32}:{x:34,y:52,w:44};
+ const svg=`<svg viewBox="0 0 68 122" aria-hidden="true"><rect x="5" y="3" width="58" height="116" rx="${old?10:11}" fill="color-mix(in srgb,${c} 40%,#2A2C31)" stroke="#0B0C10" stroke-width="1"/>${scr}
+  <text x="${tx.x}" y="${tx.y}" text-anchor="middle" font-family="Inter,sans-serif" font-size="4.4" font-weight="800" fill="#C9CBD1" letter-spacing=".4">${esc(m.b.toUpperCase().slice(0,12))}</text>
+  <text x="${tx.x}" y="${tx.y+7}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="5.6" font-weight="700" fill="#F6F3EA"${pnName(m).length*3.1>tx.w?` textLength="${tx.w}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(pnName(m).slice(0,22))}</text></svg>`;
+ return `<div class="pnob${big?' big':''}" style="--mc:${c}" role="img" aria-label="${esc(m.n)}, ${esc(pnSub(m))} phone">${svg}</div>`}
+/* Drawn: the phone's own shape (slab with the notch or hole of its era, keypad bar, clamshell, slider, keyboard, foldable,
+   brick), body in the colour the maker named first, the screen lit with a wallpaper in the maker's colours */
+function phnDraw(m){const id='pd'+(++arcObjD.n),body=pnBody(m),dark=body==='#1E2024'||body==='#2A2C31'||body==='#3B3F46',edge=gbMix(body,'#000000',.35),hi=gbMix(body,'#FFFFFF',.35),ink=dark?'#C9CBD1':'#2A2C31';
+ const [q0,q1,q2]=dpal(m.n+m.b),lay=D2.synth('pn'+m.id,[pnColor(m),gbMix(q0,'#0B0C10',.15),q1,q2],[5,7]);
+ const wall=(x,y,w,h,rx)=>`<clipPath id="${id}w"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath><g clip-path="url(#${id}w)">${D2.field(lay,x,y,w,h,id+'f')}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}v)"/></g>`;
+ const defs=`<defs><linearGradient id="${id}v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${hi}"/><stop offset=".18" stop-color="${body}"/><stop offset=".85" stop-color="${body}"/><stop offset="1" stop-color="${edge}"/></linearGradient></defs>`;
+ const clock=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="300" font-size="${s}" fill="#F6F3EA" opacity=".92">9:41</text>`;
+ const keys=(x,y,w,rows,cols,kh,col)=>[...Array(rows)].map((_,r)=>[...Array(cols)].map((__,k)=>`<rect x="${(x+k*(w/cols)+1).toFixed(1)}" y="${(y+r*(kh+2.2)).toFixed(1)}" width="${(w/cols-2).toFixed(1)}" height="${kh}" rx="1.6" fill="${col}"/>`).join('')).join('');
+ const keyc=dark?'#4A4E57':gbMix(body,'#000000',.18);let s='',W=68,H=122;
+ switch(m.f){
+  case 'fold':{W=122;H=104;s=`<rect x="3" y="4" width="116" height="96" rx="7" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/>`+wall(7,8,108,88,4)+`<line x1="61" y1="8" x2="61" y2="96" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>${clock(34,30,10)}`;break}
+  case 'flipfold':{s=`<rect x="7" y="2" width="54" height="118" rx="9" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/>`+wall(10,5,48,112,6)+`<line x1="10" y1="61" x2="58" y2="61" stroke="#000" stroke-opacity=".3" stroke-width="1.4"/>${clock(34,26,9)}<circle cx="34" cy="10" r="1.6" fill="#0B0C10"/>`;break}
+  case 'flip':{s=`<path d="M10 4 H58 Q62 4 62 8 V56 H6 V8 Q6 4 10 4Z" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/><rect x="13" y="10" width="42" height="38" rx="2" fill="#0B0C10"/>`+wall(15,12,38,34,1.5)+`<rect x="6" y="56" width="56" height="5" rx="2" fill="${edge}"/><path d="M6 61 H62 V112 Q62 118 56 118 H12 Q6 118 6 112Z" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/>`+keys(12,67,44,4,3,8.4,keyc)+`<rect x="22" y="108" width="24" height="5" rx="2.5" fill="${keyc}"/>`;break}
+  case 'qwerty':{s=`<rect x="5" y="3" width="58" height="116" rx="9" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/>`+wall(10,10,48,40,2)+`<rect x="24" y="56" width="20" height="9" rx="4.5" fill="${keyc}"/><circle cx="34" cy="60.5" r="2.6" fill="${gbMix(keyc,'#FFFFFF',.25)}"/>`+keys(9,70,50,4,10,6,keyc);break}
+  case 'slider':{s=`<rect x="7" y="32" width="54" height="86" rx="8" fill="${edge}"/>`+keys(12,86,44,3,3,7,keyc)+`<rect x="5" y="3" width="58" height="78" rx="9" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/>`+wall(10,9,48,52,2)+`<rect x="26" y="66" width="16" height="9" rx="4.5" fill="${keyc}"/>`;break}
+  case 'brick':{W=58;H=134;s=`<rect x="20" y="0" width="7" height="22" rx="3" fill="#1A1B20"/><rect x="5" y="18" width="48" height="114" rx="6" fill="${dark?'#C9C4B6':body}" stroke="#0B0C10" stroke-width=".8"/><rect x="10" y="26" width="38" height="12" rx="1" fill="#120700"/><text x="29" y="35" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="5" fill="#FF6A2A">555-0123</text>`+keys(11,46,36,5,3,9,'#2A2C31')+`<rect x="14" y="120" width="30" height="5" rx="1" fill="#2A2C31" opacity=".5"/>`;break}
+  case 'bar':{s=`<rect x="7" y="3" width="54" height="116" rx="12" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/><rect x="15" y="14" width="38" height="36" rx="3" fill="#0B0C10"/>`+(m.y>=2003?wall(17,16,34,32,1.5):`<rect x="17" y="16" width="34" height="32" rx="1.5" fill="#9DB08A"/><text x="34" y="35" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="4.2" fill="#2C3A26">${esc(m.b.toUpperCase().slice(0,8))}</text>`)+`<rect x="24" y="55" width="20" height="9" rx="4.5" fill="${keyc}"/>`+keys(13,70,42,4,3,8.6,keyc);break}
+  default:{const old=m.y&&m.y<2013,mid=m.y>=2013&&m.y<2017,b=old?12:mid?8:3,top=old?16:mid?12:4,r=old?9:m.y>=2017?11:9;
+   s=`<rect x="5" y="2" width="58" height="118" rx="${r+1}" fill="url(#${id}b)" stroke="${edge}" stroke-width=".8"/><rect x="${5+b/3+1}" y="${2+top}" width="${56-(b/3)*2}" height="${118-top*2}" rx="${m.y>=2017?r-2:2}" fill="#0B0C10"/>`+wall(5+b/3+2,3+top,54-(b/3)*2,116-top*2,m.y>=2017?r-3:1.5)+clock(34,2+top+20,11);
+   if(old)s+=`<circle cx="34" cy="${120-top/2}" r="${top/3.4}" fill="none" stroke="${ink}" stroke-opacity=".5" stroke-width=".9"/><rect x="28" y="${2+top/2-1}" width="12" height="2" rx="1" fill="${ink}" opacity=".45"/>`;
+   else if(m.b==='Apple'&&m.y>=2017&&m.y<=2022&&!/se\b|\(2022\)|xr\b|\b(8|7)\b/i.test(m.n))s+=`<path d="M24 6 h20 v3 q0 3 -3 3 h-14 q-3 0 -3 -3z" fill="#0B0C10"/>`;
+   else if(m.b==='Apple'&&m.y>=2022&&!/se\b|\(2022\)|\b14( plus)?$|\b16e$/i.test(m.n))s+=`<rect x="26" y="7" width="16" height="4.4" rx="2.2" fill="#0B0C10"/>`;
+   else if(m.y>=2019)s+=`<circle cx="34" cy="9" r="1.8" fill="#0B0C10"/>`;}
+ }
+ const meta=`${m.b.toUpperCase()}${m.y?' · '+m.y:''}`;
+ const svg=`<svg class="gbox" viewBox="0 0 ${W} ${H+10}" role="img" aria-label="${esc(m.n)} (drawn)">${defs}<rect width="${W}" height="${H+10}" fill="#141311"/>${s}<text x="${W/2}" y="${H+8}" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.6" font-weight="800" fill="#9A9AA2" letter-spacing=".5">${esc(meta)}</text></svg>`;
+ return svg}
+function phnObj(m,big){const f=artReady('phones'),A=IMGART.phones,a=A&&A[m.id];return artTag(imgShow(phnObjD(m,big),'phones',()=>phnDraw(m),a&&imgBase()?`${imgBase()}/phones/${m.id}.webp`:null,a?'wikimedia':null),f,()=>phnObj(m,big))}
+/* Commons photos need their credit: under the phone's name whenever the real photo is what people see */
+function pnCredit(m){const A=IMGART.phones,a=A&&A[m.id];if(!a||imgMode('phones')!=='real'||!imgBase()||imgOff('phones','wikimedia'))return '';
+ return ` <span class="phcr">Photo: ${a[0]?esc(a[0])+', ':''}${/^https:\/\//.test(a[2])?`<a href="${esc(a[2])}" target="_blank" rel="noopener">${esc(a[1])}</a>`:esc(a[1])}, via Wikimedia Commons${a[3]==='s'?' (photo of the series)':''}</span>`}
+const pnCard=m=>`<a class="fkcard pncardl" href="#phone-${m.id}" aria-label="${esc(m.n)}, ${esc(pnSub(m))}">${phnObj(m)}<small>${esc(pnSub(m))}, ${money(pnMarket(m,PNW,0).fair)}</small></a>`;
+function pnCtx(m){const eds=pnEds(m);return {finder:'phones',item:'phn'+m.id,href:'#phone-'+m.id,title:m.n,sub:pnSub(m),cat:'cell-phones',conds:PNCL,cond:PNW,eds,edName:'Storage',thumb:thumb(pnColor(m),'phn'),mk:(ci,e)=>pnMarket(m,ci,e||0)}}
+function pnRows(m){const k=pnMarket(m,PNW,0),R=rng('bandp'+m.id),w=k.wants[0],o=k.offers[0],gapAbs=o.p-w.p,base={t:m.n,plat:pnSub(m),href:`#phone-${m.id}-market`,gap:gapAbs/k.fair,gapAbs,tags:[m.b,PNFORM[m.f]],th:()=>phnObj(m)};
+ return {a:{...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:k.wants.length,stars:w.st,vs:0,dl:w.dl?1:0},b:{...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:k.offers.length,stars:o.st,vs:(o.p-k.fair)/k.fair,dl:o.dl?1:0}}}
+const PNTOP=['apple-iphone','motorola-dynatac-8000x','motorola-razr-v3','nokia-3310','apple-iphone-17-pro-max','samsung-galaxy-s25-ultra','google-pixel-10-pro','samsung-galaxy-z-fold7','samsung-galaxy-z-flip7','apple-iphone-16-pro','blackberry-bold-9000','nokia-8110','htc-google-nexus-one','ibm-simon-personal-communicator','nokia-n95','t-mobile-sidekick','motorola-startac-130','apple-iphone-15-pro-max','samsung-galaxy-s24-ultra','apple-iphone-4','apple-iphone-x','nothing-phone-3','google-pixel-9-pro','motorola-razr-ultra-2025','oneplus-13','nokia-n-gage','palm-treo-650','sony-xperia-1-vii'];
+async function phnBand(){const D=await pnData();const top=PNTOP.map(k=>D.byId.get(k)).filter(Boolean);const spread=D.R.filter((m,k)=>k%29===0&&m.y>=2012&&PNBC[m.b]).slice(0,60);
+ const A=[],B=[];[...new Set([...top,...spread])].forEach(m=>{const x=pnRows(m),e=emptySide('phone-'+m.id);if(e!=='a')A.push(x.a);if(e!=='b')B.push(x.b)});return {a:A,b:B}}
+async function phnRated(){const D=await pnData();const C=D.R.filter((m,k)=>PNFAME[m.id]||PNTOP.includes(m.id)||k%53===0).map(m=>ratedRow('pn'+m.id,'#phone-'+m.id+'-reviews',m.n,pnSub(m),pnRatings(m),[m.b,PNFORM[m.f]],()=>phnObj(m))).filter(x=>x.n>=30).sort((a,b)=>b.n-a.n).slice(0,300);return {a:C,b:C}}
+const PNSRCH=(m,DA)=>m._s||(m._s=DA(m.n+' '+m.b+' '+(m.y||'')+' '+PNFORM[m.f]+' '+m.osn+' '+m.col.join(' ')+' '+m.st.map(pnSto).join(' ')));
+const phnLinks=cur=>brPanel('Browse phones',cur,[['phones-all','All phones',BRC.pn?'Search '+fmt(BRC.pn):'Search them all','#9BB4E0'],['phones-brands','By brand',BRC.pnb?fmt(BRC.pnb)+' brands':'Every brand','#C9A64C'],['phones-years','By era','Bricks to foldables','#E07F5A'],['phones-types','By type','Flip, slider, keyboard, fold','#8FBF93']]);
+async function viewPhones(){
+ const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const grails=PNTOP.slice(0,12).map(k=>D.byId.get(k)).filter(Boolean);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-electronics">Electronics</a> / Phones</p></div>
+ <div class="w hero" style="padding-top:14px"><div>${phnLinks('').replace('class="brbar brsub"','class="brbar brtop"').replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Phones, every model.</h1><p class="lede">${fmt(D.R.length)} phones from ${fmt(D.brands.length)} brands<span class="ldx">, from the 1983 DynaTAC to this year's foldables. Each phone has its own market, with storage and condition (sealed to for parts) as the filters</span>.</p>
+ </div><div class="heroart pnhero">${phnObj(D.byId.get('apple-iphone')||D.R[0],true)}</div></div>
+ ${bandToggle()}<div id="band"></div>
+ <div class="w">${dealBar()}
+ <section class="sec"><div class="sechd"><h2>Icons</h2><p class="small">The phones people collect</p></div><div class="fkshelf pnshelf">${grails.map(pnCard).join('')}</div></section>
+ <p class="note">Phone names, years, sizes, storage and colours come from a public GSMArena listing (to September 2021); later phones and a few early classics were added by Cobra Kind. Prices, people and distances are sample data.</p></div>`;
+ mountBand({mk:'cell-phones',titles:['Wanted near you','For sale near you'],market:phnBand,rated:phnRated,deliver:1});bindDeal('phones');bindBand(()=>viewPhones());
+}
+async function viewPhAll(preset){
+ const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const f=st.pna=Object.assign({q:'',b:'all',era:'all',form:'all',os:'all',sort:'new',shown:100},st.pna||{});if(preset){Object.assign(f,{b:'all',era:'all',form:'all',os:'all',sort:'new'},preset,{shown:100})}
+ const BS=D.brands.filter(x=>x.c>=10).map(x=>x.n).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+ const title=f.b!=='all'?f.b+' phones':f.form!=='all'?PNFORM[f.form]+' phones':f.era!=='all'?f.era:'All phones';
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#phones">Phones</a> / ${esc(title)}</p>${phnLinks('phones-all')}${BHEAD('phones',esc(title),`Search ${fmt(D.R.length)} phones by name, brand, year, colour or storage. Pick one to open its market.`,BSRCH('pnaq','Name, brand or year, like razr or iphone 2007',f.q,'Search phones'))}
+ <div class="agbar nos ag3"><select id="pnab" aria-label="Brand"><option value="all">All brands</option>${BS.map(n=>`<option${f.b===n?' selected':''}>${esc(n)}</option>`).join('')}</select>
+ <select id="pnaera" aria-label="Era"><option value="all">All eras</option>${PNERAS.map(([e])=>`<option${f.era===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
+ <select id="pnaform" aria-label="Type"><option value="all">Any type</option>${Object.entries(PNFORM).map(([k,l])=>`<option value="${k}"${f.form===k?' selected':''}>${esc(l)}</option>`).join('')}</select>
+ <select id="pnaos" aria-label="System"><option value="all">Any system</option>${['Feature phone','iOS','Android','Windows Phone','Windows Mobile','Symbian','BlackBerry','Palm'].map((o,i)=>`<option value="${i}"${f.os===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select>
+ <select id="pnasort" aria-label="Sort"><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <div id="pnares"></div></div>`;
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
+  let L=D.R.filter(m=>(f.b==='all'||m.b===f.b)&&(f.era==='all'||pnEra(m)===f.era)&&(f.form==='all'||m.f===f.form)&&(f.os==='all'||String(m.os)===f.os)&&(!W.length||W.every(w=>PNSRCH(m,DA).includes(w))));
+  const by={new:(a,b)=>(b.y||0)-(a.y||0)||a.n.localeCompare(b.n),old:(a,b)=>(a.y||9999)-(b.y||9999)||a.n.localeCompare(b.n),az:(a,b)=>a.n.localeCompare(b.n),val:(a,b)=>pnFair(b)-pnFair(a)};L=[...L].sort(by[f.sort]||by.new);
+  const CC=[{k:'t',l:'Phone',v:m=>m.n},{k:'s',l:'Year, type',v:m=>(m.y||0)+' '+PNFORM[m.f]},{k:'v',l:'Market',v:m=>pnMarket(m,PNW,0).fair,d:'d'}];L=colSort(L,f,CC);
+  $('#pnares').innerHTML=`<p class="small agn">${fmt(L.length)} phone${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist arl">${colHead(CC,f)}${L.slice(0,f.shown).map(m=>`<a href="#phone-${m.id}" style="--mc:${pnColor(m)}"><b>${esc(m.n)}</b><span class="agc">${m.y||''}${m.y?', ':''}${esc(PNFORM[m.f].toLowerCase())}${m.sc?`, ${m.sc}"`:''}</span><span class="agy">${money(pnMarket(m,PNW,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="pnamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">Nothing matches. Try fewer words or clear a filter.</p>'}`;
+  bindCols($('#pnares'),f,CC,draw);const mo=$('#pnamore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
+ const q=$('#pnaq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
+ [['pnab','b'],['pnaera','era'],['pnaform','form'],['pnaos','os'],['pnasort','sort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{f[k]=e.target.value;f.shown=100;draw()}});
+ draw();
+}
+async function viewPhBrands(){
+ const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const L=D.brands;
+ const srt=st.pbSort||'az';const card=x=>`<a class="mkcard" href="#phones-brand-${slug(x.n)}" style="--gt:color-mix(in srgb,${PNBC[x.n]||'#7C9CC0'} 16%,#121110);--mc:${PNBC[x.n]||'#7C9CC0'}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} phone${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}</span></a>`;
+ const draw=v=>azGrid(srt==='big'?L.slice(0,v?200:120):L,card,v,srt);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#phones">Phones</a> / By brand</p>${phnLinks('phones-brands')}${BHEAD('phones','Brands',`${fmt(L.length)} brands, from Nokia and Motorola to Apple, Samsung and Google.`,'')}${BSRCH('pbq','Find a brand','','Find a brand')}
+ ${azSeg(srt)}<div id="pbgrid">${draw('')}</div></div>`;bindAz();
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.pbSort=b.dataset.azs;viewPhBrands()});
+ const i=$('#pbq');i.oninput=()=>{$('#pbgrid').innerHTML=draw(i.value.trim().toLowerCase());bindAz()};
+}
+async function viewPhBrand(s){
+ const D=await pnData();const br=D.brands.find(x=>slug(x.n)===s);if(!br)return notFound();
+ const L=[...br.L].sort((a,b)=>(b.y||0)-(a.y||0)||a.n.localeCompare(b.n));const top=[...br.L].sort((a,b)=>(PNFAME[b.id]||0)-(PNFAME[a.id]||0)||pnFair(b)-pnFair(a)).slice(0,8);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#phones">Phones</a> / <a href="#phones-brands">Brands</a> / ${esc(br.n)}</p>${phnLinks('phones-brands')}${BHEAD('phones-brands',esc(br.n),`${fmt(br.c)} phone${br.c>1?'s':''}${br.y1?`, ${br.y0} to ${br.y1}`:''}. Newest first.`,'')}
+ <section class="sec"><div class="sechd"><h2>Most wanted</h2></div><div class="fkshelf pnshelf">${top.map(pnCard).join('')}</div></section>
+ <div class="aglist arl">${L.map(m=>`<a href="#phone-${m.id}" style="--mc:${pnColor(m)}"><b>${esc(m.n)}</b><span class="agc">${m.y||''}${m.y?', ':''}${esc(PNFORM[m.f].toLowerCase())}</span><span class="agy">${money(pnMarket(m,PNW,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></div>`;
+}
+async function viewPhGroups(kind){
+ const D=await pnData();const isT=kind==='types';const G=isT?Object.keys(PNFORM).map(k=>[k,PNFORM[k],PNFORMD[k]]):PNERAS.map(e=>[e[0],e[0],e[1]]);
+ const by={};D.R.forEach(m=>{const k=isT?m.f:pnEra(m);if(k)(by[k]=by[k]||[]).push(m)});
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#phones">Phones</a> / ${isT?'By type':'By era'}</p>${phnLinks(isT?'phones-types':'phones-years')}${BHEAD('phones',isT?'Types':'Eras',isT?'Phones grouped by shape: slabs, keypad bars, flips, sliders, keyboards and foldables.':'How phones changed, from the first bricks to foldables.','')}
+ <div class="eragrid">${G.filter(g=>by[g[0]]).map(([k,n,d],ix)=>{const L=by[k];const top=[...L].sort((a,b)=>(PNFAME[b.id]||0)-(PNFAME[a.id]||0)||(PNTOP.includes(b.id)?1:0)-(PNTOP.includes(a.id)?1:0)||pnFair(b)-pnFair(a)).slice(0,5);const ys=L.map(m=>m.y).filter(Boolean);const c=ARCC[ix%ARCC.length];
+  return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} phones</span></div><p class="erad">${esc(d)}${ys.length?`, ${Math.min(...ys)} to ${Math.max(...ys)}`:''}</p>
+  <div class="eratop">${top.map(m=>`<a href="#phone-${m.id}"><b>${esc(m.n)}</b><small>${esc(pnSub(m))}</small></a>`).join('')}</div>
+  <a class="pbtn" href="#phones-all" data-gopn="${esc(k)}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
+ app.querySelectorAll('[data-gopn]').forEach(a=>a.onclick=()=>{st.pna={...(st.pna||{}),q:'',b:'all',era:isT?'all':a.dataset.gopn,form:isT?a.dataset.gopn:'all',shown:100}});
+}
+async function viewPhone(id){
+ const D=await pnData();const m=D.byId.get(id);if(!m)return notFound();const CL=PNCL;if(st.cond>=CL.length)st.cond=PNW;const eds=pnEds(m)||[];if(st.ed>=Math.max(1,eds.length))st.ed=0;
+ const M=pnMarket(m,st.cond,st.ed),uph=userPhoto('phn'+id);
+ const facts=[['Brand',m.b],['Released',m.y?String(m.y):''],['Type',PNFORM[m.f]],['System',m.osn==='Other'?'':m.osn],['Screen',m.sc?m.sc+' in':''],['Storage',m.st.length?m.st.map(pnSto).join(', '):''],['Colours',m.col.join(', ')],['Size',m.h?`${m.h} x ${m.w} x ${m.t} mm`:''],['Weight',m.g?m.g+' g':''],['Era',pnEra(m)]].filter(x=>x[1]);
+ itemPage({cat:'cell-phones',sub:pnSub(m),id:'phn'+id,crumb:`<a href="#phones">Phones</a> / <a href="#phones-brand-${slug(m.b)}">${esc(m.b)}</a>`,art:uph?photoFig(uph,m.n,'Member photo'):phnObj(m,true),th:()=>phnObj(m),title:m.n,
+  lede:`${esc(m.b)}${m.y?', '+m.y:''}. ${esc(PNFORM[m.f])}${m.sc?`, ${m.sc}-inch screen`:''}${m.os&&m.osn!=='Other'?', '+esc(m.osn):''}.${pnCredit(m)}`,
+  facts,rels:`<div class="rels">${m.add?'<span><b>Source</b> Added by Cobra Kind</span>':''}${uph?'':photoChip({id:'phn'+id,title:m.n,sub:pnSub(m),kind:'phones',href:'#phone-'+id})}</div>`,
+  CL,condLabel:(eds.length>1?eds[st.ed]+', ':'')+CL[st.cond],eds,edName:'Storage',M,Rr:pnRatings(m),tc:pnColor(m),thumbKind:'phn',kindLabel:'Phones',aboutLabel:'phone',
+  note:'Name, year, size, storage and colours come from a public GSMArena listing (to September 2021) or were added by Cobra Kind. Prices, people, distances and comments are sample data.',rerender:()=>viewPhone(id)});bindPhotoChip();
+}
+async function openPhnFinder(side,then,opts){
+ const box=$('#intm');const D=await pnData();const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the phone ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <p class="small">Search ${fmt(D.R.length)} phones by name, brand or year, like "razr v3" or "iphone 15 pro".</p>${BSRCH('fdq','Name, brand or year','','Search phones')}<div class="fdres" id="fdres" role="list"></div>
+ <div class="fdadd"><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Or post it in the phones category without picking a model</button></div></div>`;
+ const res=box.querySelector('#fdres'),q=box.querySelector('#fdq');
+ const show=()=>{const v=DA(q.value.trim());const W=v.split(/\s+/).filter(Boolean);
+  let L=W.length?D.R.filter(m=>W.every(w=>PNSRCH(m,DA).includes(w))):PNTOP.map(k=>D.byId.get(k)).filter(Boolean).slice(0,10);
+  if(W.length){const sc=m=>W.reduce((t,w)=>t+(DA(pnName(m))===w?6:DA(m.n).split(/[^a-z0-9+]+/).includes(w)?2:0),0)+(PNTOP.includes(m.id)?3:0)+(m.y||2000)/2000;L.forEach(m=>m._sc=sc(m));L=[...L].sort((a,b)=>b._sc-a._sc)}
+  L=L.slice(0,30);
+  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-pnk="${esc(m.id)}"><b>${esc(m.n)}</b><span>${esc(pnSub(m))}, ${esc(PNFORM[m.f].toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  res.querySelectorAll('[data-pnk]').forEach(b=>b.onclick=()=>then(pnCtx(D.byId.get(b.dataset.pnk))))};
+ q.oninput=show;show();box.hidden=false;q.focus();
+ box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
+ box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'cell-phones'});else openPost({side:side==='want'?'bid':'sell',cat:'cell-phones'})};
+}
+/* Admin → Market images → Phones: every phone with its drawn picture and its real photo (credit and match kind) */
+async function viewAdminPhones(){
+ const SA=st.adm||(st.adm={}),A=SA.pn||(SA.pn={q:'',b:'all',f:'all',n:60});
+ const [D,ART]=await Promise.all([pnData(),load('data/art/phones.json').catch(()=>({}))]);IMGART.phones=IMGART.phones||ART;
+ const stat=m=>{const a=ART[m.id];return a?(a[3]==='s'?'s':'real'):'n'};
+ const cnt={all:D.R.length,real:0,s:0,n:0};D.R.forEach(m=>{const s=stat(m);if(s==='n')cnt.n++;else{cnt.real++;if(s==='s')cnt.s++}});const pct=x=>Math.round(x*100/(cnt.all||1));
+ const BS=D.brands.filter(x=>x.c>=20).map(x=>x.n).sort();
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#me">Profile</a> / <a href="#admin" data-goadm="catalog">Admin console</a> / <a href="#admin-images">Market images</a> / Phones</p>${admNav('images')}
+ <h1>Images: Phones</h1><p class="lede">Every phone with its two pictures: the drawing, made by the app from the phone's shape, colour and era, and the real photo: the lead photo of the phone's Wikipedia article, only when it is on Wikimedia Commons under a free licence. "Check match" means the photo is of the series, not this exact model.</p>
+ <div class="admstats"><div><b>${fmt(cnt.all)}</b><span>phones</span></div><div><b>${fmt(cnt.real)}</b><span>with a real photo (${pct(cnt.real)}%)</span></div><div><b>${fmt(cnt.s)}</b><span>series photo, check match</span></div><div><b>${fmt(cnt.n)}</b><span>missing a real photo (${pct(cnt.n)}%)</span></div></div>
+ <div class="admbar">${BSRCH('admq','Find a phone',A.q,'Find a phone')}<select id="admpk" aria-label="Brand"><option value="all">All brands</option>${BS.map(b=>`<option${A.b===b?' selected':''}>${esc(b)}</option>`).join('')}</select>
+  <div class="admf" role="group" aria-label="Show">${[['all','All'],['real','Has real photo'],['s','Check match'],['n','Missing real photo']].map(([k,l])=>`<button type="button" data-af="${k}" aria-pressed="${A.f===k}" class="${A.f===k?'on':''}">${l}</button>`).join('')}</div>
+  <button type="button" class="pbtn sm" id="admcsv">Download this list (CSV)</button></div>
+ <p class="small" id="admcount"></p><div class="admlist arcl" id="admlist"></div><div class="admmore" id="admmore"></div>
+ <p class="small admnote">${window.CK_IMG&&CK_IMG.base?`Real photos load from ${esc(CK_IMG.base)}.`:'Real photos are not hosted yet. data/art/phones-manifest.csv lists each photo, its licence and author; tools/art/phone_commons.py downloads them.'}</p></div>`;
+ const pick=()=>{const q=A.q.trim().toLowerCase();return D.R.filter(m=>(A.b==='all'||m.b===A.b)&&(!q||m.n.toLowerCase().includes(q))&&(A.f==='all'||(A.f==='real'?stat(m)!=='n':stat(m)===A.f)))};
+ const real=(m,a)=>{if(!a)return `<div class="admnone"><span>No real photo yet</span></div>`;const b=window.CK_IMG&&CK_IMG.base;return b?`<img src="${esc(b)}/phones/${esc(m.id)}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admnone',innerHTML:'<span>Not found at the hosted address</span>'}))">`:`<div class="admnone stored"><span>Matched, not hosted yet</span></div>`};
+ const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} phone${L.length===1?'':'s'}`;
+  $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(m=>{const a=ART[m.id];return `<div class="admrow"><div class="admpics"><figure><div class="admdrw">${phnDraw(m)}</div><figcaption>Drawn</figcaption></figure><figure>${real(m,a)}<figcaption>Real</figcaption></figure></div>
+   <div class="admtx"><a href="#phone-${esc(m.id)}"><b>${esc(m.n)}</b></a><span>${esc(pnSub(m))} · ${esc(PNFORM[m.f])}</span><i class="admtag ${a?(a[3]==='s'?'chk':'ok'):'none'}">${a?(a[3]==='s'?'Check match':'Photo'):'No real photo'}</i>${a?`<small>${esc(a[1])}${a[0]?', '+esc(a[0]):''}</small>`:''}</div></div>`}).join(''):'<p class="empty">No phones match.</p>';
+  $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
+ const re=()=>{A.n=60;draw()};let t;$('#admq').oninput=e=>{A.q=e.target.value;clearTimeout(t);t=setTimeout(re,200)};$('#admpk').onchange=e=>{A.b=e.target.value;re()};
+ document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
+ $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';admCsv('phone-images.csv',[['id','Phone','Brand','Year','Type','Real photo','Licence','Author','File page','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.id];return [m.id,qq(m.n),qq(m.b),m.y||'',qq(PNFORM[m.f]),a?(a[3]==='s'?'Series photo':'Photo'):'Missing',qq(a?a[1]:''),qq(a?a[0]:''),qq(a?a[2]:''),a?'phones/'+m.id+'.webp':'','#phone-'+m.id].join(',')})))};
+ draw()}
+async function elecBand(){const o=rowsFrom(ROWS.electronics,'electronics'),p=await phnBand();const tg=L=>L.map(x=>({...x,tags:[...x.tags,'cell-phones']}));
+ return {a:[...o.a,...tg(p.a.slice(0,16))],b:[...o.b,...tg(p.b.slice(0,16))]}}
 /* ---------- Pokémon cards (Dec 7): every English card from every set, one market per printing ----------
    Data: data/pokemon.json, built by tools/tcg/build_pokemon.py from the Pokémon TCG Data project (MIT).
    Routes: #pokemon (home), #pokemon-all, #pokemon-chase, #pokemon-sets, #pokemon-era-<series>, #pkmn-set-<set>, #pkmn-<card id>.
@@ -9010,7 +9240,7 @@ async function itemsBand(){
  const g=await gameBand(),gm=await gameBand('modern'),p=await pinBand(),ab=await arcBand(),fb=await fkBand(),pb=await pkmnBand(),mb=await mtgBand(),o=rowsFrom(ROWS.items,'it');
  const pick=(L,f,n)=>L.filter(f).slice(0,n);const tg=(L,t)=>L.map(x=>({...x,tags:[...x.tags,t]}));
  const gf=x=>CLASSICS.has(x.t),mf=x=>MCLASSICS.has(x.t),pf=x=>x.href.startsWith('#pm-')&&/^(Williams|Bally|Stern)/.test(x.plat)&&x.price>5000,ff=x=>x.price>60,kf=x=>x.price>40;
- return {a:[...o.a,...tg(pick(g.a,gf,10),'video-games'),...tg(pick(gm.a,mf,8),'modern-video-games'),...tg(pick(p.a,pf,8),'pinball-machines'),...tg(pick(ab.a,pf,8),'arcade-machines'),...tg(pick(fb.a,ff,8),'funko-pop'),...tg(pick(pb.a,kf,8),'pokemon-tcg'),...tg(pick(mb.a,kf,8),'magic-the-gathering')],b:[...o.b,...tg(pick(fb.b,ff,8),'funko-pop'),...tg(pick(pb.b,kf,8),'pokemon-tcg'),...tg(pick(mb.b,kf,8),'magic-the-gathering'),...tg(pick(g.b,gf,10),'video-games'),...tg(pick(gm.b,mf,8),'modern-video-games'),...tg(pick(p.b,pf,8),'pinball-machines'),...tg(pick(ab.b,pf,8),'arcade-machines')]};
+ return {a:[...o.a,...tg(pick(g.a,gf,10),'video-games'),...tg(pick(gm.a,mf,8),'modern-video-games'),...tg(pick(p.a,pf,8),'pinball-machines'),...tg(pick(ab.a,x=>x.price>1200,8),'arcade-machines'),...tg(pick(fb.a,ff,8),'funko-pop'),...tg(pick(pb.a,kf,8),'pokemon-tcg'),...tg(pick(mb.a,kf,8),'magic-the-gathering')],b:[...o.b,...tg(pick(fb.b,ff,8),'funko-pop'),...tg(pick(pb.b,kf,8),'pokemon-tcg'),...tg(pick(mb.b,kf,8),'magic-the-gathering'),...tg(pick(g.b,gf,10),'video-games'),...tg(pick(gm.b,mf,8),'modern-video-games'),...tg(pick(p.b,pf,8),'pinball-machines'),...tg(pick(ab.b,x=>x.price>1200,8),'arcade-machines')]};
 }
 async function tabDoms(tab){const D=await load('data/markets.json');const T=TABS.find(t=>t[0]===tab);boardsInit();return withBoards(tab==='community'?[COMMD]:tab==='jobs'?[JOBSD]:D.filter(d=>T[2].includes(d.s)))}
 async function tabCount(t){return (await tabDoms(t[0])).reduce((s,d)=>s+d.g.reduce((x,g)=>x+g.c.length,0),0)}
@@ -9021,7 +9251,7 @@ function saveTabs(){try{localStorage.setItem('ck-tabs',JSON.stringify([...st.tab
 const FILTER_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20 M4 17 H20"/><circle cx="9" cy="7" r="2.4" fill="#141312"/><circle cx="15" cy="17" r="2.4" fill="#141312"/></svg>';
 const CHEV='<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';
 /* Live markets tab: every market that is open now; pinball, both video games, cars and Funko Pop first */
-const LIVE_TOP=['pinball-machines','arcade-machines','video-games','modern-video-games','cars-and-trucks','funko-pop','pokemon-tcg','magic-the-gathering'];
+const LIVE_TOP=['pinball-machines','arcade-machines','cell-phones','video-games','modern-video-games','cars-and-trucks','funko-pop','pokemon-tcg','magic-the-gathering'];
 async function liveCats(){const all=(await Promise.all(TABS.map(t=>tabDoms(t[0])))).flat().flatMap(d=>d.g.flatMap(g=>g.c)).filter(c=>LIVE[c.s]);
  const seen=new Set(),top=[];LIVE_TOP.forEach(k=>{const c=all.find(x=>x.s===k);if(c&&!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);top.push(c)}});
  const rest=[];all.forEach(c=>{if(!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);rest.push(c)}});rest.sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'}));return {top,rest}}
@@ -9068,6 +9298,7 @@ function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec
 async function tabRated(t){
  const fromRows=(list,seed)=>list.map((o,k)=>{const R=rng('ar'+seed+k);const like=Math.round(52+R()*45);return ratedRow(seed+k,'#cat-'+o[3],o[1],o[2],{like,n:20+Math.floor(R()*880)},[o[3]])});
  if(t==='jobs')return jobRated();
+ if(t==='electronics'){const L=fromRows(ROWS[t],t),P=await phnRated(),tg=X=>X.map(x=>({...x,tags:[...x.tags,'cell-phones']}));return {a:[...L,...tg(P.a.slice(0,24))],b:[...L,...tg(P.b.slice(0,24))]}}
  if(t!=='items'){const L=fromRows(ROWS[t],t);return {a:L,b:L}}
  const [g,gm,p,fr,pr,mr,ar]=await Promise.all([gameRated(),gameRated('modern'),pinRated(),fkRated(),pkmnRated(),mtgRated(),arcRated()]);
  const pick=(L,n,tag)=>[...L].sort((a,b)=>b.n-a.n).slice(0,n).map(x=>({...x,tags:[...x.tags,tag]}));
@@ -9151,7 +9382,7 @@ async function viewAggregator(){
  const kinds=tabs.every(t=>t==='jobs')?['jwants','joffers']:tabs.every(t=>t==='community')?['cwants','coffers']:null;
  const titles=tabs.length===1?TAB_TITLES[tabs[0]]:['Wanted near you','Offered near you'];
  const keep=BAND&&BAND.key===key?BAND:null;
- const market=async()=>{const parts=await Promise.all(tabs.map(async t=>{const r=t==='items'?await itemsBand():t==='jobs'?jobRows():rowsFrom(ROWS[t],t);const tg=L=>L.map(x=>({...x,tags:[...x.tags,'m:'+t]}));return {a:tg(r.a),b:tg(r.b)}}));const my=st.posts.filter(x=>x.cat&&tabs.includes(I.catTab[x.cat])).map(x=>[x.side,postRow(x,I)]);return {a:[...my.filter(x=>x[0]==='bid').map(x=>x[1]),...parts.flatMap(p=>p.a)],b:[...my.filter(x=>x[0]==='sell').map(x=>x[1]),...parts.flatMap(p=>p.b)]}};
+ const market=async()=>{const parts=await Promise.all(tabs.map(async t=>{const r=t==='items'?await itemsBand():t==='electronics'?await elecBand():t==='jobs'?jobRows():rowsFrom(ROWS[t],t);const tg=L=>L.map(x=>({...x,tags:[...x.tags,'m:'+t]}));return {a:tg(r.a),b:tg(r.b)}}));const my=st.posts.filter(x=>x.cat&&tabs.includes(I.catTab[x.cat])).map(x=>[x.side,postRow(x,I)]);return {a:[...my.filter(x=>x[0]==='bid').map(x=>x[1]),...parts.flatMap(p=>p.a)],b:[...my.filter(x=>x[0]==='sell').map(x=>x[1]),...parts.flatMap(p=>p.b)]}};
  const rated=async()=>{const parts=await Promise.all(tabs.map(async t=>{const r=await tabRated(t);const tg=L=>L.map(x=>({...x,tags:[...x.tags,'m:'+t]}));return tg(r.a)}));const L=parts.flat();return {a:L,b:L}};
  mountBand({tab:key,key,titles,market:keep?keep.market:market,mcache:keep?keep.mcache:null,rated:keep?keep.rated:rated,rcache:keep?keep.rcache:null,kinds,sel,catNames:I.names});
 }
@@ -9214,7 +9445,7 @@ const SRSORT=[['match','Best match'],['az','A to Z'],['za','Z to A'],['new','New
 const X0=t=>{const k=String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^[^a-z0-9]+/,'');return (/^[0-9]/.test(k)?'~':'')+k};
 async function srIndex(){
  if(st.srIdx)return st.srIdx;
- const [S,F,PB,CA,FK,FXM,PKD,MTN,ARD]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null),mtgNames().catch(()=>null),arcData().catch(()=>null)]);
+ const [S,F,PB,CA,FK,FXM,PKD,MTN,ARD,PND]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null),mtgNames().catch(()=>null),arcData().catch(()=>null),pnData().catch(()=>null)]);
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const dec=y=>y?Math.floor(y/10)*10+'s':'';const out=[];
  S.forEach((r,j)=>{const p=PK[r[1]];if(!p)return;const fr=F.r[j]||[-1,-1];const g=fr[0]>=0?F.g[fr[0]]:'',pub=fr[1]>=0?F.p[fr[1]]:'';
   out.push({t:r[0],k:'g',mks:[GMK[gmOf(p)].cat],href:`#g-${r[1]}-${r[2]}`,sub:p.short,y:r[3]||0,pop:r[4]||0,mc:MAKERC[p.maker]||'#999',f:{genre:g,maker:pub,platform:p.short,decade:dec(r[3])},s:DA(r[0]+' '+p.short+' '+pub)})});
@@ -9224,6 +9455,7 @@ async function srIndex(){
  FXM.forEach(m=>out.push({t:m.t,k:'x',mks:[FXT[m.k].s],href:`#fxi-${m.i}`,sub:FXT[m.k].n+(m.l!=='Other'?', '+m.l:''),y:m.y||0,pop:m.x?10:0,mc:fxC(m),f:{series:FXT[m.k].n,decade:dec(m.y)},s:DA(m.t+' '+m.l+' '+FXT[m.k].n+' funko '+(m.x||''))}));
  if(PKD)PKD.C.forEach(c=>out.push({t:c.t,k:'k',mks:['pokemon-tcg'],href:'#pkmn-'+c.id,sub:'Pokémon, '+pkmnSub(c),y:c.s.y,pop:PKCHASE(c.r)?15:0,mc:tcCol(c),f:{tset:c.s.n,rarity:c.r||'No rarity',ptype:c.sup==='Pokémon'?(c.ty.split(', ')[0]||'Colorless'):c.sup,decade:dec(c.s.y)},s:PKSRCH(c,DA)}));
  if(MTN)MTN.N.forEach(e=>{const ck=!e.col?'C':e.col.length>1?'M':e.col;out.push({t:e.t,k:'j',mks:['magic-the-gathering'],href:'#mtgn-'+e.slug,sub:`Magic, ${e.tyn}, ${e.p.length} printing${e.p.length===1?'':'s'}`,y:e.y,pop:e.v>=20?12:0,mc:MTGCOL[ck],f:{mcolor:MTGCN[ck],mtype:e.tyn,decade:dec(e.y)},s:e._s||(e._s=DA(e.t))})});
+ if(PND)PND.R.forEach(m=>out.push({t:m.n,k:'h',mks:['cell-phones'],href:'#phone-'+m.id,sub:'Phone, '+pnSub(m),y:m.y||0,pop:(PNFAME[m.id]||PNTOP.includes(m.id))?18:m.y>=2015?4:0,mc:pnColor(m),f:{maker:m.b,decade:dec(m.y)},s:PNSRCH(m,DA)}));
  if(ARD)ARD.R.forEach(m=>out.push({t:m.t,k:'a',mks:['arcade-machines'],href:'#arc-'+m.k,sub:'Arcade, '+arcSub(m),y:m.y||0,pop:(m.b||0)/10+(AFAME[m.k]?20:0),mc:arcColor(m),f:{genre:m.g,maker:m.mf,decade:dec(m.y)},s:ARSRCH(m,DA)}));
  out.forEach(it=>{it.a=X0(it.t);it.nl=/^[^\p{L}\p{N}]*[\p{Script=Latin}\p{N}]/u.test(it.t)?0:1});return st.srIdx={items:out,DA};
 }
@@ -9234,14 +9466,14 @@ async function viewSearch(){
  app.innerHTML=`<div class="w srpage"><div class="srbox"><form id="srf" role="search"><label class="favsrch srbig"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search</span><input type="search" id="srq" value="${esc(raw0)}" placeholder="Search everything" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label></form>
  <div id="srbars"></div></div><p class="srsum" id="srsum"></p><div id="srout"></div></div>`;
  const out=$('#srout'),sum=$('#srsum'),bars=$('#srbars'),inp=$('#srq');
- const liveOf=k=>k==='g'?'video-games':k==='p'?'pinball-machines':k==='a'?'arcade-machines':k==='f'?'funko-pop':'cars-and-trucks';
+ const liveOf=k=>k==='g'?'video-games':k==='p'?'pinball-machines':k==='a'?'arcade-machines':k==='h'?'cell-phones':k==='f'?'funko-pop':'cars-and-trucks';
  const mkOn=it=>!st.srMk.size||it.mks.some(m=>st.srMk.has(m));
  const words=()=>X.DA(st.q).split(/\s+/).filter(Boolean);
  const qOn=(it,W)=>W.every(w=>it.s.includes(w)||(/^(18|19|20)\d\d$/.test(w)&&(it.cy?it.cy.some(r=>+w>=r[0]&&+w<=r[1]):String(it.y)===w)));
  const fOn=(it,skip)=>Object.entries(st.srF).every(([k,S])=>{if(k===skip||!S||!S.size)return true;const v=it.f[k];return Array.isArray(v)?v.some(x=>S.has(x)):S.has(v)});
  const base=skip=>{const W=words();return X.items.filter(it=>mkOn(it)&&qOn(it,W)&&fOn(it,skip))};
- const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),ar=has('arcade-machines'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s)),pk=!!L&&L.includes('pokemon-tcg'),mt=!!L&&L.includes('magic-the-gathering');
-  return SRF.filter(([k])=>k==='mcolor'||k==='mtype'?mt:k==='tset'||k==='rarity'||k==='ptype'?pk:k==='genre'?(g||ar):k==='platform'?g:k==='era'?p:k==='body'?c:k==='series'?fk:k==='maker'?(g||p||c||ar):(g||p||c||fk||pk||mt))};
+ const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),ar=has('arcade-machines'),ph=has('cell-phones'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s)),pk=!!L&&L.includes('pokemon-tcg'),mt=!!L&&L.includes('magic-the-gathering');
+  return SRF.filter(([k])=>k==='mcolor'||k==='mtype'?mt:k==='tset'||k==='rarity'||k==='ptype'?pk:k==='genre'?(g||ar):k==='platform'?g:k==='era'?p:k==='body'?c:k==='series'?fk:k==='maker'?(g||p||c||ar||ph):(g||p||c||fk||pk||mt))};
  const mkLabel=()=>{const L=[...st.srMk];return !L.length?'All markets':L.length===1?(I.names[L[0]]||L[0]):`${I.names[L[0]]||L[0]} +${L.length-1}`};
  const drawBars=()=>{const FS=facetsShown();const act=Object.entries(st.srF).filter(([k,S])=>S&&S.size&&FS.some(f=>f[0]===k));
   bars.innerHTML=`<div class="srbar"><button type="button" class="srbtn${st.srMk.size?' on':''}" data-srmk="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>${esc(mkLabel())}<i aria-hidden="true">▾</i></button>
@@ -9369,6 +9601,7 @@ const GEN_CONDS=['New','Like new','Good','Fair','For parts or repair'];
 const CARTAGS={like:['Fun to drive','Comfortable ride','Reliable','Good on gas','Looks great','Holds its value'],dis:['Rough ride','Costly repairs','Poor gas mileage','Rust','Cramped inside','Overpriced'],pl:['Still pulls hard after 100k miles','The transmission went at 80k']};
 const RATE_TAGS={
  'magic-the-gathering':{like:['Great art','Format staple','Holds its value','Iconic card','Fun to play'],dis:['Reprinted too often','Banned or restricted','Prone to curling','Overpriced','Lots of fakes'],pl:['Every Commander deck wants one','The foil curls if you look at it']},
+ 'cell-phones':{like:['Great battery life','Great camera','Built to last','Beautiful design','Fast and smooth','Holds its value'],dis:['Weak battery','Slow updates','Fragile screen','Hinge or button wear','Gets hot','Overpriced'],pl:['Still my favourite phone design','The battery needed replacing']},
  'arcade-machines':{like:['Fun to play','Classic cabinet','Great art','Great with friends','Easy to keep running','Holds its value'],dis:['Gets repetitive','Monitor trouble','Hard to find parts','Converted cabinets everywhere','Too heavy to move','Overpriced'],pl:['Still the best two-player game I own','The monitor needed a rebuild']},
  'pokemon-tcg':{like:['Beautiful art','Iconic card','Holds its value','Great in a deck','Hard to pull'],dis:['Centering is often off','Easy to find','Prone to whitening','Overpriced','Lots of fakes'],pl:['The holo looks amazing in person','Every copy I pulled was off-center']},
  'video-games':{like:['Fun gameplay','Great music','Great graphics','Lots of replay value','Just the right challenge','Worth the price'],dis:['Clunky controls','Too hard','Too short','Slowdown or glitches','Dated graphics','Overpriced'],pl:['The music still gets stuck in my head','The last level is unfair']},
@@ -9671,7 +9904,7 @@ async function viewPost(key){
  try{localStorage.setItem('ck-lastpost',JSON.stringify(x))}catch(e){}
  const I=await aggIndex();const R=rng('post'+key);
  const cat=x.tags.find(t=>I.catTab[t])||(/^#pm-/.test(x.href)?'pinball-machines':/^#g-/.test(x.href)?gmCat((x.href.match(/^#g-([a-z0-9_]+)-/)||[])[1]):'');const tab=cat?I.catTab[cat]:'items';const T=TABS.find(t=>t[0]===tab);
- const want=x.side==='want',itemLink=/^#(g-|pm-|arc-|car-|fk-|pkmn-|mtgc-)/.test(x.href)?x.href:'';
+ const want=x.side==='want',itemLink=/^#(g-|pm-|arc-|phone-|car-|fk-|pkmn-|mtgc-)/.test(x.href)?x.href:'';
  const generalTab=['jobs','services','community'].includes(tab);
  const me=x.mine;const myPost=me?st.posts.find(p=>p.title===x.t&&p.price===x.price&&((p.side==='bid')===want)):null;
  const who=me?{n:st.prof.name||'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4}:x.nm?{n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3}:(()=>{const n=PEOPLE[Math.floor(R()*PEOPLE.length)];return {n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}})();
@@ -9683,7 +9916,7 @@ async function viewPost(key){
  const desc=myPost?(myPost.note||''):x.note?x.note:generalTab?(want?`Looking for ${x.t.toLowerCase()}. Send me a message with details and when you are free.`:`${x.t}. Message me with any questions and a good time to talk.`)
   :postNotes(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const ltitle=myPost&&myPost.ltitle?myPost.ltitle:x.ltitle?x.ltitle:generalTab?x.t:postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
- const facts=[['Category',cat?I.names[cat]:T[1]],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
+ const facts=[['Category',cat?I.names[cat]:T[1]],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
  const saved=st.saved.has(key);
  const tint=GTINT[hash(cat||tab)%GTINT.length];
  const shots=want?[]:[0,1,2,3];
@@ -9799,7 +10032,7 @@ async function itemCtx(kind,ref){
   mk:(c,e)=>pinMarket(m,modern?c:c+1,e||0)};
 }
 /* which catalog search (finder) serves a category, if any */
-function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='arcade-machines')return 'arcade';if(c==='funko-pop')return 'funko';if(c==='pokemon-tcg')return 'pokemon';if(c==='magic-the-gathering')return 'mtg';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
+function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='arcade-machines')return 'arcade';if(c==='cell-phones')return 'phones';if(c==='funko-pop')return 'funko';if(c==='pokemon-tcg')return 'pokemon';if(c==='magic-the-gathering')return 'mtg';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
  const k=typeof FXT!=='undefined'&&Object.keys(FXT).find(k=>FXT[k].s===c);return k?'fx:'+k:''}
 async function findPrefilled(kind,side,then,q){await openFinder(kind,side,then,{noGen:true});const inp=document.querySelector('#intm #fdq');if(inp&&q){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));if(inp.oninput)inp.oninput()}}
 const hwFirst=W=>W.some(w=>/^(console|system|controller|pad|accessor|add-?on|gun|zapper|adapter|cable|pak|hardware)/.test(w));
@@ -9808,6 +10041,7 @@ async function openFinder(kind,side,then,opts){
  if(kind==='funko')return openFunkoFinder(side,then,opts);
  if(kind==='pokemon')return openPkmnFinder(side,then,opts);
  if(kind==='arcade')return openArcFinder(side,then,opts);
+ if(kind==='phones')return openPhnFinder(side,then,opts);
  if(kind==='mtg')return openMtgFinder(side,then,opts);
  if(String(kind).startsWith('fx:'))return openFxFinder(kind.slice(3),side,then,opts);
  const box=$('#intm');const games=kind==='games';
@@ -9899,8 +10133,8 @@ function openAddCatalog(kind,title,onSent){
  draw();box.hidden=false;(box.querySelector('[data-cf="title"]')).focus();
 }
 function openAddPhoto(it){
- const box=$('#intm');let photo='',label=it.kind==='pokemon'||it.kind==='mtg'?'Card front':it.kind==='pinball'?'Whole machine':it.kind==='arcade'?'Whole cabinet':'Box front',own=false;
- const labels=it.kind==='pokemon'||it.kind==='mtg'?['Card front','Card back','Graded slab','Other']:it.kind==='pinball'?['Whole machine','Backglass','Playfield','Cabinet art','Other']:it.kind==='arcade'?['Whole cabinet','Marquee','Control panel','Board','Other']:['Box front','Box back','Cartridge or disc','Manual','Other'];
+ const box=$('#intm');let photo='',label=it.kind==='pokemon'||it.kind==='mtg'?'Card front':it.kind==='pinball'?'Whole machine':it.kind==='arcade'?'Whole cabinet':it.kind==='phones'?'Front':'Box front',own=false;
+ const labels=it.kind==='pokemon'||it.kind==='mtg'?['Card front','Card back','Graded slab','Other']:it.kind==='pinball'?['Whole machine','Backglass','Playfield','Cabinet art','Other']:it.kind==='arcade'?['Whole cabinet','Marquee','Control panel','Board','Other']:it.kind==='phones'?['Front','Back','Box','Accessories','Other']:['Box front','Box back','Cartridge or disc','Manual','Other'];
  const draw=()=>{box.innerHTML=`<div class="sheet post addcat" role="dialog" aria-modal="true" aria-labelledby="ap-h"><div class="sheethd"><h2 id="ap-h">Add a Stock Photo for this Market</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem"><div><b>${esc(it.title)}</b><span class="small">${esc(it.sub)}</span></div></div>
   <div class="pexp n"><b>Thank you for helping out!</b><span>This market doesn't have a photo yet, so yours could be the first. Every stock photo is reviewed before it shows. Once it's approved, it becomes the picture for ${esc(it.title)} across Cobra Kind.</span></div>
@@ -10009,7 +10243,7 @@ const mtint=m=>`color-mix(in srgb,${MAKERC[m]||'#8F8A80'} 20%,#121110)`;
 const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>Back to Browse</a>`;
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
-const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','arcade-all':'arcade','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
+const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','arcade-all':'arcade','phones-all':'phones','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><b>Browse</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
 const gameLinks=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#9BB4E0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],[X.yr,'By year','Consoles by launch year','#8FBF93'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#8BB0D9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
 /* a console card opens the market for the console itself; its page links on to the games */
 const conIdx=p=>{let j=p.hw.findIndex(h=>hwIsCon(h.k));if(j<0)j=p.hw.findIndex(h=>h.k==='add-on');return j};
@@ -10247,6 +10481,7 @@ const WHENS=['Tomorrow, 6 pm','Saturday, 11 am','Sunday, 2 pm','Next weekday eve
 function mktOf(href){const s=String(href||'');let m;
  if((m=s.match(/^#(?:g|p)-([a-z0-9_]+)/))){const gm=gmOf(PK[m[1]]);return gm==='modern'?{k:'mgames',n:'Modern video games',href:'#modern'}:{k:'games',n:'Retro video games',href:'#games'}}
  if(/^#pm-/.test(s)||/^#pinball/.test(s))return {k:'pinball',n:'Pinball',href:'#pinball'};
+ if(/^#phone-/.test(s)||/^#phones/.test(s))return {k:'phones',n:'Phones',href:'#phones'};
  if(/^#arc-/.test(s)||/^#arcade/.test(s)||/^#ar(mk-|makers|genres|eras|series)/.test(s))return {k:'arcade',n:'Arcade machines',href:'#arcade'};
  if(/^#car-/.test(s)||/^#cars/.test(s))return {k:'cars',n:'Cars and trucks',href:'#cars'};
  if(/^#pkmn-/.test(s)||/^#pokemon/.test(s))return {k:'pokemon',n:'Pokémon cards',href:'#pokemon'};
@@ -11079,7 +11314,7 @@ async function openFav(){NAV.h='watchlist';return;
 
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
-function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
+function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
 let backY=null;const SNAP=new Map();
@@ -11328,15 +11563,16 @@ const COMMC=[
  {id:'w1',owner:'Dana K.',side:'want',vis:'want',sale:{pieces:true},sold:[0],name:'Every Zelda, boxed',desc:'Finishing the shelf. Happy to buy them one at a time.',likes:37,days:4,refs:['g:nes:1849','g:nes:2092','g:snes:1887','g:n64:429','g:n64:428','g:gameboy:1196','g:gba:1906']},
  {id:'w2',owner:'Luis G.',side:'want',vis:'want',sale:{pieces:false},name:'Castlevania, the 8 and 16-bit years',desc:'Looking for a collection in one go. Loose is fine if it works.',likes:22,days:8,refs:['g:nes:264','g:nes:265','g:nes:266','g:snes:1562','g:snes:216','g:gameboy:158','g:gameboy:159','g:genesis:157']},
  {id:'w3',owner:'Noah P.',side:'want',vis:'show',name:'Next machines for the garage',desc:'Saving up. Tell me if you are selling one of these.',likes:48,days:11,refs:['pm:4445','pm:6263','pm:6571','pm:6841','pm:90018']}];
-const refHref=r=>{const a=r.split(':');return a[0]==='arc'?'#arc-'+a[1]:a[0]==='pkmn'?'#pkmn-'+a[1]:a[0]==='mtg'?'#mtgc-'+a[1]+'-'+a[2]:a[0]==='hw'?'#hw-'+a[1]+'-'+a[2]:a[0]==='car'?'#car-'+a[1]:a[0]==='cx'?'#cx-'+a[1]:a[0]==='pm'?'#pm-'+a[1]:'#g-'+a[1]+'-'+a[2]};
-const hrefRef=h=>{let m;if((m=h.match(/^#?arc-([a-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'arc:'+m[1];if((m=h.match(/^#?mtgc-([a-z0-9]+)-([A-Za-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'mtg:'+m[1]+':'+m[2];if((m=h.match(/^#?pkmn-(?!set-)(.+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkmn:'+m[1];if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];if((m=h.match(/^#?hw-([a-z0-9_]+)-(\d+)/)))return 'hw:'+m[1]+':'+m[2];return ''};
+const refHref=r=>{const a=r.split(':');return a[0]==='phn'?'#phone-'+a[1]:a[0]==='arc'?'#arc-'+a[1]:a[0]==='pkmn'?'#pkmn-'+a[1]:a[0]==='mtg'?'#mtgc-'+a[1]+'-'+a[2]:a[0]==='hw'?'#hw-'+a[1]+'-'+a[2]:a[0]==='car'?'#car-'+a[1]:a[0]==='cx'?'#cx-'+a[1]:a[0]==='pm'?'#pm-'+a[1]:'#g-'+a[1]+'-'+a[2]};
+const hrefRef=h=>{let m;if((m=h.match(/^#?phone-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'phn:'+m[1];if((m=h.match(/^#?arc-([a-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'arc:'+m[1];if((m=h.match(/^#?mtgc-([a-z0-9]+)-([A-Za-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'mtg:'+m[1]+':'+m[2];if((m=h.match(/^#?pkmn-(?!set-)(.+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkmn:'+m[1];if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];if((m=h.match(/^#?hw-([a-z0-9_]+)-(\d+)/)))return 'hw:'+m[1]+':'+m[2];return ''};
 async function collInfo(refs){
  const out={};const gk=[...new Set(refs.filter(r=>r[0]==='g').map(r=>r.split(':')[1]))];
- const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;const PKD=refs.some(r=>r.startsWith('pkmn:'))?await pkmnData():null;const MTD=await mtgCardsFor(refs);const ARD=refs.some(r=>r.startsWith('arc:'))?await arcData():null;
+ const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;const PKD=refs.some(r=>r.startsWith('pkmn:'))?await pkmnData():null;const MTD=await mtgCardsFor(refs);const ARD=refs.some(r=>r.startsWith('arc:'))?await arcData():null;const PND=refs.some(r=>r.startsWith('phn:'))?await pnData():null;
  const [PB,...GD]=await Promise.all([refs.some(r=>r.startsWith('pm:'))?load('data/pinball.json'):null,...gk.map(k=>load('data/p/'+k+'.json'))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
  refs.forEach(r=>{const a=r.split(':');
   if(a[0]==='mtg'){const c=MTD.get(a[1]+':'+a[2]);if(!c)return;out[r]={t:c.t,sub:mtgSub(c),grp:c.s.n,href:'#mtgc-'+a[1]+'-'+a[2],kind:'Magic cards',art:`<div class="clfk">${mtgObj(c)}</div>`,fair:mtgMarket(c,TCNM,0).fair};return}
+  if(a[0]==='phn'){const m=PND&&PND.byId.get(a[1]);if(!m)return;out[r]={t:m.n,sub:pnSub(m),grp:m.b,href:'#phone-'+m.id,kind:'Phones',art:`<div class="clfk">${phnObj(m)}</div>`,fair:pnMarket(m,PNW,0).fair};return}
   if(a[0]==='arc'){const m=ARD&&ARD.byK.get(a[1]);if(!m)return;out[r]={t:m.t,sub:arcSub(m),grp:m.mf,href:'#arc-'+m.k,kind:'Arcade machines',art:`<div class="clfk">${arcObj(m)}</div>`,fair:arcMarket(m,ACW,0).fair};return}
   if(a[0]==='pkmn'){const c=PKD&&PKD.byId.get(a[1]);if(!c)return;out[r]={t:c.t,sub:pkmnSub(c),grp:c.s.n,href:'#pkmn-'+c.id,kind:'Pokémon cards',art:`<div class="clfk">${tcObj(c)}</div>`,fair:pkmnMarket(c,TCNM,0).fair};return}
   if(a[0]==='fx'){const m=FXD&&FXD.find(x=>x.i===+a[1]);if(!m)return;out[r]={t:m.t,sub:fxSub(m),grp:FXT[m.k].n,href:'#fxi-'+m.i,kind:FXT[m.k].n,art:`<div class="clfk">${fxObj(m)}</div>`,fair:fxMarket(m,0).fair};return}
@@ -11762,14 +11998,15 @@ async function mkIndex(){if(mkIndex.c)return mkIndex.c;
  P.forEach(p=>{if(p.hw&&p.hw.length){const nc=p.hw.filter(h=>hwIsCon(h.k)).length;L.push({k:'hw',id:'h:'+p.key,n:(/^\d/.test(p.short)?p.name:p.short)+' consoles and accessories',sub:`${p.hw.length} item${p.hw.length===1?'':'s'}: ${nc?nc+' console'+(nc===1?'':'s')+', ':''}controllers and add-ons`,q:p.short,grp:p.maker,pop:p.games/20,words:mkToks([p.name,p.short,p.maker,p.key,MKALIAS[p.key]||'','console consoles controller controllers accessory accessories hardware system add-on'].join(' ')),pk:p.key,yr:p.year||0})}});
  P.forEach(p=>L.push({k:'games',id:'p:'+p.key,n:p.name,sub:`${p.maker}${p.year?', '+p.year:''}. ${fmt(p.games)} games${p.hw.length?`, ${p.hw.length} hardware`:''}`,q:p.short,grp:p.maker,pop:p.games,words:mkToks([p.name,p.short,p.maker,p.key,MKALIAS[p.key]||''].join(' ')),pk:p.key,yr:p.year||0}));
  (PM&&PM.makers||[]).filter(m=>m.n&&m.n!=='Unknown').forEach(m=>L.push({k:'pinball',id:'m:'+m.n,n:m.n+' pinball',sub:`${fmt(m.c)} machine${m.c===1?'':'s'}`,q:m.n,grp:'Pinball makers',pop:m.c,words:mkToks(m.n)}));
+ {const PD=await pnData().catch(()=>null);if(PD)PD.brands.filter(x=>x.c>=5).forEach(x=>L.push({k:'phones',id:'h:'+x.n,n:x.n+' phones',sub:`${fmt(x.c)} phone${x.c===1?'':'s'}`,q:x.n,grp:'Phone brands',pop:x.c,words:mkToks(x.n+' phone phones mobile cell')}))}
  {const AD=await arcData().catch(()=>null);if(AD)AD.makers.filter(x=>x.n!=='Unknown').forEach(x=>L.push({k:'arcade',id:'a:'+x.n,n:x.n+' arcade games',sub:`${fmt(x.c)} game${x.c===1?'':'s'}`,q:x.n,grp:'Arcade makers',pop:x.c,words:mkToks(x.n+' arcade')}))}
  const cm=new Map();CA.forEach(c=>cm.set(c.mk,(cm.get(c.mk)||0)+1));[...cm].forEach(([n,c])=>L.push({k:'cars',id:'c:'+n,n,sub:`${fmt(c)} model${c===1?'':'s'}`,q:n,grp:'Makes',pop:c,words:mkToks(n)}));
  const fm=new Map();FK.forEach(f=>fm.set(f.l,(fm.get(f.l)||0)+1));[...fm].forEach(([n,c])=>L.push({k:'funko',id:'f:'+n,n:n+' Pops',sub:`${fmt(c)} Pops`,q:n,grp:'Lines',pop:c,words:mkToks(n)}));
  const PKD=await pkmnData().catch(()=>null);const MSS=await mtgSets().catch(()=>null);if(MSS)MSS.S.forEach(s=>L.push({k:'mtg',id:'m:'+s.code,n:s.n,sub:`Magic, ${fmt(s.cnt)} cards, ${s.y}`,q:s.n,grp:MTGTYN[s.ty]||s.ty,pop:s.k,words:mkToks(s.n+' magic mtg '+s.code)}));
  if(PKD)PKD.S.forEach(s=>L.push({k:'pokemon',id:'k:'+s.id,n:s.n,sub:`Pokémon, ${fmt(s.cards.length)} cards, ${s.y}`,q:s.n,grp:s.se,pop:s.k,words:mkToks(s.n+' pokemon cards '+s.se)}));
  return mkIndex.c=L}
-const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['arcade','Arcade machines','Every arcade game: cabinets, conversions and boards'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog'],['pokemon','Pokémon cards','Every card from every set'],['mtg','Magic cards','Every printing from every set']];
-function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),arcade:t.some(w=>/^(arcade|arcades|cabinets?|jamma|pcbs?|coin-?op|cocktail)$/.test(w)),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w)),pokemon:t.some(w=>/^(pokemon|pkmn|tcg|charizard|pikachu|holos?)$/.test(w)),mtg:t.some(w=>/^(magic|mtg|mana|commander|edh)$/.test(w))}}
+const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['arcade','Arcade machines','Every arcade game: cabinets, conversions and boards'],['phones','Phones','Every phone, from bricks to foldables'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog'],['pokemon','Pokémon cards','Every card from every set'],['mtg','Magic cards','Every printing from every set']];
+function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),arcade:t.some(w=>/^(arcade|arcades|cabinets?|jamma|pcbs?|coin-?op|cocktail)$/.test(w)),phones:t.some(w=>/^(phones?|iphones?|cell|cellphones?|mobiles?|smartphones?|androids?|galaxy|pixel|razr|nokia|blackberry)$/.test(w)),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w)),pokemon:t.some(w=>/^(pokemon|pkmn|tcg|charizard|pikachu|holos?)$/.test(w)),mtg:t.some(w=>/^(magic|mtg|mana|commander|edh)$/.test(w))}}
 function mkScore(c,T,H,boost){let s=0;T.forEach(t=>{let b=0;c.words.forEach(w=>{const v=mkSim(t,w);if(v>b)b=v});s+=b});if(!s&&!boost)return 0;const anyH=Object.values(H).some(Boolean);if(anyH)s=H[c.k]?s+.5:s*.5;return s+(boost||0)}
 /* adding to one basket: pick, set condition, note and photos, Add, then a list of what is ready with Add another and Save basket */
 function bkSess(coll){if(!st.bkSess||st.bkSess.id!==coll.id)st.bkSess={id:coll.id,items:[]};return st.bkSess}
@@ -11822,7 +12059,7 @@ async function openCollAddItem(coll,done,fromSess){
  if(!H.hw){const out=[];sugg.forEach((c,k)=>{out.push(c);if(c.k==='games'&&k<3){const h=I.find(x=>x.id==='h:'+c.pk);if(h)out.push(h)}});sugg=out.slice(0,13)}
  const f={view:'kinds',q:''};
  const row=(c,tag)=>`<button type="button" class="mkrow" data-mk="${esc(c.id)}"><span><b>${esc(c.n)}</b><small>${esc(c.sub)}</small></span>${tag?`<i class="mkk">${esc(tag)}</i>`:''}${CHEV}</button>`;
- const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',arcade:'Arcade',cars:'Cars',funko:'Funko',pokemon:'Pokémon',mtg:'Magic'};
+ const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',arcade:'Arcade',phones:'Phones',cars:'Cars',funko:'Funko',pokemon:'Pokémon',mtg:'Magic'};
  const right=()=>{const v=f.q.trim();
   if(v){const Q=mkToks(v);const R=I.map(c=>({c,s:Q.reduce((a,t)=>{let b=0;c.words.forEach(w=>{const x=mkSim(t,w);if(x>b)b=x});return a+(b||-5)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,24);
    return `<div class="mkph"><span>Markets matching "${esc(v)}"</span></div><div class="mklist">${R.length?R.map(x=>row(x.c,KL[x.c.k])).join(''):'<p class="small mknone">No market matches. Try a shorter word, or search a whole kind below.</p>'}</div>`}
@@ -11830,7 +12067,7 @@ async function openCollAddItem(coll,done,fromSess){
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
   let groups;if(f.view==='games'||f.view==='hw'){const G=new Map();[...L].sort((a,b)=>a.yr-b.yr).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>b[1].reduce((s,c)=>s+c.pop,0)-a[1].reduce((s,c)=>s+c.pop,0))}
   else if(f.view==='pokemon'||f.view==='mtg'){const G=new Map();[...L].sort((a,b)=>b.pop-a.pop).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G]}
-  else groups=[[f.view==='pinball'||f.view==='arcade'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',[...L].sort((a,b)=>f.view==='cars'?a.n.localeCompare(b.n):b.pop-a.pop).slice(0,f.view==='cars'?200:30)]];
+  else groups=[[f.view==='pinball'||f.view==='arcade'||f.view==='phones'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',[...L].sort((a,b)=>f.view==='cars'?a.n.localeCompare(b.n):b.pop-a.pop).slice(0,f.view==='cars'?200:30)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const draw=()=>{box.innerHTML=`<div class="sheet post mkpick" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${BSRCH('mkq','Search markets, like snes or stern',f.q,'Search markets')}
@@ -12101,15 +12338,15 @@ function saveWlClosed(){try{localStorage.setItem('ck-wlclosed',JSON.stringify([.
 const wlKey=(r,c,e)=>r+'|'+c+'|'+(e||0);
 const wlFind=(r,c,e)=>st.watch.findIndex(x=>wlKey(x.ref,x.c,x.e)===wlKey(r,c,e));
 const WLSORTS=[['mine','My order'],['added','Recently added'],['move','Biggest move'],['tight','Closest to a deal'],['value','Highest value'],['wanted','Most wanted'],['name','Name, A to Z']];
-const WLORDER=['video-games','modern-video-games','pinball-machines','arcade-machines','funko-pop','pokemon-tcg','magic-the-gathering','cars-and-trucks','classic-and-collector-cars'];
-const WLLINK={'funko-pop':['#funko','Pop'],'pokemon-tcg':['#pokemon','card'],'magic-the-gathering':['#mtg','card'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'arcade-machines':['#arcade','arcade game'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
+const WLORDER=['video-games','modern-video-games','pinball-machines','arcade-machines','cell-phones','funko-pop','pokemon-tcg','magic-the-gathering','cars-and-trucks','classic-and-collector-cars'];
+const WLLINK={'funko-pop':['#funko','Pop'],'pokemon-tcg':['#pokemon','card'],'magic-the-gathering':['#mtg','card'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'arcade-machines':['#arcade','arcade game'],'cell-phones':['#phones','phone'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
 function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(market|ratings|reviews)$/,'')!==g.h)return;st.cond=g.c;st.ed=g.e;st.mode='market'}
 async function wlData(){
  const W=st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];
- const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;const PKD=W.some(x=>x.ref.startsWith('pkmn:'))?await pkmnData():null;const MTD=await mtgCardsFor(W.map(x=>x.ref));const ARD=W.some(x=>x.ref.startsWith('arc:'))?await arcData():null;
+ const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;const PKD=W.some(x=>x.ref.startsWith('pkmn:'))?await pkmnData():null;const MTD=await mtgCardsFor(W.map(x=>x.ref));const ARD=W.some(x=>x.ref.startsWith('arc:'))?await arcData():null;const PND=W.some(x=>x.ref.startsWith('phn:'))?await pnData():null;
  const [PB,CA,...GD]=await Promise.all([W.some(x=>x.ref.startsWith('pm:'))?load('data/pinball.json'):null,W.some(x=>x.ref.startsWith('car:'))?load('data/cars.json'):null,...gk.map(k=>load('data/p/'+k+'.json').catch(()=>null))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
- return W.map((x,idx)=>{try{return wlCalc(x,idx,{PB,CA,G,FK,FXD,PKD,MTD,ARD})}catch(e){return null}}).filter(Boolean);
+ return W.map((x,idx)=>{try{return wlCalc(x,idx,{PB,CA,G,FK,FXD,PKD,MTD,ARD,PND})}catch(e){return null}}).filter(Boolean);
 }
 function wlCalc(x,idx,D){
  const a=x.ref.split(':');let M0,id,cat,t,sub,href,CL,c,e=0,eds=null,edl='';
@@ -12121,6 +12358,7 @@ function wlCalc(x,idx,D){
   if(PHOTOS[m.i]){const o=M0.offers[0];M0.offers[0]={...o,n:'You',ini:'JD',ac:'#9C7A2E',st:4,self:1,p:Math.round(M0.fair*1.04/50)*50};M0.offers.sort((p,q)=>p.p-q.p)}
   if(eds.length>1)edl=eds[e];id='pm'+m.i;cat='pinball-machines';t=m.t;sub=m.mf+(m.y?' '+m.y:'');href='#pm-'+m.i}
  else if(a[0]==='mtg'){const cc=D.MTD&&D.MTD.get(a[1]+':'+a[2]);if(!cc)return null;CL=TCL;c=Math.min(x.c,CL.length-1);eds=mtgEds(cc);const ne=eds?eds.length:0;e=x.e<Math.max(1,ne)?x.e:0;M0=mtgMarket(cc,c,e);if(ne>1)edl=eds[e];id='mtgc'+a[1]+'-'+a[2];cat='magic-the-gathering';t=cc.t;sub=mtgSub(cc);href='#mtgc-'+a[1]+'-'+a[2]}
+ else if(a[0]==='phn'){const m=D.PND&&D.PND.byId.get(a[1]);if(!m)return null;CL=PNCL;c=Math.min(x.c,CL.length-1);eds=pnEds(m);const ne=eds?eds.length:0;e=x.e<Math.max(1,ne)?x.e:0;M0=pnMarket(m,c,e);if(ne>1)edl=eds[e];id='phn'+m.id;cat='cell-phones';t=m.n;sub=pnSub(m);href='#phone-'+m.id}
  else if(a[0]==='arc'){const m=D.ARD&&D.ARD.byK.get(a[1]);if(!m)return null;CL=ACL;c=Math.min(x.c,CL.length-1);eds=arcEds(m);e=x.e<eds.length?x.e:0;M0=arcMarket(m,c,e);edl=eds[e];id='arc'+m.k;cat='arcade-machines';t=m.t;sub=arcSub(m);href='#arc-'+m.k}
  else if(a[0]==='pkmn'){const cc=D.PKD&&D.PKD.byId.get(a[1]);if(!cc)return null;CL=TCL;c=Math.min(x.c,CL.length-1);eds=pkmnEds(cc);const ne=eds?eds.length:0;e=x.e<Math.max(1,ne)?x.e:0;M0=pkmnMarket(cc,c,e);if(ne>1)edl=eds[e];id='pkmn'+cc.id;cat='pokemon-tcg';t=cc.t;sub=pkmnSub(cc);href='#pkmn-'+cc.id}
  else if(a[0]==='fx'){const m=D.FXD&&D.FXD.find(y=>y.i===+a[1]);if(!m)return null;CL=fxCL(m.k);c=Math.min(x.c,CL.length-1);M0=fxMarket(m,c);id='fx'+m.i;cat=FXT[m.k].s;t=m.t;sub=fxSub(m);href='#fxi-'+m.i}
@@ -12249,7 +12487,7 @@ const hexRgb=h=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(x
 const L2BASE=[20,20,19],L2END=[9,9,8],L2K=.18,L2TIERS=5;
 const l2Start=hex=>hexRgb(hex).map((v,i)=>Math.round(L2BASE[i]+(v-L2BASE[i])*L2K));
 function l2Swatch(hex,n=6){const a=l2Start(hex);return [...Array(n)].map((_,k)=>{const t=k/(n-1);return `rgb(${a.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`})}
-function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^arc([a-z0-9_]+)$/)))return '#arc-'+m[1];if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^pkmn(.+)$/)))return '#pkmn-'+m[1];if((m=it.match(/^mtgc([a-z0-9]+)-(.+)$/)))return '#mtgc-'+m[1]+'-'+m[2];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
+function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^phn([a-z0-9-]+)$/)))return '#phone-'+m[1];if((m=it.match(/^arc([a-z0-9_]+)$/)))return '#arc-'+m[1];if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^pkmn(.+)$/)))return '#pkmn-'+m[1];if((m=it.match(/^mtgc([a-z0-9]+)-(.+)$/)))return '#mtgc-'+m[1]+'-'+m[2];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
 function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=rateHref(r);
  if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else NAV.h=to}
  else openRate({side:r.side,edit:r})}
@@ -12287,7 +12525,7 @@ async function route(){try{sweepPosts()}catch(e){}
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
- const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers|years|myears)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-|pokemon|pkmn-|mtg|arcade|arc-|armk-|armakers|argenres|areras|arseries)/.test(h)?'home':'';
+ const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers|years|myears)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-|pokemon|pkmn-|mtg|arcade|arc-|armk-|armakers|argenres|areras|arseries|phones|phone-)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
@@ -12309,6 +12547,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='admin-modern')await viewAdminGames('modern');
   else if(h==='admin-pinball')await viewAdminPinball();
   else if(h==='admin-arcade')await viewAdminArcade();
+  else if(h==='admin-phones')await viewAdminPhones();
   else if(h==='admin-images')await viewAdminImages();
   else if(h==='admin-funko')await viewAdminFunko();
   else if(h==='admin-fresh')await viewAdminFresh();
@@ -12342,6 +12581,13 @@ async function route(){try{sweepPosts()}catch(e){}
   else if((m=h.match(/^c-([a-z0-9-]+?)-i(\d+)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=1;if(m[3])st.mode=m[3]==='market'?'market':'ratings';wlApply(h);await viewBoardItem(m[1],+m[2]);if(m[3]&&m[3]!=='market'&&last!==h)jump=1}
   else if((m=h.match(/^c-([a-z0-9-]+?)(?:-(about|mod))?$/))){if(last.replace(/^#/,'').split('-').slice(0,2).join('-')!==h.split('-').slice(0,2).join('-'))st.bq='';await viewBoard(m[1],m[2]||'items')}
   else if(h==='funko'){await viewFunko()}
+   else if(h==='phones')await viewPhones();
+   else if(h==='phones-all')await viewPhAll(last!==h&&!/^phone-/.test(last.replace(/^#/,''))?{}:null);
+   else if(h==='phones-brands')await viewPhBrands();
+   else if(h==='phones-years')await viewPhGroups('years');
+   else if(h==='phones-types')await viewPhGroups('types');
+   else if((m=h.match(/^phones-brand-([a-z0-9-]+)$/)))await viewPhBrand(m[1]);
+   else if((m=h.match(/^phone-([a-z0-9-]+?)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=PNW;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewPhone(m[1])}
    else if(h==='arcade')await viewArcade();
    else if(h==='arcade-all')await viewArcAll(last!==h&&!/^arc-/.test(last.replace(/^#/,''))?{}:null);
    else if(h==='armakers')await viewArcMakers();
@@ -12533,7 +12779,7 @@ ckApply();ckWatch();
    pinned markets. "You're in" comes from the page: its own market, the board it shows, or the market in its crumb trail. */
 const MKP={k:'ck.rmk',cur:null};
 const mkpHref=s=>'#'+(LIVE[s]||'cat-'+s);
-const MKP_SEC=[[/^(games|p-|g-|hw-|maker|makers|fr-|franchises|consoles|all-games|years)/,'games'],[/^(modern|mall-games|mgenres|mpublishers|myears|mconsoles|mfranchises|mfr-)/,'modern'],[/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/,'pinball'],[/^(arcade|arc-|armk-|armakers|argenres|areras|arseries)/,'arcade'],[/^(funko|fk-|fs-|fseries)/,'funko'],[/^(cars|car-|cmk-|cmakes|cdecades)/,'cars'],[/^(pokemon|pkmn-)/,'pokemon'],[/^mtg/,'mtg']];
+const MKP_SEC=[[/^(games|p-|g-|hw-|maker|makers|fr-|franchises|consoles|all-games|years)/,'games'],[/^(modern|mall-games|mgenres|mpublishers|myears|mconsoles|mfranchises|mfr-)/,'modern'],[/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/,'pinball'],[/^(arcade|arc-|armk-|armakers|argenres|areras|arseries)/,'arcade'],[/^(phones|phone-)/,'phones'],[/^(funko|fk-|fs-|fseries)/,'funko'],[/^(cars|car-|cmk-|cmakes|cdecades)/,'cars'],[/^(pokemon|pkmn-)/,'pokemon'],[/^mtg/,'mtg']];
 async function mkpCurrent(){const I=await aggIndex();const by={};Object.keys(I.catTab).forEach(s=>{const k=mkpHref(s);if(!by[k])by[k]=s;if(!by['#cat-'+s])by['#cat-'+s]=s});
  const h=location.hash||'#home';if(by[h])return by[h];
  try{if(BAND&&BAND.mk&&I.names[BAND.mk]&&document.querySelector('#band')&&document.querySelector('#band').children.length)return BAND.mk}catch(e){}

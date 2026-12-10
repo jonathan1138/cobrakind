@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796931983-a92c
+  - Latest version: 1796934077-53c7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1495,3 +1495,13 @@ Built on top of 1796922100-de63.
 
 ## Dec 10 — AggreGator field white in light mode (live 1796931983-a92c)
 - JD: the AggreGator pick field (`.mtabw.aggline`, the box with "AggreGator combines the buy and sell markets you pick" and the filter icon) is white in light mode like the other tappable fields; its cyan-tinted outline stays. Dark mode unchanged.
+
+## Dec 10 — Phones market (live 1796934077-53c7)
+- JD asked for a phone market in Electronics with real, drawn and generic pictures. `LIVE['cell-phones']='phones'`.
+- Routes: `#phones` (home with board), `#phones-all` (search with brand / era / type / system filters), `#phones-brands`, `#phones-brand-<slug>`, `#phones-years`, `#phones-types`, `#phone-<id>` (+ `-market` / `-reviews`), `#admin-phones`. Refs `phn:<id>`, item ids `phn<id>`.
+- Data: `data/phones.json`, 9,808 phones from 117 brands (tablets, watches and cancelled phones left out). Built by `tools/art/build_phones.py` from github.com/ilyasozkurt/mobilephone-brands-and-models (mined from GSMArena Sept 2021, GPL-3.0; facts only) plus about 90 phones in `tools/art/phones/added.json` (late 2021 to 2026, and DynaTAC / MicroTAC / IBM Simon). Licence check needed before launch.
+- Item page: storage is the edition (when a phone came in 2+ sizes), conditions Sealed / Like new / Good / Fair / For parts. Fair value = launch-price tier × age depreciation; hand-set values for collected phones (`PNFAME`); sealed vintage phones carry a large premium.
+- Pictures: generic `phnObjD` (plain phone tinted by brand), drawn `phnDraw` (its own shape: slab with the bezel / notch / Dynamic Island / hole of its era, keypad bar, flip, slider, keyboard, foldable, flip foldable, brick; body from the first colour name, purples become slate), real `<CK_IMG.base>/phones/<id>.webp` with the Commons credit under the title (`pnCredit`). Admin → Market images → Phones.
+- Hooked like arcade: Electronics board and reviews in the AggreGator (`elecBand`, `tabRated`), site search (k 'h'), watchlist, baskets, market picker, finder, listings ('Storage'), photo labels, Messages market links.
+- Photos: `tools/art/phone_commons.py` (famous phones first; `PHMAX` limits a run). Wikipedia answered 429 most of the session, so only part of the famous phones are matched; finish with `match info out` then `dl N out` somewhere less throttled, and host the webp files.
+- Checks: err / err_light include the phone pages; jump.py now prints 48.
