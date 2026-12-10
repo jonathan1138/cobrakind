@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796938713-5d0e
+  - Latest version: 1796940206-9f3d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1521,3 +1521,11 @@ Built on top of 1796922100-de63.
   - It re-measures on window load, fonts ready, picture loads, and the first scroll if it never measured.
   - Reduce Motion now gets a flat fold (`scaleY`, no 3D tilt) instead of none.
   - If it still does nothing on JD's iPhone, ask him: Reduce Motion? Where does the swipe start? Does the header area (dragging the page itself) fold?
+
+## Dec 10 — L2 sheet replaces the accordion (live 1796940206-9f3d)
+- JD: the fold was smooth, but the crushed rows looked bad. He asked for an alternative.
+- Same block, now headed "L2 SHEET". Same `LF` mechanics (scroll-linked f, drag-to-dock on the columns, settle at 40%, re-measure triggers), but a new look:
+  - The rows above the board drift up at 40% of the scroll (`translateY(0.6·f·S)`), shrink to 92% around one shared origin (the top centre of the header area, set per box with a px `transform-origin`), and dim to 30% opacity.
+  - The board (opaque, page colour, after them in the DOM, so it paints on top) slides over them like a card, with a soft top shadow that peaks early and fades as it docks. In light mode the shadow is written light, so it shows dark after the page inversion.
+- No 3D and no reduced-motion branch any more (the motion is gentle and follows the finger).
+- The receding picture shows through the glass app header as a blur near the end. That's the header's normal glass look.

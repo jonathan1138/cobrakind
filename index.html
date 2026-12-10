@@ -12329,39 +12329,37 @@ addEventListener('hashchange',()=>{if(l2Open)l2Close()});
 addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(l2Place.t);l2Place.t=setTimeout(()=>{try{l2Place()}catch(e){}},200)});
 {const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})}catch(e){}try{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}}catch(e){}return r}}
 
-/* L2 ACCORDION (JD, Dec 10). Phones, item page (L2): everything above the Wants / Offers board, from the condition bar up
-   (breadcrumb, picture and title, price figures, This market / Reviews, storage / edition and condition pills), folds shut
-   like an accordion as the board rises to dock under the app header, and opens again as it comes back down.
-   - Scroll-linked: the fold follows the page scroll (f = scrollY / distance to dock), so it is exactly as fast as your
-     finger. Each row compresses toward the board with a 3D tilt, alternating up / down like pleats, and fades; the folded
-     stack stays pinned between the header and the board until it is flat. Transforms and opacity only (no layout).
-   - Dragging up on a board column while the board is not docked moves the page first (folding the rows); once docked,
-     the rest of the same drag and its fling scroll the column. Pulling a column at its top back down already moves the
-     page (pull-to-page, Dec 9), which unfolds it.
-   - When scrolling stops part-way, the accordion settles open or shut (past 40% it closes).
-   Phones only (760px and narrower); off with reduced motion; not on the full-screen board sheet (#l2m). */
+/* L2 SHEET (JD, Dec 10; replaces the accordion fold, which JD found ugly). Phones, item page (L2): as you scroll up,
+   the Wants / Offers board slides up over the item's header like a sheet, and docks under the app header. Everything
+   above the board (breadcrumb, picture and title, price figures, This market / Reviews, edition and condition pills)
+   stays nearly in place behind it (it drifts up at 40% of the scroll), shrinks a touch around its top centre and dims,
+   so it reads as a page receding behind a card. The board carries a soft shadow on its top edge while it rises.
+   - Scroll-linked: f = scrollY / distance to dock, so it moves exactly with your finger. Transforms and opacity only.
+   - Dragging up on a board column while the board is not docked moves the page first; once docked, the rest of the same
+     drag and its fling scroll the column. Pulling a column at its top back down moves the page (pull-to-page, Dec 9).
+   - When scrolling stops part-way, it settles open or docked (past 40% it docks).
+   Phones only (760px and narrower); not on the full-screen board sheet (#l2m). */
 const LF={on:false,els:[],S:0,f:-1,bk:null,touch:0,anim:0,mom:0};
 function lfMeasure(){
- LF.els.forEach(x=>{x.el.style.transform='';x.el.style.opacity='';x.el.style.transformOrigin='';x.el.style.willChange=''});LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;
- if(innerWidth>760)return;LF.flat=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ LF.els.forEach(x=>{x.el.style.transform='';x.el.style.opacity='';x.el.style.transformOrigin='';x.el.style.willChange='';x.el.style.pointerEvents=''});if(LF.bk){LF.bk.style.boxShadow='';LF.bk.style.willChange=''}
+ LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;
+ if(innerWidth>760)return;
  const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||!bk.parentElement)return;
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
-  if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky')return;const r=el.getBoundingClientRect();if(r.height<1)return;L.push({el,t:r.top+scrollY,b:r.bottom+scrollY})};
+  if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky')return;const r=el.getBoundingClientRect();if(r.height<1)return;L.push({el,t:r.top+scrollY,l:r.left})};
  for(let n=bk.parentElement.firstElementChild;n&&n!==bk;n=n.nextElementSibling){if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
  if(!L.length)return;
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
  const top=bk.getBoundingClientRect().top+scrollY;LF.S=Math.round(top-hb);if(LF.S<40)return;
- /* rows: boxes side by side (the picture and the title block) share a row and its tilt */
- L.sort((a,b)=>a.t-b.t);let row=-1,rb=-1e9;L.forEach(x=>{if(x.t>=rb-2){row++;rb=x.b}else rb=Math.max(rb,x.b);x.row=row;x.D=Math.max(0,top-x.b);x.el.style.transformOrigin='50% 100%'});
- /* the tallest row (the picture) tips away from you, so it shrinks; the rows either side tip toward you, like pleats */
- {const big=L.reduce((a,x)=>x.b-x.t>a.b-a.t?x:a,L[0]).row;L.forEach(x=>x.s=(x.row-big)%2?-1:1)}
- LF.els=L;LF.bk=bk;LF.on=true;lfApply(true)}
+ /* one shared origin (the top centre of the header area), so the pieces shrink together like one page */
+ const W=bk.parentElement.getBoundingClientRect(),ox=W.left+W.width/2,oy=Math.min(...L.map(x=>x.t));
+ L.forEach(x=>{x.el.style.transformOrigin=`${(ox-x.l).toFixed(1)}px ${(oy-x.t).toFixed(1)}px`});
+ LF.light=document.documentElement.dataset.theme==='light';LF.els=L;LF.bk=bk;LF.on=true;lfApply(true)}
 function lfApply(force){if(!LF.on)return;const f=Math.max(0,Math.min(1,scrollY/LF.S));if(!force&&Math.abs(f-LF.f)<.0005)return;LF.f=f;
- const th=Math.acos(1-f)*180/Math.PI,fade=f>.82?(1-f)/.18:1;
- LF.els.forEach(x=>{const s=x.s;
-  x.el.style.transform=f?(LF.flat?`translateY(${(x.D*f).toFixed(1)}px) scaleY(${(1-f).toFixed(4)})`:`translateY(${(x.D*f).toFixed(1)}px) perspective(${s>0?1000:1800}px) rotateX(${(s*th).toFixed(2)}deg)`):'';
-  x.el.style.opacity=f?String(((1-f*(s>0?.5:.1))*fade).toFixed(3)):'';x.el.style.willChange=f>0&&f<1?'transform,opacity':'';
-  x.el.style.pointerEvents=f>.5?'none':''})}
+ const y=(f*LF.S*.6).toFixed(1),k=(1-.08*f).toFixed(4),o=(1-.7*f).toFixed(3),mid=f>0&&f<1;
+ LF.els.forEach(x=>{x.el.style.transform=f?`translateY(${y}px) scale(${k})`:'';x.el.style.opacity=f?o:'';x.el.style.willChange=mid?'transform,opacity':'';x.el.style.pointerEvents=f>.5?'none':''});
+ /* the sheet's top-edge shadow (light mode is drawn inverted: a light shadow shows dark) */
+ const a=f&&f<1?(.5*Math.min(1,f*4)*(1-f*.5)).toFixed(3):0;LF.bk.style.boxShadow=a?`0 -14px 30px ${LF.light?`rgba(255,255,255,${(a*.45).toFixed(3)})`:`rgba(0,0,0,${a})`}`:''}
 (()=>{let raf=0;const q=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;lfApply()})};addEventListener('scroll',q,{passive:true});
  let mt=0;const re=()=>{clearTimeout(mt);mt=setTimeout(()=>{try{lfMeasure()}catch(e){}},60)};
  addEventListener('ck:routed',re);addEventListener('resize',re);addEventListener('load',re);try{document.fonts.ready.then(re)}catch(e){}
