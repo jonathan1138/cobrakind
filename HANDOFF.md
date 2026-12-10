@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796909072-0257
+  - Latest version: 1796911164-0e0b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1381,3 +1381,8 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - Storage: `ck.cards` in localStorage (`{d:{bg,ol,sh},l:{…},at,draft}`, shown colours); "Use for everyone" writes db `settings/cards` and `ckWatch` makes every viewer follow it (a local draft newer than the shared one wins on that device only). `ckPre(hex)` flips a light-mode colour (1 − M·c, the hue-rotate(180) matrix is its own inverse); `ckApply()` also runs from `setTheme`.
 - Presets — dark: Page #0E1524, Ink #121A2B, Off-blue #112233, Slate #1A2231, Lifted navy #18233A, Graphite #1E2128. Light: White, Paper #FBFAF7, Mist #F5F7FA, Cloud #EEF2F7, Ice #EAF1FB, Sand #F6F1E8.
 
+
+
+## Dec 10 morning: quality audit and list spacing (1796911164-0e0b)
+- Quality scorecard published as its own Data artifact, "Cobra Kind quality scorecard" (slug 47d4dc41-4fe3-4229-af96-21693bee0a94). Inputs and scripts are in /home/claude/work/audit (lh.mjs, axe.py, cc.py, rd.py, mk.py). Top fixes are on that page: the home page loads ~10 MB of art manifests early; the market page has ~19.5k elements; listing aria-labels don't start with the visible title; some light-mode text contrast is just under AA; 9px catalogue codes; desktop "Listing" links under 24px; aria-sort on non-grid headers; breadcrumbs need underlines; the JD avatar contrast; no meta description. None of these are fixed yet.
+- Market component (all three tabs): lists now scroll right up to the header rule instead of clipping 6–8px below it. Markets: `.hoth` margin-bottom 0 and `.hlist` padding-top 8px. Listings and Reviews: the opaque `h3::before` stops 8px above the h3's foot, at the rule. Rows still rest in the same place (190px phone, 161px desktop from the band top).
