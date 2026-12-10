@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796930004-0e4d
+  - Latest version: 1796930337-c755
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1489,3 +1489,6 @@ Built on top of 1796922100-de63.
 
 ## Dec 10 — Combine / filter Markets as an 80% pop-up (live 1796930004-0e4d)
 - JD: the AggreGator filter sheet (`openAggFilter`, now `.sheet.wide.aggf`) is a pop-up 80% of the screen tall over a blurred page. Phones: a bottom sheet of exactly 80dvh (was about 92%); wider screens: at most 80dvh. The list scrolls inside, the footer (Add all / Remove all, Filter my Markets) stays pinned. The backdrop (`#intm:has(>.sheet.aggf)`) blurs 10px with a light navy veil (was 4px). Only this sheet; other sheets unchanged.
+
+## Dec 10 — Filter pop-up 90% (live 1796930337-c755)
+- JD: Combine / filter Markets is now 90% of the screen tall (phones exactly 90dvh, wider screens at most 90dvh), same blurred backdrop.
