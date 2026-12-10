@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796917667-7f79
+  - Latest version: 1796918072-c1c4
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1411,3 +1411,7 @@ Scorecard (Data artifact 47d4dc41-4fe3-4229-af96-21693bee0a94) now shows before/
 - White (pre-flip #000) list: market tiles `a.cat`, quick links, unselected pills/segments/scope buttons, sort buttons, header picker, home cards and buttons, inputs/selects/textareas, search and basket buttons, set cards, co-owner chips, basket cards, search/inbox/aglist lists, join bars. Selected (`.on`) pills keep their tint. Board cards come from the card colour lab (light default white).
 - The bid/offer darker override on the join bar was removed (bar is white now; standard amber/teal pass on white).
 - Checks: err/err_light clean, jump 32, contrast scan clean apart from the known pinball outline-layer false positive.
+
+## Dec 10: sub-tabs and Search row (1796918072-c1c4)
+- `.bsc` (Games / Consoles / Accessories / Baskets text tabs in the market component) taken out of the light-mode white list; they're text tabs, not buttons.
+- Search group (`.brgrp`): no side padding; the shortcut row (`.brquick`) has 10px at each end with `scroll-padding-inline:10px`, so cards scroll under the group's border on both sides; the "Search" label sits 10px in, level with the first card.

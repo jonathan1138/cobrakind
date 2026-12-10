@@ -5368,9 +5368,15 @@ html[data-theme=light] #band .list>:is(.tickw,a.tick,.hrow),html[data-theme=ligh
    shade under Reddit's); everything you can tap (tiles, cards, rows, pills, pickers, fields) is white with its hairline.
    Selected pills and tabs keep their tint. Written pre-flip: #121316 shows #EBECEF and #000 shows white. */
 html[data-theme=light]{background:#121316;--pg:#121316;--board:#121316;--hubboard:#121316;--hdsolid:#121316}
-html[data-theme=light] body :is(a.cat,.brquick a,button.pill:not(.on),a.setcard,a.btmk,a.cowc,a.pbtn,a.pa.ghost,.bkbtn,.joinrow,.mkp,.bsc:not(.on),.sortb,a.hmcard,a.brbrowse:not(.on),.srbtn:not(.on),.prints>div,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,.bkrv,.seg>button:not(.on),.bkdims>button:not(.on),.btn.ghost,a.aggbtn,a.hubnew,.modesw>button:not(.on),.addph,.pngrp>a:not(.on),a.hmbtn,label.favsrch,.srselw,.chipddb,a.wlsearch,.clcard,.clit,.srres,.inbox,.aglist,#zz#zz){background-color:#000!important}
+html[data-theme=light] body :is(a.cat,.brquick a,button.pill:not(.on),a.setcard,a.btmk,a.cowc,a.pbtn,a.pa.ghost,.bkbtn,.joinrow,.mkp,.sortb,a.hmcard,a.brbrowse:not(.on),.srbtn:not(.on),.prints>div,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,.bkrv,.seg>button:not(.on),.bkdims>button:not(.on),.btn.ghost,a.aggbtn,a.hubnew,.modesw>button:not(.on),.addph,.pngrp>a:not(.on),a.hmbtn,label.favsrch,.srselw,.chipddb,a.wlsearch,.clcard,.clit,.srres,.inbox,.aglist,#zz#zz){background-color:#000!important}
 html[data-theme=light] body .tabbar{background:#121316!important}
 html[data-theme=light] body .dock .btn{background:#121316!important}
+/* Dec 10 (JD): the Search group's shortcut row scrolls from border to border, so cards slide out under the group's
+   edge on both sides (it used to clip 10px inside the left edge and at the right border). The row keeps 10px of
+   padding at each end, and the "Search" label lines up with the first card's edge. */
+html body .brgrp{padding-left:0!important;padding-right:0!important}
+html body .brgrp>.brquick,html body .brgrp>.brquick.b3{padding-left:10px!important;padding-right:10px!important;scroll-padding-inline:10px}
+html body .brgrp>.brlab{margin-left:10px!important;margin-right:10px!important}
 html[data-theme=light] body .w>.joinrow{box-shadow:0 -1px 0 rgba(255,255,255,.12),0 -8px 18px -12px rgba(255,255,255,.35)!important}
 /* the Map pill and the map's Close keep their dark-mode look (navy glass, bright marigold-to-cyan edge) so the blend reads */
 html[data-theme=light] :is(.mapcta,.mapft .mapclose){filter:invert(1) hue-rotate(180deg)}
