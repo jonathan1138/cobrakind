@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796940206-9f3d
+  - Latest version: 1796941077-a54a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1529,3 +1529,21 @@ Built on top of 1796922100-de63.
   - The board (opaque, page colour, after them in the DOM, so it paints on top) slides over them like a card, with a soft top shadow that peaks early and fades as it docks. In light mode the shadow is written light, so it shows dark after the page inversion.
 - No 3D and no reduced-motion branch any more (the motion is gentle and follows the finger).
 - The receding picture shows through the glass app header as a blur near the end. That's the header's normal glass look.
+
+## Dec 10 — L2 sheet review: performance and hardening (live 1796941077-a54a)
+- JD: "make sure it's optimal / bullet proof and always performant – it will be used a lot".
+- **Browser-driven where possible:** if `CSS.supports('animation-timeline: scroll()')` (Chrome, newer Safari), each header box gets `animation: lfk linear both; animation-timeline: scroll(root block); animation-range: 0px <S>px` with `--lfy` = 0.6·S. The browser moves them in step with the scroll, no script per frame. Otherwise `lfApply` runs inside the scroll event itself (no extra frame of lag), and right after the script's own `scrollTo` calls. `localStorage ck-lfjs=1` forces the script path for testing. Pointer events (off past half) are toggled by script only when the threshold is crossed.
+- **Shadow:** a fixed box-shadow on `<i class="lfsh">` (last child of `.book.gbk`, absolute top), fading by opacity (`@keyframes lfs` / `lfShade`, same curve). Previously the board's own box-shadow was repainted every frame. Light mode colour comes from CSS.
+- **Layers:** `.lfx` keeps `will-change:transform,opacity` while the page is open, so no layer churn at the start of each gesture.
+- **Measuring:** uses layout offsets (`lfPos`, offsetTop chain), so it never undoes the transforms or restarts animations, and only writes values that changed (`el.__lf`). Re-measure triggers (`lfRe`, 80 ms debounce, postponed during a drag, fling or settle):
+  - a re-render of the header or board (MutationObserver that ignores rows loading in the columns and acts only on the header / board parent);
+  - size changes (ResizeObserver on the header boxes and the page column: pictures, fonts, wrapping, details opening);
+  - a width change only (iPhone toolbars change the height), or any resize when the dock is clamped;
+  - a route change, which also stops a fling and a settle and clears the touch count.
+- The dock distance is clamped to the page's max scroll. Settling follows your direction: moving up docks past 20%, moving down opens below 80%, and the duration scales with the distance.
+- Flings use a native-like slow-down (0.998/ms). Velocity comes from touch timestamps. A fling stops on any touch, a route change, the page being hidden, or its column leaving the page.
+- Not changed: every page already has a non-passive window touch listener (the edge-swipe Back gesture), so scoping these listeners to the board wouldn't let the browser scroll any earlier. Their early exits are one property check.
+- Tests in `tools/check/l2sheet/` (Playwright, needs `CKROOT` and Chrome; CDP touch drags; add `js` for the script path):
+  - `fold_test.py`: settle, drag to dock, fling handoff, pull back.
+  - `fold_edge.py`: re-render, desktop and phone widths, height change, frame timing at 4× CPU throttle (median 16.7 ms, p95 16.8 ms on both paths), scroll handler cost.
+  - `fold_shots.py`: screenshots at 25/50/75/92%.

@@ -6149,6 +6149,14 @@ html[data-theme=light] body :is(#app .mtabw.aggline .gear,#zz#zz#zz){background:
 .bkst-art .clfk .pnob{max-width:120px}
 html body .l2p .l2pi>.pnob{max-width:none;width:100%}
 html[data-theme=light] .pnob{filter:invert(1) hue-rotate(180deg)}
+
+/* L2 SHEET (Dec 10): the item header recedes behind the board; see the L2 SHEET script block */
+@keyframes lfk{to{transform:translateY(var(--lfy,0px)) scale(.92);opacity:.3}}
+@keyframes lfs{0%{opacity:0}25%{opacity:1}99.5%{opacity:.5}100%{opacity:0}}
+.lfx{will-change:transform,opacity}
+.book>.lfsh{position:absolute;left:0;right:0;top:0;height:24px;border-radius:12px 12px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;will-change:opacity;display:block}
+html[data-theme=light] .book>.lfsh{box-shadow:0 -14px 30px rgba(255,255,255,.22)}
+@media(min-width:761px){.book>.lfsh{display:none}}
 </style>
 </head>
 <body>
@@ -12337,62 +12345,94 @@ addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(
    - Scroll-linked: f = scrollY / distance to dock, so it moves exactly with your finger. Transforms and opacity only.
    - Dragging up on a board column while the board is not docked moves the page first; once docked, the rest of the same
      drag and its fling scroll the column. Pulling a column at its top back down moves the page (pull-to-page, Dec 9).
-   - When scrolling stops part-way, it settles open or docked (past 40% it docks).
+   - When scrolling stops part-way, it settles the way you were going (up: docks past 20%; down: opens below 80%).
+   - Performance (Dec 10 review): the browser runs it as a scroll-driven CSS animation where it can (no script per frame);
+     otherwise it's applied inside the scroll event itself. The board's shadow is a fixed shadow that only fades (opacity), not a
+     repainted box-shadow. The boxes keep their layers (will-change) while the page is open. Measuring reads layout offsets
+     (never undoes the transforms) and only writes values that changed. It re-measures on a re-render, a size change
+     (ResizeObserver: pictures, fonts, wrapping, details opening) or a width change, never in the middle of a drag, fling or settle.
    Phones only (760px and narrower); not on the full-screen board sheet (#l2m). */
-const LF={on:false,els:[],S:0,f:-1,bk:null,touch:0,anim:0,mom:0};
+const LF={on:false,els:[],S:0,f:-1,bk:null,sh:null,css:false,pe:false,clamp:false,touch:0,anim:0,mom:0,dir:0,ly:0,w:innerWidth,ro:null,obs:[]};
+/* Where the browser has scroll-driven CSS animations (Chrome, new Safari), the browser itself moves the header and the
+   shadow in step with the scroll, off the main thread: no script runs per frame. Elsewhere lfApply does it on each
+   scroll event. localStorage ck-lfjs=1 forces the script path (for testing). */
+const LFCSS=(()=>{try{return CSS.supports('animation-timeline: scroll()')&&CSS.supports('animation-range: 0px 10px')}catch(e){return false}})();
+/* page position from layout offsets: unaffected by our own transforms, so measuring never has to undo them */
+function lfPos(el){let x=0,y=0;for(let n=el;n;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return [x,y]}
+function lfUnstyle(el){const s=el.style;s.transform=s.opacity=s.transformOrigin=s.pointerEvents='';s.animation='';s.animationTimeline='';s.animationRange='';s.removeProperty('--lfy');el.classList.remove('lfx');delete el.__lf}
+function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(LF.ro)LF.ro.disconnect();LF.obs=[];LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;LF.sh=null;LF.pe=false}
 function lfMeasure(){
- LF.els.forEach(x=>{x.el.style.transform='';x.el.style.opacity='';x.el.style.transformOrigin='';x.el.style.willChange='';x.el.style.pointerEvents=''});if(LF.bk){LF.bk.style.boxShadow='';LF.bk.style.willChange=''}
- LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;
- if(innerWidth>760)return;
- const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||!bk.parentElement)return;
+ if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
+ const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
-  if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky')return;const r=el.getBoundingClientRect();if(r.height<1)return;L.push({el,t:r.top+scrollY,l:r.left})};
- for(let n=bk.parentElement.firstElementChild;n&&n!==bk;n=n.nextElementSibling){if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
- if(!L.length)return;
+  if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky'||el.offsetHeight<1)return;const [l,t]=lfPos(el);L.push({el,l,t})};
+ const tops=[];for(let n=bk.parentElement.firstElementChild;n&&n!==bk;n=n.nextElementSibling){tops.push(n);if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
+ if(!L.length){lfOff();return}
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
- const top=bk.getBoundingClientRect().top+scrollY;LF.S=Math.round(top-hb);if(LF.S<40)return;
- /* one shared origin (the top centre of the header area), so the pieces shrink together like one page */
- const W=bk.parentElement.getBoundingClientRect(),ox=W.left+W.width/2,oy=Math.min(...L.map(x=>x.t));
- L.forEach(x=>{x.el.style.transformOrigin=`${(ox-x.l).toFixed(1)}px ${(oy-x.t).toFixed(1)}px`});
- LF.light=document.documentElement.dataset.theme==='light';LF.els=L;LF.bk=bk;LF.on=true;lfApply(true)}
-function lfApply(force){if(!LF.on)return;const f=Math.max(0,Math.min(1,scrollY/LF.S));if(!force&&Math.abs(f-LF.f)<.0005)return;LF.f=f;
- const y=(f*LF.S*.6).toFixed(1),k=(1-.08*f).toFixed(4),o=(1-.7*f).toFixed(3),mid=f>0&&f<1;
- LF.els.forEach(x=>{x.el.style.transform=f?`translateY(${y}px) scale(${k})`:'';x.el.style.opacity=f?o:'';x.el.style.willChange=mid?'transform,opacity':'';x.el.style.pointerEvents=f>.5?'none':''});
- /* the sheet's top-edge shadow (light mode is drawn inverted: a light shadow shows dark) */
- const a=f&&f<1?(.5*Math.min(1,f*4)*(1-f*.5)).toFixed(3):0;LF.bk.style.boxShadow=a?`0 -14px 30px ${LF.light?`rgba(255,255,255,${(a*.45).toFixed(3)})`:`rgba(0,0,0,${a})`}`:''}
-(()=>{let raf=0;const q=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;lfApply()})};addEventListener('scroll',q,{passive:true});
- let mt=0;const re=()=>{clearTimeout(mt);mt=setTimeout(()=>{try{lfMeasure()}catch(e){}},60)};
- addEventListener('ck:routed',re);addEventListener('resize',re);addEventListener('load',re);try{document.fonts.ready.then(re)}catch(e){}
- app.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG'&&!(e.target.closest&&e.target.closest('.lvcol')))re()},true);
- addEventListener('scroll',()=>{if(!LF.on&&!LF.els.length&&innerWidth<=760&&app.querySelector('.book.gbk'))re()},{passive:true});
- /* a re-render (condition, storage, tab) builds new rows: measure again; ignore our own style writes */
- new MutationObserver(M=>{if(M.some(m=>m.type==='childList'&&[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&!(n.closest&&n.closest('.lvcol')))))re()}).observe(app,{childList:true,subtree:true});
- /* settle open or shut once scrolling stops part-way */
+ const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.round(Math.min(top-hb,max));if(S<40){lfOff();return}
+ const css=LFCSS&&!(()=>{try{return localStorage.getItem('ck-lfjs')}catch(e){return null}})();
+ const keep=new Set(L.map(x=>x.el));LF.els.forEach(x=>{if(!keep.has(x.el))lfUnstyle(x.el)});
+ if(LF.sh&&LF.sh.parentElement!==bk){LF.sh.remove();LF.sh=null}
+ let sh=LF.sh||bk.querySelector(':scope>.lfsh');if(!sh){sh=document.createElement('i');sh.className='lfsh';sh.setAttribute('aria-hidden','true');bk.appendChild(sh)}
+ /* one shared origin (the top centre of the header area), so the pieces shrink together like one page; only changed values are written */
+ const ox=lfPos(bk.parentElement)[0]+bk.parentElement.offsetWidth/2,oy=Math.min(...L.map(x=>x.t)),y=(S*.6).toFixed(1)+'px',rng=`0px ${S}px`;
+ const anim=(el,name)=>{const s=el.style,m=el.__lf||(el.__lf={});
+  if(css){if(m.y!==y&&name==='lfk'){s.setProperty('--lfy',y);m.y=y}if(m.a!==name){s.transform='';s.opacity='';s.animation=name+' linear both';s.animationTimeline='scroll(root block)';m.a=name;m.r=''}if(m.r!==rng){s.animationRange=rng;m.r=rng}}
+  else if(m.a){s.animation='';s.animationTimeline='';s.animationRange='';m.a=m.r=''}};
+ L.forEach(x=>{const m=x.el.__lf||(x.el.__lf={}),o=`${(ox-x.l).toFixed(1)}px ${(oy-x.t).toFixed(1)}px`;if(m.o!==o){x.el.style.transformOrigin=o;m.o=o}if(!m.c){x.el.classList.add('lfx');m.c=1}anim(x.el,'lfk')});
+ anim(sh,'lfs');if(!css&&sh.__lf&&!sh.__lf.a)sh.style.animation='';
+ /* sizes: a picture or font loading, text wrapping, a details panel opening; observed once per set of boxes */
+ const obs=[...tops,...L.map(x=>x.el),bk.parentElement];
+ if(!LF.ro&&'ResizeObserver' in window)LF.ro=new ResizeObserver(()=>lfRe());
+ if(LF.ro&&(obs.length!==LF.obs.length||obs.some((e,i)=>e!==LF.obs[i]))){LF.ro.disconnect();obs.forEach(e=>LF.ro.observe(e));LF.obs=obs}
+ LF.els=L;LF.bk=bk;LF.sh=sh;LF.S=S;LF.clamp=top-hb>max;LF.css=css;LF.on=true;LF.f=-1;LF.ly=scrollY;lfApply()}
+/* shadow strength along the way: up fast, easing off as it docks, gone once docked (same curve as @keyframes lfs) */
+const lfShade=f=>f<=0||f>=1?'0':(f<.25?f/.25:1-(f-.25)/.75*.5).toFixed(3);
+function lfApply(){if(!LF.on)return;const y=scrollY,f=Math.max(0,Math.min(1,y/LF.S));if(y!==LF.ly){LF.dir=y>LF.ly?1:-1;LF.ly=y}if(f===LF.f)return;LF.f=f;
+ const pe=f>.5;if(pe!==LF.pe){LF.pe=pe;LF.els.forEach(x=>{x.el.style.pointerEvents=pe?'none':''})}
+ if(LF.css)return;
+ const t=f?`translateY(${(f*LF.S*.6).toFixed(1)}px) scale(${(1-.08*f).toFixed(4)})`:'',o=f?(1-.7*f).toFixed(3):'';
+ for(const x of LF.els){x.el.style.transform=t;x.el.style.opacity=o}LF.sh.style.opacity=lfShade(f)}
+let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.mom||LF.anim){lfRe();return}try{lfMeasure()}catch(e){try{lfOff()}catch(x){}}},80)}
+(()=>{
+ /* script path: apply right in the scroll event (one per frame), not a frame later */
+ let st=0;
+ addEventListener('scroll',()=>{if(!LF.on)return;try{lfApply()}catch(e){}if(!LF.anim){clearTimeout(st);st=setTimeout(settle,150)}},{passive:true});
+ addEventListener('ck:routed',()=>{stopMom();cancelAnimationFrame(LF.anim);LF.anim=0;LF.touch=0;lfRe()});
+ /* iPhone Safari resizes the height as its toolbars slide: only a width change (or a clamped dock) needs measuring */
+ addEventListener('resize',()=>{if(innerWidth!==LF.w||LF.clamp){LF.w=innerWidth;lfRe()}});
+ addEventListener('visibilitychange',()=>{if(document.hidden){stopMom();cancelAnimationFrame(LF.anim);LF.anim=0;LF.touch=0}});
+ /* a re-render (condition, storage, tab, board sheet) swaps the boxes: measure again. Rows loading in the columns don't count */
+ new MutationObserver(M=>{if(!LF.on){if(innerWidth<=760&&M.some(m=>m.addedNodes.length))lfRe();return}
+  if(!LF.bk.isConnected||LF.bk.closest('#l2m')||LF.els.some(x=>!x.el.isConnected)){lfRe();return}
+  const P=LF.bk.parentElement;if(M.some(m=>m.target===P||(m.target.classList&&m.target.classList.contains('ghead'))))lfRe()}).observe(app,{childList:true,subtree:true});
+ /* settle open or docked once scrolling stops part-way, the way you were going: up docks past 20%, down opens past 20% */
  const ease=t=>1-Math.pow(1-t,3);
- const settle=()=>{if(!LF.on||LF.touch||LF.mom)return;const y=scrollY;if(y<=0||y>=LF.S)return;const to=y/LF.S>.4?LF.S:0,t0=performance.now(),dur=280;
-  cancelAnimationFrame(LF.anim);const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,Math.round(y+(to-y)*ease(k)));if(k<1)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)};
- let st=0;addEventListener('scroll',()=>{if(LF.anim)return;clearTimeout(st);st=setTimeout(settle,150)},{passive:true});
+ function settle(){if(!LF.on||LF.touch||LF.mom||LF.anim)return;const y=scrollY;if(y<=0||y>=LF.S)return;const f=y/LF.S,to=(LF.dir>=0?f>.2:f>.8)?LF.S:0,t0=performance.now(),dur=Math.round(180+200*Math.abs(to-y)/LF.S);
+  const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,Math.round(y+(to-y)*ease(k)));lfApply();if(k<1&&LF.anim)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)}
  /* a drag up on a board column while the board is below the header moves the page first, then the column */
  let T=null,pr=0;
- const flush=()=>{pr=0;if(!T&&!LF.mom)return;const o=T||LF.mom;try{window.scrollTo(0,o.py);o.l.scrollTop=o.ly}catch(e){T=null;LF.mom=0}};
- const move=(o,a)=>{const lmax=o.l.scrollHeight-o.l.clientHeight;
+ const flush=()=>{pr=0;const o=T||LF.mom;if(!o)return;try{window.scrollTo(0,o.py);o.l.scrollTop=o.ly;lfApply()}catch(e){T=null;LF.mom=0}};
+ const move=(o,a)=>{const lmax=Math.max(0,o.l.scrollHeight-o.l.clientHeight);
   if(a>0){const p=Math.min(a,Math.max(0,LF.S-o.py));o.py+=p;o.ly=Math.min(lmax,o.ly+a-p)}
   else{const b=-a,lr=Math.min(b,o.ly);o.ly-=lr;o.py=Math.max(0,o.py-(b-lr))}
   if(!pr)pr=requestAnimationFrame(flush)};
- const stopMom=()=>{if(LF.mom){cancelAnimationFrame(LF.mom.raf);LF.mom=0}};
- document.addEventListener('touchstart',e=>{LF.touch=e.touches.length;cancelAnimationFrame(LF.anim);LF.anim=0;stopMom();T=null;
-  if(!LF.on||e.touches.length!==1)return;const l=e.target.closest&&e.target.closest('#app .book.gbk .lvcol');if(!l||l.closest('#l2m')||scrollY>=LF.S-1)return;
+ function stopMom(){if(LF.mom){cancelAnimationFrame(LF.mom.raf);LF.mom=0}}
+ document.addEventListener('touchstart',e=>{LF.touch=e.touches.length;if(LF.anim){cancelAnimationFrame(LF.anim);LF.anim=0}stopMom();T=null;
+  if(!LF.on||e.touches.length!==1)return;const l=e.target.closest&&e.target.closest('.lvcol');if(!l||!LF.bk.contains(l)||scrollY>=LF.S-1)return;
   const t=e.touches[0];T={l,x0:t.clientX,y0:t.clientY,fy:t.clientY,mode:0,V:[],py:scrollY,ly:l.scrollTop}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!T)return;const t=e.touches[0];
   if(!T.mode){const dx=t.clientX-T.x0,dy=t.clientY-T.y0;if(!dx&&!dy)return;if(dy<0&&-dy>=Math.abs(dx)){T.mode=1;T.py=scrollY;T.ly=T.l.scrollTop}else{T=null;return}}
-  if(e.cancelable)e.preventDefault();const a=T.fy-t.clientY;T.fy=t.clientY;move(T,a);T.V.push([performance.now(),a]);if(T.V.length>8)T.V.shift()},{passive:false});
- const end=e=>{LF.touch=e.touches?e.touches.length:0;if(!T){return}const o=T;T=null;if(!o.mode)return;if(pr){cancelAnimationFrame(pr);pr=0}window.scrollTo(0,o.py);o.l.scrollTop=o.ly;
-  const now=performance.now(),R=o.V.filter(v=>now-v[0]<100);let v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
-  if(Math.abs(v)<.05){setTimeout(settle,0);return}
-  let last=now;LF.mom={l:o.l,py:o.py,ly:o.ly,raf:0};
-  const step=t=>{const m=LF.mom;if(!m)return;const dt=Math.min(32,t-last);last=t;move(m,v*dt);v*=Math.pow(.95,dt/16);
-   const lmax=m.l.scrollHeight-m.l.clientHeight,stuck=(v>0&&m.py>=LF.S&&m.ly>=lmax)||(v<0&&m.py<=0&&m.ly<=0);
-   if(Math.abs(v)>.02&&!stuck)m.raf=requestAnimationFrame(step);else{LF.mom=0;setTimeout(settle,0)}};
+  if(e.cancelable)e.preventDefault();const a=T.fy-t.clientY;T.fy=t.clientY;if(a){LF.dir=a>0?1:-1;move(T,a)}T.V.push([e.timeStamp||performance.now(),a]);if(T.V.length>8)T.V.shift()},{passive:false});
+ const end=e=>{LF.touch=e.touches?e.touches.length:0;const o=T;T=null;if(!o||!o.mode)return;if(pr){cancelAnimationFrame(pr);pr=0}
+  try{window.scrollTo(0,o.py);o.l.scrollTop=o.ly;lfApply()}catch(x){return}
+  const now=o.V.length?o.V[o.V.length-1][0]:0,R=o.V.filter(v=>now-v[0]<100);let v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
+  if(Math.abs(v)<.05){clearTimeout(end.t);end.t=setTimeout(settle,60);return}
+  let last=performance.now();LF.mom={l:o.l,py:o.py,ly:o.ly,raf:0};
+  /* the fling: native-like slow-down (0.998 per ms), page first up to the dock, then the column */
+  const step=t=>{const m=LF.mom;if(!m)return;const dt=Math.min(32,Math.max(1,t-last));last=t;move(m,v*dt);v*=Math.pow(.998,dt);
+   const lmax=Math.max(0,m.l.scrollHeight-m.l.clientHeight),stuck=!m.l.isConnected||(v>0&&m.py>=LF.S&&m.ly>=lmax)||(v<0&&m.py<=0&&m.ly<=0);
+   if(Math.abs(v)>.03&&!stuck)m.raf=requestAnimationFrame(step);else{LF.mom=0;clearTimeout(end.t);end.t=setTimeout(settle,60)}};
   LF.mom.raf=requestAnimationFrame(step)};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
 })();
