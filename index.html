@@ -5387,6 +5387,23 @@ html body :is(.w:not(.rt) .book .lvl>div.r.l2p .px,#zzcb#zzcb#zzcb){color:var(--
    see-through and the rest light blue), the lab's dark card colour in dark mode */
 html body :is(.w.rt .book .lvl>div.rvopen:not(:empty),#zz#zz#zz){background:var(--ckd-bg,#112233)!important}
 html[data-theme=light] body :is(.w.rt .book .lvl>div.rvopen:not(:empty),#zz#zz#zz){background:var(--ckl-bg,#000)!important}
+/* Dec 10 (JD), light mode: home market sections are white cards with the markets as list rows (hairline between rows,
+   none under the last row), on the page grey. Pre-flip: #000 shows white, #181A1D shows the #E3E5E8 hairline. */
+html[data-theme=light] body :is(#app .gpanel,#zz#zz#zz){background:#000!important;border:0!important;box-shadow:inset 0 0 0 1px #181A1D,0 1px 2px rgba(255,255,255,.06)!important}
+html[data-theme=light] body :is(#app .gpanel .cats:has(>a.cat.go),#zz#zz#zz){gap:0 16px!important}
+html[data-theme=light] body :is(#app .gpanel a.cat.go,#zz#zz#zz){background-color:#000!important;border:0!important;border-radius:0!important;box-shadow:inset 0 -1px 0 #181A1D!important;padding-left:2px!important;padding-right:2px!important}
+html[data-theme=light] body :is(#app .gpanel a.cat.go:last-child,#zz#zz#zz){box-shadow:none!important}
+@media(max-width:760px){html[data-theme=light] body :is(#app .gpanel a.cat.go:nth-last-child(2):nth-child(odd),#zz#zz#zz){box-shadow:none!important}}
+html[data-theme=light] body :is(#app .gpanel a.cat.go:hover,#zz#zz#zz){background-color:#0B0C0E!important}
+/* side menu (☰), light mode: grey like the page, the profile block and each group (Yours, Explore, Account) a white card */
+html[data-theme=light] body .ckdrawer{background:#121316!important}
+html[data-theme=light] body :is(.ckdrawer>.dkh,.ckdrawer>.dkgrp,#zz#zz){background:#000;border-radius:14px;box-shadow:inset 0 0 0 1px #181A1D,0 1px 2px rgba(255,255,255,.06)}
+html[data-theme=light] body .ckdrawer>.dkh{padding:12px 12px}
+html[data-theme=light] body .ckdrawer>.dkgrp{margin-top:12px;padding:10px 4px 6px}
+html[data-theme=light] body .ckdrawer>.dkgrp>p{margin-top:2px}
+/* home sample market card, light mode: white card, same marigold-to-cyan edge, no tinted glow */
+html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--cobra) 55%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,var(--kind) 55%,transparent)) border-box!important;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)!important}
+html[data-theme=light] body .hmbook::before{display:none}
 /* Dec 10 (JD): AggreGator and Start a market are quiet text actions now, not pills: icon + label, no box, one on each side */
 html body .hubbtns .aggbtn,html body .hubbtns .hubnew{width:auto!important;min-width:0!important;height:auto!important;padding:6px 2px!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;font:600 14px Inter,sans-serif!important;gap:8px!important}
 html body .hubbtns .aggbtn{color:var(--kind)!important}html body .hubbtns .hubnew{color:var(--cobra)!important}

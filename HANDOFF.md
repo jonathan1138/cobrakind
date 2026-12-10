@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796920453-e7a9
+  - Latest version: 1796922100-de63
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1430,3 +1430,9 @@ Scorecard (Data artifact 47d4dc41-4fe3-4229-af96-21693bee0a94) now shows before/
 
 ## Dec 10: Blotter / profile tabs white content (1796920453-e7a9)
 - Light-mode white list adds `.pbody .pcard` (every content panel on the 17 profile tabs: Blotter, Deals, Listings, Baskets, Following, rating, Profile, Account, Privacy, Notifications, Contact, Payments, Safety, Help, My markets), `a.admtool` and `.admrow` (admin console). Tab bar (`.pnav`) and Active/Archived segments stay on the grey.
+
+## Dec 10: home sections, side menu, sample card (1796922100-de63)
+- JD picked option C: in light mode each home market section (`.gpanel`) is a white card (hairline + soft shadow) and its markets (`a.cat.go`) are list rows with a hairline between them, none under the last row (phones: last pair), light grey on hover.
+- Side menu (☰ `.ckdrawer`), light mode: grey background; the profile block (`.dkh`) and each group (Yours, Explore, Account: `.dkgrp`) are white cards.
+- Home sample market card (`.hmbook`), light mode: white fill, same marigold-to-cyan edge, no tinted glow.
+- Dark mode unchanged for all three.
