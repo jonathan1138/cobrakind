@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796880095-a81f
+  - Latest version: 1796880377-034e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1361,4 +1361,7 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - Light mode: every market-component card (Markets `.hlist>.hrow`, Listings and Reviews `.half .list>.tickw / a.tick`) and every item-board card (`.book .lvl>div.l2p`, its `.fill` transparent) is plain white (pre-flip `#000`). The price-tier shading on L2 cards is gone in light mode.
 - Dark mode: the market-component cards (all three tabs) take the L2 board's off-blue `#112233`. L2 itself is unchanged in dark mode.
 - The rules win over the old `background-color:transparent!important` (Reviews tiles) via `:is(..., #zzbg#zzbg#zzbg)`.
+
+## 1796880377-034e: desktop pull-to-page with the wheel / trackpad
+- Same rule as the phone pull, for wheel events on the market-component lists and L2 columns: a wheel gesture (events under 160 ms apart) that **starts** upward on a list already at its top scrolls the page (`preventDefault` + `scrollBy`, deltaMode lines ×16, pages ×innerHeight); a gesture that starts inside the list stays in the list even when it reaches the top part-way. Ctrl-wheel (zoom) and sideways gestures are left alone.
 

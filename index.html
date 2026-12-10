@@ -11852,6 +11852,13 @@ $('#fav').onclick=e=>{e.stopPropagation();openFav()};{const b=$('#mk'),m=$('#mkm
   let v=R.reduce((a,b)=>a+b[1],0)/Math.max(16,now-R[0][0]);let last=now;
   const step=t=>{const dt=Math.min(32,t-last);last=t;window.scrollBy(0,-v*dt);v*=Math.pow(.95,dt/16);if(Math.abs(v)>.02&&scrollY>0)raf=requestAnimationFrame(step);else{raf=0;band(false)}};raf=requestAnimationFrame(step)};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+ /* desktop (Dec 9): the same rule for the mouse wheel and trackpad. A wheel gesture (events less than 160 ms apart) that
+    starts upward on a list already at its top scrolls the page; one that starts inside the list stays in the list,
+    even when it reaches the top part-way. */
+ let WG=null,wt=0;
+ document.addEventListener('wheel',e=>{const now=performance.now(),l=e.target.closest&&e.target.closest(SEL);const fresh=now-wt>160;wt=now;
+  if(fresh)WG=(l&&!l.closest('#l2m')&&e.deltaY<0&&l.scrollTop<=1&&scrollY>0&&!e.ctrlKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))?l:null;
+  if(!WG||l!==WG)return;e.preventDefault();const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;window.scrollBy(0,e.deltaY*k)},{passive:false});
 })();
 /* back to top: shows when the page is well down, or a market list is deep and on screen; sits above the tab bar and the join bar */
 (()=>{const b=document.getElementById('totop');if(!b)return;let tk=0,on=false,deep=false,pt=0;
