@@ -5944,8 +5944,13 @@ html body :is(#band .hlist .hsd.a:not(.hfirst)>b,#zzca#zzca){color:var(--cobra)!
 html body :is(#band .hlist .hsd.b:not(.hfirst)>b,#zzcb#zzcb){color:var(--kind)!important}
 html body :is(#band .split:not(.rated) .half.a .tick .px:not(.open),#zzca#zzca#zzca){color:var(--cobra)!important}
 html body :is(#band .split:not(.rated) .half.b .tick .px:not(.open),#zzcb#zzcb#zzcb){color:var(--kind)!important}
-/* Listings tab in light mode: plain white cards (pre-flip black) */
-html[data-theme=light] body #band .split:not(.rated) .half .list>:is(.tickw,a.tick){background:#000!important}
+/* Dec 9 (JD): card backgrounds. Light mode: every market-component card (Markets, Listings, Reviews) and every item-board
+   (L2) card is plain white (pre-flip black). Dark mode: the market-component cards take the L2 board's off-blue #112233. */
+html[data-theme=light] body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,#zzbg#zzbg#zzbg){background:#000!important;background-color:#000!important}
+html[data-theme=light] body #app .w .book .lvl>div.l2p{background:#000!important}
+html[data-theme=light] body #app .w .book .lvl>div.l2p>.fill{background:transparent!important}
+html:not([data-theme=light]) body :is(#band .hlist>.hrow,#band .half .list>.tickw,#band .half .list>a.tick,#zzbg#zzbg#zzbg){background:#112233!important;background-color:#112233!important}
+html:not([data-theme=light]) body #band .half .list>.tickw>a.tick{background:transparent!important}
 </style>
 </head>
 <body>

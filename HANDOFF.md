@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796879380-3a08
+  - Latest version: 1796880095-a81f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1356,4 +1356,9 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 - Listings tab cards are plain white in light mode (pre-flip `#000` on `.list>:is(.tickw,a.tick)`). Dark mode cards unchanged.
 - Pull-to-page now also works on the item board's columns (`#app .book .lvcol`, not the full-screen `#l2m`); `.bpull` goes on the board being pulled. The back-to-top button also counts deep L2 columns.
 - Note: the column headers' blur was already off (`backdrop-filter:none` on `.half.ghd>h3::before` and `.bkh::before`), so the earlier stutter fix that matters is the once-per-frame page move.
+
+## 1796880095-a81f: card backgrounds
+- Light mode: every market-component card (Markets `.hlist>.hrow`, Listings and Reviews `.half .list>.tickw / a.tick`) and every item-board card (`.book .lvl>div.l2p`, its `.fill` transparent) is plain white (pre-flip `#000`). The price-tier shading on L2 cards is gone in light mode.
+- Dark mode: the market-component cards (all three tabs) take the L2 board's off-blue `#112233`. L2 itself is unchanged in dark mode.
+- The rules win over the old `background-color:transparent!important` (Reviews tiles) via `:is(..., #zzbg#zzbg#zzbg)`.
 
