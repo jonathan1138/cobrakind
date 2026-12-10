@@ -1,6 +1,6 @@
 import asyncio
 from playwright.async_api import async_playwright
-U=['home','pinball','games','modern','cars','funko','consoles','makers','pmakers','peras','p-snes','m-electronics','m-aggregator','search']
+U=['home','pinball','games','modern','cars','funko','consoles','makers','pmakers','peras','p-snes','m-electronics','m-aggregator','search','arcade','arcade-all','armakers','argenres','arc-pacman','admin-arcade']
 async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch(executable_path='/usr/bin/google-chrome');errs=[]

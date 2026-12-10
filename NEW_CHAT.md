@@ -17,6 +17,7 @@ Cobra Kind is JD's two-sided marketplace prototype, "Reddit for markets". Every 
 Live markets:
 - Retro video games and modern video games (about 64k games, plus 421 hardware markets)
 - Pinball (about 6,300 machines)
+- Arcade machines (4,739 arcade video games from MAME's driver list; see HANDOFF "Arcade machines market")
 - Cars and trucks
 - Funko Pop, plus 14 other Funko lines
 - Pokémon cards (20,776 English cards, 177 sets; see HANDOFF 1796688915-5ee2)
@@ -37,14 +38,14 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1796922100-de63** (home sections white with list rows, side menu white cards on grey, white sample card; profile/Blotter tabs white content panels; watchlist rows white; review board cards white / card colour; tabs/drop-downs unfilled again, pop-ups grey, L2 prices marigold/cyan, AggreGator/Start as text actions; market sub-tabs unfilled; Search shortcut row scrolls border to border; light mode: grey page #EBECEF, white tappables, after Reddit; all 11 audit fixes: picture lists load in pieces, market rows in batches, labels, AA light-mode colours, fonts non-blocking, meta description; card colour lab: compact on phones, fades while dragging, drag matrix, movable window; lists scroll up to the header rule on all three market tabs; card colour lab in the ☰ menu: one card colour per mode for every board; vendor-link switch for Pokémon/Magic pictures, off by default; pull-to-page on desktop wheel too; cards white in light mode on the market component and L2, off-blue #112233 in dark mode on the market component; MC prices marigold/cyan again, white listing cards in light mode, pull-to-page on L2 too; smoother pull on Listings; pull a market list at its top to move the page; back-to-top button; deal step "Paid", no escrow wording; header market picker, centred on phones instead of search; sortable search columns; ☰ icon marigold outside, cyan inside; market tabs equal height with the same frame rules; logo: hidden heart, snake deep teal in dark / ocean in light; markets marigold and cyan; reviews and buy/sell green and red). Always confirm it with `get_artifact` before publishing |
+| Latest version | **1796924454-11dc** (Arcade machines market: 4,739 arcade games from MAME, Format chips, generic / drawn / real pictures, admin image page; home sections white with list rows, side menu white cards on grey, white sample card; profile/Blotter tabs white content panels; watchlist rows white; review board cards white / card colour; tabs/drop-downs unfilled again, pop-ups grey, L2 prices marigold/cyan, AggreGator/Start as text actions; market sub-tabs unfilled; Search shortcut row scrolls border to border; light mode: grey page #EBECEF, white tappables, after Reddit; all 11 audit fixes: picture lists load in pieces, market rows in batches, labels, AA light-mode colours, fonts non-blocking, meta description; card colour lab: compact on phones, fades while dragging, drag matrix, movable window; lists scroll up to the header rule on all three market tabs; card colour lab in the ☰ menu: one card colour per mode for every board; vendor-link switch for Pokémon/Magic pictures, off by default; pull-to-page on desktop wheel too; cards white in light mode on the market component and L2, off-blue #112233 in dark mode on the market component; MC prices marigold/cyan again, white listing cards in light mode, pull-to-page on L2 too; smoother pull on Listings; pull a market list at its top to move the page; back-to-top button; deal step "Paid", no escrow wording; header market picker, centred on phones instead of search; sortable search columns; ☰ icon marigold outside, cyan inside; market tabs equal height with the same frame rules; logo: hidden heart, snake deep teal in dark / ocean in light; markets marigold and cyan; reviews and buy/sell green and red). Always confirm it with `get_artifact` before publishing |
 | Data | `data/*.json`: markets, platforms plus `data/p/*` per console, search, franchises, pinball, cars, funko. `data/geo/` holds map regions (`mke.json` Milwaukee, `dfw.json` Dallas–Fort Worth) |
 | Map library | `lib/leaflet.js` and `lib/leaflet.css`, vendored |
 | Tests and build scripts | `tools/check` (core checks), `tools/lang` (bad-language gate), `tools/tcg` (card data fetch/build and tests), `tools/maps`, `tools/theme`, `tools/style`, `tools/member`, `tools/games`, `tools/pinball` |
 
 ## 3. How to work: the procedure every change follows
 
-1. **Start the server.** It dies between turns, so start it each turn: `bash tools/check/srv.sh` serves the repo on http://localhost:8765.
+1. **Start the server.** It dies between turns, so start it each turn: `bash tools/check/srv.sh` serves the repo on http://localhost:8765. If a background server isn't allowed, skip it and run every check through `python3 tools/check/local.py <check>.py` instead, which answers localhost:8765 from the repo folder inside the browser.
 2. **Edit** with small Python scripts that replace an exact anchor, and assert the anchor appears exactly once. Add new CSS just before the last `</style>`. Prefer a named block, e.g. `/* MEMBER TIGHTEN — ... */`.
 3. **Run the syntax check:**
    ```
@@ -53,7 +54,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 4. **Run the error sweeps.** Both must print `ERR []`:
    - `timeout 100 python3 tools/check/err.py` (14 routes, desktop and phone)
    - `timeout 100 python3 tools/check/err_light.py` (the same in light mode)
-5. **Run the no-jump check.** It must print **32**. It's slow, so give the shell call a 300000 ms timeout:
+5. **Run the no-jump check.** It must print **40** (32 before the two arcade pages were added on Dec 10). It's slow, so give the shell call a 300000 ms timeout:
    ```
    timeout 280 python3 tools/check/jump.py | grep -c "diffs: none"
    ```
@@ -241,6 +242,7 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 16. **Vendor-link switch for Pokémon and Magic pictures: built (1796881001-ceff), off by default.** Admin → Market images → set the market to Real and "Real pictures from: Vendor link". JD does not want to link yet. Details in HANDOFF's last note.
 17. **Car photos:** only 15 are downloaded; `tools/art/car_photos.py` must run off the workspace (Wikimedia throttles it).
 18. **Logo pack:** `Logo - Cobra Kind.zip` was sent to JD on Dec 9 (SVG + PNG marks, lockups, app icons). Header/favicon at very small sizes may still want a simpler mark.
+19. **Arcade:** upload `Image - Arcade flyers and title screens.zip` (`arcade/` folder, 138 MB, sent Dec 10) to the image host with the others. 1,394 games (mostly obscure Japanese titles) have no real picture; member photos can fill them.
 9. Earlier backlog:
    - Rent / Buy split for real estate
    - replace the Twilight Zone placeholder photo
@@ -249,7 +251,10 @@ JD works **phone-first**, sends screenshots and expects every change to be **tes
 
 ## 9. Recent run of work
 
-**Dec 8–9 (newest)**
+**Dec 10 (newest): Arcade**
+- Arcade machines market: every arcade game from MAME (parents and named official clones), Format = original cabinet / conversion / board (or cartridge for Neo Geo, NAOMI, ST-V…), browse by maker, genre, era and series; generic cabinet, drawn cabinet in the flyer's colours, real flyer or title screen for 3,345 games; `#admin-arcade`. `tools/check/local.py` runs the checks without a server.
+
+**Dec 8–9**
 - New cobra logo (licensed head), hidden heart in the coil, deep teal / ocean snake; logo and wordmark marigold / cyan.
 - Colour roles reset: markets marigold / cyan, reviews green / red, buy / sell actions green / red, stars yellow, prices plain.
 - Phone boards: one "Join this market" bar (item) / "Join the … market" row (category) opening a sheet with the two actions.
