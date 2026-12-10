@@ -6126,6 +6126,12 @@ section.azsec.cg>h3>.cgt svg{transition:transform .2s ease}
 section.azsec.cg.open>h3>.cgt svg{transform:rotate(180deg)}
 section.azsec.cg:not(.open)>.cgb{display:none}
 html[data-theme=light] section.azsec.cg>h3>.cgt{background:#000;border-color:rgba(255,255,255,.14)}
+
+/* Dec 10 (JD): Combine / filter Markets is a pop-up 80% of the screen tall over a blurred page (phones: a bottom sheet of
+   exactly 80%; wider screens: at most 80%), the list scrolling inside with the footer pinned */
+html body #intm:has(>.sheet.aggf){-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;background:rgba(14,21,36,.32)!important}
+html body #intm>.sheet.aggf{max-height:80vh!important;max-height:80dvh!important}
+@media(max-width:760px){html body #intm>.sheet.aggf{height:80vh!important;height:80dvh!important;margin-top:auto}}
 </style>
 </head>
 <body>
@@ -9152,7 +9158,7 @@ async function openAggFilter(tab){
  const draw=()=>{
   const T=TABS.find(t=>t[0]===cur),whole=sel.has('m:'+cur);
   const view=whole?new Set(I.cats[cur]):sel;
-  box.innerHTML=`<div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="af-h"><div class="sheethd"><h2 id="af-h">Combine / filter Markets</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="sheet wide aggf" role="dialog" aria-modal="true" aria-labelledby="af-h"><div class="sheethd"><h2 id="af-h">Combine / filter Markets</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <p class="small">Pick whole markets or single categories from any market where people buy and sell. Everything you pick shows together on one board.</p>
   <nav class="stabs" aria-label="Markets">${aggTabs().map(t=>{const c=cnt(t[0]);return `<button type="button" data-st="${t[0]}" class="${t[0]===cur?'on':''}" aria-pressed="${t[0]===cur}">${esc(t[1])}${c?`<i>${c}</i>`:''}</button>`}).join('')}</nav>
   <div class="mrow"><h3>${esc(T[1])}</h3><button type="button" class="wholem${whole?' on':''}" data-whole="1" aria-pressed="${whole}">${whole?`All ${esc(T[1])} included <span aria-hidden="true">×</span>`:`Include all ${esc(T[1])}`}</button></div>

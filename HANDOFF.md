@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796929552-5679
+  - Latest version: 1796930004-0e4d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1486,3 +1486,6 @@ Built on top of 1796922100-de63.
 - **Category market pages:** `mountBand()` now calls `vwMarket(cfg.mk)`, which puts the same counter under the page title (`.vwc.vwm`, keyed `mk-<category slug>`): Arcade, Pinball, games, Funko, cards, cars, jobs, member markets, and every other page that mounts a board with a category. Tab switches on the board don't count.
 - **Makers pages fold:** `cgEnhance()` also takes `section.azsec` (A to Z letters on pinball, arcade and games makers pages): the letter row is the header, with the number of makers and the chevron, all closed to start, Expand all / Collapse all above. Tapping a letter in the jump bar opens that letter first. Any find field with text on the page opens every group (makers search re-renders, so all matches show).
 - Checks: err / err_light `ERR []`, jump 40.
+
+## Dec 10 — Combine / filter Markets as an 80% pop-up (live 1796930004-0e4d)
+- JD: the AggreGator filter sheet (`openAggFilter`, now `.sheet.wide.aggf`) is a pop-up 80% of the screen tall over a blurred page. Phones: a bottom sheet of exactly 80dvh (was about 92%); wider screens: at most 80dvh. The list scrolls inside, the footer (Add all / Remove all, Filter my Markets) stays pinned. The backdrop (`#intm:has(>.sheet.aggf)`) blurs 10px with a light navy veil (was 4px). Only this sheet; other sheets unchanged.
