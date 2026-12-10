@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796874578-191b
+  - Latest version: 1796875300-ad76
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1313,3 +1313,4 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
   - Header: the search box (`#sf`, still in the DOM, hidden) is replaced by a market picker (`#mkpw` / `#mkp` / `#mkpm`). It shows the market you are in (`mkpCurrent`: the page's own market, the band's `BAND.mk`, the crumb trail, then route prefixes `MKP_SEC`), then up to 5 recently visited markets (localStorage `ck.rmk`, updated on `ck:routed`), then pinned markets (`favList`), then "All markets" and "Search every market". Desktop: in the search box's place (max 420px, 250px at 761-879px). Phones: centred in the header (`mkpCentre` nudges it to the screen centre without touching the logo or avatar).
   - Search lists (pinball, cars, funko, fx, pokemon, mtg, retro and modern games) have column headings: `colHead` / `colSort` / `bindCols`, columns per list in `CC`. Tap to sort, tap again to flip; the Sort menu goes back to its own order. Phones show the headings as small sort pills.
   - Genre cards (`.gengrid`, pinball and modern games): the tags line is bold, the names are regular.
+- 1796875300-ad76: phone header: market picker dead centre and as wide as the logo side allows (`mkpCentre` sets its width to twice the room between the logo and the centre), 38px tall, 14.5px text. To make room the wordmark is 14.5px, the ☰ is 30px wide and the header's side padding is 10px. About 180px wide at 390px, 150px at 360px.

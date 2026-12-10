@@ -5916,7 +5916,11 @@ html body header .srch{display:none!important}
 @media(min-width:761px) and (max-width:879px){.mkpw{max-width:250px}.mkp .mkpic{display:none}.mkp{padding:0 12px 0 14px}}
 @media(max-width:760px){
  html body header .mkpw{display:flex!important;flex:1 1 auto;max-width:none;justify-content:center;margin:0 4px}
- .mkp{width:auto;max-width:100%;height:34px;padding:0 10px 0 12px;gap:6px;border-radius:17px;font-size:13.5px}
+ .mkp{width:auto;max-width:100%;height:38px;padding:0 12px 0 14px;gap:6px;border-radius:19px;font-size:14.5px;justify-content:center}
+ .mkp .mkpl{flex:0 1 auto}
+ html body header .logo span,html body header .logo b{font-size:14.5px}
+ html body header .hd>.hamb{margin-right:-6px;width:30px}
+ html body header .w.hd{padding-left:10px;padding-right:10px}
  .mkp .mkpic{display:none}
  .mkpm{position:fixed;left:50%;top:58px;transform:translateX(-50%);width:min(340px,calc(100vw - 20px))}
 }
@@ -11818,10 +11822,12 @@ function mkpPush(s){if(!s)return;const L=[s,...mkpRecent().filter(x=>x!==s)].sli
 async function mkpUpdate(){let s=null;try{s=await mkpCurrent()}catch(e){}MKP.cur=s;let n='Markets';if(s){const I=await aggIndex();n=I.names[s]||n;mkpPush(s)}
  const l=$('#mkpl');if(l){l.textContent=s?n:'Choose a market';$('#mkp').setAttribute('aria-label',s?'Market: '+n+'. Switch market':'Choose a market')}mkpCentre()}
 /* phones: the pill sits in the middle of the screen when it fits; a long name slides it right, never over the logo */
-function mkpCentre(){const b=$('#mkp'),w=$('#mkpw');if(!b||!w)return;b.style.transform='';if(!matchMedia('(max-width:760px)').matches)return;
- const lg=document.querySelector('header .logo'),me=document.querySelector('header .mew');const r=b.getBoundingClientRect();if(!r.width)return;
- const lo=(lg?lg.getBoundingClientRect().right:0)+8,hi=(me?me.getBoundingClientRect().left:innerWidth)-8;
- let dx=innerWidth/2-(r.left+r.width/2);dx=Math.max(lo-r.left,Math.min(hi-r.right,dx));if(Math.abs(dx)>.5)b.style.transform=`translateX(${Math.round(dx)}px)`}
+function mkpCentre(){const b=$('#mkp'),w=$('#mkpw');if(!b||!w)return;b.style.transform='';b.style.width='';if(!matchMedia('(max-width:760px)').matches)return;
+ /* phones (JD, Dec 9): dead centre, as wide as the room on the logo's side allows (the avatar side mirrors it) */
+ const lg=document.querySelector('header .logo'),me=document.querySelector('header .mew');
+ const lo=(lg?lg.getBoundingClientRect().right:0)+8,hi=(me?me.getBoundingClientRect().left:innerWidth)-8,c=innerWidth/2;
+ const half=Math.max(60,Math.min(c-lo,hi-c));b.style.width=Math.round(half*2)+'px';
+ const r=b.getBoundingClientRect();if(!r.width)return;const dx=c-(r.left+r.width/2);if(Math.abs(dx)>.5)b.style.transform=`translateX(${Math.round(dx)}px)`}
 async function mkpOpen(){const m=$('#mkpm'),b=$('#mkp');const I=await aggIndex();const fav=await favList().catch(()=>[]);
  const row=(s,cls)=>{const t=TABS.find(x=>x[0]===I.catTab[s]);return `<a href="${mkpHref(s)}" class="${cls||''}" role="menuitem"${cls?' aria-current="page"':''}><span><b>${esc(I.names[s])}</b><small>${esc(t?t[1]:'')}</small></span>${LIVE[s]?'<i class="ld" aria-label="Open now"></i>':''}</a>`};
  const cur=MKP.cur&&I.names[MKP.cur]?MKP.cur:null;const seen=new Set(cur?[cur]:[]);
