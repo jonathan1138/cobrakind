@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796862111-f0ef
+  - Latest version: 1796862788-bf91
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1294,3 +1294,4 @@ Every paper Magic printing is now its own market: 111,114 printings of 38,087 ca
 - 1796860696-879d: the item-board row now reads "Join this market · Post a bid or offer" (no title; reviews: "Add your review · Say what you think"), is one slim 46px line and is pinned (`position:fixed`) just above the tab bar on phones; the page gets bottom padding while it shows. The sheet still names the item.
 - 1796861056-bd35: the item-board row is a flat full-width 40px bar (no rounding) sitting exactly on top of the tab bar: `bottom:var(--tbh)`, where `setTbh()` measures the tab bar on load, resize and route change.
 - 1796862111-f0ef: the bar is a solid colour, no gradient: light silver #E6EAF0 with navy text in dark mode, dark grey #1F242C with white text in light mode (pre-flip #D7DCE4); the + is a plain circle in the opposite colour.
+- 1796862788-bf91: join bars (item and category) use the grey of the selected This market / Reviews tab (#262C3A = white 10% on the page), a little darker: #1F2430 in dark, pre-flip #353A47 in light (shows #C0C5D2); plain text colour, white + circle (black in light). The join sheet background is the tab grey #262C3A (shows #CED4E2 in light).
