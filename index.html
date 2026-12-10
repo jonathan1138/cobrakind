@@ -5977,7 +5977,13 @@ html.cksh body :is(#band .half .list>.tickw>a.tick,#zzbg#zzbg#zzbg){box-shadow:n
 .cklab .sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cklab .sw button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(128,128,128,.55);cursor:pointer;padding:0;position:relative}
 .cklab .sw button.on{outline:2px solid var(--kind);outline-offset:2px}
-.cklab .sw input[type=color]{width:38px;height:36px;border:0;padding:0;background:none;cursor:pointer}
+.cklab h3{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.cklab.dragging h3{cursor:grabbing}.cklab.dragging{box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.cklab .ckmx{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.cklab .ckmx .sv{position:relative;height:150px;border-radius:12px;touch-action:none;cursor:crosshair;border:1px solid rgba(128,128,128,.45)}
+.cklab .ckmx .hue{position:relative;height:22px;border-radius:11px;touch-action:none;cursor:pointer;border:1px solid rgba(128,128,128,.45);background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.cklab .ckmx i{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.5);pointer-events:none;box-sizing:border-box}
+.cklab .ckmx .hue i{top:50%;background:transparent}
+.cklab .ckmx :focus-visible{outline:2px solid var(--kind);outline-offset:2px}
 .cklab .sw code{font-size:12px;color:var(--mist)}
 .cklab .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .cklab .acts button{flex:1 1 auto;padding:9px 10px;border-radius:12px;border:1px solid var(--hair);background:rgba(255,255,255,.06);color:var(--bone);font:600 13px Inter,sans-serif;cursor:pointer}
@@ -11919,7 +11925,8 @@ function cardLab(open){let p=document.getElementById('cklab'),pill=document.getE
  <p class="lab-sub">One colour for every card: Markets, Listings, Reviews and item boards. Editing <b>${ML[m]}</b>; switch the mode to set the other.</p>
  <div class="row"><span class="lbl">Mode</span><div class="seg" role="group"><button type="button" data-ckmode="d" class="${m==='d'?'on':''}">Dark</button><button type="button" data-ckmode="l" class="${m==='l'?'on':''}">Light</button></div></div>
  <div class="row"><span class="lbl">Card colour</span><div class="sw">${CKC_PRE[m].map(([n,h])=>`<button type="button" data-ckbg="${h}" class="${v.bg.toUpperCase()===h?'on':''}" title="${n} ${h}" aria-label="${n}" style="background:${m==='l'?ckPre(h):h}"></button>`).join('')}
-  <input type="color" data-ckpick value="${v.bg}" aria-label="Any colour"><code>${v.bg.toUpperCase()}</code></div></div>
+  <code>${v.bg.toUpperCase()}</code></div>
+  <div class="ckmx"><div class="sv" data-cksv role="slider" aria-label="Colour: drag for shade and strength" tabindex="0"><i></i></div><div class="hue" data-ckhue role="slider" aria-label="Colour: drag for hue" tabindex="0"><i></i></div></div></div>
  <div class="row"><span class="lbl">Outline</span>${seg('ol',[['auto','As now'],['none','None'],['soft','Soft'],['strong','Strong']])}</div>
  <div class="row"><span class="lbl">Shadow</span>${seg('sh',[['none','None'],['soft','Soft'],['lifted','Lifted']])}</div>
  <div class="acts"><button type="button" data-ckreset>Reset ${m==='l'?'light':'dark'}</button><button type="button" class="pri" data-cksave>Use for everyone</button></div>
@@ -11927,8 +11934,7 @@ function cardLab(open){let p=document.getElementById('cklab'),pill=document.getE
  // the light-mode swatch preview must be pre-flipped too, since the panel itself is inverted
  const set=(k,val)=>{CKC[m][k]=val;CKC.draft=true;ckSaveLocal();ckApply();cardLab(true)};
  p.querySelectorAll('[data-ckbg]').forEach(b=>b.onclick=()=>set('bg',b.dataset.ckbg));
- const pk=p.querySelector('[data-ckpick]');pk.oninput=()=>{CKC[m].bg=pk.value.toUpperCase();CKC.draft=true;ckSaveLocal();ckApply();p.querySelector('.sw code').textContent=CKC[m].bg};pk.onchange=()=>cardLab(true);
- if(m==='l')pk.style.filter='invert(1) hue-rotate(180deg)';
+ ckMatrix(p,m);
  p.querySelectorAll('[data-ckol]').forEach(b=>b.onclick=()=>set('ol',b.dataset.ckol));
  p.querySelectorAll('[data-cksh]').forEach(b=>b.onclick=()=>set('sh',b.dataset.cksh));
  p.querySelectorAll('[data-ckmode]').forEach(b=>b.onclick=()=>{const want=b.dataset.ckmode==='l';if(want!==isLight()){setTheme(want?'light':'dark')}ckApply();cardLab(true)});
@@ -11938,8 +11944,40 @@ function cardLab(open){let p=document.getElementById('cklab'),pill=document.getE
   try{await db.doc('settings/cards').set({d:CKC.d,l:CKC.l,at:CKC.at});msg.textContent='Saved. Everyone now sees these colours.'}catch(e){msg.textContent='Not shared (no permission or offline). Saved on this device.'}};
  p.querySelector('[data-ckx]').onclick=()=>cardLab(false);
  p.querySelector('[data-ckmin]').onclick=()=>{p.hidden=true;pill.hidden=false};
- p.hidden=false;pill.hidden=true}
+ ckDragPanel(p);p.hidden=false;pill.hidden=true;ckPlace(p)}
+/* Dec 10 (JD): the lab's own colour matrix (the phone's colour picker closed on every tap, because the lab redrew).
+   Drag on the square for shade/strength and on the strip for hue; the colour stays where you let go, nothing redraws.
+   In light mode the matrix is pre-flipped like the swatches, so what you see is what the cards get. */
+const ckHex2Hsv=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+ let H=0;if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}return [H,mx?d/mx:0,mx]};
+const ckHsv2Hex=(H,S,V)=>{const f=n=>{const k=(n+H/60)%6;return V-V*S*Math.max(0,Math.min(k,4-k,1))};return '#'+[5,3,1].map(n=>Math.round(f(n)*255).toString(16).padStart(2,'0')).join('').toUpperCase()};
+function ckMatrix(p,m){const sv=p.querySelector('[data-cksv]'),hu=p.querySelector('[data-ckhue]');if(!sv||!hu)return;
+ let [H,S,V]=ckHex2Hsv(CKC[m].bg);if(m==='l'){sv.style.filter=hu.style.filter='invert(1) hue-rotate(180deg)'}
+ const show=()=>{sv.style.backgroundImage=`linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,hsl(${H},100%,50%))`;
+  const st=sv.firstElementChild,ht=hu.firstElementChild;st.style.left=(S*100)+'%';st.style.top=((1-V)*100)+'%';st.style.background=CKC[m].bg;ht.style.left=(H/360*100)+'%';
+  sv.setAttribute('aria-valuetext',CKC[m].bg);hu.setAttribute('aria-valuenow',Math.round(H))};
+ let sT=0;const put=()=>{CKC[m].bg=ckHsv2Hex(H,S,V);CKC.draft=true;ckApply();show();const c=p.querySelector('.sw code');if(c)c.textContent=CKC[m].bg;
+  p.querySelectorAll('[data-ckbg]').forEach(b=>b.classList.toggle('on',b.dataset.ckbg===CKC[m].bg));const g=p.querySelector('#ckmsg');if(g)g.textContent='Trying on this device only.';
+  clearTimeout(sT);sT=setTimeout(ckSaveLocal,200)};
+ const drag=(el,fn)=>{const go=e=>{const r=el.getBoundingClientRect();fn(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)));put()};
+  el.onpointerdown=e=>{e.preventDefault();e.stopPropagation();try{el.setPointerCapture(e.pointerId)}catch(x){}go(e);el.onpointermove=go;
+   el.onpointerup=el.onpointercancel=ev=>{el.onpointermove=null;try{el.releasePointerCapture(ev.pointerId)}catch(x){}ckSaveLocal()}};
+  el.onclick=e=>e.stopPropagation()};
+ drag(sv,(x,y)=>{S=x;V=1-y});drag(hu,x=>{H=Math.min(359.9,x*360)});
+ sv.onkeydown=e=>{const k={ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,.03],ArrowDown:[0,-.03]}[e.key];if(!k)return;e.preventDefault();S=Math.max(0,Math.min(1,S+k[0]));V=Math.max(0,Math.min(1,V+k[1]));put();ckSaveLocal()};
+ hu.onkeydown=e=>{const k={ArrowLeft:-4,ArrowRight:4}[e.key];if(!k)return;e.preventDefault();H=(H+k+360)%360;put();ckSaveLocal()};
+ show()}
+/* the lab window can be dragged by its title bar and stays where you put it (this device); double-click the title to send it home */
+function ckPlace(p){let q=null;try{q=JSON.parse(localStorage.getItem('ck.labpos'))}catch(e){}if(!q){p.style.left=p.style.top=p.style.bottom='';return}
+ const r=p.getBoundingClientRect(),x=Math.max(4,Math.min(innerWidth-r.width-4,q.x)),y=Math.max(4,Math.min(innerHeight-60,q.y));p.style.left=x+'px';p.style.top=y+'px';p.style.bottom='auto'}
+function ckDragPanel(p){const h=p.querySelector('h3');if(!h)return;
+ h.onpointerdown=e=>{if(e.target.closest('button'))return;e.preventDefault();const r=p.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;try{h.setPointerCapture(e.pointerId)}catch(x){}p.classList.add('dragging');
+  h.onpointermove=ev=>{const x=Math.max(4,Math.min(innerWidth-r.width-4,ev.clientX-dx)),y=Math.max(4,Math.min(innerHeight-60,ev.clientY-dy));p.style.left=x+'px';p.style.top=y+'px';p.style.bottom='auto'};
+  h.onpointerup=h.onpointercancel=()=>{h.onpointermove=null;p.classList.remove('dragging');const b=p.getBoundingClientRect();try{localStorage.setItem('ck.labpos',JSON.stringify({x:Math.round(b.left),y:Math.round(b.top)}))}catch(x){}}};
+ h.ondblclick=e=>{if(e.target.closest('button'))return;try{localStorage.removeItem('ck.labpos')}catch(x){}ckPlace(p)}}
+addEventListener('resize',()=>{const p=document.getElementById('cklab');if(p&&!p.hidden)ckPlace(p)});
 ckApply();ckWatch();
+
 
 /* Dec 9 (JD): market component lists (#band). When a list is already at its top as you start pulling down, the
    page scrolls up instead, with a little momentum. Only then: a list that is mid-way scrolls as before, and the page

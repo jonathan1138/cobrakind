@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796911164-0e0b
+  - Latest version: 1796911909-c6d7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1386,3 +1386,8 @@ JD is starting a new chat with NEW_CHAT.md + this file. Delivered in the old cha
 ## Dec 10 morning: quality audit and list spacing (1796911164-0e0b)
 - Quality scorecard published as its own Data artifact, "Cobra Kind quality scorecard" (slug 47d4dc41-4fe3-4229-af96-21693bee0a94). Inputs and scripts are in /home/claude/work/audit (lh.mjs, axe.py, cc.py, rd.py, mk.py). Top fixes are on that page: the home page loads ~10 MB of art manifests early; the market page has ~19.5k elements; listing aria-labels don't start with the visible title; some light-mode text contrast is just under AA; 9px catalogue codes; desktop "Listing" links under 24px; aria-sort on non-grid headers; breadcrumbs need underlines; the JD avatar contrast; no meta description. None of these are fixed yet.
 - Market component (all three tabs): lists now scroll right up to the header rule instead of clipping 6–8px below it. Markets: `.hoth` margin-bottom 0 and `.hlist` padding-top 8px. Listings and Reviews: the opaque `h3::before` stops 8px above the h3's foot, at the rule. Rows still rest in the same place (190px phone, 161px desktop from the band top).
+
+## Dec 10: card colour lab matrix (1796911909-c6d7)
+- The phone's native colour picker closed on every tap because the lab redrew on `change`. It is replaced by the lab's own matrix: a shade/strength square plus a hue strip (`ckMatrix`, `ckHex2Hsv`, `ckHsv2Hex`). Pointer-capture drag; the colour stays where you let go; no redraw while dragging; saved to `ck.cards` 200ms after the last move. Arrow keys work too.
+- Light mode: the matrix is pre-flipped like the swatches (CSS invert + hue-rotate on the square and strip). Very saturated hues can't pass through the page's light-mode filter exactly, so the hue strip looks a little off in light mode (yellow is pale). Pale card colours are accurate.
+- The lab window drags by its title bar and stays put (`ck.labpos`, clamped to the screen; double-click the title to send it back to the corner): `ckDragPanel`, `ckPlace`.
