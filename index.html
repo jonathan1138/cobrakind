@@ -6291,6 +6291,18 @@ html[data-theme=light] .mpch .gr{stroke:rgba(255,255,255,.12)}
    darker (colours pre-flip): no heavy ring */
 html body :is(.brbrowse.on,.brquick a.on,#zzbr#zzbr#zzbr){background:rgba(255,255,255,.1)!important;background-image:none!important;background-color:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important;border-color:transparent!important;color:#fff!important}
 html body :is(.brbrowse.on *,.brquick a.on *,#zzbr#zzbr#zzbr){color:inherit!important}
+
+/* item board grab strip (Dec 11, JD): very thin, phones only; the header, lists and drag layer move down by its height */
+.book>.bkgrip{display:none}
+@media(max-width:760px){
+ html body .book.gbk>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
+ html body .book.gbk>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+ html body .book.gbk:has(>.bkgrip){padding-top:20px!important}
+ html body .book.gbk:has(>.bkgrip)>.bkh{top:12px!important}
+ html body .book.gbk:has(>.bkgrip)>.lvgrab{margin-top:12px}
+}
+/* Funko boxes in the board's listing cards: the picture frame is as wide as the box, so the box sits centred in its slot */
+html body #band .split:not(.rated) .rthi:has(>.fkob){width:150px!important}
 </style>
 </head>
 <body>
@@ -12715,7 +12727,12 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
 function mpNote(key){return `<button type="button" class="linkbtn" data-mpempty="1">${st.mpEmpty?'Back to the sample market':'See this page as a brand-new market'}</button>`}
 function mpBindNote(key){app.querySelectorAll('[data-mpempty]').forEach(b=>b.onclick=()=>{st.mpEmpty=!st.mpEmpty;b.textContent=st.mpEmpty?'Back to the sample market':'See this page as a brand-new market';const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))})}
 /* L2 with nobody on a side: the first-post buttons say why to post, and a panel inside the board asks for a review or a share */
-{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{mpGrowL2(o)}catch(e){}return r}}
+{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{mpGrowL2(o)}catch(e){}try{mpGrip()}catch(e){}return r}}
+/* a thin strip with a grab pill along the top of the item board (phones, where the board slides up over the header):
+   dragging it moves the page like any drag outside the lists; a tap slides the board up to dock, or back down */
+function mpGrip(){const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||bk.querySelector(':scope>.bkgrip'))return;
+ bk.insertAdjacentHTML('afterbegin','<button type="button" class="bkgrip" aria-label="Slide the board up or down"><i aria-hidden="true"></i></button>');
+ bk.querySelector(':scope>.bkgrip').onclick=()=>{const S=LF.on?LF.S:Math.round(bk.getBoundingClientRect().top+scrollY-((document.querySelector('header')||{}).offsetHeight||0));window.scrollTo({top:scrollY<S-2?S:0,behavior:'smooth'})}}
 function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
  const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this'),L=bk.querySelector('.lvls');if(!L)return;
  const msg=esc(mpPick(both?MPMSG.item:e.includes('a')?MPMSG.nobuy:MPMSG.nosell,{t:o.title||'this'}));

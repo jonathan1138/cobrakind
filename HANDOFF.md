@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796964084-11b3
+  - Latest version: 1796996480-7ec7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1625,3 +1625,10 @@ Built on top of 1796922100-de63.
 - **Type sizes:** panel 13px, meta 12px, section titles 13px, tile values 18px, list rows 13px.
 - **Desktop:** the frame is centred at max 1000px; tiles 3-up; charts, lists and review cards 2-up.
 - **Selected Market / Explore tile:** standard selected colour, `rgba(255,255,255,.1)` with a 1px `.6` outline.
+
+## Dec 11 — Board grab strip; Funko listing pictures centred (live 1796996480-7ec7)
+- JD: a very thin strip with a grab pill along the top of the item board (like the map sheet's handle).
+  - `mpGrip()` runs in the same `itemPage` wrapper as `mpGrowL2` and inserts `<button class="bkgrip">` as the board's first child.
+  - It shows on phones only (≤760px, where the board slides): 14px strip, 34×4 pill. The board's top padding grows to 20px, and the header (`.bkh`) and drag layer (`.lvgrab`) move down 12px.
+  - Dragging the strip moves the page like any drag outside the lists (so the sheet effect runs). A tap slides the board up to dock (`LF.S`), or back to the top if it's already docked (smooth scroll; the sheet's settle leaves end positions alone).
+- JD: Funko pictures were off-centre (clipped on the right) in the market component's listing cards. The scaled frame `.rthi` was 200px wide (68px after zoom) in a 50px slot. For Funko boxes it's now 150px wide (= the box), so the box fills the slot, centred.
