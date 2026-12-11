@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797015979-03a8
+  - Latest version: 1797017022-4fef
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1741,3 +1741,10 @@ Built on top of 1796922100-de63.
 ## Board footer always shown (1797015979-03a8)
 - itemPage: `p.lvmore` now renders on every L2 board (was only n>7), so short and empty boards close with the same line and counts ("0 wants, 1 offer"; singular/plural handled).
 - mpGrowL2: help panel only when both sides are visibly empty (`.l2p` basket listings count); it now goes after `.lvmore`.
+
+## Bell centred, back stack never bounces (1797017022-4fef)
+- Bell in the Messages group header: `.thg summary svg{margin-left:auto}` (the chevron rule) also hit the bell glyph and pushed it right; now `margin:0` on every `.abell svg`.
+- Chat's Back arrow and archive-in-chat used `NAV.h='messages'` (a new step), so edge-swipe went back into the chat. New `backTo(h)`: real step back when h is the page before, else swaps the current page.
+- route(): landing on the page just before (crumb, tab, link) pops the stack instead of pushing, so A↔B hops never ping-pong.
+- Member page Back was `javascript:history.back()` (dead on phones, history is replaced): now `[data-goback]`, handled by goBack / history.back.
+- Test: tools/check/l2sheet/swipe_test.py (taps real links, pulls from the left edge, prints the hashes).
