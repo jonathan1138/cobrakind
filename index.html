@@ -6338,9 +6338,15 @@ html body .aghead .aghc{padding:2px 0!important;border:0!important;border-radius
 html body .aghead .aghc.on{color:var(--bone)!important}
 html[data-theme=light] .exfil:not([aria-expanded=true]),html[data-theme=light] .exsort>select{background-color:#000}
 
-/* an empty side of the item board: the first-post box sits in the middle of the column, its text centred (JD, Dec 11) */
-html body .lvls.two .lvcol:has(.bkfirst):not(:has(.l2p)){display:flex!important;flex-direction:column;justify-content:center}
-html body .lvls.two .lvcol:has(.bkfirst):not(:has(.l2p))>.lvl{flex:none}
+/* an empty side of the item board (JD, Dec 11, second pass): the first-post box stays in the top row; with one side empty,
+   the Help grow panel moves into that side's column, centred in the space below the box (mpGrowL2) */
+html body .lvls.two .lvcol:has(>.bkgrow){display:flex!important;flex-direction:column}
+html body .lvls.two .lvcol:has(>.bkgrow)>.lvl{flex:none}
+html body .lvcol>.bkgrow{margin:auto 0!important;padding:12px 10px 12px!important}
+html body .lvcol>.bkgrow>b{display:block;font-size:13px;line-height:1.3}html body .lvcol>.bkgrow>b>span{display:inline;margin-right:5px}html body .lvcol>.bkgrow>b svg{vertical-align:-3px}
+html body .lvcol>.bkgrow>p{font-size:12.5px;margin:5px 0 10px}
+html body .lvcol>.bkgrow .mpacts{flex-direction:column;align-items:stretch;gap:6px}
+html body .lvcol>.bkgrow .pbtn{white-space:normal;font-size:12.5px;line-height:1.25;padding:7px 8px;height:auto;min-height:34px}
 html body .book .bkfirst,html body .book .bkfirst.b{text-align:center!important;align-items:center!important;padding:12px 10px!important}
 .mpex a{color:inherit}
 /* column headings line up with the row text (JD, Dec 11) */
@@ -12820,7 +12826,8 @@ function mpGrip(){const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l
 function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
  const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this'),L=bk.querySelector('.lvls');if(!L)return;
  const msg=esc(mpPick(both?MPMSG.item:e.includes('a')?MPMSG.nobuy:MPMSG.nosell,{t:o.title||'this'}));
- L.insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
+ const col=both?null:L.querySelector(e.includes('a')?'.lvcol.ca':'.lvcol.cb');
+ (col||L).insertAdjacentHTML(col?'beforeend':'afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
  const g=bk.querySelector('.bkgrow');
  g.querySelector('[data-mprate]').onclick=()=>openRate({side:'like',item:o.id,title:o.title,sub:o.sub,cat:o.cat,thumb:''});
  g.querySelector('[data-mpshare]').onclick=()=>{const s=app.querySelector('[data-share]');if(s)s.click()};

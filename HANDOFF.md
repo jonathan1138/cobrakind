@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796999858-4d63
+  - Latest version: 1797000314-1724
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1657,3 +1657,7 @@ Built on top of 1796922100-de63.
 ## Dec 11 — A–Z lists don't fold; column headings padded (1796999858-4d63)
 - `cgEnhance` now folds only `section.mgrp:not(.azsec)`: A to Z letter sections (makers, brands, etc.) are always open, no Expand all bar; the letter bar does the jumping. Group pages (eras, genres, decades) still fold.
 - `.aghead` gets 10px side padding so MACHINE / MAKER / ERA / YEAR line up with the row text.
+
+## Dec 11 — Help-grow panel sits in the empty side (1797000314-1724)
+- One side empty: the dotted first-post box is back in the top row of that column; `mpGrowL2` appends the `.bkgrow` panel into the empty column (`.lvcol.ca` / `.lvcol.cb`), where it is centred in the space below the box (column becomes flex, panel `margin:auto 0`). Compact type, stacked buttons.
+- Both sides empty: the panel stays below the two columns, as before.
