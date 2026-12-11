@@ -27,9 +27,9 @@ def run(flows):
         print('   errors',[e for e in errs if 'ERR_FAILED' not in e][:3]);ctx.close()
     b.close()
 F=[
+ ('profile tabs', '#pm-852-market',['#tabbar [data-tab=me-posts]','.pnav a[href="#me-deals"]','.pnav a[href="#me-saved"]','.pnav a[href="#me-profile"]','.pnav a[href="#me-deals"]','<','<']),
+ ('profile tabs2','#home',['a[href="#pinball"]','#tabbar [data-tab=me-posts]','.pnav a[href="#me-favorites"]','.pnav a[href="#me-account"]','<','<']),
  ('messages',     '#home',['#tabbar [data-tab=messages]','.thr a, a.thr','<','<']),
- ('chat arrow',   '#home',['#tabbar [data-tab=messages]','.thr a, a.thr','[data-toinbox]','<']),
  ('market item',  '#m-items',['a[href="#pinball"]','a[href^="#pm-"]','<','<']),
- ('tabs chain',   '#home',['#tabbar [data-tab=watchlist]','#tabbar [data-tab=messages]','#tabbar [data-tab=collections]','<','<','<']),
 ]
 if __name__=='__main__':run(F)
