@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797020177-6534
+  - Latest version: 1797020509-864b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1769,3 +1769,7 @@ Built on top of 1796922100-de63.
 - Chat room header: avatar + name are one link (`.rmwhol`) to `#u-<uslug>`.
 - Profile tab row showed two highlighted tabs on iPhone: sticky :hover on the tab that re-centred under the finger. `@media (hover:none)` now clears hover backgrounds on .pnav/.mtabs/.ptabs/.stabs/nav links.
 - Logo row-lines mock v2 sent (title lines shortened to 6.5 units). Still awaiting JD's pick.
+
+## Logo row lines (1797020509-864b)
+- JD picked D (grey) for dark and A (white) for light. Each of the logo's 10 market rows gets a short title line (6.5 wide, 1.45 tall, opacity .93) and a body line (14.5 wide, .95 tall, opacity .58), starting at x 7.4 (left rows) / 40.4 (right rows), inside the row's rotate group so they tilt with it and sit under the snake's front coil.
+- Colour `--lgln`: #AEB6BF dark, #000000 light (pre-flip, shows white). The header/home/hub copies are cloned from the one source SVG, so all carry it.
