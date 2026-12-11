@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797021110-d2b5
+  - Latest version: 1797021562-30af
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1777,3 +1777,6 @@ Built on top of 1796922100-de63.
 ## Home hero (1797021110-d2b5)
 - `.hmlede` 14px/1.5 on phones (was 15), 16.5px on desktop (was 18); equal space above and below it (20px phone, 24px desktop; `.hmtop` margin-bottom 0).
 - Sample board `.hmbook` zoom .94 (463 → 418px tall on phone).
+
+## Add your review dock (1797021562-30af)
+- `.joinrow.rt`: title in var(--cobra) at 800, + circle filled var(--cobra) with a dark plus. Market "Join this market" dock unchanged.
