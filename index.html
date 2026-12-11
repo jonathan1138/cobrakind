@@ -6471,6 +6471,26 @@ html[data-theme=light] body :is(#app .joinrow.rt,#zzjr#zzjr#zzjr#zzjr){backgroun
    under the board, so it opened out of sight. While a menu is open the row sits above the board */
 html body #app :is(.gp,.ctlrow):has(.chipddb[aria-expanded="true"]){position:relative;z-index:60}
 html body #app .chipdd>.menu{background:var(--pg)!important}
+/* Markets page panel (phones); on wider screens the wrapper is invisible */
+html body .hubpanel{display:contents}
+html body .hubpanel>.bkgrip{display:none}
+html body .hubpanel>.hubpbody{display:contents}
+@media (max-width:760px){
+ html body .hubpanel{display:block;position:relative;background:var(--pg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border-radius:12px;padding:16px 0 0;margin:8px 10px 0}
+ html body .hubpanel>.hubpbody{display:block}
+ html body .hubpanel>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
+ html body .hubpanel>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+ html body .hubpanel.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px));overflow:hidden}
+ html body .hubpanel.mppin>.w{flex:none}
+ html body .hubpanel.mppin>.hubpbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:auto}
+ html body :is(main:has(>.hubpanel),#zzhp#zzhp){padding-bottom:14px!important}}
+/* deals: the step's next action is the one thing to tap, so it is filled marigold, bold and full width, with a soft pulse */
+html body :is(#app .admact>[data-ds]:not([data-ds=cancel]):not([data-ds=problem]),#zzds#zzds#zzds){flex:1 1 auto;min-height:46px;height:46px!important;padding:0 22px!important;border:0!important;border-radius:23px!important;background:var(--cobra)!important;color:#0B0A08!important;font:700 15px Inter,sans-serif!important;box-shadow:0 0 0 0 color-mix(in srgb,var(--cobra) 55%,transparent),0 6px 18px -6px color-mix(in srgb,var(--cobra) 70%,transparent)!important;animation:dsPulse 2.2s ease-out infinite}
+@keyframes dsPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cobra) 50%,transparent),0 6px 18px -6px color-mix(in srgb,var(--cobra) 70%,transparent)}70%{box-shadow:0 0 0 10px color-mix(in srgb,var(--cobra) 0%,transparent),0 6px 18px -6px color-mix(in srgb,var(--cobra) 70%,transparent)}100%{box-shadow:0 0 0 0 transparent,0 6px 18px -6px color-mix(in srgb,var(--cobra) 70%,transparent)}}
+@media (prefers-reduced-motion:reduce){html body #app .admact>[data-ds]:not([data-ds=cancel]):not([data-ds=problem]){animation:none}}
+html body #app .admact:has(>[data-ds]:not([data-ds=cancel])){display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+html body :is(#app .admact:has(>[data-ds])>a.pbtn,#zzds#zzds){flex:0 0 auto;min-height:46px;height:46px!important;border-radius:23px!important}
+
 /* market page lists (Top 100, Trends): row titles a step smaller (JD, Dec 11) */
 html body :is(#band.mpband .mppanel .hrow .hti>b,#zzht#zzht){font-size:14.5px!important}
 @media (max-width:760px){html body :is(#band.mpband .mppanel .hrow .hti>b,#zzht#zzht){font-size:13px!important}}
@@ -11402,6 +11422,17 @@ async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf
  b.onclick=()=>{if(on()){all.forEach(k=>st.interests.delete(k));toast('Left '+I.names[s])}else{st.interests.add(s);toast('Joined '+I.names[s]+'. It shows in Choose a market')}saveInterests();paint()};
  paint();const w=document.createElement('div');w.className='mjrow';w.appendChild(b);h1.after(w)}
 addEventListener('ck:routed',()=>{setTimeout(()=>{try{addJoinBtn()}catch(e){}},0)});
+/* MARKETS PAGE PANEL (JD, Dec 11): on phones the section tabs (Live markets, Collectibles, Vehicles…), the Aggregator / Start a market
+   row and the lists sit in one pull-up panel with a grab bar above the tabs, the same as a market's panel: it slides over the hero,
+   pins under the header with the tabs in place, and only the lists scroll inside it */
+function hubPanel(){if(innerWidth>760)return;const h=(location.hash||'#home').slice(1);if(!isTop(h))return;
+ const tabs=[...app.children].find(c=>c.classList&&c.classList.contains('w')&&c.querySelector(':scope>.shw'));if(!tabs||tabs.closest('.hubpanel'))return;
+ const rest=[];for(let n=tabs.nextElementSibling;n;n=n.nextElementSibling)if(n.classList.contains('w'))rest.push(n);
+ const P=document.createElement('div');P.className='hubpanel';tabs.before(P);
+ P.innerHTML='<button type="button" class="bkgrip" aria-label="Slide the list up or down"><i aria-hidden="true"></i></button>';P.appendChild(tabs);
+ const B=document.createElement('div');B.className='hubpbody';rest.forEach(x=>B.appendChild(x));P.appendChild(B);
+ P.querySelector(':scope>.bkgrip').onclick=()=>{const S=LF.on?LF.S:Math.round(P.getBoundingClientRect().top+scrollY-((document.querySelector('header')||{}).offsetHeight||0));window.scrollTo({top:scrollY<S-2?S:0,behavior:'smooth'})}}
+addEventListener('ck:routed',()=>{try{hubPanel()}catch(e){}});
 async function favList(){const I=await aggIndex();return [...st.interests].filter(s=>I.catTab[s]).map(s=>({s,n:I.names[s],t:TABS.find(t=>t[0]===I.catTab[s])[1],href:'#'+(LIVE[s]||'cat-'+s),live:!!LIVE[s]}))}
 async function profSection(sec){
  const p=st.prof;
@@ -12941,8 +12972,9 @@ function lfMeasure(){
  if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
  /* the sheet: the item board, or (Dec 11, JD) a market page's panel (#band, Activity / Top 100 / Market stats / Reviews).
     What recedes is everything before it: the board's siblings, or the boxes before #band (crumb, hero, Explore row) */
- const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
- const anc=bk.classList.contains('gbk')?bk:bk.closest('#band');if(!anc||!anc.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ try{hubPanel()}catch(e){}
+ const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb')||app.querySelector('.hubpanel');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ const anc=bk.classList.contains('gbk')||bk.classList.contains('hubpanel')?bk:bk.closest('#band');if(!anc||!anc.parentElement){if(LF.on||LF.els.length)lfOff();return}
  /* MARKET PANEL PINS (JD, Dec 11): once pulled up, the market panel fills the screen under the header and only its own content
     scrolls; the page ends exactly where it docks, so nothing behind it moves or changes. Pulling down at the top of its content
     lowers it again. Its height leaves out the header and whatever follows the panel on the page */
