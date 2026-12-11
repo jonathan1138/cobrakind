@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797017992-8f25
+  - Latest version: 1797018824-d346
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1752,3 +1752,10 @@ Built on top of 1796922100-de63.
 ## Card header strips, steadier back pull (1797017992-8f25)
 - Market cards (Activity + Trends): `#band .mpcard>h3.mph2:first-child` sits on a soft strip (white .05 pre-flip, hairline .10 under it, edge to edge). JD picked option B from a side-by-side mock.
 - Back pull flicker on Messages: the underlay is now built hidden right after an edge touch lands (setTimeout 0), so it's already there when the page starts moving; dropped if the touch turns out vertical or a tap. Animations are off in `.ckunder` and paused on the whole screen during `body.ckback` (the pulsing bell sat right at the seam).
+
+## Market lists, review pop-up, Funko names (1797018824-d346)
+- Market page lists (`#band.mpband`): row gap 4px; `.hti` align-self:end + `.hwk` align-self:start so byline and "31 new ▲" sit together under the title; "Be first" b 10.5px / small 9.5px.
+- Dock room moved from `.hlist` padding to `.mppanel` padding-bottom (dock + 16px): "Show 25 more" now follows the list, centred (fit-content), and Top review clears the Join dock.
+- Review pop-up (`.rvsheet`): quote 14.5px/1.45, name 14px, meta 12px, item 12.5px.
+- data/funko.json, funko_more.json: HTML entities decoded (774 `&amp;`, 3 were double-escaped), so titles read "Hat & ..." not "Hat &amp;".
+- Be first to sell already opens the ticket in place on every market (checked with real taps); JD's screenshot predated the publish.
