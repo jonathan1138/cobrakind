@@ -6377,6 +6377,18 @@ html body :is(.brbrowse.on,.brquick a.on,.modesw button.on,.modesw button.on:hov
 html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p)){border-bottom:1px solid rgba(255,255,255,.09);border-radius:0!important}
 html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p)) .lvcol{padding-bottom:12px!important}
 html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p))+.bkgrow{margin-top:12px}
+
+/* market page panel as a sheet (Dec 11, JD): same slide-over-the-header and dock as the item board */
+html body #band.mpband .hotb.mpb{position:relative}
+#band .hotb>.lfsh{position:absolute;left:0;right:0;top:0;height:24px;border-radius:12px 12px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;will-change:opacity;display:block}
+html[data-theme=light] #band .hotb>.lfsh{box-shadow:0 -14px 30px rgba(255,255,255,.22)}
+#band .hotb>.bkgrip{display:none}
+@media(max-width:760px){
+ html body #band.mpband .hotb.mpb>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
+ html body #band.mpband .hotb.mpb>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+ html body #band.mpband .hotb.mpb:has(>.bkgrip){padding-top:18px!important}
+}
+@media(min-width:761px){#band .hotb>.lfsh{display:none}}
 </style>
 </head>
 <body>
@@ -12595,10 +12607,13 @@ function lfUnstyle(el){const s=el.style;s.transform=s.opacity=s.transformOrigin=
 function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(LF.ro)LF.ro.disconnect();LF.obs=[];LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;LF.sh=null;LF.pe=false}
 function lfMeasure(){
  if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
- const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ /* the sheet: the item board, or (Dec 11, JD) a market page's panel (#band, Activity / Top 100 / Market stats / Reviews).
+    What recedes is everything before it: the board's siblings, or the boxes before #band (crumb, hero, Explore row) */
+ const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ const anc=bk.classList.contains('gbk')?bk:bk.closest('#band');if(!anc||!anc.parentElement){if(LF.on||LF.els.length)lfOff();return}
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
   if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky'||el.offsetHeight<1)return;const [l,t]=lfPos(el);L.push({el,l,t})};
- const tops=[];for(let n=bk.parentElement.firstElementChild;n&&n!==bk;n=n.nextElementSibling){tops.push(n);if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
+ const tops=[];for(let n=anc.parentElement.firstElementChild;n&&n!==anc;n=n.nextElementSibling){tops.push(n);if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
  if(!L.length){lfOff();return}
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
  /* +2: the board tucks 2px under the header's bottom edge, so no sliver of the receding page shows between them (JD, Dec 11) */
@@ -12608,7 +12623,7 @@ function lfMeasure(){
  if(LF.sh&&LF.sh.parentElement!==bk){LF.sh.remove();LF.sh=null}
  let sh=LF.sh||bk.querySelector(':scope>.lfsh');if(!sh){sh=document.createElement('i');sh.className='lfsh';sh.setAttribute('aria-hidden','true');bk.appendChild(sh)}
  /* one shared origin (the top centre of the header area), so the pieces shrink together like one page; only changed values are written */
- const ox=lfPos(bk.parentElement)[0]+bk.parentElement.offsetWidth/2,oy=Math.min(...L.map(x=>x.t)),y=(S*.6).toFixed(1)+'px',rng=`0px ${S}px`;
+ const ox=lfPos(anc.parentElement)[0]+anc.parentElement.offsetWidth/2,oy=Math.min(...L.map(x=>x.t)),y=(S*.6).toFixed(1)+'px',rng=`0px ${S}px`;
  /* a short board (an empty market) can't cover the header as it recedes, so the page just scrolls normally */
  if(bk.offsetHeight<(top-oy)*.9){lfOff();return}
  const anim=(el,name)=>{const s=el.style,m=el.__lf||(el.__lf={});
@@ -12617,7 +12632,7 @@ function lfMeasure(){
  L.forEach(x=>{const m=x.el.__lf||(x.el.__lf={}),o=`${(ox-x.l).toFixed(1)}px ${(oy-x.t).toFixed(1)}px`;if(m.o!==o){x.el.style.transformOrigin=o;m.o=o}if(!m.c){x.el.classList.add('lfx');m.c=1}anim(x.el,'lfk')});
  anim(sh,'lfs');if(!css&&sh.__lf&&!sh.__lf.a)sh.style.animation='';
  /* sizes: a picture or font loading, text wrapping, a details panel opening; observed once per set of boxes */
- const obs=[...tops,...L.map(x=>x.el),bk.parentElement,...(hd?[hd]:[])];
+ const obs=[...tops,...L.map(x=>x.el),anc.parentElement,...(hd?[hd]:[])];
  if(!LF.ro&&'ResizeObserver' in window)LF.ro=new ResizeObserver(()=>lfRe());
  if(LF.ro&&(obs.length!==LF.obs.length||obs.some((e,i)=>e!==LF.obs[i]))){LF.ro.disconnect();obs.forEach(e=>LF.ro.observe(e));LF.obs=obs}
  LF.els=L;LF.bk=bk;LF.sh=sh;LF.S=S;LF.clamp=top-hb>max;LF.css=css;LF.on=true;LF.f=-1;LF.ly=scrollY;lfApply()}
@@ -12835,6 +12850,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  const T=[['act','Activity'],['top','Top 100'],['st','Market stats'],['rv','Reviews']];
  const body=S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
  el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
+ try{mpGrip()}catch(e){}
  const re=()=>{const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))};
  const go=t=>{const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
@@ -12869,7 +12885,7 @@ function bkFirstEq(){const B=[...app.querySelectorAll('.book.gbk .bkfirst')];if(
 addEventListener('resize',()=>{clearTimeout(bkFirstEq.t);bkFirstEq.t=setTimeout(()=>{try{bkFirstEq()}catch(e){}},120)});try{document.fonts&&document.fonts.ready.then(()=>{try{bkFirstEq()}catch(e){}})}catch(e){}
 /* a thin strip with a grab pill along the top of the item board (phones, where the board slides up over the header):
    dragging it moves the page like any drag outside the lists; a tap slides the board up to dock, or back down */
-function mpGrip(){const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||bk.querySelector(':scope>.bkgrip'))return;
+function mpGrip(){const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb');if(!bk||bk.closest('#l2m')||bk.querySelector(':scope>.bkgrip'))return;
  bk.insertAdjacentHTML('afterbegin','<button type="button" class="bkgrip" aria-label="Slide the board up or down"><i aria-hidden="true"></i></button>');
  bk.querySelector(':scope>.bkgrip').onclick=()=>{const S=LF.on?LF.S:Math.round(bk.getBoundingClientRect().top+scrollY-((document.querySelector('header')||{}).offsetHeight||0));window.scrollTo({top:scrollY<S-2?S:0,behavior:'smooth'})}}
 function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
