@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797023778-2e4e
+  - Latest version: 1797024257-6ceb
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1797,3 +1797,7 @@ Built on top of 1796922100-de63.
 - Anything after #band (Pinball's data-sources note) is cloned to the end of `.mppanel` as `.mpnotec` on phones (original `.mpnoteh` hidden); buttons in the copy press the original's. Desktop unchanged.
 - Scroll lock: while any `.modal:not([hidden])`, `.shov`, `.dsbg`, `.celebg`, `.zbox` or the phone drawer is open, vertical touchmove / wheel is cancelled unless it lands in a list inside that panel that still has room that way. Sideways drags, range inputs and the map are left alone.
 - Test note: when dragging in tests, start above y≈690 on phones; the Join dock sits at the bottom and isn't scrollable.
+
+## Join market, Find markets to join (1797024257-6ceb)
+- Every market page (hubs, fx-* lines, jobs-*, cat-*, member boards) gets a Join market / Joined pill under its h1 (`addJoinBtn` on ck:routed; `mkSlugOf` reverses LIVE). It toggles `st.interests` like My markets; for Cars it covers both car categories. Item pages don't get it.
+- My markets (#me-favorites): text now says joined markets show in the Choose a market drop-down and the side menu; "Browse by market" card removed; new "Find markets to join" button opens `openMarketFinder()`: #intm sheet (90% tall), a section row (TABS) that jumps the list and follows the scroll, every market with Join/Joined (196 rows), names link to the market. Closing re-renders the page so the chips update.

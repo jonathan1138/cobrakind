@@ -6471,6 +6471,28 @@ html[data-theme=light] body :is(#app .joinrow.rt,#zzjr#zzjr#zzjr#zzjr){backgroun
    under the board, so it opened out of sight. While a menu is open the row sits above the board */
 html body #app :is(.gp,.ctlrow):has(.chipddb[aria-expanded="true"]){position:relative;z-index:60}
 html body #app .chipdd>.menu{background:var(--pg)!important}
+/* Join / Joined: at the top of each market and on every row of Find markets to join */
+html body .mjrow{margin:8px 0 2px}
+html body :is(.mjoin,#zzmj#zzmj){display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 15px;border-radius:17px;border:1px solid color-mix(in srgb,var(--cobra) 70%,transparent);background:transparent;color:var(--cobra);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body :is(.mjoin.on,#zzmj#zzmj){border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:var(--bone)}
+html body :is(.mjoin.sm,#zzmj#zzmj){height:30px;padding:0 13px;font-size:12.5px;min-width:72px;justify-content:center}
+html body .mfopen{display:inline-flex;align-items:center;gap:8px;margin:10px 0 4px}
+/* the finder sheet: section row on top, the list scrolling under it */
+html body #intm .sheet.mfind{display:flex;flex-direction:column;height:min(90vh,calc(100dvh - 24px));max-height:none;overflow:hidden;padding-bottom:0}
+html body .mfind .mftabs{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:2px -4px 0;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+html body .mfind .mftabs::-webkit-scrollbar{display:none}
+html body .mfind .mftabs button{flex:none;background:none;border:0;padding:10px 10px 11px;font:500 13.5px Inter,sans-serif;color:var(--smoke);cursor:pointer;box-shadow:none;border-radius:0}
+html body .mfind .mftabs button.on{color:var(--bone);font-weight:600;box-shadow:inset 0 -2px 0 var(--smoke)}
+html body .mfind .mflist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;padding:4px 2px 16px}
+html body .mfind .mfsec>h3{font:700 16px Inter,sans-serif;margin:16px 0 2px;color:var(--bone)}
+html body .mfind .mfsec:first-child>h3{margin-top:10px}
+html body .mfind .mfdom{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--smoke);margin:14px 0 2px}
+html body .mfind .mfg{font:600 13px Inter,sans-serif;color:var(--mist);margin:12px 0 2px}
+html body .mfind .mfrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07)}
+html body .mfind .mfg+.mfrow{border-top:0}
+html body .mfind .mfrow>a{color:var(--bone);text-decoration:none;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .mfind .sheetft{flex:none}
+
 html body #band .mppanel>.mpnotec{display:none}
 @media (max-width:760px){html body #app .mpnoteh{display:none!important}html body #band .mppanel>.mpnotec{display:block;margin:14px 4px 0!important;padding:0!important;max-width:none!important}
  html body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
@@ -11338,6 +11360,33 @@ const PCHEV='<svg class="pchev" width="16" height="16" viewBox="0 0 24 24" fill=
 const MKT=(href,title,cat,I)=>{if(href&&/^#(g-|pm-|cx-|fk-|car-)/.test(href))return {k:href,n:title,href};const c=cat||'';if(c&&I&&I.names[c])return {k:c,n:I.names[c],href:'#'+(LIVE[c]||'cat-'+c)};return {k:'other',n:'Other markets',href:'#m-aggregator'}};
 const byMkt=items=>{const G=new Map();items.forEach(([m,h])=>{if(!G.has(m.k))G.set(m.k,{m,rows:[]});G.get(m.k).rows.push(h)});return [...G.values()].map(g=>`<div class="mkg"><a class="mkgh" href="${g.m.href}"><b>${esc(g.m.n)}</b><span>${g.rows.length}</span><em>Go to market</em>${CHEV}</a>${g.rows.join('')}</div>`).join('')};
 const cardC=(key,title,body,tint,count)=>`<details class="pcard pcol" data-pc="${key}" style="--gt:${tint||'#141312'}"${st.pcolClosed.has(key)?'':' open'}><summary><h3>${esc(title)}</h3>${count!=null?`<span class="pcn">${count}</span>`:''}${PCHEV}</summary><div class="pcb">${body}</div></details>`;
+/* FIND MARKETS TO JOIN (JD, Dec 11): every market, by section (Collectibles, Vehicles, Electronics, … Jobs), in a pull-up sheet over
+   the blurred page. The row of sections at the top jumps the list to that section and follows along as you scroll. Join / Joined on each
+   row pins or unpins it (My markets); tapping a name opens that market. */
+async function openMarketFinder(){const I=await aggIndex(),box=$('#intm');
+ const row=c=>{const on=st.interests.has(c.s);return `<div class="mfrow"><a href="#${LIVE[c.s]||'cat-'+c.s}" data-close="1">${esc(c.n)}</a><button type="button" class="mjoin sm${on?' on':''}" data-mfj="${esc(c.s)}" aria-pressed="${on}" aria-label="${on?'Leave':'Join'} ${esc(c.n)}">${on?'Joined':'Join'}</button></div>`};
+ box.innerHTML=`<div class="sheet wide mfind" role="dialog" aria-modal="true" aria-labelledby="mf-h"><div class="sheethd"><h2 id="mf-h">Find markets to join</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <nav class="mftabs" aria-label="Sections">${TABS.map((t,k)=>`<button type="button" data-mft="${t[0]}" class="${k?'':'on'}">${esc(t[1])}</button>`).join('')}</nav>
+  <div class="mflist">${TABS.map(t=>`<section class="mfsec" data-mfs="${t[0]}"><h3>${esc(t[1])}</h3>${(I.doms[t[0]]||[]).map(d=>`${(I.doms[t[0]]||[]).length>1?`<h4 class="mfdom">${esc(d.n)}</h4>`:''}${d.g.map(g=>`<p class="mfg">${esc(g.n)}</p>${g.c.map(row).join('')}`).join('')}`).join('')}</section>`).join('')}</div>
+  <div class="sheetft"><button type="button" class="pgo a" data-close="1">Done</button></div></div>`;
+ const L=box.querySelector('.mflist'),T=box.querySelector('.mftabs');
+ const mark=k=>{T.querySelectorAll('[data-mft]').forEach(b=>{const on=b.dataset.mft===k;b.classList.toggle('on',on);if(on)T.scrollTo({left:b.offsetLeft-T.offsetWidth/2+b.offsetWidth/2,behavior:'smooth'})})};
+ let jump=0;T.querySelectorAll('[data-mft]').forEach(b=>b.onclick=()=>{const sec=L.querySelector(`[data-mfs="${b.dataset.mft}"]`);if(!sec)return;jump=Date.now();mark(b.dataset.mft);L.scrollTo({top:Math.max(0,sec.offsetTop-6),behavior:'smooth'})});
+ L.addEventListener('scroll',()=>{if(Date.now()-jump<700)return;let cur=null;L.querySelectorAll('.mfsec').forEach(sec=>{if(sec.offsetTop<=L.scrollTop+24)cur=sec.dataset.mfs});if(cur&&!T.querySelector(`[data-mft="${cur}"].on`))mark(cur)},{passive:true});
+ box.querySelectorAll('[data-mfj]').forEach(b=>b.onclick=()=>{const v=b.dataset.mfj,on=!st.interests.has(v);on?st.interests.add(v):st.interests.delete(v);saveInterests();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Joined':'Join';b.setAttribute('aria-label',(on?'Leave ':'Join ')+b.previousElementSibling.textContent)});
+ const close=()=>{box.hidden=true;box.innerHTML='';if(/^#me-favorites$/.test(location.hash))route()};
+ box.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));box.onclick=e=>{if(e.target===box)close()};
+ box.hidden=false;L.scrollTop=0}
+/* Join / Joined at the top of every market (JD, Dec 11): the same switch as My markets */
+function mkSlugOf(h){if(/^cat-/.test(h))return h.slice(4);const m=h.match(/^jobs-(.+)$/);if(m&&LIVE[m[1]])return m[1];for(const k in LIVE)if(LIVE[k]===h)return k;return null}
+async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf(h);if(!s)return;const I=await aggIndex();if(!I.catTab[s])return;
+ if((location.hash||'#home').slice(1)!==h)return;const h1=app.querySelector('.w h1');if(!h1||app.querySelector('[data-mjoin]'))return;
+ const sl=Object.keys(LIVE).filter(k=>LIVE[k]===LIVE[s]&&I.catTab[k]),all=sl.length?sl:[s],on=()=>all.some(k=>st.interests.has(k));
+ const b=document.createElement('button');b.type='button';b.className='mjoin';b.dataset.mjoin=s;
+ const paint=()=>{const o=on();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.innerHTML=o?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg>Joined':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>Join market';b.setAttribute('aria-label',o?`Leave ${I.names[s]}`:`Join ${I.names[s]}`)};
+ b.onclick=()=>{if(on()){all.forEach(k=>st.interests.delete(k));toast('Left '+I.names[s])}else{st.interests.add(s);toast('Joined '+I.names[s]+'. It shows in Choose a market')}saveInterests();paint()};
+ paint();const w=document.createElement('div');w.className='mjrow';w.appendChild(b);h1.after(w)}
+addEventListener('ck:routed',()=>{setTimeout(()=>{try{addJoinBtn()}catch(e){}},0)});
 async function favList(){const I=await aggIndex();return [...st.interests].filter(s=>I.catTab[s]).map(s=>({s,n:I.names[s],t:TABS.find(t=>t[0]===I.catTab[s])[1],href:'#'+(LIVE[s]||'cat-'+s),live:!!LIVE[s]}))}
 async function profSection(sec){
  const p=st.prof;
@@ -11350,13 +11399,11 @@ async function profSection(sec){
   const chip=(v,l)=>`<button type="button" class="cat${st.interests.has(v)?' sel':''}" data-iv="${esc(v)}" aria-pressed="${st.interests.has(v)}">${esc(l)}</button>`;
   const fv=(c,n,sub)=>{const on=st.interests.has(c);return `<button type="button" class="cat fv${on?' sel':''}" data-iv="${c}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(n)} ${on?'from':'to'} My markets">${on?PIN_SVG:''}${esc(n)}${sub?`<small>${esc(sub)}</small>`:''}</button>`};
   const ccur=cnt(cur);
-  return card('My markets',`<p class="small">Pin the markets you visit most. They show at the bottom of the Markets menu so you can jump straight in, and they feed the My interests sort. To follow prices on a single item, use <a href="#watchlist">Watchlist</a> instead.</p>
+  return card('My markets',`<p class="small">Join the markets you visit most. They show in the <b>Choose a market</b> drop-down at the top of every page and in the side menu, so you can jump straight in, and they feed the My interests sort. You can also tap <b>Join market</b> at the top of any market. To follow prices on a single item, use <a href="#watchlist">Watchlist</a> instead.</p>
+  <button type="button" class="pbtn mfopen" data-mfopen="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>Find markets to join</button>
   <label class="favsrch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search every market</span><input type="search" id="favq" placeholder="Search every market, like watches, boats or plumbing" value="${esc(st.favQ||'')}" autocomplete="off"></label>
   <div id="favres"></div>
-  <div class="favchips">${L.length?L.map(x=>`<button type="button" class="fchip" data-iv="${x.s}" aria-label="Remove ${esc(x.n)} from My markets">${esc(x.n)} <span aria-hidden="true">×</span></button>`).join('')+`<button type="button" class="fclear" data-favclear="1">Clear all</button>${L.length>1?'<button type="button" class="fclear go" data-favall="1">See them all on one board</button>':''}`:'<span class="small">No markets yet. Search above or tap categories below.</span>'}</div>`,GTINT[0])
-  +card('Browse by market',`<nav class="stabs" aria-label="Markets">${TABS.map(t=>{const c=cnt(t[0]);return `<button type="button" data-ft="${t[0]}" class="${t[0]===cur?'on':''}" aria-pressed="${t[0]===cur}">${esc(t[1])}${c?`<i>${c}</i>`:''}</button>`}).join('')}</nav>
-  <div class="favbar"><span class="small">${ccur?`${ccur} of ${I.cats[cur].length} ${esc(T[1].toLowerCase())} categories pinned`:`Tap a category to pin it`}</span><span>${ccur<I.cats[cur].length?`<button type="button" class="fclear" data-favgrp="${I.cats[cur].join(',')}">Pin all ${esc(T[1].toLowerCase())}</button>`:''}${ccur?`<button type="button" class="fclear" data-favnone="${I.cats[cur].join(',')}">Clear ${esc(T[1].toLowerCase())}</button>`:''}</span></div>
-  ${doms.map(d=>`<h4 class="pdom">${esc(d.n)}</h4><div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>st.interests.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-favgrp="${g.c.map(c=>c.s).join(',')}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Unpin all':'Pin all'}</small></button><div class="cats">${g.c.map(c=>fv(c.s,c.n)).join('')}</div></div>`}).join('')}</div>`).join('')}`)
+  <div class="favchips">${L.length?L.map(x=>`<button type="button" class="fchip" data-iv="${x.s}" aria-label="Remove ${esc(x.n)} from My markets">${esc(x.n)} <span aria-hidden="true">×</span></button>`).join('')+`<button type="button" class="fclear" data-favclear="1">Clear all</button>${L.length>1?'<button type="button" class="fclear go" data-favall="1">See them all on one board</button>':''}`:'<span class="small">No markets yet. Search above, or tap Find markets to join.</span>'}</div>`,GTINT[0])
   +card('Fine-tune your interests',`<p class="small">Narrow the My interests sort inside the games and pinball markets.</p>
   <div class="gpanels"><div class="gpanel" style="--gt:${GTINT[3]}"><h3 class="gname">Consoles</h3><div class="cats">${[...P].sort((a,b)=>b.games-a.games).slice(0,24).map(x=>chip(x.key,x.short)).join('')}</div></div>
   <div class="gpanel" style="--gt:${GTINT[4]}"><h3 class="gname">Pinball eras</h3><div class="cats">${ERAS.map(([e])=>chip(e,e)).join('')}</div></div>
@@ -11705,6 +11752,7 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-pk]').forEach(i=>{const k=i.dataset.pk;i.onchange=()=>{if(['name','handle','bio'].includes(k)&&langBlock(null,[[i]],{verb:'save'}))return;st.prof[k]=i.type==='checkbox'?i.checked:i.value.trim();saveProf();toast('Saved');if(['name','handle','bio'].includes(k))rer();if(k==='name')updMe()}});
  app.querySelectorAll('[data-iv]').forEach(b=>b.onclick=()=>{const v=b.dataset.iv;st.interests.has(v)?st.interests.delete(v):st.interests.add(v);saveInterests();rer()});
  app.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{st.favTab=b.dataset.ft;rer()});
+ app.querySelectorAll('[data-mfopen]').forEach(b=>b.onclick=()=>openMarketFinder());
  app.querySelectorAll('[data-unsave]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}const k=b.dataset.unsave;delete st.savedPosts[k];st.saved.delete(k);saveSaved();saveDeals();toast('Removed');rer()});
  app.querySelectorAll('[data-editpost]').forEach(b=>b.onclick=()=>editPost(b.dataset.editpost));
  app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{if(!b.classList.contains('arm')){app.querySelectorAll('.mpi.x.arm').forEach(o=>{o.classList.remove('arm');o.textContent='×'});b.classList.add('arm');b.textContent='Cancel post';setTimeout(()=>{if(b.isConnected&&b.classList.contains('arm')){b.classList.remove('arm');b.textContent='×'}},3500);return}endPost(b.dataset.cancel,'Canceled');toast('Canceled. It is in Archived');rer()});
