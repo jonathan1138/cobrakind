@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     ctx,pg,errs=page(b,True,'light' in sys.argv,"try{localStorage.setItem('ck-lfjs','1')}catch(e){}" if 'js' in sys.argv else '')
     pg.goto(BASE);pg.wait_for_timeout(1200);go(pg,sys.argv[1] if len(sys.argv)>1 and sys.argv[1][0]!='-' and sys.argv[1] not in('js','light') else 'phone-apple-iphone',2500)
-    S=pg.evaluate("(()=>{const bk=document.querySelector('.book.gbk');return Math.round(bk.getBoundingClientRect().top+scrollY-65)})()");print('S',S,'max',pg.evaluate('document.documentElement.scrollHeight-innerHeight'))
+    S=pg.evaluate("(()=>{const bk=document.querySelector('.book.gbk');return Math.round(bk.getBoundingClientRect().top+scrollY-65+2)})()");print('S',S,'max',pg.evaluate('document.documentElement.scrollHeight-innerHeight'))
     cdp=ctx.new_cdp_session(pg);peak=[0]
     pg.evaluate("window.__pk=0;addEventListener('scroll',()=>{__pk=Math.max(__pk,scrollY)},{passive:true})")
     def drag(x,y0,y1,steps,ms):

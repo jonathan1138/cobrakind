@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796998385-5815
+  - Latest version: 1796999117-44b9
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1647,3 +1647,9 @@ Built on top of 1796922100-de63.
 - While not docked (scrollY < LF.S-1), any vertical-up drag starting inside #app (header or board; not inputs) is run by script: the page follows the finger and is capped at LF.S; nothing carries into the columns or the page below in that gesture (the old page-then-column carry and its physics fling are gone). Release: up velocity > .05 px/ms glides to LF.S, down glides to 0, both ease-out cubic timed to the finger's speed (140–420 ms); slower releases settle (up now docks past 6%, was 20%).
 - Once docked, swipes are native as before (columns scroll, pull-to-page).
 - Test: tools/check/l2sheet/dock_test.py (hard/soft/long swipes on header and column must end at the dock with peak = dock and column 0; the next swipe scrolls the column). Run with `js` for the script path.
+
+## Dec 11 — tight dock, empty-side notes, test examples (1796999117-44b9)
+- Dock: S = board top − header bottom **+ 2** (the board tucks 2px under the header; JD saw a sliver of the receding page between them). The header is also observed by the ResizeObserver.
+- MPMSG now has 20 lines each: `item` (both sides empty, help-grow panel), `nobuy` (no wants), `nosell` (nothing for sale), `boxa`/`boxb` (the short line in the first-post box, `.bkwhy`). The panel no longer appends "Know an owner? Send them this page."; each line stands alone and is side-specific.
+- An empty side's first-post box sits centred in its column, text centred: `.lvcol:has(.bkfirst):not(:has(.l2p))` (no nested :has, which is invalid CSS).
+- Test links: `mpExamples` fills `[data-mpex]` in the pinball page note with the top-ranked machine for each empty state (today: The Addams Family = both empty, Elvira and the Party Monsters = no wants, Theatre of Magic = nothing for sale).
