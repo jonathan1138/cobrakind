@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797021562-30af
+  - Latest version: 1797021969-3d3d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1780,3 +1780,6 @@ Built on top of 1796922100-de63.
 
 ## Add your review dock (1797021562-30af)
 - `.joinrow.rt`: title in var(--cobra) at 800, + circle filled var(--cobra) with a dark plus. Market "Join this market" dock unchanged.
+
+## Add your review, light mode (1797021969-3d3d)
+- Light mode: `#app .joinrow.rt` background pre-flip #3D2D08 (shows as a warm marigold tint) with a gold hairline on top (pre-flip #8A5F0E). Dark mode unchanged.
