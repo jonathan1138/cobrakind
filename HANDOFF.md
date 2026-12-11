@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797014035-6af6
+  - Latest version: 1797015223-c4cf
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1730,3 +1730,10 @@ Built on top of 1796922100-de63.
 - New SVG scenes in the pinSvg / tvScene kit (DEFS gradients, gold/jade order book via `obook(x,y,w,h,n)`, glow + floor shadow `SCGLOW`): `arcScene` (upright cabinet), `phoneScene` (smartphone + flip phone), `figScene` (big-headed vinyl figure in a window box; Funko and every FXT line), `cardScene('pokemon'|'mtg')` (raw card + graded slab, light vs dark frames), `carScene` (coupe + price sign). Generic objects only: no products, characters, logos or real card frames.
 - Heroes for arcade, phones, funko, fx, pokemon, mtg and cars now use them (were catalog objects, arcade was a stock photo). Light mode inverts them with the page; the figure's face/hair/body use classes (`.fgh/.fge/.fgw/.fgr/.fgb/.fga`) with pre-flip light values so it keeps a light face in both modes.
 - Desktop market heroes: the Market / Explore row runs full width; title + lede left, scene right (250px tall). Needed `.heroart.heroart.heroart.heroart` to beat an older 7-class rule.
+
+## Dec 11 — standard sizes pass (1797015223-c4cf)
+- STANDARD SIZES block at the end of the styles: every action button (.pbtn except .sm/.icob/chat .dok/.dno, .pgo, .hmbtn, .btn, .bkbtn, .clfbtn, .slall, .bsc, .cmo, .addph, sheet-footer .fclear) is 38px, 13px/600 Inter, pill ends, at every width. `:is(...,#zzstd×3)` so it beats the older rules. The Map pill and chips/steppers/icon buttons keep their sizes.
+- Regular weight for listed content: search and Explore rows (`.aglist>a>b`), maker/brand/series tiles (`.mkcard b`), set tiles (`.stile b`), group contents (`section.mgrp` rows, `.erad`, console cards). Section/group headers stay bold.
+- Pop-ups: sheet titles 18px, join lead 14px, option cards 14.5/12.5px with less padding, item title 15px, close 32px; footer Cancel is a bordered standard button beside the main one.
+- "AggreGator" is "Aggregator" everywhere; the alligator icon is replaced by a merge icon (`svg.aggic`: three lines joining into one arrow).
+- Audits: tools/check/l2sheet/button_audit.py (all buttons on ~25 routes + a deal) and sheet_audit.py (pop-up text/buttons).
