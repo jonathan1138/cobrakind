@@ -6299,7 +6299,6 @@ html body :is(.brbrowse.on *,.brquick a.on *,#zzbr#zzbr#zzbr){color:inherit!impo
  html body .book.gbk>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
  html body .book.gbk:has(>.bkgrip){padding-top:20px!important}
  html body .book.gbk:has(>.bkgrip)>.bkh{top:12px!important}
- html body .book.gbk:has(>.bkgrip)>.lvgrab{margin-top:12px}
 }
 /* Funko boxes in the board's listing cards: the picture frame is as wide as the box, so the box sits centred in its slot */
 html body #band .split:not(.rated) .rthi:has(>.fkob){width:150px!important}
@@ -6351,6 +6350,19 @@ html body .book .bkfirst,html body .book .bkfirst.b{text-align:center!important;
 .mpex a{color:inherit}
 /* column headings line up with the row text (JD, Dec 11) */
 html body .aghead{padding-left:10px!important;padding-right:10px!important}
+
+/* Dec 11 (JD): one colour language for change everywhere: up is the review board's green, down its red (light and dark
+   versions come from the same values the review board uses) */
+:root{--upc:#4ADE80;--dnc:#FB7185}html[data-theme=light]{--upc:#55BD7C;--dnc:#FF92A9}
+html body :is(.hwk i.up,.figs .d.lpx.up,.lch.up,.mpspk.up,.mpch .up,#band.mpband i.up,.dtsheet dd i.up,i.wup){color:var(--upc)!important}
+html body :is(.hwk i.dn,.figs .d.lpx.dn,.lch.dn,.mpspk.dn,.mpch .dn,#band.mpband i.dn,.dtsheet dd i.dn,i.wdn){color:var(--dnc)!important}
+/* market page: a thin line under the tabs; cards with a slight border; list titles in regular weight */
+html body #band.mpband .mptabs{margin:0 -6px 10px!important;padding:2px 6px 10px!important;border-bottom:1px solid rgba(255,255,255,.1)}
+html body #band :is(.mpcard,.mpst){box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)!important}
+html body #band .mpli>span:first-child>b{font-weight:400}
+html body #band .mpsolo{margin-top:8px}
+/* grey buttons that sit into their card (help-grow panel, empty-market cards) */
+html body :is(.book .bkgrow,#band .mpempty) .pbtn,html[data-theme=light] body :is(.book .bkgrow,#band .mpempty) .pbtn{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.1)!important;color:var(--bone)!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -7144,7 +7156,7 @@ function itemPage(o){
  const pxSt=(x,R,side)=>{if(rt)return '';const c=hexRgb(side==='a'?MK[0]:MK[1]);return `color:rgb(${mixc(c,c.map(v=>Math.round(v*.55+40)),l2T(x,R,side==='a'?L:Rt)*.7)})`};
  const sh=(x,R)=>{if(rt)return (.12+w(x)/100*.2);if(x.open||x.p==null)return .05;const span=Math.abs(R[1]-R[0]);const t=span?Math.min(1,Math.abs(x.p-R[0])/span):0;return Math.max(.05,.24-.19*Math.pow(t,.75))};
  const agreeBtn=(x,k)=>{if(x.self)return `<span class="agree own" title="You can't agree with your own review"><b>▲ ${fmt(x.p)}</b><small>your review</small></span>`;const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
- const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${stars(x)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
+ const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
  const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(revText(x,side==='wl')):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
  /* L2 photo cards (market mode): a picture of the copy on the outer side, four lines like the MC rows, price toward the spread */
  const L2SURF=[['#3a2a1f','#5b4332'],['#1d2a37','#344a60'],['#1c3226','#2f4f3d'],['#232a3f','#3a4a66'],['#37332d','#5a544b'],['#2e1e25','#4d323d'],['#203235','#36575b']];
@@ -7221,7 +7233,7 @@ ${L2HB?'':`<div class="dock jdock"><button class="btn a" data-act="a"><b>${rt?'G
      {label:st.follows.includes(n)?'Following':'Follow',on:st.follows.includes(n),pressed:st.follows.includes(n),run:()=>{const i=st.follows.indexOf(n);i<0?st.follows.push(n):st.follows.splice(i,1);try{saveFollows()}catch(_){}return 'stay'}}]}))})})}
  app.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>{const k=id+b.dataset.ag;st.agreed.has(k)?st.agreed.delete(k):st.agreed.add(k);keep()});
  if(rt)app.querySelectorAll('[data-rv]').forEach(el=>{const open=e=>{if(e.target.closest('[data-ag],a'))return;const s=el.dataset.rv[0],k=+el.dataset.rv.slice(1),like=s==='l',x=(like?L:Rt)[k];if(!x)return;
-  openReview({like,text:revText(x,like),avh:av(x),who:x.self?'You':x.n,prof:!x.self&&x.n&&memberNames().some(m=>uslug(m)===uslug(x.n))?'#u-'+uslug(x.n):'',meta:x.self?'just now':`${stars(x)} ${esc(x.w||'')}`,item:o.title,neg:negWord(o.cat),p:x.p||0,self:!!x.self,agKey:id+s+k,agSel:`[data-ag="${s}${k}"]`})};
+  openReview({like,text:revText(x,like),avh:av(x),who:x.self?'You':x.n,prof:!x.self&&x.n&&memberNames().some(m=>uslug(m)===uslug(x.n))?'#u-'+uslug(x.n):'',meta:x.self?'just now':esc(x.w||''),item:o.title,neg:negWord(o.cat),p:x.p||0,self:!!x.self,agKey:id+s+k,agSel:`[data-ag="${s}${k}"]`})};
   el.onclick=open;el.onkeydown=e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(e)}}});
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.cond=+b.dataset.c;keep()});
  app.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{st.ed=+b.dataset.ed;keep()});
@@ -12484,7 +12496,7 @@ function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.query
   bk.classList.add('gbk');bk.dataset.w=String(innerWidth);bk.dataset.gh=String(hh);H.style.setProperty('padding-top',(pt+EX)+'px','important');
   C.forEach((c,i)=>{c.style.paddingTop=hh+'px';c.style.scrollPaddingTop=hh+'px';if(M[i]!=null)c.style.maxHeight=(M[i]+hh)+'px'})})}
 addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
-function placeGrab(){document.querySelectorAll('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),o=bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
+function placeGrab(){document.querySelectorAll('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),H=bk.classList.contains('gbk')&&bk.querySelector(':scope>.bkh'),o=H?Math.max(0,H.getBoundingClientRect().bottom-r.top):bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;/* starts right at the header's bottom line (JD, Dec 11) */G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
 addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
 /* PHONES: PULL A BOARD UP (JD, Dec 8). A thin blue grab bar sits in the board's own header, under the Map button: on the
    item page's Wants / Offers book and on a market's board. Drag it up and the board rises with your finger into a tall sheet,
@@ -12738,9 +12750,20 @@ function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
  h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Top gainers <small>fair value, ${A.tf[1]}</small></h3>${mv(up)}</section><section class="mpcard mplist"><h3 class="mph2">Top losers <small>fair value, ${A.tf[1]}</small></h3>${mv(dn)}</section></div>`;
  const pk=D.I.slice(0,12)[Math.floor(rng('mprw'+S.tf+D.W.key+key)()*12)],rv=pk&&pk.r.likes[0];
  const ups=D.I.filter(x=>x.rk<=100&&x.mv>0).sort((a,b)=>b.mv-a.mv).slice(0,3),dns=D.I.filter(x=>x.rk<=100&&x.mv<0).sort((a,b)=>a.mv-b.mv).slice(0,2),nw=D.I.filter(x=>x.nw).slice(0,1);
- h+=`<div class="mpgrid2">${rv?`<section class="mpcard mprw"><h3 class="mph2">Top review</h3><button type="button" class="mprwq" data-mptoprv="1"><q>${esc(revText(rv,true))}</q><small>${esc(rv.n)}, ${esc(rv.w||'collector')} · <b>${esc(pk.t)}</b> · <span class="lk">Good Stuff</span> · ▲ ${fmt(rv.p||0)}</small></button></section>`:''}
-  <section class="mpcard mplist"><h3 class="mph2">Top 100 moves <small>week ${D.W.wk}</small></h3>${[...nw,...ups,...dns].map(x=>`<a class="mpli" ${mpGo(x,'ratings')}><span><b>${esc(x.t)}</b> <small>#${x.rk}</small></span>${mpMv(x)}</a>`).join('')||'<p class="small">No moves this week.</p>'}</section></div>`;
+ /* most watched (on people's watchlists now) and most viewed (views in the period), Dec 11 */
+ const WV=mpWV(key,D,S.tf,A),wrow=(r,k)=>`<a class="mpli" ${mpGo(r.x,'market')}><span><b>${esc(r.x.t)}</b> <small>${esc(r.x.sub)}</small></span><span class="mpliv"><b>${fmt(r[k])}</b>${mpPct(r[k+'c'])}</span></a>`;
+ h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Most watched <small>on watchlists now</small></h3>${WV.w.map(r=>wrow(r,'w')).join('')}</section><section class="mpcard mplist"><h3 class="mph2">Most viewed <small>views, ${A.tf[1]}</small></h3>${WV.v.map(r=>wrow(r,'v')).join('')}</section></div>`;
+ h+=`<section class="mpcard mplist mpsolo"><h3 class="mph2">Top 100 moves <small>week ${D.W.wk}</small></h3>${[...nw,...ups,...dns].map(x=>`<a class="mpli" ${mpGo(x,'ratings')}><span><b>${esc(x.t)}</b> <small>#${x.rk}</small></span>${mpMv(x)}</a>`).join('')||'<p class="small">No moves this week.</p>'}</section>`;
+ /* the top review closes the page (JD, Dec 11) */
+ if(rv)h+=`<section class="mpcard mprw mpsolo"><h3 class="mph2">Top review</h3><button type="button" class="mprwq" data-mptoprv="1"><q>${esc(revText(rv,true))}</q><small>${esc(rv.n)}, ${esc(rv.w||'collector')} · <b>${esc(pk.t)}</b> · <span class="lk">Good Stuff</span> · ▲ ${fmt(rv.p||0)}</small></button></section>`;
  A.pk=pk;A.rv=rv;S._A=A;return h}
+/* sample watch and view counts for the Activity cards: watchers follow how much a machine is talked about (reviews),
+   views scale with the period; your own watchlist adds you to the count */
+function mpWV(key,D,tk,A){const days=A.tf[2],R=rng('mpwv'+key+tk+D.W.key),sw=Math.min(.6,.05+days/365*.5);
+ const mine=new Set((st.watch||[]).map(w=>String(w.ref||'').replace(/^#/,'').replace(/-(market|ratings|reviews)$/,'')));
+ const L=D.I.slice(0,200).map(x=>{const pop=Math.sqrt(x.r.n),w=Math.max(1,Math.round(pop*(1.2+R()*3.2)))+(mine.has(x.k)?1:0),v=Math.round(pop*(18+R()*70)*Math.pow(days,.85));
+  return {x,w,wc:(R()-.38)*sw*100,v,vc:(R()-.4)*sw*120}});
+ return {w:[...L].sort((a,b)=>b.w-a.w).slice(0,5),v:[...L].sort((a,b)=>b.v-a.v).slice(0,5)}}
 function mpTileOpen(key,S,k,go){const A=S._A;if(!A)return;const t=A.tiles.find(x=>x.k===k);if(!t)return;const a=t.a,f=t.money?money:v=>t.k==='dem'?v.toFixed(2)+'×':fmt(Math.round(v));
  const acts=[];if(t.act)acts.push({label:t.act[1],run:()=>{$('#intm').hidden=true;go(t.act[0])}});
  openDetail({tone:t.cls==='ka'?'a':t.cls==='kb'?'b':'n',title:t.l,tag:A.tf[1],sub:esc(t.note),media:`<div class="mpdch">${mpChart([{a,cls:t.cls||(t.c>=0?'up':'dn'),label:t.l}],{money:t.money,bars:t.bars,from:A.tf[4],h:140,label:t.l+' over '+A.tf[1]})}</div>`,
@@ -12775,7 +12798,7 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
  let h=`<p class="mpmeta">What collectors are saying, newest first. Tap a review to read all of it.</p><div class="mpacts mpacts1"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
  if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
  const F=mpRevList(key,D),ago=a=>a<24?a+'h':Math.floor(a/24)+'d';
- const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} ${stars(e)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
+ const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
   return `<div class="lvl"><div class="${s} rvopen" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}">${like?w+ag:ag+w}</div></div>`};
  const G=F.g.slice(0,S.rshown),U=F.u.slice(0,S.rshown);
  h+=`<div class="book bkdon mprvb" style="--mka:var(--like,#4ADE80);--mkb:var(--dislike,#FB7185)"><div class="mprvhd"><span class="ka">Good Stuff<small>${fmt(F.g.length)} reviews</small></span><span class="kb">${esc(neg)}<small>${fmt(F.u.length)} reviews</small></span></div><div class="lvls two"><div class="lvcol ca">${G.map((r,j)=>card('l',r,j)).join('')}</div><div class="lvcol cb">${U.map((r,j)=>card('r',r,j)).join('')}</div></div></div>`;
@@ -12803,7 +12826,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  if(!el._mpck){el._mpck=1;el.addEventListener('click',e=>{const a=e.target.closest('[data-mpmode]');if(a&&!e.target.closest('[data-hpost]'))st.mode=a.dataset.mpmode})}
  {const go2=b=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};st.mode='market';if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go2(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go2(b)}}})}
  /* reviews open whole, in the review sheet */
- const rvOpen=(x,e,like,key2)=>openReview({like,text:revText(e,like),avh:av(e),who:e.n,prof:'',meta:`${stars(e)} ${esc(e.w||'')}`,item:x.t,neg:negWord(C.mk),p:e.p||0,self:false,agKey:'mprv'+key2,agSel:'[data-mpnone]'});
+ const rvOpen=(x,e,like,key2)=>openReview({like,text:revText(e,like),avh:av(e),who:e.n,prof:'',meta:esc(e.w||''),item:x.t,neg:negWord(C.mk),p:e.p||0,self:false,agKey:'mprv'+key2,agSel:'[data-mpnone]'});
  el.querySelectorAll('[data-mprv]').forEach(c=>{const s=c.dataset.mprv[0],j=+c.dataset.mprv.slice(1),r=(s==='l'?D.F.g:D.F.u)[j];if(!r)return;const f=()=>rvOpen(r.x,r.e,s==='l',r.x.k+s+j);c.onclick=f;c.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});
  {const t=el.querySelector('[data-mptoprv]');if(t&&S._A&&S._A.rv)t.onclick=()=>rvOpen(S._A.pk,S._A.rv,true,S._A.pk.k+'top')}
 }
@@ -12826,8 +12849,9 @@ function mpGrip(){const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l
 function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
  const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this'),L=bk.querySelector('.lvls');if(!L)return;
  const msg=esc(mpPick(both?MPMSG.item:e.includes('a')?MPMSG.nobuy:MPMSG.nosell,{t:o.title||'this'}));
- const col=both?null:L.querySelector(e.includes('a')?'.lvcol.ca':'.lvcol.cb');
- (col||L).insertAdjacentHTML(col?'beforeend':'afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
+ /* only when both sides are empty (JD, Dec 11: with one side empty, the dotted first-post box says enough) */
+ if(!both)return;
+ L.insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
  const g=bk.querySelector('.bkgrow');
  g.querySelector('[data-mprate]').onclick=()=>openRate({side:'like',item:o.id,title:o.title,sub:o.sub,cat:o.cat,thumb:''});
  g.querySelector('[data-mpshare]').onclick=()=>{const s=app.querySelector('[data-share]');if(s)s.click()};
