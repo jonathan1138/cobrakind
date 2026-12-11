@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796961176-2ced
+  - Latest version: 1796964084-11b3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1590,3 +1590,38 @@ Built on top of 1796922100-de63.
   - "Collectors who own this" now starts collapsed (`details.cown` without `open`).
 - Follow-up (live 1796960801-4e8d), JD: "it's hard to tell what's selected" in the Market / Explore row. The selected Market tile or Explore card (`.brbrowse.on`, `.brquick a.on`) is now filled with ink: `--bone` background with dark text. Pre-flip, so light mode shows a black tile with white text and dark mode a light tile with dark text, like the Map button. This is the last CSS rule, using `:is(...,#zzbr#zzbr#zzbr)` to beat the older quiet-outline rules.
 - Follow-up (live 1796961176-2ced), JD: "tone that down and use standard select colour, a little darker". The selected Market / Explore tile is now the standard selected style, a little stronger: `rgba(255,255,255,.16)` fill and a 1.5px `rgba(255,255,255,.6)` inset outline, white text. Light mode shows a mid-grey tile with a darker outline.
+
+## Dec 10 (late) — Market page rework after JD's review (live 1796964084-11b3)
+- JD's notes:
+  - tone the selected states down to the app standard;
+  - rows must open the item page at the top;
+  - vary the empty-market wording (10 or more variations);
+  - reviews up to about 500 words, with cards truncated and opening the whole review;
+  - Reviews tab cards like the item board, without wide empty cards on desktop;
+  - drop This week for Activity with a time frame, and more graphs;
+  - stat cards jumped to another tab: use a pop-up instead;
+  - the Market stats tab bar was a mess; rename it Market stats;
+  - too much white space on desktop;
+  - Good Stuff was blue (wrong);
+  - fonts too big;
+  - look at what market apps do.
+- Research used: StockX (sales graph filtered by date; stats in time buckets: average, sales, volatility, high, low), Coinbase (list by % change over a chosen period, default 24h; top gainers and losers), Discogs (low / median / high of the last 30 sales; have / want as a demand signal).
+- **Block "MARKET PAGE (JD, Dec 10; reworked …)"**, styles "MARKET PAGE (Dec 10, reworked)" at the end of the style sheet.
+- **Tabs:** Activity (default; `st.mp[key].t` 'act', and old 'wk' maps to it), Top 100, Market stats, Reviews.
+- **Activity:**
+  - Time frame `MPTF`: 1D / 1W / 1M / 3M / 1Y (`S.tf`, default 7d).
+  - Six tiles (`mpActData`, sample series via `mpSeries`, seeded by market, time frame and week): market index (average fair value of the top 50), buyers, for sale, deals done (bars), average deal, demand (buyers ÷ listings). Each has a trend line (`mpSpark`). Tapping a tile opens `openDetail` with a bigger chart (`mpChart`) plus now / start / high / low / change, and one explicit action button (for example "See the most wanted", which switches tab). Tiles never switch tab on their own.
+  - Below the tiles, two-up on desktop: a market index chart; a buyers against sellers chart; top gainers and losers (fair value over the time frame); the top review (opens `openReview`); Top 100 moves.
+- **Top 100:** as before, with a desktop grid of `28px 46px 1fr 120px 140px`.
+- **Market stats:** the vitals bar uses standard small pills (30px, with a soft fade at the edges); the time frame uses the same style.
+- **Reviews:** a `.book.mprvb` inside `.w.hotw.rt` (so the columns run full height). Two columns at once, Good Stuff (`--like`, green) and the market's negative word (`--dislike`, red), using the item board's own card markup (`.lvl > .l|.r` with `.who`, `.tx`, `.txt`, `.agree`). The machine name gets its own grid row (`nm` area added to the card's grid). 12 per side, then Show more. A card opens `openReview` with the whole text (`revText`).
+- **Rows open the item page at the top:** every item link is a plain item address plus `data-mpmode="market|ratings"`. One click listener (`el._mpck`) sets `st.mode` before the hash changes, so the route doesn't jump to the board (only `-reviews` addresses jump).
+- **Empty states:** `MPMSG` pools, picked at random on every draw (`mpPick`):
+  - `market` (12 headline + line pairs; Activity and Market stats);
+  - `review` (10; Top 100 and Reviews);
+  - `item` (10; empty item board);
+  - `nobuy` / `nosell` (3 each; one-sided boards).
+- **Reviews up to 500 words:** `RVMAXW=500`, `rvWords`. The review form box is "Your review" (6 rows) with a word counter, and it trims typing past 500 words. Board cards still clamp and open the whole review.
+- **Type sizes:** panel 13px, meta 12px, section titles 13px, tile values 18px, list rows 13px.
+- **Desktop:** the frame is centred at max 1000px; tiles 3-up; charts, lists and review cards 2-up.
+- **Selected Market / Explore tile:** standard selected colour, `rgba(255,255,255,.1)` with a 1px `.6` outline.

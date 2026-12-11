@@ -6158,79 +6158,138 @@ html[data-theme=light] .pnob{filter:invert(1) hue-rotate(180deg)}
 html[data-theme=light] .book>.lfsh{box-shadow:0 -14px 30px rgba(255,255,255,.22)}
 @media(min-width:761px){.book>.lfsh{display:none}}
 
-/* MARKET PAGE (Dec 10): This week / Top 100 / Market statistics / Reviews below a market's header, in the board's frame and row style */
-html body #band.mpband .hotb.mpb{height:auto!important;padding:6px 6px 12px!important}
+/* MARKET PAGE (Dec 10, reworked): Activity / Top 100 / Market stats / Reviews below a market's header, in the board's frame
+   and row style. Type is a step smaller than the page headings, like the item board; one centred column on desktop. */
+html body #band.mpband .hotb.mpb{height:auto!important;padding:6px 6px 12px!important;max-width:1000px;margin:0 auto}
 html body #band.mpband .hotb.mpb .hlist{max-height:none!important;overflow:visible!important;padding-top:2px!important;display:flex;flex-direction:column;gap:6px}
 html body #band.mpband .hotb.mpb .hlist>.hrow{border-top:0}
 html body #band .mptabs{gap:4px}
-html body #band .mptabs .pill{flex:1 1 auto!important;white-space:nowrap;padding:4px 8px;min-width:0}
+html body #band .mptabs .pill{flex:1 1 auto!important;white-space:nowrap;padding:4px 8px;min-width:0;font-size:13px!important}
 @media(max-width:420px){html body #band .mptabs .pill{font-size:12.5px!important;padding:4px 6px}}
-.mppanel{padding:2px 4px 0}
-.mpmeta{margin:2px 4px 10px;text-align:center;color:var(--smoke);font-size:12.5px;line-height:1.4}
-.mph{margin:18px 4px 8px;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--smoke)}
+.mppanel{padding:2px 4px 0;font-size:13px}
+.mpmeta{margin:2px 4px 10px;text-align:center;color:var(--smoke);font-size:12px;line-height:1.4}
+.mph2{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--bone);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.mph2 small{font-weight:400;font-size:11.5px;color:var(--smoke)}
+.mph2 b{font:700 15px 'Space Grotesk',sans-serif}
+.mph2 i{font-style:normal;font-size:11.5px;font-weight:600}
+/* time frame, vitals: the app's standard pills, a little smaller */
+.mptf,.mpvt{display:flex;gap:6px;margin:2px 0 10px}
+.mptf{justify-content:center;flex-wrap:nowrap}
+html body #band .mptf .pill{min-width:48px;justify-content:center}
+.mpvt{overflow-x:auto;margin:2px -6px 6px;padding:2px 10px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.mpvt::-webkit-scrollbar{display:none}
+html body #band :is(.mptf,.mpvt) .pill{flex:none;white-space:nowrap;min-height:30px;padding:3px 12px;border:1px solid rgba(255,255,255,.14);border-radius:15px;background:transparent;color:var(--mist);font:500 12.5px Inter,sans-serif;cursor:pointer}
+html body #band :is(.mptf,.mpvt) .pill.on{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.55)!important;color:var(--bone)!important;font-weight:600}
+/* tiles with trend lines */
 .mpstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:761px){.mpstats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-html body #band .mpst{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:10px 12px;border-radius:10px;border:0;color:var(--bone);font:inherit;cursor:pointer;background:var(--ckd-bg,#112233);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.mpst small{font-size:12px;color:var(--smoke)}
-.mpst b{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.01em}
-.mpst i,.mpli i,.mptr .hti i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--smoke)}
-.mpst i.mpvs{font-weight:400}
-#band.mpband .ka{color:var(--cobra)}#band.mpband .kb{color:var(--kind)}
+@media(min-width:761px){.mpstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body #band .mpst{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left;padding:9px 11px 8px;border-radius:10px;border:0;color:var(--bone);font:inherit;cursor:pointer;background:var(--ckd-bg,#112233);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.mpst small{font-size:11.5px;color:var(--smoke)}
+.mpst>b{font:700 18px 'Space Grotesk',sans-serif;letter-spacing:-.01em;line-height:1.2}
+.mpst>i,.mpli i,.mptr .hti i,.mprwq i{font-style:normal;font-size:11px;font-weight:600;color:var(--smoke)}
+.mpspk{display:block;width:100%;height:24px;margin-top:5px;color:var(--bone);overflow:visible}
+.mpspk polyline{fill:none;stroke:currentColor;stroke-width:1.5}
+.mpspk .ar{fill:currentColor;opacity:.12;stroke:none}
+.mpspk rect{fill:currentColor;opacity:.55}
+#band.mpband .ka,.mpspk.ka,.mpch .ka{color:var(--cobra)}
+#band.mpband .kb,.mpspk.kb,.mpch .kb{color:var(--kind)}
+.mpspk.up,.mpch .up{color:var(--kind)}.mpspk.dn,.mpch .dn{color:var(--dislike)}
 #band.mpband i.up{color:var(--kind)}#band.mpband i.dn,#band.mpband .dn{color:var(--dislike)}#band.mpband i.mpnew{color:var(--cobra)}
-html body #band .mpcard{display:block;border-radius:10px;padding:10px 12px;color:var(--bone);text-decoration:none;background:var(--ckd-bg,#112233);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.mprw q{display:block;font-size:15px;line-height:1.45;font-style:italic;quotes:'\201C' '\201D'}
-.mprw small{display:block;margin-top:6px;color:var(--smoke);font-size:12px}
-.mprw small b{color:var(--bone);font-weight:600}
-.mplist{padding:2px 12px!important}
-.mpli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--bone);text-decoration:none}
-.mpli:first-child{border-top:0}
-.mpli small{color:var(--smoke);font-size:12px}
-.mpli>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* cards, two up on desktop */
+.mpgrid2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+@media(min-width:761px){.mpgrid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html body #band .mpcard{display:block;min-width:0;border-radius:10px;padding:10px 12px;color:var(--bone);text-decoration:none;background:var(--ckd-bg,#112233);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+/* charts */
+.mpch{margin:0}
+.mpchp{display:flex;gap:6px;align-items:stretch}
+.mpchy{display:flex;flex-direction:column;justify-content:space-between;font:500 10.5px Inter,sans-serif;color:var(--smoke);min-width:0}
+.mpchy i{font-style:normal;white-space:nowrap}
+.mpch svg{flex:1;min-width:0;height:110px;display:block;overflow:visible}
+.mpdch .mpch svg{height:140px}
+.mpch .gr{stroke:rgba(255,255,255,.08);stroke-width:1}
+.mpch .ln{fill:none;stroke:currentColor;stroke-width:1.8}
+.mpch .ar{fill:currentColor;opacity:.12}
+.mpch rect{fill:currentColor;opacity:.6}
+.mpch :is(polyline,polygon,rect):not([class*=" "]):not(.ar):not(.ln){color:var(--bone)}
+.mpch .ln:not(.ka):not(.kb):not(.up):not(.dn),.mpch .ar:not(.ka):not(.kb):not(.up):not(.dn),.mpch rect:not(.ka):not(.kb):not(.up):not(.dn){color:var(--bone)}
+.mpchx{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;font-size:10.5px;color:var(--smoke)}
+.mpleg{display:flex;gap:10px}.mpleg i{font-style:normal;font-weight:600}
+.mpleg i::before{content:'';display:inline-block;width:9px;height:3px;border-radius:2px;background:currentColor;margin-right:4px;vertical-align:2px}
+.mpdch{margin:4px 0 10px}
+/* lists */
+.mplist{padding:10px 12px 4px!important}
+.mpli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--bone);text-decoration:none;font-size:13px}
+.mph2+.mpli{border-top:0}
+.mpli small{color:var(--smoke);font-size:11.5px}
+.mpli>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mpli b{font-weight:600}
-.mpli>i{flex:none;font-size:12.5px!important}
-.mprvi{display:flex;flex-direction:column;align-items:stretch;gap:3px}
-.mprvh{display:flex;align-items:baseline;gap:8px}.mprvh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.mprvt{white-space:normal!important;color:var(--mist);line-height:1.4;font-size:14px}
+.mpli>i{flex:none}
+.mpliv{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.25}
+.mpliv b{font-size:13px}
+/* the top review */
+.mprwq{display:block;width:100%;text-align:left;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+.mprwq q{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.45;font-style:italic;quotes:'\201C' '\201D'}
+.mprwq small{display:block;margin-top:6px;color:var(--smoke);font-size:11.5px}
+.mprwq small b{color:var(--bone);font-weight:600}
+.mprwq .lk{color:var(--like,#4ADE80);background:none}
+/* Top 100 */
 .mpfil{display:flex;gap:5px;justify-content:center;margin:0 0 12px;flex-wrap:nowrap}
 .mpsel{min-width:0;flex:0 1 auto}
-html body #band .mpsel select{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.18);background-color:transparent;color:var(--bone);border-radius:16px;height:34px;padding:0 26px 0 12px;font:500 13px Inter,sans-serif!important;width:auto;max-width:112px;min-width:0;font-size:12.5px!important;padding-left:10px;padding-right:22px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+html body #band .mpsel select{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.18);background-color:transparent;color:var(--bone);border-radius:15px;height:32px;padding:0 22px 0 10px;font:500 12.5px Inter,sans-serif!important;width:auto;max-width:112px;min-width:0;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mpvt{display:flex;gap:6px;overflow-x:auto;margin:0 -6px 8px;padding:2px 10px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.mpvt::-webkit-scrollbar{display:none}
-.mpvt .pill{flex:none;white-space:nowrap;min-height:32px;padding:4px 12px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:transparent;color:var(--mist);font:500 13px Inter,sans-serif;cursor:pointer}
-.mptr .hsd{text-decoration:none}
-.mptr .hti{text-decoration:none;color:inherit}
+.mptr .hsd,.mptr .hti{text-decoration:none;color:inherit}
 html body #band.mpband .hrow.mptr .hsd.a.mpsc{background:color-mix(in srgb,var(--bone) 8%,transparent)!important}
 html body :is(#band .hlist .hrow.mptr .hsd.mpsc>b,#zzmp#zzmp#zzmp){color:var(--bone)!important}
 html body :is(#band .hlist .hrow.mptr .hsd.mpw>b,#zzmp#zzmp#zzmp){color:var(--cobra)!important}
 html body #band.mpband .hrow.mptr .hsd.b.mpw{background:color-mix(in srgb,var(--cobra) 13%,transparent)!important}
-html body #band.mpband .hrow.mptr .hsd small{font-size:10.5px}
-html body #band.mpband .hrow.mptr .hsd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #band.mpband .hrow.mptr .hsd small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:761px){html body #band.mpband .hrow.mptr{grid-template-columns:28px 46px minmax(0,1fr) 120px 140px!important}}
 .mphint{text-align:center;margin:10px 0 0}
-.mpempty{text-align:center;padding:20px 16px!important}
-.mpei{display:block;color:var(--smoke);margin-bottom:6px}
-.mpempty>b{display:block;font-size:16px}
-.mpempty>p{margin:6px auto 14px;max-width:420px;color:var(--mist);line-height:1.45}
+/* Reviews: the item board's review cards, both columns at once, full height */
+html body #band .book.mprvb{margin:0;padding:0 0 6px;height:auto!important}
+html body #band .book.mprvb .lvls.two .lvcol{max-height:none!important;overflow:visible!important}
+.mprvhd{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mprvhd span{display:flex;align-items:baseline;gap:6px;font:700 15px 'Space Grotesk',sans-serif}
+.mprvhd .ka{color:var(--like,#4ADE80)!important}.mprvhd .kb{color:var(--dislike,#FB7185)!important;justify-content:flex-end}
+.mprvhd small{font:400 11.5px Inter,sans-serif;color:var(--smoke)}
+html body #band .book.mprvb .mprvm{display:block;font:600 12px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+html body #band .book.mprvb .r .mprvm{text-align:right}
+/* the machine name gets its own row in the card's grid (avatar / title / meta / agree areas, as on the item board) */
+html body #band .book.mprvb .mprvm{grid-area:nm}
+html body #band .book.mprvb .lvl .l{grid-template-areas:"nm nm nm" "title title title" "av meta ag"!important;grid-template-rows:auto!important}
+html body #band .book.mprvb .lvl .r{grid-template-areas:"nm nm nm" "title title title" "ag meta av"!important;grid-template-rows:auto!important}
+@media(min-width:761px){html body #band .book.mprvb .lvl .l{grid-template-areas:"av nm nm" "av title title" "av meta ag"!important}html body #band .book.mprvb .lvl .r{grid-template-areas:"nm nm av" "title title av" "ag meta av"!important}}
+html body #band .book.mprvb .agree b{color:var(--like,#4ADE80)}
+html body #band .book.mprvb .r .agree b{color:var(--dislike,#FB7185)}
+/* empty states */
+.mpempty{text-align:center;padding:18px 16px!important;margin-top:8px}
+.mpei{display:block;color:var(--smoke);margin-bottom:4px}
+.mpempty>b{display:block;font-size:15px}
+.mpempty>p{margin:6px auto 12px;max-width:420px;color:var(--mist);line-height:1.45;font-size:13px}
 .mpacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .mpacts1{margin:0 0 10px}
-.mpacts .pbtn{grid-column:auto;justify-self:auto;align-self:auto}
+.mpacts .pbtn{grid-column:auto;justify-self:auto;align-self:auto;font-size:13px}
 .mpthanks{text-align:center;margin:10px 16px 0}
 .linkbtn{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-/* inside the item board, under the two first-post boxes: centred, on a white panel (JD) — a raised card in dark mode */
-.book .bkgrow{position:relative;z-index:2;margin:8px 12px 12px;padding:14px 12px 16px;border-radius:12px;text-align:center;background:var(--ckd-bg,#16202f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+/* inside the item board, under the two first-post boxes: centred, on a white panel — a raised card in dark mode */
+.book .bkgrow{position:relative;z-index:2;margin:8px 12px 12px;padding:12px 12px 14px;border-radius:12px;text-align:center;background:var(--ckd-bg,#16202f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 html[data-theme=light] .book .bkgrow{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 html[data-theme=light] .book .bkgrow .pbtn{background:#000;border-color:rgba(255,255,255,.3)}
-.bkgrow>b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:var(--bone)}.bkgrow>b svg{color:var(--smoke)}
-.bkgrow>p{margin:6px auto 12px;max-width:560px;color:var(--mist);line-height:1.45}
+.bkgrow>b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--bone)}.bkgrow>b svg{color:var(--smoke)}
+.bkgrow>p{margin:5px auto 10px;max-width:560px;color:var(--mist);line-height:1.45;font-size:13px}
 .bkgrow .mpacts{justify-content:center}
 .bkfirst .bkwhy{display:block;font-style:normal;font-size:11.5px;color:var(--smoke);margin-top:4px;font-weight:400}
 /* light mode: cards and tappable things white (colours written pre-flip) */
 html[data-theme=light] body #band .mpst,html[data-theme=light] body #band .mpcard{background:var(--ckl-bg,#000)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
-html[data-theme=light] .mpsel select,html[data-theme=light] .mpvt .pill:not(.on),html[data-theme=light] .mpacts .pbtn{background-color:#000}
+html[data-theme=light] .mpsel select,html[data-theme=light] :is(.mptf,.mpvt) .pill:not(.on),html[data-theme=light] .mpacts .pbtn{background-color:#000!important}
+html[data-theme=light] .mpch .gr{stroke:rgba(255,255,255,.12)}
+/* the tile pop-up (openDetail): change in the up / down colours, chart lines in the tile's colour */
+.dtsheet dd i{font-style:normal;font-weight:600}.dtsheet dd i.up{color:var(--kind)}.dtsheet dd i.dn{color:var(--dislike)}
+.dtsheet .mpch .ka{color:var(--cobra)}.dtsheet .mpch .kb{color:var(--kind)}
 
-/* Market / Explore row (Dec 10, JD): the selected tile or card uses the standard selected style (soft white tint, half-white
-   outline, white text), a little stronger so it reads against the white cards in light mode (colours pre-flip) */
-html body :is(.brbrowse.on,.brquick a.on,#zzbr#zzbr#zzbr){background:rgba(255,255,255,.16)!important;background-image:none!important;background-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)!important;border-color:transparent!important;color:#fff!important}
+/* Market / Explore row (Dec 10, JD): the selected tile or card uses the standard selected colour, with the outline a little
+   darker (colours pre-flip): no heavy ring */
+html body :is(.brbrowse.on,.brquick a.on,#zzbr#zzbr#zzbr){background:rgba(255,255,255,.1)!important;background-image:none!important;background-color:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)!important;border-color:transparent!important;color:#fff!important}
 html body :is(.brbrowse.on *,.brquick a.on *,#zzbr#zzbr#zzbr){color:inherit!important}
 </style>
 </head>
@@ -9774,6 +9833,8 @@ async function openPost(ctx){
  box.onclick=e=>{if(e.target===box)close()};
  draw();box.hidden=false;(TOUCH?box.querySelector('.x'):(box.querySelector('#pprice')||box.querySelector('.x'))).focus({preventScroll:true});
 }
+/* reviews: up to 500 words (Dec 10, JD); board cards stay two lines and open the whole review */
+const RVMAXW=500,rvWords=t=>(String(t||'').trim().match(/\S+/g)||[]).length;
 async function openRate(ctx){
  await aggIndex();const box=$('#intm');const f={side:ctx.side||'like',text:'',tags:new Set(),own:true};
  let E=ctx.edit||(st.editRate&&st.rates.find(r=>r.id===st.editRate&&(!ctx.item||r.item===ctx.item)))||null;st.editRate=null;
@@ -9787,13 +9848,13 @@ async function openRate(ctx){
   <div class="pside" role="tablist" aria-label="Recommend or not"><button type="button" role="tab" data-side="like" class="a${like?' on':''}" aria-selected="${like}">Good Stuff<small>I recommend it</small></button><button type="button" role="tab" data-side="dislike" class="b${like?'':' on'}" aria-selected="${!like}">${NW}<small>I don't recommend it</small></button></div>${prior?`<p class="pnote rvone">You already reviewed this. It's one review per person, so you can change yours here${prior.side!==f.side?', including switching it to '+(f.side==='like'?'Good Stuff':NW):''}.</p>`:''}
   ${ctx.item?'':`<label class="pblk"><span class="plab">What are you reviewing?</span><input type="text" class="pin" data-f="title" placeholder="A game, a machine, a pro you hired" maxlength="80" value="${esc(E&&!E.item?E.title||'':'')}"></label>`}
   <div class="pblk"><p class="plab">${like?'What do you love about it?':'What bugs you about it?'}</p><div class="pchips">${tags.map(t=>`<button type="button" class="pill${f.tags.has(t)?' on':''}" data-tag="${esc(t)}" aria-pressed="${f.tags.has(t)}">${esc(t)}</button>`).join('')}</div></div>
-  <label class="pblk"><span class="plab">Say it in a line</span><textarea class="pin" data-f="text" rows="4" maxlength="600" placeholder="${esc(RT.pl[like?0:1])}">${esc(f.text)}</textarea><small class="small pcount">${f.text.length} of 140</small></label>
+  <label class="pblk"><span class="plab">Your review</span><textarea class="pin" data-f="text" rows="6" maxlength="4000" placeholder="${esc(RT.pl[like?0:1])}">${esc(f.text)}</textarea><small class="small pcount">${rvWords(f.text)} of ${RVMAXW} words</small></label>
   <label class="pf tg pown"><span>I own it or have owned it<small>Owner reviews get a badge</small></span><input type="checkbox" role="switch" id="rown"${f.own?' checked':''}><i aria-hidden="true"></i></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${like?'a':'b'}" data-go="1">${E?(prior?'Update my review':'Save changes'):like?'Post a Positive Review':'Post a Negative Review'}</button></div></div>`;
   const rf=box.querySelector('[data-refind]');if(rf)rf.onclick=()=>openFinder(ctx.finder,f.side,c=>openRate({...c,side:f.side}));
   box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{if(f.side!==b.dataset.side)f.tags.clear();f.side=b.dataset.side;draw()});
   box.querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>{const t=b.dataset.tag;f.tags.has(t)?f.tags.delete(t):f.tags.add(t);b.classList.toggle('on');b.setAttribute('aria-pressed',f.tags.has(t))});
-  const ta=box.querySelector('[data-f="text"]');ta.oninput=()=>{f.text=ta.value;box.querySelector('.pcount').textContent=f.text.length+' of 140'};
+  const ta=box.querySelector('[data-f="text"]');ta.oninput=()=>{if(rvWords(ta.value)>RVMAXW)ta.value=ta.value.split(/(\s+)/).filter(Boolean).reduce((o,p)=>(rvWords(o+p)<=RVMAXW?o+p:o),'').trimEnd();f.text=ta.value;box.querySelector('.pcount').textContent=rvWords(f.text)+' of '+RVMAXW+' words'};
   box.querySelector('#rown').onchange=e=>{f.own=e.target.checked};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('[data-go]').onclick=()=>{const tt=box.querySelector('[data-f="title"]');
@@ -12485,28 +12546,39 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
 })();
 
-/* ---------- MARKET PAGE (JD, Dec 10): a market's home below its header, in four tabs ----------
-   Replaces the market component (Markets / Listings / Reviews board) on a market's home. Each item's own two-sided
-   market stays on its item page; this page reports on the whole market, like a newspaper:
-   - This week: the week's numbers (buyers, for sale, deals, new reviews, each against last week), the review of the
-     week, Top 100 moves and market moves. New every visit.
-   - Top 100: ranked by reviews, 0 to 100 (mpScore: the lower bound of the 95% Wilson interval of the share who
-     recommend, so a few perfect reviews can't beat thousands of good ones). A machine needs 50 reviews to rank. New
-     ranks every Sunday (moves ▲▼ against last week). Filters: era, decade, maker. The score box opens the reviews,
-     the price box opens the market.
-   - Market statistics: a scrolling bar of vitals (the Markets tab's sorts plus Best deals, Nobody selling, Nobody
-     buying), each a ranked list of markets in the Markets tab's own row style.
-   - Reviews: the latest reviews, newest first.
-   Every tab has an empty state that asks for the first review, want or listing; "See this page as a brand-new market"
-   in the page note previews them (st.mpEmpty). Rows use the board's #band styles (and the card colour settings), so
-   the section mounts as #band with BAND cleared (the old board code then leaves it alone).
+/* ---------- MARKET PAGE (JD, Dec 10; reworked the same night after JD's review) ----------
+   A market's home below its header, in four tabs, inside the board's frame (mounted as #band with BAND cleared, so the
+   board's row styles, card colours and light mode apply and the old board code leaves it alone):
+   - Activity (default): a time frame (24 hours, 7 days, 30 days, 90 days, 1 year), six tiles with trend lines (market
+     index, buyers, for sale, deals done, average deal, demand), each opening a pop-up with a bigger chart, not another tab;
+     a market index chart; buyers against sellers; top gainers and losers; the top review; Top 100 moves.
+     (After StockX's date-filtered sales graph and time-bucket stats, Coinbase's gainers and losers over a chosen period,
+     and Discogs' want / have demand.)
+   - Top 100: ranked by reviews, 0 to 100 (mpScore: lower bound of the 95% Wilson interval of the share who recommend).
+     50 reviews to rank; versions of one title count as one entry; new ranks every Sunday. Filters: era, decade, maker.
+     Score box opens the reviews, price box the market.
+   - Market stats: a scrolling bar of vitals, each a ranked list of markets in the Markets tab's row style.
+   - Reviews: the item board's review layout, Good Stuff (green) and the market's Ugh word (red) side by side; a card opens
+     the whole review (openReview).
+   Every row opens its item page at the top: links carry data-mpmode (market or ratings) and a plain item address, so the
+   route does not jump down to the board. Empty states rotate through message pools (MPMSG) so people don't see the same
+   words every time; "See this page as a brand-new market" in the page note previews them (st.mpEmpty).
    Markets plug in through MPCFG; pinball first. */
 const MPCFG={pinball:{mk:'pinball-machines',finder:'pinball',n1:'machine',n2:'machines',home:'pinball',
  band:()=>pinBand(),
  items:async()=>{const PB=await load('data/pinball.json');return PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>({k:'pm-'+m.i,t:m.t,sub:`${m.mf}${m.y?' '+m.y:''}`,f:{era:m.era||'',dec:m.y?Math.floor(m.y/10)*10+'s':'',mf:m.mf||''},r:pinRatings(m),M:()=>pinMarket(m,2,0),th:()=>pinObj(m)}))},
  fil:[['era','All eras',()=>ERAS.map(e=>e[0])],['dec','All decades',null],['mf','All makers',null]]}};
 const MPVIT=[['want','Most wanted','Markets with the most buyers'],['hot','Hottest','Most activity this week'],['deal','Best deals','Offers furthest under fair value'],['none','Nobody selling','Wanted, with nothing for sale yet'],['nowant','Nobody buying','For sale, with no buyers yet'],['sale','Most for sale','Markets with the most listings'],['newest','Newest posts','Where people posted most recently'],['tight','Closest to a deal','Buyers and sellers nearly agree'],['far','Furthest from a deal','Widest gap between buyers and sellers'],['rise','Rising this week','Activity up most on last week'],['value','Highest value','The priciest markets'],['low','Lowest value','The most affordable markets']];
+const MPTF=[['24h','24 hours',1,24,'24 hours ago','1D'],['7d','7 days',7,28,'7 days ago','1W'],['30d','30 days',30,30,'30 days ago','1M'],['90d','90 days',90,45,'90 days ago','3M'],['1y','1 year',365,52,'A year ago','1Y']];
 const MPMIN=50;
+/* empty-state words, picked at random each time a page draws ({n1} machine, {n2} machines, {t} the item's name) */
+const MPMSG={
+ market:[['This market is brand new','No reviews, wants or listings yet. The first few posts set the prices everyone else sees.'],['Be the first price on the board','Nobody has posted yet. Your want or listing becomes the opening price for this market.'],['Quiet in here, for now','Every busy market started empty. One post gets this one moving.'],['Got one in the garage?','List it here first. With no competition, you set the price.'],['Hunting for one?','Post a want and sellers come to you. Nobody else is bidding yet.'],['Start the conversation','A ten-second review tells collectors which {n2} are worth chasing.'],['No trades yet. Yours could be the first','The first deal starts the price history every future buyer will check.'],['Plant the first flag','Post a want, a listing or a review, and be part of this market\'s first day.'],['Your collection, your market','Know these {n2}? Share what they\'re worth and what they\'re like to own.'],['Early posts get seen first','No buyers or sellers here yet, so anything you post goes straight to the top.'],['Help us build this one','Cobra Kind grows one post at a time. Add a want, a listing or a review.'],['Know someone who collects these?','Send them this page. Markets grow fastest when collectors bring collectors.']],
+ review:[['No ranks yet','A {n1} joins the Top 100 once {min} collectors review it. A review takes ten seconds.'],['Be the first voice here','Played or owned a {n1}? Say Good Stuff or not, and why.'],['The Top 100 starts with you','Every ranking here is built from collectors\' reviews. Add the first one.'],['What\'s your favorite?','Review the {n1} you love most and give it a head start on the charts.'],['Opinions wanted','Collectors read reviews before they buy. Yours could be the first they see.'],['Know a lemon?','Honest "not for me" reviews help too. Warn collectors before they overpay.'],['Ten seconds, big help','Good Stuff or not, a few words, done. Every review builds the ranking.'],['Rank your favorites','Each review counts toward a {n1}\'s place in the Top 100.'],['Share what you know','Owned one? Played one at a show? Your take helps the next collector.'],['Help us build the charts','No reviews yet. Write one and watch this list come to life.']],
+ item:['Nobody has posted a want or an offer for {t} yet. The first one sets the price.','{t} is waiting for its first trade. Post a want or list yours.','No buyers or sellers for {t} yet, so early posts get seen first.','Got a {t}? List it here with no competition.','Looking for a {t}? Post a want and let sellers come to you.','This market starts with you. One post puts {t} on the board.','Every Cobra Kind market starts empty. Help {t} get its first price.','Nobody has priced {t} here yet. Be the first, and everyone after you builds on it.','Played a {t}? A ten-second review helps the next collector decide.','Be the first to put a price on {t}.'],
+ nobuy:['No buyers for {t} yet. A want brings sellers to you.','Nobody is hunting {t} yet. Post a want and set the price you\'d pay.','Sellers are waiting on {t}. Be the first buyer they hear from.'],
+ nosell:['Nobody is selling {t} yet. List yours with no competition.','Buyers are waiting on {t}, and nobody is selling. Name your price.','No listings for {t} yet. Yours would be the only one.']};
+const mpPick=(L,v)=>{const m=L[Math.floor(Math.random()*L.length)],f=x=>x.replace(/\{(\w+)\}/g,(_,k)=>v[k]==null?'':v[k]);return Array.isArray(m)?m.map(f):f(m)};
 function mpScore(like,n){if(!n)return 0;const p=Math.max(0,Math.min(1,like/100)),z=1.96,z2=z*z;return Math.max(0,Math.round(100*((p+z2/(2*n)-z*Math.sqrt((p*(1-p)+z2/(4*n))/n))/(1+z2/n))))}
 /* the ranking week: it starts on Sunday (the last update); the next update is the coming Sunday */
 function mpWeek(){const now=new Date(),d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());const nx=new Date(d);nx.setDate(d.getDate()+7);
@@ -12516,98 +12588,142 @@ function mpWeek(){const now=new Date(),d=new Date(now);d.setHours(0,0,0,0);d.set
 const MPD={};
 async function mpData(key){if(MPD[key])return MPD[key];const C=MPCFG[key],W=mpWeek();
  const band=await C.band(),G=hotGroups(band),dv={};band.b.forEach(x=>{const k=x.href.replace(/-(market|reviews)$/,'');if(dv[k]==null||x.vs<dv[k])dv[k]=x.vs});G.forEach(g=>{g.vs=dv[g.href]});
- /* versions of one title (a remake, a Pro and a Premium) count as one entry, like a game group: reviews pooled, the most-reviewed version leads */
+ /* versions of one title (a remake, a Pro and a Premium) count as one entry: reviews pooled, the most-reviewed version leads */
  const VG=new Map();(await C.items()).forEach(x=>{if(!x.r)return;const k=x.t.toLowerCase();const g=VG.get(k);g?g.push(x):VG.set(k,[x])});
  const I=[...VG.values()].map(L=>{if(L.length===1)return L[0];const n=L.reduce((t,x)=>t+x.r.n,0),like=Math.round(L.reduce((t,x)=>t+x.r.like*x.r.n,0)/n),p=L.reduce((a,b)=>b.r.n>a.r.n?b:a);return {...p,r:{...p.r,like,n},sub:p.sub+` · ${L.length} versions`}}).filter(x=>x.r.n>=MPMIN);
- I.forEach(x=>{x.sc=mpScore(x.r.like,x.r.n);const R=rng('mpmv'+W.key+x.k)(),R2=rng('mpmw'+W.key+x.k)();x.mv=R<.1?1+Math.floor(R2*4):R<.19?-(1+Math.floor(R2*3)):0});
+ I.forEach(x=>{x.sc=mpScore(x.r.like,x.r.n);const R=rng('mpmv'+W.key+x.k)(),R2=rng('mpmw'+W.key+x.k)();x.mv=R<.1?1+Math.floor(R2*4):R<.19?-(1+Math.floor(R2*3)):0;x.fv=()=>x._fv!=null?x._fv:(x._fv=x.M().fair)});
  I.sort((a,b)=>b.sc-a.sc||b.r.n-a.r.n);I.forEach((x,i)=>{x.rk=i+1;if(i>=88&&i<100&&rng('mpnew'+W.key+x.k)()<.25){x.mv=0;x.nw=1}});
  const opts={};C.fil.forEach(([k,,f])=>{const cnt={};I.forEach(x=>{const v=x.f[k];if(v)cnt[v]=(cnt[v]||0)+1});const L=f?f().filter(v=>cnt[v]):Object.keys(cnt).sort((a,b)=>k==='dec'?a.localeCompare(b):cnt[b]-cnt[a]);opts[k]=L.map(v=>[v,cnt[v]])});
- const R=rng('mpwk'+W.key+key),dl=()=>Math.round((R()-.32)*26);
- const tot={buy:G.reduce((s,g)=>s+g.w,0),sell:G.reduce((s,g)=>s+g.o,0)};tot.deals=Math.round(G.reduce((s,g)=>s+g.wk,0)*.16);tot.rev=Math.round(I.reduce((s,x)=>s+x.r.n,0)*.011);
- return MPD[key]={W,G,I,opts,tot,d:{buy:dl(),sell:dl(),deals:dl(),rev:dl()}}}
-function mpSt(key){const S=st.mp||(st.mp={});return S[key]||(S[key]={t:'wk',v:'want',f:{},shown:25,vshown:25,rshown:12})}
-const mpPct=v=>v?`<i class="${v>0?'up':'dn'}">${v>0?'▲':'▼'} ${Math.abs(v)}%</i>`:'<i>no change</i>';
+ const tot={buy:G.reduce((s,g)=>s+g.w,0),sell:G.reduce((s,g)=>s+g.o,0)};tot.deals=Math.max(7,Math.round(G.reduce((s,g)=>s+g.wk,0)*.16));tot.rev=Math.round(I.reduce((s,x)=>s+x.r.n,0)*.011);
+ return MPD[key]={W,G,I,opts,tot}}
+function mpSt(key){const S=st.mp||(st.mp={}),s=S[key]||(S[key]={t:'act',tf:'7d',v:'want',f:{},shown:25,vshown:25,rshown:12});if(s.t==='wk')s.t='act';if(!s.tf)s.tf='7d';return s}
+const mpPct=v=>v?`<i class="${v>0?'up':'dn'}">${v>0?'▲':'▼'} ${Math.abs(v)<10?Math.abs(v).toFixed(1):Math.round(Math.abs(v))}%</i>`:'<i>no change</i>';
 const mpMv=x=>x.nw?'<i class="mpnew">New</i>':x.mv?`<i class="${x.mv>0?'up':'dn'}">${x.mv>0?'▲':'▼'} ${Math.abs(x.mv)}</i>`:'';
-function mpEmptyCard(ic,h,p,acts){return `<div class="mpcard mpempty"><span class="mpei" aria-hidden="true">${ic}</span><b>${h}</b><p>${p}</p><div class="mpacts">${acts.map(([k,l])=>`<button type="button" class="pbtn" data-mpgo="${k}">${l}</button>`).join('')}</div></div>`}
-const MPI={grow:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg>',
- cup:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 21h8"/></svg>',
- bars:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
- talk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
- pulse:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>'};
-const mpGrowNote=n=>`<p class="small mpthanks">Every review and post builds this market for every collector after you. Thanks for being early.</p>`;
-function mpWk(key,D,E){const C=MPCFG[key],T=D.tot,W=D.W;
- const stat=(l,v,d,cls,href)=>`<button type="button" class="mpst" data-mptab="${href}"><small>${l}</small><b class="${cls}">${E?0:fmt(v)}</b>${E?'<i>Be the first</i>':mpPct(d)+' <i class="mpvs">on last week</i>'}</button>`;
- let h=`<p class="mpmeta">Week ${W.wk} · ${esc(W.label)} · next update in ${W.next}</p><div class="mpstats">${stat('Buyers',T.buy,D.d.buy,'ka','st:want')}${stat('For sale',T.sell,D.d.sell,'kb','st:sale')}${stat('Deals done',T.deals,D.d.deals,'','st:hot')}${stat('New reviews',T.rev,D.d.rev,'','rv')}</div>`;
- if(E)return h+`<h3 class="mph">Get it started</h3>`+mpEmptyCard(MPI.grow,'This market is brand new',`No reviews, wants or listings yet. The first few posts set the prices and the first Top 100.`,[['rate','Write a review'],['want','Post a want'],['sell','List for sale']])+mpGrowNote();
- const top=D.I.slice(0,12),R=rng('mprw'+W.key+key),pk=top[Math.floor(R()*top.length)],rv=pk&&pk.r.likes[0];
- if(rv)h+=`<h3 class="mph">Review of the week</h3><a class="mpcard mprw" href="#${pk.k}-reviews"><q>${esc(rv.t)}</q><small>${esc(rv.n)}, ${esc(rv.w||'collector')} · <b>${esc(pk.t)}</b> · Good Stuff</small></a>`;
- const up=D.I.filter(x=>x.rk<=100&&x.mv>0).sort((a,b)=>b.mv-a.mv).slice(0,3),dn=D.I.filter(x=>x.rk<=100&&x.mv<0).sort((a,b)=>a.mv-b.mv).slice(0,2),nw=D.I.filter(x=>x.nw).slice(0,1);
- const li=(x)=>`<a class="mpli" href="#${x.k}-reviews"><span><b>${esc(x.t)}</b> <small>#${x.rk}</small></span>${mpMv(x)}</a>`;
- h+=`<h3 class="mph">Top 100 moves</h3><div class="mpcard mplist">${[...nw,...up,...dn].map(li).join('')||'<p class="small">No moves this week.</p>'}</div>`;
- const by=D.G,mw=[...by].sort((a,b)=>b.w-a.w)[0],bd=by.filter(g=>g.o&&g.vs<0).sort((a,b)=>a.vs-b.vs)[0],ns=by.filter(g=>!g.o&&g.w).sort((a,b)=>b.w-a.w)[0];
- const mm=[mw&&[`Most wanted`,mw,`${fmt(mw.w)} buyers`,'ka'],bd&&[`Best deal`,bd,`${money(bd.la)} · ${Math.round(-bd.vs*100)}% under`,'kb'],ns&&[`Nobody selling`,ns,`${fmt(ns.w)} waiting`,'ka']].filter(Boolean);
- h+=`<h3 class="mph">Market moves</h3><div class="mpcard mplist">${mm.map(([l,g,v,c])=>`<a class="mpli" href="${g.href}-market"><span><small>${l}</small> <b>${esc(g.t)}</b></span><i class="${c}">${v}</i></a>`).join('')}</div>`;
- return h}
+const mpGo=(x,mode)=>`href="#${x.k}" data-mpmode="${mode}"`;
+function mpEmptyCard(ic,pool,v,acts){const [h,p]=mpPick(MPMSG[pool],v);return `<div class="mpcard mpempty"><span class="mpei" aria-hidden="true">${ic}</span><b>${esc(h)}</b><p>${esc(p)}</p><div class="mpacts">${acts.map(([k,l])=>`<button type="button" class="pbtn" data-mpgo="${k}">${l}</button>`).join('')}</div></div>`}
+const MPI={grow:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg>',
+ cup:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 21h8"/></svg>',
+ bars:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+ talk:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
+const mpThanks=()=>`<p class="small mpthanks">Every review and post builds this market for the collectors after you. Thanks for being early.</p>`;
+/* ---- charts: plain SVG, stretched to the width; text stays outside the SVG so it never stretches ---- */
+function mpSeries(seed,n,end,vol,chg){const R=rng(seed),a=[end];let v=end;for(let i=1;i<n;i++){v=v/(1+chg/(n-1)+(R()-.5)*vol);a.push(v)}return a.reverse()}
+function mpSpark(a,cls,bars){const w=100,h=26,mx=Math.max(...a),mn=bars?0:Math.min(...a),r=(mx-mn)||1;
+ if(bars){const bw=w/a.length;return `<svg class="mpspk ${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${a.map((v,i)=>{const hh=Math.max(1,(v/(mx||1))*(h-2));return `<rect x="${(i*bw+bw*.18).toFixed(2)}" y="${(h-hh).toFixed(2)}" width="${(bw*.64).toFixed(2)}" height="${hh.toFixed(2)}"/>`}).join('')}</svg>`}
+ const p=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(2)},${(h-2-(v-mn)/r*(h-4)).toFixed(2)}`).join(' ');
+ return `<svg class="mpspk ${cls}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polygon class="ar" points="0,${h} ${p} ${w},${h}"/><polyline points="${p}" vector-effect="non-scaling-stroke"/></svg>`}
+function mpChart(S,o){const w=300,h=o.h||110,all=S.flatMap(s=>s.a),mx0=Math.max(...all),mn0=o.bars?0:Math.min(...all),pd=((mx0-mn0)||1)*.08,mx=mx0+pd,mn=o.bars?0:mn0-pd,r=(mx-mn)||1,y=v=>h-(v-mn)/r*h,f=o.money?money:v=>fmt(Math.round(v));
+ const grid=[.25,.5,.75].map(t=>`<line x1="0" x2="${w}" y1="${(h*t).toFixed(1)}" y2="${(h*t).toFixed(1)}" class="gr" vector-effect="non-scaling-stroke"/>`).join('');
+ const body=S.map(s=>{if(o.bars){const bw=w/s.a.length;return s.a.map((v,i)=>`<rect class="${s.cls}" x="${(i*bw+bw*.15).toFixed(2)}" y="${y(v).toFixed(2)}" width="${(bw*.7).toFixed(2)}" height="${(h-y(v)).toFixed(2)}"/>`).join('')}
+  const p=s.a.map((v,i)=>`${(i/(s.a.length-1)*w).toFixed(2)},${y(v).toFixed(2)}`).join(' ');return `${S.length===1?`<polygon class="ar ${s.cls}" points="0,${h} ${p} ${w},${h}"/>`:''}<polyline class="ln ${s.cls}" points="${p}" vector-effect="non-scaling-stroke"/>`}).join('');
+ return `<figure class="mpch"><div class="mpchp"><span class="mpchy"><i>${f(mx0)}</i><i>${f(mn0)}</i></span><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${esc(o.label||'Chart')}">${grid}${body}</svg></div><figcaption class="mpchx"><span>${esc(o.from||'')}</span>${S.length>1?`<span class="mpleg">${S.map(s=>`<i class="${s.cls}">${esc(s.label)}</i>`).join('')}</span>`:''}<span>Now</span></figcaption></figure>`}
+/* ---- Activity ---- */
+function mpActData(key,D,tk){const tf=MPTF.find(t=>t[0]===tk)||MPTF[1],[,,days,n]=tf,T=D.tot,vol={1:.012,7:.03,30:.045,90:.055,365:.07}[days],R=rng('mpact'+key+tk+D.W.key),ch=()=>(R()-.42)*Math.min(.55,.05+days/365*.45);
+ const top=D.I.slice(0,50),idx=Math.round(top.reduce((s,x)=>s+x.fv(),0)/Math.max(1,top.length));
+ const sIdx=mpSeries('ix'+key+tk,n,idx,vol,ch()),sBuy=mpSeries('by'+key+tk,n,T.buy,vol*1.6,ch()),sSell=mpSeries('sl'+key+tk,n,T.sell,vol*1.6,ch());
+ const dTot=Math.max(1,Math.round(T.deals*days/7*(.85+R()*.3))),dPrev=Math.max(1,Math.round(dTot*(.8+R()*.4))),wts=[...Array(n)].map(()=>.4+R()),ws=wts.reduce((a,b)=>a+b,0),sDeal=wts.map(x=>dTot*x/ws);
+ const avg=Math.round(idx*(.78+R()*.12)),sAvg=mpSeries('av'+key+tk,n,avg,vol*1.4,ch()),sDem=sBuy.map((b,i)=>b/Math.max(1,sSell[i]));
+ const pc=a=>(a[a.length-1]-a[0])/a[0]*100;
+ return {tf,idx,T,dTot,tiles:[
+  {k:'idx',l:'Market index',v:money(idx),c:pc(sIdx),a:sIdx,cls:'',money:1,note:'The average fair value of the 50 top-rated machines, like a stock index for this market.',act:['top','See the Top 100']},
+  {k:'buy',l:'Buyers',v:fmt(T.buy),c:pc(sBuy),a:sBuy,cls:'ka',note:'People with an open want in this market.',act:['st:want','See the most wanted']},
+  {k:'sell',l:'For sale',v:fmt(T.sell),c:pc(sSell),a:sSell,cls:'kb',note:'Machines listed for sale right now.',act:['st:sale','See the most for sale']},
+  {k:'deal',l:'Deals done',v:fmt(dTot),c:(dTot-dPrev)/dPrev*100,a:sDeal,cls:'',bars:1,note:'Completed deals in the period, against the period before.',act:['st:hot','See the hottest markets']},
+  {k:'avg',l:'Average deal',v:money(avg),c:pc(sAvg),a:sAvg,cls:'',money:1,note:'The average price of a completed deal.',act:null},
+  {k:'dem',l:'Demand',v:(T.buy/Math.max(1,T.sell)).toFixed(2)+'×',c:pc(sDem),a:sDem,cls:'ka',note:'Buyers for every listing. Above 1×, buyers outnumber sellers and prices tend to rise.',act:['st:none','See what nobody is selling']}]}}
+function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
+ let h=`<div class="mptf" role="group" aria-label="Time frame">${MPTF.map(([k,l,,,,sh])=>`<button type="button" class="pill${k===S.tf?' on':''}" aria-pressed="${k===S.tf}" aria-label="${l}" data-mptf="${k}">${sh}</button>`).join('')}</div>`;
+ h+=`<div class="mpstats">${A.tiles.map(t=>`<button type="button" class="mpst" data-mpst="${t.k}" aria-label="${esc(t.l)}: ${E?'none yet':esc(t.v)}. Open the chart"><small>${t.l}</small><b class="${t.cls}">${E?(t.money?'–':'0'):t.v}</b>${E?'<i>Be the first</i>':mpPct(t.c)}${E?'':mpSpark(t.a,t.cls||(t.c>=0?'up':'dn'),t.bars)}</button>`).join('')}</div>`;
+ if(E)return h+mpEmptyCard(MPI.grow,'market',{n1:C.n1,n2:C.n2},[['rate','Write a review'],['want','Post a want'],['sell','List for sale']])+mpThanks();
+ const ix=A.tiles[0],bu=A.tiles[1],se=A.tiles[2];
+ h+=`<div class="mpgrid2"><section class="mpcard mpchc"><h3 class="mph2">Market index <b>${ix.v}</b> ${mpPct(ix.c)}</h3>${mpChart([{a:ix.a,cls:ix.c>=0?'up':'dn'}],{money:1,from:A.tf[4],label:'Market index over '+A.tf[1]})}</section>
+  <section class="mpcard mpchc"><h3 class="mph2">Buyers and sellers</h3>${mpChart([{a:bu.a,cls:'ka',label:'Buyers'},{a:se.a,cls:'kb',label:'For sale'}],{from:A.tf[4],label:'Buyers and sellers over '+A.tf[1]})}</section></div>`;
+ const R=rng('mpgl'+key+S.tf+D.W.key),days=A.tf[2],sw=Math.min(.45,.03+days/365*.42),M=D.I.slice(0,150).map(x=>({x,c:(R()-.5)*2*sw*100})),up=[...M].sort((a,b)=>b.c-a.c).slice(0,5),dn=[...M].sort((a,b)=>a.c-b.c).slice(0,5);
+ const mv=L=>L.map(({x,c})=>`<a class="mpli" ${mpGo(x,'market')}><span><b>${esc(x.t)}</b> <small>${esc(x.sub)}</small></span><span class="mpliv"><b>${money(x.fv())}</b>${mpPct(c)}</span></a>`).join('');
+ h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Top gainers <small>fair value, ${A.tf[1]}</small></h3>${mv(up)}</section><section class="mpcard mplist"><h3 class="mph2">Top losers <small>fair value, ${A.tf[1]}</small></h3>${mv(dn)}</section></div>`;
+ const pk=D.I.slice(0,12)[Math.floor(rng('mprw'+S.tf+D.W.key+key)()*12)],rv=pk&&pk.r.likes[0];
+ const ups=D.I.filter(x=>x.rk<=100&&x.mv>0).sort((a,b)=>b.mv-a.mv).slice(0,3),dns=D.I.filter(x=>x.rk<=100&&x.mv<0).sort((a,b)=>a.mv-b.mv).slice(0,2),nw=D.I.filter(x=>x.nw).slice(0,1);
+ h+=`<div class="mpgrid2">${rv?`<section class="mpcard mprw"><h3 class="mph2">Top review</h3><button type="button" class="mprwq" data-mptoprv="1"><q>${esc(revText(rv,true))}</q><small>${esc(rv.n)}, ${esc(rv.w||'collector')} · <b>${esc(pk.t)}</b> · <span class="lk">Good Stuff</span> · ▲ ${fmt(rv.p||0)}</small></button></section>`:''}
+  <section class="mpcard mplist"><h3 class="mph2">Top 100 moves <small>week ${D.W.wk}</small></h3>${[...nw,...ups,...dns].map(x=>`<a class="mpli" ${mpGo(x,'ratings')}><span><b>${esc(x.t)}</b> <small>#${x.rk}</small></span>${mpMv(x)}</a>`).join('')||'<p class="small">No moves this week.</p>'}</section></div>`;
+ A.pk=pk;A.rv=rv;S._A=A;return h}
+function mpTileOpen(key,S,k,go){const A=S._A;if(!A)return;const t=A.tiles.find(x=>x.k===k);if(!t)return;const a=t.a,f=t.money?money:v=>t.k==='dem'?v.toFixed(2)+'×':fmt(Math.round(v));
+ const acts=[];if(t.act)acts.push({label:t.act[1],run:()=>{$('#intm').hidden=true;go(t.act[0])}});
+ openDetail({tone:t.cls==='ka'?'a':t.cls==='kb'?'b':'n',title:t.l,tag:A.tf[1],sub:esc(t.note),media:`<div class="mpdch">${mpChart([{a,cls:t.cls||(t.c>=0?'up':'dn'),label:t.l}],{money:t.money,bars:t.bars,from:A.tf[4],h:140,label:t.l+' over '+A.tf[1]})}</div>`,
+  rows:[[t.bars?'Total':'Now',t.v],...(t.bars?[['Busiest stretch',fmt(Math.round(Math.max(...a)))]]:[['Start of period',f(a[0])],['High',f(Math.max(...a))],['Low',f(Math.min(...a))]]),['Change',mpPct(t.c)]],actions:acts})}
+/* ---- Top 100 ---- */
 function mpTop(key,D,E,S){const C=MPCFG[key];
  const sel=C.fil.map(([k,all])=>`<label class="mpsel"><span class="vh">${all.replace('All ','')}</span><select data-mpf="${k}">${[`<option value="">${all}</option>`,...D.opts[k].map(([v,n])=>`<option value="${esc(v)}"${S.f[k]===v?' selected':''}>${esc(v)} (${fmt(n)})</option>`)].join('')}</select></label>`).join('');
- let h=`<p class="mpmeta">Ranked by trusted reviews, out of 100. ${MPMIN} reviews to rank · new ranks every Sunday, next in ${D.W.next}.</p><div class="mpfil">${sel}</div>`;
- if(E)return h+mpEmptyCard(MPI.cup,'No ranks yet',`A ${C.n1} joins the Top 100 once ${MPMIN} collectors have reviewed it. A review takes ten seconds: Good Stuff or not, and why.`,[['rate',`Review a ${C.n1} you know`]])+mpGrowNote();
+ let h=`<p class="mpmeta">Ranked by trusted reviews, out of 100. ${MPMIN} reviews to rank. New ranks every Sunday, next in ${D.W.next}.</p><div class="mpfil">${sel}</div>`;
+ if(E)return h+mpEmptyCard(MPI.cup,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate',`Review a ${C.n1} you know`]])+mpThanks();
  const L=D.I.filter(x=>C.fil.every(([k])=>!S.f[k]||x.f[k]===S.f[k]));
  const row=(x,i)=>{const M=emptyM(x.M(),'#'+x.k),o=M.offers,w=M.wants,lo=o.length?Math.min(...o.map(y=>y.p)):0,hi=w.length?Math.max(...w.map(y=>y.p)):0;
-  const px=o.length?`<a class="hsd b" href="#${x.k}-market"><small>${fmt(o.length)} for sale</small><b>${money(lo)}</b></a>`:w.length?`<a class="hsd b mpw" href="#${x.k}-market"><small>${fmt(w.length)} want</small><b>${money(hi)}</b></a>`:`<a class="hsd b hfirst" href="#${x.k}-market"><small>No posts yet</small><b><i aria-hidden="true">＋</i> Post</b></a>`;
-  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" href="#${x.k}"><b>${esc(x.t)}</b><small>${esc(x.sub)} ${mpMv(x)}</small></a><a class="hsd a mpsc" href="#${x.k}-reviews" aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
- h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews · price opens the market. ${fmt(L.length)} ranked.</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
+  const px=o.length?`<a class="hsd b" ${mpGo(x,'market')}><small>${fmt(o.length)} for sale</small><b>${money(lo)}</b></a>`:w.length?`<a class="hsd b mpw" ${mpGo(x,'market')}><small>${fmt(w.length)} want</small><b>${money(hi)}</b></a>`:`<a class="hsd b hfirst" ${mpGo(x,'market')}><small>No posts yet</small><b><i aria-hidden="true">＋</i> Post</b></a>`;
+  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${mpMv(x)}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
+ h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews, price opens the market. ${fmt(L.length)} ranked.</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
-function mpStats(key,D,E,S){const v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];
- let h=`<div class="mpvt" role="tablist" aria-label="Market statistics">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><p class="mpmeta">${v[2]}</p>`;
- if(E)return h+mpEmptyCard(MPI.bars,'No market activity yet',`Nobody has posted a want or an offer here yet. Post one and you set the price everyone else sees.`,[['want','Post a want'],['sell','List for sale']])+mpGrowNote();
+/* ---- Market stats ---- */
+function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];
+ let h=`<div class="mpvt" role="tablist" aria-label="Market stats">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><p class="mpmeta">${v[2]}</p>`;
+ if(E)return h+mpEmptyCard(MPI.bars,'market',{n1:C.n1,n2:C.n2},[['want','Post a want'],['sell','List for sale']])+mpThanks();
  const by={hot:(a,b)=>b.hot-a.hot,want:(a,b)=>b.w-a.w||b.hot-a.hot,sale:(a,b)=>b.o-a.o||b.hot-a.hot,tight:(a,b)=>a.tight-b.tight||b.hot-a.hot,rise:(a,b)=>b.rise-a.rise,value:(a,b)=>b.ref-a.ref,low:(a,b)=>(a.ref||1e12)-(b.ref||1e12),newest:(a,b)=>a.age-b.age||b.hot-a.hot,far:(a,b)=>((b.spread==null?-1:b.tight)-(a.spread==null?-1:a.tight))||b.hot-a.hot,deal:(a,b)=>a.vs-b.vs,none:(a,b)=>b.w-a.w,nowant:(a,b)=>b.o-a.o};
  let L=[...D.G];const k=v[0];if(k==='deal')L=L.filter(g=>g.o&&g.vs<0);if(k==='none')L=L.filter(g=>!g.o&&g.w);if(k==='nowant')L=L.filter(g=>!g.w&&g.o);if(k==='tight'||k==='far')L=L.filter(g=>g.spread!=null);L.sort(by[k]);
- const row=(g,i)=>`<a class="hrow" href="${g.href}-market"><span class="hrk">${i+1}</span>${rowThumb(g)}<span class="hti"><b>${esc(g.t)}</b><small>${esc(g.plat||'')}${k==='deal'?` · <i class="kb">${Math.round(-g.vs*100)}% under fair</i>`:''}</small></span>
+ const row=(g,i)=>`<a class="hrow" href="${g.href}" data-mpmode="market"><span class="hrk">${i+1}</span>${rowThumb(g)}<span class="hti"><b>${esc(g.t)}</b><small>${esc(g.plat||'')}${k==='deal'?` · <i class="kb">${Math.round(-g.vs*100)}% under fair</i>`:''}</small></span>
   ${g.w?`<span class="hsd a"><small>${fmt(g.w)} want${g.w===1?'s':''}</small><b>${g.tw!=null?money(g.tw):'Open'}</b></span>`:`<span class="hsd a hfirst" role="button" tabindex="0" data-hpost="a" data-h="${g.href}" data-t="${esc(g.t)}"><small>No wants yet</small><b><i aria-hidden="true">＋</i> Post a want</b></span>`}
   ${g.o?`<span class="hsd b"><small>${fmt(g.o)} for sale</small><b>${g.la!=null?money(g.la):'Offers'}</b></span>`:`<span class="hsd b hfirst" role="button" tabindex="0" data-hpost="b" data-h="${g.href}" data-t="${esc(g.t)}"><small>None for sale</small><b><i aria-hidden="true">＋</i> Be first to sell</b></span>`}
   <span class="hsp"><small>Spread</small><b>${g.spread==null?'–':g.spread<=0?'<span class="hmatch">Match</span>':money(g.spread)}</b></span>
   <span class="hwk"><small>This week</small><b>${fmt(g.wk)} new</b>${g.rise?`<i class="${g.rise>0?'up':'dn'}">${g.rise>0?'▲':'▼'} ${Math.abs(g.rise)}%</i>`:''}</span>${CHEV}</a>`;
  h+=L.length?`<div class="hlist">${L.slice(0,S.vshown).map(row).join('')}</div>${L.length>S.vshown?`<button type="button" class="btn ghost more" data-mpmore="vshown">Show more markets</button>`:''}`:`<p class="empty">Nothing here this week.</p>`;
  return h}
-function mpRev(key,D,E,S){const C=MPCFG[key];
- let h=`<p class="mpmeta">What collectors are saying, newest first.</p><div class="mpacts mpacts1"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
- if(E)return h+mpEmptyCard(MPI.talk,'Be the first voice here',`Played or owned a ${C.n1}? Say Good Stuff or not, and why. It starts the Top 100 and helps every collector after you.`,[['rate','Write the first review']])+mpGrowNote();
- const F=[];D.I.slice(0,90).forEach(x=>{const R=rng('mprv'+D.W.key+x.k),g=R()<.78,e=(g?x.r.likes:x.r.dis)[Math.floor(R()*2)];if(e)F.push({x,e,g,age:Math.floor(R()*R()*160)+1})});F.sort((a,b)=>a.age-b.age);
- h+=`<div class="mpcard mplist mprv">${F.slice(0,S.rshown).map(({x,e,g,age})=>`<a class="mpli mprvi" href="#${x.k}-reviews"><span class="mprvh"><b>${esc(x.t)}</b><i class="${g?'kb':'dn'}">${g?'Good Stuff':esc(negWord(C.mk))}</i><small>${age<24?age+'h':Math.floor(age/24)+'d'}</small></span><span class="mprvt">${esc(e.t)}</span><small>${esc(e.n)}, ${esc(e.w||'collector')}</small></a>`).join('')}</div>`;
- if(F.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
+/* ---- Reviews: the item board's review layout, both sides at once ---- */
+function mpRevList(key,D){if(D.F)return D.F;const F={g:[],u:[]};D.I.slice(0,120).forEach(x=>{const R=rng('mprv'+D.W.key+x.k);[['g',x.r.likes],['u',x.r.dis]].forEach(([s,L])=>{L.slice(0,s==='g'?2:1).forEach(e=>{if(R()<(s==='g'?.55:.6))F[s].push({x,e,age:Math.floor(R()*R()*300)+1})})})});F.g.sort((a,b)=>a.age-b.age);F.u.sort((a,b)=>a.age-b.age);return D.F=F}
+function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
+ let h=`<p class="mpmeta">What collectors are saying, newest first. Tap a review to read all of it.</p><div class="mpacts mpacts1"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
+ if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
+ const F=mpRevList(key,D),ago=a=>a<24?a+'h':Math.floor(a/24)+'d';
+ const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} ${stars(e)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
+  return `<div class="lvl"><div class="${s} rvopen" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}">${like?w+ag:ag+w}</div></div>`};
+ const G=F.g.slice(0,S.rshown),U=F.u.slice(0,S.rshown);
+ h+=`<div class="book bkdon mprvb" style="--mka:var(--like,#4ADE80);--mkb:var(--dislike,#FB7185)"><div class="mprvhd"><span class="ka">Good Stuff<small>${fmt(F.g.length)} reviews</small></span><span class="kb">${esc(neg)}<small>${fmt(F.u.length)} reviews</small></span></div><div class="lvls two"><div class="lvcol ca">${G.map((r,j)=>card('l',r,j)).join('')}</div><div class="lvcol cb">${U.map((r,j)=>card('r',r,j)).join('')}</div></div></div>`;
+ if(F.g.length>S.rshown||F.u.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
  return h}
 async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=MPCFG[key],S=mpSt(key),E=!!st.mpEmpty;
  const [a,b]=mkColors(C.mk);el.style.setProperty('--mka',a);el.style.setProperty('--mkb',b);el.classList.add('mpband');
  let D;try{D=await mpData(key)}catch(e){el.innerHTML='<p class="empty">This market page could not load. Pull to refresh.</p>';return}
  if(!el.isConnected)return;
- const T=[['wk','This week'],['top','Top 100'],['st','Market statistics'],['rv','Reviews']];
- const body=S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpWk(key,D,E);
- el.innerHTML=`<div class="w hotw"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
+ const T=[['act','Activity'],['top','Top 100'],['st','Market stats'],['rv','Reviews']];
+ const body=S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
+ el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
  const re=()=>{const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))};
+ const go=t=>{const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
- el.querySelectorAll('[data-mptab]').forEach(x=>x.onclick=()=>{const [t,v]=x.dataset.mptab.split(':');S.t=t;if(v)S.v=v;re()});
+ el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;re()});
+ el.querySelectorAll('[data-mpst]').forEach(x=>x.onclick=()=>mpTileOpen(key,S,x.dataset.mpst,go));
  el.querySelectorAll('[data-mpv]').forEach(x=>x.onclick=()=>{S.v=x.dataset.mpv;S.vshown=25;re()});
  {const o=el.querySelector('.mpvt .on');if(o){const v=o.parentElement;v.scrollLeft=Math.max(0,o.offsetLeft-v.clientWidth/2+o.offsetWidth/2)}}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
- el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=25;re()});
+ el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
  el.querySelectorAll('[data-mpgo]').forEach(x=>x.onclick=()=>{const k=x.dataset.mpgo,side=k==='rate'?'like':k;openFinder(C.finder,side,c=>{if(k==='rate')openRate({...c,side:'like'});else openPost({...c,side:k==='want'?'bid':'sell'})})});
- {const go=b=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go(b)}}})}
+ /* item links open the item page at the top, in the right mode (no jump down to the board) */
+ if(!el._mpck){el._mpck=1;el.addEventListener('click',e=>{const a=e.target.closest('[data-mpmode]');if(a&&!e.target.closest('[data-hpost]'))st.mode=a.dataset.mpmode})}
+ {const go2=b=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};st.mode='market';if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go2(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go2(b)}}})}
+ /* reviews open whole, in the review sheet */
+ const rvOpen=(x,e,like,key2)=>openReview({like,text:revText(e,like),avh:av(e),who:e.n,prof:'',meta:`${stars(e)} ${esc(e.w||'')}`,item:x.t,neg:negWord(C.mk),p:e.p||0,self:false,agKey:'mprv'+key2,agSel:'[data-mpnone]'});
+ el.querySelectorAll('[data-mprv]').forEach(c=>{const s=c.dataset.mprv[0],j=+c.dataset.mprv.slice(1),r=(s==='l'?D.F.g:D.F.u)[j];if(!r)return;const f=()=>rvOpen(r.x,r.e,s==='l',r.x.k+s+j);c.onclick=f;c.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});
+ {const t=el.querySelector('[data-mptoprv]');if(t&&S._A&&S._A.rv)t.onclick=()=>rvOpen(S._A.pk,S._A.rv,true,S._A.pk.k+'top')}
 }
 /* the page note's preview switch: see every tab as a brand-new market */
 function mpNote(key){return `<button type="button" class="linkbtn" data-mpempty="1">${st.mpEmpty?'Back to the sample market':'See this page as a brand-new market'}</button>`}
 function mpBindNote(key){app.querySelectorAll('[data-mpempty]').forEach(b=>b.onclick=()=>{st.mpEmpty=!st.mpEmpty;b.textContent=st.mpEmpty?'Back to the sample market':'See this page as a brand-new market';const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))})}
-/* L2 with nobody on a side: the first-post buttons say why to post, and a card asks for a review or a share to grow the market */
+/* L2 with nobody on a side: the first-post buttons say why to post, and a panel inside the board asks for a review or a share */
 {const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{mpGrowL2(o)}catch(e){}return r}}
 function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
  const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this'),L=bk.querySelector('.lvls');if(!L)return;
- const msg=both?`Nobody has posted a want or an offer for ${t} yet. Every Cobra Kind market starts with one post, and the first one sets the price.`:e.includes('a')?`No buyers for ${t} yet. A want brings sellers to you, and a review tells collectors it's worth the hunt.`:`Nobody is selling ${t} yet. List yours with no competition, and a review tells buyers what they're after.`;
- L.insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="26" height="26"','width="18" height="18"')}</span>Help grow this market</b><p>${msg} Know an owner? Send them this page.</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
+ const msg=esc(mpPick(both?MPMSG.item:e.includes('a')?MPMSG.nobuy:MPMSG.nosell,{t:o.title||'this'}));
+ L.insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg} Know an owner? Send them this page.</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
  const g=bk.querySelector('.bkgrow');
  g.querySelector('[data-mprate]').onclick=()=>openRate({side:'like',item:o.id,title:o.title,sub:o.sub,cat:o.cat,thumb:''});
  g.querySelector('[data-mpshare]').onclick=()=>{const s=app.querySelector('[data-share]');if(s)s.click()};
 }
-
 /* ---------- watchlist ---------- */
 const ICO_STAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/></svg>';
 const ICO_COLL=on=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11 H15.5 L14 19.5 H4 Z M5.5 11 L8 6 M12.5 11 L10 6"/>${on?'<path d="M16.5 8.5 L18.6 10.6 L22 6.5"/>':'<path d="M19.5 4.5 V10.5 M16.5 7.5 H22.5"/>'}</svg>`;
