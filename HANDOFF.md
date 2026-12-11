@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797009103-83cc
+  - Latest version: 1797010632-5090
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1697,3 +1697,9 @@ Built on top of 1796922100-de63.
 
 ## Dec 11 — Trends bar more room (1797009103-83cc)
 - `.mpvt .pill` min-height 46px (still centred: 25 / 24 px); caption under it 12px above and below.
+
+## Dec 11 — Views tile, centred tabs, Top 100 facts (1797010632-5090)
+- Activity tiles: the Market index tile is hidden (`hide:1`, still used by the big chart, found by key); a **Views** tile leads (sample opens of the market and its machines, own seed `mpview…` so other numbers don't move). mpAct finds ix/bu/se by key now.
+- Market page tab row: full panel width (`max-width:none`), centred; desktop pills fixed width (min 128px).
+- Top 100 on desktop: a facts line under each title (`.mpx`): era · theme · players · designer · number made · N want · N for sale (items carry `ex`). Hidden on phones.
+- Reviews tab caption: "What collectors are saying across the markets, newest first. Tap a review to read all of it."

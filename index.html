@@ -6413,6 +6413,12 @@ html body #band.mpband .mpvt .pill::after{bottom:0}
 html body .gpanel>.gname{padding-bottom:10px!important;margin-bottom:4px!important;border-bottom:1px solid rgba(255,255,255,.12)}
 html body .gpanel .cats a.cat,html body .gpanel .cats a.cat.on{font-weight:400!important}
 html body .gpanel .cats a.cat.on::before{background:var(--upc,#4ADE80)!important}
+
+/* market page (Dec 11, JD): the tab row centred with its line full width; Top 100 rows on desktop carry a line of facts */
+html body #band.mpband .mptabs{width:auto!important;max-width:none!important;align-self:stretch!important;justify-content:center!important}
+@media(min-width:761px){html body #band.mpband .mptabs .pill{flex:0 0 auto!important;min-width:128px;justify-content:center}}
+.hti>.mpx{display:none}
+@media(min-width:761px){html body #band.mpband .hrow.mptr .hti>small.mpx{display:block;margin-top:2px;font-size:12px;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -12731,7 +12737,7 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
    Markets plug in through MPCFG; pinball first. */
 const MPCFG={pinball:{mk:'pinball-machines',finder:'pinball',n1:'machine',n2:'machines',home:'pinball',
  band:()=>pinBand(),
- items:async()=>{const PB=await load('data/pinball.json');return PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>({k:'pm-'+m.i,t:m.t,sub:`${m.mf}${m.y?' '+m.y:''}`,f:{era:m.era||'',dec:m.y?Math.floor(m.y/10)*10+'s':'',mf:m.mf||''},r:pinRatings(m),M:()=>pinMarket(m,2,0),th:()=>pinObj(m)}))},
+ items:async()=>{const PB=await load('data/pinball.json');return PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>({k:'pm-'+m.i,t:m.t,sub:`${m.mf}${m.y?' '+m.y:''}`,ex:[m.era,(m.th||'').split(' - ')[0],m.pl?m.pl+' player'+(m.pl>1?'s':''):'',m.d?'by '+m.d:'',m.pr?fmt(m.pr)+' made':''].filter(Boolean),f:{era:m.era||'',dec:m.y?Math.floor(m.y/10)*10+'s':'',mf:m.mf||''},r:pinRatings(m),M:()=>pinMarket(m,2,0),th:()=>pinObj(m)}))},
  fil:[['era','All eras',()=>ERAS.map(e=>e[0])],['dec','All decades',null],['mf','All makers',null]]}};
 const MPVIT=[['want','Most wanted','Markets with the most buyers'],['hot','Hottest','Most activity this week'],['deal','Best deals','Offers furthest under fair value'],['none','Nobody selling','Wanted, with nothing for sale yet'],['nowant','Nobody buying','For sale, with no buyers yet'],['sale','Most for sale','Markets with the most listings'],['newest','Newest posts','Where people posted most recently'],['tight','Closest to a deal','Buyers and sellers nearly agree'],['far','Furthest from a deal','Widest gap between buyers and sellers'],['rise','Rising this week','Activity up most on last week'],['value','Highest value','The priciest markets'],['low','Lowest value','The most affordable markets']];
 const MPTF=[['24h','24 hours',1,24,'24 hours ago','1D'],['7d','7 days',7,28,'7 days ago','1W'],['30d','30 days',30,30,'30 days ago','1M'],['90d','90 days',90,45,'90 days ago','3M'],['1y','1 year',365,52,'A year ago','1Y']];
@@ -12793,8 +12799,11 @@ function mpActData(key,D,tk){const tf=MPTF.find(t=>t[0]===tk)||MPTF[1],[,,days,n
  const dTot=Math.max(1,Math.round(T.deals*days/7*(.85+R()*.3))),dPrev=Math.max(1,Math.round(dTot*(.8+R()*.4))),wts=[...Array(n)].map(()=>.4+R()),ws=wts.reduce((a,b)=>a+b,0),sDeal=wts.map(x=>dTot*x/ws);
  const avg=Math.round(idx*(.78+R()*.12)),sAvg=mpSeries('av'+key+tk,n,avg,vol*1.4,ch()),sDem=sBuy.map((b,i)=>b/Math.max(1,sSell[i]));
  const pc=a=>(a[a.length-1]-a[0])/a[0]*100;
+ /* views (Dec 11): sample opens of this market and its machines, own seed so the other numbers don't move */
+ const RV=rng('mpview'+key+tk+D.W.key),vTot=Math.round((T.buy+T.sell)*55*Math.pow(days,.85)*(.85+RV()*.3)),sView=mpSeries('vw'+key+tk,n,vTot/n,vol*2.2,(RV()-.4)*Math.min(.5,.06+days/365*.4));
  return {tf,idx,T,dTot,tiles:[
-  {k:'idx',l:'Market index',v:money(idx),c:pc(sIdx),a:sIdx,cls:'',money:1,note:'The average fair value of the 50 top-rated machines, like a stock index for this market.',act:['top','See the Top 100']},
+  {k:'view',l:'Views',v:fmt(vTot),c:pc(sView),a:sView,cls:'',note:'How often this market and its machines were opened in the period, against the start of it.',act:null},
+  {k:'idx',hide:1,l:'Market index',v:money(idx),c:pc(sIdx),a:sIdx,cls:'',money:1,note:'The average fair value of the 50 top-rated machines, like a stock index for this market.',act:['top','See the Top 100']},
   {k:'buy',l:'Buyers',v:fmt(T.buy),c:pc(sBuy),a:sBuy,cls:'ka',note:'People with an open want in this market.',act:['st:want','See the most wanted']},
   {k:'sell',l:'For sale',v:fmt(T.sell),c:pc(sSell),a:sSell,cls:'kb',note:'Machines listed for sale right now.',act:['st:sale','See the most for sale']},
   {k:'deal',l:'Deals done',v:fmt(dTot),c:(dTot-dPrev)/dPrev*100,a:sDeal,cls:'',bars:1,note:'Completed deals in the period, against the period before.',act:['st:hot','See the hottest markets']},
@@ -12802,9 +12811,9 @@ function mpActData(key,D,tk){const tf=MPTF.find(t=>t[0]===tk)||MPTF[1],[,,days,n
   {k:'dem',l:'Demand',v:(T.buy/Math.max(1,T.sell)).toFixed(2)+'×',c:pc(sDem),a:sDem,cls:'ka',note:'Buyers for every listing. Above 1×, buyers outnumber sellers and prices tend to rise.',act:['st:none','See what nobody is selling']}]}}
 function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
  let h=`<div class="mptf" role="group" aria-label="Time frame">${MPTF.map(([k,l,,,,sh])=>`<button type="button" class="pill${k===S.tf?' on':''}" aria-pressed="${k===S.tf}" aria-label="${l}" data-mptf="${k}">${sh}</button>`).join('')}</div>`;
- h+=`<div class="mpstats">${A.tiles.map(t=>`<button type="button" class="mpst" data-mpst="${t.k}" aria-label="${esc(t.l)}: ${E?'none yet':esc(t.v)}. Open the chart"><small>${t.l}</small><b class="${t.cls}">${E?(t.money?'–':'0'):t.v}</b>${E?'<i>Be the first</i>':mpPct(t.c)}${E?'':mpSpark(t.a,t.cls||(t.c>=0?'up':'dn'),t.bars)}</button>`).join('')}</div>`;
+ h+=`<div class="mpstats">${A.tiles.filter(t=>!t.hide).map(t=>`<button type="button" class="mpst" data-mpst="${t.k}" aria-label="${esc(t.l)}: ${E?'none yet':esc(t.v)}. Open the chart"><small>${t.l}</small><b class="${t.cls}">${E?(t.money?'–':'0'):t.v}</b>${E?'<i>Be the first</i>':mpPct(t.c)}${E?'':mpSpark(t.a,t.cls||(t.c>=0?'up':'dn'),t.bars)}</button>`).join('')}</div>`;
  if(E)return h+mpEmptyCard(MPI.grow,'market',{n1:C.n1,n2:C.n2},[['rate','Write a review'],['want','Post a want'],['sell','List for sale']])+mpThanks();
- const ix=A.tiles[0],bu=A.tiles[1],se=A.tiles[2];
+ const tk2=k=>A.tiles.find(t=>t.k===k),ix=tk2('idx'),bu=tk2('buy'),se=tk2('sell');
  h+=`<div class="mpgrid2"><section class="mpcard mpchc"><h3 class="mph2">Market index <b>${ix.v}</b> ${mpPct(ix.c)}</h3>${mpChart([{a:ix.a,cls:ix.c>=0?'up':'dn'}],{money:1,from:A.tf[4],label:'Market index over '+A.tf[1]})}</section>
   <section class="mpcard mpchc"><h3 class="mph2">Buyers and sellers</h3>${mpChart([{a:bu.a,cls:'ka',label:'Buyers'},{a:se.a,cls:'kb',label:'For sale'}],{from:A.tf[4],label:'Buyers and sellers over '+A.tf[1]})}</section></div>`;
  const R=rng('mpgl'+key+S.tf+D.W.key),days=A.tf[2],sw=Math.min(.45,.03+days/365*.42),M=D.I.slice(0,150).map(x=>({x,c:(R()-.5)*2*sw*100})),up=[...M].sort((a,b)=>b.c-a.c).slice(0,5),dn=[...M].sort((a,b)=>a.c-b.c).slice(0,5);
@@ -12838,7 +12847,7 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
  const L=D.I.filter(x=>C.fil.every(([k])=>!S.f[k]||x.f[k]===S.f[k]));
  const row=(x,i)=>{const M=emptyM(x.M(),'#'+x.k),o=M.offers,w=M.wants,lo=o.length?Math.min(...o.map(y=>y.p)):0,hi=w.length?Math.max(...w.map(y=>y.p)):0;
   const px=o.length?`<a class="hsd b" ${mpGo(x,'market')}><small>${fmt(o.length)} for sale</small><b>${money(lo)}</b></a>`:w.length?`<a class="hsd b mpw" ${mpGo(x,'market')}><small>${fmt(w.length)} want</small><b>${money(hi)}</b></a>`:`<a class="hsd b hfirst" ${mpGo(x,'market')}><small>No posts yet</small><b><i aria-hidden="true">＋</i> Post</b></a>`;
-  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${mpMv(x)}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
+  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${mpMv(x)}</small><small class="mpx">${esc([...(x.ex||[]),`${fmt(w.length)} want`,`${fmt(o.length)} for sale`].join(' · '))}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
  h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews, price opens the market. ${fmt(L.length)} ranked.</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
@@ -12857,7 +12866,7 @@ function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVI
 /* ---- Reviews: the item board's review layout, both sides at once ---- */
 function mpRevList(key,D){if(D.F)return D.F;const F={g:[],u:[]};D.I.slice(0,120).forEach(x=>{const R=rng('mprv'+D.W.key+x.k);[['g',x.r.likes],['u',x.r.dis]].forEach(([s,L])=>{L.slice(0,s==='g'?2:1).forEach(e=>{if(R()<(s==='g'?.55:.6))F[s].push({x,e,age:Math.floor(R()*R()*300)+1})})})});F.g.sort((a,b)=>a.age-b.age);F.u.sort((a,b)=>a.age-b.age);return D.F=F}
 function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
- let h=`<p class="mpmeta">What collectors are saying, newest first. Tap a review to read all of it.</p><div class="mpacts mpacts1"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
+ let h=`<p class="mpmeta">What collectors are saying across the markets, newest first. Tap a review to read all of it.</p><div class="mpacts mpacts1"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
  if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
  const F=mpRevList(key,D),ago=a=>a<24?a+'h':Math.floor(a/24)+'d';
  const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
