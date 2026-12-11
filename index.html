@@ -6374,9 +6374,9 @@ html body :is(.brbrowse.on,.brquick a.on,.modesw button.on,.modesw button.on:hov
 
 /* both sides empty: the board's columns close with a line under the dotted boxes, where the middle line ends; the help
    panel sits below it (JD, Dec 11) */
-html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p)){border-bottom:1px solid rgba(255,255,255,.09);border-radius:0!important}
-html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p)) .lvcol{padding-bottom:12px!important}
-html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p))+.bkgrow{margin-top:12px}
+/* (Dec 11, second pass) any board without a footer line ("13 recommend…") closes its columns with the same line, where
+   the middle line ends: short boards, one-sided boards, empty boards */
+html body .book.gbk .lvmore+.bkgrow{margin-top:12px}
 
 /* market page panel as a sheet (Dec 11, JD): same slide-over-the-header and dock as the item board */
 html body #band.mpband .hotb.mpb{position:relative}
@@ -7392,7 +7392,7 @@ const la=[],lb=[];
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  ${L2HB?'':`<button type="button" class="joinrow${rt?' rt':''}" data-join="item" data-jt="${esc(o.title)}"><span class="jt"><b>${rt?'Add your review':'Join this market'}</b><small>${rt?'Say what you think':'Post a <em class="jbid">bid</em> or <em class="joff">offer</em>'}</small></span><i aria-hidden="true">＋</i></button>`}<div class="book${n>L2MIN?' l2on':''}${L2HB?'':' bkdon'}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>${L2HB?'':`<button type="button" class="bkd a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>`}
  ${rt?`<div class="spine"><small>Split</small><b>${PN+' / '+NN}</b></div>`:(()=>{const n=st.mapCtx?(st.mapCtx.wants||[]).length+(st.mapCtx.offers||[]).length:0;return `<div class="spine smap"><button type="button" class="mapcta" data-mapit="1" aria-label="Map ${n} wants and offers">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span> ${n?`<i>${n}</i>`:''}</button></div>`})()}
- ${L2HB?'':`<button type="button" class="bkd b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button>`}<div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div>${n>7?`<p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} wants, ${Rt.length} offers`}</p>`:''}</div>
+ ${L2HB?'':`<button type="button" class="bkd b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button>`}<div class="r kb">${rt?negWord(o.cat):'Offers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Offers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div><p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} want${L.length===1?'':'s'}, ${Rt.length} offer${Rt.length===1?'':'s'}`}</p></div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>
  <button class="b" data-act="b"><b>${rt?negWord(o.cat):'I have it'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button></div>`}
@@ -13119,11 +13119,13 @@ function mpGrip(){const bk=app.querySelector('.book.gbk')||app.querySelector('#b
  bk.insertAdjacentHTML('afterbegin','<button type="button" class="bkgrip" aria-label="Slide the board up or down"><i aria-hidden="true"></i></button>');
  bk.querySelector(':scope>.bkgrip').onclick=()=>{const S=LF.on?LF.S:Math.round(bk.getBoundingClientRect().top+scrollY-((document.querySelector('header')||{}).offsetHeight||0));window.scrollTo({top:scrollY<S-2?S:0,behavior:'smooth'})}}
 function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
- const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this'),L=bk.querySelector('.lvls');if(!L)return;
+ const L=bk.querySelector('.lvls');if(!L)return;
+ /* what the board actually shows decides it: listings from baskets can fill a side the sample market left empty */
+ const both=e.includes('a')&&e.includes('b')&&!L.querySelector('.l2p'),t=esc(o.title||'this');
  const msg=esc(mpPick(both?MPMSG.item:e.includes('a')?MPMSG.nobuy:MPMSG.nosell,{t:o.title||'this'}));
  /* only when both sides are empty (JD, Dec 11: with one side empty, the dotted first-post box says enough) */
  if(!both)return;
- L.insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
+ (bk.querySelector(':scope>.lvmore')||L).insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
  const g=bk.querySelector('.bkgrow');
  g.querySelector('[data-mprate]').onclick=()=>openRate({side:'like',item:o.id,title:o.title,sub:o.sub,cat:o.cat,thumb:''});
  g.querySelector('[data-mpshare]').onclick=()=>{const s=app.querySelector('[data-share]');if(s)s.click()};

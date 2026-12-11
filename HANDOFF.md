@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797015223-c4cf
+  - Latest version: 1797015979-03a8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1737,3 +1737,7 @@ Built on top of 1796922100-de63.
 - Pop-ups: sheet titles 18px, join lead 14px, option cards 14.5/12.5px with less padding, item title 15px, close 32px; footer Cancel is a bordered standard button beside the main one.
 - "AggreGator" is "Aggregator" everywhere; the alligator icon is replaced by a merge icon (`svg.aggic`: three lines joining into one arrow).
 - Audits: tools/check/l2sheet/button_audit.py (all buttons on ~25 routes + a deal) and sheet_audit.py (pop-up text/buttons).
+
+## Board footer always shown (1797015979-03a8)
+- itemPage: `p.lvmore` now renders on every L2 board (was only n>7), so short and empty boards close with the same line and counts ("0 wants, 1 offer"; singular/plural handled).
+- mpGrowL2: help panel only when both sides are visibly empty (`.l2p` basket listings count); it now goes after `.lvmore`.
