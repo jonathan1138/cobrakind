@@ -6458,6 +6458,20 @@ html body .pnav a.on svg{color:var(--bone)!important}
  html body #app .w.hero:not(.hubhd):not(.solo)>.heroart>*{max-width:100%;max-height:100%}
  html body #app .w.hero:not(.hubhd):not(.solo)>.heroart svg{width:100%;height:100%}
 }
+
+/* drawn market scenes (Dec 11): the vinyl figure keeps its own colours in light mode (light head, dark eyes), written pre-flip */
+.heroart .fgh{fill:#D9D4C9}.heroart .fge{fill:#0B0A09}.heroart .fgw{fill:#fff}.heroart .fgr{fill:#C9A23A}.heroart .fgb{fill:#52CDBA}.heroart .fga{fill:#3FA796}
+html[data-theme=light] .heroart .fgh{fill:#2F2A1F}html[data-theme=light] .heroart .fge{fill:#F6F5F4}html[data-theme=light] .heroart .fgw{fill:#000}html[data-theme=light] .heroart .fgr{fill:#825B00}html[data-theme=light] .heroart .fgb{fill:#006956}html[data-theme=light] .heroart .fga{fill:#1F8776}
+/* market heroes on desktop: the Market / Explore row runs full width; title and lede on the left, the drawn scene beside them */
+@media(min-width:761px){
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>div>h1):has(>.heroart){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:40px;align-items:center}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child{display:contents}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child>.brbar{grid-column:1/-1;grid-row:1}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child>h1{grid-column:1;grid-row:2;align-self:end}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child>.lede{grid-column:1;grid-row:3;align-self:start}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>div>h1)>.heroart.heroart.heroart.heroart{grid-column:2!important;grid-row:2/span 2!important;height:250px!important;min-height:0!important;max-height:none!important;margin-top:14px!important;align-self:center!important}
+ html body #app .w.hero:not(.hubhd):not(.solo)>.heroart>svg{max-height:100%;width:auto}
+}
 </style>
 </head>
 <body>
@@ -6733,6 +6747,74 @@ const DEFS=`<defs><linearGradient id="chipb" x1="0" y1="0" x2="0" y2="1"><stop o
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".18"/></pattern>
 <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F5B82E" stop-opacity=".35"/><stop offset="1" stop-color="#F5B82E" stop-opacity="0"/></radialGradient>
 <radialGradient id="discg" cx=".5" cy=".5" r=".5"><stop offset=".14" stop-color="#000"/><stop offset=".16" stop-color="#8F8A80"/><stop offset=".3" stop-color="#C9C3B6"/><stop offset=".55" stop-color="#7FA9C9"/><stop offset=".75" stop-color="#A7C0D6"/><stop offset=".97" stop-color="#B9B3A6"/><stop offset="1" stop-color="#5A554C"/></radialGradient></defs>`;
+/* DRAWN MARKET SCENES (Dec 11, JD: "our own drawn images per market, like video games and pinball"). Same kit as pinSvg and
+   tvScene: dark shells, the gold and jade order book on every screen, a warm glow behind. Light mode inverts them with the
+   page, as it does the pinball and TV scenes. Generic objects only: no real products, characters, logos or card frames. */
+function obook(x,y,w,h,n){const c=x+w/2,bh=Math.max(6,Math.min(16,h/(n*1.7))),gap=(h-bh*n)/(n+1),mw=w/2-10;
+ const bars=(dir,fill)=>[...Array(n)].map((_,k)=>{const bw=mw*(1-k*.16);return `<rect x="${dir<0?c-2-bw:c+2}" y="${(y+gap+k*(bh+gap)).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${fill}" opacity="${(.92-k*.14).toFixed(2)}"/>`}).join('');
+ return `<rect x="${x}" y="${y}" width="${w/2}" height="${h}" fill="#2B2006"/><rect x="${c}" y="${y}" width="${w/2}" height="${h}" fill="#06302A"/>${bars(-1,'url(#scrA)')}${bars(1,'url(#scrB)')}<rect x="${c-1}" y="${y+6}" width="2" height="${h-12}" fill="#EDE8DD" opacity=".5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#scan)"/>`}
+const SCGLOW=(cx,cy,rx,ry,gy,grx)=>`<ellipse cx="${cx}" cy="${gy}" rx="${grx}" ry="12" fill="#000" opacity=".6"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#glow)"/>`;
+function arcScene(){
+ const bulbs=[...Array(11)].map((_,k)=>`<circle cx="${182+k*15.6}" cy="30" r="2.4" fill="#C9A23A" opacity="${k%2?'.45':'.9'}"/>`).join('');
+ return `<svg viewBox="0 0 520 430" role="img" aria-label="An upright arcade cabinet whose screen shows a gold and jade order book">${DEFS}${SCGLOW(260,180,230,165,418,170)}
+ <path d="M158 22 H362 V392 H158 Z" fill="#141311"/><path d="M150 16 H370 V30 H150 Z" fill="#1B1A18"/>
+ <rect x="162" y="22" width="196" height="50" rx="6" fill="url(#shell)"/><rect x="172" y="38" width="176" height="26" rx="4" fill="#2B2006"/><rect x="172" y="38" width="88" height="26" rx="4" fill="url(#scrA)" opacity=".55"/><rect x="260" y="38" width="88" height="26" rx="4" fill="url(#scrB)" opacity=".55"/>${bulbs}
+ <rect x="166" y="80" width="188" height="150" rx="8" fill="#0B0A09"/><rect x="166" y="80" width="188" height="150" rx="8" fill="none" stroke="#fff" stroke-opacity=".08"/>
+ <clipPath id="arcscr"><rect x="180" y="92" width="160" height="124" rx="14"/></clipPath><g clip-path="url(#arcscr)">${obook(180,92,160,124,4)}<ellipse cx="226" cy="106" rx="60" ry="20" fill="#fff" opacity=".06"/></g>
+ <path d="M140 236 H380 L398 282 H122 Z" fill="#1B1A18"/><path d="M140 236 H380 L398 282 H122 Z" fill="none" stroke="#8C867B" stroke-opacity=".55" stroke-width="3"/>
+ <ellipse cx="206" cy="262" rx="15" ry="6" fill="#0B0A09"/><path d="M206 262 L202 240" stroke="#8C867B" stroke-width="5" stroke-linecap="round"/><circle cx="201" cy="236" r="10" fill="#E07F5A"/><circle cx="198" cy="233" r="3" fill="#fff" opacity=".45"/>
+ <circle cx="282" cy="256" r="9" fill="#C9A23A"/><circle cx="308" cy="250" r="9" fill="#52CDBA"/><circle cx="334" cy="256" r="9" fill="#6FB4F2"/><circle cx="295" cy="272" r="7" fill="#EDE8DD" opacity=".75"/><circle cx="321" cy="272" r="7" fill="#EDE8DD" opacity=".75"/>
+ <rect x="150" y="282" width="220" height="112" fill="url(#shell)"/><rect x="150" y="282" width="220" height="112" fill="none" stroke="#fff" stroke-opacity=".06"/>
+ <rect x="222" y="300" width="76" height="66" rx="4" fill="#2E2C29" stroke="#4A4640"/><rect x="238" y="312" width="12" height="20" rx="2" fill="#0B0A09"/><rect x="270" y="312" width="12" height="20" rx="2" fill="#0B0A09"/><rect x="240" y="320" width="8" height="5" fill="#E07F5A" opacity=".9"/><rect x="272" y="320" width="8" height="5" fill="#E07F5A" opacity=".9"/><rect x="236" y="344" width="48" height="6" rx="3" fill="#7C6C45"/>
+ <rect x="146" y="392" width="228" height="14" rx="3" fill="#0B0A09"/>
+ </svg>`}
+function phoneScene(){
+ const keys=[...Array(12)].map((_,k)=>`<rect x="${101+(k%3)*18}" y="${236+Math.floor(k/3)*12}" width="13" height="7" rx="3" fill="#5A554C"/>`).join('');
+ return `<svg viewBox="0 0 520 380" role="img" aria-label="A smartphone and an old flip phone, both showing a gold and jade order book">${DEFS}${SCGLOW(270,170,220,160,364,180)}
+ <g transform="rotate(-8 128 230)"><rect x="88" y="132" width="78" height="86" rx="12" fill="url(#shell)"/><rect x="96" y="142" width="62" height="54" rx="4" fill="#0B0A09"/>${obook(100,146,54,46,3)}
+ <rect x="88" y="216" width="78" height="6" fill="#0B0A09"/><rect x="88" y="222" width="78" height="96" rx="12" fill="url(#shell)"/><rect x="108" y="226" width="38" height="5" rx="2.5" fill="#8F8A80" opacity=".5"/>${keys}</g>
+ <rect x="208" y="14" width="168" height="336" rx="30" fill="url(#shell)"/><rect x="208" y="14" width="168" height="336" rx="30" fill="none" stroke="#fff" stroke-opacity=".08"/>
+ <rect x="218" y="24" width="148" height="316" rx="22" fill="#0B0A09"/><rect x="270" y="32" width="44" height="12" rx="6" fill="#000"/>
+ <clipPath id="phscr"><rect x="226" y="58" width="132" height="262" rx="10"/></clipPath><g clip-path="url(#phscr)">${obook(226,58,132,262,7)}<path d="M226 58 L358 58 L226 190 Z" fill="#fff" opacity=".05"/></g>
+ <rect x="268" y="328" width="48" height="4" rx="2" fill="#8F8A80" opacity=".6"/><rect x="374" y="96" width="4" height="40" rx="2" fill="#5A554C"/><rect x="206" y="90" width="4" height="26" rx="2" fill="#5A554C"/><rect x="206" y="122" width="4" height="26" rx="2" fill="#5A554C"/>
+ <path d="M396 318 C430 300 440 262 470 262" stroke="#5A554C" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="458" y="252" width="34" height="20" rx="4" fill="#2E2C29"/>
+ </svg>`}
+function figScene(){
+ return `<svg viewBox="0 0 520 400" role="img" aria-label="A big-headed vinyl figure in a window box, with an order book on the box">${DEFS}${SCGLOW(260,180,220,160,388,170)}
+ <path d="M352 34 L380 50 V378 L352 362 Z" fill="#141311"/><path d="M168 34 H352 L380 50 H196 Z" fill="#2E2C29"/>
+ <rect x="168" y="34" width="184" height="328" rx="8" fill="url(#shell)"/><rect x="168" y="34" width="184" height="328" rx="8" fill="none" stroke="#fff" stroke-opacity=".08"/>
+ <rect x="182" y="46" width="156" height="34" rx="5" fill="#0B0A09"/>${obook(186,50,148,26,2)}<circle cx="330" cy="94" r="13" fill="#C9A23A"/><circle cx="330" cy="94" r="8" fill="none" stroke="#0B0A09" stroke-width="2" opacity=".5"/>
+ <rect x="184" y="112" width="152" height="214" rx="10" fill="#141311"/>
+ <rect x="236" y="300" width="48" height="12" rx="6" fill="#2E2C29"/>
+ <rect x="236" y="226" width="48" height="74" rx="16" class="fgb"/><rect x="236" y="226" width="48" height="74" rx="16" fill="url(#lblshade)"/><rect x="224" y="236" width="14" height="40" rx="7" class="fga"/><rect x="282" y="236" width="14" height="40" rx="7" class="fga"/>
+ <rect x="206" y="128" width="108" height="100" rx="40" class="fgh"/><path d="M206 168 Q206 126 260 124 Q314 126 314 168 Q300 146 260 146 Q220 146 206 168 Z" class="fgr"/>
+ <ellipse cx="240" cy="184" rx="9" ry="10" class="fge"/><ellipse cx="280" cy="184" rx="9" ry="10" class="fge"/><circle cx="243" cy="180" r="2.5" class="fgw" opacity=".7"/><circle cx="283" cy="180" r="2.5" class="fgw" opacity=".7"/>
+ <path d="M184 112 L250 112 L184 210 Z" fill="#fff" opacity=".06"/><rect x="184" y="112" width="152" height="214" rx="10" fill="none" stroke="#EDE8DD" stroke-opacity=".18" stroke-width="2"/>
+ <rect x="184" y="336" width="152" height="8" rx="4" fill="#8F8A80" opacity=".35"/>
+ </svg>`}
+function cardScene(k){const mt=k==='mtg',fr=mt?'#2B2618':'#B9B3A6',in_=mt?'#1A1917':'#D9D4C9',lab=mt?'#52CDBA':'#E3B43A',txt=mt?'#8F8A80':'#5A554C';
+ const card=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${mt?14:10}" fill="${fr}"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="${mt?8:6}" fill="${in_}"/>
+  <rect x="${x+14}" y="${y+14}" width="${w-28}" height="12" rx="3" fill="${txt}" opacity=".55"/><circle cx="${x+w-22}" cy="${y+20}" r="6" fill="${lab}" opacity=".9"/>
+  <rect x="${x+14}" y="${y+32}" width="${w-28}" height="${h*.42}" rx="4" fill="#0B0A09"/>${obook(x+16,y+34,w-32,h*.42-4,4)}
+  ${[0,1,2,3].map(j=>`<rect x="${x+16}" y="${y+40+h*.42+j*13}" width="${(w-32)*(j===3?.55:1)}" height="6" rx="3" fill="${txt}" opacity=".45"/>`).join('')}`;
+ return `<svg viewBox="0 0 520 400" role="img" aria-label="A trading card and a graded card in a clear case, both showing an order book">${DEFS}${SCGLOW(260,190,230,165,388,190)}
+ <g transform="rotate(-9 190 230)">${card(102,84,170,238)}</g>
+ <g transform="rotate(7 340 220)"><rect x="252" y="40" width="190" height="320" rx="12" fill="#C9C3B6" opacity=".16"/><rect x="252" y="40" width="190" height="320" rx="12" fill="none" stroke="#EDE8DD" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="264" y="52" width="166" height="44" rx="6" fill="#141311"/><rect x="274" y="62" width="90" height="8" rx="4" fill="#8F8A80" opacity=".7"/><rect x="274" y="76" width="60" height="7" rx="3.5" fill="#8F8A80" opacity=".45"/><rect x="390" y="60" width="30" height="28" rx="5" fill="${lab}"/><rect x="398" y="66" width="14" height="16" rx="2" fill="#0B0A09" opacity=".55"/>
+  ${card(270,110,154,234)}<path d="M252 40 L330 40 L252 160 Z" fill="#fff" opacity=".06"/></g>
+ </svg>`}
+function carScene(){
+ return `<svg viewBox="0 0 520 330" role="img" aria-label="A sports coupe beside a sign showing a gold and jade order book">${DEFS}${SCGLOW(270,150,240,140,300,220)}
+ <rect x="56" y="40" width="130" height="86" rx="8" fill="url(#shell)"/><rect x="64" y="48" width="114" height="70" rx="4" fill="#0B0A09"/>${obook(66,50,110,66,3)}<rect x="114" y="126" width="14" height="70" fill="#2E2C29"/><rect x="100" y="194" width="42" height="8" rx="3" fill="#2E2C29"/>
+ <path d="M60 240 C64 214 92 204 140 198 L212 160 C232 150 300 146 340 156 L410 196 C450 200 476 210 482 232 L484 252 H58 Z" fill="url(#shell)"/>
+ <path d="M60 240 C64 214 92 204 140 198 L212 160 C232 150 300 146 340 156 L410 196 C450 200 476 210 482 232 L484 252 H58 Z" fill="none" stroke="#fff" stroke-opacity=".08"/>
+ <path d="M150 200 L216 166 C236 158 296 156 330 164 L388 198 Z" fill="#0B0A09"/><path d="M264 160 V198" stroke="url(#shell)" stroke-width="6"/><path d="M160 196 L214 170 L236 166 L190 196 Z" fill="#fff" opacity=".07"/>
+ <path d="M70 226 H474" stroke="#C9A23A" stroke-width="5" opacity=".75"/><path d="M70 234 H474" stroke="#52CDBA" stroke-width="3" opacity=".6"/>
+ <rect x="460" y="212" width="20" height="10" rx="4" fill="#F5B82E"/><rect x="58" y="214" width="16" height="10" rx="4" fill="#E07F5A"/><path d="M262 204 V246" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+ <circle cx="152" cy="252" r="34" fill="#0B0A09"/><circle cx="152" cy="252" r="20" fill="#5A554C"/><circle cx="152" cy="252" r="7" fill="#C9C3B6"/>
+ <circle cx="400" cy="252" r="34" fill="#0B0A09"/><circle cx="400" cy="252" r="20" fill="#5A554C"/><circle cx="400" cy="252" r="7" fill="#C9C3B6"/>
+ ${[0,1,2,3,4].map(k=>`<path d="M152 252 L${(152+18*Math.cos(k*1.2566)).toFixed(1)} ${(252+18*Math.sin(k*1.2566)).toFixed(1)}" stroke="#8F8A80" stroke-width="3"/><path d="M400 252 L${(400+18*Math.cos(k*1.2566)).toFixed(1)} ${(252+18*Math.sin(k*1.2566)).toFixed(1)}" stroke="#8F8A80" stroke-width="3"/>`).join('')}
+ </svg>`}
 function tvScene(){
  const bars=(x,dir,fill)=>[0,1,2,3].map(k=>`<rect x="${dir<0?x-(78-k*14):x}" y="${88+k*24}" width="${78-k*14}" height="16" rx="2" fill="${fill}" opacity="${.9-k*.15}"/>`).join('');
  return `<svg viewBox="0 0 520 330" role="img" aria-label="A CRT television showing a gold and jade order book, with game chips and a disc in front">${DEFS}
@@ -8073,7 +8155,7 @@ async function viewFunko(){
  const ex=F.filter(m=>/SDCC|Galactic Convention|NYCC/.test(m.x||'')).slice(0,8);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Funko Pop</p></div>
  <div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#funko" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick b3"><a href="#funko-all" style="--mc:#7CC3BE"><b>All Pops</b><small>Search ${fmt(F.length)}</small></a><a href="#fseries" style="--mc:#C9A64C"><b>By line</b><small>${fmt(ser.length)} lines</small></a><a href="#funko-ex" style="--mc:#E07F5A"><b>Exclusives</b><small>Cons and stores</small></a></div></div></div><h1>Funko Pop, every line.</h1><p class="lede">${fmt(F.length)} Pops across ${ser.length} lines<span class="ldx">, from Marvel and Disney to Star Wars and the con exclusives. Each Pop has its own market, with box condition as the filter</span>.</p>
- </div><div class="heroart fkhero">${fkObj(grails[0]||F[0],true)}</div></div>
+ </div><div class="heroart">${figScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The ones people hunt for</p></div><div class="fkshelf">${[...new Set(grails.concat(ex))].slice(0,10).map(fkCard).join('')}</div></section>
@@ -8382,7 +8464,7 @@ async function viewFx(k){
  const hero=[...F].sort((a,b)=>fxFair(b)-fxFair(a))[0]||F[0];
  const others=FXK.filter(x=>x!==k).map(x=>`<a href="#fx-${x}">${esc(FXT[x].n)}</a>`).join('');
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / <a href="#funko">Funko</a> / ${esc(T.n)}</p></div>
- <div class="w hero" style="padding-top:14px"><div><h1>${esc(T.n)}</h1><p class="lede"><span class="ldx">${esc(T.lede)} </span>${fmt(F.length)} in the catalog<span class="ldx">, each with its own market</span>.</p></div><div class="heroart fkhero">${fxObj(hero,true)}</div></div>
+ <div class="w hero" style="padding-top:14px"><div><h1>${esc(T.n)}</h1><p class="lede"><span class="ldx">${esc(T.lede)} </span>${fmt(F.length)} in the catalog<span class="ldx">, each with its own market</span>.</p></div><div class="heroart">${figScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec" id="fxbrowse"><div class="sechd"><h2>Browse all ${fmt(F.length)}</h2></div>${BSRCH('fxq','Search by name, license or exclusive',f.q,'Search '+T.n)}
@@ -8532,7 +8614,7 @@ async function viewArcade(){
  const D=await arcData();BRC.arc=D.R.length;BRC.amk=D.makers.length;const grails=ARGRAILS.map(k=>D.byK.get(k)).filter(Boolean);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Arcade machines</p></div>
  <div class="w hero" style="padding-top:14px"><div>${ARQUICK(D).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Arcade machines, every game.</h1><p class="lede">${fmt(D.R.length)} games from ${fmt(D.makers.length)} makers<span class="ldx">, from Pong to today's dedicated cabinets. Each game has its own market for original cabinets, conversions and boards, with condition as the filter. Big and heavy, so the board shows how far away each one is</span>.</p>
- </div><div class="heroart archero">${arcObj(D.byK.get('pacman')||D.R[0],true)}</div></div>
+ </div><div class="heroart">${arcScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The cabinets people hunt for</p></div><div class="fkshelf arshelf">${grails.map(arcCard).join('')}</div></section>
@@ -8775,7 +8857,7 @@ async function viewPhones(){
  const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const grails=PNTOP.slice(0,12).map(k=>D.byId.get(k)).filter(Boolean);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-electronics">Electronics</a> / Phones</p></div>
  <div class="w hero" style="padding-top:14px"><div>${phnLinks('').replace('class="brbar brsub"','class="brbar brtop"').replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Phones, every model.</h1><p class="lede">${fmt(D.R.length)} phones from ${fmt(D.brands.length)} brands<span class="ldx">, from the 1983 DynaTAC to this year's foldables. Each phone has its own market, with storage and condition (sealed to for parts) as the filters</span>.</p>
- </div><div class="heroart pnhero">${phnObj(D.byId.get('apple-iphone')||D.R[0],true)}</div></div>
+ </div><div class="heroart">${phoneScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Icons</h2><p class="small">The phones people collect</p></div><div class="fkshelf pnshelf">${grails.map(pnCard).join('')}</div></section>
@@ -8954,7 +9036,7 @@ async function viewPokemon(){
  const newest=[...D.S].reverse().filter(s=>s.tot>=40).slice(0,8);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pokémon cards</p></div>
  <div class="w hero" style="padding-top:14px"><div>${PKQUICK(D).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Pokémon cards, every set.</h1><p class="lede">${fmt(D.C.length)} cards across ${D.S.length} sets<span class="ldx">, from the 1999 Base Set to ${esc(D.S[D.S.length-1].n)}. Every printing has its own market, with variant and condition (raw or graded) as the filters</span>.</p>
- </div><div class="heroart tchero">${tcObj(D.byId.get('base1-4')||D.C[0],true)}</div></div>
+ </div><div class="heroart">${cardScene('pokemon')}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The cards people hunt for</p></div><div class="fkshelf tcshelf">${grails.map(tcCard).join('')}</div></section>
@@ -9108,7 +9190,7 @@ async function viewMtg(){
  const TY=[...new Set(SS.S.map(s=>s.ty))].sort((a,b)=>SS.S.filter(s=>s.ty===b).length-SS.S.filter(s=>s.ty===a).length);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Magic: The Gathering</p></div>
  <div class="w hero" style="padding-top:14px"><div>${MTGQUICK(NM).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Magic cards, every printing.</h1><p class="lede">${fmt(tot)} printings of ${fmt(NM.N.length)} cards in ${fmt(SS.S.length)} sets<span class="ldx">, from Alpha in 1993 to ${esc(newest[0]?newest[0].n:'the newest set')}. Every printing has its own market, with finish and condition (raw or graded) as the filters</span>.</p>
- </div><div class="heroart tchero">${mtgObj(grails[0],true)}</div></div>
+ </div><div class="heroart">${cardScene('mtg')}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The most valuable printings</p></div><div class="fkshelf tcshelf">${grails.map(mtgCardL).join('')}</div></section>
@@ -11057,7 +11139,7 @@ async function viewCars(){
  const nb={};CA.forEach(e=>e.bs.forEach(b=>nb[b]=(nb[b]||0)+1));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-vehicles">Vehicles</a> / Cars and trucks</p></div>
  <div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#cars" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick b3"><a href="#cars-all" style="--mc:#7CC3BE"><b>All cars</b><small>Search ${fmt(CA.length)}</small></a><a href="#cmakes" style="--mc:#C9A64C"><b>By make</b><small>${fmt(MK.length)} makes</small></a><a href="#cdecades" style="--mc:#E07F5A"><b>By decade</b><small>1900s to today</small></a></div></div></div><h1>Every car and truck, by model.</h1><p class="lede">${fmt(CA.length)} models from ${fmt(MK.length)} makes<span class="ldx">, from the Model T to this year's trucks. Each model has its own market, with mileage and model year as the filters</span>.</p>
- </div><div class="heroart carhero">${carObj(fav[0]||CA[0],true)}</div></div>
+ </div><div class="heroart">${carScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Collector favorites</h2><p class="small">Cars people hunt for</p></div><div class="shelf carshelf">${fav.map(carCard).join('')}</div></section>

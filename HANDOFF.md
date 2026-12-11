@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797013112-54c1
+  - Latest version: 1797014035-6af6
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1725,3 +1725,8 @@ Built on top of 1796922100-de63.
 - Phones: Home (`.hmtop`, new `.hmmark` = a copy of the header's ckmark) and Markets hub (`.hubhd.hasmark`, hubmark now shown on phones) put the title (34–42px) beside the cobra mark (104–128px); ledes 15px. Desktop unchanged (`.hmmark` hidden there).
 - Market main pages on phones: the market picture (`.heroart`, was hidden) sits beside the title, 112×96, text size unchanged (the hero's first div is display:contents, grid of title | picture, Explore row and lede full width).
 - Screens: tools/check/l2sheet/hero_shots.py welcome,m-items,pinball…
+
+## Dec 11 — drawn scenes for every market (1797014035-6af6)
+- New SVG scenes in the pinSvg / tvScene kit (DEFS gradients, gold/jade order book via `obook(x,y,w,h,n)`, glow + floor shadow `SCGLOW`): `arcScene` (upright cabinet), `phoneScene` (smartphone + flip phone), `figScene` (big-headed vinyl figure in a window box; Funko and every FXT line), `cardScene('pokemon'|'mtg')` (raw card + graded slab, light vs dark frames), `carScene` (coupe + price sign). Generic objects only: no products, characters, logos or real card frames.
+- Heroes for arcade, phones, funko, fx, pokemon, mtg and cars now use them (were catalog objects, arcade was a stock photo). Light mode inverts them with the page; the figure's face/hair/body use classes (`.fgh/.fge/.fgw/.fgr/.fgb/.fga`) with pre-flip light values so it keeps a light face in both modes.
+- Desktop market heroes: the Market / Explore row runs full width; title + lede left, scene right (250px tall). Needed `.heroart.heroart.heroart.heroart` to beat an older 7-class rule.
