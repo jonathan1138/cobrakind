@@ -6371,6 +6371,12 @@ html body .pill.on::before{border-color:rgba(255,255,255,.26)!important}
 html body :is(.brbrowse.on,.brquick a.on,.modesw button.on,.modesw button.on:hover,.nmseg button.on,.seg button.on,.bkhow>li.on,#zzsel#zzsel#zzsel#zzsel){box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)!important}
 
 .vwc.vwm{display:none!important}
+
+/* both sides empty: the board's columns close with a line under the dotted boxes, where the middle line ends; the help
+   panel sits below it (JD, Dec 11) */
+html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p)){border-bottom:1px solid rgba(255,255,255,.09);border-radius:0!important}
+html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p)) .lvcol{padding-bottom:12px!important}
+html body .book.gbk .lvls:has(.bkfirst):not(:has(.l2p))+.bkgrow{margin-top:12px}
 </style>
 </head>
 <body>
@@ -11509,6 +11515,16 @@ async function openFav(){NAV.h='watchlist';return;
 
 {const mo=new MutationObserver(()=>{const m=document.getElementById('intm');document.body.classList.toggle('lock',!!m&&!m.hidden)});addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('intm');if(m)mo.observe(m,{attributes:true,attributeFilter:['hidden']})});const m0=document.getElementById('intm');if(m0)mo.observe(m0,{attributes:true,attributeFilter:['hidden']})}
 let last='',stack=[],goingBack=false;
+/* EXPLORE SIBLINGS (JD, Dec 11): in a market's Market / Explore row, the first tap from the market page is a step you go
+   back through; flipping between Explore pages after that (All machines, By maker, By era…) is not. Back (the edge pull
+   on phones, the browser's Back on desktop) returns to where you were before the first one, and tapping Market from an
+   Explore page goes back to it rather than stacking a second copy. */
+let exSib=null,exBase=null;
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('.brbar a[href^="#"]');if(!a)return;
+ const bar=a.closest('.brbar'),to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);if(!to||to===cur)return;
+ if(bar.querySelector('.brbrowse.on')){exBase=cur;return}
+ exSib={from:cur,to};
+ if(!TOUCHNAV){e.preventDefault();if(exBase===to&&a.classList.contains('brbrowse')){exBase=null;history.back()}else location.replace('#'+to)}},true);
 function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
 /* the page you leave is kept as a picture-like copy, so pulling back can show it underneath */
@@ -12847,7 +12863,10 @@ function mpExamples(key,D){const el=app.querySelector(`[data-mpex="${key}"]`);if
  el.querySelectorAll('a').forEach(a=>a.onclick=()=>{st.mode='market'})}
 function mpBindNote(key){app.querySelectorAll('[data-mpempty]').forEach(b=>b.onclick=()=>{st.mpEmpty=!st.mpEmpty;b.textContent=st.mpEmpty?'Back to the sample market':'See this page as a brand-new market';const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))})}
 /* L2 with nobody on a side: the first-post buttons say why to post, and a panel inside the board asks for a review or a share */
-{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{mpGrowL2(o)}catch(e){}try{mpGrip()}catch(e){}return r}}
+{const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{mpGrowL2(o)}catch(e){}try{mpGrip()}catch(e){}try{bkFirstEq()}catch(e){}return r}}
+/* both sides empty: the two dotted first-post boxes are always the same height, the taller one's (JD, Dec 11) */
+function bkFirstEq(){const B=[...app.querySelectorAll('.book.gbk .bkfirst')];if(B.length<2)return;B.forEach(b=>b.style.minHeight='');const h=Math.max(...B.map(b=>b.offsetHeight));B.forEach(b=>b.style.minHeight=h+'px')}
+addEventListener('resize',()=>{clearTimeout(bkFirstEq.t);bkFirstEq.t=setTimeout(()=>{try{bkFirstEq()}catch(e){}},120)});try{document.fonts&&document.fonts.ready.then(()=>{try{bkFirstEq()}catch(e){}})}catch(e){}
 /* a thin strip with a grab pill along the top of the item board (phones, where the board slides up over the header):
    dragging it moves the page like any drag outside the lists; a tap slides the board up to dock, or back down */
 function mpGrip(){const bk=app.querySelector('.book.gbk');if(!bk||bk.closest('#l2m')||bk.querySelector(':scope>.bkgrip'))return;
@@ -13058,7 +13077,7 @@ async function route(){try{sweepPosts()}catch(e){}
  clearTimeout(route.bt);route.bt=setTimeout(()=>document.documentElement.classList.add('ckbusy'),120);
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const fm=$('#favm');if(fm)fm.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;const km=$('#mkm');if(km){km.hidden=true;$('#mk').setAttribute('aria-expanded','false')}}
- let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';if(!goingBack&&stack[stack.length-1]!==h){if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
+ let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';const xs=exSib;exSib=null;if(!goingBack&&stack[stack.length-1]!==h){if(xs&&xs.to===h&&stack[stack.length-1]===xs.from){if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack[stack.length-1]=h}else if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  const sect=/^(games|modern|p-|g-|hw-|maker|makers|fr-|mfr-|franchises|mfranchises|consoles|mconsoles|all-games|mall-games|mgenres|mpublishers|years|myears)/.test(h)?'games':/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/.test(h)?'pinball':/^(home|jobs|job-|cat-|m-|agg-|cars|car-|cmk-|cmakes|cdecades|funko|fk-|fs-|fseries|c-|new-market|fx-|fxi-|pokemon|pkmn-|mtg|arcade|arc-|armk-|armakers|argenres|areras|arseries|phones|phone-)/.test(h)?'home':'';
  $('#mk').classList.toggle('on',sect==='home'||/^(coll|basket|set)/.test(h));$('#fav').classList.toggle('on',h==='me-favorites'||h==='watchlist');{const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{

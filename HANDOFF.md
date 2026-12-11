@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797002467-2e2e
+  - Latest version: 1797003055-860b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1674,3 +1674,7 @@ Built on top of 1796922100-de63.
 
 ## Dec 11 — no view line on market pages (1797002467-2e2e)
 - `vwMarket` now only counts (vwOn('mk-<slug>')); it no longer inserts the "Viewed …" line under a category market's title (`.vwc.vwm` also hidden). Item pages keep their line.
+
+## Dec 11 — Explore back behaviour, equal dotted boxes (1797003055-860b)
+- Back stack: a tap in a market's Market / Explore row (`.brbar`) from the market page (Market tile on) is a normal step (exBase remembers where you were). From an Explore page, a sibling tap replaces the top of the stack (`exSib` consumed in route); tapping Market pops back to it if it's the entry below. Desktop: sibling taps use location.replace, Market tile does history.back() when it came from there. Tested: market → All → By era → By genre → By maker, back → market, back → Collectibles.
+- Both sides empty: `bkFirstEq` makes the two dotted boxes the same height (on render, resize, fonts ready); the columns close with a straight line under the boxes (`.lvls` border-bottom), where the middle line ends; the help panel sits below.
