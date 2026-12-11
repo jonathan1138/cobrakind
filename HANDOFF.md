@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797022379-5042
+  - Latest version: 1797022849-c91e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1787,3 +1787,7 @@ Built on top of 1796922100-de63.
 ## Profile tabs are one stop (1797022379-5042)
 - `isProf(h)` = #me or #me-<sec>. route(): moving from one profile page to another replaces the stack top, so the edge pull goes back to the page before the profile. Desktop: clicks in `.pnav` between profile pages use location.replace, so browser Back does the same.
 - swipe_test.py now has two profile-tab flows.
+
+## Condition dropdown under the board (1797022849-c91e)
+- Item page Condition / Edition / Decade dropdowns (`.chipdd`) opened, but `.gp.pills.lfx` has a transform (it moves with the board sheet), so the menu was trapped in a layer under the board. Now `:is(.gp,.ctlrow):has(.chipddb[aria-expanded=true])` gets position:relative z-index 60, and the menu is solid (`background:var(--pg)`), since its glass blur doesn't reach through that layer.
+- Checked: Donkey Kong Bananza (#g-switch2-86), Street Fighter II Turbo, Ford Mustang (2 dropdowns), light and dark; choosing an option still takes.
