@@ -6474,6 +6474,13 @@ html body #app .chipdd>.menu{background:var(--pg)!important}
 /* market page lists (Top 100, Trends): row titles a step smaller (JD, Dec 11) */
 html body :is(#band.mpband .mppanel .hrow .hti>b,#zzht#zzht){font-size:14.5px!important}
 @media (max-width:760px){html body :is(#band.mpband .mppanel .hrow .hti>b,#zzht#zzht){font-size:13px!important}}
+/* phones: a row's title, byline and "24 new ▲" line are one tight group, centred top to bottom in the card (JD, Dec 11) */
+@media (max-width:760px){
+ html body :is(#band.mpband .hlist>.hrow,#zzhg#zzhg#zzhg){grid-template-areas:"rk . a b" "rk ti a b" "rk wk a b" "rk . a b"!important;grid-template-rows:1fr auto auto 1fr!important;row-gap:0!important}
+ html body :is(#band.mpband .hlist>.hrow>.hti,#zzhg#zzhg#zzhg){align-self:auto!important}
+ html body :is(#band.mpband .hlist>.hrow>.hwk,#zzhg#zzhg#zzhg){align-self:auto!important;margin-top:5px!important}
+ html body :is(#band.mpband .hlist>.hrow>.hti>small,#zzhg#zzhg#zzhg){line-height:1.3!important;margin-top:2px}
+ html body :is(#band.mpband .hlist>.hrow>.hti>b,#zzhg#zzhg#zzhg){line-height:1.25!important}}
 /* Join / Joined: at the top of each market and on every row of Find markets to join */
 html body .mjrow{margin:8px 0 2px}
 html body :is(.mjoin,#zzmj#zzmj){display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 15px;border-radius:17px;border:1px solid color-mix(in srgb,var(--cobra) 70%,transparent);background:transparent;color:var(--cobra);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
