@@ -6216,13 +6216,14 @@ html body #band.mpband .hrow.mptr .hsd small{white-space:nowrap;overflow:hidden;
 .mpacts .pbtn{grid-column:auto;justify-self:auto;align-self:auto}
 .mpthanks{text-align:center;margin:10px 16px 0}
 .linkbtn{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-html body .mpcard.mpgrow{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--ckd-bg,#112233);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.mpgrow>b{display:flex;align-items:center;gap:6px;font-size:15px}.mpgrow>b svg{color:var(--smoke)}
-.mpgrow>p{margin:6px 0 10px;color:var(--mist);line-height:1.45}
-.mpgrow .mpacts{justify-content:flex-start}
+/* inside the item board, under the two first-post boxes: centred */
+.book .bkgrow{position:relative;z-index:2;margin:4px 12px 0;padding:14px 8px 16px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+.bkgrow>b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:var(--bone)}.bkgrow>b svg{color:var(--smoke)}
+.bkgrow>p{margin:6px auto 12px;max-width:560px;color:var(--mist);line-height:1.45}
+.bkgrow .mpacts{justify-content:center}
 .bkfirst .bkwhy{display:block;font-style:normal;font-size:11.5px;color:var(--smoke);margin-top:4px;font-weight:400}
 /* light mode: cards and tappable things white (colours written pre-flip) */
-html[data-theme=light] body #band .mpst,html[data-theme=light] body #band .mpcard,html[data-theme=light] body .mpcard.mpgrow{background:var(--ckl-bg,#000)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
+html[data-theme=light] body #band .mpst,html[data-theme=light] body #band .mpcard{background:var(--ckl-bg,#000)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
 html[data-theme=light] .mpsel select,html[data-theme=light] .mpvt .pill:not(.on),html[data-theme=light] .mpacts .pbtn{background-color:#000}
 </style>
 </head>
@@ -12591,11 +12592,11 @@ function mpNote(key){return `<button type="button" class="linkbtn" data-mpempty=
 function mpBindNote(key){app.querySelectorAll('[data-mpempty]').forEach(b=>b.onclick=()=>{st.mpEmpty=!st.mpEmpty;b.textContent=st.mpEmpty?'Back to the sample market':'See this page as a brand-new market';const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))})}
 /* L2 with nobody on a side: the first-post buttons say why to post, and a card asks for a review or a share to grow the market */
 {const _ip=itemPage;itemPage=function(o){const r=_ip(o);try{mpGrowL2(o)}catch(e){}return r}}
-function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||app.querySelector('.mpgrow'))return;const e=emptySide(location.hash);if(!e)return;
- const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this');
- const msg=both?`Nobody has posted a want or an offer for ${t} yet. Every Cobra Kind market starts with one post, and the first one sets the price.`:e.includes('a')?`No buyers for ${t} yet. Post a want and sellers come to you, or review it so collectors know it's worth hunting.`:`Nobody is selling ${t} yet. List yours with no competition, or review it so buyers know what they're after.`;
- bk.insertAdjacentHTML('afterend',`<div class="mpcard mpgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="26" height="26"','width="18" height="18"')}</span>Help grow this market</b><p>${msg} Know an owner? Send them this page.</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review</button><button type="button" class="pbtn" data-mpshare="1">Share</button></div></div>`);
- const g=app.querySelector('.mpgrow');
+function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='ratings'||bk.querySelector('.bkgrow'))return;const e=emptySide(location.hash);if(!e)return;
+ const both=e.includes('a')&&e.includes('b'),t=esc(o.title||'this'),L=bk.querySelector('.lvls');if(!L)return;
+ const msg=both?`Nobody has posted a want or an offer for ${t} yet. Every Cobra Kind market starts with one post, and the first one sets the price.`:e.includes('a')?`No buyers for ${t} yet. A want brings sellers to you, and a review tells collectors it's worth the hunt.`:`Nobody is selling ${t} yet. List yours with no competition, and a review tells buyers what they're after.`;
+ L.insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="26" height="26"','width="18" height="18"')}</span>Help grow this market</b><p>${msg} Know an owner? Send them this page.</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
+ const g=bk.querySelector('.bkgrow');
  g.querySelector('[data-mprate]').onclick=()=>openRate({side:'like',item:o.id,title:o.title,sub:o.sub,cat:o.cat,thumb:''});
  g.querySelector('[data-mpshare]').onclick=()=>{const s=app.querySelector('[data-share]');if(s)s.click()};
 }

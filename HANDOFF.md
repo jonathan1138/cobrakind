@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796952088-9a44
+  - Latest version: 1796960076-b0c4
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1581,3 +1581,7 @@ Built on top of 1796922100-de63.
   - A **"Help grow this market"** card (`mpGrowL2`, wrapping `itemPage`) appears under the board when a side is empty, with Write a review and Share (the page's own share sheet).
 - **L2 sheet fix:** the sheet effect turns off when the board is shorter than 90% of the header it would cover (empty markets). Otherwise the receding header showed below the board.
 - **To roll out next:** add an `MPCFG` entry and swap `mountBand` for `mpMount` on arcade, phones, games, Funko, Pokémon, Magic and cars (the old board code can go once every market has moved).
+- Follow-up (live 1796960076-b0c4), JD: the grow card must sit inside the item board, below the posting boxes, with the text centred.
+  - `mpGrowL2` now inserts `.bkgrow` inside `.book.gbk`, right after `.lvls`, with a hairline above, centred, `z-index:2` above the drag strip (`.lvgrab`).
+  - The buttons read "Write a review for this market" and "Share this market with someone".
+  - The old `.mpcard.mpgrow` card styles are removed.
