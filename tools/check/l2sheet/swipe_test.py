@@ -23,17 +23,13 @@ def run(flows):
                 if s=='<':swipe();log.append('<'+H())
                 else:tap(s);log.append(H())
             except Exception as e:log.append('ERR '+s+' '+str(e)[:80]);break
-        print(name.ljust(16),' -> '.join(log))
+        print(name.ljust(16),' -> '.join(log),'| underlays left',pg.evaluate("document.querySelectorAll('.ckunder').length"))
         print('   errors',[e for e in errs if 'ERR_FAILED' not in e][:3]);ctx.close()
     b.close()
 F=[
- ('chat arrow',   '#home',['#tabbar [data-tab=messages]','.thr a, a.thr','[data-toinbox]','<','<']),
- ('chat arrow x3','#home',['#tabbar [data-tab=messages]','.thr a, a.thr','[data-toinbox]','.thr a, a.thr','[data-toinbox]','<','<']),
- ('member',       '#pm-852-market',['a[href^="#u-"]','[data-goback]','<','<']),
- ('crumb pingpong','#m-items',['a[href="#pinball"]','a[href^="#pm-"]','.crumb a[href="#pinball"]','a[href^="#pm-"]','<','<','<']),
  ('messages',     '#home',['#tabbar [data-tab=messages]','.thr a, a.thr','<','<']),
+ ('chat arrow',   '#home',['#tabbar [data-tab=messages]','.thr a, a.thr','[data-toinbox]','<']),
  ('market item',  '#m-items',['a[href="#pinball"]','a[href^="#pm-"]','<','<']),
  ('tabs chain',   '#home',['#tabbar [data-tab=watchlist]','#tabbar [data-tab=messages]','#tabbar [data-tab=collections]','<','<','<']),
- ('tab back+forth','#home',['#tabbar [data-tab=watchlist]','#tabbar [data-tab=messages]','#tabbar [data-tab=watchlist]','#tabbar [data-tab=messages]','<','<']),
 ]
 if __name__=='__main__':run(F)

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797017022-4fef
+  - Latest version: 1797017992-8f25
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1748,3 +1748,7 @@ Built on top of 1796922100-de63.
 - route(): landing on the page just before (crumb, tab, link) pops the stack instead of pushing, so A↔B hops never ping-pong.
 - Member page Back was `javascript:history.back()` (dead on phones, history is replaced): now `[data-goback]`, handled by goBack / history.back.
 - Test: tools/check/l2sheet/swipe_test.py (taps real links, pulls from the left edge, prints the hashes).
+
+## Card header strips, steadier back pull (1797017992-8f25)
+- Market cards (Activity + Trends): `#band .mpcard>h3.mph2:first-child` sits on a soft strip (white .05 pre-flip, hairline .10 under it, edge to edge). JD picked option B from a side-by-side mock.
+- Back pull flicker on Messages: the underlay is now built hidden right after an edge touch lands (setTimeout 0), so it's already there when the page starts moving; dropped if the touch turns out vertical or a tap. Animations are off in `.ckunder` and paused on the whole screen during `body.ckback` (the pulsing bell sat right at the seam).
