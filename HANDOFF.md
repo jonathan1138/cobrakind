@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797006698-6869
+  - Latest version: 1797007903-6daf
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1691,3 +1691,6 @@ Built on top of 1796922100-de63.
 ## Dec 11 — Trends bar locked; market groups tidy (1797006698-6869)
 - `.mpvt` overflow-y hidden (its underline sat 1px outside and the row could drag vertically); the bar is now inside the row.
 - Markets page group cards (`.gpanel`): a line under each group title (`.gname`); market names regular weight live or not; the live dot (`a.cat.on::before`) is the app's green (`--upc`).
+
+## Dec 11 — Trends bar centred (1797007903-6daf)
+- `.mptabs+.mppanel>.mpvt` margin-top -10px: the labels sit midway between the tab row's line and the bar's own hairline (20px / 19px).
