@@ -6316,6 +6316,27 @@ html body .pchips.agdec .pill{min-height:30px;padding:3px 11px;font-size:12px}
  html body .agbar.nos{gap:6px!important}
  html body .agbar.nos select,html body .agbar.nos .ssw>select{height:36px!important;min-height:36px!important}
 }
+
+/* Explore list tidy (Dec 11): Filters + Sort row, filter panel, active-filter chips, plain column headings */
+.extool{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.exfil{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--hair);background:transparent;color:var(--bone);font:500 13px Inter,sans-serif;cursor:pointer;flex:none}
+.exfil[aria-expanded=true]{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55)}
+.exn{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bone);color:#0E1524;font:700 11px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.exn:empty{display:none}
+.exsort{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+.exsl{font-size:12px;color:var(--smoke);flex:none}
+html body .exsort .ssw{display:inline-block!important;width:168px!important;max-width:52vw;flex:none}
+html body .exsort select{width:100%;height:34px!important;min-height:34px!important;font-size:13px;border-radius:9px}
+html body .exsort>select{width:168px;max-width:52vw;border:1px solid var(--hair);background:transparent;color:var(--bone);padding:0 10px}
+.expanel{margin:0 0 8px}.expanel[hidden]{display:none}
+.expanel>.agbar{margin:0 0 8px}
+.exact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.exact[hidden]{display:none}
+.exchip{height:28px;padding:0 10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--bone);font:500 12px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;max-width:100%}
+.exchip i{font-style:normal;font-size:14px;line-height:1;opacity:.7}
+.exclear{border:0;background:none;padding:0 4px;color:var(--mist);text-decoration:underline;font:500 12px Inter,sans-serif;cursor:pointer}
+html body .aghead .aghc{padding:2px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:600 11px Inter,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:var(--smoke)!important}
+html body .aghead .aghc.on{color:var(--bone)!important}
+html[data-theme=light] .exfil:not([aria-expanded=true]),html[data-theme=light] .exsort>select{background-color:#000}
 </style>
 </head>
 <body>
@@ -10841,11 +10862,11 @@ async function viewPinAll(){
 
 /* Dec 9 (JD): search lists have column headings. Tap one to sort by it, tap it again to flip the order.
    Picking from the Sort menu goes back to the menu's order. */
-function colSort(L,f,C){const c=f.ck&&C.find(x=>x.k===f.ck);if(!c)return L;const dir=f.cd==='d'?-1:1;const V=new Map(L.map(x=>[x,c.v(x)]));
+function colSort(L,f,C){if(f.ck&&f.cks!==undefined&&f.cks!==f.sort){f.ck=null;f.cks=undefined}const c=f.ck&&C.find(x=>x.k===f.ck);if(!c)return L;const dir=f.cd==='d'?-1:1;const V=new Map(L.map(x=>[x,c.v(x)]));
  return [...L].sort((a,b)=>{const x=V.get(a),y=V.get(b);const ex=(x==null||x===''||x===-1),ey=(y==null||y===''||y===-1);if(ex||ey)return ex-ey;
   return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{sensitivity:'base',numeric:true,ignorePunctuation:true}))*dir})}
 function colHead(C,f){return `<div class="aghead" role="group" aria-label="Sort by">${C.map((c,i)=>{const on=f.ck===c.k;return `<button type="button" class="aghc${i?'':' agh1'}${c.c?' agh-'+c.c:''}${on?' on':''}" data-ck="${c.k}" aria-pressed="${on}">${esc(c.l)}<span class="sr">${on?(f.cd==='d'?', sorted high to low':', sorted low to high'):''}</span><i aria-hidden="true">${on?(f.cd==='d'?'↓':'↑'):''}</i></button>`}).join('')}<span class="aghgo"></span></div>`}
-function bindCols(el,f,C,draw){if(!el)return;el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const k=b.dataset.ck,c=C.find(x=>x.k===k);if(f.ck===k)f.cd=f.cd==='d'?'a':'d';else{f.ck=k;f.cd=c&&c.d||'a'}f.shown=Math.max(f.shown||0,60);draw()});
+function bindCols(el,f,C,draw){if(!el)return;el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const k=b.dataset.ck,c=C.find(x=>x.k===k);if(f.ck===k)f.cd=f.cd==='d'?'a':'d';else{f.ck=k;f.cd=c&&c.d||'a'}f.cks=f.sort;f.shown=Math.max(f.shown||0,60);draw()});
  const s=app.querySelector('select[aria-label="Sort"]');if(s&&!s.dataset.ck){s.dataset.ck='1';s.addEventListener('change',()=>{if(f.ck){f.ck='';draw()}},true)}}
 
 /* ---------- cars ---------- */
@@ -11658,6 +11679,35 @@ function smallSelects(root){if(!SSMQ.matches)return;(root||document).querySelect
  const upd=()=>{const o=s.selectedOptions&&s.selectedOptions[0];v.textContent=o?o.textContent:''};upd();s.addEventListener('change',upd);s.addEventListener('input',upd);s.addEventListener('blur',upd)})}
 new MutationObserver(m=>{if(m.some(x=>x.addedNodes.length))smallSelects()}).observe(document.body,{childList:true,subtree:true});
 addEventListener('ck:routed',()=>smallSelects());
+/* EXPLORE LIST TIDY (Dec 11, JD: "too noisy, without losing function"). On every Explore list page (an .agbar.nos row of
+   drop-downs, optional era chips below it, and the column headings): one row under the search with a Filters button
+   (count of active filters) and the Sort drop-down; the other drop-downs and the chips move into a panel that Filters
+   opens; active filters show as removable chips ("Bally ×", "Clear all"). The controls are moved, not rebuilt, so the
+   page's own handlers keep working; the column headings become plain table headings (sorting stays a tap away) */
+const EXFI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>';
+function exTidy(){const A=app.querySelector('.agbar.nos:not([data-ext])');if(!A)return;A.dataset.ext='1';
+ const sortS=[...A.querySelectorAll('select')].find(x=>/^sort$/i.test(x.getAttribute('aria-label')||''));
+ const nx=A.nextElementSibling,chips=nx&&nx.matches('.pchips.agdec')?nx:null,key=location.hash||'#',O=st.exOpen||(st.exOpen={});
+ const bar=document.createElement('div');bar.className='extool';
+ bar.innerHTML=`<button type="button" class="exfil" aria-expanded="false">${EXFI}Filters<b class="exn"></b></button>${sortS?'<span class="exsort"><span class="exsl">Sort</span></span>':''}`;
+ A.parentNode.insertBefore(bar,A);
+ if(sortS)bar.querySelector('.exsort').appendChild(sortS.closest('.ssw')||sortS);
+ const pn=document.createElement('div');pn.className='expanel';bar.after(pn);pn.appendChild(A);if(chips)pn.appendChild(chips);
+ const act=document.createElement('div');act.className='exact';pn.after(act);
+ const fb=bar.querySelector('.exfil'),open=v=>{pn.hidden=!v;fb.setAttribute('aria-expanded',String(v));O[key]=v};fb.onclick=()=>open(pn.hidden);open(!!O[key]);
+ const upd=()=>{const L=[];A.querySelectorAll('select').forEach(x=>{if(x===sortS||x.selectedIndex<=0)return;L.push([x.options[x.selectedIndex].text.replace(/\s*\([\d,]+\)$/,''),()=>{x.selectedIndex=0;x.dispatchEvent(new Event('change',{bubbles:true}))}])});
+  if(chips){const P=[...chips.querySelectorAll('.pill')],on=P.find(x=>x.classList.contains('on'));if(on&&on!==P[0])L.push([on.textContent.trim(),()=>P[0].click()])}
+  fb.querySelector('.exn').textContent=L.length?String(L.length):'';
+  act.innerHTML=L.map((x,i)=>`<button type="button" class="exchip" data-exi="${i}" aria-label="Remove filter ${esc(x[0])}">${esc(x[0])}<i aria-hidden="true">×</i></button>`).join('')+(L.length>1?'<button type="button" class="exclear">Clear all</button>':'');
+  act.hidden=!L.length;act.querySelectorAll('[data-exi]').forEach(b=>b.onclick=()=>{L[+b.dataset.exi][1]();setTimeout(upd,0)});
+  const c=act.querySelector('.exclear');if(c)c.onclick=()=>{L.forEach(x=>x[1]());setTimeout(upd,0)}};
+ A.addEventListener('change',()=>setTimeout(upd,0));if(chips)chips.addEventListener('click',()=>setTimeout(upd,0));upd()}
+/* whichever sort was touched last wins (colSort drops a heading sort once the Sort box changes); while a heading sort is on,
+   the Sort box says so ("Year ↑") */
+function exSortLabel(){const v=app.querySelector('.exsort .ssv'),s=app.querySelector('.exsort select');if(!v||!s)return;const on=app.querySelector('.aghead .aghc.on');
+ v.textContent=on?(on.childNodes[0].textContent.trim()+' '+((on.querySelector('i')||{}).textContent||'')).trim():(s.selectedOptions[0]||{}).textContent||''}
+{let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(app.querySelector('.agbar.nos:not([data-ext])'))exTidy();exSortLabel()})}).observe(app,{childList:true,subtree:true})}
+
 /* one look for every drop-down: tapping a select opens our glass list instead of the browser's white one.
    The select stays the source of truth (value + change event), and keyboard users still get the native control */
 function pickOK(s){return s&&s.tagName==='SELECT'&&!s.multiple&&!s.disabled&&s.options.length>0}

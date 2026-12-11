@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796996985-ca62
+  - Latest version: 1796997647-adc4
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1637,3 +1637,7 @@ Built on top of 1796922100-de63.
   - `.agbar.nos select` is 13px, and 36px tall on phones.
   - Filter chips (`.pchips.agdec .pill`) are 12px, 30px tall.
   - On phones: the intro line no longer reserves a second line (`.bhd .lede{min-height:0}`), `.bhd` padding-bottom is 4px, and the search field has a 4px top margin.
+
+## Dec 11 — Explore lists decluttered (1796997647-adc4)
+- `exTidy()` (MutationObserver on #app) runs on every page with `.agbar.nos` (pinball/arcade/phones/cars/funko -all). It MOVES the existing controls (ids and handlers unchanged): a `.extool` row (Filters button with count + the aria-label "Sort" select), a `.expanel` holding the other selects + `.pchips.agdec` (hidden by default; open state in `st.exOpen[hash]`), and `.exact` removable chips for set filters + "Clear all" (when 2+).
+- Column headings `.aghc` are now plain uppercase text headings; tapping still sorts. The last sort touched wins: `bindCols` stamps `f.cks=f.sort`, `colSort` drops the heading sort if the Sort box changed after. While a heading sort is on, the Sort box label reads e.g. "Year ↑" (`exSortLabel`).
