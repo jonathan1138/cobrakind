@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797022849-c91e
+  - Latest version: 1797023778-2e4e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1791,3 +1791,9 @@ Built on top of 1796922100-de63.
 ## Condition dropdown under the board (1797022849-c91e)
 - Item page Condition / Edition / Decade dropdowns (`.chipdd`) opened, but `.gp.pills.lfx` has a transform (it moves with the board sheet), so the menu was trapped in a layer under the board. Now `:is(.gp,.ctlrow):has(.chipddb[aria-expanded=true])` gets position:relative z-index 60, and the menu is solid (`background:var(--pg)`), since its glass blur doesn't reach through that layer.
 - Checked: Donkey Kong Bananza (#g-switch2-86), Street Fighter II Turbo, Ford Mustang (2 dropdowns), light and dark; choosing an option still takes.
+
+## Market panel pins; scroll lock behind sheets (1797023778-2e4e)
+- Market page panel (`#band.mpband .hotb.mpb`, phones): lfMeasure adds `.mppin` and `--mpcut` (header bottom - 2 + whatever follows the panel), so the panel is `100dvh - --mpcut` tall and the page ends exactly at the dock (max scroll = S). Its `.mppanel` scrolls inside; the tabs and grip stay put. Pulling down at the top of the content chains to the page and lowers the panel.
+- Anything after #band (Pinball's data-sources note) is cloned to the end of `.mppanel` as `.mpnotec` on phones (original `.mpnoteh` hidden); buttons in the copy press the original's. Desktop unchanged.
+- Scroll lock: while any `.modal:not([hidden])`, `.shov`, `.dsbg`, `.celebg`, `.zbox` or the phone drawer is open, vertical touchmove / wheel is cancelled unless it lands in a list inside that panel that still has room that way. Sideways drags, range inputs and the map are left alone.
+- Test note: when dragging in tests, start above y≈690 on phones; the Join dock sits at the bottom and isn't scrollable.

@@ -6471,6 +6471,10 @@ html[data-theme=light] body :is(#app .joinrow.rt,#zzjr#zzjr#zzjr#zzjr){backgroun
    under the board, so it opened out of sight. While a menu is open the row sits above the board */
 html body #app :is(.gp,.ctlrow):has(.chipddb[aria-expanded="true"]){position:relative;z-index:60}
 html body #app .chipdd>.menu{background:var(--pg)!important}
+html body #band .mppanel>.mpnotec{display:none}
+@media (max-width:760px){html body #app .mpnoteh{display:none!important}html body #band .mppanel>.mpnotec{display:block;margin:14px 4px 0!important;padding:0!important;max-width:none!important}
+ html body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
+ html body #band.mpband .hotb.mpb.mppin>.mppanel{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}}
 @media (max-width:760px){html body :is(.hmhero .hmlede,#zzhm#zzhm#zzhm){font-size:14px!important;line-height:1.5!important;margin-top:20px!important}html body :is(.hmhero .hmcta,#zzhm#zzhm#zzhm){margin-top:20px!important}html body :is(.hmhero .hmtop,#zzhm#zzhm#zzhm){margin-bottom:0!important}}
 /* maker / brand / series cards on every market (JD, Dec 11): the name is the card's heading again (semibold), and the name and
    byline sit tight so each card is shorter */
@@ -11954,6 +11958,24 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
  box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;pts=[{y:0,t:0}];end()}},{passive:true});
 }
 sheetDrag(document.getElementById('intm'));
+/* SCROLL LOCK (JD, Dec 11): while a pull-up sheet, pop-up or menu panel is open, the page behind it never scrolls or moves.
+   A drag or wheel only scrolls a list inside the open panel, and only while that list still has room to go that way; anything
+   else (the backdrop, the panel's ends, a list already at its end) is held still, so nothing behind it changes. Sideways drags
+   (chip rows, photo strips, the map) are left alone. Works the same on iPhone, where overflow:hidden on the page does not. */
+(()=>{const OVL='.modal:not([hidden]),.shov,.dsbg,.celebg,.zbox,#ckdrawer:not([hidden])';
+ const top=()=>{const L=[...document.querySelectorAll(OVL)].filter(e=>e.id!=='ckdrawer'||innerWidth<=760);return L.length?L[L.length-1]:null};
+ const room=(el,o,down)=>{for(let e=el;e&&e!==o.parentNode;e=e.parentElement){if(e.nodeType!==1)continue;const c=getComputedStyle(e);
+   if(/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1){if(down?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0)return true}}return false};
+ let x0=0,y0=0,yl=0;
+ addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=yl=t.clientY},{passive:true,capture:true});
+ addEventListener('touchmove',e=>{const o=top();if(!o||!e.cancelable||e.touches.length!==1)return;const t=e.touches[0],dy=t.clientY-yl;yl=t.clientY;
+  if(Math.abs(t.clientX-x0)>Math.abs(t.clientY-y0))return;
+  if(e.target.closest&&e.target.closest('input[type=range],.leaflet-container'))return;
+  if(!o.contains(e.target)||!room(e.target,o,dy<0))e.preventDefault()},{passive:false,capture:true});
+ addEventListener('wheel',e=>{const o=top();if(!o||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(e.target.closest&&e.target.closest('.leaflet-container'))return;
+  if(!o.contains(e.target)||!room(e.target,o,e.deltaY>0))e.preventDefault()},{passive:false,capture:true});
+})();
 /* desktop market heroes: if the browse panel would cover more than 30% of the picture's width, the picture
    panel starts just below the browse panel instead (same width, same bottom edge), so nothing overlaps */
 function fitHeroArt(){document.querySelectorAll('#app .w.hero:not(.hubhd)').forEach(h=>{const a=h.querySelector(':scope>.heroart'),b=h.querySelector(':scope>div>.brbar.brtop');if(!a||!b)return;
@@ -12858,6 +12880,16 @@ function lfMeasure(){
     What recedes is everything before it: the board's siblings, or the boxes before #band (crumb, hero, Explore row) */
  const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
  const anc=bk.classList.contains('gbk')?bk:bk.closest('#band');if(!anc||!anc.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ /* MARKET PANEL PINS (JD, Dec 11): once pulled up, the market panel fills the screen under the header and only its own content
+    scrolls; the page ends exactly where it docks, so nothing behind it moves or changes. Pulling down at the top of its content
+    lowers it again. Its height leaves out the header and whatever follows the panel on the page */
+ if(!bk.classList.contains('gbk')){
+  /* a note after the panel (Pinball's data sources and sample links) reads at the end of the panel's own content instead, so the pinned panel can fill the screen */
+  {const pn=bk.querySelector(':scope>.mppanel');for(let n=anc.nextElementSibling;n;n=n.nextElementSibling){if(n.classList.contains('dealdocked'))continue;if(!n.classList.contains('mpnoteh')&&n.offsetHeight<1)continue;
+    if(pn&&!pn.querySelector(':scope>.mpnotec')){const c=n.cloneNode(true);c.classList.add('mpnotec');c.removeAttribute('id');
+     /* buttons in the copy press the original's, which carry the handlers */c.querySelectorAll('button').forEach((b,i)=>{b.onclick=e=>{e.preventDefault();const o=n.querySelectorAll('button')[i];if(o)o.click()}});pn.appendChild(c)}n.classList.add('mpnoteh')}}
+  const hd0=document.querySelector('body>header,header'),hb0=hd0&&getComputedStyle(hd0).position!=='static'?Math.max(0,hd0.getBoundingClientRect().bottom):0;
+  const after=Math.max(0,document.documentElement.scrollHeight-(lfPos(bk)[1]+bk.offsetHeight));bk.style.setProperty('--mpcut',Math.round(hb0-2+after)+'px');bk.classList.add('mppin')}
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
   if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky'||el.offsetHeight<1)return;const [l,t]=lfPos(el);L.push({el,l,t})};
  const tops=[];for(let n=anc.parentElement.firstElementChild;n&&n!==anc;n=n.nextElementSibling){tops.push(n);if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
