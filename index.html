@@ -6399,6 +6399,15 @@ html body #band.mpband .mpvt .pill.on,html[data-theme=light] body #band.mpband .
 html body #band.mpband .mpvt .pill.on::after{transform:scaleX(1)}
 html body #band.mpband .mpvt+.mpmeta{margin-top:8px}
 @media(hover:hover){html body #band.mpband .mpvt .pill:not(.on):hover{color:var(--mist)!important}}
+
+/* Trends picker never drags up and down (its bar sat 1px outside the row): sideways only (JD, Dec 11) */
+html body #band.mpband .mpvt{overflow-y:hidden!important;overscroll-behavior-x:contain}
+html body #band.mpband .mpvt .pill::after{bottom:0}
+/* Markets page groups (JD, Dec 11): a line under each group's title; market names in regular weight, live or not; the
+   live dot is the app's green */
+html body .gpanel>.gname{padding-bottom:10px!important;margin-bottom:4px!important;border-bottom:1px solid rgba(255,255,255,.12)}
+html body .gpanel .cats a.cat,html body .gpanel .cats a.cat.on{font-weight:400!important}
+html body .gpanel .cats a.cat.on::before{background:var(--upc,#4ADE80)!important}
 </style>
 </head>
 <body>
