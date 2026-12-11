@@ -6474,6 +6474,11 @@ html body #app .chipdd>.menu{background:var(--pg)!important}
 /* market page lists (Top 100, Trends): row titles a step smaller (JD, Dec 11) */
 html body :is(#band.mpband .mppanel .hrow .hti>b,#zzht#zzht){font-size:14.5px!important}
 @media (max-width:760px){html body :is(#band.mpband .mppanel .hrow .hti>b,#zzht#zzht){font-size:13px!important}}
+/* filtered Top 100 heading */
+html body #band .mptt{margin:4px 2px 8px;font:600 14px Inter,sans-serif;color:var(--bone)}
+/* the pinned panel only ever scrolls up and down (Trends' tab bar was 2px too wide and let it slide sideways) */
+@media (max-width:760px){html body #band.mpband .hotb.mpb.mppin>.mppanel{overflow-x:hidden!important;overscroll-behavior-x:none}
+ html body #band.mpband .mppanel .mpvt{overscroll-behavior-x:contain}}
 /* phones: a row's title, byline and "24 new ▲" line are one tight group, centred top to bottom in the card (JD, Dec 11) */
 @media (max-width:760px){
  html body :is(#band.mpband .hlist>.hrow,#zzhg#zzhg#zzhg){grid-template-areas:"rk . a b" "rk ti a b" "rk wk a b" "rk . a b"!important;grid-template-rows:1fr auto auto 1fr!important;row-gap:0!important}
@@ -13044,7 +13049,7 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
    Markets plug in through MPCFG; pinball first. */
 const MPCFG={pinball:{mk:'pinball-machines',finder:'pinball',n1:'machine',n2:'machines',home:'pinball',
  band:()=>pinBand(),
- items:async()=>{const PB=await load('data/pinball.json');return PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>({k:'pm-'+m.i,t:m.t,sub:`${m.mf}${m.y?' '+m.y:''}`,ex:[m.era,(m.th||'').split(' - ')[0],m.pl?m.pl+' player'+(m.pl>1?'s':''):'',m.d?'by '+m.d:'',m.pr?fmt(m.pr)+' made':''].filter(Boolean),f:{era:m.era||'',dec:m.y?Math.floor(m.y/10)*10+'s':'',mf:m.mf||''},r:pinRatings(m),M:()=>pinMarket(m,2,0),th:()=>pinObj(m)}))},
+ items:async()=>{const PB=await load('data/pinball.json');return PB.filter(m=>m.t).map(m=>({w:PFAME[m.t+'|'+m.mf]||(m.pr||0)>=2000?1:(m.y||0)>=1990?1:(m.y||0)>=1975?.75:(m.y||0)>=1960?.45:.25,k:'pm-'+m.i,t:m.t,sub:`${m.mf}${m.y?' '+m.y:''}`,ex:[m.era,(m.th||'').split(' - ')[0],m.pl?m.pl+' player'+(m.pl>1?'s':''):'',m.d?'by '+m.d:'',m.pr?fmt(m.pr)+' made':''].filter(Boolean),f:{era:m.era||'',dec:m.y?Math.floor(m.y/10)*10+'s':'',mf:m.mf||''},r:pinRatings(m),M:()=>pinMarket(m,2,0),th:()=>pinObj(m)}))},
  fil:[['era','All eras',()=>ERAS.map(e=>e[0])],['dec','All decades',null],['mf','All makers',null]]}};
 /* EVERY MARKET (Dec 11, JD: "move the new market component to all markets"). Each market gives the market page its items
    (k: item address, t, sub, f: filter values, r: its reviews, M: its market, th: picture, ex: facts for the desktop Top 100
@@ -13112,7 +13117,7 @@ async function mpData(key){if(MPD[key])return MPD[key];const C=MPCFG[key],W=mpWe
  /* versions of one title (a remake, a Pro and a Premium) count as one entry: reviews pooled, the most-reviewed version leads */
  const VG=new Map();(await C.items()).forEach(x=>{if(!x.r)return;const k=C.pool===false?x.k:x.t.toLowerCase();const g=VG.get(k);g?g.push(x):VG.set(k,[x])});
  const I=[...VG.values()].map(L=>{if(L.length===1)return L[0];const n=L.reduce((t,x)=>t+x.r.n,0),like=Math.round(L.reduce((t,x)=>t+x.r.like*x.r.n,0)/n),p=L.reduce((a,b)=>b.r.n>a.r.n?b:a);return {...p,r:{...p.r,like,n},sub:p.sub+` · ${L.length} versions`}}).filter(x=>x.r.n>=MPMIN);
- I.forEach(x=>{x.sc=mpScore(x.r.like,x.r.n);const R=rng('mpmv'+W.key+x.k)(),R2=rng('mpmw'+W.key+x.k)();x.mv=R<.1?1+Math.floor(R2*4):R<.19?-(1+Math.floor(R2*3)):0;x.fv=()=>x._fv!=null?x._fv:(x._fv=x.M().fair)});
+ I.forEach(x=>{x.sc=mpScore(x.r.like,Math.max(1,Math.round(x.r.n*(x.w||1))));const R=rng('mpmv'+W.key+x.k)(),R2=rng('mpmw'+W.key+x.k)();x.mv=R<.1?1+Math.floor(R2*4):R<.19?-(1+Math.floor(R2*3)):0;x.fv=()=>x._fv!=null?x._fv:(x._fv=x.M().fair)});
  I.sort((a,b)=>b.sc-a.sc||b.r.n-a.r.n);I.forEach((x,i)=>{x.rk=i+1;if(i>=88&&i<100&&rng('mpnew'+W.key+x.k)()<.25){x.mv=0;x.nw=1}});
  const opts={};C.fil.forEach(([k,,f])=>{const cnt={};I.forEach(x=>{const v=x.f[k];if(v)cnt[v]=(cnt[v]||0)+1});const L=f?f().filter(v=>cnt[v]):Object.keys(cnt).sort((a,b)=>k==='dec'?a.localeCompare(b):cnt[b]-cnt[a]);opts[k]=L.map(v=>[v,cnt[v]])});
  const tot={buy:G.reduce((s,g)=>s+g.w,0),sell:G.reduce((s,g)=>s+g.o,0)};tot.deals=Math.max(7,Math.round(G.reduce((s,g)=>s+g.wk,0)*.16));tot.rev=Math.round(I.reduce((s,x)=>s+x.r.n,0)*.011);
@@ -13190,11 +13195,15 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
  const sel=C.fil.map(([k,all])=>`<label class="mpsel"><span class="vh">${all.replace('All ','')}</span><select data-mpf="${k}">${[`<option value="">${all}</option>`,...D.opts[k].map(([v,n])=>`<option value="${esc(v)}"${S.f[k]===v?' selected':''}>${esc(v)} (${fmt(n)})</option>`)].join('')}</select></label>`).join('');
  let h=`<p class="mpmeta">Ranked by trusted reviews, out of 100. ${MPMIN} reviews to rank. New ranks every Sunday, next in ${D.W.next}.</p><div class="mpfil">${sel}</div>`;
  if(E)return h+mpEmptyCard(MPI.cup,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate',`Review a ${C.n1} you know`]])+mpThanks();
- const L=D.I.filter(x=>C.fil.every(([k])=>!S.f[k]||x.f[k]===S.f[k]));
+ /* FILTERED TOP 100 (JD, Dec 11): a filter ranks its own field: "Stern" is the top 100 Stern machines, "1980s" the top 100 1980s games,
+    numbered 1 to 100 among them. Week-on-week arrows are for the whole market's ranking, so they only show unfiltered */
+ const fv=C.fil.map(([k])=>S.f[k]).filter(Boolean),filt=fv.length>0,ALL=D.I.filter(x=>C.fil.every(([k])=>!S.f[k]||x.f[k]===S.f[k])),N=ALL.length,L=ALL.slice(0,100);
+ const what=`${fv.join(' ')} ${C.n2}`.trim();
+ if(filt&&N)h+=`<p class="mptt">Top ${fmt(Math.min(100,N))} ${esc(what)}</p>`;
  const row=(x,i)=>{const M=emptyM(x.M(),'#'+x.k),o=M.offers,w=M.wants,lo=o.length?Math.min(...o.map(y=>y.p)):0,hi=w.length?Math.max(...w.map(y=>y.p)):0;
   const px=o.length?`<a class="hsd b" ${mpGo(x,'market')}><small>${fmt(o.length)} for sale</small><b>${money(lo)}</b></a>`:w.length?`<a class="hsd b mpw" ${mpGo(x,'market')}><small>${fmt(w.length)} want</small><b>${money(hi)}</b></a>`:`<a class="hsd b hfirst" ${mpGo(x,'market')}><small>No posts yet</small><b><i aria-hidden="true">＋</i> Post</b></a>`;
-  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${mpMv(x)}</small><small class="mpx">${esc([...(x.ex||[]),`${fmt(w.length)} want`,`${fmt(o.length)} for sale`].join(' · '))}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
- h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews, price opens the market. ${fmt(L.length)} ranked.</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
+  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small><small class="mpx">${esc([...(x.ex||[]),`${fmt(w.length)} want`,`${fmt(o.length)} for sale`].join(' · '))}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
+ h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews, price opens the market. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
 function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];

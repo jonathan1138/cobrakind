@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797025007-5e87
+  - Latest version: 1797026303-b7dc
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1807,3 +1807,8 @@ Built on top of 1796922100-de63.
 
 ## Market list rows centred (1797025007-5e87)
 - Phones, `#band.mpband .hlist>.hrow`: grid areas "rk . a b" / "rk ti a b" / "rk wk a b" / "rk . a b" with rows 1fr auto auto 1fr, so the title + byline (+ "24 new ▲" line on Trends) sit together, centred top to bottom. Equal space above and below (6px Trends, 11px Top 100). Desktop rows unchanged (one line).
+
+## Filtered Top 100, Trends locked (1797026303-b7dc)
+- mpTop: a filter ranks its own field, capped at 100, numbered 1–100 among them, with a heading ("Top 100 Stern machines", "Top 100 1980s games") and hint ("161 Stern machines ranked, top 100 shown"). Week-on-week ▲/▼ arrows only show unfiltered (they're for the whole market's ranking).
+- Pinball rank pool: every machine (was pr ≥ 2000 or famous), 4,840 ranked. Ranking weight `x.w` (famous or pr ≥ 2000 or 1990+ = 1, 1975+ = .75, 1960+ = .45, older = .25) scales n in mpScore, so 1930s woodrails don't jump modern machines but still rank under a 1930s filter. Review counts shown are unchanged.
+- Trends: pinned `.mppanel` overflow-x hidden (the tab bar made it 2px wide, so it slid sideways); `.mpvt` overscroll-behavior-x contain.
