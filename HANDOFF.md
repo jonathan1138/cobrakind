@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797019653-add2
+  - Latest version: 1797020177-6534
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1763,3 +1763,9 @@ Built on top of 1796922100-de63.
 ## Maker cards (1797019653-add2)
 - `.mkcard` (Makers, Brands, Makes, Publishers, Series, Designers on every market): name semibold again (removed `.mkgrid>a.mkcard>b` from the weight-400 list; new #zzmk rule), gap 2px, padding 9/10px, chips 6px below the byline.
 - Logo row-lines mock sent (logo_row_lines.png: white / black title + white body / black / grey). Awaiting JD's pick; suggested white lines in dark, black in light.
+
+## Sort label, chat name link, sticky hover (1797020177-6534)
+- colHead(): first heading wrapped in `.aghw` with a "Sort:" label (`.aghl`), so it lines up with the rows' text; nth-child selectors unchanged.
+- Chat room header: avatar + name are one link (`.rmwhol`) to `#u-<uslug>`.
+- Profile tab row showed two highlighted tabs on iPhone: sticky :hover on the tab that re-centred under the finger. `@media (hover:none)` now clears hover backgrounds on .pnav/.mtabs/.ptabs/.stabs/nav links.
+- Logo row-lines mock v2 sent (title lines shortened to 6.5 units). Still awaiting JD's pick.

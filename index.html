@@ -6450,6 +6450,13 @@ html body .rvsheet .rvitem{font-size:12.5px}
 html body .rvsheet .rvq{font-size:14.5px;line-height:1.45;padding:12px 14px}
 html body .rvsheet .rvby b{font-size:14px;line-height:1.25}
 html body .rvsheet .rvby small{font-size:12px;line-height:1.3}
+/* touch screens have no hover: a tab row that re-centres after a tap left the tab now under the finger looking selected too */
+@media (hover:none){html body :is(.pnav,.mtabs,.ptabs,.stabs,nav) a:hover:not(.on):not([aria-current]){background:transparent!important}}
+/* "Sort:" in front of the column headings, lined up with the rows' text */
+html body .aghead>.aghw{display:inline-flex;align-items:center;gap:8px;min-width:0}
+html body .aghead .aghl{font:500 11.5px Inter,sans-serif;color:var(--smoke);white-space:nowrap}
+/* chat header: avatar and name are one link to the person's profile */
+html body .rmwho .rmwhol{display:inline-flex;align-items:center;gap:inherit;color:inherit;text-decoration:none}
 /* maker / brand / series cards on every market (JD, Dec 11): the name is the card's heading again (semibold), and the name and
    byline sit tight so each card is shorter */
 html body :is(#app .mkcard>b,#zzmk#zzmk#zzmk){font-weight:600!important}
@@ -10937,7 +10944,7 @@ function viewMessages(sel,soft){
  const room=th?(()=>{const m=mktOf(th.about.itemHref||th.about.href),dd=th.about.d||(3+hash(th.with.n+'|'+th.about.t)%58),w=th.with;
   return `<div class="roomhd"><div class="rmtx"><p class="rmpath"><a href="${m.href}">${esc(m.n)}</a><i aria-hidden="true">›</i><a href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></p>
   <h1 class="clip" title="${esc(th.about.t)}"><a href="${th.about.itemHref||th.about.href}">${esc(th.about.t)}</a></h1>
-  <p class="rmwho"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
+  <p class="rmwho"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
   ${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}See the deal</a>`:''}</div>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
  const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / ${esc(th.with.n)}</p>${room}`:`<p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
@@ -11130,7 +11137,7 @@ async function viewPinAll(){
 function colSort(L,f,C){if(f.ck&&f.cks!==undefined&&f.cks!==f.sort){f.ck=null;f.cks=undefined}const c=f.ck&&C.find(x=>x.k===f.ck);if(!c)return L;const dir=f.cd==='d'?-1:1;const V=new Map(L.map(x=>[x,c.v(x)]));
  return [...L].sort((a,b)=>{const x=V.get(a),y=V.get(b);const ex=(x==null||x===''||x===-1),ey=(y==null||y===''||y===-1);if(ex||ey)return ex-ey;
   return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),undefined,{sensitivity:'base',numeric:true,ignorePunctuation:true}))*dir})}
-function colHead(C,f){return `<div class="aghead" role="group" aria-label="Sort by">${C.map((c,i)=>{const on=f.ck===c.k;return `<button type="button" class="aghc${i?'':' agh1'}${c.c?' agh-'+c.c:''}${on?' on':''}" data-ck="${c.k}" aria-pressed="${on}">${esc(c.l)}<span class="sr">${on?(f.cd==='d'?', sorted high to low':', sorted low to high'):''}</span><i aria-hidden="true">${on?(f.cd==='d'?'↓':'↑'):''}</i></button>`}).join('')}<span class="aghgo"></span></div>`}
+function colHead(C,f){return `<div class="aghead" role="group" aria-label="Sort by">${C.map((c,i)=>{const on=f.ck===c.k;return `${i?'':'<span class="aghw"><span class="aghl" aria-hidden="true">Sort:</span>'}<button type="button" class="aghc${i?'':' agh1'}${c.c?' agh-'+c.c:''}${on?' on':''}" data-ck="${c.k}" aria-pressed="${on}">${esc(c.l)}<span class="sr">${on?(f.cd==='d'?', sorted high to low':', sorted low to high'):''}</span><i aria-hidden="true">${on?(f.cd==='d'?'↓':'↑'):''}</i></button>${i?'':'</span>'}`}).join('')}<span class="aghgo"></span></div>`}
 function bindCols(el,f,C,draw){if(!el)return;el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const k=b.dataset.ck,c=C.find(x=>x.k===k);if(f.ck===k)f.cd=f.cd==='d'?'a':'d';else{f.ck=k;f.cd=c&&c.d||'a'}f.cks=f.sort;f.shown=Math.max(f.shown||0,60);draw()});
  const s=app.querySelector('select[aria-label="Sort"]');if(s&&!s.dataset.ck){s.dataset.ck='1';s.addEventListener('change',()=>{if(f.ck){f.ck='';draw()}},true)}}
 
