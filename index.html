@@ -6369,6 +6369,8 @@ html body :is(.book .bkgrow,#band .mpempty) .pbtn,html[data-theme=light] body :i
 html body :is(.pill.on,.pill[aria-pressed="true"],.dki.on,.chipddb[aria-expanded=true],.aggbtn.on,.wholem.on,.cat.sel,.bkvis button.on,.jobfields a.on,.agbar select.on,.aghc.on,.mkp[aria-expanded=true],.exfil[aria-expanded=true],.bkdims button.on,.mk.on,#zzsel#zzsel#zzsel#zzsel){border-color:rgba(255,255,255,.26)!important}
 html body .pill.on::before{border-color:rgba(255,255,255,.26)!important}
 html body :is(.brbrowse.on,.brquick a.on,.modesw button.on,.modesw button.on:hover,.nmseg button.on,.seg button.on,.bkhow>li.on,#zzsel#zzsel#zzsel#zzsel){box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)!important}
+
+.vwc.vwm{display:none!important}
 </style>
 </head>
 <body>
@@ -6880,10 +6882,9 @@ function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=tr
 document.addEventListener('click',e=>{if(!e.target.closest('.sortw'))closeMenus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenus();closeInterests();const m=$('#favm');if(m&&!m.hidden){m.hidden=true;$('#fav').focus()}}});
 function mountBand(cfg){BAND=cfg;renderBand();vwMarket(cfg.mk)}
-/* the same counter on a category market page (Arcade machines, Pinball…), keyed mk-<category slug>, under its title */
-function vwMarket(mk){if(!mk||typeof mk!=='string')return;const id='mk-'+mk,h=app.querySelector('.hero h1, .bhd h1, h1');if(!h)return;
- let el=app.querySelector('.vwc');if(!el){el=document.createElement('p');el.className='vwc vwm';el.setAttribute('aria-live','polite');h.after(el)}
- el.dataset.vw=id;el.textContent=vwText(id);el.classList.toggle('on',!!VW.n[id]);vwOn(id)}
+/* category market pages (Arcade machines, Pinball…) still count their opens (mk-<category slug>) but don't show the line
+   under the title (JD, Dec 11): only item pages show "Viewed …" */
+function vwMarket(mk){if(!mk||typeof mk!=='string')return;try{vwOn('mk-'+mk)}catch(e){}}
 function paintBand(){const el=$('#band');if(!el||!BAND)return;const c=BAND.mk||(BAND.sel&&BAND.sel.size===1?[...BAND.sel][0]:'');const [a,b]=c?mkColors(c):['#F5B82E','#67E8F9'];
  el.style.setProperty('--mka',a);el.style.setProperty('--mkb',b);
  const mix=(S,t)=>`rgb(${S.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`;

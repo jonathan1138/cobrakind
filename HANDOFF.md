@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797002129-c6de
+  - Latest version: 1797002467-2e2e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1671,3 +1671,6 @@ Built on top of 1796922100-de63.
 
 ## Dec 11 — softer selected outlines (1797002129-c6de)
 - All selected states (pills, tabs, chips, segmented buttons, the Market / Explore tiles, dropdown chips, filter button) now outline at rgba(255,255,255,.26) pre-flip: grey in dark, grey in light. One override block at the end of the styles, `:is(...,#zzsel×4)` so it beats every earlier selected rule. Fill and text unchanged.
+
+## Dec 11 — no view line on market pages (1797002467-2e2e)
+- `vwMarket` now only counts (vwOn('mk-<slug>')); it no longer inserts the "Viewed …" line under a category market's title (`.vwc.vwm` also hidden). Item pages keep their line.
