@@ -6389,6 +6389,16 @@ html[data-theme=light] #band .hotb>.lfsh{box-shadow:0 -14px 30px rgba(255,255,25
  html body #band.mpband .hotb.mpb:has(>.bkgrip){padding-top:18px!important}
 }
 @media(min-width:761px){#band .hotb>.lfsh{display:none}}
+
+/* Trends picker (Dec 11, JD: sleeker than a row of chips): text tabs on a hairline, the chosen one bright with a short
+   bar under it, the rest muted; scrolls sideways with faded edges. Sits a level below the pill tabs above it */
+html body #band.mpband .mpvt{gap:2px!important;margin:0 -6px 4px!important;padding:0 10px!important;border-bottom:1px solid rgba(255,255,255,.08)}
+html body #band.mpband .mpvt .pill,html[data-theme=light] body #band.mpband .mpvt .pill{position:relative;min-height:36px!important;padding:0 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--smoke)!important;font:500 13px Inter,sans-serif!important;letter-spacing:.005em;transition:color .15s}
+html body #band.mpband .mpvt .pill::after{content:'';position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--bone);transform:scaleX(0);transition:transform .2s ease}
+html body #band.mpband .mpvt .pill.on,html[data-theme=light] body #band.mpband .mpvt .pill.on{color:var(--bone)!important;font-weight:600!important;background:transparent!important}
+html body #band.mpband .mpvt .pill.on::after{transform:scaleX(1)}
+html body #band.mpband .mpvt+.mpmeta{margin-top:8px}
+@media(hover:hover){html body #band.mpband .mpvt .pill:not(.on):hover{color:var(--mist)!important}}
 </style>
 </head>
 <body>
@@ -12817,9 +12827,9 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
   return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${mpMv(x)}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
  h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews, price opens the market. ${fmt(L.length)} ranked.</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
-/* ---- Market stats ---- */
+/* ---- Trends (was Market stats; renamed Dec 11) ---- */
 function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];
- let h=`<div class="mpvt" role="tablist" aria-label="Market stats">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><p class="mpmeta">${v[2]}</p>`;
+ let h=`<div class="mpvt" role="tablist" aria-label="Trends">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><p class="mpmeta">${v[2]}</p>`;
  if(E)return h+mpEmptyCard(MPI.bars,'market',{n1:C.n1,n2:C.n2},[['want','Post a want'],['sell','List for sale']])+mpThanks();
  const by={hot:(a,b)=>b.hot-a.hot,want:(a,b)=>b.w-a.w||b.hot-a.hot,sale:(a,b)=>b.o-a.o||b.hot-a.hot,tight:(a,b)=>a.tight-b.tight||b.hot-a.hot,rise:(a,b)=>b.rise-a.rise,value:(a,b)=>b.ref-a.ref,low:(a,b)=>(a.ref||1e12)-(b.ref||1e12),newest:(a,b)=>a.age-b.age||b.hot-a.hot,far:(a,b)=>((b.spread==null?-1:b.tight)-(a.spread==null?-1:a.tight))||b.hot-a.hot,deal:(a,b)=>a.vs-b.vs,none:(a,b)=>b.w-a.w,nowant:(a,b)=>b.o-a.o};
  let L=[...D.G];const k=v[0];if(k==='deal')L=L.filter(g=>g.o&&g.vs<0);if(k==='none')L=L.filter(g=>!g.o&&g.w);if(k==='nowant')L=L.filter(g=>!g.w&&g.o);if(k==='tight'||k==='far')L=L.filter(g=>g.spread!=null);L.sort(by[k]);
@@ -12847,7 +12857,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  let D;try{D=await mpData(key)}catch(e){el.innerHTML='<p class="empty">This market page could not load. Pull to refresh.</p>';return}
  if(!el.isConnected)return;
  try{mpExamples(key,D)}catch(e){}
- const T=[['act','Activity'],['top','Top 100'],['st','Market stats'],['rv','Reviews']];
+ const T=[['act','Activity'],['top','Top 100'],['st','Trends'],['rv','Reviews']];
  const body=S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
  el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
  try{mpGrip()}catch(e){}
