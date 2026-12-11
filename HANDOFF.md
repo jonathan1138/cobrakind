@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797026964-f351
+  - Latest version: 1797030193-4390
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1816,3 +1816,11 @@ Built on top of 1796922100-de63.
 ## Markets page panel; deal next step (1797026964-f351)
 - Markets / home pages (isTop) on phones: `hubPanel()` (on ck:routed and at the start of lfMeasure) wraps the section tabs (`.w>.shw`), the Aggregator / Start a market row and the lists into `.hubpanel` (grab bar + tabs, lists in `.hubpbody`). lfMeasure takes it as a sheet (anc = the panel), so it slides over the hero, pins (`.mppin`, --mpcut) with the tabs in place, and the lists scroll inside. `main:has(>.hubpanel)` bottom padding 14px (was 110) so the pinned panel reaches the tab bar. Desktop: the wrapper is display:contents.
 - Deal page: each step's main action (`.admact>[data-ds]` except cancel / problem) is filled var(--cobra), 46px, 700, full width with a soft pulse (off for reduced motion); Message <name> sits beside it at the same height.
+
+## Markets drag bar removed; housekeeping (1797030193-4390)
+- The Markets page pull-up panel (hubPanel, .hubpanel CSS, lfMeasure hooks, tab-row border) is gone entirely, at JD's request. The deal-step button styling from the same commit stays.
+- Housekeeping, checked against 215 baseline screenshots (phone dark, phone light, desktop; 38 pages, tabs, finder, review pop-up, condition menu): no visual change. index.html 1,882 KB → 1,801 KB (CSS 644 → 587 KB, JS 1,170 → 1,148 KB).
+  - CSS: 365 rules and 401 selector parts for classes that appear nowhere; 738 declarations always overridden by the same selector later in the same context; 7 duplicate rules; 157 rules and 20 @media blocks left empty; 4 dead :is() entries; 6 unused custom properties (--snake, --tongue, --cobra-dim, --kind-dim, --ad, --glass).
+  - JS: 36 declarations nothing used (old band builders, openInterests, pinArt, openTabSettings, glyph tables, MKHUES/hslHex…); unreachable code after returns (old favourites menu in openFav, mkDefault); the two itemPage wrappers merged into one hook.
+  - Header: the always-hidden Markets menu (#mk/#mkm), Watchlist star (#fav/#favm, updFav, openFav), header search (#sf/#q) and Messages bubble (#msgb) removed with their handlers, route toggles and CSS.
+- tools/check/housekeeping/: csstool.py (CSS passes: dead, isargs, dupes, over, empty; keeps leaflet-* and runtime-built names), jsdead.js + jsprune.py (unused declarations, repeat until none), jsunreach.js, jsdup.js, shoot.py + cmp.py (visual regression; the pulsing bell is masked). Paths inside point at /home/claude; adjust if moved.
