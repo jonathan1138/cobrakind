@@ -6980,7 +6980,7 @@ function renderHot(el,d0){
  ${L.length>(st.hotShown||25)?`<button type="button" class="btn ghost more" data-hmore="1">Show more markets</button>`:''}</div></div>`;
  el.querySelectorAll('.sortb').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.nextElementSibling,open=m.hidden;closeMenus();m.hidden=!open;b.setAttribute('aria-expanded',open)});
  el.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{st.sort[sk]=b.dataset.hs;renderBand()});
- {const go=b=>{if(HL){openJobPost({side:b.dataset.hpost==='a'?'seek':'hire',role:b.dataset.h.replace(/^#job-/,'').replace(/-(market|reviews)$/,'')});return}st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go(b)}}})}
+ {const go=b=>{if(HL){openJobPost({side:b.dataset.hpost==='a'?'seek':'hire',role:b.dataset.h.replace(/^#job-/,'').replace(/-(market|reviews)$/,'')});return}mpPostHere(b.dataset.h,b.dataset.hpost,()=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h})};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go(b)}}})}
  const mo=el.querySelector('[data-hmore]');if(mo)mo.onclick=()=>{st.hotShown=(st.hotShown||25)+25;renderBand()};
 }
 
@@ -10268,6 +10268,20 @@ function openContact(x,who,mode,fromChat){
 }
 
 // ---------- find an item to post or rate ----------
+/* an item's post-ticket context straight from its address (JD, Dec 11): "Be first to sell" / "Post a want" on a market
+   page or board opens the ticket right there instead of going through the item's market page first */
+async function mpCtx(h){h=String(h||'').replace(/^#/,'').replace(/-(market|ratings|reviews)$/,'');let m;
+ if((m=h.match(/^pm-(\d+)$/)))return itemCtx('pinball',+m[1]);
+ if((m=h.match(/^g-([a-z0-9_]+)-(\d+)$/)))return itemCtx('games',[m[1],+m[2]]);
+ if((m=h.match(/^arc-(.+)$/))){const D=await arcData(),x=D.byK.get(m[1]);return x?arcCtx(x):null}
+ if((m=h.match(/^phone-(.+)$/))){const D=await pnData(),x=D.byId.get(m[1]);return x?pnCtx(x):null}
+ if((m=h.match(/^pkmn-(.+)$/))){const D=await pkmnData(),x=D.byId.get(m[1]);return x?pkmnCtx(x):null}
+ if((m=h.match(/^mtgc-([^-]+)-(.+)$/))){const c=await mtgCard(m[1],m[2]);return c?mtgCtx(c):null}
+ if((m=h.match(/^fk-(\d+)$/))){const F=await load('data/funko.json'),x=F.find(y=>y.i===+m[1]);return x?fkCtx(x):null}
+ if((m=h.match(/^fxi-(\d+)$/))){const F=await fxData(),x=F.find(y=>y.i===+m[1]);return x?fxCtx(x):null}
+ if((m=h.match(/^car-(.+)$/))){const CA=await load('data/cars.json'),x=CA.find(y=>y.s===m[1]);return x?carCtx(x):null}
+ return null}
+async function mpPostHere(h,side,fallback){let c=null;try{c=await mpCtx(h)}catch(e){}if(!c){fallback();return}openPost({...c,side:side==='a'?'bid':'sell'})}
 async function itemCtx(kind,ref){
  if(kind==='games'){
   const [key,i]=ref;const p=PK[key];const d=await load('data/p/'+key+'.json');const g=d.games[i];
@@ -12945,7 +12959,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  el.querySelectorAll('[data-mpgo]').forEach(x=>x.onclick=()=>{const k=x.dataset.mpgo,side=k==='rate'?'like':k;openFinder(C.finder,side,c=>{if(k==='rate')openRate({...c,side:'like'});else openPost({...c,side:k==='want'?'bid':'sell'})})});
  /* item links open the item page at the top, in the right mode (no jump down to the board) */
  if(!el._mpck){el._mpck=1;el.addEventListener('click',e=>{const a=e.target.closest('[data-mpmode]');if(a&&!e.target.closest('[data-hpost]'))st.mode=a.dataset.mpmode})}
- {const go2=b=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};st.mode='market';if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h};el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go2(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go2(b)}}})}
+ {const go2=b=>mpPostHere(b.dataset.h,b.dataset.hpost,()=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};st.mode='market';if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h});el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go2(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go2(b)}}})}
  /* reviews open whole, in the review sheet */
  const rvOpen=(x,e,like,key2)=>openReview({like,text:revText(e,like),avh:av(e),who:e.n,prof:'',meta:esc(e.w||''),item:x.t,neg:negWord(C.mk),p:e.p||0,self:false,agKey:'mprv'+key2,agSel:'[data-mpnone]'});
  el.querySelectorAll('[data-mprv]').forEach(c=>{const s=c.dataset.mprv[0],j=+c.dataset.mprv.slice(1),r=(s==='l'?D.F.g:D.F.u)[j];if(!r)return;const f=()=>rvOpen(r.x,r.e,s==='l',r.x.k+s+j);c.onclick=f;c.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});

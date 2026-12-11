@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797012008-c56c
+  - Latest version: 1797012385-6d31
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1715,3 +1715,7 @@ Built on top of 1796922100-de63.
 - Chat deal proposal: only the newest open proposal (`lastDp`) shows actions; earlier ones are plain messages. Actions are a 28px green-tinted "✓ Confirm $X" pill (--upc) and a text "Not yet" (`.dok` / `.dno`).
 - Red bell (`.abell`): glyph is a centred block and no longer swings (bellRing off); the soft pulse ring stays.
 - Test seed for a chat with two proposals: tools/check/l2sheet/seed_deal_chat.js (pass as the harness init script).
+
+## Dec 11 — first-post buttons open the ticket in place (1797012385-6d31)
+- `mpCtx(h)` builds an item's post context from its address (pm, g, arc, phone, pkmn, mtgc, fk, fxi, car) with the existing itemCtx / arcCtx / pnCtx / pkmnCtx / mtgCtx / fkCtx / fxCtx / carCtx. `mpPostHere(h,side,fallback)` opens `openPost` right there; if no context, falls back to the old route + autoPost.
+- Used by `[data-hpost]` ("Be first to sell" / "Post a want") on the market page Trends lists and on the old market component (aggregator).
