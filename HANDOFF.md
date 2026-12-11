@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796996480-7ec7
+  - Latest version: 1796996985-ca62
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1632,3 +1632,8 @@ Built on top of 1796922100-de63.
   - It shows on phones only (≤760px, where the board slides): 14px strip, 34×4 pill. The board's top padding grows to 20px, and the header (`.bkh`) and drag layer (`.lvgrab`) move down 12px.
   - Dragging the strip moves the page like any drag outside the lists (so the sheet effect runs). A tap slides the board up to dock (`LF.S`), or back to the top if it's already docked (smooth scroll; the sheet's settle leaves end positions alone).
 - JD: Funko pictures were off-centre (clipped on the right) in the market component's listing cards. The scaled frame `.rthi` was 200px wide (68px after zoom) in a 50px slot. For Funko boxes it's now 150px wide (= the box), so the box fills the slot, centred.
+- Follow-up (live 1796996985-ca62), JD on the Explore list pages (for example All machines): smaller drop-downs and filter chips, and less space between the intro line and the fields.
+  - Drop-down labels (`.ssv`) are 12.5px. The real select stays 16px underneath, so iPhones don't zoom on tap.
+  - `.agbar.nos select` is 13px, and 36px tall on phones.
+  - Filter chips (`.pchips.agdec .pill`) are 12px, 30px tall.
+  - On phones: the intro line no longer reserves a second line (`.bhd .lede{min-height:0}`), `.bhd` padding-bottom is 4px, and the search field has a 4px top margin.
