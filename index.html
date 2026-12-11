@@ -12525,8 +12525,8 @@ addEventListener('resize',()=>{if(l2Open&&innerWidth>760)l2Close();clearTimeout(
    stays nearly in place behind it (it drifts up at 40% of the scroll), shrinks a touch around its top centre and dims,
    so it reads as a page receding behind a card. The board carries a soft shadow on its top edge while it rises.
    - Scroll-linked: f = scrollY / distance to dock, so it moves exactly with your finger. Transforms and opacity only.
-   - Dragging up on a board column while the board is not docked moves the page first; once docked, the rest of the same
-     drag and its fling scroll the column. Pulling a column at its top back down moves the page (pull-to-page, Dec 9).
+   - Dock click (Dec 11): while not docked, a drag anywhere on the page moves it up to the dock and stops there; release
+     clicks the rest of the way at the finger's speed. Once docked, the next swipe scrolls the columns (pull-to-page, Dec 9).
    - When scrolling stops part-way, it settles the way you were going (up: docks past 20%; down: opens below 80%).
    - Performance (Dec 10 review): the browser runs it as a scroll-driven CSS animation where it can (no script per frame);
      otherwise it's applied inside the scroll event itself. The board's shadow is a fixed shadow that only fades (opacity), not a
@@ -12592,32 +12592,32 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
   const P=LF.bk.parentElement;if(M.some(m=>m.target===P||(m.target.classList&&m.target.classList.contains('ghead'))))lfRe()}).observe(app,{childList:true,subtree:true});
  /* settle open or docked once scrolling stops part-way, the way you were going: up docks past 20%, down opens past 20% */
  const ease=t=>1-Math.pow(1-t,3);
- function settle(){if(!LF.on||LF.touch||LF.mom||LF.anim)return;const y=scrollY;if(y<=0||y>=LF.S)return;const f=y/LF.S,to=(LF.dir>=0?f>.2:f>.8)?LF.S:0,t0=performance.now(),dur=Math.round(180+200*Math.abs(to-y)/LF.S);
+ function settle(){if(!LF.on||LF.touch||LF.mom||LF.anim)return;const y=scrollY;if(y<=0||y>=LF.S)return;const f=y/LF.S,to=(LF.dir>=0?f>.06:f>.8)?LF.S:0,t0=performance.now(),dur=Math.round(180+200*Math.abs(to-y)/LF.S);
   const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,Math.round(y+(to-y)*ease(k)));lfApply();if(k<1&&LF.anim)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)}
- /* a drag up on a board column while the board is below the header moves the page first, then the column */
+ /* Dock click (Dec 11, JD: "no matter how hard or soft the user scrolls up, the panel clicks to the top, never over-scrolls
+    or keeps going unless they scroll again"). While the board is below the header, a drag anywhere on the page (header or
+    board) is run here, not by the browser: the page follows the finger up to the dock and stops there. Nothing carries on
+    into the columns or the page below in the same gesture; the next swipe scrolls them (natively, as before). On release it
+    clicks the rest of the way at the finger's speed: up docks, down opens, a slow stop settles the way you were going. */
  let T=null,pr=0;
- const flush=()=>{pr=0;const o=T||LF.mom;if(!o)return;try{window.scrollTo(0,o.py);o.l.scrollTop=o.ly;lfApply()}catch(e){T=null;LF.mom=0}};
- const move=(o,a)=>{const lmax=Math.max(0,o.l.scrollHeight-o.l.clientHeight);
-  if(a>0){const p=Math.min(a,Math.max(0,LF.S-o.py));o.py+=p;o.ly=Math.min(lmax,o.ly+a-p)}
-  else{const b=-a,lr=Math.min(b,o.ly);o.ly-=lr;o.py=Math.max(0,o.py-(b-lr))}
-  if(!pr)pr=requestAnimationFrame(flush)};
+ const flush=()=>{pr=0;if(!T)return;try{window.scrollTo(0,T.py);lfApply()}catch(e){T=null}};
+ const move=(o,a)=>{o.py=Math.max(0,Math.min(LF.S,o.py+a));if(!pr)pr=requestAnimationFrame(flush)};
  function stopMom(){if(LF.mom){cancelAnimationFrame(LF.mom.raf);LF.mom=0}}
+ const glide=(to,v)=>{const y=scrollY,d=Math.abs(to-y);if(d<1){if(to!==y)window.scrollTo(0,to);lfApply();return}
+  /* ease-out cubic starts at 3·d/dur px per ms, so this duration matches the finger's speed */
+  const dur=Math.round(Math.max(140,Math.min(420,3*d/Math.max(.5,Math.abs(v))))),t0=performance.now();cancelAnimationFrame(LF.anim);
+  const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,Math.round(y+(to-y)*ease(k)));lfApply();if(k<1&&LF.anim)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)};
  document.addEventListener('touchstart',e=>{LF.touch=e.touches.length;if(LF.anim){cancelAnimationFrame(LF.anim);LF.anim=0}stopMom();T=null;
-  if(!LF.on||e.touches.length!==1)return;const l=e.target.closest&&e.target.closest('.lvcol');if(!l||!LF.bk.contains(l)||scrollY>=LF.S-1)return;
-  const t=e.touches[0];T={l,x0:t.clientX,y0:t.clientY,fy:t.clientY,mode:0,V:[],py:scrollY,ly:l.scrollTop}},{passive:true});
+  if(!LF.on||e.touches.length!==1||scrollY>=LF.S-1)return;const g=e.target;
+  if(!g||!g.closest||!app.contains(g)||g.closest('input,textarea,select,[contenteditable],#l2m'))return;
+  const t=e.touches[0];T={x0:t.clientX,y0:t.clientY,fy:t.clientY,mode:0,V:[],py:scrollY}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!T)return;const t=e.touches[0];
-  if(!T.mode){const dx=t.clientX-T.x0,dy=t.clientY-T.y0;if(!dx&&!dy)return;if(dy<0&&-dy>=Math.abs(dx)){T.mode=1;T.py=scrollY;T.ly=T.l.scrollTop}else{T=null;return}}
+  if(!T.mode){const dx=t.clientX-T.x0,dy=t.clientY-T.y0;if(!dx&&!dy)return;if(dy<0&&-dy>=Math.abs(dx)){T.mode=1;T.py=scrollY}else{T=null;return}}
   if(e.cancelable)e.preventDefault();const a=T.fy-t.clientY;T.fy=t.clientY;if(a){LF.dir=a>0?1:-1;move(T,a)}T.V.push([e.timeStamp||performance.now(),a]);if(T.V.length>8)T.V.shift()},{passive:false});
  const end=e=>{LF.touch=e.touches?e.touches.length:0;const o=T;T=null;if(!o||!o.mode)return;if(pr){cancelAnimationFrame(pr);pr=0}
-  try{window.scrollTo(0,o.py);o.l.scrollTop=o.ly;lfApply()}catch(x){return}
-  const now=o.V.length?o.V[o.V.length-1][0]:0,R=o.V.filter(v=>now-v[0]<100);let v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
-  if(Math.abs(v)<.05){clearTimeout(end.t);end.t=setTimeout(settle,60);return}
-  let last=performance.now();LF.mom={l:o.l,py:o.py,ly:o.ly,raf:0};
-  /* the fling: native-like slow-down (0.998 per ms), page first up to the dock, then the column */
-  const step=t=>{const m=LF.mom;if(!m)return;const dt=Math.min(32,Math.max(1,t-last));last=t;move(m,v*dt);v*=Math.pow(.998,dt);
-   const lmax=Math.max(0,m.l.scrollHeight-m.l.clientHeight),stuck=!m.l.isConnected||(v>0&&m.py>=LF.S&&m.ly>=lmax)||(v<0&&m.py<=0&&m.ly<=0);
-   if(Math.abs(v)>.03&&!stuck)m.raf=requestAnimationFrame(step);else{LF.mom=0;clearTimeout(end.t);end.t=setTimeout(settle,60)}};
-  LF.mom.raf=requestAnimationFrame(step)};
+  try{window.scrollTo(0,o.py);lfApply()}catch(x){return}
+  const now=o.V.length?o.V[o.V.length-1][0]:0,R=o.V.filter(v=>now-v[0]<100),v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
+  if(v>.05)glide(LF.S,v);else if(v<-.05)glide(0,v);else{clearTimeout(end.t);end.t=setTimeout(settle,60)}};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
 })();
 

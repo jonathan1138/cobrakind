@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796997647-adc4
+  - Latest version: 1796998385-5815
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1641,3 +1641,9 @@ Built on top of 1796922100-de63.
 ## Dec 11 — Explore lists decluttered (1796997647-adc4)
 - `exTidy()` (MutationObserver on #app) runs on every page with `.agbar.nos` (pinball/arcade/phones/cars/funko -all). It MOVES the existing controls (ids and handlers unchanged): a `.extool` row (Filters button with count + the aria-label "Sort" select), a `.expanel` holding the other selects + `.pchips.agdec` (hidden by default; open state in `st.exOpen[hash]`), and `.exact` removable chips for set filters + "Clear all" (when 2+).
 - Column headings `.aghc` are now plain uppercase text headings; tapping still sorts. The last sort touched wins: `bindCols` stamps `f.cks=f.sort`, `colSort` drops the heading sort if the Sort box changed after. While a heading sort is on, the Sort box label reads e.g. "Year ↑" (`exSortLabel`).
+
+## Dec 11 — L2 board clicks to the dock (1796998385-5815)
+- JD: "no matter how hard or soft the user scrolls up, the panel clicks to the top, never over-scrolls or keeps going unless they scroll again".
+- While not docked (scrollY < LF.S-1), any vertical-up drag starting inside #app (header or board; not inputs) is run by script: the page follows the finger and is capped at LF.S; nothing carries into the columns or the page below in that gesture (the old page-then-column carry and its physics fling are gone). Release: up velocity > .05 px/ms glides to LF.S, down glides to 0, both ease-out cubic timed to the finger's speed (140–420 ms); slower releases settle (up now docks past 6%, was 20%).
+- Once docked, swipes are native as before (columns scroll, pull-to-page).
+- Test: tools/check/l2sheet/dock_test.py (hard/soft/long swipes on header and column must end at the dock with peak = dock and column 0; the next swipe scrolls the column). Run with `js` for the script path.
