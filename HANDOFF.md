@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797012385-6d31
+  - Latest version: 1797013112-54c1
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1719,3 +1719,9 @@ Built on top of 1796922100-de63.
 ## Dec 11 — first-post buttons open the ticket in place (1797012385-6d31)
 - `mpCtx(h)` builds an item's post context from its address (pm, g, arc, phone, pkmn, mtgc, fk, fxi, car) with the existing itemCtx / arcCtx / pnCtx / pkmnCtx / mtgCtx / fkCtx / fxCtx / carCtx. `mpPostHere(h,side,fallback)` opens `openPost` right there; if no context, falls back to the old route + autoPost.
 - Used by `[data-hpost]` ("Be first to sell" / "Post a want") on the market page Trends lists and on the old market component (aggregator).
+
+## Dec 11 — logo heroes on phones, market pictures, grey underbar (1797013112-54c1)
+- Profile tabs (`.pnav a.on`): grey underbar (`--smoke`), icon in bone.
+- Phones: Home (`.hmtop`, new `.hmmark` = a copy of the header's ckmark) and Markets hub (`.hubhd.hasmark`, hubmark now shown on phones) put the title (34–42px) beside the cobra mark (104–128px); ledes 15px. Desktop unchanged (`.hmmark` hidden there).
+- Market main pages on phones: the market picture (`.heroart`, was hidden) sits beside the title, 112×96, text size unchanged (the hero's first div is display:contents, grid of title | picture, Explore row and lede full width).
+- Screens: tools/check/l2sheet/hero_shots.py welcome,m-items,pinball…

@@ -6428,6 +6428,36 @@ html body .msg .dprop .pbtn.dno,html[data-theme=light] body .msg .dprop .pbtn.dn
 /* red bell: glyph dead centre, no swinging (it read as off-centre and jumped on tap); the soft pulse stays */
 html body .abell svg{display:block;animation:none!important;transform:none!important}
 html body .abell{line-height:0}
+
+/* Dec 11 (JD): profile tabs' chosen underbar is grey, not the brand colour */
+html body .pnav a.on{box-shadow:inset 0 -2px 0 var(--smoke)!important}
+html body .pnav a.on svg{color:var(--bone)!important}
+/* Home and Markets heroes on phones (JD, Dec 11): smaller title with the cobra mark beside it, the pair centred */
+.hmmark{display:none}
+@media(max-width:760px){
+ html body #app .hmtop{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 4px}
+ html body #app .hmtop>h1{font-size:clamp(34px,10.4vw,42px)!important;line-height:1.02!important;margin:0!important;flex:0 1 auto}
+ html body #app .hmmark{display:block;flex:none;width:clamp(104px,30vw,128px)}
+ html body #app .hmmark .ckbig{width:100%;height:auto;display:block}
+ html body #app .hmlede{font-size:15px!important;line-height:1.5!important;margin-top:12px!important}
+ html body #app .w.hero.hubhd.hasmark{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;column-gap:16px!important;row-gap:0!important}
+ html body #app .w.hero.hubhd.hasmark>div:first-child{display:contents}
+ html body #app .w.hero.hubhd.hasmark h1{flex:0 1 auto;max-width:calc(100% - clamp(104px,30vw,128px) - 16px);order:1;font-size:clamp(34px,10.4vw,42px)!important;line-height:1.02!important;margin:0!important}
+ html body #app .w.hero.hubhd.hasmark .hubmark{display:block!important;order:2;flex:none;width:clamp(104px,30vw,128px);transform:none!important}
+ html body #app .w.hero.hubhd.hasmark .hubmark .ckbig{width:100%!important}
+ html body #app .w.hero.hubhd.hasmark>div>.lede{order:3;flex:1 0 100%;font-size:15px;margin-top:12px}
+}
+/* market main pages on phones: the market's picture beside its title (same text size) */
+@media(max-width:760px){
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>div>h1):has(>.heroart){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child{display:contents}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child>.brbar{grid-column:1/-1}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child>h1{grid-column:1;margin-bottom:0}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>.heroart)>div:first-child>.lede{grid-column:1/-1}
+ html body #app .w.hero:not(.hubhd):not(.solo):has(>div>h1)>.heroart{display:flex!important;grid-column:2;grid-row:2;width:112px;height:96px;min-height:0!important;padding:0!important;margin:0!important;align-items:center;justify-content:center;border-radius:12px;overflow:hidden}
+ html body #app .w.hero:not(.hubhd):not(.solo)>.heroart>*{max-width:100%;max-height:100%}
+ html body #app .w.hero:not(.hubhd):not(.solo)>.heroart svg{width:100%;height:100%}
+}
 </style>
 </head>
 <body>
@@ -11461,7 +11491,7 @@ async function viewWelcome(){
  const stats=[[fmt(nMk),'markets'],[fmt(nG),`games on ${nSys} systems`],[nPin?fmt(nPin):'','pinball machines'],['1,557','car models'],['23,186','Funko items']].filter(x=>x[0]);
  app.innerHTML=`<div class="w hm">
  <section class="hmhero">
-  <div class="hmht"><h1>Every market,<br><span>both sides.</span></h1>
+  <div class="hmht"><div class="hmtop"><h1>Every market,<br><span>both sides.</span></h1>${(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hmmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckw$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})()}</div>
    <p class="hmlede">See what people want and what people have, side by side. Collectibles like games, pinball, cars and Funko, and your community too: jobs, local services, leagues, swap meets, rides and free stuff. Post a want or place a sell, watch the spread close, and make the deal when you both agree.</p>
    <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn cy" href="#baskets">Explore Baskets</a></div></div>
   ${book}
