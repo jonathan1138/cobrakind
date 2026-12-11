@@ -6343,6 +6343,8 @@ html body .lvls.two .lvcol:has(.bkfirst):not(:has(.l2p)){display:flex!important;
 html body .lvls.two .lvcol:has(.bkfirst):not(:has(.l2p))>.lvl{flex:none}
 html body .book .bkfirst,html body .book .bkfirst.b{text-align:center!important;align-items:center!important;padding:12px 10px!important}
 .mpex a{color:inherit}
+/* column headings line up with the row text (JD, Dec 11) */
+html body .aghead{padding-left:10px!important;padding-right:10px!important}
 </style>
 </head>
 <body>
@@ -9020,7 +9022,8 @@ function setLists(box,btn,stKey,G,searching){const O=st[stKey]||(st[stKey]=new S
    consoles by maker) folds. All start closed; an Expand all / Collapse all button sits above the grid. What you open is
    kept for the page during the visit (CGO, by hash). While a find field on the page has text, every group is open. */
 const CGO={};
-function cgEnhance(){const S=[...app.querySelectorAll('section.mgrp:not([data-cg]),section.azsec:not([data-cg])')];if(!S.length)return;
+/* A to Z letter sections don't fold (JD, Dec 11: collapsed letters were mostly white space, and the letter bar already jumps) */
+function cgEnhance(){const S=[...app.querySelectorAll('section.mgrp:not([data-cg]):not(.azsec)')];if(!S.length)return;
  const hk=(location.hash||'#home'),O=CGO[hk]||(CGO[hk]=new Set());
  const finding=()=>[...app.querySelectorAll('.bsr input')].some(i=>i.value.trim());
  S.forEach(sec=>{const hd=sec.querySelector(':scope>.mgh')||sec.querySelector(':scope>h3');if(!hd)return;sec.dataset.cg='1';sec.classList.add('cg');
