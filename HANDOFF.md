@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1796941077-a54a
+  - Latest version: 1796952088-9a44
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1547,3 +1547,37 @@ Built on top of 1796922100-de63.
   - `fold_test.py`: settle, drag to dock, fling handoff, pull back.
   - `fold_edge.py`: re-render, desktop and phone widths, height change, frame timing at 4× CPU throttle (median 16.7 ms, p95 16.8 ms on both paths), scroll handler cost.
   - `fold_shots.py`: screenshots at 25/50/75/92%.
+
+## Dec 10 — Market page replaces the market component (pinball first; live 1796952088-9a44)
+- JD: the market component (Markets / Listings / Reviews board on a market's home) competes with the item page board (L2), which is the core of Cobra Kind. A market's home should report on the whole market, like a newspaper, and send people into item markets. Designed in chat through four mockups. Decisions:
+  - tight rows, no podium;
+  - only the app's two accents (gold for wants, blue for offers);
+  - our own structure, not a copy of Pinside;
+  - scores out of 100, whole numbers;
+  - a review of the week;
+  - in Top 100 rows, the score opens the reviews and the price opens the market;
+  - the Markets tab's sorts become a scrolling bar of vitals;
+  - empty states everywhere that ask people to post or review.
+- **Header (every market):** the Browse tile is now **Market** (pulse icon) and the Search label is **Explore** (compass icon). Same links as before.
+- **Pinball home** (`viewPinball`): header, then `<div id="band">` mounted by `mpMount('pinball')`, then the note with the preview switch. The old Eras, Makers and "Browse every machine" sections are gone (Explore has By era, By maker and All machines).
+- **Block "MARKET PAGE (JD, Dec 10)"** (before the watchlist block). `MPCFG[key]` holds:
+  - `mk`, `finder`;
+  - nouns;
+  - `band()`, the market rows, as for the old board;
+  - `items()`, the reviewable items with `r` (ratings), `M()` (market), `f` (filter values) and `th`;
+  - `fil`.
+
+  Tabs (state in `st.mp[key]`):
+  - **This week:** week number and the date of last Sunday, next update; buyers, for sale, deals and new reviews against last week (each opens its tab); review of the week; Top 100 moves (New / ▲ / ▼); market moves (most wanted, best deal, nobody selling).
+  - **Top 100:** score = `mpScore` (Wilson 95% lower bound of % recommend, 0–100). 50 reviews to rank. Versions with the same title are pooled into one entry ("2 versions"). Weekly moves are seeded by the week. Filters: era, decade and maker selects with counts. Each row has a rank, picture, name and sub line with move, a score box (white; opens `-reviews`) and a price box (blue lowest ask / gold top want / dashed "No posts yet"; opens `-market`). 25 rows at a time.
+  - **Market statistics:** scrolling `.mpvt` bar of vitals, `MPVIT`: the old Markets tab sorts plus Best deals, Nobody selling and Nobody buying. Rows are the Markets tab's own `.hrow` markup; empty-side boxes post first via `st.autoPost` as before.
+  - **Reviews:** latest reviews (sample, seeded by the week), with a Write a review button.
+
+  Supporting pieces:
+  - **Empty states:** `st.mpEmpty` is toggled by "See this page as a brand-new market" in the page note. Their buttons run the finder, then the review or post form (`data-mpgo` rate / want / sell).
+  - **Styling:** the section mounts as `#band` with `BAND=null`, so the board's row styles, card colours and light mode apply while the old board code leaves it alone. `--mka` / `--mkb` come from `mkColors`. Score colour uses the `:is(...,#zzmp#zzmp#zzmp)` specificity trick, like the brand-price rule.
+- **Empty item pages:** `emptySide` now also returns `'ab'` (about 4% of sample markets have nothing posted). Every band filter uses `.includes('a'|'b')`, and so do `emptyM` and `hotGroups`.
+  - On the item board, the first-post buttons gain a reason ("You set the price. Sellers come to you" / "No competition. You set the price").
+  - A **"Help grow this market"** card (`mpGrowL2`, wrapping `itemPage`) appears under the board when a side is empty, with Write a review and Share (the page's own share sheet).
+- **L2 sheet fix:** the sheet effect turns off when the board is shorter than 90% of the header it would cover (empty markets). Otherwise the receding header showed below the board.
+- **To roll out next:** add an `MPCFG` entry and swap `mountBand` for `mpMount` on arcade, phones, games, Funko, Pokémon, Magic and cars (the old board code can go once every market has moved).
