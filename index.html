@@ -7068,14 +7068,11 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const tk=(x,side)=>{const o=side==='a'?x.m.wants[0]:x.m.offers[0];return `<a class="tick" href="#g-${x.p.key}-${x.i}-market"><b>${esc(x.g.t)}</b><span class="px">${money(o.p)}</span><small>${esc(x.p.short)}, ${o.d} mi away</small></a>`};
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#${X.home}" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick ${gm==='modern'?'b6':'b5'}"><a href="#${X.all}" style="--mc:#9BB4E0"><b>All games</b><small>Search ${fmt(tot)}</small></a><a href="#${X.fr}" style="--mc:#7CC3BE"><b>By series</b><small>${gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more'}</small></a><a href="#${X.con}" style="--mc:#E07F5A"><b>By console</b><small>${PL.length} systems</small></a><a href="#${X.yr}" style="--mc:#8FBF93"><b>By year</b><small>${gm==='modern'?'Consoles since 2011':'Consoles since 1972'}</small></a>${gm==='modern'?`<a href="#mgenres" style="--mc:#8BB0D9"><b>By genre</b><small>Action, RPG, racing</small></a><a href="#mpublishers" style="--mc:#C9A64C"><b>By publisher</b><small>Nintendo, Sony, Capcom</small></a>`:`<a href="#makers" style="--mc:#C9A64C"><b>By maker</b><small>${new Set(PL.map(p=>p.maker)).size} companies</small></a>`}</div></div></div><h1>${gm==='modern'?'Every current game,<br>3DS to Switch 2.':'Every retro game,<br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <p class="note">${gm==='modern'?'Games from the No-Intro lists (3DS, Vita), the Nintendo Revised Switch cart list, the PlayStation and Xbox store catalogs and VGChartz, and Wikipedia for Switch 2. Store titles are limited to established publishers. Covers are stand-ins.':'Games from the No-Intro and Redump lists in the libretro database, GameDB and VGChartz for release years, plus hand-built Magnavox Odyssey and Bally Astrocade lists. Covers are stand-ins.'}</p></div>`;
  st.gscope=st.gscope||{};const sc=()=>st.gscope[gm]||'games';
- mountBand({mk:X.cat,titles:['Wanted near you','For sale near you'],scopes:[['games','Games'],['consoles','Consoles'],['acc','Accessories'],['baskets','Baskets']],scope:sc,setScope:k=>{st.gscope[gm]=k},
-  market:()=>sc()==='games'||sc()==='baskets'?gameBand(gm):hwBand(gm,sc()),rated:()=>sc()==='consoles'||sc()==='acc'?hwRated(gm,sc()):gameRated(gm),
-  baskets:()=>basketBand(r=>{const a=r.split(':');return (a[0]==='g'||a[0]==='hw')&&PK[a[1]]&&gmOf(PK[a[1]])===gm})});bindDeal('games');
- bindBand(()=>viewGames(gm));
+ bindDeal('games');vwMarket(X.cat);await mpMount(gm==='modern'?'modern':'retro');
 }
 
 const BKC=['#E6E0D4','#8F897E','#C4BDB0','#6B665E','#AAA396','#57534C','#D6D0C4','#7D776D','#B7B0A3'];
@@ -8038,13 +8035,13 @@ async function viewFunko(){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Funko Pop</p></div>
  <div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#funko" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick b3"><a href="#funko-all" style="--mc:#7CC3BE"><b>All Pops</b><small>Search ${fmt(F.length)}</small></a><a href="#fseries" style="--mc:#C9A64C"><b>By line</b><small>${fmt(ser.length)} lines</small></a><a href="#funko-ex" style="--mc:#E07F5A"><b>Exclusives</b><small>Cons and stores</small></a></div></div></div><h1>Funko Pop, every line.</h1><p class="lede">${fmt(F.length)} Pops across ${ser.length} lines<span class="ldx">, from Marvel and Disney to Star Wars and the con exclusives. Each Pop has its own market, with box condition as the filter</span>.</p>
  </div><div class="heroart fkhero">${fkObj(grails[0]||F[0],true)}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The ones people hunt for</p></div><div class="fkshelf">${[...new Set(grails.concat(ex))].slice(0,10).map(fkCard).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>More Funko markets</h2><p class="small">Everything Funko makes besides Pop! Vinyl</p></div><div class="fxmore">${FXK.map(k=>`<a href="#fx-${k}">${esc(FXT[k].n)}</a>`).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Lines</h2><p class="small">${fmt(ser.length)} in all</p></div><div class="tiles">${ser.slice(0,12).map(([n,c])=>`<a href="#fs-${slug(n)}" style="box-shadow:inset 2px 0 0 rgba(255,255,255,.22);padding-left:14px"><b>${esc(n)}</b><span>${fmt(c)} Pop${c===1?'':'s'}</span></a>`).join('')}</div><a class="pbtn" href="#fseries" style="margin-top:10px">All ${fmt(ser.length)} lines${CHEV}</a></section>
  <p class="note">Pop names and exclusives come from the open Funko Pop Database (MIT license, last updated January 2021). Star Wars Pops, with box numbers, come from the community Funko wiki (CC BY-SA). Newer Pops are added by members. Artwork is a generic stand-in, not the real box. Prices, people and distances are sample data.</p></div>`;
- mountBand({mk:'funko-pop',titles:['Wanted near you','For sale near you'],market:fkBand,rated:fkRated,deliver:1});bindDeal('funko');bindBand(()=>viewFunko());
+ bindDeal('funko');vwMarket('funko-pop');await mpMount('funko');
 }
 async function viewFunkoAll(preset){
  const F=await load('data/funko.json');const f=st.fa=Object.assign({q:'',l:'all',s:'all',x:'all',v:'all',sort:'az',shown:100},st.fa||{});if(preset){Object.assign(f,{l:'all',s:'all',x:'all',v:'all'},preset,{shown:100})}
@@ -8347,14 +8344,14 @@ async function viewFx(k){
  const others=FXK.filter(x=>x!==k).map(x=>`<a href="#fx-${x}">${esc(FXT[x].n)}</a>`).join('');
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / <a href="#funko">Funko</a> / ${esc(T.n)}</p></div>
  <div class="w hero" style="padding-top:14px"><div><h1>${esc(T.n)}</h1><p class="lede"><span class="ldx">${esc(T.lede)} </span>${fmt(F.length)} in the catalog<span class="ldx">, each with its own market</span>.</p></div><div class="heroart fkhero">${fxObj(hero,true)}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec" id="fxbrowse"><div class="sechd"><h2>Browse all ${fmt(F.length)}</h2></div>${BSRCH('fxq','Search by name, license or exclusive',f.q,'Search '+T.n)}
  <div class="agbar nos">${Ls.length>1?`<select id="fxl" aria-label="License"><option value="all">All licenses</option>${Ls.map(([n,c])=>`<option value="${esc(n)}"${f.l===n?' selected':''}>${esc(n==='Other'?'Other or unknown':n)} (${fmt(c)})</option>`).join('')}</select>`:''}
  <select id="fxs" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option></select></div><div id="fxres"></div></section>
  <section class="sec"><div class="sechd"><h2>More Funko markets</h2></div><div class="fxmore"><a href="#funko">Funko Pop</a>${others}</div></section>
  <p class="note">Names and exclusives come from the open Funko Pop Database (MIT license, last updated January 2021). Artwork is a generic stand-in. Prices, people and distances are sample data.</p></div>`;
- mountBand({mk:T.s,titles:['Wanted near you','For sale near you'],market:()=>fxBand(k),rated:()=>fxRated(k),deliver:1});bindDeal('fx:'+k);bindBand(()=>viewFx(k));
+ bindDeal('fx:'+k);vwMarket(T.s);mpMount('fx-'+k);
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);let L=F.filter(m=>(f.l==='all'||m.l===f.l)&&(!W.length||W.every(w=>DA(m.t+' '+m.l+' '+(m.x||'')+' '+(m.v||'')).includes(w))));
   const by={az:(a,b)=>X0(a.t).localeCompare(X0(b.t)),val:(a,b)=>fxFair(b)-fxFair(a),new:(a,b)=>(b.y||0)-(a.y||0)};L.sort(by[f.sort]);
@@ -8497,11 +8494,11 @@ async function viewArcade(){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Arcade machines</p></div>
  <div class="w hero" style="padding-top:14px"><div>${ARQUICK(D).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Arcade machines, every game.</h1><p class="lede">${fmt(D.R.length)} games from ${fmt(D.makers.length)} makers<span class="ldx">, from Pong to today's dedicated cabinets. Each game has its own market for original cabinets, conversions and boards, with condition as the filter. Big and heavy, so the board shows how far away each one is</span>.</p>
  </div><div class="heroart archero">${arcObj(D.byK.get('pacman')||D.R[0],true)}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The cabinets people hunt for</p></div><div class="fkshelf arshelf">${grails.map(arcCard).join('')}</div></section>
  <p class="note">Game titles, makers, years, screen orientation and players come from MAME's driver list (${esc(D.ver)}) and the progetto-SNAPS support files. Prices, people and distances are sample data.</p></div>`;
- mountBand({mk:'arcade-machines',titles:['Wanted near you','For sale near you'],market:arcBand,rated:arcRated,deliver:1});bindDeal('arcade');bindBand(()=>viewArcade());
+ bindDeal('arcade');vwMarket('arcade-machines');await mpMount('arcade');
 }
 async function viewArcAll(preset){
  const D=await arcData();BRC.arc=D.R.length;BRC.amk=D.makers.length;const f=st.ara=Object.assign({q:'',g:'all',mk:'all',era:'all',scr:'all',pl:'all',brd:'all',sort:'best',shown:100},st.ara||{});if(preset){Object.assign(f,{g:'all',mk:'all',era:'all',scr:'all',pl:'all',brd:'all',sort:'best'},preset,{shown:100})}
@@ -8740,11 +8737,11 @@ async function viewPhones(){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-electronics">Electronics</a> / Phones</p></div>
  <div class="w hero" style="padding-top:14px"><div>${phnLinks('').replace('class="brbar brsub"','class="brbar brtop"').replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Phones, every model.</h1><p class="lede">${fmt(D.R.length)} phones from ${fmt(D.brands.length)} brands<span class="ldx">, from the 1983 DynaTAC to this year's foldables. Each phone has its own market, with storage and condition (sealed to for parts) as the filters</span>.</p>
  </div><div class="heroart pnhero">${phnObj(D.byId.get('apple-iphone')||D.R[0],true)}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Icons</h2><p class="small">The phones people collect</p></div><div class="fkshelf pnshelf">${grails.map(pnCard).join('')}</div></section>
  <p class="note">Phone names, years, sizes, storage and colours come from a public GSMArena listing (to September 2021); later phones and a few early classics were added by Cobra Kind. Prices, people and distances are sample data.</p></div>`;
- mountBand({mk:'cell-phones',titles:['Wanted near you','For sale near you'],market:phnBand,rated:phnRated,deliver:1});bindDeal('phones');bindBand(()=>viewPhones());
+ bindDeal('phones');vwMarket('cell-phones');await mpMount('phones');
 }
 async function viewPhAll(preset){
  const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const f=st.pna=Object.assign({q:'',b:'all',era:'all',form:'all',os:'all',sort:'new',shown:100},st.pna||{});if(preset){Object.assign(f,{b:'all',era:'all',form:'all',os:'all',sort:'new'},preset,{shown:100})}
@@ -8919,13 +8916,13 @@ async function viewPokemon(){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Pokémon cards</p></div>
  <div class="w hero" style="padding-top:14px"><div>${PKQUICK(D).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Pokémon cards, every set.</h1><p class="lede">${fmt(D.C.length)} cards across ${D.S.length} sets<span class="ldx">, from the 1999 Base Set to ${esc(D.S[D.S.length-1].n)}. Every printing has its own market, with variant and condition (raw or graded) as the filters</span>.</p>
  </div><div class="heroart tchero">${tcObj(D.byId.get('base1-4')||D.C[0],true)}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The cards people hunt for</p></div><div class="fkshelf tcshelf">${grails.map(tcCard).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Newest sets</h2><p class="small">${esc(D.S[D.S.length-1].n)} came out ${esc(D.S[D.S.length-1].d)}</p></div><div class="tiles">${newest.map(s=>`<a href="#pkmn-set-${s.id}"><b>${esc(s.n)}</b><span>${fmt(s.cards.length)} cards, ${s.y}</span></a>`).join('')}</div><a class="pbtn" href="#pokemon-sets" style="margin-top:10px">All ${D.S.length} sets${CHEV}</a></section>
  <section class="sec"><div class="sechd"><h2>Eras</h2><p class="small">${D.SER.length} series</p></div><div class="fxmore">${[...D.SER].reverse().map(g=>`<a href="#pokemon-era-${g.sl}">${esc(g.n)}</a>`).join('')}</div></section>
  <p class="note">Card names, numbers, rarities and sets come from the Pokémon TCG Data project (MIT license), English cards through ${esc(D.S[D.S.length-1].n)}. Variants (1st Edition, Shadowless, Reverse Holo) are worked out from the set and rarity. Card pictures are generic stand-ins, not the real cards. Prices, people and distances are sample data.</p></div>`;
- mountBand({mk:'pokemon-tcg',titles:['Wanted near you','For sale near you'],market:pkmnBand,rated:pkmnRated,deliver:1});bindDeal('pokemon');bindBand(()=>viewPokemon());
+ bindDeal('pokemon');vwMarket('pokemon-tcg');await mpMount('pokemon');
 }
 async function viewPkmnSets(era){const D=await pkmnData();const g=era?D.SER.find(x=>x.sl===era):null;if(era&&!g)return notFound();
  const v=st.psQ||'';const title=g?g.n:'Sets';
@@ -9073,13 +9070,13 @@ async function viewMtg(){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Magic: The Gathering</p></div>
  <div class="w hero" style="padding-top:14px"><div>${MTGQUICK(NM).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Magic cards, every printing.</h1><p class="lede">${fmt(tot)} printings of ${fmt(NM.N.length)} cards in ${fmt(SS.S.length)} sets<span class="ldx">, from Alpha in 1993 to ${esc(newest[0]?newest[0].n:'the newest set')}. Every printing has its own market, with finish and condition (raw or graded) as the filters</span>.</p>
  </div><div class="heroart tchero">${mtgObj(grails[0],true)}</div></div>
- ${bandToggle()}<div id="band"></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The most valuable printings</p></div><div class="fkshelf tcshelf">${grails.map(mtgCardL).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Newest sets</h2><p class="small">Expansions, core and draft sets</p></div><div class="tiles">${newest.map(s=>`<a href="#mtg-set-${s.code}"><b>${esc(s.n)}</b><span>${fmt(s.cnt)} cards, ${s.y}</span></a>`).join('')}</div><a class="pbtn" href="#mtg-sets" style="margin-top:10px">All ${fmt(SS.S.length)} sets${CHEV}</a></section>
  <section class="sec"><div class="sechd"><h2>Kinds of set</h2><p class="small">${TY.length} kinds</p></div><div class="fxmore">${TY.map(t=>`<a href="#mtg-type-${t}">${esc(MTGTYN[t]||t)}</a>`).join('')}</div></section>
  <p class="note">Card names, sets, numbers, rarities and finishes come from Scryfall (updated daily), paper printings only. Starting prices follow Scryfall's daily USD prices. Magic: The Gathering is © Wizards of the Coast; Cobra Kind is not affiliated with or endorsed by Wizards or Scryfall. Card pictures are generic stand-ins, not the real cards. People, listings and distances are sample data.</p></div>`;
- mountBand({mk:'magic-the-gathering',titles:['Wanted near you','For sale near you'],market:mtgBand,rated:mtgRated,deliver:1});bindDeal('mtg');bindBand(()=>viewMtg());
+ bindDeal('mtg');vwMarket('magic-the-gathering');await mpMount('mtg');
 }
 /* SET LISTS (Dec 7): the Magic and Pokémon set pages. A centred find field with an Expand / Collapse all button; year or
    era groups that fold open and shut (the newest two start open, choices are kept while you browse, a search opens every
@@ -11006,12 +11003,13 @@ async function viewCars(){
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-vehicles">Vehicles</a> / Cars and trucks</p></div>
  <div class="w hero" style="padding-top:14px"><div><div class="brbar brtop"><a class="brbrowse on" href="#cars" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick b3"><a href="#cars-all" style="--mc:#7CC3BE"><b>All cars</b><small>Search ${fmt(CA.length)}</small></a><a href="#cmakes" style="--mc:#C9A64C"><b>By make</b><small>${fmt(MK.length)} makes</small></a><a href="#cdecades" style="--mc:#E07F5A"><b>By decade</b><small>1900s to today</small></a></div></div></div><h1>Every car and truck, by model.</h1><p class="lede">${fmt(CA.length)} models from ${fmt(MK.length)} makes<span class="ldx">, from the Model T to this year's trucks. Each model has its own market, with mileage and model year as the filters</span>.</p>
  </div><div class="heroart carhero">${carObj(fav[0]||CA[0],true)}</div></div>
+ <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Collector favorites</h2><p class="small">Cars people hunt for</p></div><div class="shelf carshelf">${fav.map(carCard).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Body styles</h2><p class="small">Tap one to browse</p></div><div class="pchips agdec">${BSORD.filter(b=>nb[b]).map(b=>`<button type="button" class="pill" data-gobs="${esc(b)}">${esc(b)} <small>${fmt(nb[b])}</small></button>`).join('')}</div></section>
  <section class="sec"><div class="sechd"><h2>Makes</h2><p class="small">${fmt(MK.length)} in all</p></div><div class="tiles">${MK.slice(0,18).map(x=>`<a href="#cmk-${slug(x.n)}" style="box-shadow:inset 2px 0 0 rgba(255,255,255,.22);padding-left:14px"><b>${esc(x.n)}</b><span>${fmt(x.c)} models, ${x.y0} to ${x.y1}</span></a>`).join('')}</div><a class="pbtn" href="#cmakes" style="margin-top:10px">All ${fmt(MK.length)} makes${CHEV}</a></section>
  <p class="note">Models from 1992 on come from the open US Car Models Data set (CC BY 4.0). Older models are added by hand and are still filling in. Prices, people and distances are sample data.</p></div>`;
- bindDeal('cars');
+ bindDeal('cars');vwMarket('cars-and-trucks');mpMount('cars');
  app.querySelectorAll('[data-gobs]').forEach(b=>b.onclick=()=>{st.ca={...(st.ca||{}),bs:b.dataset.gobs,shown:100};NAV.h='cars-all'});
 }
 async function viewCarsAll(){
@@ -12739,6 +12737,45 @@ const MPCFG={pinball:{mk:'pinball-machines',finder:'pinball',n1:'machine',n2:'ma
  band:()=>pinBand(),
  items:async()=>{const PB=await load('data/pinball.json');return PB.filter(m=>(m.pr||0)>=2000||PFAME[m.t+'|'+m.mf]).map(m=>({k:'pm-'+m.i,t:m.t,sub:`${m.mf}${m.y?' '+m.y:''}`,ex:[m.era,(m.th||'').split(' - ')[0],m.pl?m.pl+' player'+(m.pl>1?'s':''):'',m.d?'by '+m.d:'',m.pr?fmt(m.pr)+' made':''].filter(Boolean),f:{era:m.era||'',dec:m.y?Math.floor(m.y/10)*10+'s':'',mf:m.mf||''},r:pinRatings(m),M:()=>pinMarket(m,2,0),th:()=>pinObj(m)}))},
  fil:[['era','All eras',()=>ERAS.map(e=>e[0])],['dec','All decades',null],['mf','All makers',null]]}};
+/* EVERY MARKET (Dec 11, JD: "move the new market component to all markets"). Each market gives the market page its items
+   (k: item address, t, sub, f: filter values, r: its reviews, M: its market, th: picture, ex: facts for the desktop Top 100
+   line), its board rows (band: the Trends lists) and its Top 100 filters. pool:false keeps same-named items apart (cards,
+   Pops); otherwise versions of one title count as one entry. */
+const mpI=(k,t,sub,f,r,M,th,ex)=>({k,t,sub,f,r,M,th,ex:(ex||[]).filter(Boolean)});
+const mpDec=y=>y?Math.floor(y/10)*10+'s':'';
+/* board rows straight from the items, for markets without their own (cars) */
+function mpBandOf(L){const A=[],B=[];L.forEach(x=>{const m=x.M(),w=m.wants[0],o=m.offers[0];if(!w||!o)return;const R=rng('mpb'+x.k),gapAbs=o.p-w.p,base={t:x.t,plat:x.sub,href:'#'+x.k+'-market',gap:gapAbs/m.fair,gapAbs,tags:[],th:x.th},e=emptySide(x.k);
+ if(!e.includes('a'))A.push({...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:m.wants.length,stars:w.st,vs:0,dl:w.dl?1:0});
+ if(!e.includes('b'))B.push({...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:m.offers.length,stars:o.st,vs:(o.p-m.fair)/m.fair,dl:o.dl?1:0})});return {a:A,b:B}}
+const mpGameItems=async gm=>{const KS=gm==='modern'?GKEYSM:GKEYS,ds=await Promise.all(KS.map(k=>load('data/p/'+k+'.json'))),L=[];
+ ds.forEach((d,j)=>{const p=PK[KS[j]];d.games.forEach((g,i)=>{if(!g.rel.some(r=>r.rc==='NA'&&!r.unl))return;const r=ratings(p,i,g.t);if(r.n<300)return;
+  L.push(mpI(`g-${p.key}-${i}`,g.t,`${p.short}${g.y?' '+g.y:''}`,{pl:p.short,dec:mpDec(g.y),ge:g.g||''},r,()=>market(p,i,g,1),()=>obj(g,p,false,i),[g.g,g.p&&g.p!==g.d?g.p:'',g.d?'by '+g.d:'']))})});return L};
+Object.assign(MPCFG,{
+ retro:{mk:'video-games',finder:'games',n1:'game',n2:'games',band:()=>gameBand('retro'),items:()=>mpGameItems('retro'),fil:[['pl','All consoles',null],['ge','All genres',null],['dec','All decades',null]]},
+ modern:{mk:'modern-video-games',finder:'games',n1:'game',n2:'games',band:()=>gameBand('modern'),items:()=>mpGameItems('modern'),fil:[['pl','All consoles',null],['ge','All genres',null],['dec','All decades',null]]},
+ arcade:{mk:'arcade-machines',finder:'arcade',n1:'game',n2:'games',band:()=>arcBand(),
+  items:async()=>{const D=await arcData();return D.R.filter((m,k)=>AFAME[m.k]||(m.b||0)>=80||k%41===0).map(m=>mpI('arc-'+m.k,m.t,arcSub(m),{g:m.g||'',dec:mpDec(m.y),mf:m.mf||''},arcRatings(m),()=>arcMarket(m,ACW,0),()=>arcObj(m),[m.g,m.sg,m.pl?m.pl+(/^\d+$/.test(String(m.pl))?(+m.pl===1?' player':' players'):''):'',m.se]))},
+  fil:[['g','All genres',null],['dec','All decades',null],['mf','All makers',null]]},
+ phones:{mk:'cell-phones',finder:'phones',n1:'phone',n2:'phones',band:()=>phnBand(),
+  items:async()=>{const D=await pnData();return D.R.filter((m,k)=>PNFAME[m.id]||PNTOP.includes(m.id)||k%9===0).map(m=>mpI('phone-'+m.id,m.n,pnSub(m),{b:m.b,form:PNFORM[m.f]||'',dec:mpDec(m.y)},pnRatings(m),()=>pnMarket(m,PNW,0),()=>phnObj(m),[PNFORM[m.f],m.osn,m.sc?m.sc+'-inch screen':'']))},
+  fil:[['b','All brands',null],['form','All styles',null],['dec','All decades',null]]},
+ funko:{mk:'funko-pop',finder:'funko',n1:'Pop',n2:'Pops',pool:false,band:()=>fkBand(),
+  items:async()=>{const F=await load('data/funko.json');return F.filter((m,k)=>FFAME[m.t]||m.x||k%11===0).map(m=>mpI('fk-'+m.i,m.t,fkSub(m),{l:m.l||'',dec:mpDec(m.y)},fkRatings(m),()=>fkMarket(m,1),()=>fkObj(m),[m.l,m.x?m.x+' exclusive':'',m.v]))},
+  fil:[['l','All series',null],['dec','All decades',null]]},
+ pokemon:{mk:'pokemon-tcg',finder:'pokemon',n1:'card',n2:'cards',pool:false,band:()=>pkmnBand(),
+  items:async()=>{const D=await pkmnData();return D.C.filter((c,k)=>PKCHASE(c.r)||k%37===0).map(c=>mpI('pkmn-'+c.id,c.t,pkmnSub(c),{se:c.s.se||'',r:c.r||'',dec:mpDec(c.s.y)},pkmnRatings(c),()=>pkmnMarket(c,TCNM,0),()=>tcObj(c),[c.s.se,c.r,c.ty]))},
+  fil:[['se','All series',null],['r','All rarities',null],['dec','All decades',null]]},
+ mtg:{mk:'magic-the-gathering',finder:'mtg',n1:'card',n2:'cards',pool:false,band:()=>mtgBand(),
+  items:async()=>{const NM=await mtgNames();const L=[];NM.N.forEach((e,k)=>{if(e.v>=10&&k%2===0||k%97===0){const p=[...e.p].sort((a,b)=>b.u-a.u)[0];if(p)L.push(mtgLight(p))}});
+   return L.map(c=>mpI('mtgc-'+c.s.code+'-'+c.key,c.t,mtgSub(c),{ty:MTGTYN[c.s.ty]||c.s.ty||'',r:c.r||''},mtgRatings(c),()=>mtgMarket(c,TCNM,0),()=>mtgObj(c),[MTGTYN[c.s.ty]||c.s.ty,c.r]))},
+  fil:[['ty','All set types',null],['r','All rarities',null]]},
+ cars:{mk:'cars-and-trucks',finder:'cars',n1:'model',n2:'models',
+  band:async()=>{const L=await MPCFG.cars.items();return mpBandOf(L.filter(x=>x.col).concat(L.filter((x,i)=>!x.col&&i%40===0)).slice(0,90))},
+  items:async()=>{const CA=await load('data/cars.json');return CA.filter((e,k)=>e.col||k%6===0).map(e=>{const d=carDecs(e)[0],x=mpI('car-'+e.s,e.mk+' '+e.md,carYears(e),{mk:e.mk,body:carBody(e),dec:d?d+'s':''},carRatings(e),()=>carMarket(e,d,1),()=>carObj(e),[carBody(e),e.col?'Collector favorite':'']);x.col=!!e.col;return x})},
+  fil:[['mk','All makes',null],['body','All bodies',null],['dec','All decades',null]]}});
+Object.keys(FXT).forEach(k=>{const T=FXT[k];MPCFG['fx-'+k]={mk:T.s,finder:'fx:'+k,n1:T.one,n2:/[!s]$/.test(T.one)?T.one:T.one+'s',pool:false,band:()=>fxBand(k),
+ items:async()=>{const F=(await fxData()).filter(m=>m.k===k);const step=Math.max(1,Math.floor(F.length/800));return F.filter((m,j)=>j%step===0).map(m=>mpI('fxi-'+m.i,m.t,fxSub(m),{l:m.l||'',dec:mpDec(m.y)},fxRatings(m),()=>fxMarket(m,0),()=>fxObj(m),[m.l!=='Other'?m.l:'',m.x?m.x+' exclusive':'']))},
+ fil:[['l','All lines',null],['dec','All decades',null]]}});
 const MPVIT=[['want','Most wanted','Markets with the most buyers'],['hot','Hottest','Most activity this week'],['deal','Best deals','Offers furthest under fair value'],['none','Nobody selling','Wanted, with nothing for sale yet'],['nowant','Nobody buying','For sale, with no buyers yet'],['sale','Most for sale','Markets with the most listings'],['newest','Newest posts','Where people posted most recently'],['tight','Closest to a deal','Buyers and sellers nearly agree'],['far','Furthest from a deal','Widest gap between buyers and sellers'],['rise','Rising this week','Activity up most on last week'],['value','Highest value','The priciest markets'],['low','Lowest value','The most affordable markets']];
 const MPTF=[['24h','24 hours',1,24,'24 hours ago','1D'],['7d','7 days',7,28,'7 days ago','1W'],['30d','30 days',30,30,'30 days ago','1M'],['90d','90 days',90,45,'90 days ago','3M'],['1y','1 year',365,52,'A year ago','1Y']];
 const MPMIN=50;
@@ -12764,7 +12801,7 @@ const MPD={};
 async function mpData(key){if(MPD[key])return MPD[key];const C=MPCFG[key],W=mpWeek();
  const band=await C.band(),G=hotGroups(band),dv={};band.b.forEach(x=>{const k=x.href.replace(/-(market|reviews)$/,'');if(dv[k]==null||x.vs<dv[k])dv[k]=x.vs});G.forEach(g=>{g.vs=dv[g.href]});
  /* versions of one title (a remake, a Pro and a Premium) count as one entry: reviews pooled, the most-reviewed version leads */
- const VG=new Map();(await C.items()).forEach(x=>{if(!x.r)return;const k=x.t.toLowerCase();const g=VG.get(k);g?g.push(x):VG.set(k,[x])});
+ const VG=new Map();(await C.items()).forEach(x=>{if(!x.r)return;const k=C.pool===false?x.k:x.t.toLowerCase();const g=VG.get(k);g?g.push(x):VG.set(k,[x])});
  const I=[...VG.values()].map(L=>{if(L.length===1)return L[0];const n=L.reduce((t,x)=>t+x.r.n,0),like=Math.round(L.reduce((t,x)=>t+x.r.like*x.r.n,0)/n),p=L.reduce((a,b)=>b.r.n>a.r.n?b:a);return {...p,r:{...p.r,like,n},sub:p.sub+` · ${L.length} versions`}}).filter(x=>x.r.n>=MPMIN);
  I.forEach(x=>{x.sc=mpScore(x.r.like,x.r.n);const R=rng('mpmv'+W.key+x.k)(),R2=rng('mpmw'+W.key+x.k)();x.mv=R<.1?1+Math.floor(R2*4):R<.19?-(1+Math.floor(R2*3)):0;x.fv=()=>x._fv!=null?x._fv:(x._fv=x.M().fair)});
  I.sort((a,b)=>b.sc-a.sc||b.r.n-a.r.n);I.forEach((x,i)=>{x.rk=i+1;if(i>=88&&i<100&&rng('mpnew'+W.key+x.k)()<.25){x.mv=0;x.nw=1}});
@@ -12802,10 +12839,10 @@ function mpActData(key,D,tk){const tf=MPTF.find(t=>t[0]===tk)||MPTF[1],[,,days,n
  /* views (Dec 11): sample opens of this market and its machines, own seed so the other numbers don't move */
  const RV=rng('mpview'+key+tk+D.W.key),vTot=Math.round((T.buy+T.sell)*55*Math.pow(days,.85)*(.85+RV()*.3)),sView=mpSeries('vw'+key+tk,n,vTot/n,vol*2.2,(RV()-.4)*Math.min(.5,.06+days/365*.4));
  return {tf,idx,T,dTot,tiles:[
-  {k:'view',l:'Views',v:fmt(vTot),c:pc(sView),a:sView,cls:'',note:'How often this market and its machines were opened in the period, against the start of it.',act:null},
-  {k:'idx',hide:1,l:'Market index',v:money(idx),c:pc(sIdx),a:sIdx,cls:'',money:1,note:'The average fair value of the 50 top-rated machines, like a stock index for this market.',act:['top','See the Top 100']},
+  {k:'view',l:'Views',v:fmt(vTot),c:pc(sView),a:sView,cls:'',note:`How often this market and its ${MPCFG[key].n2} were opened in the period, against the start of it.`,act:null},
+  {k:'idx',hide:1,l:'Market index',v:money(idx),c:pc(sIdx),a:sIdx,cls:'',money:1,note:`The average fair value of the 50 top-rated ${MPCFG[key].n2}, like a stock index for this market.`,act:['top','See the Top 100']},
   {k:'buy',l:'Buyers',v:fmt(T.buy),c:pc(sBuy),a:sBuy,cls:'ka',note:'People with an open want in this market.',act:['st:want','See the most wanted']},
-  {k:'sell',l:'For sale',v:fmt(T.sell),c:pc(sSell),a:sSell,cls:'kb',note:'Machines listed for sale right now.',act:['st:sale','See the most for sale']},
+  {k:'sell',l:'For sale',v:fmt(T.sell),c:pc(sSell),a:sSell,cls:'kb',note:`${MPCFG[key].n2[0].toUpperCase()+MPCFG[key].n2.slice(1)} listed for sale right now.`,act:['st:sale','See the most for sale']},
   {k:'deal',l:'Deals done',v:fmt(dTot),c:(dTot-dPrev)/dPrev*100,a:sDeal,cls:'',bars:1,note:'Completed deals in the period, against the period before.',act:['st:hot','See the hottest markets']},
   {k:'avg',l:'Average deal',v:money(avg),c:pc(sAvg),a:sAvg,cls:'',money:1,note:'The average price of a completed deal.',act:null},
   {k:'dem',l:'Demand',v:(T.buy/Math.max(1,T.sell)).toFixed(2)+'×',c:pc(sDem),a:sDem,cls:'ka',note:'Buyers for every listing. Above 1×, buyers outnumber sellers and prices tend to rise.',act:['st:none','See what nobody is selling']}]}}
@@ -12879,6 +12916,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  const [a,b]=mkColors(C.mk);el.style.setProperty('--mka',a);el.style.setProperty('--mkb',b);el.classList.add('mpband');
  let D;try{D=await mpData(key)}catch(e){el.innerHTML='<p class="empty">This market page could not load. Pull to refresh.</p>';return}
  if(!el.isConnected)return;
+ if(!app.querySelector('[data-mpempty]')){const nt=[...app.querySelectorAll('p.note')].pop();if(nt){nt.insertAdjacentHTML('beforeend',' '+mpNote(key));mpBindNote(key)}}
  try{mpExamples(key,D)}catch(e){}
  const T=[['act','Activity'],['top','Top 100'],['st','Trends'],['rv','Reviews']];
  const body=S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
