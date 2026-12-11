@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797030193-4390
+  - Latest version: 1797030918-4e32
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1824,3 +1824,7 @@ Built on top of 1796922100-de63.
   - JS: 36 declarations nothing used (old band builders, openInterests, pinArt, openTabSettings, glyph tables, MKHUES/hslHex…); unreachable code after returns (old favourites menu in openFav, mkDefault); the two itemPage wrappers merged into one hook.
   - Header: the always-hidden Markets menu (#mk/#mkm), Watchlist star (#fav/#favm, updFav, openFav), header search (#sf/#q) and Messages bubble (#msgb) removed with their handlers, route toggles and CSS.
 - tools/check/housekeeping/: csstool.py (CSS passes: dead, isargs, dupes, over, empty; keeps leaflet-* and runtime-built names), jsdead.js + jsprune.py (unused declarations, repeat until none), jsunreach.js, jsdup.js, shoot.py + cmp.py (visual regression; the pulsing bell is masked). Paths inside point at /home/claude; adjust if moved.
+
+## Market page hero and panel width (1797030918-4e32)
+- Desktop/tablet (min-width 761): `#band.mpband .hotb.mpb` max-width none, no side margins, so the panel spans the page content (menu icon to avatar, 74–1206 at 1280).
+- `.w.hero` with a picture and Join: grid rows auto 1fr auto auto auto 1fr; h1 row 3, `.lede` row 4 (max-width none, so it runs to the picture), `.mjrow` row 5 right-aligned under the text with 14px above; `.heroart` rows 2–7. Title, text and Join stay together, centred beside the picture. Phones unchanged.
