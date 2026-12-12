@@ -11294,10 +11294,21 @@ const isProf=h=>h==='me'||/^me-[a-z]+$/.test(h);
 document.addEventListener('click',e=>{if(TOUCHNAV||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('.pnav a[href^="#me"]');if(!a)return;
  const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);if(!isProf(to)||!isProf(cur)||to===cur)return;e.preventDefault();location.replace('#'+to)},true);
 /* a copy does not keep the sideways scroll of tab rows and lists, so it is noted and put back when shown */
-const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs';
+const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs,#band .mppanel,.book .lvcol';
+/* lists that scroll inside a panel (a market's pinned panel, a board's columns): where you were in them comes back with you on Back */
+const INNER='#band .mppanel,.book .lvcol';
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
- SNAP.delete(h);SNAP.set(h,{n,sc,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+ const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+/* back on a page: once its panels have drawn (data can arrive a moment later), put each inner list where it was */
+/* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
+   held for a short while, and let go the moment you touch or scroll */
+function restoreInner(h){h=String(h).replace(/^#/,'');const sn=SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
+ const quit=()=>{stop=true};['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,quit,{once:true,passive:true,capture:true}));
+ const go=()=>{if(stop||(location.hash||'#home').slice(1)!==h)return;
+  app.querySelectorAll(INNER).forEach((el,i)=>{const y=sn.iv[i]||0;if(y&&Math.abs(el.scrollTop-y)>2&&el.scrollHeight-el.clientHeight>=y-2)el.scrollTop=y});
+  if(Date.now()-t0<1800)setTimeout(go,60)};go()}
 const prevHash=()=>{const cur=(location.hash||'#home').slice(1);return stack.length>1?stack[stack.length-2]:parent(cur)};
 
 /* remember sideways scroll of rows across re-renders so they never jump */
@@ -13035,7 +13046,7 @@ async function route(){try{sweepPosts()}catch(e){}
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
  try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock:not(.jdock)'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
- if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null)scrollTo(0,backY);else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
+ if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null){scrollTo(0,backY);restoreInner(h)}else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
 $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});

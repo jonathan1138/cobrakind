@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797030918-4e32
+  - Latest version: 1797087564-f4e8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1828,3 +1828,9 @@ Built on top of 1796922100-de63.
 ## Market page hero and panel width (1797030918-4e32)
 - Desktop/tablet (min-width 761): `#band.mpband .hotb.mpb` max-width none, no side margins, so the panel spans the page content (menu icon to avatar, 74–1206 at 1280).
 - `.w.hero` with a picture and Join: grid rows auto 1fr auto auto auto 1fr; h1 row 3, `.lede` row 4 (max-width none, so it runs to the picture), `.mjrow` row 5 right-aligned under the text with 14px above; `.heroart` rows 2–7. Title, text and Join stay together, centred beside the picture. Phones unchanged.
+
+## 1797087564-f4e8: Back keeps your place inside market lists
+- `INNER` ('#band .mppanel,.book .lvcol') is the list of panels that scroll on their own. `snapPut` stores their scrollTop as `iv`. Both are also in `SCRL`, so the swipe preview shows the same spot.
+- `restoreInner(h)` runs on back navigation, from route's `backY` branch. It puts each panel back to its saved spot and keeps re-applying it for about 1.8 s while the panels redraw. It stops as soon as you touch, scroll the wheel or press a key. SNAP keys have no '#'.
+- Test: /tmp/bk.py (market → tab → dock → scroll panel → tap a card that is on screen → edge swipe). The inner scroll now matches on funko/st, pinball/act and games/top; before this change it was 0.
+- Test note: tapping a link with Playwright's locator.tap() scrolls it into view first, which resets the panel scroll. Tap screen coordinates instead.
