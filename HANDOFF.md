@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797089111-271d
+  - Latest version: 1797091586-c7e4
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1847,3 +1847,23 @@ Built on top of 1796922100-de63.
   - Used by the Activity chart pop-up buttons ("See the most for sale" and others): `go(t,k)` makes a stop, so Back returns to Activity with that chart pop-up open again.
   - Test: tools/check/l2sheet/back_stop.py.
 - SNAP keeps 8 pages now (was 6).
+
+## 1797091586-c7e4: Trades, one buy button, series console picker, bold system cards
+- **System cards.** On the By maker and By console pages (`.ccard`), the year and system name are now weight 700. They were taken out of the "list items are regular weight" rule.
+- **Series pages.** `viewFranchise` has a `.syspick` row of consoles, in the order the series reached them, each with its count. The choice is held in `st.frSys`, keyed per series.
+- **Listing buttons.**
+  - Message, then Offer a trade (`.pa.tr`, `data-pa=trade`, `TRADE_I` icon), then Request to buy (at $X when priced) or "I have one, offer to sell". Bid for it is gone.
+  - Phone: Message and Offer a trade sit side by side; the dock is one full-width button.
+  - The Request to buy sheet shows the asking price and lets you edit it (open price: empty, placeholder 0). Sending at the asking price is a buy; any other price is sent as an offer.
+  - Green and red buttons have `border-color:transparent`, which fixes the white strip in light mode.
+  - The light-mode dock button had gone page-grey and was invisible; it now keeps its colour.
+- **Renamed.** Open to price / Open to offers is now "Open to price or trade" on both sides (`OPEN_TXT`). Old saved posts are rewritten when loaded.
+- **Trades (the TRADES block, before reqState).**
+  - Storage: `st.trades` via `TRS()`, saved as ck-trades. Each trade is kept from my side: `give`, `get`, and `cash` (above 0 means I add it). Statuses: pending, counter, accepted, deal, declined, withdrawn. `trTurn` says whose move it is.
+  - Builder (`openTrade`/`trBuilder`, draft in `st.trDraft`): You get and You give sides; From your baskets (`trPickBaskets`: single items or whole baskets); Find an item (`trFindItem`, which reuses the basket add flow through a temporary coll with `onAdd`; `openAddStage` calls `coll.onAdd`, and suggestions are off); on a want, Ask for something of theirs (`trTheirs`, picked from COMMC refs); a cash segment with stepper; a give-vs-get meter; an "Even it out" link.
+  - Replies (`trAnswer`): the other side accepts when the gap is within 3%, counters with cash when it is within 30%, and declines otherwise.
+  - Incoming (`trSeed`): one offer per listing of yours for sale, made on ck:routed for me-, messages, trade- and home.
+  - Trade page `#trade-<id>` (`viewTrade`): totals, meter, actions by status and direction (accept, counter via `trCounter`, decline, change, withdraw, confirm, accept the counter), a carousel for each side (scroll-snap, arrows, dots), the note and a history.
+  - Chat: `trBubble` inside messages that have `m.trade`. `needsAction` returns 'trade'.
+  - Deals: a "Trade offers" card (`trRow`) and a "Trades" card for deals with role 'trade'. The deal page has trade copy (Swapped instead of Paid, a Value line, a link to the trade).
+- Tests: tools/check/trade/trade_flow.py [light] [desktop] and trade_more.py (Find an item, withdraw, series picker).

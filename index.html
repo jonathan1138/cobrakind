@@ -4937,6 +4937,9 @@ html[data-theme=light] body :is(.gosheet .goopt:hover,#zz#zz){background:color-m
 @media(max-width:760px){html[data-theme=light] body :is(.sheet,#zz#zz){background:#121316!important}}
 html[data-theme=light] body .tabbar{background:#121316!important}
 html[data-theme=light] body .dock .btn{background:#121316!important}
+/* the listing's own buy / sell button keeps its colour in light mode (it went page-grey with dark text, so it vanished) */
+html[data-theme=light] body .ppdock .btn:is(.a,.b){background:var(--dc,var(--cobra))!important}
+html[data-theme=light] body .ppdock .btn.b{--dc:var(--kind)}
 /* Dec 10 (JD): item board (L2) card prices in the market colours, like the market component: wants marigold, offers cyan */
 html body :is(.w:not(.rt) .book .lvl>div.l.l2p .px,#zzca#zzca#zzca){color:var(--cobra)!important}
 html body :is(.w:not(.rt) .book .lvl>div.r.l2p .px,#zzcb#zzcb#zzcb){color:var(--kind)!important}
@@ -6123,7 +6126,17 @@ html body :is(.pbtn:not(.sm):not(.icob):not(.dok):not(.dno),.pgo,.hmbtn,.btn:not
 html body :is(.btn.ghost.more,#zzstd#zzstd#zzstd){margin-left:auto;margin-right:auto}
 html body .bkgrow .mpacts .pbtn,html body .lvcol>.bkgrow .pbtn{height:auto!important;min-height:38px!important;white-space:normal}
 /* section headers stay bold; what is listed under them is regular weight (search, Explore lists, groups, makers, sets) */
-html body #app :is(.aglist>a>b,.stiles>a.stile>b,section.mgrp a b,section.mgrp p.erad,section.mgrp .ccard b,section.mgrp .ccard .cy,.ccard>b,#zzstd#zzstd){font-weight:400!important}
+html body #app :is(.aglist>a>b,.stiles>a.stile>b,section.mgrp a b:not(.ccard b),section.mgrp p.erad,#zzstd#zzstd){font-weight:400!important}
+/* series page: pick a console */
+.syspick{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 16px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.syspick::-webkit-scrollbar{display:none}
+.syspick button{flex:none;display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;min-height:32px;padding:4px 13px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:transparent;color:var(--mist);font:500 13px Inter,sans-serif;cursor:pointer}
+.syspick button small{font-size:11.5px;color:var(--smoke)}
+.syspick button.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);color:var(--bone);font-weight:600}
+html[data-theme=light] .syspick button:not(.on){background-color:#000}
+@media(hover:hover){.syspick button:not(.on):hover{border-color:rgba(255,255,255,.3);color:var(--bone)}}
+/* system cards (By maker, By console): the year and the system name are bold, the price line under them regular (JD, Dec 12) */
+html body #app :is(.ccard>b,.ccard>.cy,#zzstd#zzstd){font-weight:700!important}
 /* pop-ups: calmer type and buttons */
 html body :is(#intm .sheet .sheethd h2,.dsheet h2,.celeb h2,#zzstd#zzstd){font-size:18px!important;line-height:1.25!important}
 html body :is(#intm .sheet .golead,#zzstd#zzstd){font-size:14px!important;line-height:1.45!important}
@@ -6136,6 +6149,126 @@ html body :is(#intm .sheet .x,.dsheet .dsx,#zzstd#zzstd){width:32px!important;he
 /* the sheet footer: quiet Cancel and the main button side by side at the standard size */
 html body :is(.sheet .sheetft>.fclear,#zzstd#zzstd#zzstd){border:1px solid rgba(255,255,255,.14)!important;background:transparent!important;color:var(--mist)!important;text-decoration:none!important;flex:0 0 auto!important;min-width:96px}
 html body :is(.sheet .sheetft>.pgo,#zzstd#zzstd#zzstd){flex:1 1 auto!important;max-width:320px}
+/* ===== TRADES (Dec 12) ===== */
+/* Offer a trade: the side's own colour (marigold on a listing for sale, cyan on a want), tinted so it reads apart from Message and
+   from the green / red buy and sell button */
+html body .ppg .ppacts .pa.tr{gap:7px;color:var(--cobra)!important;border:1.5px solid color-mix(in srgb,var(--cobra) 60%,transparent)!important;background:color-mix(in srgb,var(--cobra) 15%,var(--pg))!important}
+html body .ppg.want .ppacts .pa.tr{color:var(--kind)!important;border-color:color-mix(in srgb,var(--kind) 60%,transparent)!important;background:color-mix(in srgb,var(--kind) 15%,var(--pg))!important}
+.pa.tr .tri{flex:none}
+/* the green and red buttons: no edge (a dark 1px border turned into a white strip in light mode) */
+html body .ppg .ppacts .pa:is(.a,.b){border-color:transparent!important}
+@media(max-width:760px){
+ html body .ppg:not(.minep) .ppacts .pa[data-pa="trade"]{display:flex!important;min-height:42px!important;font-size:15.5px!important;border-radius:12px!important;font-weight:700}
+ html body .ppg:not(.minep) .pphead .ppacts:has([data-pa="trade"]){display:grid!important;grid-template-columns:1fr 1fr!important}
+ html body .ppg:not(.minep) .ppacts:has([data-pa="trade"]) .pa:is([data-pa="msg"],[data-pa="trade"]){grid-column:auto!important}
+}
+/* the builder */
+.trsheet .trlead{margin:0 0 12px}
+.trside{border:1px solid var(--gline);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.trside.get{border-color:color-mix(in srgb,var(--sell) 40%,var(--gline))}
+.trside.give{border-color:color-mix(in srgb,var(--buy) 40%,var(--gline))}
+.trsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+.trsh b{font:700 14px Inter,sans-serif}
+.trsh span{font-size:12.5px;color:var(--mist)}
+.trrow,.trpk{display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.trpk{grid-template-columns:18px 44px 1fr auto;width:100%;border:0;border-top:1px solid rgba(255,255,255,.06);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.trsh+.trrow{border-top:0}
+.trth{width:44px;height:52px;border-radius:7px;overflow:hidden;display:grid;place-items:center;background:rgba(0,0,0,.25)}
+.trth>*{zoom:.3;max-width:none!important}
+.trth>img,.trth>.clph{zoom:1;width:100%;height:100%;object-fit:cover}
+.trth .clph img{width:100%;height:100%;object-fit:cover}
+.trnone{display:grid;place-items:center;width:100%;height:100%;padding:6px;font:600 11px Inter,sans-serif;text-align:center;color:var(--mist);zoom:1}
+.trth .trnone{font-size:9px;line-height:1.15;overflow:hidden}
+.trtx{display:flex;flex-direction:column;min-width:0}
+.trtx b{font:500 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trtx small{font-size:12px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trv{font:600 13.5px Inter,sans-serif;white-space:nowrap}
+.trlk{font-size:11px;color:var(--smoke);padding:2px 6px;border:1px solid var(--gline);border-radius:8px}
+.tradd{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.trbtn{flex:1 1 auto;min-height:36px;padding:0 12px;border:1px dashed rgba(255,255,255,.28);border-radius:10px;background:none;color:var(--bone);font:500 13px Inter,sans-serif;cursor:pointer}
+.trbtn:hover{border-color:rgba(255,255,255,.5)}
+.trswap{display:flex;justify-content:center;margin:-4px 0;position:relative;z-index:1}
+.trswap .tri{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--pg);border:1px solid var(--gline);color:var(--mist)}
+.trseg{display:flex;gap:6px;margin:0 0 8px}
+.trseg button{flex:1;min-height:34px;border:1px solid rgba(255,255,255,.14);border-radius:17px;background:transparent;color:var(--mist);font:500 13px Inter,sans-serif;cursor:pointer}
+.trseg button.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);color:var(--bone);font-weight:600}
+html[data-theme=light] .trseg button:not(.on){background-color:#000}
+.trcash{margin-top:14px}
+.trbal{margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+.trtot2,.trtot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.trtot2>span:last-child,.trtot>span:last-child{text-align:right}
+.trtot2 small,.trtot small{display:block;font-size:11.5px;color:var(--mist)}
+.trtot2 b{font:700 17px Inter,sans-serif}
+.trx .tri{width:20px;height:20px;color:var(--smoke)}
+.trbm{height:6px;border-radius:3px;margin:8px 0 6px;background:var(--sell);overflow:hidden}
+.trbm i{display:block;height:100%;background:var(--buy)}
+.trbm.big{height:8px;border-radius:4px}
+.trbt{margin:0}
+.treven{margin-top:6px;font-size:13px;color:var(--bone)}
+html body :is(#intm,#app) .pgo.trgo{background:var(--cobra)!important;background-image:none!important;color:#0B0A08!important;border-color:transparent!important;box-shadow:none!important}
+html body :is(#intm,#app) .pgo.trgo:disabled{opacity:.45}
+.trbk{margin:0 0 12px}
+.trbkh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 8px}
+.trbkh>span{display:flex;flex-direction:column;min-width:0}
+.trbkh b{font:600 14px Inter,sans-serif}
+.trbkh small{font-size:12px;color:var(--mist)}
+.trbkh .pbtn{flex:none}
+.trpk .ck{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.35)}
+.trpk.on .ck{background:var(--cobra);border-color:var(--cobra);box-shadow:inset 0 0 0 3px var(--pg)}
+/* in the chat */
+.trbub{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:9px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--cobra) 45%,transparent);background:color-mix(in srgb,var(--cobra) 9%,transparent);color:var(--bone);text-decoration:none}
+.trbh{display:flex;align-items:center;gap:6px;font:600 12.5px Inter,sans-serif;color:var(--cobra)}
+.trbl{font-size:13px;line-height:1.35}
+.trbl small{display:block;font-size:11px;color:var(--mist)}
+.trbgo{display:flex;align-items:center;gap:4px;margin-top:2px;font:600 12.5px Inter,sans-serif}
+/* the trade page */
+.trhd{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:6px 0 14px}
+.trhd .trst{margin-top:8px}
+.trhd h1{margin:2px 0 4px;font-size:clamp(28px,4.2vw,40px)!important;line-height:1.1}
+.trhd .lede{margin:0}
+.trst{flex:none;padding:5px 11px;border-radius:14px;font:600 12.5px Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--bone);white-space:nowrap}
+.trst.now{background:var(--cobra);color:#0B0A08}
+.trst.done{background:color-mix(in srgb,var(--buy) 25%,transparent);color:var(--bone)}
+.trst.x{color:var(--mist)}
+.trtot{padding:12px 14px;border:1px solid var(--gline);border-radius:14px}
+.trtot b{font:700 22px Inter,sans-serif}
+.trtot em{display:block;font-style:normal;font-size:12px;color:var(--mist)}
+.trpage .trbm{margin:10px 2px 6px}
+.tracts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tracts .pgo,.tracts .pbtn{min-height:38px;white-space:nowrap}
+/* phones: the main answer across the full width, the rest share the row under it */
+@media(max-width:760px){.tracts .pgo{flex:1 1 100%;justify-content:center}.tracts .pbtn{flex:1 1 auto;padding:0 12px;justify-content:center}}
+.trcars{display:grid;gap:14px}
+@media(min-width:761px){.trcars{grid-template-columns:1fr 1fr}.tracts .pgo{min-width:180px}}
+.trcar{border:1px solid var(--gline);border-radius:14px;padding:12px}
+.trcar.get{border-color:color-mix(in srgb,var(--sell) 40%,var(--gline))}
+.trcar.give{border-color:color-mix(in srgb,var(--buy) 40%,var(--gline))}
+.trwin{position:relative}
+.trtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:10px}
+.trtrack::-webkit-scrollbar{display:none}
+.trslide{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.trbig{height:220px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:rgba(0,0,0,.22)}
+.trbig>*{zoom:1.1;max-height:100%}
+.trbig>img,.trbig>.clph{zoom:1;width:100%;height:100%;object-fit:contain}
+.trbig .clph img{width:100%;height:100%;object-fit:contain}
+.trbig .trnone{font-size:15px}
+.trcap{display:flex;flex-direction:column;gap:2px}
+.trcap>b{font:600 16px Inter,sans-serif}
+.trcap>small{font-size:13px;color:var(--mist)}
+.trcap .trnote{font-style:italic}
+.trval{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.trval b{font:700 18px Inter,sans-serif}
+.trval small{font-size:12px;color:var(--mist)}
+.trsee{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:600 13px Inter,sans-serif;color:var(--bone)}
+.trwin .ppnav{position:absolute;top:110px;transform:translateY(-50%);z-index:2}
+.trwin .ppnav.prev{left:6px}.trwin .ppnav.next{right:6px}
+.trdots{position:static;display:flex;justify-content:center;gap:6px;margin-top:10px;transform:none}
+.trmsg,.trhist{margin-top:14px}
+.trmsg p{margin:0}
+.trhist ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trhist li{font-size:13.5px}
+.trhist li small{margin-left:8px;color:var(--smoke);font-size:12px}
+.trrowd .mpk{color:var(--cobra)}
 </style>
 </head>
 <body>
@@ -6603,7 +6736,7 @@ function bandRow(kind,key,x){
  const pk2=rated?'':regPost(kind,x);return `<a class="tick${x.mine?' mine':''}" href="${rated?x.href:'#post-'+pk2}">${rowThumb(x)}${rated?'':rowBy(x,pk2,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b>${rated?`<span class="px rvn"><b>${kind==='best'?x.pos:x.neg}</b><small>${kind==='best'?'positive':'negative'}</small></span>`:`<span class="px${x.open?' open':''}">${esc(val)}</span>`}<small>${esc(x.plat)}, ${sub.includes('<span')?sub:esc(sub)}</small></a>`;
 }
 let BAND=null;
-const OPEN_TXT='Open to price',OPEN_SELL='Open to offers';const OT=sell=>sell?OPEN_SELL:OPEN_TXT;
+const OPEN_TXT='Open to price or trade',OPEN_SELL=OPEN_TXT;const OT=sell=>sell?OPEN_SELL:OPEN_TXT;
 function withOpen(d){if(!d||d.opened)return d;const pick=(L,seed)=>{const R=rng('open'+seed+L.length);const C=L.filter(x=>!x.np&&!x.mine);return C.filter((x,k)=>k%7===3).slice(0,3).map(x=>({...x,np:1,open:1,pt:OT(seed==='b'),gap:9,gapAbs:0,vs:9,d:1+Math.floor(R()*60),age:1+Math.floor(R()*120),n:1}))};
  return {a:[...d.a,...pick(d.a,'a')],b:[...d.b,...pick(d.b,'b')],opened:1}}
 /* each column draws its first 100 rows; "Show more" adds the next 100 in place (Reviews on big markets had 3,000+ rows,
@@ -9461,13 +9594,19 @@ async function viewFranchise(s,gm='retro'){st.gm=gm;const X=GMK[gm];
  const F=await load('data/franchises.json');const e=Object.entries(F).find(([n])=>slug(n)===s);if(!e)return notFound();
  const name=e[0],l0=e[1].filter(x=>PK[x[0]]&&gmOf(PK[x[0]])===gm),list=l0.length?l0:e[1];const keys=[...new Set(list.map(x=>x[0]))];const D=Object.fromEntries(await Promise.all(keys.map(async k=>[k,await load('data/p/'+k+'.json')])));
  const items=list.map(([k,i])=>[D[k].games[i],PK[k],i]).sort((a,b)=>(a[0].y||9999)-(b[0].y||9999));
+ /* pick a console (JD, Dec 12): a row of consoles in the order the series reached them, each with its count */
+ if(st.frFor!==gm+s){st.frFor=gm+s;st.frSys=''}
+ const cnt=new Map();items.forEach(([,p])=>cnt.set(p.short,(cnt.get(p.short)||0)+1));const cur=cnt.has(st.frSys)?st.frSys:'';const shown=cur?items.filter(([,p])=>p.short===cur):items;
+ const pick=cnt.size>1?`<div class="syspick" role="group" aria-label="Console">${[['',items.length,'All consoles'],...[...cnt].map(([k,n])=>[k,n,k])].map(([k,n,l])=>`<button type="button" data-frsys="${esc(k)}" class="${k===cur?'on':''}" aria-pressed="${k===cur}">${esc(l)}<small>${fmt(n)}</small></button>`).join('')}</div>`:'';
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / <a href="#${X.fr}">Series</a></p><div class="phead"><div><h1>${esc(name)}</h1><p class="lede">${items.length} games on ${keys.length} console${keys.length>1?'s':''}, oldest first.${l0.length&&l0.length<e[1].length?` More in <a href="#${GMK[gm==='modern'?'retro':'modern'].frp}${s}">${GMK[gm==='modern'?'retro':'modern'].n.toLowerCase()}</a>.`:''}</p></div></div>
- <div class="shelf">${items.map(([g,p,i])=>item(g,p,i,p.short)).join('')}</div></div>`;
+ ${pick}<div class="shelf">${shown.map(([g,p,i])=>item(g,p,i,p.short)).join('')}</div></div>`;
+ {const o=app.querySelector('.syspick .on');if(o){const r=o.parentElement;r.scrollLeft=Math.max(0,o.offsetLeft-r.clientWidth/2+o.offsetWidth/2)}}
+ app.querySelectorAll('[data-frsys]').forEach(b=>b.onclick=()=>{st.frSys=b.dataset.frsys;const y=scrollY;viewFranchise(s,gm).then(()=>scrollTo(0,y))});
 }
 function notFound(){app.innerHTML='<div class="w" style="padding-top:40px"><h1>That page moved</h1><p class="lede"><a href="#home">See every console</a></p></div>'}
 
 // ---------- posting ----------
-function loadPosts(k){try{const v=JSON.parse((localStorage.getItem(k)||'[]').replace(/"New in box"/g,'"New"'));return Array.isArray(v)?v:[]}catch(e){return []}}
+function loadPosts(k){try{const v=JSON.parse((localStorage.getItem(k)||'[]').replace(/"New in box"/g,'"New"').replace(/"Open to (price|offers)"/g,'"Open to price or trade"'));return Array.isArray(v)?v:[]}catch(e){return []}}
 function savePosts(){try{localStorage.setItem('ck-posts',JSON.stringify(st.posts));localStorage.setItem('ck-postsarc',JSON.stringify(st.postsArc||[]));localStorage.setItem('ck-rates',JSON.stringify(st.rates))}catch(e){}}
 const meRow=()=>({n:'You',ini:(st.prof.name||'JD').slice(0,2).toUpperCase(),ac:'#9C7A2E',st:4,self:1,d:0});
 function openSamples(o){const R=rng('ol'+o.id+'-'+st.cond);const out={w:[],o:[]};const nw=R()<.75?1+Math.floor(R()*2):0,no=R()<.45?1:0;
@@ -9585,8 +9724,8 @@ async function openPost(ctx){
    ${bid&&milesBand?'':`<label class="pblk"><span class="plab">${bid?'Most miles you will accept':'Mileage'}${bid?'':' <i class="req">Required</i>'}</span><div class="pmiles"><input type="text" class="pin" inputmode="numeric" data-f="miles" value="${f.miles?fmt(+f.miles):''}" placeholder="${bid?'Optional, like 80,000':'Like 84,500'}" autocomplete="off"><span>miles</span></div>${!bid&&milesBand&&Number(f.miles)>0?`<small class="small">Shows in the ${esc(CMILES[f.cond])} market.</small>`:''}</label>`}</div>
    ${carMsg?`<p class="carmsg" role="status">${esc(carMsg)}</p>`:''}`:''}
   <label class="pblk"><span class="plab">${bid?'Note to sellers':'Description'}</span><textarea class="pin" data-f="note" rows="3" maxlength="400" placeholder="${bid?'Anything sellers should know, like must work or want the original box':'Anything a buyer should know, like wear, repairs or what is included'}">${esc(f.note)}</textarea></label>
-  <div class="pblk"><p class="plab">Price</p><div class="pmode" role="radiogroup" aria-label="Price"><button type="button" role="radio" data-open="0" aria-checked="${!f.open}" class="${f.open?'':'on'}"><b>${bid?'Name my price':'Set my price'}</b><small>${bid?'Get matched when a seller meets it':'Get matched when a buyer meets it'}</small></button><button type="button" role="radio" data-open="1" aria-checked="${f.open}" class="${f.open?'on':''}"><b>${bid?'Open to price':'Open to offers'}</b><small>${bid?'No price yet. Sellers send me offers':'No set price. Buyers send me offers'}</small></button></div></div>
-  ${f.open?`<div class="pblk"><p class="small popen">${bid?'Your want shows on the board as Open to price, below the priced wants. You are not matched automatically. Sellers who have one can message you with an offer.':'Your listing shows on the board as Open to offers, below the priced listings. Buyers can message you with an offer, and nothing sells until you agree.'}</p>${M?`<div class="pmkt"><span>Top want<b class="ka">${TW!=null?money(TW):'None yet'}</b></span><span>Lowest ask<b class="kb">${LA!=null?money(LA):'None yet'}</b></span><span>Fair value<b>${money(M.fair)}</b></span></div><p class="small">For reference, here is where the market is right now.</p>`:''}</div>`:`<div class="pblk"><label class="plab" for="pprice">${bid?'Your bid':'Your asking price'}</label>
+  <div class="pblk"><p class="plab">Price</p><div class="pmode" role="radiogroup" aria-label="Price"><button type="button" role="radio" data-open="0" aria-checked="${!f.open}" class="${f.open?'':'on'}"><b>${bid?'Name my price':'Set my price'}</b><small>${bid?'Get matched when a seller meets it':'Get matched when a buyer meets it'}</small></button><button type="button" role="radio" data-open="1" aria-checked="${f.open}" class="${f.open?'on':''}"><b>Open to price or trade</b><small>${bid?'No price yet. Sellers send me offers or trades':'No set price. Buyers send me offers or trades'}</small></button></div></div>
+  ${f.open?`<div class="pblk"><p class="small popen">${bid?'Your want shows on the board as Open to price or trade, below the priced wants. You are not matched automatically. Sellers who have one can message you with an offer or a trade.':'Your listing shows on the board as Open to price or trade, below the priced listings. Buyers can message you with an offer or a trade, and nothing sells until you agree.'}</p>${M?`<div class="pmkt"><span>Top want<b class="ka">${TW!=null?money(TW):'None yet'}</b></span><span>Lowest ask<b class="kb">${LA!=null?money(LA):'None yet'}</b></span><span>Fair value<b>${money(M.fair)}</b></span></div><p class="small">For reference, here is where the market is right now.</p>`:''}</div>`:`<div class="pblk"><label class="plab" for="pprice">${bid?'Your bid':'Your asking price'}</label>
    <div class="pprow"><button type="button" class="pstep" data-step="-1" aria-label="Lower price by $${fmt(INCS[f.inc])}"${p>0?'':' disabled'}>−</button><div class="pprice"><span aria-hidden="true">$</span><input id="pprice" type="text" inputmode="numeric" data-f="price" value="${esc(f.price)}" placeholder="0" autocomplete="off" aria-describedby="pstat"></div><button type="button" class="pstep" data-step="1" aria-label="Raise price by $${fmt(INCS[f.inc])}">+</button><button type="button" class="pinc" data-inc="1" aria-label="Increment $${fmt(INCS[f.inc])}. Click for a bigger step"><i class="qf">Increment</i><i class="qk">Step</i><b>$${fmt(INCS[f.inc])}</b></button>${M?`<div class="pmq pmqin">${TW!=null?`<button type="button" data-q="${R0(TW)}" aria-label="Use top want ${money(TW)}"><small>Top want</small><b class="ka"><i class="qf">${money(TW)}</i><i class="qk">${KM(TW)}</i></b></button>`:'<button type="button" disabled aria-label="No wants yet"><small>Top want</small><b class="ka">None</b></button>'}${LA!=null?`<button type="button" data-q="${R0(LA)}" aria-label="Use lowest ask ${money(LA)}"><small><i class="qf">Lowest ask</i><i class="qk">Low ask</i></small><b class="kb"><i class="qf">${money(LA)}</i><i class="qk">${KM(LA)}</i></b></button>`:'<button type="button" disabled aria-label="Nothing for sale yet"><small><i class="qf">Lowest ask</i><i class="qk">Low ask</i></small><b class="kb">None</b></button>'}<button type="button" data-q="${R0(M.fair)}" aria-label="Use fair value ${money(M.fair)}"><small><i class="qf">Fair value</i><i class="qk">Fair</i></small><b><i class="qf">${money(M.fair)}</i><i class="qk">${KM(M.fair)}</i></b></button></div>`:''}</div>${M?`<p class="small pmqh">Tap a market price to use it.</p>`:''}
    <p class="pstat small" id="pstat" aria-live="polite">${status}</p></div>`}
   ${bid?'':PH()}
@@ -9845,8 +9984,7 @@ async function viewPost(key){
  const simRow=([k,r])=>{const kk=regPost(k,r);const p=POSTREG[kk];return `<a class="simr ${p.side==='want'?'a':'b'}" href="#post-${kk}"><span class="mpk">${esc(p.side==='want'?'Want':'Sale')}</span><span><b>${esc(r.t)}</b><small>${esc(r.plat)}, ${r.d} mi</small></span><b class="simp">${esc(r.pt||money(r.price))}</b></a>`};
  const rsP=(()=>{const t=findThread(who,{t:x.t,side:x.side});return t?reqState(t):''})();
  const primary=me?`<button type="button" class="pa ghost" data-pa="edit">Edit this post</button><button type="button" class="pa ghost" data-pa="cancel">Cancel this post</button><a class="pa ghost" href="#me-posts">See all my posts</a>`
-  :want?`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa b" data-pa="sell">I have one, offer to sell to ${esc(who.n.split(' ')[0])}</button>`
-  :x.open?`<button type="button" class="pa a" data-pa="offer">Bid for it</button>`:`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa ghost" data-pa="offer">Bid for it</button><button type="button" class="pa a" data-pa="buy">Request to buy at ${esc(priceTxt)}</button>`;
+  :`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button>${want?`<button type="button" class="pa b" data-pa="sell">I have one, offer to sell to ${esc(who.n.split(' ')[0])}</button>`:`<button type="button" class="pa a" data-pa="buy">${x.open?'Request to buy':'Request to buy at '+esc(priceTxt)}</button>`}`;
  const N_SH=want?1:me?Math.max(1,Math.min(5,(myPost&&myPost.photos)||1)):1+hash(key+'ph')%5;
  const PHX=()=>`<div class="ppph"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${TAB_ICON[tab]}</svg><span>${esc(x.t)}</span></div>`;
  const main=x.photo?`<img class="ppuph" src="${x.photo}" alt="">`:x.art?`<div class="ppart">${x.art}</div>`:'';
@@ -9886,7 +10024,7 @@ async function viewPost(key){
  ${mkt}
  ${sim.length?`<section class="ppsim"><h3>More like this nearby</h3><div class="simgrid">${sim.map(simRow).join('')}</div></section>`:''}
  <p class="small ppsafe">Meet somewhere public, check it before you pay, and never pay by gift card or wire.</p>
- ${me?'':`<div class="dock ppdock">${want?`<button class="btn" data-pa="msg"><b>Message</b><span>Ask a question</span></button><button class="btn b" data-pa="sell"><b>${rsP?'Offer sent':'Offer to sell'}</b><span>${rsP?'See your chat':'To '+esc(who.n.split(' ')[0])+', I have one'}</span></button>`:x.open?`<button class="btn a" data-pa="offer"><b>Bid for it</b><span>${want?'No price yet':'Open to offers'}</span></button>`:`<button class="btn" data-pa="offer"><b>Bid for it</b><span>Name your price</span></button><button class="btn a" data-pa="buy"><b>${rsP?'Request sent':'Request to buy'}</b><span>${rsP?'See your chat':esc(priceTxt)+' asking'}</span></button>`}</div>`}</div>`;
+ ${me?'':`<div class="dock ppdock">${want?`<button class="btn b" data-pa="sell"><b>${rsP?'Offer sent':'Offer to sell'}</b><span>${rsP?'See your chat':'To '+esc(who.n.split(' ')[0])+', I have one'}</span></button>`:`<button class="btn a" data-pa="buy"><b>${rsP?'Request sent':'Request to buy'}</b><span>${rsP?'See your chat':x.open?'Name your price':esc(priceTxt)+' asking'}</span></button>`}</div>`}</div>`;
  const tr=$('#pptrack');const fit=()=>app.querySelectorAll('.cvbox').forEach(bx=>bx.style.setProperty('--k',bx.clientWidth/800));fit();
  if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(tr)}
  const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
@@ -9902,9 +10040,249 @@ async function viewPost(key){
   if(a==='report'){toast('Thanks. Our team will take a look');return}
   if(a==='edit'){if(myPost)editPost(myPost.id);return}
   if(a==='cancel'){if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Archived');NAV.h='me-posts';return}
+  if(a==='trade'){openTrade({post:x,key,who});return}
   openContact(x,who,a);
  });
 }
+/* ===================== TRADES (JD, Dec 12) =====================
+   Any listing can take a trade. The one offering sets what they give (a whole basket, items picked from their baskets, or any item
+   found in the catalogue, each with its condition and photos) against what they get (the listing's item; on a want, things of the
+   other member's), with cash on either side to even it out. A trade lives in st.trades (kept as ck-trades) and in the chat about
+   that listing. Whoever gets it pages through the items, sees both totals side by side, and accepts, counters or declines; whoever
+   sent it can edit or withdraw it until it is agreed. Once agreed and confirmed it becomes a deal like any other, marked a trade.
+   Each trade is kept from my side: give = what I hand over, get = what I receive, cash > 0 I add it, cash < 0 they add it.
+   An item counts at its fair value; the listing's own item at its asking price (a want's at what they will pay). */
+const TRADE_I=`<svg class="tri" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>`;
+const TRS=()=>st.trades||(st.trades=loadJ('ck-trades',[]));
+function saveTrades(){try{localStorage.setItem('ck-trades',JSON.stringify(TRS()))}catch(e){}}
+const trFind=id=>TRS().find(t=>String(t.id)===String(id));
+const trSum=L=>L.reduce((a,x)=>a+(x.v||0),0);
+const trVals=t=>{const g=trSum(t.give)+Math.max(0,t.cash||0),r=trSum(t.get)+Math.max(0,-(t.cash||0));return {give:g,get:r,gap:r-g}};
+const trCashUp=v=>Math.max(5,Math.ceil(v/5)*5);
+const trN=(n,w='item')=>`${n} ${w}${n===1?'':'s'}`;
+const trOpen=t=>!['deal','declined','withdrawn'].includes(t.status);
+/* whose move it is */
+const trTurn=t=>t.status==='pending'?(t.dir==='in'?'me':'them'):t.status==='counter'?(t.dir==='in'?'them':'me'):t.status==='accepted'?'me':'';
+const TRST={pending:'Waiting',counter:'Countered',accepted:'Agreed',deal:'Traded',declined:'Declined',withdrawn:'Withdrawn'};
+function trStatus(t){const f=t.with.n.split(' ')[0];
+ if(t.status==='pending')return t.dir==='in'?['now','Your turn: accept, counter or decline']:['wait',`Waiting on ${f}`];
+ if(t.status==='counter')return t.dir==='in'?['wait',`Waiting on ${f}`]:['now',`${f} countered. Your turn`];
+ if(t.status==='accepted')return ['now',`${f} agreed. Confirm the trade`];
+ if(t.status==='deal')return ['done','Agreed by both of you'];
+ return ['x',t.status==='declined'?(t.dir==='in'?'You declined it':`${f} declined it`):(t.dir==='in'?`${f} withdrew it`:'You withdrew it')]}
+const trCashTxt=(c,f)=>c>0?`you add ${money(c)}`:c<0?`${f} adds ${money(-c)}`:'no cash';
+function trBalTxt(V,f){const tol=Math.max(2,V.get*.02);
+ return Math.abs(V.gap)<=tol?'About even.':V.gap>0?`You get ${money(V.gap)} more than you give. ${f} may ask you to add cash.`:`You give ${money(-V.gap)} more than you get.`}
+/* an item's picture: a member photo first, else its catalogue art */
+const trArt=(x,I)=>{const ph=x.photos&&x.photos[0];if(ph)return `<img src="${ph}" alt="">`;const i=x.ref&&I[x.ref];return i&&i.art?i.art:`<span class="trnone">${esc(x.t)}</span>`};
+const trInfo=async L=>{const refs=[...new Set(L.map(i=>i.ref).filter(Boolean))];try{return refs.length?await collInfo(refs):{}}catch(e){return {}}};
+/* the listing's own item, as a trade item */
+async function trListingItem(x){const ref=hrefRef(x.href||'');let fair=0,sub=x.plat||'';
+ if(ref){const I=await trInfo([{ref}]);if(I[ref]){fair=I[ref].fair||0;sub=I[ref].sub||sub}}
+ return {ref,t:x.t,sub,cond:x.cond||'',v:x.open?roundP(fair||x.price||0):Math.round(x.price||fair||0),href:x.href||'',lock:1}}
+/* what another member has to trade: a few things from the shared baskets, from the same kind of market when there are enough */
+async function trTheirs(who,like,n=8){const pool=[...new Set(COMMC.flatMap(c=>c.refs))],pre=String(like||'').split(':')[0],P=pre?pool.filter(r=>r.startsWith(pre+':')):[];
+ const src=P.length>=n?P:pool,R=rng('theirs'+who.n),out=[],used=new Set();
+ while(out.length<n&&used.size<src.length){const r=src[Math.floor(R()*src.length)];if(used.has(r))continue;used.add(r);out.push(r)}
+ const I=await trInfo(out.map(ref=>({ref})));
+ return out.filter(r=>I[r]&&I[r].fair).map(r=>({ref:r,t:I[r].t,sub:I[r].sub||'',cond:['Good','Excellent','Like new'][hash(r+who.n)%3],v:roundP(I[r].fair),href:I[r].href||''}))}
+const trPost=t=>({t:t.post.t,href:t.post.itemHref,side:t.post.side,label:t.post.label,price:t.post.price,open:t.post.open,cond:t.post.cond||'',key:t.post.key});
+
+/* ---------- build an offer ---------- */
+async function openTrade(o,edit){const x=o.post,who=o.who,want=x.side==='want',first=who.n.split(' ')[0];
+ let D=st.trDraft;
+ if(edit)D={key:o.key,edit:edit.id,give:edit.give.map(i=>({...i})),get:edit.get.map(i=>({...i})),cash:edit.cash||0,msg:edit.msg||''};
+ else if(!D||D.key!==o.key||D.edit){const it=await trListingItem(x);D={key:o.key,give:want?[it]:[],get:want?[]:[it],cash:0,msg:want?`Hi ${first}, I have the one you want. Would you trade for some of yours?`:`Hi ${first}, would you take these in trade?`}}
+ D.o={post:x,key:o.key,who};st.trDraft=D;trBuilder(D)}
+async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side==='want',first=who.n.split(' ')[0];
+ const I=await trInfo([...D.give,...D.get]),V=trVals(D),cs=D.cash>0?'me':D.cash<0?'them':'none',amt=Math.abs(D.cash||0);
+ const row=(i,side,k)=>`<div class="trrow"><span class="trth">${trArt(i,I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.v)}</b>${i.lock?'<span class="trlk" title="The listing">Listing</span>':`<button type="button" class="mpi x" data-trrm="${side}:${k}" aria-label="Remove ${esc(i.t)}">×</button>`}</div>`;
+ const side=(key,title,L,add)=>`<section class="trside ${key}"><div class="trsh"><b>${title}</b><span>${L.length?`${trN(L.length)}, ${money(trSum(L))}`:'Nothing yet'}</span></div>${L.map((i,k)=>row(i,key,k)).join('')}${add}</section>`;
+ const tol=Math.max(2,V.get*.02),nc=(D.cash||0)+(V.gap>0?trCashUp(V.gap):-Math.floor(-V.gap/5)*5);
+ const even=Math.abs(V.gap)>tol&&D.give.length&&D.get.length&&nc!==(D.cash||0)?`<button type="button" class="linkbtn treven" data-treven="${nc}">Even it out: ${nc>0?`you add ${money(nc)}`:nc<0?`${esc(first)} adds ${money(-nc)}`:'no cash'}</button>`:'';
+ const ok=D.give.length&&(D.get.length||D.cash<0);
+ const sh=box.querySelector('.trsheet'),y0=sh&&!sh.dataset.sub?sh.scrollTop:0;
+ box.innerHTML=`<div class="sheet post trsheet" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="sheethd"><h2 id="tr-h">${D.edit?'Change your trade offer':'Offer a trade to '+esc(first)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <p class="small trlead">Put your things up against ${want?'what '+esc(first)+' wants':esc(first)+'’s'}. Add cash on either side to even it out.</p>
+ ${side('get','You get',D.get,want?`<div class="tradd"><button type="button" class="trbtn" data-trtheirs="1">＋ Ask for something of ${esc(first)}’s</button></div>`:'')}
+ <div class="trswap" aria-hidden="true">${TRADE_I}</div>
+ ${side('give','You give',D.give,`<div class="tradd"><button type="button" class="trbtn" data-trbk="1">＋ From your baskets</button><button type="button" class="trbtn" data-trfind="1">＋ Find an item</button></div>`)}
+ <div class="pblk trcash"><p class="plab">Cash to even it out</p><div class="trseg" role="radiogroup" aria-label="Who adds cash">${[['none','No cash'],['me','I add'],['them',esc(first)+' adds']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${cs===k}" class="${cs===k?'on':''}" data-trcs="${k}">${l}</button>`).join('')}</div>
+ ${cs==='none'?'':`<div class="pprow"><button type="button" class="pstep" data-trst="-5" aria-label="Lower by $5">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="trc" type="text" inputmode="numeric" value="${amt||''}" placeholder="0" aria-label="Cash amount"></div><button type="button" class="pstep" data-trst="5" aria-label="Raise by $5">+</button></div>`}</div>
+ <div class="trbal"><div class="trtot2"><span><small>You give</small><b>${money(V.give)}</b></span><span class="trx" aria-hidden="true">${TRADE_I}</span><span><small>You get</small><b>${money(V.get)}</b></span></div><div class="trbm" aria-hidden="true"><i style="width:${(V.give/Math.max(1,V.give+V.get)*100).toFixed(1)}%"></i></div><p class="small trbt">${ok?esc(trBalTxt(V,first)):D.give.length?'Add what you want in return.':'Add what you are offering.'}</p>${even}</div>
+ <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="trm" rows="2" maxlength="400">${esc(D.msg)}</textarea></label>
+ <p class="reqnote">This is an offer, not a swap. Nothing changes hands until you and ${esc(first)} both confirm the trade.</p>
+ <div class="sheetft"><button type="button" class="fclear" data-trcancel="1" style="margin-right:auto">${D.edit?'Cancel':'Discard'}</button><button type="button" class="pgo trgo" data-trsend="1"${ok?'':' disabled'}>${D.edit?'Send changes':'Send trade offer'}</button></div></div>`;
+ box.hidden=false;const S=box.querySelector('.trsheet');S.scrollTop=y0;
+ const re=()=>trBuilder(D);
+ box.onclick=e=>{if(e.target===box)box.hidden=true};
+ box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+ box.querySelector('[data-trcancel]').onclick=async()=>{if(!D.edit&&(D.give.length+D.get.length>1)&&!(await ckAsk({title:'Discard this trade offer?',body:'What you put together is not kept.',ok:'Discard',danger:true})))return;st.trDraft=null;box.hidden=true};
+ box.querySelectorAll('[data-trrm]').forEach(b=>b.onclick=()=>{const [s,k]=b.dataset.trrm.split(':');D[s].splice(+k,1);re()});
+ box.querySelectorAll('[data-trcs]').forEach(b=>b.onclick=()=>{const k=b.dataset.trcs,a=Math.abs(D.cash||0)||(V.gap>0&&k==='me'?trCashUp(V.gap):V.gap<0&&k==='them'?Math.floor(-V.gap/5)*5:0);D.cash=k==='me'?a:k==='them'?-a:0;re()});
+ box.querySelectorAll('[data-trst]').forEach(b=>b.onclick=()=>{const a=Math.max(0,Math.abs(D.cash||0)+(+b.dataset.trst));D.cash=cs==='them'?-a:a;re()});
+ {const c=box.querySelector('#trc');if(c)c.onchange=()=>{const a=Number(c.value.replace(/[^\d]/g,'').slice(0,7))||0;D.cash=cs==='them'?-a:a;re()}}
+ {const e=box.querySelector('[data-treven]');if(e)e.onclick=()=>{D.cash=+e.dataset.treven;re()}}
+ {const m=box.querySelector('#trm');m.oninput=()=>{D.msg=m.value}}
+ box.querySelector('[data-trbk]').onclick=()=>trPickBaskets(D);
+ box.querySelector('[data-trfind]').onclick=()=>trFindItem(D);
+ {const t=box.querySelector('[data-trtheirs]');if(t)t.onclick=()=>trPickTheirs(D)}
+ box.querySelector('[data-trsend]').onclick=e=>{if(e.currentTarget.disabled)return;if(langBlock(box,[['#trm',D.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;sendTrade(D)}}
+/* pick from your baskets: single items, or a whole basket at once */
+async function trPickBaskets(D){const box=$('#intm'),B=myBaskets().filter(c=>!bkWant(c));
+ const I=await trInfo(B.flatMap(c=>c.items.filter(i=>!i.sold)));
+ const sel=new Set(D.give.filter(i=>i.src).map(i=>i.src));
+ const live=c=>c.items.map((it,k)=>({it,k})).filter(({it})=>!it.sold&&I[it.ref]);
+ const draw=()=>{const sc=(box.querySelector('.trsheet')||{}).scrollTop||0;
+  box.innerHTML=`<div class="sheet post trsheet" data-sub="1" role="dialog" aria-modal="true" aria-labelledby="trb-h"><div class="sheethd"><button type="button" class="mkback" data-trback="1" aria-label="Back to the trade">${ICHEV(-1)}</button><h2 id="trb-h">From your baskets</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  ${B.some(c=>live(c).length)?B.map(c=>{const L=live(c);if(!L.length)return '';const all=L.every(({k})=>sel.has(c.id+':'+k));
+   return `<section class="trbk"><div class="trbkh"><span><b>${esc(c.name)}</b><small>${trN(L.length)}, ${money(L.reduce((a,{it})=>a+(I[it.ref].fair||0),0))}</small></span><button type="button" class="pbtn" data-trall="${c.id}">${all?'Take out the basket':'Add the whole basket'}</button></div>
+   ${L.map(({it,k})=>{const i=I[it.ref],on=sel.has(c.id+':'+k);return `<button type="button" class="trpk${on?' on':''}" data-trpk="${c.id}:${k}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt({t:i.t,ref:it.ref,photos:itPhotos(it)},I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,it.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.fair||0)}</b></button>`}).join('')}</section>`}).join('')
+  :`<p class="small trlead">No baskets of things you own yet. Find an item instead, or make a basket in Baskets.</p>`}
+  <div class="sheetft"><button type="button" class="fclear" data-trfind="1" style="margin-right:auto">Find an item instead</button><button type="button" class="pgo a" data-trdone="1">${sel.size?`Use ${trN(sel.size)}`:'Done'}</button></div></div>`;
+  box.querySelector('.trsheet').scrollTop=sc;
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  box.querySelector('[data-trback]').onclick=()=>trBuilder(D);
+  box.querySelector('[data-trfind]').onclick=()=>{apply();trFindItem(D)};
+  box.querySelectorAll('[data-trpk]').forEach(b=>b.onclick=()=>{const k=b.dataset.trpk;sel.has(k)?sel.delete(k):sel.add(k);draw()});
+  box.querySelectorAll('[data-trall]').forEach(b=>b.onclick=()=>{const c=B.find(x=>String(x.id)===b.dataset.trall),L=live(c).map(({k})=>c.id+':'+k),all=L.every(k=>sel.has(k));L.forEach(k=>all?sel.delete(k):sel.add(k));draw()});
+  box.querySelector('[data-trdone]').onclick=()=>{apply();trBuilder(D)}};
+ const apply=()=>{const keep=D.give.filter(i=>!i.src||sel.has(i.src)),have=new Set(keep.map(i=>i.src).filter(Boolean));
+  sel.forEach(s=>{if(have.has(s))return;const [cid,k]=[s.slice(0,s.lastIndexOf(':')),+s.slice(s.lastIndexOf(':')+1)];const c=B.find(x=>String(x.id)===cid),it=c&&c.items[k],i=it&&I[it.ref];if(!i)return;
+   keep.push({ref:it.ref,t:i.t,sub:i.sub||'',cond:it.cond||'',v:roundP(i.fair||0),href:i.href||'',photos:itPhotos(it).slice(0,ITMAXPH),note:it.note||'',src:s})});
+  D.give=keep};
+ draw()}
+/* any item at all, found the way you add one to a basket (market, item, condition, photos), then back to the trade */
+function trFindItem(D){st.bkSess=null;const tmp={id:'trade',name:'your trade',side:'have',items:[],
+ onAdd:async it=>{const I=await trInfo([{ref:it.ref}]),i=I[it.ref]||{};D.give.push({ref:it.ref,t:it.t,sub:it.sub||i.sub||'',cond:it.cond||'',v:roundP(i.fair||0),href:i.href||'',photos:(it.photos||[]).slice(0,ITMAXPH),note:it.note||''});trBuilder(D)}};
+ openCollAddItem(tmp,()=>trBuilder(D))}
+/* on a want: ask for things of theirs */
+async function trPickTheirs(D){const box=$('#intm'),{who}=D.o,first=who.n.split(' ')[0];
+ const L=await trTheirs(who,(D.give[0]||{}).ref),sel=new Set(D.get.map(i=>i.ref)),I=await trInfo(L);
+ const draw=()=>{box.innerHTML=`<div class="sheet post trsheet" data-sub="1" role="dialog" aria-modal="true" aria-labelledby="trt-h"><div class="sheethd"><button type="button" class="mkback" data-trback="1" aria-label="Back to the trade">${ICHEV(-1)}</button><h2 id="trt-h">${esc(first)}’s things to trade</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="small trlead">From ${esc(first)}’s baskets. Pick what you would take for yours.</p>
+  <section class="trbk">${L.map(i=>{const on=sel.has(i.ref);return `<button type="button" class="trpk${on?' on':''}" data-trpk="${esc(i.ref)}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt(i,I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.v)}</b></button>`}).join('')}</section>
+  <div class="sheetft"><button type="button" class="fclear" data-trback="1" style="margin-right:auto">Back</button><button type="button" class="pgo a" data-trdone="1">${sel.size?`Use ${trN(sel.size)}`:'Done'}</button></div></div>`;
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  box.querySelectorAll('[data-trback]').forEach(b=>b.onclick=()=>trBuilder(D));
+  box.querySelectorAll('[data-trpk]').forEach(b=>b.onclick=()=>{const r=b.dataset.trpk;sel.has(r)?sel.delete(r):sel.add(r);draw()});
+  box.querySelector('[data-trdone]').onclick=()=>{D.get=[...D.get.filter(i=>i.lock),...L.filter(i=>sel.has(i.ref))];trBuilder(D)}};
+ draw()}
+
+/* ---------- send, answer, agree ---------- */
+const trClean=L=>L.map(({ref,t,sub,cond,v,href,photos,note,lock})=>({ref,t,sub,cond,v,href,photos:photos&&photos.length?photos:undefined,note:note||undefined,lock}));
+function trThread(who,p){const about={t:p.t,d:p.d||null,href:p.key?'#post-'+p.key:p.href,side:p.side,label:p.label,price:p.open?null:Math.round(p.price||0)||null,open:!!p.open,itemHref:p.href,cond:p.cond||''};
+ let th=findThread(who,about);if(!th){th={id:nowTs(),with:whoMini(who),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}return th}
+function sendTrade(D){const {post:x,key,who}=D.o,first=who.n.split(' ')[0];const th=trThread(who,{...x,key});
+ let t=D.edit&&trFind(D.edit);
+ if(t){Object.assign(t,{give:trClean(D.give),get:trClean(D.get),cash:D.cash||0,msg:D.msg,status:'pending',counter:null,ts:nowTs()});t.hist.push({ts:nowTs(),by:'me',what:'Changed the offer'})}
+ else{t={id:nowTs(),dir:'out',with:whoMini(who),post:{key,t:x.t,href:key?'#post-'+key:x.href,itemHref:x.href,side:x.side,label:x.label||'',price:x.open?null:Math.round(x.price||0)||null,open:!!x.open,cond:x.cond||''},give:trClean(D.give),get:trClean(D.get),cash:D.cash||0,msg:D.msg,status:'pending',thread:th.id,ts:nowTs(),hist:[{ts:nowTs(),by:'me',what:'Sent the offer'}]};TRS().unshift(t)}
+ sendInThread(th,{text:D.msg,trade:t.id,tr:D.edit?'changed':'offer'});saveTrades();st.trDraft=null;$('#intm').hidden=true;
+ toast(`Trade offer sent to ${first}. Replies show in Messages and Deals`);trRe(t);trAnswer(t,th)}
+/* re-draw whatever page shows this trade */
+function trRe(t){const h=location.hash;if(h==='#trade-'+t.id){const y=scrollY;viewTrade(t.id).then(()=>scrollTo(0,y))}else if(h==='#me-deals'){const y=scrollY;route().then(()=>scrollTo(0,y))}}
+/* the other member answers an offer you sent: agree when you give about as much as you get, ask for the difference in cash when
+   it is close, and say no when it is far off */
+function trAnswer(t,th,delay=1800){setTimeout(()=>{if(t.status!=='pending'||t.dir!=='out')return;const V=trVals(t),tol=Math.max(2,V.get*.03);
+ if(V.gap<=tol){t.status='accepted';t.hist.push({ts:nowTs(),by:'them',what:'Agreed to the trade'});theyReply(th,{text:'That works for me. Confirm the trade and we can set up the swap.',trade:t.id,tr:'accepted'},0)}
+ else if(V.gap<=V.get*.3){const c=(t.cash||0)+trCashUp(V.gap);t.status='counter';t.counter={cash:c};t.hist.push({ts:nowTs(),by:'them',what:`Countered: ${trCashTxt(c,t.with.n.split(' ')[0])}`});
+  theyReply(th,{text:c>0?`Close. Could you add ${money(c)} cash${t.cash>0?' in all':''}? Then it's a trade.`:c<0?`Close. I could add ${money(-c)} instead of ${money(-(t.cash||0))}. Then it's a trade.`:`Close. Could we do it straight up, no cash?`,trade:t.id,tr:'counter'},0)}
+ else{t.status='declined';t.hist.push({ts:nowTs(),by:'them',what:'Declined'});theyReply(th,{text:'Thanks, but that is a bit light for me. Add something, or some cash, and I will look again.',trade:t.id,tr:'declined'},0)}
+ saveTrades();setTimeout(()=>trRe(t),60)},delay)}
+function trMakeDeal(t){const th=st.threads.find(h=>h.id===t.thread),first=t.with.n.split(' ')[0];
+ const d=createDeal({role:'trade',who:t.with,item:{t:'Trade: '+t.post.t,href:t.post.itemHref||t.post.href,cond:''},price:trVals(t).get,thread:t.thread});d.trade=t.id;d.step=1;
+ t.status='deal';t.dealId=d.id;t.hist.push({ts:nowTs(),by:'me',what:'Confirmed the trade'});
+ if(th){sendInThread(th,{text:'Confirmed. It’s a trade.'});th.msgs.push({from:'sys',ts:nowTs(),text:'Trade confirmed by both of you. Next: arrange the swap.',dealId:d.id})}
+ saveTrades();saveDeals();toast(`It’s a trade with ${first}`);NAV.h='deal-'+d.id}
+async function trAct(t,a){const th=st.threads.find(h=>h.id===t.thread),f=t.with.n.split(' ')[0];
+ if(a==='edit'){openTrade({post:trPost(t),key:t.post.key,who:t.with},t);return}
+ if(a==='chat'){if(th)NAV.h='messages-'+th.id;return}
+ if(a==='deal'){NAV.h='deal-'+t.dealId;return}
+ if(a==='confirm'||a==='accept'){trMakeDeal(t);return}
+ if(a==='acccnt'){t.cash=t.counter.cash;t.counter=null;t.hist.push({ts:nowTs(),by:'me',what:'Accepted the counter'});trMakeDeal(t);return}
+ if(a==='withdraw'){if(!(await ckAsk({title:'Withdraw your trade offer?',body:`${f} can no longer accept it. You can send a new one later.`,ok:'Withdraw',danger:true})))return;
+  t.status='withdrawn';t.hist.push({ts:nowTs(),by:'me',what:'Withdrew the offer'});if(th)sendInThread(th,{text:'I withdrew my trade offer.',trade:t.id,tr:'withdrawn'});saveTrades();toast('Trade offer withdrawn');trRe(t);return}
+ if(a==='decline'){if(!(await ckAsk({title:`Decline ${f}’s trade?`,body:`${f} sees that you said no. They can send a new offer.`,ok:'Decline',danger:true})))return;
+  t.status='declined';t.hist.push({ts:nowTs(),by:'me',what:'Declined'});if(th)sendInThread(th,{text:'Thanks, but I will pass on this trade.',trade:t.id,tr:'declined'});saveTrades();toast('Trade declined');trRe(t);return}
+ if(a==='counter')trCounter(t)}
+/* counter a trade you got: ask them to add cash, with a note */
+function trCounter(t){const box=$('#intm'),f=t.with.n.split(' ')[0],V=trVals(t),sug=V.gap<0?trCashUp(-V.gap):Math.max(5,Math.round(trSum(t.get)*.1/5)*5);let amt=sug,note=`Could you add ${money(sug)} cash? Then it’s a trade.`;
+ const draw=()=>{box.innerHTML=`<div class="sheet post trsheet" role="dialog" aria-modal="true" aria-labelledby="trc-h"><div class="sheethd"><h2 id="trc-h">Counter ${esc(f)}’s trade</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="small trlead">Ask ${esc(f)} to add cash to their side. Right now you give ${money(V.give)} and get ${money(V.get)}.</p>
+  <div class="pblk"><label class="plab" for="trca">${esc(f)} adds</label><div class="pprow"><button type="button" class="pstep" data-st="-5" aria-label="Lower by $5">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="trca" type="text" inputmode="numeric" value="${amt}"></div><button type="button" class="pstep" data-st="5" aria-label="Raise by $5">+</button></div><p class="small">${amt?`With it you would get ${money(V.get+amt)} for ${money(V.give)}.`:''}</p></div>
+  <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="trcm" rows="2" maxlength="400">${esc(note)}</textarea></label>
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo trgo" data-go="1">Send counter</button></div></div>`;
+  box.hidden=false;box.onclick=e=>{if(e.target===box)box.hidden=true};
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  box.querySelector('#trcm').oninput=e=>{note=e.target.value};
+  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{amt=Math.max(0,amt+(+b.dataset.st));draw()});
+  box.querySelector('#trca').onchange=e=>{amt=Number(e.target.value.replace(/[^\d]/g,'').slice(0,7))||0;draw()};
+  box.querySelector('[data-go]').onclick=()=>{if(!amt){toast('Ask for an amount, or accept the trade as it is');return}if(langBlock(box,[['#trcm',note]],{verb:'send'}))return;
+   const th=st.threads.find(h=>h.id===t.thread);t.status='counter';t.counter={cash:(t.cash||0)-amt};t.hist.push({ts:nowTs(),by:'me',what:`Countered: ${f} adds ${money(amt)}`});
+   if(th)sendInThread(th,{text:note,trade:t.id,tr:'counter'});saveTrades();box.hidden=true;toast(`Counter sent to ${f}`);trRe(t);
+   /* they take it when the cash asked is no more than a fifth of what they offered */
+   setTimeout(()=>{if(t.status!=='counter')return;if(amt<=trSum(t.get)*.2+5){t.cash=t.counter.cash;t.counter=null;t.status='accepted';t.hist.push({ts:nowTs(),by:'them',what:`Agreed to add ${money(amt)}`});if(th)theyReply(th,{text:`Okay, I can add ${money(amt)}. Confirm and it’s a trade.`,trade:t.id,tr:'accepted'},0)}
+    else{t.status='declined';t.hist.push({ts:nowTs(),by:'them',what:'Turned down the counter'});if(th)theyReply(th,{text:'That is more than I can do. Thanks anyway.',trade:t.id,tr:'declined'},0)}saveTrades();setTimeout(()=>trRe(t),60)},1800)}};
+ draw()}
+/* someone offers you a trade: one per listing of yours for sale, from things in the shared baskets worth about your price */
+async function trSeed(){if(trSeed.busy)return;trSeed.busy=1;try{
+ const P=(st.posts||[]).filter(p=>p.side!=='bid'),seen=new Set(TRS().filter(t=>t.dir==='in').map(t=>t.post.pid));const p=P.find(q=>!seen.has(q.id));if(!p)return;
+ const I=await aggIndex(),pk=regPost('offers',postRow(p,I)),x=POSTREG[pk];if(!x)return;
+ const R=rng('trin'+p.id),n=PEOPLE[Math.floor(R()*PEOPLE.length)],who={n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:2+Math.floor(R()*3)};
+ const mine=await trListingItem(x),ask=mine.v||Math.round(x.price||0)||50;
+ const L=(await trTheirs(who,mine.ref,14)).sort((a,b)=>b.v-a.v),pick=[];let sum=0;
+ for(const i of L){if(pick.length>=4)break;if(sum+i.v<=ask*1.05){pick.push(i);sum+=i.v}}
+ if(!pick.length){const c=L[L.length-1];if(!c)return;pick.push(c);sum=c.v}
+ const cash=sum<ask*.9?-trCashUp(ask*.95-sum):0;
+ const t={id:nowTs()+Math.floor(R()*999),dir:'in',with:whoMini(who),post:{pid:p.id,key:pk,t:x.t,href:'#post-'+pk,itemHref:x.href,side:x.side,label:x.label||'',price:x.open?null:Math.round(x.price||0)||null,open:!!x.open,cond:x.cond||''},
+  give:[mine],get:pick,cash,msg:`Hi, would you take ${pick.length>1?'these':'this'}${cash?` plus ${money(-cash)}`:''} for your ${x.t}?`,status:'pending',ts:nowTs()-6e5,hist:[{ts:nowTs()-6e5,by:'them',what:'Sent the offer'}]};
+ const th=trThread(who,{...x,key:pk});t.thread=th.id;th.msgs.push({from:'them',ts:t.ts,text:t.msg,trade:t.id,tr:'offer'});th.ts=t.ts;th.unread=(th.unread||0)+1;
+ TRS().unshift(t);saveTrades();saveDeals();updMsg()}catch(e){}finally{trSeed.busy=0}}
+addEventListener('ck:routed',()=>{if(/^#(me-|messages|trade-|home$)/.test(location.hash||'#home'))trSeed()});
+
+/* ---------- in the chat ---------- */
+function trBubble(m,i,th){const t=trFind(m.trade);if(!t)return '';const f=t.with.n.split(' ')[0],V=trVals(t);
+ const lastI=th.msgs.reduce((a,x,j)=>x.trade===t.id?j:a,-1);
+ const head={offer:'Trade offer',changed:'Changed trade offer',counter:'Counteroffer',accepted:'Agreed',declined:'Declined',withdrawn:'Withdrawn'}[m.tr]||'Trade';
+ const names=L=>L.slice(0,2).map(x=>x.t).join(', ')+(L.length>2?` and ${L.length-2} more`:'');
+ const giveN=t.dir==='out'?'You give':`${f} gives`;
+ return `<a class="trbub" href="#trade-${t.id}"><span class="trbh">${TRADE_I}${head}</span>${m.tr==='offer'||m.tr==='changed'?`<span class="trbl"><small>${t.dir==='out'?'You give':esc(f)+' gives'}</small>${esc(names(t.dir==='out'?t.give:t.get))}${(t.dir==='out'?t.cash>0:t.cash<0)?` + ${money(Math.abs(t.cash))}`:''}</span><span class="trbl"><small>${t.dir==='out'?'For':'For your'}</small>${esc(names(t.dir==='out'?t.get:t.give))}${(t.dir==='out'?t.cash<0:t.cash>0)?` + ${money(Math.abs(t.cash))}`:''}</span>`:''}${i===lastI?`<span class="trbgo">${esc(trStatus(t)[1])}${CHEV}</span>`:''}</a>`}
+
+/* ---------- the trade page: page through both sides, see the totals, answer ---------- */
+async function viewTrade(id){const t=trFind(id);if(!t)return notFound();const f=t.with.n.split(' ')[0],out=t.dir==='out',V=trVals(t),[sc,stx]=trStatus(t);
+ const I=await trInfo([...t.give,...t.get]);
+ const car=(key,title,L,cash)=>`<section class="trcar ${key}"><div class="trsh"><b>${title}</b><span>${trN(L.length)}, ${money(trSum(L))}${cash?` + ${money(cash)} cash`:''}</span></div>
+  <div class="trwin"><div class="trtrack" data-trk="${key}">${L.map(i=>`<div class="trslide"><div class="trbig">${trArt(i,I)}</div><div class="trcap"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small>${i.note?`<small class="trnote">${esc(i.note)}</small>`:''}<span class="trval"><b>${money(i.v)}</b><small>${i.lock?(t.post.side==='want'?'what they will pay':'asking price'):'fair value'}</small></span>${i.href?`<a class="trsee" href="${i.href}">See the item${CHEV}</a>`:''}</div></div>`).join('')}</div>
+  ${L.length>1?`<button type="button" class="ppnav prev" data-trn="${key}:-1" aria-label="Previous item">‹</button><button type="button" class="ppnav next" data-trn="${key}:1" aria-label="Next item">›</button>`:''}</div>
+  ${L.length>1?`<div class="ppdots trdots" data-trd="${key}">${L.map((x,k)=>`<button type="button" class="${k?'':'on'}" data-trgo="${key}:${k}" aria-label="Item ${k+1} of ${L.length}"></button>`).join('')}</div>`:''}</section>`;
+ const A=[];const go=(k,l)=>A.push(`<button type="button" class="pgo trgo" data-tra="${k}">${l}</button>`),gh=(k,l,d)=>A.push(`<button type="button" class="pbtn${d?' danger':''}" data-tra="${k}">${l}</button>`);
+ if(out){if(t.status==='pending'){gh('edit','Change the offer');gh('withdraw','Withdraw',1)}
+  if(t.status==='counter'){go('acccnt',`Accept: ${trCashTxt(t.counter.cash,f)}`);gh('edit','Change the offer');gh('withdraw','Withdraw',1)}
+  if(t.status==='accepted'){go('confirm','Confirm the trade');gh('withdraw','Back out',1)}
+  if(t.status==='declined'||t.status==='withdrawn')go('edit','Make a new offer')}
+ else{if(t.status==='pending'){go('accept','Accept the trade');gh('counter','Counter');gh('decline','Decline',1)}
+  if(t.status==='accepted'){go('confirm','Confirm the trade');gh('decline','Back out',1)}}
+ if(t.status==='deal')go('deal','Open the deal');gh('chat','Message '+esc(f));
+ app.innerHTML=`<div class="w trpage"><p class="crumb"><a href="#me-deals">Deals</a> / Trade with ${esc(t.with.n)}</p>
+ <div class="trhd"><span class="ppside">${out?'Your trade offer':'A trade offer for you'}</span><h1 class="clip" title="${esc(t.post.t)}">${esc(t.post.t)}</h1><p class="lede">${out?'To':'From'} ${esc(t.with.n)}, on <a href="${t.post.href}">${out?'their':'your'} listing</a></p><span class="trst ${sc}">${esc(stx)}</span></div>
+ <div class="trtot"><span><small>You give</small><b>${money(V.give)}</b><em>${trN(t.give.length)}${t.cash>0?` + ${money(t.cash)}`:''}</em></span><span class="trx" aria-hidden="true">${TRADE_I}</span><span><small>You get</small><b>${money(V.get)}</b><em>${trN(t.get.length)}${t.cash<0?` + ${money(-t.cash)}`:''}</em></span></div>
+ <div class="trbm big" aria-hidden="true"><i style="width:${(V.give/Math.max(1,V.give+V.get)*100).toFixed(1)}%"></i></div>
+ <p class="small trbt">${esc(trBalTxt(V,f))}${t.status==='counter'?` <b>${out?esc(f)+' asks':'You asked'}: ${esc(trCashTxt(t.counter.cash,f))}.</b>`:''}</p>
+ <div class="tracts">${A.join('')}</div>
+ <div class="trcars">${car('get',out?'You get':`${esc(f)} gives`,t.get,t.cash<0?-t.cash:0)}${car('give',out?'You give':'For your',t.give,t.cash>0?t.cash:0)}</div>
+ ${t.msg?`<section class="pcard trmsg" style="--gt:#141312"><h3>${out?'Your note':`${esc(f)}’s note`}</h3><p>${esc(t.msg)}</p></section>`:''}
+ <section class="pcard trhist" style="--gt:#141312"><h3>History</h3><ol>${[...t.hist].reverse().map(h=>`<li><b>${h.by==='me'?'You':esc(f)}</b> ${esc(h.what.charAt(0).toLowerCase()+h.what.slice(1))}<small>${tAgo(h.ts)}</small></li>`).join('')}</ol></section>
+ <p class="small ppsafe">Trade in person somewhere public, and check every item before you swap.</p></div>`;
+ app.querySelectorAll('[data-tra]').forEach(b=>b.onclick=()=>trAct(t,b.dataset.tra));
+ app.querySelectorAll('.trtrack').forEach(tr=>{const k=tr.dataset.trk,D=app.querySelector(`[data-trd="${k}"]`);const n=tr.children.length;
+  const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
+  const mark=()=>{if(D)[...D.children].forEach((b,j)=>b.classList.toggle('on',j===cur()))};
+  tr.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+  const to=i=>tr.scrollTo({left:Math.max(0,Math.min(n-1,i))*tr.clientWidth,behavior:'smooth'});
+  app.querySelectorAll(`[data-trn^="${k}:"]`).forEach(b=>b.onclick=()=>to(cur()+ +b.dataset.trn.split(':')[1]));
+  if(D)D.querySelectorAll('[data-trgo]').forEach(b=>b.onclick=()=>to(+b.dataset.trgo.split(':')[1]))})}
+function trRow(t){const [sc]=trStatus(t),V=trVals(t);return `<a class="mypost one dl trrowd" href="#trade-${t.id}"><span class="mpk">${t.dir==='out'?'Sent':'Got'}</span><span class="mpt"><b>${esc(t.post.t)}</b><small>${t.dir==='out'?'To':'From'} ${esc(t.with.n)}<em class="dlm">, ${trN(t.give.length)} for ${trN(t.get.length)}</em></small></span><b class="mpp">${money(V.get)}</b><span class="dlst ${sc==='now'?'now':sc==='done'?'done':sc==='x'?'x':''}">${trTurn(t)==='me'&&trOpen(t)?'Your turn':TRST[t.status]}</span></a>`}
+
 /* request state for a conversation: an open or finished deal, a pending request of mine, or nothing */
 function reqState(th){if(!th)return '';if(st.deals.some(d=>d.thread===th.id&&!d.canceled))return 'deal';return th.msgs.some(m=>m.from==='me'&&m.offer&&!m.closed)?'pending':''}
 function closeReqs(th){(th.msgs||[]).forEach(m=>{if(m.from==='me'&&m.offer)m.closed=1})}
@@ -9916,24 +10294,24 @@ function openContact(x,who,mode,fromChat){
   if(s==='deal'&&d0){toast(`You already have a deal with ${f0} on this`);NAV.h='deal-'+d0.id;return}
   if(s==='pending'){toast(`You already sent ${f0} a request. Wait for a reply, or withdraw it in the chat to send a new one`);NAV.h='messages-'+t0.id;return}}}
  const box=$('#intm');const want=x.side==='want';const first=who.n.split(' ')[0];
- const f={price:x.open?'':String(Math.round(x.price)||''),msg:mode==='msg'?`Hi ${first}, is this still ${want?'wanted':'available'}?`:mode==='sell'?`Hi ${first}, I have one. Happy to send photos.`:mode==='buy'?`Hi ${first}, I'd like to buy it at your price. When could we meet?`:`Hi ${first}, would you take this?`};
- const title={msg:`Message ${first}`,sell:`Offer to sell to ${first}`,buy:`Request to buy from ${first}`,offer:`Bid for it from ${first}`}[mode];const ph=[];
+ const f={price:x.open?'':String(Math.round(x.price)||''),msg:mode==='msg'?`Hi ${first}, is this still ${want?'wanted':'available'}?`:mode==='sell'?`Hi ${first}, I have one. Happy to send photos.`:mode==='buy'?(x.open?`Hi ${first}, I'd like to buy it. Would you take this?`:`Hi ${first}, I'd like to buy it at your price. When could we meet?`):`Hi ${first}, would you take this?`};
+ const title={msg:`Message ${first}`,sell:`Offer to sell to ${first}`,buy:`Request to buy from ${first}`,offer:`Make an offer to ${first}`}[mode];const ask=x.open?0:Math.round(x.price)||0;const ph=[];
  const priced=mode!=='msg';
  const draw=()=>{const p=Number(f.price)||0;
   box.innerHTML=`<div class="sheet post ${want?'issell':'isbid'}" role="dialog" aria-modal="true" aria-labelledby="ct-h"><div class="sheethd"><h2 id="ct-h">${esc(title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem"><div><b>${esc(x.t)}</b><span class="small">${esc(x.label)}, ${esc(x.pt||money(x.price))}${x.d?`, ${x.d} miles away`:''}</span></div></div>
-  ${priced?`<div class="pblk"><label class="plab" for="ctp">${mode==='buy'?'Price':mode==='sell'?'Your price':'Your bid'}</label><div class="pprow"><button type="button" class="pstep" data-st="-1" aria-label="Lower by $1">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="ctp" type="text" inputmode="numeric" value="${esc(f.price)}"${mode==='buy'?' readonly':''}></div><button type="button" class="pstep" data-st="1" aria-label="Raise by $1">+</button></div>${mode==='offer'&&p&&!x.open&&Math.round(x.price)-p>=1?`<p class="small">${money(x.price-p)} under the asking price.</p>`:''}</div>`:''}
+  ${priced?`<div class="pblk"><label class="plab" for="ctp">${mode==='buy'?'Your price':mode==='sell'?'Your price':'Your offer'}</label><div class="pprow"><button type="button" class="pstep" data-st="-1" aria-label="Lower by $1">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="ctp" type="text" inputmode="numeric" value="${esc(f.price)}" placeholder="0"></div><button type="button" class="pstep" data-st="1" aria-label="Raise by $1">+</button></div>${(mode==='offer'||mode==='buy')&&p&&ask&&ask-p>=1?`<p class="small">${money(ask-p)} under the asking price. ${esc(first)} can accept or counter.</p>`:mode==='buy'&&!ask?`<p class="small">No price set. Name what you would pay, and ${esc(first)} can accept or counter.</p>`:mode==='buy'&&p>ask?`<p class="small">${money(p-ask)} over the asking price.</p>`:''}</div>`:''}
   <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="ctm" rows="3" maxlength="500">${esc(f.msg)}</textarea></label>
   ${mode==='sell'||mode==='msg'?`<div class="pblk"><p class="plab">Photos ${mode==='sell'?'of yours':'(optional)'}</p><div class="pphotos p5">${ph.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}"><button type="button" data-ctrm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')}${Array.from({length:5-ph.length},(_,j)=>`<label class="pph add"><input type="file" accept="image/*" multiple class="ctfile"><span aria-hidden="true">+</span><small>${ph.length+j===0?'Add photos':'Photo '+(ph.length+j+1)}</small></label>`).join('')}</div>${mode==='sell'?`<p class="small">Show ${esc(first)} the one you have. Offers with photos get answered faster.</p>`:''}</div>`:''}
   ${priced?`<p class="reqnote">This is a request, not a purchase. Nothing is final until you and ${esc(first)} both confirm the deal.</p>`:''}<p class="small" style="margin-top:10px">Your exact address is never shared. ${esc(first)} sees your name, rating and distance.</p>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${want?'b':'a'}" data-send="1">${mode==='msg'?'Send message':mode==='buy'?'Send buy request':mode==='sell'?'Send sell offer':'Send bid'}${priced&&p?' '+money(p):''}</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${want?'b':'a'}" data-send="1">${mode==='msg'?'Send message':mode==='buy'?'Send buy request':mode==='sell'?'Send sell offer':'Send offer'}${priced&&p?' '+money(p):''}</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   const m=box.querySelector('#ctm');m.oninput=()=>{f.msg=m.value};
-  const pi=box.querySelector('#ctp');if(pi&&mode!=='buy')pi.oninput=()=>{f.price=pi.value.replace(/[^\d]/g,'').slice(0,8);pi.value=f.price;const y=box.querySelector('.sheet').scrollTop;draw();box.querySelector('.sheet').scrollTop=y;const n=box.querySelector('#ctp');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+  const pi=box.querySelector('#ctp');if(pi)pi.oninput=()=>{f.price=pi.value.replace(/[^\d]/g,'').slice(0,8);pi.value=f.price;const y=box.querySelector('.sheet').scrollTop;draw();box.querySelector('.sheet').scrollTop=y;const n=box.querySelector('#ctp');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
   box.querySelectorAll('.ctfile').forEach(i=>i.onchange=async()=>{for(const fl of [...i.files].slice(0,5-ph.length))ph.push(await shrinkImage(fl,900));const y=box.querySelector('.sheet').scrollTop;draw();box.querySelector('.sheet').scrollTop=y});
   box.querySelectorAll('[data-ctrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.ctrm,1);draw()});
-  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(mode==='buy')return;f.price=String(Math.max(0,(Number(f.price)||0)+(+b.dataset.st)));draw()});
-  box.querySelector('[data-send]').onclick=e=>{if(e.currentTarget.disabled)return;if(langBlock(box,[['#ctm',f.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;box.hidden=true;const th=startContact(x,who,mode,f.msg,f.price,ph);toast(`Sent to ${first}. Replies show in Messages`);if(/^#messages/.test(location.hash))viewMessages(th.id)};
+  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{f.price=String(Math.max(0,(Number(f.price)||0)+(+b.dataset.st)));draw()});
+  box.querySelector('[data-send]').onclick=e=>{if(e.currentTarget.disabled)return;if(langBlock(box,[['#ctm',f.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;box.hidden=true;const p1=Number(f.price)||0;if(priced&&!p1){toast('Enter a price first');e.currentTarget.disabled=false;box.hidden=false;return}const th=startContact(x,who,mode==='buy'&&p1!==ask?'offer':mode,f.msg,f.price,ph);toast(`Sent to ${first}. Replies show in Messages`);if(/^#messages/.test(location.hash))viewMessages(th.id)};
  };
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  draw();box.hidden=false;(TOUCH?box.querySelector('.x'):(box.querySelector('#ctp:not([readonly])')||box.querySelector('#ctm'))).focus({preventScroll:true});
@@ -10378,11 +10756,11 @@ function loadDeals(){st.threads=loadJ('ck-threads',[]);st.deals=loadJ('ck-deals'
 function saveDeals(){setTimeout(()=>{try{updMsg()}catch(e){}},0);try{localStorage.setItem('ck-threads',JSON.stringify(st.threads));localStorage.setItem('ck-deals',JSON.stringify(st.deals));localStorage.setItem('ck-savedposts',JSON.stringify(st.savedPosts))}catch(e){}}
 const unread=()=>st.threads.reduce((s,t)=>s+(t.unread||0),0);
 /* does this conversation need the person to act? */
-function needsAction(t){if(!t)return '';const open=st.deals.find(d=>d.thread===t.id&&!d.canceled);if(open)return open.step<4?'deal':'';
+function needsAction(t){if(!t)return '';if(TRS().some(x=>x.thread===t.id&&trOpen(x)&&trTurn(x)==='me'))return 'trade';const open=st.deals.find(d=>d.thread===t.id&&!d.canceled);if(open)return open.step<4?'deal':'';
  const M=t.msgs||[];if(M.some(m=>m.from==='them'&&m.counter&&!m.done))return 'counter';if(M.some(m=>m.from==='them'&&m.deal&&!m.dealId&&!m.declined))return 'confirm';return ''}
 const BELL='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.6 16.3c-.4.7.1 1.7 1 1.7h14.8c.9 0 1.4-1 1-1.7L18.5 12.6V9A6.5 6.5 0 0 0 12 2.5Zm0 20a3 3 0 0 0 2.9-2.3H9.1A3 3 0 0 0 12 22.5Z"/></svg>';
 const actionCount=()=>st.threads.filter(t=>needsAction(t)).length;
-const ACTXT={deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
+const ACTXT={trade:'Answer a trade offer',deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
 /* desktop header: the same six tabs as the phone's bottom bar */
 {const d=document.getElementById('dtabs'),t=document.getElementById('tabbar');if(d&&t){d.innerHTML='<a href="#welcome" data-tab="welcome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4.5 L20 11 V19.5 H14.5 V14 H9.5 V19.5 H4 Z"/></svg><span>Home</span></a>'+t.innerHTML;d.querySelectorAll('svg').forEach(v=>{v.setAttribute('width','20');v.setAttribute('height','20')})}}
 function updMsg(){const n=unread();{const a=actionCount();[$('#tabbar [data-tab=messages]'),$('#dtabs [data-tab=messages]')].forEach(el=>{if(!el)return;let b=el.querySelector('.abell');if(!b){b=document.createElement('b');b.className='abell';b.innerHTML=BELL;el.appendChild(b)}b.hidden=!a;b.title=a?`${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:'';el.classList.toggle('needs',!!a)})}document.querySelectorAll('#tabbar [data-tab=messages]>i,#dtabs [data-tab=messages]>i').forEach(t=>{t.textContent=n||'';t.hidden=!n});updDot();try{updHamb()}catch(e){}}
@@ -10438,7 +10816,7 @@ function viewMessages(sel,soft){
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  /* only the newest open proposal carries the Confirm / Not yet buttons; earlier ones stay plain messages (JD, Dec 11) */
  const lastDp=th?th.msgs.reduce((a,m,i)=>m.from!=='me'&&m.deal&&!m.dealId&&!m.declined?i:a,-1):-1;
- const bubble=(m,i)=>m.from==='sys'?`<p class="sysm">${esc(m.text)}${m.dealId?` <a href="#deal-${m.dealId}">Open the deal</a>`:''}</p>`:`<div class="msg ${m.from==='me'?'mine':'them'}${m.text?'':' notext'}">${m.text?`<p>${esc(m.text)}</p>`:''}${m.from!=='me'&&m.deal&&!m.dealId?(m.declined?'<span class="offc">You said not yet</span>':openDeal?'<span class="offc">A deal is already open in this chat</span>':i!==lastDp?'':`<span class="msga dprop"><button type="button" class="pbtn dok" data-cdeal="${i}" aria-label="Confirm the deal at ${money(m.price)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirm ${money(m.price)}</button><button type="button" class="pbtn dno" data-ndeal="${i}">Not yet</button></span>`):''}${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Sell offer':'Bid'}: <b>${money(m.offer)}</b>${m.from==='me'?(m.closed?' <em class="reqx">closed</em>':openDeal?'':` <button type="button" class="reqw" data-wd="${i}">Withdraw</button>`):''}</span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
+ const bubble=(m,i)=>m.from==='sys'?`<p class="sysm">${esc(m.text)}${m.dealId?` <a href="#deal-${m.dealId}">Open the deal</a>`:''}</p>`:`<div class="msg ${m.from==='me'?'mine':'them'}${m.text?'':' notext'}">${m.text?`<p>${esc(m.text)}</p>`:''}${m.trade?trBubble(m,i,th):''}${m.from!=='me'&&m.deal&&!m.dealId?(m.declined?'<span class="offc">You said not yet</span>':openDeal?'<span class="offc">A deal is already open in this chat</span>':i!==lastDp?'':`<span class="msga dprop"><button type="button" class="pbtn dok" data-cdeal="${i}" aria-label="Confirm the deal at ${money(m.price)}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Confirm ${money(m.price)}</button><button type="button" class="pbtn dno" data-ndeal="${i}">Not yet</button></span>`):''}${m.photos?`<div class="msgph">${m.photos.map(u=>`<img src="${u}" alt="Attached photo">`).join('')}</div>`:''}${m.offer?`<span class="offc">${m.kind==='buy'?'Buy request':m.kind==='sell'?'Sell offer':'Bid'}: <b>${money(m.offer)}</b>${m.from==='me'?(m.closed?' <em class="reqx">closed</em>':openDeal?'':` <button type="button" class="reqw" data-wd="${i}">Withdraw</button>`):''}</span>`:''}${m.counter?`<span class="offc">Counter: <b>${money(m.counter)}</b></span>${m.done?'':`<span class="msga"><button type="button" class="pbtn" data-acc="${m.counter}">Accept ${money(m.counter)}</button><button type="button" class="pbtn" data-cnt="1">Counter</button><button type="button" class="pbtn danger" data-dec="1">Decline</button></span>`}`:''}${m.dealId?`<a class="msgd" href="#deal-${m.dealId}">Deal made at ${money(m.price)}. Open the deal${CHEV}</a>`:''}<small>${m.from==='me'?'You':esc(th.with.n.split(' ')[0])}, ${tAgo(m.ts)}</small></div>`;
  const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
   <div class="msgs" id="msgs">${deal?'':`<p class="dealnote">When you and ${esc(th.with.n.split(' ')[0])} agree on a price, tap <b>Deal</b> to make it official. You both confirm it, and the price is recorded as what this item really sells for.</p>`}${th.msgs.map(bubble).join('')}</div>
   <form class="compose cbar" id="compose"><button type="button" class="cmo${needsAction(th)?' alert':''}" data-dealbtn="1"${needsAction(th)?` aria-label="Deal. ${ACTXT[needsAction(th)]}"`:''}>${needsAction(th)?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button><label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
@@ -10506,22 +10884,23 @@ function dealPrints(h,cl){return doneDealsFor(h).filter(d=>!cl||!d.item||!d.item
 function doneDealsFor(h){const k=dealKey(h);return st.deals.filter(d=>d.step===4&&!d.canceled&&dealKey(d.item&&d.item.href)===k)}
 function viewDeal(id){
  const d=st.deals.find(x=>String(x.id)===String(id));if(!d)return notFound();
- const buyer=d.role==='buyer',first=d.with.n.split(' ')[0];
+ const buyer=d.role==='buyer',first=d.with.n.split(' ')[0],trd=d.role==='trade'?trFind(d.trade):null;
  const step=d.step;const canceled=d.canceled;
  const act=canceled?`<p class="lede">This deal was canceled${d.reason?': '+esc(d.reason):''}.</p>`
  :step===0?`<h3>Confirm the deal</h3><p class="small">You agreed on ${money(d.price)}. Confirm to lock it in. ${esc(first)} confirms on their side too.</p><div class="admact"><button type="button" class="pgo b" data-ds="confirm">Confirm the deal</button></div>`
  :step===1?`<h3>Arrange the handoff</h3><p class="small">Work out with ${esc(first)} how it changes hands: in person or shipped, where and when. Agree on it in Messages, then mark it arranged.</p><div class="admact">${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}<button type="button" class="pgo b" data-ds="meet">We've arranged it</button></div>`
+ :step===2&&trd?`<h3>Swapped</h3><p class="small">When you both have the items in hand${trd.cash?' and the cash has changed hands':''}, mark it swapped.</p><div class="admact"><button type="button" class="pgo trgo" data-ds="pay">Swapped</button></div>`
  :step===2?`<h3>Paid</h3><p class="small">${buyer?'When you have the item in hand and paid, click here to complete the deal.':'When '+esc(first)+' has the item in hand and has paid you, click here to complete the deal.'}</p><div class="admact"><button type="button" class="pgo ${buyer?'a':'b'}" data-ds="pay">Paid</button></div>`
  :step===3?`<h3>${buyer?'Finish the deal':'Wrap it up'}</h3><p class="small">Rate ${esc(first)} to finish the deal.</p><p class="plab">Your rating</p><div class="rstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${d.stars===n}" data-star="${n}" class="${(d.stars||0)>=n?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea class="pin" id="dnote" rows="2" placeholder="Like: Smooth deal, exactly as described">${esc(d.note||'')}</textarea><div class="admact"><button type="button" class="pgo b" data-ds="done"${d.stars?'':' disabled'}>Finish and post rating</button>${buyer?'<button type="button" class="pbtn danger" data-ds="problem">Report a problem</button>':''}</div>`
  :`<h3>Done</h3><p class="small">Nice deal. You rated ${esc(first)} ${'★'.repeat(d.stars||0)}${d.note?`: "${esc(d.note)}"`:''}.</p>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me-deals">Deals</a> / ${esc(d.item.t)}</p>
- <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside">${buyer?'You are buying':'You are selling'}</span><h1 class="clip" title="${esc(d.item.t)}">${esc(d.item.t)}</h1><p class="lede">${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b></p></div>
+ <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside">${trd?'You are trading':buyer?'You are buying':'You are selling'}</span><h1 class="clip" title="${esc(d.item.t)}">${esc(d.item.t)}</h1><p class="lede">${trd?`With ${esc(d.with.n)}: you give ${trN(trd.give.length)}${trd.cash>0?' and '+money(trd.cash):''}, you get ${trN(trd.get.length)}${trd.cash<0?' and '+money(-trd.cash):''}. <a href="#trade-${trd.id}">See the trade</a>`:`${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b>`}</p></div>
  <div class="dealwho"><span class="av big" style="--ac:${d.with.ac}" aria-hidden="true">${esc(d.with.ini)}</span><div><b>${esc(d.with.n)}</b>${stars(d.with)}</div>${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}</div></div>
- ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), 'mark it paid', 'rate '+esc(first)][step]}</p>`}
+ ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), trd?'mark it swapped':'mark it paid', 'rate '+esc(first)][step]}</p>`}
  <details class="dhow"${st.dealHowSeen?'':' open'}><summary>How deals work</summary>${dealHow(first,!buyer)}</details>
- <ol class="dsteps">${DSTEPS.map((s,k)=>`<li class="${canceled?'x':k<step?'done':k===step?'now':''}"><span>${k<step&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
+ <ol class="dsteps">${DSTEPS.map(s=>trd&&s==='Paid'?'Swapped':s).map((s,k)=>`<li class="${canceled?'x':k<step?'done':k===step?'now':''}"><span>${k<step&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
  <div class="dealgrid"><section class="pcard dact" style="--gt:#141312">${act}</section>
- <section class="pcard" style="--gt:#141312"><h3>Details</h3><dl class="ppfacts one">${[['Price',money(d.price)],['Item',d.item.t],['Handoff',canceled?'Not arranged':step>=2?'Arranged in Messages':'Not arranged yet'],['Started',tAgo(d.ts)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+ <section class="pcard" style="--gt:#141312"><h3>Details</h3><dl class="ppfacts one">${[trd?['Value',money(d.price)+(trd.cash?`, with ${trCashTxt(trd.cash,first)}`:'')]:['Price',money(d.price)],['Item',d.item.t],['Handoff',canceled?'Not arranged':step>=2?'Arranged in Messages':'Not arranged yet'],['Started',tAgo(d.ts)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
  <div class="admact"><a class="pbtn" href="${d.item.href||'#m-aggregator'}">See the item</a>${!canceled&&step<4?'<button type="button" class="pbtn danger" data-ds="cancel">Cancel deal</button>':''}</div></section></div>
  <p class="small ppsafe">Meet in public, check the item before you pay, and keep payment inside Cobra Kind.</p></div>`;st.dealHowSeen=1;
  const re=()=>{saveDeals();const y=scrollY;viewDeal(id);scrollTo(0,y)};
@@ -10531,11 +10910,11 @@ function viewDeal(id){
   if(a==='problem'){toast('Opens a case with Cobra Kind in the real app');return}
   if(a==='confirm'){d.step=1;dealLog(d,`Deal confirmed by both of you at ${money(d.price)}.`)}
   if(a==='meet'){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${first} sees it in your chat`)}
-  if(a==='pay'){d.step=3;dealLog(d,`Marked paid at ${money(d.price)}, item in hand.`);toast('Marked paid')}
+  if(a==='pay'){d.step=3;dealLog(d,trd?'Marked swapped, items in hand.':`Marked paid at ${money(d.price)}, item in hand.`);toast(trd?'Marked swapped':'Marked paid')}
   if(a==='done'){if(langBlock(app,[['#dnote']],{allow:(d.item&&d.item.t)||''}))return;d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
   re()});
 }
-function dealRow(d){const first=d.with.n;return `<a class="mypost one dl ${d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff','mark paid','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
+function dealRow(d){const first=d.with.n,tr=d.role==='trade';return `<a class="mypost one dl ${tr?'trrowd':d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${tr?'Trade':d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${tr?'With':d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',tr?'mark swapped':'mark paid','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
 
 // ---------- pinball browse ----------
 const pinLinks=cur=>brPanel('Browse pinball',cur,[['pinball-all','All machines',BRC.pin?'Search '+fmt(BRC.pin):'Search them all','#7CC3BE'],['pmakers','By maker',BRC.pmk?fmt(BRC.pmk)+' companies':'Every company','#C9A64C'],['peras','By era','Woodrail to modern','#E07F5A'],['pgenres','By genre','Sports, space, horror','#8FBF93'],['pdesigners','By designer','Lawlor, Ritchie and more','#88A8D2']]);
@@ -10883,8 +11262,10 @@ async function profSection(sec){
   if(arcMode('deals')==='arc')return sw+arcTable(DX.map(d=>{const e=dealEnd(d);return {href:'#deal-'+d.id,kind:d.role==='buyer'?'Bought':'Sold',kc:d.role==='buyer'?'a':'b',t:d.item.t,sub:(d.role==='buyer'?'From ':'To ')+d.with.n,why:e[1],price:d.price,created:d.ts,ended:e[0]}}),'Nothing archived yet. Deals move here on their own once they are done or canceled.');
   const part=(role,empty)=>{const L=DA.filter(d=>d.role===role).sort((a,b)=>b.ts-a.ts);
    return [L.length,L.length?byMkt(L.map(d=>[MKT(d.item.href,d.item.t,'',I),dealRow(d)])):`<p class="small">${empty}</p>`]};
-  const W=part('buyer','No deals on your wants yet. When a seller meets your price, or accepts your offer, it shows up here.'),H=part('seller','No deals on your haves yet. When a buyer meets your ask, or you accept an offer, it shows up here.');
-  return sw+cardC('dwants','Wants (bought)',W[1],GTINT[0],W[0])+cardC('dhaves','Haves (sold)',H[1],GTINT[1],H[0]);}
+  const W=part('buyer','No deals on your wants yet. When a seller meets your price, or accepts your offer, it shows up here.'),H=part('seller','No deals on your haves yet. When a buyer meets your ask, or you accept an offer, it shows up here.'),X=part('trade','');
+  /* trade offers, sent and received: your turn first, then waiting, then the ones that ended */
+  const TL=[...TRS()].filter(t=>t.status!=='deal').sort((a,b)=>(trTurn(b)==='me'&&trOpen(b))-(trTurn(a)==='me'&&trOpen(a))||trOpen(b)-trOpen(a)||b.ts-a.ts);
+  return sw+(TL.length?cardC('dtrades','Trade offers',TL.map(trRow).join(''),GTINT[2],TL.filter(trOpen).length):'')+(X[0]?cardC('dtraded','Trades',X[1],GTINT[3],X[0]):'')+cardC('dwants','Wants (bought)',W[1],GTINT[0],W[0])+cardC('dhaves','Haves (sold)',H[1],GTINT[1],H[0]);}
  if(sec==='saved'){const I=await aggIndex();let L=Object.entries(st.savedPosts).sort((a,b)=>(b[1].savedAt||0)-(a[1].savedAt||0));
   const srow=([k,x])=>`<div class="mypost one ${x.side==='want'?'a':'b'}"><span class="mpk">${x.side==='want'?'Want':'Sale'}</span><a class="mpt" href="#post-${k}"><b>${esc(x.t)}</b><small>${esc(x.plat||'')}${x.d?`, ${x.d} mi`:''}</small></a><b class="mpp${x.open?' open':''}">${x.open?'Open':esc(x.pt||money(x.price))}</b><button type="button" class="mpi x" data-unsave="${k}" aria-label="Remove ${esc(x.t)} from saved">×</button></div>`;
   const sm=x=>MKT(/^#(g-|pm-|cx-)/.test(x.href||'')?x.href:'',x.t,(x.tags||[]).find(t=>I.names[t])||'',I);
@@ -11276,7 +11657,7 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey
  if(bar.querySelector('.brbrowse.on')){exBase=cur;return}
  exSib={from:cur,to};
  if(!TOUCHNAV){e.preventDefault();if(exBase===to&&a.classList.contains('brbrowse')){exBase=null;history.back()}else location.replace('#'+to)}},true);
-function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
+function parent(h){let m;if(/^trade-/.test(h))return 'me-deals';if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();let prev=stack.length?stack[stack.length-1]:parent(cur);
  /* the step before is a place on a page (see ckStop): put that page back the way it was */
  const stop=STOPS.get(prev);if(stop){const sn=SNAP.get(prev),base=prev.split('~')[0];STOPS.delete(prev);stack[stack.length-1]=base;
@@ -12065,7 +12446,7 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
  const draw=()=>{box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="as-h"><div class="sheethd"><button type="button" class="mkback" data-asback="1" aria-label="Back to markets">${ICHEV(-1)}</button><h2 id="as-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
   ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
-  ${W?'':`<div class="pblk"><p class="plab">Photos of yours (optional)</p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
+  ${W?'':`<div class="pblk"><p class="plab">Photos of yours (optional)</p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. ${coll.onAdd?'They show with your trade offer, so the other person sees yours.':'They show as a slideshow on this item in your basket.'}</p></div>`}
   <label class="pblk"><span class="plab">${W?'Note (optional)':'Description (optional)'}</span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-asback="1">Back</button><button type="button" class="pgo a" id="asgo">Add</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
@@ -12073,7 +12454,7 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keep();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#asph'),f.photos,ITMAXPH,'asf',()=>{keep();draw()});
   $('#asgo').onclick=async()=>{keep();if(langBlock(box,[['#asnote',f.note]],{verb:'save',allow:it.title||''}))return;const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
-   S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});openBkSession(coll,done)}};
+   S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});if(coll.onAdd){const a=S.items.pop();st.bkSess=null;coll.onAdd(a);return}openBkSession(coll,done)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
 function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(coll),n=S.items.length;
  box.innerHTML=`<div class="sheet post bksess" role="dialog" aria-modal="true" aria-labelledby="bs2-h"><div class="sheethd"><h2 id="bs2-h">${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -12103,7 +12484,7 @@ async function openCollAddItem(coll,done,fromSess){
  const T=mkToks(coll.name+' '+(coll.desc||'')).filter(w=>!MKSTOP.has(w)&&w.length>=3),H=mkHints(coll.name+' '+(coll.desc||''));
  const inB=new Set((coll.items||[]).map(x=>x.ref).filter(r=>/^(g|hw):/.test(r)).map(r=>'p:'+r.split(':')[1]));
  const inH=new Set((coll.items||[]).map(x=>x.ref).filter(r=>/^hw:/.test(r)).map(r=>'h:'+r.split(':')[1]));
- let sugg=I.filter(c=>c.k!=='hw'||H.hw).map(c=>({c,s:mkScore(c,T,H,inB.has(c.id)||inH.has(c.id)?.6:0)})).filter(x=>x.s>=.7).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,12).map(x=>x.c);
+ let sugg=coll.onAdd?[]:I.filter(c=>c.k!=='hw'||H.hw).map(c=>({c,s:mkScore(c,T,H,inB.has(c.id)||inH.has(c.id)?.6:0)})).filter(x=>x.s>=.7).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,12).map(x=>x.c);
  /* every suggested system near the top also offers its consoles and accessories, right under it */
  if(!H.hw){const out=[];sugg.forEach((c,k)=>{out.push(c);if(c.k==='games'&&k<3){const h=I.find(x=>x.id==='h:'+c.pk);if(h)out.push(h)}});sugg=out.slice(0,13)}
  const f={view:'kinds',q:''};
@@ -12951,7 +13332,7 @@ async function route(){try{sweepPosts()}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';const xs=exSib;exSib=null;if(!goingBack&&stack[stack.length-1]!==h){if(xs&&xs.to===h&&stack[stack.length-1]===xs.from){if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack[stack.length-1]=h}else if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else if(isProf(h)&&stack.length&&isProf(stack[stack.length-1]))stack[stack.length-1]=h;else if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  
- {const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+ {const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-|^trade-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
   if((m=h.match(/^(?:p|g|hw)-([a-z0-9_]+)/))&&PK[m[1]])st.gm=gmOf(PK[m[1]]);
@@ -12995,6 +13376,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='messages')viewMessages();
   else if((m=h.match(/^messages-(\d+)$/)))viewMessages(m[1]);
   else if((m=h.match(/^deal-(\d+)$/)))viewDeal(m[1]);
+  else if((m=h.match(/^trade-(\d+)$/)))await viewTrade(m[1]);
   else if(h==='pmakers')await viewPMakers();
   else if(h==='peras')await viewPEras();
   else if(h==='pgenres')await viewPGenres();
