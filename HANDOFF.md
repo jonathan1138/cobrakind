@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797116367-4140
+  - Latest version: 1797117078-0028
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1932,3 +1932,9 @@ Built on top of 1796922100-de63.
 - Phones: the in-page Offer a trade button is hidden; the bottom dock is the one button ("$X asking · or trade", want side "Cash or trade"). Desktop keeps both buttons.
 - Chat "No offer yet" line has one button now (Make an offer); trade is in its switch.
 - trade_flow.py on phones goes dock → switch. Remember to export CKROOT before running tests (otherwise an old build is served).
+
+## 1797117078-0028 — the guidance box owns the workflow (JD rule)
+- RULE (JD, Dec 12): the message list shows only what the two people wrote (text/photos). No event cards, no system lines. Everything workflow (offers, counters, trades, deal steps, baskets) lives in the guidance box.
+- Guidance box (`flowOf` + `flowHTML(F,th)`, class `flow f-<k>`): same look at every step — progress line (Offer · Agree · Handoff · Paid/Swapped · Done), eyebrow (Your move / Waiting on X / Next step / Done) + what it is, title, sentence, buttons, History (`flowHist`: every offer, counter, trade change and deal step with date and time; `st.flHist`), ? (flowSheet).
+- Deal steps right from chat: data-fds="meet" / "pay"; rating opens the deal page. Composer Deal button removed.
+- Deal page: the five step boxes sit inside the How deals work box (`.dhowbox`).

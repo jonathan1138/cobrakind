@@ -31,4 +31,5 @@ with sync_playwright() as pw:
     for i in [101,102,103,104,105,106]:
         go(pg,'#messages-%d'%i,1500);pg.screenshot(path=f'/tmp/flow/{tag}_{i}.png')
         print(i,pg.evaluate("(()=>{const f=document.querySelector('.thpane .flow');return [f?f.className:'none',f?f.innerText.replace(/\\s+/g,' ').slice(0,140):'',document.querySelectorAll('[data-dealbtn]').length,[...document.querySelectorAll('.thpane .fb')].map(b=>Math.round(b.getBoundingClientRect().height)).join(','),Math.round(document.querySelector('#compose').getBoundingClientRect().bottom),innerHeight]})()"))
+    go(pg,'#deal-9001',1500);pg.screenshot(path=f'/tmp/flow/{tag}_deal.png')
     print([e for e in errs if 'ERR_FAILED' not in e][:5])
