@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797113250-0cb9
+  - Latest version: 1797115450-0dde
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1918,3 +1918,11 @@ Built on top of 1796922100-de63.
 - Card art (`.tcob`) in a listing photo keeps its 63:88 shape, centred (no tall black column).
 - Phone listing dock: Request to buy / Sell is an edge-to-edge square 48px bar (no padding, no rounding).
 - Item map filters read All / Wants / Sellers; subtitle "Wants and sellers near you".
+
+## 1797115450-0dde — the deal layer in a chat
+- Texts are plain bubbles. Offers, counters, deal proposals, trades and deals render as event cards (`.evt`: icon, uppercase label, one sentence, status tag; "Your move" tag flashes the card below). No buttons in the history.
+- `flowOf(th)` → one place for what to do next, `flowHTML` renders it between `#msgs` and `#compose`: `.flow.now` (marigold "Your move" card with the action buttons; keeps the old data-acc / data-cnt / data-dec / data-cdeal / data-ndeal handlers, adds data-trx="action:tradeId"), `.flow.slim` for wait / none / deal / done.
+- Deal button in the composer only once a deal is open; it opens the deal. "How deals work" sheet replaced by `flowSheet` (trade or price steps, "You are here").
+- `#msgs` height subtracts `--flh` (flow card height). Per-message "You, 5m ago" replaced by time lines after 1h gaps; swipe left reveals each time (`.mts`, mine slide, theirs' times slide in).
+- Swipe-back flicker: no backdrop-filter on `.thpane` or bubbles.
+- Tests: tools/check/chat/flow_shots.py [light] [desktop], flow_actions.py.

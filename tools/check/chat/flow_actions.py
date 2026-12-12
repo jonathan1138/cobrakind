@@ -1,0 +1,20 @@
+import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+from harness import *
+from playwright.sync_api import sync_playwright
+SEED=open(__file__.replace('flow_actions','flow_shots')).read().split('SEED=r"""')[1].split('"""')[0]
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    ctx,pg,errs=page(b,True,False,SEED)
+    pg.goto(BASE+'#home');pg.wait_for_timeout(1400)
+    F=lambda:pg.evaluate("(()=>{const f=document.querySelector('.thpane .flow');return f?f.className+' | '+f.innerText.replace(/\\s+/g,' ').slice(0,90):'none'})()")
+    tap=lambda sel,w=900:(pg.locator(sel).first.tap(),pg.wait_for_timeout(w))
+    go(pg,'#messages-101',1200);tap('[data-flowgo]',300);print('flash',pg.evaluate("document.querySelector('.thpane .flow').classList.contains('flashme')"))
+    tap('[data-flhow]',500);print('sheet',pg.evaluate("document.querySelector('#dsheet h2').textContent+' / '+document.querySelector('.flsteps li.now').innerText"));pg.screenshot(path='/tmp/flow/sheet.png');tap('.dsok',300)
+    tap('.flow [data-acc]',1500);print('after accept',pg.evaluate('location.hash'))
+    go(pg,'#messages-101',1200);print(' 101 now',F(),pg.evaluate("document.querySelectorAll('[data-dealbtn]').length"))
+    go(pg,'#messages-102',1200);tap('.flow [data-cdeal]',1500);print('102 confirm ->',pg.evaluate('location.hash'),F())
+    go(pg,'#messages-104',1200);tap('.flow [data-wd]',1200);print('104 withdraw ->',F())
+    go(pg,'#messages-103',1200);tap('.flow [data-mo]',1200);print('103 offer sheet',pg.evaluate("!!document.querySelector('#intm:not([hidden]) , .sheet')"))
+    pg.goto(BASE+'#home');pg.wait_for_timeout(800);go(pg,'#messages-106',1200);tap('.flow [data-trx]',800);pg.screenshot(path='/tmp/flow/ask.png')
+    ok=pg.locator('button:has-text("Decline")').last;ok.tap();pg.wait_for_timeout(1200);print('106 decline ->',pg.evaluate('location.hash'),F())
+    print([e for e in errs if 'ERR_FAILED' not in e][:5])
