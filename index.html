@@ -6438,6 +6438,27 @@ html body .thpane .flow .flb .fb:first-child:not(.txt){flex:1 1 auto}
 .dhowbox{margin:14px 0 4px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.1)}
 html body .dhowbox .dsteps{margin:0}
 html body .dhowbox .dhow{margin:8px 0 0;padding:0 4px;border:0;background:none}
+
+/* the ticket switch in the deal colours (JD, Dec 12): buy green, sell red, trade in Cobra Kind's colour for the side. A pill slides between them */
+html body .kindsw{position:relative;isolation:isolate}
+html body .kindsw::before{content:'';position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 5px);border-radius:9px;background:var(--upc);transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .28s}
+html body .kindsw.wside::before{background:var(--dnc)}
+html body .kindsw[data-on=trade]::before{transform:translateX(calc(100% + 4px));background:var(--cobra)}
+html body .kindsw.wside[data-on=trade]::before{background:var(--kind)}
+html body .kindsw button,html body .kindsw button.on{background:transparent!important;box-shadow:none!important;transition:color .25s}
+html body .kindsw button[data-kind=price]{color:var(--upc)}
+html body .kindsw.wside button[data-kind=price]{color:var(--dnc)}
+html body .kindsw button[data-kind=trade]{color:var(--cobra)}
+html body .kindsw.wside button[data-kind=trade]{color:var(--kind)}
+html body .kindsw[data-on=price] button[data-kind=price],html body .kindsw[data-on=trade] button[data-kind=trade]{color:#0B0A08!important;font-weight:600}
+@media (prefers-reduced-motion:reduce){html body .kindsw::before{transition:none}}
+/* the send buttons match: solid green to buy, red to sell, the trade colour to trade */
+html body #intm .sheet.isbid .pgo.a[data-send]{background:var(--upc)!important;background-image:none!important;color:#06210F!important;border-color:transparent!important;box-shadow:none!important}
+html body #intm .sheet.issell .pgo.b[data-send]{background:var(--dnc)!important;background-image:none!important;color:#2A0710!important;border-color:transparent!important;box-shadow:none!important}
+html body #intm .trsheet.wside .pgo.trgo{background:var(--kind)!important}
+/* switching: the body of the panel fades across while the switch slides */
+html body #intm .sheet.kswapin>:not(.sheethd):not(.kindsw){animation:ksIn .26s ease-out both}
+@keyframes ksIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -10319,9 +10340,18 @@ async function openTrade(o,edit){const x=o.post,who=o.who,want=x.side==='want',f
  let D=st.trDraft;
  if(edit)D={key:o.key,edit:edit.id,give:edit.give.map(i=>({...i})),get:edit.get.map(i=>({...i})),cash:edit.cash||0,msg:edit.msg||''};
  else if(!D||D.key!==o.key||D.edit){const it=await trListingItem(x);D={key:o.key,give:want?[it]:[],get:want?[]:[it],cash:0,msg:want?`Hi ${first}, I have the one you want. Would you trade for some of yours?`:`Hi ${first}, would you take these in trade?`}}
- D.o={post:x,key:o.key,who,pm:o.pm,fc:o.fc};st.trDraft=D;trBuilder(D)}
+ D.o={post:x,key:o.key,who,pm:o.pm,fc:o.fc};st.trDraft=D;return trBuilder(D)}
 /* one ticket, two ways to deal (JD, Dec 12): a switch at the top of the request sheet and the trade builder flips between them */
-const kindSw=(cur,want)=>`<div class="kindsw" role="tablist" aria-label="How you want to deal">${[['price',want?'Sell for cash':'Buy for cash',''],['trade','Offer a trade',TRADE_I]].map(([k,l,i])=>`<button type="button" role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}${k==='trade'?' tr':''}" data-kind="${k}">${i}${l}</button>`).join('')}</div>`;
+/* the switch slides and the panel grows or shrinks in place, rather than a new sheet replacing the old one */
+const kindSw=(cur,want)=>`<div class="kindsw${want?' wside':''}" data-on="${st.kswap?st.kswap.from:cur}" role="tablist" aria-label="How you want to deal">${[['price',want?'Sell for cash':'Buy for cash',''],['trade','Offer a trade',TRADE_I]].map(([k,l,i])=>`<button type="button" role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}${k==='trade'?' tr':''}" data-kind="${k}">${i}${l}</button>`).join('')}</div>`;
+async function kindSwap(box,go,to){const old=box.querySelector('.sheet'),h0=old?old.getBoundingClientRect().height:0;
+ st.kswap={from:to==='trade'?'price':'trade'};try{await go()}finally{st.kswap=null}
+ const sh=box.querySelector('.sheet');if(!sh||sh===old)return;const sw=sh.querySelector('.kindsw');
+ sh.classList.add('kswapin');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(sw)sw.dataset.on=to}));
+ const h1=sh.getBoundingClientRect().height;if(h0&&Math.abs(h1-h0)>2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  sh.style.height=h0+'px';sh.style.overflow='hidden';sh.getBoundingClientRect();sh.style.transition='height .3s cubic-bezier(.2,.8,.2,1)';sh.style.height=h1+'px';
+  setTimeout(()=>{sh.style.height='';sh.style.transition='';sh.style.overflow=''},320)}
+ setTimeout(()=>sh.classList.remove('kswapin'),400)}
 async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side==='want',first=who.n.split(' ')[0];
  const I=await trInfo([...D.give,...D.get]),V=trVals(D),cs=D.cash>0?'me':D.cash<0?'them':'none',amt=Math.abs(D.cash||0);
  const row=(i,side,k)=>`<div class="trrow"><span class="trth">${trArt(i,I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.v)}</b>${i.lock?'<span class="trlk" title="The listing">Listing</span>':`<button type="button" class="mpi x" data-trrm="${side}:${k}" aria-label="Remove ${esc(i.t)}">×</button>`}</div>`;
@@ -10330,7 +10360,7 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  const even=Math.abs(V.gap)>tol&&D.give.length&&D.get.length&&nc!==(D.cash||0)?`<button type="button" class="linkbtn treven" data-treven="${nc}">Even it out: ${nc>0?`you add ${money(nc)}`:nc<0?`${esc(first)} adds ${money(-nc)}`:'no cash'}</button>`:'';
  const ok=D.give.length&&(D.get.length||D.cash<0);
  const sh=box.querySelector('.trsheet'),y0=sh&&!sh.dataset.sub?sh.scrollTop:0;
- box.innerHTML=`<div class="sheet post trsheet" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="sheethd"><h2 id="tr-h">${D.edit?'Change your trade offer':'Offer a trade to '+esc(first)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>${D.edit?'':kindSw('trade',want)}
+ box.innerHTML=`<div class="sheet post trsheet${want?' wside':''}" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="sheethd"><h2 id="tr-h">${D.edit?'Change your trade offer':'Offer a trade to '+esc(first)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>${D.edit?'':kindSw('trade',want)}
  <p class="small trlead">Put your things up against ${want?'what '+esc(first)+' wants':esc(first)+'’s'}. Add cash on either side to even it out.</p>
  ${side('get','You get',D.get,want?`<div class="tradd"><button type="button" class="trbtn" data-trtheirs="1">＋ Ask for something of ${esc(first)}’s</button></div>`:'')}
  <div class="trswap" aria-hidden="true">${TRADE_I}</div>
@@ -10345,7 +10375,7 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  const re=()=>trBuilder(D);
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
- {const k=box.querySelector('.kindsw [data-kind=price]');if(k)k.onclick=()=>openContact(x,who,D.o.pm||(want?'sell':'buy'),D.o.fc)}
+ {const k=box.querySelector('.kindsw [data-kind=price]');if(k)k.onclick=()=>kindSwap(box,()=>openContact(x,who,D.o.pm||(want?'sell':'buy'),D.o.fc),'price')}
  box.querySelector('[data-trcancel]').onclick=async()=>{if(!D.edit&&(D.give.length+D.get.length>1)&&!(await ckAsk({title:'Discard this trade offer?',body:'What you put together is not kept.',ok:'Discard',danger:true})))return;st.trDraft=null;box.hidden=true};
  box.querySelectorAll('[data-trrm]').forEach(b=>b.onclick=()=>{const [s,k]=b.dataset.trrm.split(':');D[s].splice(+k,1);re()});
  box.querySelectorAll('[data-trcs]').forEach(b=>b.onclick=()=>{const k=b.dataset.trcs,a=Math.abs(D.cash||0)||(V.gap>0&&k==='me'?trCashUp(V.gap):V.gap<0&&k==='them'?Math.floor(-V.gap/5)*5:0);D.cash=k==='me'?a:k==='them'?-a:0;re()});
@@ -10540,13 +10570,13 @@ function openContact(x,who,mode,fromChat){
   ${priced?`<p class="reqnote">This is a request, not a purchase. Nothing is final until you and ${esc(first)} both confirm the deal.</p>`:''}<p class="small" style="margin-top:10px">Your exact address is never shared. ${esc(first)} sees your name, rating and distance.</p>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${want?'b':'a'}" data-send="1">${esc(sendTxt(p))}</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
-  {const k=box.querySelector('.kindsw [data-kind=trade]');if(k)k.onclick=()=>openTrade({post:x,key:x.key,who,pm:mode,fc:fromChat})}
+  {const k=box.querySelector('.kindsw [data-kind=trade]');if(k)k.onclick=()=>kindSwap(box,()=>openTrade({post:x,key:x.key,who,pm:mode,fc:fromChat}),'trade')}
   const m=box.querySelector('#ctm');m.oninput=()=>{f.msg=m.value;f.msgEd=1};
   /* the price changes in place (JD, Dec 12): no redraw, so nothing on screen moves. The note under it, the send button and, until
      you write your own, the message follow the price */
   const upd=()=>{const q=Number(f.price)||0;const n=box.querySelector('#ctpn');if(n)n.textContent=noteTxt(q);const sb=box.querySelector('[data-send]');if(sb)sb.textContent=sendTxt(q);
    if(mode==='buy'&&!f.msgEd){f.msg=buyMsg(q);const t=box.querySelector('#ctm');if(t)t.value=f.msg}};
-  const pi=box.querySelector('#ctp');if(pi)pi.oninput=()=>{f.price=pi.value.replace(/[^\d]/g,'').slice(0,8);pi.value=f.price;upd()};
+  const pi=box.querySelector('#ctp');if(pi){pi.oninput=()=>{const v=pi.value.replace(/[^\d]/g,'').slice(0,8);if(v!==pi.value)pi.value=v;f.price=v;upd()};pi.onchange=pi.onkeyup=pi.oninput}
   box.querySelectorAll('.ctfile').forEach(i=>i.onchange=async()=>{for(const fl of [...i.files].slice(0,5-ph.length))ph.push(await shrinkImage(fl,900));const y=box.querySelector('.sheet').scrollTop;draw();box.querySelector('.sheet').scrollTop=y});
   box.querySelectorAll('[data-ctrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.ctrm,1);draw()});
   box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{f.price=String(Math.max(0,(Number(f.price)||0)+(+b.dataset.st)));if(pi)pi.value=f.price;upd()});

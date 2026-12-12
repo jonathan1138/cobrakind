@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797117078-0028
+  - Latest version: 1797117658-eb7c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1938,3 +1938,9 @@ Built on top of 1796922100-de63.
 - Guidance box (`flowOf` + `flowHTML(F,th)`, class `flow f-<k>`): same look at every step — progress line (Offer · Agree · Handoff · Paid/Swapped · Done), eyebrow (Your move / Waiting on X / Next step / Done) + what it is, title, sentence, buttons, History (`flowHist`: every offer, counter, trade change and deal step with date and time; `st.flHist`), ? (flowSheet).
 - Deal steps right from chat: data-fds="meet" / "pay"; rating opens the deal page. Composer Deal button removed.
 - Deal page: the five step boxes sit inside the How deals work box (`.dhowbox`).
+
+## 1797117658-eb7c — ticket switch colours and in-place swap
+- `.kindsw` is a sliding pill (`::before`, `data-on`): buy green (--upc), sell red (--dnc, `.wside`), trade --cobra (have side) / --kind (want side). Send buttons match (solid green / red / trade colour).
+- `kindSwap(box,go,to)`: renders the other sheet, keeps the switch where it was then slides it, animates the panel height from old to new, fades the body in (`.kswapin`). openTrade now returns trBuilder's promise.
+- Price field also listens to change / keyup.
+- Test: tools/check/trade/ticket_switch.py [light].
