@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797091586-c7e4
+  - Latest version: 1797093519-1a62
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1867,3 +1867,12 @@ Built on top of 1796922100-de63.
   - Chat: `trBubble` inside messages that have `m.trade`. `needsAction` returns 'trade'.
   - Deals: a "Trade offers" card (`trRow`) and a "Trades" card for deals with role 'trade'. The deal page has trade copy (Swapped instead of Paid, a Value line, a link to the trade).
 - Tests: tools/check/trade/trade_flow.py [light] [desktop] and trade_more.py (Find an item, withdraw, series picker).
+
+## 1797093519-1a62: pull down at the top of a docked list lowers the panel; softer dropdown labels
+- **Pulling the docked panel back down.** The dock's touchstart now also runs while docked (scrollY within 1px of LF.S; if the page is scrolled past the dock it does nothing).
+  - `lfScroller` finds the list under the finger. If that list is scrolled, the list scrolls natively. If it is at its top (or there is no list), a downward pull moves the page and the panel comes down.
+  - On release: a short tug (under 48px, no flick) springs back to docked; otherwise the usual glide/settle.
+  - This replaces the iOS stretch of the panel's list away from its top.
+  - No refresh. If markets ever get live data, a refresh could take the first pull.
+- **Labels.** The label inside the item-page dropdowns (Condition, Decade, Era, Mileage…) is weight 400 at 72% opacity, so it reads as a label, not a button.
+- Test: tools/check/l2sheet/pull_down.py
