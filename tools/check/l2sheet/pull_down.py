@@ -20,6 +20,6 @@ with sync_playwright() as pw:
         pg.evaluate(TOP);pg.wait_for_timeout(300)                  # the list reaches its top
         drag(350,600,wait=1500);d=pg.evaluate(S)                  # now the panel comes down
         drag(600,250);drag(600,250);pg.evaluate("(()=>{const p=document.querySelector('#band .mppanel');if(p)p.scrollTop=0})()");pg.evaluate(TOP);pg.wait_for_timeout(300);e1=pg.evaluate(S)  # dock again, list at top
-        drag(350,372,steps=6,wait=1500);f=pg.evaluate(S)          # a small pull springs back
+        pg.wait_for_timeout(500);drag(350,372,steps=14,wait=1500);f=pg.evaluate(S)          # a small pull springs back
         print(h,'docked',a,'list down',b1,'list up',c,'pulled',d,'redocked',e1,'small pull',f)
     print([x for x in errs if 'ERR_FAILED' not in x][:3])

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797106889-76d0
+  - Latest version: 1797108496-3c1b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1896,3 +1896,19 @@ Built on top of 1796922100-de63.
   - My listings (#me-posts): an "In your baskets" card lists your pieces, each with its basket.
 - Fixed: hardware drawings in basket item cards ran over the title (`.clit .clart` now clips).
 - Test: tools/check/baskets/pieces.py [light] [desktop]
+
+## 1797108496-3c1b: private (staged) listings; scroll smoothness on phones
+- **Private listings.** The things in your own private baskets and showcases are listings too, private to you. `bkBuildIdx` now includes your have baskets of any visibility; entries off the market carry `priv` (`bk.staged`, `bk.priv`, `bk.vis`, `bk.k`).
+  - Their price is the item's own (`mi.ask`, else fair value).
+  - Their listing page reads "Private listing / Your price when it goes public" with a Make it public button.
+  - My listings has a "Private listings" card (lock icon, basket name, Make public).
+  - The basket page shows "Private listing ›" plus Make public / Make private on each of your pieces. Trades already offer them (From your baskets).
+  - `bkPubSheet` (one delegated button, `data-pubkey`): set a price, then the item is public (`mi.pub=true`, `mi.ask`). It shows on its item board and in the Aggregator, still part of its basket. Tap again to make it private.
+  - Public lists (`bkListings`, `bkAggRows`) skip private entries.
+- **Scroll smoothness** (profiled with tools/check/l2sheet/scroll_perf.py: 60fps steady even at 4x CPU slowdown in Chrome; the iPhone-specific costs were):
+  - Phone header was live glass (backdrop blur over the moving page and panel), re-blurred every frame. It is now solid `var(--pg)` on phones, which looks the same as before apart from the faint smudges. `.totop` is solid too.
+  - The scroll lock looked up open overlays with a whole-page query on every touchmove (a non-passive listener, so iOS waited on it). Now it looks once per touch (`O` at touchstart).
+  - The boxes that shrink and fade while a board or market panel docks get `.lfel` (will-change transform/opacity) while the dock is on, so their art isn't repainted every frame.
+  - `#band .mppanel` and `.book .lvcol` have `overscroll-behavior:contain` on phones.
+- pull_down.py: the short tug is now slow (14 steps), because bunched CDP events read as a flick (which is meant to open the panel).
+- Test: tools/check/baskets/private.py
