@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797108496-3c1b
+  - Latest version: 1797113250-0cb9
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1912,3 +1912,9 @@ Built on top of 1796922100-de63.
   - `#band .mppanel` and `.book .lvcol` have `overscroll-behavior:contain` on phones.
 - pull_down.py: the short tug is now slow (14 steps), because bunched CDP events read as a flick (which is meant to open the panel).
 - Test: tools/check/baskets/private.py
+
+## 1797113250-0cb9 — Browse menu stacking, card photo, square dock bar, map labels
+- LF dock boxes get `.lfel` (will-change) only while moving (`LF.mv` in lfApply); an open `.menu` lifts its `.lfx/.lfel` box to z-index 40 so Browse sits over the price row.
+- Card art (`.tcob`) in a listing photo keeps its 63:88 shape, centred (no tall black column).
+- Phone listing dock: Request to buy / Sell is an edge-to-edge square 48px bar (no padding, no rounding).
+- Item map filters read All / Wants / Sellers; subtitle "Wants and sellers near you".
