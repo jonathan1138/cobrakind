@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797087564-f4e8
+  - Latest version: 1797089111-271d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1834,3 +1834,16 @@ Built on top of 1796922100-de63.
 - `restoreInner(h)` runs on back navigation, from route's `backY` branch. It puts each panel back to its saved spot and keeps re-applying it for about 1.8 s while the panels redraw. It stops as soon as you touch, scroll the wheel or press a key. SNAP keys have no '#'.
 - Test: /tmp/bk.py (market → tab → dock → scroll panel → tap a card that is on screen → edge swipe). The inner scroll now matches on funko/st, pinball/act and games/top; before this change it was 0.
 - Test note: tapping a link with Playwright's locator.tap() scrolls it into view first, which resets the panel scroll. Tap screen coordinates instead.
+
+## 1797089111-271d: Back returns to exactly how you left it; filter menus sorted A–Z
+- Top 100 filter menus (makers, eras, decades, brands…) are sorted A–Z, with numbers in numeric order, in `mpTop`.
+- **No flash on the way back.**
+  - `addJoinBtn` now runs (awaited) inside `route` before the page scrolls. Before, it ran from a setTimeout after ck:routed, which added 54px after the dock was measured, so the page landed at 339 and slid to 393.
+  - The edge pull's `clean` calls `settleNow(sn,want)`. In one frame it pins the panel at once (`lfMeasure`, skipping the 80ms wait), scrolls (with `lfApply`), and restores the SCRL rows and INNER lists.
+  - Result: the first frame shows the page as it was (tools/check/l2sheet/back_frames.py).
+- **In-page stops.**
+  - `ckStop({run,after})` (phones) saves the page as it is under 'page~n' (SNAP plus `STOPS`) and adds it to the back stack.
+  - `goBack` checks for a stop first. If the stop is on the current page, it runs `run` and then fires 'ck:local', which the edge pull's clean also listens for; then `after`. If the stop is on another page, it goes there and then runs the stop.
+  - Used by the Activity chart pop-up buttons ("See the most for sale" and others): `go(t,k)` makes a stop, so Back returns to Activity with that chart pop-up open again.
+  - Test: tools/check/l2sheet/back_stop.py.
+- SNAP keeps 8 pages now (was 6).

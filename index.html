@@ -10846,7 +10846,6 @@ async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf
  const paint=()=>{const o=on();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.innerHTML=o?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg>Joined':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>Join market';b.setAttribute('aria-label',o?`Leave ${I.names[s]}`:`Join ${I.names[s]}`)};
  b.onclick=()=>{if(on()){all.forEach(k=>st.interests.delete(k));toast('Left '+I.names[s])}else{st.interests.add(s);toast('Joined '+I.names[s]+'. It shows in Choose a market')}saveInterests();paint()};
  paint();const w=document.createElement('div');w.className='mjrow';w.appendChild(b);h1.after(w)}
-addEventListener('ck:routed',()=>{setTimeout(()=>{try{addJoinBtn()}catch(e){}},0)});
 async function favList(){const I=await aggIndex();return [...st.interests].filter(s=>I.catTab[s]).map(s=>({s,n:I.names[s],t:TABS.find(t=>t[0]===I.catTab[s])[1],href:'#'+(LIVE[s]||'cat-'+s),live:!!LIVE[s]}))}
 async function profSection(sec){
  const p=st.prof;
@@ -11278,7 +11277,20 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey
  exSib={from:cur,to};
  if(!TOUCHNAV){e.preventDefault();if(exBase===to&&a.classList.contains('brbrowse')){exBase=null;history.back()}else location.replace('#'+to)}},true);
 function parent(h){let m;if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
-const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();const prev=stack.length?stack[stack.length-1]:parent(cur);if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
+const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();let prev=stack.length?stack[stack.length-1]:parent(cur);
+ /* the step before is a place on a page (see ckStop): put that page back the way it was */
+ const stop=STOPS.get(prev);if(stop){const sn=SNAP.get(prev),base=prev.split('~')[0];STOPS.delete(prev);stack[stack.length-1]=base;
+  const fin=()=>{if((location.hash||'#home').slice(1)!==base)return;if(sn&&!frozen)scrollTo(0,sn.y);if(sn)restoreInner(base,sn);dispatchEvent(new Event('ck:local'));if(stop.after)setTimeout(()=>{if((location.hash||'#home').slice(1)===base)stop.after()},300)};
+  const run=()=>Promise.resolve().then(stop.run).catch(()=>{}).then(fin);
+  if(base===cur){run();return}
+  addEventListener('ck:routed',run,{once:true});prev=base}
+ if(!stack.length)stack.push(prev);goingBack=true;const sn=SNAP.get(prev);backY=sn?sn.y:null;NAV.h=prev};
+/* IN-PAGE STOPS (JD, Dec 12: "when clicking from markets, freeze exactly where we are… any click forward should bring me back to that
+   freeze state"). A button that jumps somewhere else on the same page, like a chart's "See the most for sale", is a step Back returns
+   through: the page as it was is kept (picture, scroll, lists) with a way to put it back, under the key 'page~n'. Phones only, like the stack */
+const STOPS=new Map();let stopN=0;
+function ckStop(o){if(!TOUCHNAV)return;const h=(location.hash||'#home').slice(1),k=h+'~'+(++stopN);snapPut(k);STOPS.set(k,o);
+ if(stack[stack.length-1]===h)stack[stack.length-1]=k;else stack.push(k);stack.push(h)}
 /* an in-page Back to a named page (the chat's arrow back to Messages): if that is the page before, it is a real step back, so the
    edge pull never bounces you into the chat again; otherwise the chat is swapped for it, not stacked under it */
 const backTo=h=>{const cur=(location.hash||'#home').slice(1);if(stack.length>1&&stack[stack.length-2]===h){if(TOUCHNAV)goBack();else history.back();return}if(TOUCHNAV){if(stack[stack.length-1]===cur)stack.pop();NAV.h=h}else location.replace('#'+h)};
@@ -11300,11 +11312,10 @@ const INNER='#band .mppanel,.book .lvcol';
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
  const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
- SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>6)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
-/* back on a page: once its panels have drawn (data can arrive a moment later), put each inner list where it was */
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 /* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
    held for a short while, and let go the moment you touch or scroll */
-function restoreInner(h){h=String(h).replace(/^#/,'');const sn=SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
+function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
  const quit=()=>{stop=true};['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,quit,{once:true,passive:true,capture:true}));
  const go=()=>{if(stop||(location.hash||'#home').slice(1)!==h)return;
   app.querySelectorAll(INNER).forEach((el,i)=>{const y=sn.iv[i]||0;if(y&&Math.abs(el.scrollTop-y)>2&&el.scrollHeight-el.clientHeight>=y-2)el.scrollTop=y});
@@ -11410,6 +11421,13 @@ function underlay(){const U=document.createElement('div');U.className='ckunder';
  {const mb=st.mapBack;if(mb&&mb.post&&mb.shot&&'#'+prevHash()===mb.h)U.appendChild(mb.shot.cloneNode(true))}
  const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);
  if(n&&sn.sc.length){const L=n.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}return U}
+/* after a pull back, all in the frame before the page shows: pin the market panel or board straight away (it normally waits 80ms
+   for things to settle), then put the page, its sideways rows and the lists inside its panels where the picture had them. So the top
+   of the page never flashes on the way back */
+function settleNow(sn,want){try{clearTimeout(lfT);if(!LF.touch&&!LF.mom&&!LF.anim)lfMeasure()}catch(e){try{lfOff()}catch(x){}}
+ for(let k=0;k<3&&want!=null&&Math.abs(scrollY-want)>1;k++){scrollTo(0,want);try{if(LF.on)lfApply()}catch(e){}}if(!sn)return;
+ if(sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
+ const iv=sn.iv||[];app.querySelectorAll(INNER).forEach((el,i)=>{if(iv[i])el.scrollTop=iv[i]})}
 function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);U.querySelector('.ckshade').style.opacity=.55*(1-f)}
 (()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[],pre=null,preT=0;const EDGE=44;
  const dropPre=()=>{clearTimeout(preT);if(pre){pre.remove();pre=null}};
@@ -11436,7 +11454,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
     if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
-    requestAnimationFrame(()=>{if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}endPull(want);u.remove()})};addEventListener('ck:routed',clean,{once:true});setTimeout(clean,1800);goBack()});
+    requestAnimationFrame(()=>{endPull(want);settleNow(sn,want);u.remove()})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()});
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
@@ -12631,12 +12649,12 @@ function mpWV(key,D,tk,A){const days=A.tf[2],R=rng('mpwv'+key+tk+D.W.key),sw=Mat
   return {x,w,wc:(R()-.38)*sw*100,v,vc:(R()-.4)*sw*120}});
  return {w:[...L].sort((a,b)=>b.w-a.w).slice(0,5),v:[...L].sort((a,b)=>b.v-a.v).slice(0,5)}}
 function mpTileOpen(key,S,k,go){const A=S._A;if(!A)return;const t=A.tiles.find(x=>x.k===k);if(!t)return;const a=t.a,f=t.money?money:v=>t.k==='dem'?v.toFixed(2)+'×':fmt(Math.round(v));
- const acts=[];if(t.act)acts.push({label:t.act[1],run:()=>{$('#intm').hidden=true;go(t.act[0])}});
+ const acts=[];if(t.act)acts.push({label:t.act[1],run:()=>{$('#intm').hidden=true;go(t.act[0],k)}});
  openDetail({tone:t.cls==='ka'?'a':t.cls==='kb'?'b':'n',title:t.l,tag:A.tf[1],sub:esc(t.note),media:`<div class="mpdch">${mpChart([{a,cls:t.cls||(t.c>=0?'up':'dn'),label:t.l}],{money:t.money,bars:t.bars,from:A.tf[4],h:140,label:t.l+' over '+A.tf[1]})}</div>`,
   rows:[[t.bars?'Total':'Now',t.v],...(t.bars?[['Busiest stretch',fmt(Math.round(Math.max(...a)))]]:[['Start of period',f(a[0])],['High',f(Math.max(...a))],['Low',f(Math.min(...a))]]),['Change',mpPct(t.c)]],actions:acts})}
 /* ---- Top 100 ---- */
 function mpTop(key,D,E,S){const C=MPCFG[key];
- const sel=C.fil.map(([k,all])=>`<label class="mpsel"><span class="vh">${all.replace('All ','')}</span><select data-mpf="${k}">${[`<option value="">${all}</option>`,...D.opts[k].map(([v,n])=>`<option value="${esc(v)}"${S.f[k]===v?' selected':''}>${esc(v)} (${fmt(n)})</option>`)].join('')}</select></label>`).join('');
+ const sel=C.fil.map(([k,all])=>`<label class="mpsel"><span class="vh">${all.replace('All ','')}</span><select data-mpf="${k}">${[`<option value="">${all}</option>`,...[...D.opts[k]].sort((x,y)=>String(x[0]).localeCompare(String(y[0]),undefined,{numeric:true,sensitivity:'base'})).map(([v,n])=>`<option value="${esc(v)}"${S.f[k]===v?' selected':''}>${esc(v)} (${fmt(n)})</option>`)].join('')}</select></label>`).join('');
  let h=`<p class="mpmeta">Ranked by trusted reviews, out of 100. ${MPMIN} reviews to rank. New ranks every Sunday, next in ${D.W.next}.</p><div class="mpfil">${sel}</div>`;
  if(E)return h+mpEmptyCard(MPI.cup,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate',`Review a ${C.n1} you know`]])+mpThanks();
  /* FILTERED TOP 100 (JD, Dec 11): a filter ranks its own field: "Stern" is the top 100 Stern machines, "1980s" the top 100 1980s games,
@@ -12685,7 +12703,8 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
  try{mpGrip()}catch(e){}
  const re=()=>{const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))};
- const go=t=>{const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
+ const go=(t,k)=>{if(k){const p={t:S.t,v:S.v,vshown:S.vshown};ckStop({run:()=>{Object.assign(S,p);return mpMount(key)},after:()=>mpTileOpen(key,S,k,go)})}
+  const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
  el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;re()});
  el.querySelectorAll('[data-mpst]').forEach(x=>x.onclick=()=>mpTileOpen(key,S,x.dataset.mpst,go));
@@ -13046,6 +13065,8 @@ async function route(){try{sweepPosts()}catch(e){}
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
  try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock:not(.jdock)'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
+ /* the Join button is part of the page before anything measures or scrolls it (added after, it pushed the page down 54px) */
+ try{await addJoinBtn()}catch(e){}
  if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null){scrollTo(0,backY);restoreInner(h)}else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
