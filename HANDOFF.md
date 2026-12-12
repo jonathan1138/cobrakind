@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797115450-0dde
+  - Latest version: 1797116367-4140
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1926,3 +1926,9 @@ Built on top of 1796922100-de63.
 - `#msgs` height subtracts `--flh` (flow card height). Per-message "You, 5m ago" replaced by time lines after 1h gaps; swipe left reveals each time (`.mts`, mine slide, theirs' times slide in).
 - Swipe-back flicker: no backdrop-filter on `.thpane` or bubbles.
 - Tests: tools/check/chat/flow_shots.py [light] [desktop], flow_actions.py.
+
+## 1797116367-4140 — one ticket for cash or trade
+- `kindSw(cur,want)` switch ("Buy/Sell for cash" | "Offer a trade") at the top of the request sheet (`openContact`, when the listing is in POSTREG) and the trade builder (not when editing). Switching keeps the original mode via `D.o.pm` / `D.o.fc`.
+- Phones: the in-page Offer a trade button is hidden; the bottom dock is the one button ("$X asking · or trade", want side "Cash or trade"). Desktop keeps both buttons.
+- Chat "No offer yet" line has one button now (Make an offer); trade is in its switch.
+- trade_flow.py on phones goes dock → switch. Remember to export CKROOT before running tests (otherwise an old build is served).

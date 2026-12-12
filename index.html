@@ -6394,6 +6394,18 @@ html body .thpane .flow.slim .fb:is(.txt,.no){padding:0 6px}
 .flsteps li.done{opacity:.55}
 .flsteps li em{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:8px;background:var(--cobra);color:#1A1203;font:600 11px/1.5 Inter,sans-serif;font-style:normal}
 .flow.slim .flx{flex:1 1 auto}
+
+/* the ticket's switch: cash or trade (JD, Dec 12) */
+.kindsw{display:flex;gap:4px;margin:0 0 14px;padding:3px;border-radius:12px;background:rgba(255,255,255,.06)}
+.kindsw button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;border:0;border-radius:9px;background:transparent;color:var(--mist);font:500 13px Inter,sans-serif;cursor:pointer}
+.kindsw button.on{background:var(--pg);color:var(--bone);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
+.kindsw button.tr.on{color:var(--cobra)}
+.kindsw .tri{width:14px;height:14px}
+/* phones: one button at the bottom; the trade side is in its ticket */
+@media(max-width:760px){
+ html body .ppg:not(.minep) .ppacts .pa[data-pa="trade"]{display:none!important}
+ html body .ppg:not(.minep) .pphead .ppacts:has([data-pa="trade"]){grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body>
@@ -10206,7 +10218,7 @@ async function viewPost(key){
  ${mkt}
  ${sim.length?`<section class="ppsim"><h3>More like this nearby</h3><div class="simgrid">${sim.map(simRow).join('')}</div></section>`:''}
  <p class="small ppsafe">Meet somewhere public, check it before you pay, and never pay by gift card or wire.</p>
- ${me?'':BKW?`<div class="dock ppdock"><a class="btn ${want?'b':'a'}" href="#basket-${esc(BK.id)}"><b>${want?'Offer the whole lot':'Buy the whole basket'}</b><span>${money(BK.total)} for ${BK.n}</span></a></div>`:`<div class="dock ppdock">${want?`<button class="btn b" data-pa="sell"><b>${rsP?'Offer sent':'Offer to sell'}</b><span>${rsP?'See your chat':'To '+esc(who.n.split(' ')[0])+', I have one'}</span></button>`:`<button class="btn a" data-pa="buy"><b>${rsP?'Request sent':'Request to buy'}</b><span>${rsP?'See your chat':x.open?'Name your price':esc(priceTxt)+' asking'}</span></button>`}</div>`}</div>`;
+ ${me?'':BKW?`<div class="dock ppdock"><a class="btn ${want?'b':'a'}" href="#basket-${esc(BK.id)}"><b>${want?'Offer the whole lot':'Buy the whole basket'}</b><span>${money(BK.total)} for ${BK.n}</span></a></div>`:`<div class="dock ppdock">${want?`<button class="btn b" data-pa="sell"><b>${rsP?'Offer sent':'Offer to sell'}</b><span>${rsP?'See your chat':'Cash or trade'}</span></button>`:`<button class="btn a" data-pa="buy"><b>${rsP?'Request sent':'Request to buy'}</b><span>${rsP?'See your chat':(x.open?'Name your price':esc(priceTxt)+' asking')+' · or trade'}</span></button>`}</div>`}</div>`;
  const tr=$('#pptrack');const fit=()=>app.querySelectorAll('.cvbox').forEach(bx=>bx.style.setProperty('--k',bx.clientWidth/800));fit();
  if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(tr)}
  const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
@@ -10275,7 +10287,9 @@ async function openTrade(o,edit){const x=o.post,who=o.who,want=x.side==='want',f
  let D=st.trDraft;
  if(edit)D={key:o.key,edit:edit.id,give:edit.give.map(i=>({...i})),get:edit.get.map(i=>({...i})),cash:edit.cash||0,msg:edit.msg||''};
  else if(!D||D.key!==o.key||D.edit){const it=await trListingItem(x);D={key:o.key,give:want?[it]:[],get:want?[]:[it],cash:0,msg:want?`Hi ${first}, I have the one you want. Would you trade for some of yours?`:`Hi ${first}, would you take these in trade?`}}
- D.o={post:x,key:o.key,who};st.trDraft=D;trBuilder(D)}
+ D.o={post:x,key:o.key,who,pm:o.pm,fc:o.fc};st.trDraft=D;trBuilder(D)}
+/* one ticket, two ways to deal (JD, Dec 12): a switch at the top of the request sheet and the trade builder flips between them */
+const kindSw=(cur,want)=>`<div class="kindsw" role="tablist" aria-label="How you want to deal">${[['price',want?'Sell for cash':'Buy for cash',''],['trade','Offer a trade',TRADE_I]].map(([k,l,i])=>`<button type="button" role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}${k==='trade'?' tr':''}" data-kind="${k}">${i}${l}</button>`).join('')}</div>`;
 async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side==='want',first=who.n.split(' ')[0];
  const I=await trInfo([...D.give,...D.get]),V=trVals(D),cs=D.cash>0?'me':D.cash<0?'them':'none',amt=Math.abs(D.cash||0);
  const row=(i,side,k)=>`<div class="trrow"><span class="trth">${trArt(i,I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.v)}</b>${i.lock?'<span class="trlk" title="The listing">Listing</span>':`<button type="button" class="mpi x" data-trrm="${side}:${k}" aria-label="Remove ${esc(i.t)}">×</button>`}</div>`;
@@ -10284,7 +10298,7 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  const even=Math.abs(V.gap)>tol&&D.give.length&&D.get.length&&nc!==(D.cash||0)?`<button type="button" class="linkbtn treven" data-treven="${nc}">Even it out: ${nc>0?`you add ${money(nc)}`:nc<0?`${esc(first)} adds ${money(-nc)}`:'no cash'}</button>`:'';
  const ok=D.give.length&&(D.get.length||D.cash<0);
  const sh=box.querySelector('.trsheet'),y0=sh&&!sh.dataset.sub?sh.scrollTop:0;
- box.innerHTML=`<div class="sheet post trsheet" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="sheethd"><h2 id="tr-h">${D.edit?'Change your trade offer':'Offer a trade to '+esc(first)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ box.innerHTML=`<div class="sheet post trsheet" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="sheethd"><h2 id="tr-h">${D.edit?'Change your trade offer':'Offer a trade to '+esc(first)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>${D.edit?'':kindSw('trade',want)}
  <p class="small trlead">Put your things up against ${want?'what '+esc(first)+' wants':esc(first)+'’s'}. Add cash on either side to even it out.</p>
  ${side('get','You get',D.get,want?`<div class="tradd"><button type="button" class="trbtn" data-trtheirs="1">＋ Ask for something of ${esc(first)}’s</button></div>`:'')}
  <div class="trswap" aria-hidden="true">${TRADE_I}</div>
@@ -10299,6 +10313,7 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  const re=()=>trBuilder(D);
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+ {const k=box.querySelector('.kindsw [data-kind=price]');if(k)k.onclick=()=>openContact(x,who,D.o.pm||(want?'sell':'buy'),D.o.fc)}
  box.querySelector('[data-trcancel]').onclick=async()=>{if(!D.edit&&(D.give.length+D.get.length>1)&&!(await ckAsk({title:'Discard this trade offer?',body:'What you put together is not kept.',ok:'Discard',danger:true})))return;st.trDraft=null;box.hidden=true};
  box.querySelectorAll('[data-trrm]').forEach(b=>b.onclick=()=>{const [s,k]=b.dataset.trrm.split(':');D[s].splice(+k,1);re()});
  box.querySelectorAll('[data-trcs]').forEach(b=>b.onclick=()=>{const k=b.dataset.trcs,a=Math.abs(D.cash||0)||(V.gap>0&&k==='me'?trCashUp(V.gap):V.gap<0&&k==='them'?Math.floor(-V.gap/5)*5:0);D.cash=k==='me'?a:k==='them'?-a:0;re()});
@@ -10483,8 +10498,9 @@ function openContact(x,who,mode,fromChat){
  const sendTxt=q=>(mode==='msg'?'Send message':mode==='buy'?'Send buy request':mode==='sell'?'Send sell offer':'Send offer')+(mode!=='msg'&&q?' '+money(q):'');
  const buyMsg=q=>q&&ask&&q===ask?`Hi ${first}, I'd like to buy it at your price. When could we meet?`:q?`Hi ${first}, would you take ${money(q)} for it? When could we meet?`:`Hi ${first}, I'd like to buy it. What would you take for it?`;const ph=[];
  const priced=mode!=='msg';
+ const canTr=priced&&x.key&&POSTREG[x.key]&&!/^#?(jb|job)/.test(x.href||'');
  const draw=()=>{const p=Number(f.price)||0;
-  box.innerHTML=`<div class="sheet post ${want?'issell':'isbid'}" role="dialog" aria-modal="true" aria-labelledby="ct-h"><div class="sheethd"><h2 id="ct-h">${esc(title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="sheet post ${want?'issell':'isbid'}" role="dialog" aria-modal="true" aria-labelledby="ct-h"><div class="sheethd"><h2 id="ct-h">${esc(title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>${canTr?kindSw('price',want):''}
   <div class="pitem"><div><b>${esc(x.t)}</b><span class="small">${esc(x.label)}, ${esc(x.pt||money(x.price))}${x.d?`, ${x.d} miles away`:''}</span></div></div>
   ${priced?`<div class="pblk"><label class="plab" for="ctp">${mode==='buy'?'Your price':mode==='sell'?'Your price':'Your offer'}</label><div class="pprow"><button type="button" class="pstep" data-st="-1" aria-label="Lower by $1">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="ctp" type="text" inputmode="numeric" value="${esc(f.price)}" placeholder="0"></div><button type="button" class="pstep" data-st="1" aria-label="Raise by $1">+</button></div><p class="small ctpn" id="ctpn">${esc(noteTxt(p))}</p></div>`:''}
   <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="ctm" rows="3" maxlength="500">${esc(f.msg)}</textarea></label>
@@ -10492,6 +10508,7 @@ function openContact(x,who,mode,fromChat){
   ${priced?`<p class="reqnote">This is a request, not a purchase. Nothing is final until you and ${esc(first)} both confirm the deal.</p>`:''}<p class="small" style="margin-top:10px">Your exact address is never shared. ${esc(first)} sees your name, rating and distance.</p>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${want?'b':'a'}" data-send="1">${esc(sendTxt(p))}</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  {const k=box.querySelector('.kindsw [data-kind=trade]');if(k)k.onclick=()=>openTrade({post:x,key:x.key,who,pm:mode,fc:fromChat})}
   const m=box.querySelector('#ctm');m.oninput=()=>{f.msg=m.value;f.msgEd=1};
   /* the price changes in place (JD, Dec 12): no redraw, so nothing on screen moves. The note under it, the send button and, until
      you write your own, the message follow the price */
@@ -11027,7 +11044,7 @@ function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')
  const pi=M.reduce((a,m,i)=>m.from!=='me'&&m.deal&&!m.dealId&&!m.declined?i:a,-1);
  if(pi>=0){const p=M[pi].price;return {k:'now',eb:'Ready to confirm',t:`${f} agreed to ${money(p)}`,s:'Confirm and it’s a deal. Nothing is final until you confirm.',A:[{l:`Confirm deal at ${money(p)}`,c:'ok',d:`data-cdeal="${pi}"`},{l:'Not yet',c:'txt',d:`data-ndeal="${pi}"`}]}}
  if(my)return {k:'wait',t:`Your ${offW(my.kind)} of ${money(my.offer)} is with ${f}`,s:'',A:[{l:'Withdraw',c:'txt',d:`data-wd="${myI}"`}]};
- return {k:'none',t:'No offer yet',s:'',A:[{l:want?'Offer to sell':'Make an offer',c:'sec',d:'data-mo="1"'}].concat(thPost(th)?[{l:'Offer a trade',c:'trs',d:'data-otr="1"'}]:[])}}
+ return {k:'none',t:'No offer yet',s:'',A:[{l:want?'Offer to sell':'Make an offer',c:'sec',d:'data-mo="1"'}]}}
 function flowHTML(F){if(!F)return '';
  const btn=a=>a.href?`<a class="fb ${a.c}" href="${a.href}">${esc(a.l)}</a>`:`<button type="button" class="fb ${a.c}" ${a.d}>${esc(a.l)}</button>`;
  if(F.k==='now')return `<section class="flow now${F.trade?' trd':''}" aria-label="Your move"><p class="fleb"><i aria-hidden="true"></i>Your move<span>${esc(F.eb)}</span><button type="button" class="flhow" data-flhow="1">How this works</button></p><p class="flt">${esc(F.t)}</p>${F.s?`<p class="fls">${esc(F.s)}</p>`:''}<div class="flb">${F.A.map(btn).join('')}</div></section>`;

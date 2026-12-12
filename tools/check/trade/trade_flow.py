@@ -19,7 +19,9 @@ with sync_playwright() as pw:
     pg.evaluate("""(()=>{const P=[{id:777,side:'sell',item:'snes1849',href:'#g-snes-1849',title:'Super Mario World',ltitle:'Super Mario World, complete in box',sub:'SNES 1991',cat:'video-games',cond:1,condName:'Complete in box',ed:0,edName:'',price:120,open:0,note:'',deliver:'Pickup only',days:'30 days',photos:0,ts:Date.now()}];localStorage.setItem('ck-posts',JSON.stringify(P))})()""")
     pg.goto(BASE+'#home');pg.reload();pg.wait_for_timeout(1500)
     go(pg,'#m-aggregator',3000);go(pg,'#post-16vl4ci',2500)
-    tap('[data-pa=trade]',1500);shot('1_builder')
+    if PH:tap('.ppdock .btn',900);tap('.kindsw [data-kind=trade]',1500)   # phones: one button at the bottom, trade from its switch
+    else:tap('[data-pa=trade]',1500)
+    shot('1_builder')
     tap('[data-trbk]',1200);shot('2_baskets')
     pg.locator('[data-trpk]').nth(0).click();pg.wait_for_timeout(300);pg.locator('[data-trpk]').nth(3).click();pg.wait_for_timeout(300)
     tap('[data-trdone]',1200);shot('3_built')
