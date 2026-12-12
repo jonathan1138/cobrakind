@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797093519-1a62
+  - Latest version: 1797094418-33e2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1876,3 +1876,7 @@ Built on top of 1796922100-de63.
   - No refresh. If markets ever get live data, a refresh could take the first pull.
 - **Labels.** The label inside the item-page dropdowns (Condition, Decade, Era, Mileage…) is weight 400 at 72% opacity, so it reads as a label, not a button.
 - Test: tools/check/l2sheet/pull_down.py
+
+## 1797094418-33e2: the listing's bottom button
+- The `.ppdock>.btn` button is one line of text: 44px tall, 12px corners like Message / Offer a trade above it, with the bold action and the lighter price on the same baseline (block plus line-height, not flex).
+- It needs the `:is(...,#zzstd×4)` selector to beat the global button standard (38px, 19px radius, #zzstd×3).
