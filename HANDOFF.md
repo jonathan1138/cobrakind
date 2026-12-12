@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797094418-33e2
+  - Latest version: 1797106889-76d0
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1880,3 +1880,19 @@ Built on top of 1796922100-de63.
 ## 1797094418-33e2: the listing's bottom button
 - The `.ppdock>.btn` button is one line of text: 44px tall, 12px corners like Message / Offer a trade above it, with the bold action and the lighter price on the same baseline (block plus line-height, not flex).
 - It needs the `:is(...,#zzstd×4)` selector to beat the global button standard (38px, 19px radius, #zzstd×3).
+
+## 1797106889-76d0: basket pieces are listings; the request sheet holds still
+- **Request to buy sheet.** Typing a price no longer redraws the sheet. `upd()` updates the note under the price (`#ctpn`, one line, always present), the send button and, until you edit the message yourself (`f.msgEd`), the message (`buyMsg`: at your price / would you take $X / what would you take). The steppers update in place too.
+- **Basket pieces are listings** (JD: "the basket items aren't items from markets, they are listings"):
+  - Every live piece of a basket on the market (sale, or a posted want basket) is a listing at a stable key, `bkPKey(c,k)` = `bk<basketid>x<k>`. `bkBuildIdx` (cached as `bkIdxP()`, cleared by `saveColls`) builds `st.bkIdx` and registers POSTREG entries with `bkPostEntry` (`bk` holds id, name, owner, whole, ask, total, n, want, key). `viewPost` resolves `bk` keys on a fresh load.
+  - Piece price: whole-only gives none; a have basket gives the single-piece price (`x.ask`); a want basket gives its share of the bid.
+  - Listing page: a "Part of basket" card (`.ppbk2`, cyan, or marigold for wants) with the name, item count, whole price, rule and "See the basket ›".
+    - Whole-only pieces show the basket's price ("The whole basket of 13"), and their main buttons ("Buy the whole basket" / "Offer the whole lot", top and dock) open the basket.
+    - Your own pieces show "Manage it in your basket".
+    - Pieces with no seller photo show one catalogue drawing, captioned as such.
+  - Basket page: a listed piece's picture and title open its listing. Other people's pieces show "See the listing ›" in place of Ask about this piece; yours get a Listing button among Photos / Sold it / Remove. Private and showcase baskets are unchanged (catalogue items with a details sheet).
+  - Item boards: want-basket pieces now show on the wants side too. The row's Listing opens the piece's stable listing. Whole-only rows have no made-up price. The tag text is "Part of basket: Name".
+  - Aggregator: basket pieces are rows tagged `.bkpart` "Part of basket", up to 4 a basket (`bkAggRows`; `regPost` honours `x.pkey`).
+  - My listings (#me-posts): an "In your baskets" card lists your pieces, each with its basket.
+- Fixed: hardware drawings in basket item cards ran over the title (`.clit .clart` now clips).
+- Test: tools/check/baskets/pieces.py [light] [desktop]
