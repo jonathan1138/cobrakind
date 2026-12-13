@@ -6815,6 +6815,15 @@ html[data-theme=light] .pfart{background:#151515}
 .onb .onbtabs{margin:6px -4px 14px!important}.onb .onbtabs a{font-size:15px;padding:8px 10px 9px}
 .onbpanel{min-height:220px}.onbg{margin:0 0 16px}.onbg h3{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;margin:0 0 8px;color:var(--bone)}.onbg h3 small{font-weight:400;color:var(--mist);font-size:12px}
 .onbpanel .onbchip{font-size:13.5px;padding:7px 12px}
+/* desktop Explore strip (JD, Dec 13): the cards share the row and never scroll under the panel's edge or spill their text */
+@media(min-width:761px){
+ html body .brbar.brsub>.brgrp{flex:1 1 auto;min-width:0}
+ html body .brgrp>.brquick,html body .brgrp>.brquick.b3,html body .brgrp>.brquick.b5{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;overflow:visible!important;max-width:none!important;gap:8px!important}
+ html body .brgrp>.brquick>a{min-width:0!important;white-space:normal!important}
+ html body .brgrp>.brquick>a>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+.srck.srsel{font-weight:600;border-radius:10px 10px 0 0;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:4px}
+.srck.part>.ck{background:var(--bone);box-shadow:none}.srck.part>.ck::after{content:'';width:9px;height:2px;background:#0b0b0a;border-radius:1px}
 </style>
 </head>
 <body>
@@ -9469,6 +9478,8 @@ async function viewMtg(){
    group with a match); set cards that wrap long names onto two lines instead of running into the next column. */
 const SLBAR=(id,ph,val)=>`<div class="slbar">${BSRCH(id,ph,val,ph)}<button type="button" class="slall" id="${id}all" aria-pressed="false">Collapse all</button></div>`;
 function setLists(box,btn,stKey,G,searching){const O=st[stKey]||(st[stKey]=new Set());
+ /* A to Z lists (one letter per group) open fully on desktop the first time (JD, Dec 13): closed letters were rows of white space */
+ if(!st[stKey+'_i']){st[stKey+'_i']=1;if(innerWidth>760&&G.length>1&&G.every(g=>String(g.key).length===1))G.forEach(g=>O.add(g.key))}
  box.innerHTML=G.length?G.map(g=>`<details class="slsec" data-sg="${esc(g.key)}"${searching||O.has(g.key)?' open':''}><summary><h2>${esc(g.title)}</h2><span class="slsub">${esc(g.sub)}</span><svg class="slchev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9 L12 15 L18 9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></summary><div class="stiles">${g.items.map(x=>`<a class="stile" href="${x.href}"><b>${esc(x.n)}</b><span>${esc(x.meta)}</span></a>`).join('')}</div></details>`).join(''):'<p class="empty">No set matches that.</p>';
  const D=[...box.querySelectorAll('details.slsec')];btn.hidden=!D.length;
  const sync=()=>{const all=D.length>0&&D.every(d=>d.open);btn.textContent=all?'Collapse all':'Expand all';btn.setAttribute('aria-pressed',String(all))};
@@ -10137,10 +10148,14 @@ async function viewSearch(){
   const dr=()=>{const W=X.DA(q).split(/\s+/).filter(Boolean);const V=vals.filter(([v])=>!W.length||W.every(w=>X.DA(v).includes(w)));
    box.innerHTML=`<div class="sheet post srsheet" role="dialog" aria-modal="true" aria-labelledby="srf-h"><div class="sheethd"><h2 id="srf-h">${esc(lab)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
    ${vals.length>12?`<label class="favsrch"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Find a ${esc(lab.toLowerCase())}</span><input type="search" id="srfq" placeholder="Find a ${esc(lab.toLowerCase())}" value="${esc(q)}" autocomplete="off"></label>`:''}
+   ${V.length>1?(()=>{const on=V.filter(([v])=>sel.has(v)).length,all=on===V.length;return `<button type="button" class="srck srsel${all?' on':on?' part':''}" data-selall="1" aria-pressed="${all?'true':on?'mixed':'false'}"><span class="ck" aria-hidden="true"></span>${all?'Unselect all':'Select all'}${W.length?' shown':''}<small>${fmt(V.length)}</small></button>`})():''}
    <div class="srgrp">${V.slice(0,300).map(([v,n])=>`<button type="button" class="srck${sel.has(v)?' on':''}" data-v="${esc(v)}" aria-pressed="${sel.has(v)}"><span class="ck" aria-hidden="true"></span>${esc(v)}<small>${fmt(n)}</small></button>`).join('')||'<p class="small">Nothing to pick with the current search.</p>'}${V.length>300?`<p class="small">Showing 300 of ${fmt(V.length)}. Type to narrow it down.</p>`:''}</div>
    <div class="sheetft"><button type="button" class="fclear" data-clr="1" style="margin-right:auto">Clear</button><button type="button" class="pgo" data-go="1">${sel.size?'Show results':'Show all'}</button></div></div>`;
    const qi=box.querySelector('#srfq');if(qi)qi.oninput=()=>{q=qi.value;dr();const n=box.querySelector('#srfq');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
-   box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);b.classList.toggle('on');b.setAttribute('aria-pressed',sel.has(v));box.querySelector('[data-go]').textContent=sel.size?'Show results':'Show all'});
+   /* one tap picks or drops everything listed (what the find field shows), so nobody ticks forty boxes (JD, Dec 13) */
+   const sa=box.querySelector('[data-selall]');const paintAll=()=>{if(!sa)return;const on=V.filter(([v])=>sel.has(v)).length,all=on===V.length;sa.classList.toggle('on',all);sa.classList.toggle('part',!all&&on>0);sa.setAttribute('aria-pressed',all?'true':on?'mixed':'false');sa.childNodes[1].textContent=(all?'Unselect all':'Select all')+(W.length?' shown':'')};
+   if(sa)sa.onclick=()=>{const all=V.every(([v])=>sel.has(v));V.forEach(([v])=>all?sel.delete(v):sel.add(v));const g=box.querySelector('.srgrp'),y=g?g.scrollTop:0;dr();const n=box.querySelector('.srgrp');if(n)n.scrollTop=y};
+   box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);b.classList.toggle('on');b.setAttribute('aria-pressed',sel.has(v));box.querySelector('[data-go]').textContent=sel.size?'Show results':'Show all';paintAll()});
    box.querySelector('[data-clr]').onclick=()=>{sel.clear();dr()};
    box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
    box.querySelector('[data-go]').onclick=()=>{st.srF[k]=new Set(sel);st.srShown=50;box.hidden=true;drawAll()}};

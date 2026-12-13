@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797204514-9daf
+  - Latest version: 1797206266-1dce
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2134,3 +2134,10 @@ Built on top of 1796922100-de63.
 - Basket settings card: a header row `.pfseth` with a marigold round × (`data-pfsetx`) at the top right, which closes it the same way the gear does (focus goes back to the gear).
 - Cards no longer overlap: `.pfh` margin 3px, radius 20 all round, no upward shadow; `.pfset` margin 3px, radius 20. Band, settings and holdings sit 3px apart, open or closed. LF docking is unchanged (63→766).
 - The sort select has a faint "Sort by" label (`.pfsortl`).
+
+## Explore strip fit; A–Z lists open on desktop; filter Select all (1797206266-1dce)
+- Desktop Explore strip (`.brgrp>.brquick`): the cards sat in a scrolling row a little wider than the panel, so the first card hid under the panel's left edge and long subtitles spilled out. They are now a grid of equal columns (grid-auto-flow column) with no scrolling, and subtitles end in an ellipsis.
+- `setLists`: A to Z lists (every group key one character: arcade series and the like) open every letter the first time on desktop (`st[stKey+'_i']`). The phone keeps them closed.
+- Search filter sheets (`openFacet`): a top row `[data-selall]` toggles Select all / Unselect all for the values listed (with "shown" when the find field narrows them), shows a dash when only some are ticked (aria-pressed mixed), and keeps the list's scroll position.
+- Test: tools/check/facet_selectall.py.
+- Next up, per JD: a Baskets page overhaul (JD asked for Sets to be explained first).
