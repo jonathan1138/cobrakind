@@ -6459,6 +6459,27 @@ html body #intm .trsheet.wside .pgo.trgo{background:var(--kind)!important}
 /* switching: the body of the panel fades across while the switch slides */
 html body #intm .sheet.kswapin>:not(.sheethd):not(.kindsw){animation:ksIn .26s ease-out both}
 @keyframes ksIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* cash and trade are one panel: the same height either way, the buttons pinned to its foot (JD, Dec 12) */
+html body #intm .sheet:has(>.kindsw){display:flex!important;flex-direction:column;height:min(86vh,800px);max-height:86vh}
+html body #intm .sheet:has(>.kindsw)>*{flex:none}
+html body #intm .sheet:has(>.kindsw)>.sheetft{margin-top:auto!important}
+html body #intm .sheet:has(>.kindsw)::before{flex:none}
+@media(max-width:760px){html body #intm .sheet:has(>.kindsw){height:92vh;height:92dvh;max-height:92vh!important;max-height:92dvh!important}}
+/* each side keeps its colour whether it is picked or not: buy green, sell red, trade marigold or cyan */
+html body #intm .kindsw button[data-kind=price],html body #intm .kindsw button[data-kind=price] svg{color:var(--upc)!important}
+html body #intm .kindsw.wside button[data-kind=price],html body #intm .kindsw.wside button[data-kind=price] svg{color:var(--dnc)!important}
+html body #intm .kindsw button[data-kind=trade],html body #intm .kindsw button[data-kind=trade] svg{color:var(--cobra)!important}
+html body #intm .kindsw.wside button[data-kind=trade],html body #intm .kindsw.wside button[data-kind=trade] svg{color:var(--kind)!important}
+html body #intm .kindsw[data-on=price] button[data-kind=price],html body #intm .kindsw[data-on=price] button[data-kind=price] svg,html body #intm .kindsw[data-on=trade] button[data-kind=trade],html body #intm .kindsw[data-on=trade] button[data-kind=trade] svg{color:#0B0A08!important}
+
+/* the buy and sell sheets repaint --cobra as green or red, so the trade side of the switch uses its own fixed marigold */
+html{--ckm:#F5B82E}html[data-theme=light]{--ckm:#EF9753}
+html body #intm .kindsw button[data-kind=trade],html body #intm .kindsw button[data-kind=trade] svg{color:var(--ckm)!important}
+html body #intm .kindsw[data-on=trade]::before{background:var(--ckm)!important}
+html body #intm .kindsw.wside[data-on=trade]::before{background:var(--kind)!important}
+html body #intm .kindsw.wside button[data-kind=trade],html body #intm .kindsw.wside button[data-kind=trade] svg{color:var(--kind)!important}
+html body #intm .kindsw[data-on=trade] button[data-kind=trade],html body #intm .kindsw[data-on=trade] button[data-kind=trade] svg{color:#0B0A08!important}
 </style>
 </head>
 <body>

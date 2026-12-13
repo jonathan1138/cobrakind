@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797117658-eb7c
+  - Latest version: 1797128727-07f1
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1944,3 +1944,7 @@ Built on top of 1796922100-de63.
 - `kindSwap(box,go,to)`: renders the other sheet, keeps the switch where it was then slides it, animates the panel height from old to new, fades the body in (`.kswapin`). openTrade now returns trBuilder's promise.
 - Price field also listens to change / keyup.
 - Test: tools/check/trade/ticket_switch.py [light].
+
+## 1797128727-07f1 — cash/trade panel steady
+- Sheets with `.kindsw` are flex columns of one fixed height (phones 92dvh, desktop min(86vh,800px)); footer pinned with margin-top:auto; grabber `::before` flex:none (it was collapsing to 0 in the trade sheet, shifting the header 5px).
+- Buy/sell sheets redefine --cobra as green/red, so the switch's trade side uses `--ckm` (fixed marigold, light #EF9753). Each side keeps its colour picked or not.
