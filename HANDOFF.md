@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797176671-f013
+  - Latest version: 1797178435-fd77
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1997,3 +1997,9 @@ Built on top of 1796922100-de63.
 - Mismatch recovery: `chatPrice(M,since)` finds the last price named in the texts after the offer on the table ("$25", "do 25", "how about 21"…). If it differs: "You said $21 in the chat, but the offer is $27. Make it official?" + data-mism (sends it as your offer). In a deal (before paid): "The chat says $140, but the deal is $150…" + data-chg (asks them) → their yes (`m.chg`) → Confirm (data-chgok, logs the change, updates the deal) / Keep (data-chgno).
 - Guidance sentence now leads with the stage in bold (`F.eb`).
 - Tests: tools/check/chat/counter_cap.py, offer_expiry.py.
+
+## 1797178435-fd77 — tick sizes (JD, Dec 13)
+- Every category in data/markets.json has `tk` (price step): games/cards $1, consoles $5, sneakers $10, watches $50, arcade/pinball/jukebox $100, cars $500, classic cars/RVs/homes $1,000, commercial property/aircraft $5,000, rents $25–100, services $5–25. Member markets set it on Start a market ("Price step", `b.tk`, carried by bCat). `tickOf(x)` reads it (via mktOf → TICK_SLUG for catalog items), else `tickGuess(price)`.
+- Request ticket: +/− move on the tick (snapping to it), a small Step button cycles steps from tick/10 to tick×10 (TICKS list). Post ticket's increment starts at the tick too.
+- Counter (data-cnt passes their price as x.cnt): ticket titled "Counter Luis's $10,300", starts two ticks toward you (buying: their price − 2 ticks; selling: + 2 ticks), note "$200 under Luis's $10,300", message follows the price. The other side's counters land on the tick (`tickRound`).
+- Test: tools/check/chat/tick_counter.py.
