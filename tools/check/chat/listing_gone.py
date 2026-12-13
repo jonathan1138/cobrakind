@@ -21,5 +21,7 @@ with sync_playwright() as pw:
     print('deal page',pg.evaluate("location.hash"),pg.evaluate("[...document.querySelectorAll('[data-star],[data-ds]')].map(e=>e.outerHTML.slice(0,60)).slice(0,8)"))
     pg.locator('[data-ds="done"]').tap();pg.wait_for_timeout(1200)
     go(pg,'#post-16vl4ci',1500);print('listing after done:',pg.evaluate("(document.querySelector('.ppgone')||{}).innerText"));pg.screenshot(path='/tmp/ks/sold.png')
+    print('stuff after buy',pg.evaluate("JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.all).items.map(i=>i.ref+' / '+i.note)"))
+    print('deal item',pg.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('ck-deals'))[0].item)+' role '+JSON.parse(localStorage.getItem('ck-deals'))[0].role"))
     go(pg,'#m-aggregator',2500);print('in aggregator after',inlist())
     print([e for e in errs if 'ERR_FAILED' not in e][:3])

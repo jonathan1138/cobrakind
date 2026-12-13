@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797179179-3646
+  - Latest version: 1797181558-b6af
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2008,3 +2008,11 @@ Built on top of 1796922100-de63.
 - `dealSettle(d,phase)`: made (createDeal) → listing key (thread.about.href #post-KEY) marked `pending` in `ck-gone`; done (Finish and post rating) → `sold`; canceled → cleared. Done also: your own post ends ("Sold"/"Traded", endPost), a basket-piece listing (bk<id>x<k>) and every basket piece you gave in a trade (`give[].src` "cid:k", kept by trClean now) get `sold:{ts,how}` via `bkTakeOut` — out of the basket's items and value; sold pieces hidden in basket grids (`.clit.sold`).
 - Lists: ladder rows and band map skip sold keys (pending rows faded `.gpend`); item-page books filter sold via `postKeyOf` (same key formula as regPost). Listing page: "Sale pending…" / "Sold. This item is off the market." banner, no buy/trade dock or buttons (Message stays).
 - Tests: tools/check/chat/listing_gone.py, tools/check/trade/trade_takes_out.py.
+
+## All my stuff (1797181558-b6af)
+- Every member has a default basket `mystuff` ("All my stuff", `all:1`, private, have side). `myStuff()` makes it in `loadColls`, seeded once from the member's have baskets. It is listed first and can't be deleted or renamed.
+- Adding to any have basket also adds to All my stuff (one copy per ref). Custom baskets hold copies: "Split into a basket" on All my stuff (`stuffPick(null)` → `openNewColl` with `opts.items`), and "From All my stuff" on other have baskets (`stuffPick(target)`).
+- Trades: "You give" pulls only from All my stuff (`trPickBaskets`). "Add something new" (`trFindItem`) adds the item to All my stuff first and sets `src`, so every given piece is tracked.
+- Deal done (`dealSettle`): what you gave or sold is marked sold in every have basket holding it (`takeOutEverywhere`). Trade `get` items and bought items (via `refFromHref(d.item.href)`, which strips -market/-reviews) go into All my stuff with a note.
+- Nudges: `.stcall` on Baskets (My baskets tab, or any tab while empty) under 3 items; `.stnudge` in the trade builder while it's empty.
+- Test: tools/check/baskets/all_my_stuff.py [light]; listing_gone.py now prints the bought item landing in All my stuff.

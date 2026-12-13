@@ -6637,6 +6637,9 @@ html body .thpane .flow .fls em{font-style:normal;font-weight:600;color:var(--bo
 html body .ppg.gone .ppacts .pa:not([data-pa=msg]){display:none!important}
 html body .gpend{opacity:.55}
 html body .clit.sold{display:none}
+.stcall{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--pg) 92%,#fff);border-top:2px solid var(--ckm)}
+.stcall .sttx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.stcall .sttx b{font-size:13.5px}.stcall .sttx small{font-size:12px;color:var(--mist);line-height:1.35}
+.stcall .pa{white-space:nowrap}.stnudge{margin:6px 0 0;color:var(--mist)}
 </style>
 </head>
 <body>
@@ -10548,7 +10551,7 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  <p class="small trlead">Put your things up against ${want?'what '+esc(first)+' wants':esc(first)+'’s'}. Add cash on either side to even it out.</p>
  ${side('get','You get',D.get,want?`<div class="tradd"><button type="button" class="trbtn" data-trtheirs="1">＋ Ask for something of ${esc(first)}’s</button></div>`:'')}
  <div class="trswap" aria-hidden="true">${TRADE_I}</div>
- ${side('give','You give',D.give,`<div class="tradd"><button type="button" class="trbtn" data-trbk="1">＋ From your baskets</button><button type="button" class="trbtn" data-trfind="1">＋ Find an item</button></div>`)}
+ ${side('give','You give',D.give,`<div class="tradd"><button type="button" class="trbtn" data-trbk="1">＋ From All my stuff</button><button type="button" class="trbtn" data-trfind="1">＋ Add something new</button></div>${stuffLive().length?'':'<p class="small stnudge">Your trades come from All my stuff. It’s empty, so anything you add here goes into it too.</p>'}`)}
  <div class="pblk trcash"><p class="plab">Cash to even it out</p><div class="trseg" role="radiogroup" aria-label="Who adds cash">${[['none','No cash'],['me','I add'],['them',esc(first)+' adds']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${cs===k}" class="${cs===k?'on':''}" data-trcs="${k}">${l}</button>`).join('')}</div>
  ${cs==='none'?'':`<div class="pprow"><button type="button" class="pstep" data-trst="-5" aria-label="Lower by $5">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="trc" type="text" inputmode="numeric" value="${amt||''}" placeholder="0" aria-label="Cash amount"></div><button type="button" class="pstep" data-trst="5" aria-label="Raise by $5">+</button></div>`}</div>
  <div class="trbal"><div class="trtot2"><span><small>You give</small><b>${money(V.give)}</b></span><span class="trx" aria-hidden="true">${TRADE_I}</span><span><small>You get</small><b>${money(V.get)}</b></span></div><div class="trbm" aria-hidden="true"><i style="width:${(V.give/Math.max(1,V.give+V.get)*100).toFixed(1)}%"></i></div><p class="small trbt">${ok?esc(trBalTxt(V,first)):D.give.length?'Add what you want in return.':'Add what you are offering.'}</p>${even}</div>
@@ -10572,17 +10575,17 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  {const t=box.querySelector('[data-trtheirs]');if(t)t.onclick=()=>trPickTheirs(D)}
  box.querySelector('[data-trsend]').onclick=e=>{if(e.currentTarget.disabled)return;if(langBlock(box,[['#trm',D.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;sendTrade(D)}}
 /* pick from your baskets: single items, or a whole basket at once */
-async function trPickBaskets(D){const box=$('#intm'),B=myBaskets().filter(c=>!bkWant(c));
+async function trPickBaskets(D){const box=$('#intm'),SID=String(myStuff().id),B=myBaskets().filter(c=>String(c.id)===SID);
  const I=await trInfo(B.flatMap(c=>c.items.filter(i=>!i.sold)));
  const sel=new Set(D.give.filter(i=>i.src).map(i=>i.src));
  const live=c=>c.items.map((it,k)=>({it,k})).filter(({it})=>!it.sold&&I[it.ref]);
  const draw=()=>{const sc=(box.querySelector('.trsheet')||{}).scrollTop||0;
-  box.innerHTML=`<div class="sheet post trsheet" data-sub="1" role="dialog" aria-modal="true" aria-labelledby="trb-h"><div class="sheethd"><button type="button" class="mkback" data-trback="1" aria-label="Back to the trade">${ICHEV(-1)}</button><h2 id="trb-h">From your baskets</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="sheet post trsheet" data-sub="1" role="dialog" aria-modal="true" aria-labelledby="trb-h"><div class="sheethd"><button type="button" class="mkback" data-trback="1" aria-label="Back to the trade">${ICHEV(-1)}</button><h2 id="trb-h">From All my stuff</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${B.some(c=>live(c).length)?B.map(c=>{const L=live(c);if(!L.length)return '';const all=L.every(({k})=>sel.has(c.id+':'+k));
    return `<section class="trbk"><div class="trbkh"><span><b>${esc(c.name)}</b><small>${trN(L.length)}, ${money(L.reduce((a,{it})=>a+(I[it.ref].fair||0),0))}</small></span><button type="button" class="pbtn" data-trall="${c.id}">${all?'Take out the basket':'Add the whole basket'}</button></div>
    ${L.map(({it,k})=>{const i=I[it.ref],on=sel.has(c.id+':'+k);return `<button type="button" class="trpk${on?' on':''}" data-trpk="${c.id}:${k}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt({t:i.t,ref:it.ref,photos:itPhotos(it)},I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,it.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.fair||0)}</b></button>`}).join('')}</section>`}).join('')
-  :`<p class="small trlead">No baskets of things you own yet. Find an item instead, or make a basket in Baskets.</p>`}
-  <div class="sheetft"><button type="button" class="fclear" data-trfind="1" style="margin-right:auto">Find an item instead</button><button type="button" class="pgo a" data-trdone="1">${sel.size?`Use ${trN(sel.size)}`:'Done'}</button></div></div>`;
+  :`<p class="small trlead">All my stuff is empty. Add what you own once and you can trade, show or sell from it. Start with the thing you want to offer: tap Add something new.</p>`}
+  <div class="sheetft"><button type="button" class="fclear" data-trfind="1" style="margin-right:auto">Add something new</button><button type="button" class="pgo a" data-trdone="1">${sel.size?`Use ${trN(sel.size)}`:'Done'}</button></div></div>`;
   box.querySelector('.trsheet').scrollTop=sc;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('[data-trback]').onclick=()=>trBuilder(D);
@@ -10597,7 +10600,8 @@ async function trPickBaskets(D){const box=$('#intm'),B=myBaskets().filter(c=>!bk
  draw()}
 /* any item at all, found the way you add one to a basket (market, item, condition, photos), then back to the trade */
 function trFindItem(D){st.bkSess=null;const tmp={id:'trade',name:'your trade',side:'have',items:[],
- onAdd:async it=>{const I=await trInfo([{ref:it.ref}]),i=I[it.ref]||{};D.give.push({ref:it.ref,t:it.t,sub:it.sub||i.sub||'',cond:it.cond||'',v:roundP(i.fair||0),href:i.href||'',photos:(it.photos||[]).slice(0,ITMAXPH),note:it.note||''});trBuilder(D)}};
+ onAdd:async it=>{const I=await trInfo([{ref:it.ref}]),i=I[it.ref]||{};const k=stuffAdd(it.ref,{t:it.t,cond:it.cond,photos:(it.photos||[]).slice(0,ITMAXPH),note:it.note,from:'trade offer'});saveColls();
+  D.give.push({ref:it.ref,t:it.t,sub:it.sub||i.sub||'',cond:it.cond||'',v:roundP(i.fair||0),href:i.href||'',photos:(it.photos||[]).slice(0,ITMAXPH),note:it.note||'',src:myStuff().id+':'+k});toast('Added to All my stuff');trBuilder(D)}};
  openCollAddItem(tmp,()=>trBuilder(D))}
 /* on a want: ask for things of theirs */
 async function trPickTheirs(D){const box=$('#intm'),{who}=D.o,first=who.n.split(' ')[0];
@@ -11272,9 +11276,12 @@ async function dealSettle(d,phase){const th=st.threads.find(t=>t.id===d.thread),
  if(phase==='made'){goneSet(key,'pending');return}
  if(phase==='canceled'){goneSet(key,null);return}
  goneSet(key,'sold');const iSell=d.role==='seller'||d.role==='trade';
- if(key&&iSell&&POSTREG[key]&&POSTREG[key].mine&&(st.posts||[]).length){try{const I=await aggIndex();const p=st.posts.find(x=>{try{return regPost(x.side==='bid'?'wants':'offers',postRow(x,I))===key}catch(e){return false}});if(p)endPost(p.id,d.role==='trade'?'Traded':'Sold')}catch(e){}}
- const bm=key&&/^bk(.+)x(\d+)$/.exec(key);if(bm&&iSell)bkTakeOut(bm[1],+bm[2],null,d.role==='trade'?'traded':'sold');
- if(d.trade){const t=trFind(d.trade);if(t)(t.give||[]).forEach(g=>{if(g.src){const [cid,k]=String(g.src).split(':');bkTakeOut(cid,+k,g.ref,'traded')}})}
+ const how=d.role==='trade'?'traded':'sold';
+ if(key&&iSell&&POSTREG[key]&&POSTREG[key].mine&&(st.posts||[]).length){try{const I=await aggIndex();const p=st.posts.find(x=>{try{return regPost(x.side==='bid'?'wants':'offers',postRow(x,I))===key}catch(e){return false}});if(p){endPost(p.id,d.role==='trade'?'Traded':'Sold');const r=refFromHref(p.href);if(r&&!d.trade)takeOutEverywhere(r,how)}}catch(e){}}
+ const bm=key&&/^bk(.+)x(\d+)$/.exec(key);if(bm&&iSell){const c=(st.colls||[]).find(x=>String(x.id)===bm[1]),it=c&&(c.items||[])[+bm[2]];bkTakeOut(bm[1],+bm[2],null,how);if(it&&it.ref)takeOutEverywhere(it.ref,how,bm[1])}
+ if(d.trade){const t=trFind(d.trade);if(t){(t.give||[]).forEach(g=>{if(g.src){const [cid,k]=String(g.src).split(':');bkTakeOut(cid,+k,g.ref,'traded');if(g.ref)takeOutEverywhere(g.ref,'traded',cid)}else if(g.ref)takeOutEverywhere(g.ref,'traded')});
+  (t.get||[]).forEach(g=>{if(g.ref)stuffAdd(g.ref,{t:g.t,cond:g.cond,photos:g.photos,note:`Traded with ${d.with.n}`,from:'trade'})})}}
+ else if(d.role==='buyer'){const r=refFromHref(d.item&&d.item.href);if(r)stuffAdd(r,{t:d.item.t,cond:d.item.cond,note:`Bought from ${d.with.n} for ${money(d.price)}`,from:'deal'})}
  saveColls();saveDeals()}
 const DSTEPS=['Matched','Confirmed','Handoff arranged','Paid','Done'];
 /* which market a link belongs to, for grouping */
@@ -12621,7 +12628,20 @@ document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest
 /* tapping a browse tab marks it at once, before the page behind it is ready */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.brquick a[href^="#"]');if(!a||a.classList.contains('on'))return;const q=a.parentNode;q.querySelectorAll('a.on').forEach(x=>x.classList.remove('on'));a.classList.add('on')},true);
 /* ---------- collections ---------- */
-function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[])}
+/* All my stuff (JD, Dec 13): every member starts with one basket holding everything they own. Trades pull from it, deals done
+   add what you got to it, and you split it into baskets of your own. Private until you show or sell from it; it can't be deleted */
+const MYSTUFF='mystuff';
+function myStuff(){let c=(st.colls||[]).find(x=>x.all);if(!c){c={id:MYSTUFF,name:'All my stuff',desc:'Everything you own, in one place. Trade, show or sell from it, or split it into baskets of your own.',side:'have',vis:'private',created:Date.now(),items:[],all:1};
+  (st.colls||[]).filter(x=>x.side!=='want').forEach(x=>(x.items||[]).forEach(i=>{if(i&&i.ref&&!i.sold&&!c.items.some(j=>j.ref===i.ref))c.items.push({...i,from:'basket'})}));
+  st.colls.unshift(c);saveColls()}return c}
+/* one thing you no longer have, taken out of All my stuff and any of your baskets that hold it (one copy each) */
+function takeOutEverywhere(ref,how,skip){(st.colls||[]).filter(c=>c.side!=='want'&&String(c.id)!==String(skip||'')).forEach(c=>{const j=(c.items||[]).findIndex(i=>i&&i.ref===ref&&!i.sold);if(j>=0)c.items[j]={...c.items[j],sold:{ts:nowTs(),how:how||'sold'}}})}
+const stuffLive=()=>myStuff().items.filter(i=>!i.sold);
+/* "#g-snes-1674" → "g:snes:1674": the catalog item a page is about, so a deal can put it in your stuff */
+function refFromHref(h){h=String(h||'').replace(/-(market|reviews)$/,'');let m;const P=[[/^#g-(.+)-(\d+)$/,'g'],[/^#mtgc-([^-]+)-(.+)$/,'mtg'],[/^#hw-(.+)-(\d+)$/,'hw'],[/^#c-(.+)-i(\d+)$/,'cb'],[/^#phone-(.+)$/,'phn'],[/^#arc-(.+)$/,'arc'],[/^#pkmn-(.+)$/,'pkmn'],[/^#fxi-(\d+)$/,'fx'],[/^#fk-(\d+)$/,'fk'],[/^#pm-(.+)$/,'pm'],[/^#car-(.+)$/,'car'],[/^#cx-(.+)$/,'cx']];
+ for(const [re,k] of P)if((m=re.exec(h)))return [k,...m.slice(1)].join(':');return null}
+function stuffAdd(ref,o){if(!ref)return;const c=myStuff();c.items.push({ref,cond:o&&o.cond||'',note:o&&o.note||'',photos:o&&o.photos||[],added:Date.now(),t:o&&o.t||'',from:o&&o.from||''});return c.items.length-1}
+function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[]);myStuff()}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}
 function toggleFollow(n){const i=st.follows.indexOf(n);if(i>=0)st.follows.splice(i,1);else st.follows.unshift(n);saveFollows();toast(i>=0?`Unfollowed ${n}`:`Following ${n}`)}
 function saveColls(){st.bkIdxP=null;try{localStorage.setItem('ck-colls',JSON.stringify(st.colls));localStorage.setItem('ck-colllikes',JSON.stringify([...st.collLikes]));localStorage.setItem('ck-colldis',JSON.stringify([...(st.collDis||[])]));localStorage.setItem('ck-bksaved',JSON.stringify([...(st.bkSaved||[])]))}catch(e){toast('This browser is out of room for photos. Remove a few to save.')}}
@@ -12748,7 +12768,7 @@ const BKDISC=.9,BKCOMM=.88,BKINCS=[1,5,10,50,100,500,1000];
 const roundP=x=>x>200?Math.round(x/5)*5:Math.round(x);
 /* stock photos: off unless the owner turns them on, so a basket for sale only shows the seller's own photos. Want baskets may always use them */
 const bkStock=c=>bkWant(c)||!!c.stock;
-function myBaskets(){return st.colls.map(c=>({id:c.id,mine:1,side:c.side||'have',stock:!!c.stock,owner:st.prof.name||'JD',name:c.name,desc:c.desc,likes:0,ts:c.created,days:0,vis:bkVis(c),sale:c.sale||{},set:c.set||'',photos:c.photos||[],refs:c.items.map(x=>x.ref),items:c.items}))}
+function myBaskets(){return st.colls.slice().sort((a,b)=>(b.all?1:0)-(a.all?1:0)).map(c=>({all:!!c.all,id:c.id,mine:1,side:c.side||'have',stock:!!c.stock,owner:st.prof.name||'JD',name:c.name,desc:c.desc,likes:0,ts:c.created,days:0,vis:bkVis(c),sale:c.sale||{},set:c.set||'',photos:c.photos||[],refs:c.items.map(x=>x.ref),items:c.items}))}
 function commBaskets(){return COMMC.map(c=>({...c,mine:0,vis:c.vis||'show',sale:c.sale||{},items:c.refs.map((ref,k)=>({ref,sold:(c.sold||[]).includes(k)?{p:0,ts:Date.now()-(c.days||3)*864e5+k*36e5,where:'here',seed:1}:null}))}))}
 const myCollsAsBoard=myBaskets;
 function bkCalc(c,I){
@@ -12807,7 +12827,7 @@ async function viewCollections(){
  <section class="bkboard" aria-label="Baskets">
   <div class="bkbtop"><button type="button" class="bkbtn a" data-newwant="1">Basket what I want</button><div class="bkbtabs" role="tablist" aria-label="Show">${tabs.map(([v,l])=>`<button role="tab" type="button" class="pill${f.who===v?' on':''}" data-cf="who:${v}" aria-selected="${f.who===v}">${l}</button>`).join('')}</div><button type="button" class="bkbtn b" data-newcoll="1">Basket what I have</button></div>
   <div class="bkbsub" role="group" aria-label="Kind">${KINDS.map(([v,l])=>`<button type="button" class="bsc${f.kind===v?' on':''}" data-cf="kind:${v}" aria-pressed="${f.kind===v}">${l}</button>`).join('')}</div>
-  <div class="bkbin">
+  <div class="bkbin">${(()=>{const n=stuffLive().length;return n<3&&(f.who==='mine'||!n)?`<div class="stcall"><span class="sttx"><b>All my stuff</b><small>${n?`${trN(n)} so far. `:''}List what you own once. Trades pull from it, what you buy lands in it, and you can split it into baskets to show or sell.</small></span><span class="stbtns"><a class="pa ghost" href="#coll-${myStuff().id}">${n?'Add more':'Start adding'}</a></span></div>`:''})()}
   <div class="clfilt"><div class="clfrow">${BSRCH('clq','Search baskets, members or items',f.q,'Search baskets')}<button type="button" class="clfbtn${f.mk.length?' on':''}" data-mkopen="1" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6 H20 M7 12 H17 M10 18 H14"/></svg>Markets${f.mk.length?`<i>${f.mk.length}</i>`:''}</button><select id="clsort" class="bksort" aria-label="Sort">${SO.map(([v,l])=>`<option value="${v}"${f.sort===v?' selected':''}>${l}</option>`).join('')}</select></div>
   ${f.mk.length?`<div class="clmkbar"><span class="clmklab">Has</span>${f.mk.map(chip).join('')}${f.mk.length>1?`<div class="seg clmode" role="group" aria-label="Match"><button type="button" data-mode="any" class="${f.mode==='any'?'on':''}" aria-pressed="${f.mode==='any'}">Any</button><button type="button" data-mode="all" class="${f.mode==='all'?'on':''}" aria-pressed="${f.mode==='all'}">All</button></div>`:''}</div>`:''}
   <div class="clres">${f.who==='mine'?arcSw('bk',mineA.length,mineX.length):''}<span>${L.length} basket${L.length===1?'':'s'}</span>${active?'<button type="button" class="fclear" data-clclear="1">Clear filters</button>':''}</div></div>
@@ -12863,7 +12883,7 @@ async function viewColl(id){
  const first=(o.n||'').split(' ')[0];
  const pxB=open?money(cc.ask):money(cc.fairLive||cc.fairAll);
  const pxCap=open?`${W?'Bid for the lot':'Basket price'}${cc.save>0?`, ${cc.save}% under fair value`:''}`:cc.done?(W?'Got it all':'Sold'):W?'Would cost about, at fair value':'Worth about, at fair value';
- const acts=mineC?`<button type="button" class="pa ${W?'a':'b'}" data-additem="1">＋ Add an item</button><button type="button" class="pa ghost" data-rename="1">Rename</button>`
+ const acts=mineC?`<button type="button" class="pa ${W?'a':'b'}" data-additem="1">＋ Add an item</button>${mineC.all?`<button type="button" class="pa ghost" data-stsplit="1">Split into a basket</button>`:W?'':`<button type="button" class="pa ghost" data-stpick="1">From All my stuff</button>`}${mineC.all?'':'<button type="button" class="pa ghost" data-rename="1">Rename</button>'}`
   :open?`<button type="button" class="pa ${W?'b':'a'}" data-offerbk="1">${W?'I have some, offer to fill it':'Make an offer on the basket'}</button><button type="button" class="pa ghost" data-bkmsg="1" data-pa="msg">Message</button>`
   :`<button type="button" class="pa ghost" data-bkmsg="1" data-pa="msg">Message ${esc(first)}</button>`;
  const svd=st.bkSaved&&st.bkSaved.has(id);
@@ -12878,7 +12898,7 @@ async function viewColl(id){
     <h1 class="bkh1">${esc(c.name)}</h1>
     <div class="ppprice"><b>${pxB}</b><span>${pxCap}</span></div>
     <div class="ppacts">${acts}</div>
-    <div class="ppmini">${bkVote(c)}${mineC?'':`<button type="button" data-bksave="1" aria-pressed="${!!svd}" class="${svd?'on':''}">${ICON_SAVE}${svd?'Saved':'Save'}</button>`}<button type="button" data-bkshare="1">${ICON_SHARE}Share</button>${mineC?'<button type="button" class="dz" data-delcoll="1">Delete basket</button>':'<button type="button" data-bkrep="1">Report</button>'}</div>
+    <div class="ppmini">${bkVote(c)}${mineC?'':`<button type="button" data-bksave="1" aria-pressed="${!!svd}" class="${svd?'on':''}">${ICON_SAVE}${svd?'Saved':'Save'}</button>`}<button type="button" data-bkshare="1">${ICON_SHARE}Share</button>${mineC&&!mineC.all?'<button type="button" class="dz" data-delcoll="1">Delete basket</button>':'<button type="button" data-bkrep="1">Report</button>'}</div>
    </div>
    <dl class="ppfacts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </div>
@@ -12931,10 +12951,12 @@ async function viewColl(id){
   app.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.sold,re));
   app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
-  app.querySelector('[data-rename]').onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60,clean:true});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
-  app.querySelector('[data-delcoll]').onclick=async()=>{if(await ckAsk({title:`Delete "${mineC.name}"?`,body:'The basket and its photos go away. The items stay in the catalog.',ok:'Delete basket',danger:true})){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
+  app.querySelectorAll('[data-stsplit]').forEach(b=>b.onclick=()=>stuffPick(null,re));
+  app.querySelectorAll('[data-stpick]').forEach(b=>b.onclick=()=>stuffPick(mineC,re));
+  (app.querySelector('[data-rename]')||{}).onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60,clean:true});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
+  (app.querySelector('[data-delcoll]')||{}).onclick=async()=>{if(await ckAsk({title:`Delete "${mineC.name}"?`,body:'The basket and its photos go away. The items stay in the catalog.',ok:'Delete basket',danger:true})){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
   app.querySelectorAll('[data-rmit]').forEach(b=>b.onclick=async()=>{const k=+b.dataset.rmit;
-   if(mineC.items.length===1){const del=await ckAsk({title:'That was the last item',body:`Delete "${mineC.name}" too, or keep the empty basket to fill later?`,ok:'Delete basket',no:'Keep basket',danger:true});
+   if(mineC.items.length===1&&!mineC.all){const del=await ckAsk({title:'That was the last item',body:`Delete "${mineC.name}" too, or keep the empty basket to fill later?`,ok:'Delete basket',no:'Keep basket',danger:true});
     if(del){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets';return}}
    mineC.items.splice(k,1);saveColls();toast('Removed from the basket');re()});
   const fi=$('#clphin');if(fi)fi.onchange=async()=>{mineC.photos=mineC.photos||[];for(const fl of [...fi.files].slice(0,BKMAXPH-mineC.photos.length))mineC.photos.push(await shrinkImage(fl,1000));saveColls();toast('Photos added');re()};
@@ -13102,7 +13124,8 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keep();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#asph'),f.photos,ITMAXPH,'asf',()=>{keep();draw()});
   $('#asgo').onclick=async()=>{keep();if(langBlock(box,[['#asnote',f.note]],{verb:'save',allow:it.title||''}))return;const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
-   S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});if(coll.onAdd){const a=S.items.pop();st.bkSess=null;coll.onAdd(a);return}openBkSession(coll,done)}};
+   S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});
+   if(!W&&!S.all&&S.side!=='want'&&!stuffLive().some(i=>i.ref===it.ref))stuffAdd(it.ref,{t:it.title,cond:S.items[S.items.length-1].cond,photos:S.items[S.items.length-1].photos,from:'basket'});if(coll.onAdd){const a=S.items.pop();st.bkSess=null;coll.onAdd(a);return}openBkSession(coll,done)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
 function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(coll),n=S.items.length;
  box.innerHTML=`<div class="sheet post bksess" role="dialog" aria-modal="true" aria-labelledby="bs2-h"><div class="sheethd"><h2 id="bs2-h">${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -13186,8 +13209,22 @@ function openNewColl(done,preset,opts){
   g.querySelectorAll('[data-nrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.nrm,1);drawPh()})};drawPh();
  const go=$('#ncgo');drawVis();n.oninput=()=>{go.disabled=!n.value.trim()};go.disabled=!n.value.trim();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
- go.onclick=()=>{if(langBlock(box,[['#ncn'],['#ncd']],{verb:'save'}))return;const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:[],photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Want basket created':'Basket created');done&&done(c.id)};
+ go.onclick=()=>{if(langBlock(box,[['#ncn'],['#ncd']],{verb:'save'}))return;const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:W?[]:((opts&&opts.items)||[]).map(i=>({...i,added:Date.now()})),photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Want basket created':'Basket created');done&&done(c.id)};
 }
+/* pick things out of All my stuff: into an existing basket (target), or into a new one (target null). They stay in All my stuff too */
+async function stuffPick(target,done){const box=$('#intm'),S=myStuff(),L=S.items.map((it,k)=>({it,k})).filter(({it})=>!it.sold&&!(target&&(target.items||[]).some(j=>j.ref===it.ref&&!j.sold)));
+ const I=await trInfo(L.map(x=>x.it));const sel=new Set();
+ const draw=()=>{box.innerHTML=`<div class="sheet post trsheet" role="dialog" aria-modal="true" aria-labelledby="sp-h"><div class="sheethd"><h2 id="sp-h">${target?'Add from All my stuff':'Split into a basket'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="small trlead">${L.length?(target?`Pick what goes in ${esc(target.name)}. It stays in All my stuff too.`:'Pick what goes in the new basket. Everything stays in All my stuff too.'):target?'Everything in All my stuff is already in this basket, or All my stuff is empty.':'All my stuff is empty. Add what you own first.'}</p>
+  ${L.length?`<section class="trbk">${L.map(({it,k})=>{const i=I[it.ref]||{t:it.t||'Item'},on=sel.has(k);return `<button type="button" class="trpk${on?' on':''}" data-sppk="${k}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt({t:i.t,ref:it.ref,photos:itPhotos(it)},I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,it.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.fair||0)}</b></button>`}).join('')}</section>`:''}
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" data-spgo="1"${sel.size?'':' disabled'}>${target?(sel.size?`Add ${trN(sel.size)}`:'Add'):(sel.size?`Next: name it (${sel.size})`:'Next')}</button></div></div>`;
+  box.hidden=false;
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
+  box.querySelectorAll('[data-sppk]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sppk;sel.has(k)?sel.delete(k):sel.add(k);const y=box.querySelector('.sheet').scrollTop;draw();box.querySelector('.sheet').scrollTop=y});
+  box.querySelector('[data-spgo]').onclick=()=>{const picked=[...sel].sort((a,b)=>a-b).map(k=>{const {sold,from,...rest}=S.items[k];return rest});
+   if(target){target.items.push(...picked.map(i=>({...i,added:Date.now()})));saveColls();box.hidden=true;toast(`Added ${trN(picked.length)}`);done&&done();return}
+   openNewColl(id=>{NAV.h='coll-'+id},'',{side:'have',items:picked})}};
+ draw()}
 function openAddColl(it){
  const box=$('#intm');const f={sel:it.coll||(st.colls[0]||{}).id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
  const draw=()=>{const has=st.colls.filter(c=>c.items.some(x=>x.ref===it.ref)).map(c=>c.id);const selC=f.sel==='new'?null:st.colls.find(c=>c.id===f.sel),W=selC?bkWant(selC):f.side==='want';
