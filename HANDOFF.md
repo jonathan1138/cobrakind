@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797195546-83e9
+  - Latest version: 1797196658-3669
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2065,3 +2065,10 @@ Built on top of 1796922100-de63.
 - Value history is simulated: `pfWalk(ref,fair)` is a seeded 3-year daily walk ending at today's fair value; `pfAt`, `pfChg`, `pfSpark`. The page note says so.
 - `paid` is set automatically on things bought (`d.price`) or traded for (the give value `g.v`) through stuffAdd.
 - Test: tools/check/baskets/portfolio.py [light] [desktop]; new_look.py now checks the visitor shelf only; the other basket tests use `.pfr`.
+
+## Holdings pull-up sheet (1797196658-3669)
+- On phones, `.pfh` starts with a centered marigold `.l2pull.pfpull` tab (top 3px; the card's padding-top is 17px). It reuses the L2 sheet: `l2Board` maps a pull inside `.pfh` to the holdings card, and `l2Title` uses the basket name.
+- Drag up to follow your finger and settle past a quarter (or flick); tap opens; drag the sheet down, tap the tab or × to close. The holdings card itself moves into the sheet, so sort, filters, swipe and ⋯ all keep working.
+- In the sheet, `.pflist` fills the height, and rows and their parents inherit the sheet's background so swipe actions stay hidden.
+- viewColl remembers whether the sheet was open (`l2was`, plus the list's scroll position) and reopens it after its own re-renders (sort, filter, range, item actions).
+- Test: tools/check/baskets/portfolio_sheet.py [light] (synthetic touch drag).

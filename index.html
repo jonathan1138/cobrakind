@@ -6790,6 +6790,16 @@ html[data-theme=light] .pfh,html[data-theme=light] .pfrf,html[data-theme=light] 
 html[data-theme=light] .pfmenu{background:#0a0a0a}
 html[data-theme=light] .pfart{background:#151515}
 @media(max-width:760px){.pfw{padding-left:12px;padding-right:12px}.pfb{padding:10px 14px 14px}.pfh{padding:14px 14px 6px}.pflist{margin:0 -14px;padding:0 14px}}
+.pfh>.l2pull{display:none}
+@media(max-width:760px){
+ html body .pfh>.l2pull{display:flex;top:3px;bottom:auto;width:96px;height:18px}
+ html body .pfh>.l2pull i{width:38px;height:4px;background:color-mix(in srgb,var(--ckm) 70%,transparent)}
+ .pfh{padding-top:17px}.pfhh h2{font-size:14.5px}.pfsort select{padding:3px 9px;font-size:12px}.pfchips{margin:8px 0 2px}
+ html body #l2m .l2slot>.pfh{flex:1;min-height:0;display:flex;flex-direction:column;margin:0!important;border-radius:0;box-shadow:none;background:transparent;padding:0 6px}
+ html body #l2m .l2slot>.pfh>.l2pull{display:none}
+ html body #l2m .l2slot>.pfh .pflist{flex:1;min-height:0;max-height:none;margin:0 -6px;padding:0 6px}
+ html body #l2m .l2slot:has(>.pfh),html body #l2m .l2slot>.pfh,html body #l2m .l2slot>.pfh .pflist,html body #l2m .l2slot>.pfh .pfr,html body #l2m .l2slot>.pfh .pfrf{background:inherit!important}
+}
 </style>
 </head>
 <body>
@@ -13083,6 +13093,7 @@ function bkFlow(w,who){const S=w?[['List it','Gather what you are after. Private
  return `<ol class="bkhow${w?' wb':''}" aria-label="${w?'How a want basket works':'How a basket works'}">${S.map(([t,d,k0],n)=>{const k=who!=null&&k0;return `${n?AR:''}<li${k&&who===k?' class="on"':''}>${k?`<button type="button" data-cf="who:${k}" aria-label="${t}: show ${({mine:'my baskets',show:'showcases',sale:'baskets for sale'})[k]}">`:''}<b><span class="bkn">${n+1}</span>${t}</b><span>${d}</span>${k?'</button>':''}</li>`}).join('')}</ol>`}
 
 async function viewColl(id){
+ const l2was=l2Open&&l2Open.el.classList.contains('pfh')?{y:(l2Open.el.querySelector('.pflist')||{}).scrollTop||0}:null;
  await bkIdxP();const LKS=new Set((st.bkIdx||[]).map(o=>o.key));
  const mineC=st.colls.find(c=>c.id===id),S0=COMMC.find(c=>c.id===id);
  if(!mineC&&!S0){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That basket is gone</h1><p class="lede"><a href="#baskets">Back to Baskets</a></p></div>`;return}
@@ -13196,7 +13207,7 @@ async function viewColl(id){
   ${stockH}${photosH}
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
- <section class="pfh"><div class="pfhh"><h2>Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <section class="pfh"><button type="button" class="l2pull pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2>Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Gaining'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}</div>
   <div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div></section>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
@@ -13236,6 +13247,7 @@ async function viewColl(id){
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
   {const g=app.querySelector('[data-pfset]'),ps=$('#pfset');if(g&&ps)g.onclick=()=>{ps.hidden=!ps.hidden;g.setAttribute('aria-expanded',!ps.hidden);g.classList.toggle('on',!ps.hidden);if(!ps.hidden)ps.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+  if(l2was&&innerWidth<=760){if(l2Open)l2Close();const h2=app.querySelector('.pfh');if(h2&&l2OpenSheet(h2,false)){const ls=h2.querySelector('.pflist');if(ls)ls.scrollTop=l2was.y}}
   app.querySelectorAll('[data-pfr]').forEach(b=>b.onclick=()=>{st.pfRange=b.dataset.pfr;re()});
   app.querySelectorAll('[data-pffil]').forEach(b=>b.onclick=()=>{st.pfFil=b.dataset.pffil;re()});
   {const so=app.querySelector('[data-pfsort]');if(so)so.onchange=()=>{st.pfSort=so.value;re()}}
@@ -13765,9 +13777,10 @@ addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
 let l2Open=null;
 function l2Place(){app.querySelectorAll('#band .split.l2on').forEach(sp=>{const b=sp.querySelector(':scope>.l2pull'),h=sp.querySelector(':scope>.half.a>h3');if(!b||!h)return;
  const t=Math.round(h.getBoundingClientRect().bottom-sp.getBoundingClientRect().top-25)+'px';if(b.style.top!==t)b.style.top=t})}
-function l2Title(el){if(el.classList.contains('book')){const h=app.querySelector('.ghead h1')||app.querySelector('h1');return h?h.textContent.trim():'Wants and offers'}
+function l2Title(el){if(el.classList.contains('pfh')){const h=app.querySelector('.pfn');return h?h.textContent.trim():'Holdings'}
+ if(el.classList.contains('book')){const h=app.querySelector('.ghead h1')||app.querySelector('h1');return h?h.textContent.trim():'Wants and offers'}
  const c=app.querySelector('p.crumb'),t=c&&c.textContent.split('/').pop().trim();return t||'Board'}
-function l2Board(p){return p.closest('.book')||p.closest('#band')}
+function l2Board(p){return p.closest('.pfh')||p.closest('.book')||p.closest('#band')}
 /* opens the sheet; with drag, it starts where the board sits on the page and l2To moves it */
 function l2OpenSheet(el,drag){if(!el||l2Open||innerWidth>760||!el.isConnected)return null;
  const top0=el.getBoundingClientRect().top;
