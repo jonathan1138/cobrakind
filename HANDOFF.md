@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797186636-7a20
+  - Latest version: 1797187725-be93
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2034,3 +2034,11 @@ Built on top of 1796922100-de63.
 - One button per have basket, `data-bkcm` → `bkCopyMove(src)`: Copy/Move switch (All my stuff shows "Copy to a basket" and only copies), target chips (your other have baskets + New basket), pick items, then "Move 1 item to Best two". New basket → openNewColl with the items (a move takes them out after it's created).
 - "From All my stuff" is now a row in the Add an item sheet (`data-stfrom` → stuffPick(target)). The "Split into a basket" wording is gone everywhere.
 - The blotter's private basket pieces leave out All my stuff.
+
+## Basket page: its own look, binder and shelf (1797187725-be93)
+- viewColl renders `.w.bkx.bkx-binder` when bkVis(c)==='private' (All my stuff, private baskets, private wish lists), otherwise `.bkx-shelf`. The old listing-style hero (.ppg, price block, facts, slideshow) is gone from this page.
+- Binder: `.bxhd` with a 2x2 collage of the first items, a kind line (Everything you own / Basket / Wish list · lock · status), h1, one meta line (things · about $ · markets · sold), description, then `.bxbar` (＋ Add, Copy or move / Copy to a basket, share, ⋯ with Rename/Delete or Report). Items are grouped by market (`grpOf` = grp||kind), with a header showing count · value. `.bxr` rows: 46px art, title, condition, value, ⋯ menu (`details.bxm`) holding the old per-item actions.
+- Shelf: `.bxsh2` with owner (avatar, "Your basket"/"Maya P.'s basket", city or deals), status chip (`.bxchip.show/.sale/.want`), h1, description, meta, a price box with Make an offer for open baskets (how-it-works text under it), the bar, votes for visitors. Then highlights `.bxhi` (cover photo slideshow if there are basket photos, plus the first items; the first spans full width) and a wall of `.bxtile` (2 columns on phone).
+- Rows no longer use `.clit` (too much old CSS); the data-itd detail handler looks in `.clit,.bxr,.bxtile`. A piece only shows "Listed" or links to its listing when it is public (open basket or mi.pub).
+- Owner settings (basket photos + How this basket is used + price controls) sit in `details.bxset` "Basket settings" below the items, open when the basket is for sale.
+- Tests: tools/check/baskets/new_look.py [light] [desktop]. private.py, pieces.py, trade_takes_out.py and all_my_stuff.py were updated for .bxr/.bxtile and the ⋯ menu.

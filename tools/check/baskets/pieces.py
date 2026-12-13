@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     shot=lambda n,full=False:pg.screenshot(path=f'/tmp/bp_{tag}_{n}.png',full_page=full)
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500)
     go(pg,'#basket-b1',3000);shot('1_basket',True)
-    print('b1 card links',pg.evaluate("[...document.querySelectorAll('.clit .clitt')].slice(0,4).map(a=>a.getAttribute('href'))"),'listing pills',pg.locator('.clit .lst').count())
+    print('b1 card links',pg.evaluate("[...document.querySelectorAll('.bxr .bxt, .bxtile .bxt')].slice(0,4).map(a=>a.getAttribute('href'))"),'listing pills',pg.locator('.bxr .lst, .bxtile .lst').count())
     go(pg,'#post-bkb1x3',2500);shot('2_piece')
     print('piece',pg.evaluate("[document.querySelector('.ppside').textContent,document.querySelector('.ppprice').innerText.replace(/\\s+/g,' '),(document.querySelector('.ppbk2')||{}).innerText,[...document.querySelectorAll('.ppacts .pa')].map(a=>a.textContent),(document.querySelector('.ppdock')||{}).innerText]"))
     # request sheet: price changes in place

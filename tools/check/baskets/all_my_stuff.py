@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     nid=pg.evaluate("location.hash").split('-')[1];print('after copy to new',nid,pg.evaluate(CO))
     go(pg,'#coll-shelf',1800);tap('[data-bkcm]',1200);tap('[data-cmm=move]',300);pg.locator('[data-sppk]').nth(4).click();pg.wait_for_timeout(200);tap('[data-cmt="%s"]'%nid,300)
     pg.screenshot(path='/tmp/ks/st_%s_move.png'%tag);print('go says',pg.locator('[data-cmgo]').inner_text());tap('[data-cmgo]',1500);print('after move',pg.evaluate(CO))
-    go(pg,'#coll-mystuff',1800);pg.locator('[data-rmit]').last.click();pg.wait_for_timeout(700);print('ask',pg.evaluate("(document.querySelector('.ckask h2,.ckask b,[role=alertdialog] h2')||{}).innerText"))
+    go(pg,'#coll-mystuff',1800);pg.locator('.bxr .bxm summary').last.click();pg.wait_for_timeout(300);pg.locator('.bxm[open] [data-rmit]').click();pg.wait_for_timeout(700);print('ask',pg.evaluate("(document.querySelector('.ckask h2,.ckask b,[role=alertdialog] h2')||{}).innerText"))
     pg.locator('button',has_text='Remove everywhere').first.click();pg.wait_for_timeout(1200);print('after remove',pg.evaluate(CO))
     go(pg,'#m-aggregator',3000);go(pg,'#post-16vl4ci',2500);tap('.ppdock .btn',900);tap('.kindsw [data-kind=trade]',1500);tap('[data-trbk]',1200)
     pg.screenshot(path='/tmp/ks/st_%s_trpick.png'%tag)
