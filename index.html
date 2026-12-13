@@ -6480,6 +6480,36 @@ html body #intm .kindsw[data-on=trade]::before{background:var(--ckm)!important}
 html body #intm .kindsw.wside[data-on=trade]::before{background:var(--kind)!important}
 html body #intm .kindsw.wside button[data-kind=trade],html body #intm .kindsw.wside button[data-kind=trade] svg{color:var(--kind)!important}
 html body #intm .kindsw[data-on=trade] button[data-kind=trade],html body #intm .kindsw[data-on=trade] button[data-kind=trade] svg{color:#0B0A08!important}
+
+/* muted deal colours (JD, Dec 12): the darker, quieter fill he liked on the trade button, for buy, sell and trade alike */
+html{--mbuy:color-mix(in srgb,var(--upc) 55%,var(--pg));--msell:color-mix(in srgb,var(--dnc) 55%,var(--pg));--mtrd:color-mix(in srgb,var(--ckm) 55%,var(--pg));--mwant:color-mix(in srgb,var(--kind) 55%,var(--pg))}
+html body #intm .kindsw::before{background:var(--mbuy)!important}
+html body #intm .kindsw.wside::before{background:var(--msell)!important}
+html body #intm .kindsw[data-on=trade]::before{background:var(--mtrd)!important}
+html body #intm .kindsw.wside[data-on=trade]::before{background:var(--mwant)!important}
+html body #intm .sheet.isbid .pgo.a[data-send]{background:var(--mbuy)!important;color:#0B0A08!important}
+html body #intm .sheet.issell .pgo.b[data-send]{background:var(--msell)!important;color:#0B0A08!important}
+html body #intm .pgo.trgo{background:var(--mtrd)!important}
+html body #intm .trsheet.wside .pgo.trgo{background:var(--mwant)!important}
+html body #intm :is(.pgo[data-send],.pgo.trgo):disabled{opacity:.5!important}
+/* and the button that opens it */
+html body #app .ppdock>.btn.a{background:var(--mbuy)!important;background-image:none!important;color:#0B0A08!important;box-shadow:none!important}
+html body #app .ppdock>.btn.b{background:var(--msell)!important;background-image:none!important;color:#0B0A08!important;box-shadow:none!important}
+html body #app .ppdock>.btn :is(b,span){color:#0B0A08!important}
+html body #app .ppg:not(.minep) .ppacts .pa.a{background:var(--mbuy)!important;box-shadow:none!important}
+html body #app .ppg:not(.minep) .ppacts .pa.b{background:var(--msell)!important;box-shadow:none!important}
+html body #app .ppg .ppacts .pa.tr{background:var(--mtrd)!important;color:#0B0A08!important;border-color:transparent!important}
+html body #app .ppg.want .ppacts .pa.tr{background:var(--mwant)!important}
+/* the market picker: only the section labels bold, names and everything else regular and a size smaller */
+html body :is(.mkpm h4,#zzstd#zzstd#zzstd){margin:10px 10px 3px!important;font:700 10.5px/1.2 Inter,sans-serif!important;letter-spacing:.06em!important}
+html body :is(.mkpm a,#zzstd#zzstd#zzstd){padding:7px 10px!important;font:400 13.5px/1.3 Inter,sans-serif!important}
+html body :is(.mkpm a b,#zzstd#zzstd#zzstd){font-weight:400!important;font-size:13.5px!important}
+html body :is(.mkpm a small,#zzstd#zzstd#zzstd){font-size:11.5px!important;font-weight:400!important}
+html body :is(.mkpm .mkpft a,#zzstd#zzstd#zzstd){font:400 12.5px Inter,sans-serif!important}
+html body :is(.mkpm .mkpe,#zzstd#zzstd#zzstd){font-size:12.5px!important}
+
+/* light mode is the dark page turned over, so its muted fills mix toward white before the flip: they come out a deeper, quieter tone that keeps the text readable */
+html[data-theme=light]{--mbuy:color-mix(in srgb,var(--upc) 62%,#fff);--msell:color-mix(in srgb,var(--dnc) 62%,#fff);--mtrd:color-mix(in srgb,var(--ckm) 62%,#fff);--mwant:color-mix(in srgb,var(--kind) 62%,#fff)}
 </style>
 </head>
 <body>

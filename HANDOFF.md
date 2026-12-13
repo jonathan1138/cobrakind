@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797128727-07f1
+  - Latest version: 1797129913-7b53
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1948,3 +1948,8 @@ Built on top of 1796922100-de63.
 ## 1797128727-07f1 — cash/trade panel steady
 - Sheets with `.kindsw` are flex columns of one fixed height (phones 92dvh, desktop min(86vh,800px)); footer pinned with margin-top:auto; grabber `::before` flex:none (it was collapsing to 0 in the trade sheet, shifting the header 5px).
 - Buy/sell sheets redefine --cobra as green/red, so the switch's trade side uses `--ckm` (fixed marigold, light #EF9753). Each side keeps its colour picked or not.
+
+## 1797129913-7b53 — muted deal colours; lighter market picker
+- `--mbuy / --msell / --mtrd / --mwant` = the deal colour mixed 55% with --pg (dark); light mode mixes 62% toward white before the flip so it lands deeper. Used on the ticket switch pill, the send buttons, the listing dock button and the desktop listing buttons. Text #0B0A08.
+- Market picker (`.mkpm`): section labels 700 10.5px; market names, categories and footer links regular 13.5 / 11.5 / 12.5px.
+- Test: tools/check/trade/muted_colours.py [light].
