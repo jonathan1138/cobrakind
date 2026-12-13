@@ -4806,7 +4806,7 @@ html body .mlgrab{display:none}
  html body .mapsheet .maplist{position:absolute!important;left:0;right:0;bottom:0;height:50%;max-height:none!important;z-index:1200;
   background:rgba(17,26,43,.97)!important;border-radius:18px 18px 0 0!important;box-shadow:0 -10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)!important;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
- html body .mapsheet .maplist.anim{transition:height .26s cubic-bezier(.2,.8,.2,1)}
+ html body .mapsheet .maplist.mlmv{-webkit-backdrop-filter:none;backdrop-filter:none;will-change:transform}
  html body .mapsheet .mlgrab{display:flex;justify-content:center;padding:8px 0 2px;touch-action:none;cursor:grab}
  html body .mapsheet .mlgrab i{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
  html body .mapsheet .maplist .mapctl{touch-action:none;padding-top:4px}
@@ -12289,24 +12289,34 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
     Down again from half: the whole sheet comes down and closes, like any sheet */
  const lcard=$('#mplist'),wrap=box.querySelector('.mapwrap'),shEl=box.querySelector('.sheet');
  const phone=()=>innerWidth<=760,H0=()=>Math.round(wrap.clientHeight*.5),H1=()=>wrap.clientHeight-40;
- const cardTo=(st,anim=true)=>{if(!phone()){lcard.style.height='';return}lcard.dataset.state=st;lcard.classList.toggle('anim',anim);lcard.style.height=(st==='max'?H1():H0())+'px';if(anim)setTimeout(()=>lcard.classList.remove('anim'),280)};
+ /* the card moves by transform (no layout per frame): for a drag or a slide it's made as tall as it will get, pushed down to
+    where it shows, moved there, and only at rest takes its real height (once), so its list scrolls and lines up as before.
+    Its see-through blur is off while it moves (it would re-blur the map every frame) */
+ const EASE='transform .26s cubic-bezier(.2,.8,.2,1)';let cH=0,cEnd=null;const ty=()=>{const t=getComputedStyle(lcard).transform;return t&&t!=='none'?new DOMMatrix(t).m42:0};
+ const settleH=h=>{lcard.style.transition='';lcard.style.transform='';lcard.style.height=h+'px';lcard.classList.remove('mlmv');cH=0};
+ const tall=(top,vis)=>{cH=top;lcard.classList.add('mlmv');lcard.style.transition='none';lcard.style.height=top+'px';lcard.style.transform=`translate3d(0,${Math.round(top-vis)}px,0)`};
+ const cardTo=(st,anim=true)=>{if(!phone()){lcard.style.height='';lcard.style.transform='';lcard.style.transition='';lcard.classList.remove('mlmv');return}lcard.dataset.state=st;const to=st==='max'?H1():H0();
+  if(!anim){settleH(to);return}const cur=cH?cH-ty():lcard.offsetHeight;
+  if(Math.abs(cur-to)<1){settleH(to);return}if(!cH)tall(Math.max(cur,to),cur);void lcard.offsetHeight;
+  lcard.style.transition=EASE;lcard.style.transform=`translate3d(0,${Math.round(cH-to)}px,0)`;
+  if(cEnd)lcard.removeEventListener('transitionend',cEnd);const mine=cEnd=e=>{if(e&&e.target!==lcard)return;lcard.removeEventListener('transitionend',mine);clearTimeout(mine.t);if(cEnd===mine){cEnd=null;settleH(to)}};
+  lcard.addEventListener('transitionend',mine);mine.t=setTimeout(mine,320)};
  cardTo(opt.was&&opt.was.card==='max'?'max':'min',false);
- addEventListener('resize',()=>{if(lcard.isConnected)cardTo(lcard.dataset.state||'min',false)});
- {let y0=0,x0=0,h0=0,mode=null,pts=[],rows=null,inRows=false;
-  lcard.addEventListener('touchstart',e=>{mode=null;if(!phone()||e.touches.length!==1)return;if(e.target.closest('input,select,textarea'))return;
-   const t=e.touches[0];y0=t.clientY;x0=t.clientX;h0=lcard.offsetHeight;rows=lcard.querySelector('.maprows');inRows=!!e.target.closest('.maprows');pts=[{y:y0,t:e.timeStamp}];mode='?'},{passive:true});
+ {const rz=()=>{if(!lcard.isConnected){removeEventListener('resize',rz);return}cardTo(lcard.dataset.state||'min',false)};addEventListener('resize',rz)}
+ {let y0=0,x0=0,h0=0,mode=null,pts=[],rows=null,inRows=false,raf=0,ly=0;
+  const paint=()=>{raf=0;if(mode==='card')lcard.style.transform=`translate3d(0,${Math.round(cH-Math.max(H0()-50,Math.min(H1()+16,h0-(ly-y0))))}px,0)`;else if(mode==='sheet')shEl.style.transform=`translate3d(0,${Math.max(0,ly-y0)}px,0)`};
+  lcard.addEventListener('touchstart',e=>{mode=null;if(!phone()||e.touches.length!==1)return;if(e.target.closest('input,select,textarea'))return;if(cEnd){lcard.removeEventListener('transitionend',cEnd);clearTimeout(cEnd.t);cEnd=null}
+   const t=e.touches[0];y0=ly=t.clientY;x0=t.clientX;h0=cH?cH-ty():lcard.offsetHeight;rows=lcard.querySelector('.maprows');inRows=!!e.target.closest('.maprows');pts=[{y:y0,t:e.timeStamp}];mode='?'},{passive:true});
   lcard.addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dy=t.clientY-y0;
    if(mode==='?'){if(Math.abs(dy)<2&&Math.abs(t.clientX-x0)<2)return;if(Math.abs(t.clientX-x0)>Math.abs(dy)+2){mode=null;return}
     const S=lcard.dataset.state||'min',top=!rows||rows.scrollTop<=0;
     mode=!inRows?(S==='min'&&dy>0?'sheet':'card'):S==='min'?(dy<0?'card':top?'sheet':'scroll'):(dy>0&&top?'card':'scroll');
-    if(mode==='scroll'){mode=null;return}if(mode==='sheet')shEl.classList.add('ckdrag')}
-   if(e.cancelable)e.preventDefault();pts.push({y:t.clientY,t:e.timeStamp});if(pts.length>5)pts.shift();
-   if(mode==='card')lcard.style.height=Math.max(H0()-50,Math.min(H1()+16,h0-dy))+'px';
-   else shEl.style.transform=`translateY(${Math.max(0,dy)}px)`},{passive:false});
-  const end=()=>{if(!mode||mode==='?'){mode=null;return}const m=mode;mode=null;const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t),dy=b.y-y0;
+    if(mode==='scroll'){mode=null;return}if(mode==='sheet')shEl.classList.add('ckdrag');else tall(H1()+16,h0)}
+   if(e.cancelable)e.preventDefault();ly=t.clientY;pts.push({y:ly,t:e.timeStamp});if(pts.length>5)pts.shift();if(!raf)raf=requestAnimationFrame(paint)},{passive:false});
+  const end=()=>{if(raf){cancelAnimationFrame(raf);raf=0;paint()}if(!mode||mode==='?'){mode=null;return}const m=mode;mode=null;const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t),dy=b.y-y0;
    /* a drag is not a tap */
    const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400);
-   if(m==='card'){const h=lcard.offsetHeight;cardTo(v<-.35?'max':v>.35?'min':h>(H0()+H1())/2?'max':'min');return}
+   if(m==='card'){const h=cH-ty();cardTo(v<-.35?'max':v>.35?'min':h>(H0()+H1())/2?'max':'min');return}
    shEl.classList.remove('ckdrag');shEl.classList.add('ckdrop');
    if(dy>shEl.offsetHeight*.3||(v>.4&&dy>40)){shEl.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{close();shEl.classList.remove('ckdrop');shEl.style.transform=''},200)}
    else{shEl.style.transform='';setTimeout(()=>shEl.classList.remove('ckdrop'),240)}};
@@ -12741,13 +12751,14 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
   const hz=e.target.closest(SHEET_HANDLES)||e.touches[0].clientY-sh.getBoundingClientRect().top<30;
   if(!hz){const sc=scroller(e.target,sh);if(sc.scrollTop>0||sh.scrollTop>0)return}
   const t=e.touches[0];S=sh;y0=t.clientY;x0=t.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
+ let rf=0;const paint=()=>{rf=0;if(S&&lock)S.style.transform=`translate3d(0,${dy}px,0)`};
  box.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],y=t.clientY;dy=Math.max(0,y-y0);
   if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}
    /* claim it as soon as it is clearly downward: if the browser starts its own scroll first, iOS cancels the touch and the sheet snaps back */
-   if(y-y0>3&&e.cancelable)e.preventDefault();if(dy<8)return;lock=true;S.classList.add('ckdrag')}
-  pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();S.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
+   if(y-y0>3&&e.cancelable)e.preventDefault();if(dy<8)return;lock=true;y0=y;dy=0;S.classList.add('ckdrag')}/* follows from here: no jump by the slop */
+  pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();if(!rf)rf=requestAnimationFrame(paint);if(e.cancelable)e.preventDefault()},{passive:false});
  const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
- const end=()=>{if(!S)return;const sh=S;S=null;if(!lock)return;eat();const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
+ const end=()=>{if(rf){cancelAnimationFrame(rf);rf=0}if(!S)return;const sh=S;S=null;if(!lock)return;eat();const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
   sh.classList.remove('ckdrag');sh.classList.add('ckdrop');
   if(dy>sh.offsetHeight*.3||(v>.4&&dy>40)){sh.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
   else{sh.style.transform='';setTimeout(()=>reset(sh),240)}};
@@ -13270,17 +13281,7 @@ async function viewColl(id){
    mn.querySelectorAll('[data-pfv]').forEach(b=>b.onclick=async()=>{const v=b.dataset.pfv;mn.hidden=true;sb.setAttribute('aria-expanded','false');if(v===curV)return;const L2=(bkVOpts(c)[v]||[v])[0];
     if(await ckAsk({title:`Change to ${L2}?`,body:`${c.name} is ${curL.toLowerCase()} now. Here’s what changes:`,list:SAY[v]||[],ok:OK[v]||'Change it',no:`Keep it ${curL.toLowerCase()}`}))setVis(v)})}}
   /* swipe a holding left for quick actions; ⋯ has the rest */
-  const ROOT=()=>app;
-  app.querySelectorAll('.pfr').forEach(r=>{const f=r.querySelector('.pfrf'),A=r.querySelector('.pfra');let x0=null,y0=0,dx=0,base=0,lock=null,moved=false,W0=0,raf=0,t0=0;
-   const shut=()=>ROOT().querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){const g=o.querySelector('.pfrf');g.style.transition='transform .26s cubic-bezier(.2,.85,.25,1)';g.style.transform='translate3d(0,0,0)';o.classList.remove('open')}});
-   const set=(x,anim)=>{f.style.willChange='transform';f.style.transition=anim?'transform .26s cubic-bezier(.2,.85,.25,1)':'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`;if(anim){clearTimeout(f._wc);f._wc=setTimeout(()=>{f.style.willChange=''},320)}};
-   r._sw=(op)=>{W0=A.offsetWidth;set(op?-W0:0,true);r.classList.toggle('open',op);if(op)shut()};
-   f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=e.timeStamp;dx=0;lock=null;moved=false;W0=A.offsetWidth;base=r.classList.contains('open')?-W0:0},{passive:true});
-   f.addEventListener('touchmove',e=>{if(x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(lock==null&&(Math.abs(mx)>8||Math.abs(my)>8))lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lock!=='x')return;
-    if(e.cancelable)e.preventDefault();moved=true;dx=mx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const x=base+dx;set(x>0?x*.25:x<-W0?-W0+(x+W0)*.25:x,false)})},{passive:false});
-   const fin=e=>{if(x0==null)return;if(raf){cancelAnimationFrame(raf);raf=0}if(lock==='x'){const v=dx/Math.max(1,(e?e.timeStamp:t0)-t0);const op=v<-.4?true:v>.4?false:base+dx<-W0/2;r._sw(op)}x0=null};
-   f.addEventListener('touchend',fin,{passive:true});f.addEventListener('touchcancel',fin,{passive:true});
-   f.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return}if(r.classList.contains('open')&&!e.target.closest('.pfm')){e.preventDefault();e.stopPropagation();r._sw(false)}},true)});
+  pfSwipe(app.querySelector('.pfw .pfscroll'));
   app.querySelectorAll('[data-pfcopy]').forEach(b=>b.onclick=()=>bkCopyMove(mineC,re,+b.dataset.pfcopy));
   app.querySelectorAll('[data-pfrm]').forEach(b=>b.onclick=()=>{const t2=document.querySelector(`[data-rmit="${b.dataset.pfrm}"]`);if(t2)t2.click()});
   app.querySelectorAll('[data-pfsold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.pfsold,re));
@@ -13775,6 +13776,27 @@ async function viewMember(slug,tab){
    like the item board and the market panel: it rises as the page scrolls, the basket band recedes behind it, it docks
    (clicks) under the header, its own content scrolls, and a pull down at the top of that content brings it back down.
    The tab is a handle you can also tap: it glides to the dock or back. */
+/* holdings rows swipe left for quick actions. One set of listeners on the list serves every row (a long basket doesn't carry
+   hundreds of handlers); the row follows the finger once the drag is clearly sideways (8px, 1.2:1), one paint per frame,
+   transform only, with a little stretch past either end; it settles on the last few points' speed (±0.4 px/ms) or halfway,
+   and opening one closes the others. A layer is held only while a row moves */
+function pfSwipe(root){if(!root||root.dataset.sw)return;root.dataset.sw='1';const EASE='transform .26s cubic-bezier(.2,.85,.25,1)';
+ const set=(f,x,anim)=>{f.style.willChange='transform';f.style.transition=anim?EASE:'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`;if(anim){clearTimeout(f._wc);f._wc=setTimeout(()=>{f.style.willChange=''},320)}};
+ const sw=(r,op)=>{const f=r.querySelector('.pfrf'),W=r.querySelector('.pfra').offsetWidth;set(f,op?-W:0,true);r.classList.toggle('open',op);
+  if(op)root.querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){set(o.querySelector('.pfrf'),0,true);o.classList.remove('open')}})};
+ let S=null,raf=0;
+ root.addEventListener('touchstart',e=>{S=null;const f=e.target.closest&&e.target.closest('.pfrf');if(!f||e.touches.length!==1||e.target.closest('.pfm'))return;
+  const r=f.parentElement,t=e.touches[0],W=r.querySelector('.pfra').offsetWidth;S={r,f,W,x0:t.clientX,y0:t.clientY,dx:0,lock:null,base:r.classList.contains('open')?-W:0,pts:[{x:t.clientX,t:e.timeStamp}]}},{passive:true});
+ root.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],mx=t.clientX-S.x0,my=t.clientY-S.y0;
+  if(!S.lock){if(Math.abs(mx)<8&&Math.abs(my)<8)return;S.lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(S.lock==='y'){S=null;return}}
+  if(e.cancelable)e.preventDefault();S.dx=mx;S.pts.push({x:t.clientX,t:e.timeStamp});if(S.pts.length>5)S.pts.shift();
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!S)return;const x=S.base+S.dx;set(S.f,x>0?x*.25:x<-S.W?-S.W+(x+S.W)*.25:x,false)})},{passive:false});
+ const end=()=>{const s2=S;S=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!s2||s2.lock!=='x')return;s2.r._mv=1;setTimeout(()=>{s2.r._mv=0},350);
+  const a=s2.pts[0],b=s2.pts[s2.pts.length-1],v=(b.x-a.x)/Math.max(1,b.t-a.t);sw(s2.r,v<-.4?true:v>.4?false:s2.base+s2.dx<-s2.W/2)};
+ root.addEventListener('touchend',end,{passive:true});root.addEventListener('touchcancel',end,{passive:true});
+ /* a swipe is not a tap; a tap on an open row closes it (its action buttons still work) */
+ root.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.pfr');if(!r)return;if(r._mv){e.preventDefault();e.stopPropagation();return}
+  if(r.classList.contains('open')&&!e.target.closest('.pfm,.pfra')){e.preventDefault();e.stopPropagation();sw(r,false)}},true)}
 function pfTabTap(){if(!LF.on||LF.bk!==app.querySelector('.pfw>.pfh'))return;const to=scrollY>=LF.S-1?0:LF.S;window.scrollTo({top:to,behavior:'smooth'})}
 /* phones: a holding's ⋯ opens its actions as a bottom sheet (a dropdown would be cut off by the scrolling list or hide
    under the tab bar). The menu itself moves into the sheet and back, so every button keeps its handler */

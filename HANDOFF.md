@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797200075-7077
+  - Latest version: 1797201131-c44c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2107,3 +2107,14 @@ Built on top of 1796922100-de63.
 - The tab `.pfpull` uses the board grip's look (34×4 pill, white 30%, 14px strip, card padding-top 18px). A tap glides to the dock or back (`pfTabTap`, smooth scroll).
 - viewColl keeps `.pfscroll`'s scroll position across its own re-renders. Row swipe and the ⋯ action sheet are unchanged.
 - Test: tools/check/baskets/portfolio_sheet.py [light] now drives real touches through CDP, like l2sheet/pull_down.py. It covers: drag frames with no jumps, dock at 63, band receding, the inner list scrolling, pull-down at the top, small pull spring-back, sort keeping it docked, row swipe frames, the action sheet, tab taps, and the tab bar staying.
+
+## Drag cards sweep (1797201131-c44c)
+- Map list card (`#mplist`):
+  - It moved by animating `height`, a layout per frame under a backdrop blur. It now moves by transform: for a drag or a slide it is made as tall as it will get (`tall`), pushed down to where it shows, moved with translate3d (one rAF paint per frame), and takes its real height once at rest (`settleH`), so its list scrolls and lines up as before.
+  - `.mlmv` turns the blur off while it moves. Grab taps and goTo use the same path, and a slide can be caught mid-way.
+  - The resize listener now removes itself once the card is gone (it used to pile up one per map open).
+  - Test: tools/check/map_card.py [light] (real touches: up frames, settle, list scroll, pull down at the list top, grab taps, close from half).
+- Bottom sheets (`sheetDrag`): the drag-down paints once per frame (rAF, translate3d) and is rebased at the 8px lock, so it no longer jumps by the slop. Test: tools/check/sheet_drag.py (short drag springs back, long closes).
+- Holdings rows: one delegated set of listeners on `.pfscroll` (`pfSwipe`) instead of four per row. It settles on the last few points' speed, and a tap on an open row closes it.
+- Checked unchanged and passing: LF (item board, market panel, holdings) via pull_down.py, dock_test.py, back_frames.py, swipe_test.py and portfolio_sheet.py.
+- Left as is on purpose: the document-level non-passive touchmove listeners (LF, edge swipe, overlay scroll lock) return at once when idle. Making them register per gesture risks iOS not honouring preventDefault on the first moves.
