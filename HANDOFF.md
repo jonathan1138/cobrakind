@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797138535-6aeb
+  - Latest version: 1797138947-9980
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1965,3 +1965,6 @@ Built on top of 1796922100-de63.
 - Pane edge to edge (inbox bleeds the 16px), order: #msgs (flex 1), #compose, guidance `.flow`; quick replies hidden on phones.
 - Guidance box (all widths): never folds; step bar, row (dot, lead, title, History, ?), sentence clamped to 2 lines, 30px buttons in muted deal colours. History opens `flowHistSheet`. Sentences shortened to fit.
 - Test: tools/check/chat/room_layout.py.
+
+## 1797138947-9980
+- Phone chat card keeps its 16px inset, border and rounded corners (no edge-to-edge bleed), 8px above the tab bar.
