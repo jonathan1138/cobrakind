@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797131270-6017
+  - Latest version: 1797138535-6aeb
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1958,3 +1958,10 @@ Built on top of 1796922100-de63.
 - Guidance box header (`.flhd`, data-fltog) = progress line + summary (lead + title) + chevron; body (`.flbody`) = what it is, History, ?, sentence, buttons, history list. Folded by default, choice remembered (`ck-flopen`). Chat tests set ck-flopen=1 to reach the buttons (flow_shots.py takes `open`).
 - Trade builder: You get / You give borders neutral (--gline); balance bar neutral track, --mtrd fill.
 - Listing Message button 34px. Market hero (phones): title aligned to the bottom of its grid row, Join button 6px margin → 16px gaps above and below (tools/check/hero_gap.py).
+
+## 1797138535-6aeb — phone chat layout (JD's four sections)
+- Phones: `.w.inroom` is a flex column sized by `--roomh` (tab bar top minus the room's top, set in viewMessages and on resize); body and #app bottom padding off in a room, so the page does not scroll.
+- Header: crumb = back, Messages / their name (link to #u-…) + stars (`.crwho`, `.crst`); `.rmline` = item title bold 14.5px + "· listing, price" on one line. `.roomhd` hidden on phones (still used on desktop).
+- Pane edge to edge (inbox bleeds the 16px), order: #msgs (flex 1), #compose, guidance `.flow`; quick replies hidden on phones.
+- Guidance box (all widths): never folds; step bar, row (dot, lead, title, History, ?), sentence clamped to 2 lines, 30px buttons in muted deal colours. History opens `flowHistSheet`. Sentences shortened to fit.
+- Test: tools/check/chat/room_layout.py.

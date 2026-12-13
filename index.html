@@ -6552,6 +6552,52 @@ html body .trbm i{background:var(--mtrd)!important}
 html body .trsheet.wside .trbm i{background:var(--mwant)!important}
 /* the listing's Message button: tighter */
 html body #app .ppg .ppacts .pa[data-pa=msg]{height:34px!important;min-height:34px!important;padding:0 12px!important;font-size:13.5px!important}
+
+/* the chat on phones (JD, Dec 12): every row counts. A two-row header (back, Messages / their name and rating; then the item and its
+   listing on one line), the messages edge to edge, the message bar, and the guidance box under it. No quick replies */
+.crwho{color:var(--bone)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.25)}
+.crst{margin-left:7px;font-size:11.5px;letter-spacing:1px;color:var(--ckm)}
+.crst i{font-style:normal;color:var(--smoke);opacity:.55}
+.rmline{display:none;align-items:baseline;gap:6px;min-width:0;margin:0;font:400 13px/1.3 Inter,sans-serif;color:var(--mist);white-space:nowrap}
+.rmline>a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font:700 14.5px/1.3 Inter,sans-serif;color:var(--bone);text-decoration:none}
+.rmline>span{flex:none}
+.rmline .rmlk{color:var(--mist);text-decoration:none}
+@media(max-width:760px){
+ html body #app .w.inroom{display:flex!important;flex-direction:column;height:var(--roomh,calc(100svh - 140px));padding-bottom:0!important;margin-bottom:0!important;overflow:hidden}
+ html body #app .w.inroom>.crumb{flex:none;margin:0!important;padding:6px 0 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body #app .w.inroom>.roomhd{display:none!important}
+ html body #app .w.inroom>.rmline{display:flex;flex:none;padding:4px 0 8px}
+ html body #app .w.inroom>.inbox{flex:1 1 auto;min-height:0;display:flex!important;margin:0 -16px!important;padding:0!important;gap:0!important}
+ html body #app .w.inroom .thpane{flex:1 1 auto;min-height:0;width:100%;margin:0!important;border:0!important;border-top:1px solid var(--gline)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+ html body #app .w.inroom #msgs{flex:1 1 auto!important;height:auto!important;min-height:0!important;padding:8px 12px!important}
+ html body #app .w.inroom .qrd{display:none!important}
+ html body #app .w.inroom .compose{padding:6px 12px!important}
+}
+/* the guidance box, compact and always open */
+html body .thpane .flow{display:block!important;flex:none;padding:7px 12px 8px!important;background:linear-gradient(180deg,rgba(245,184,46,.11),rgba(245,184,46,.05))!important;border-top:1px solid rgba(245,184,46,.35)!important}
+.flow>.flpr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0 0 6px}
+.flow>.flpr i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+.flow>.flpr i.done{background:var(--upc)}
+.flow>.flpr i.now{background:var(--ckm)}
+.flr1{display:flex;align-items:center;gap:6px;min-width:0}
+.flr1 b{flex:none;font:700 10.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ckm)}
+.flr1 .flt2{flex:1 1 auto;min-width:0;font:600 13px/1.3 Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flr1 .flhb{flex:none;height:22px;padding:0 8px;margin:0;font-size:11px}
+.flr1 .flq{flex:none;width:22px;height:22px;font-size:11px}
+.flow:is(.f-wait,.f-none) .flr1 b{color:var(--mist)}
+.flow:is(.f-wait,.f-none) .fldot{background:var(--mist);animation:none}
+.flow.f-done .flr1 b{color:var(--upc)}
+.flow.f-done .fldot{background:var(--upc);animation:none}
+html body .thpane .flow .fls{margin:2px 0 0;font:400 12px/1.35 Inter,sans-serif;color:var(--mist);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .thpane .flow .flb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px!important}
+html body .thpane .flow .fb{height:30px!important;min-height:30px!important;padding:0 12px!important;border-radius:15px!important;font-size:12.5px!important}
+html body .thpane .flow .fb:is(.txt,.no){padding:0 6px!important}
+#dsheet .flh{max-height:50vh;margin:4px 0 12px;padding:0;border:0}
+
+@media(max-width:760px){html body:has(#app>.w.inroom){padding-bottom:0!important}html body #app:has(>.w.inroom){padding-bottom:0!important}}
+/* the guidance box's buttons in the same muted deal colours as the rest */
+html body .thpane .flow .fb.ok{background:var(--mbuy)!important;border-color:transparent!important;color:#0B0A08!important}
+html body .thpane .flow .fb.trd{background:var(--mtrd)!important;border-color:transparent!important;color:#0B0A08!important}
 </style>
 </head>
 <body>
@@ -11185,8 +11231,8 @@ const thPost=th=>{const a=th.about,k=(a.href||'').replace(/^#post-/,'');return /
 function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')[0],M=th.msgs||[],want=th.about.side==='want';
  const D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
  if(D){const trd=D.role==='trade',buyer=D.role==='buyer',open={l:'Open the deal',c:'sec',href:'#deal-'+D.id},t=trd?`Trade agreed with ${f}`:`Deal at ${money(D.price)} with ${f}`;
-  if(D.step>=4)return {k:'done',eb:'Deal done',t:trd?`Traded with ${f}`:`Bought from ${f} for ${money(D.price)}`.replace('Bought from',buyer?'Bought from':'Sold to'),s:`You rated ${f} ${'★'.repeat(D.stars||0)}${D.note?`: “${D.note}”`:''}. The price is recorded as what this item really sells for.`,A:[{l:'Open the deal',c:'txt',href:'#deal-'+D.id}],idx:5,trade:trd};
-  if(D.step<=1)return {k:'deal',eb:'Deal made',t,s:`Next, the handoff: agree here in the chat how it changes hands, in person or shipped, where and when. Then mark it arranged.`,A:[{l:'We’ve arranged it',c:'ok',d:'data-fds="meet"'},open],idx:2,trade:trd};
+  if(D.step>=4)return {k:'done',eb:'Deal done',t:trd?`Traded with ${f}`:`Bought from ${f} for ${money(D.price)}`.replace('Bought from',buyer?'Bought from':'Sold to'),s:`You rated ${f} ${'★'.repeat(D.stars||0)}. The price is recorded as what it sold for.`,A:[{l:'Open the deal',c:'txt',href:'#deal-'+D.id}],idx:5,trade:trd};
+  if(D.step<=1)return {k:'deal',eb:'Deal made',t,s:`Agree here how and where it changes hands, then mark it arranged.`,A:[{l:'We’ve arranged it',c:'ok',d:'data-fds="meet"'},open],idx:2,trade:trd};
   if(D.step===2)return {k:'deal',eb:'Handoff arranged',t,s:trd?'When you both have the items in hand, mark it swapped.':buyer?'When you have it in hand and have paid, mark it paid.':`When ${f} has it in hand and has paid you, mark it paid.`,A:[{l:trd?'Swapped':'Paid',c:'ok',d:'data-fds="pay"'},open],idx:3,trade:trd};
   return {k:'deal',eb:trd?'Swapped':'Paid',t,s:`Last step: rate ${f} to finish the deal.`,A:[{l:`Rate ${f}`,c:'ok',href:'#deal-'+D.id}],idx:4,trade:trd}}
  const T=TRS().filter(x=>x.thread===th.id&&trOpen(x)).sort((a,b)=>b.id-a.id)[0];
@@ -11215,20 +11261,19 @@ function flowHist(th){const f=th.with.n.split(' ')[0],L=[];
 const FLSTEPS=t=>['Offer','Agree','Handoff',t?'Swapped':'Paid','Done'];
 /* the guidance box folds to one line (JD, Dec 12): the progress line and a summary of where things stand stay in its header;
    tap it for the details, the buttons and the history. Folded by default so the messages get the room; the choice is remembered */
-const flOpen=()=>{if(st.flOpen===undefined){try{st.flOpen=localStorage.getItem('ck-flopen')==='1'}catch(e){st.flOpen=false}}return !!st.flOpen};
-function flowHTML(F,th){if(!F)return '';const f=esc(th.with.n.split(' ')[0]),H=flowHist(th),open=flOpen(),hist=!!st.flHist;
+/* the guidance box: always there, never folded, as short as it can be (JD, Dec 12): the step bar, whose move and what, one or two
+   lines of what to do, and the buttons. History opens in a sheet so the box keeps its size */
+function flowHTML(F,th){if(!F)return '';const S=FLSTEPS(F.trade),k=Math.min(F.idx,4);
  const btn=a=>a.href?`<a class="fb ${a.c}" href="${a.href}">${esc(a.l)}</a>`:`<button type="button" class="fb ${a.c}" ${a.d}>${esc(a.l)}</button>`;
- const lead={now:'Your move',deal:'Your move',wait:`Waiting on ${f}`,none:'Next step',done:'Done'}[F.k];
- return `<section class="flow f-${F.k}${F.trade?' trd':''}${open?' open':''}" aria-label="Where this deal stands">
-  <button type="button" class="flhd" data-fltog="1" aria-expanded="${open}" aria-controls="flbody">
-   <span class="flpr" aria-label="Step ${Math.min(F.idx+1,5)} of 5">${FLSTEPS(F.trade).map((s,i)=>`<span class="${i<F.idx?'done':i===F.idx?'now':''}"><i></i><em>${s}</em></span>`).join('')}</span>
-   <span class="flsum"><i class="fldot" aria-hidden="true"></i><b>${lead}</b><span>${esc(F.t)}</span><svg class="flch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
-  </button>
-  ${open?`<div class="flbody" id="flbody">
-   <div class="fleb2"><span>${esc(F.eb)}</span><button type="button" class="flhb" data-flhist="1" aria-expanded="${hist}"${H.length?'':' disabled'}>History${H.length?`<small>${H.length}</small>`:''}</button><button type="button" class="flq" data-flhow="1" aria-label="How this works">?</button></div>
-   ${F.s?`<p class="fls">${esc(F.s)}</p>`:''}
-   ${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}
-   ${hist&&H.length?`<ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol>`:''}</div>`:''}</section>`}
+ const lead={now:'Your move',deal:'Your move',wait:`Waiting on ${esc(th.with.n.split(' ')[0])}`,none:'Next step',done:'Done'}[F.k];
+ return `<section class="flow f-${F.k}${F.trade?' trd':''}" aria-label="Where this deal stands">
+  <span class="flpr" role="img" aria-label="${F.idx>=5?'All steps done':`Step ${k+1} of 5: ${S[k]}`}">${S.map((x,i)=>`<i class="${i<F.idx?'done':i===F.idx?'now':''}"></i>`).join('')}</span>
+  <div class="flr1"><i class="fldot" aria-hidden="true"></i><b>${lead}</b><span class="flt2">${esc(F.t)}</span><button type="button" class="flhb" data-flhist="1"${flowHist(th).length?'':' disabled'}>History</button><button type="button" class="flq" data-flhow="1" aria-label="How this works">?</button></div>
+  ${F.s?`<p class="fls">${esc(F.s)}</p>`:''}${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}</section>`}
+function flowHistSheet(th){let bg=document.getElementById('dsheet');if(bg)bg.remove();const H=flowHist(th);
+ document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">History with ${esc(th.with.n.split(' ')[0])}</h2><ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol><div class="dsbtns"><button type="button" class="dsok">Close</button></div></div></div>`);
+ bg=document.getElementById('dsheet');const close=()=>{bg.remove();removeEventListener('keydown',k_)};const k_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k_);
+ bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;bg.querySelector('.dsok').focus()}
 /* how it works, for the kind of conversation this is: a trade explains trades, a price explains prices, and the step you are on is marked */
 function flowSheet(th,F){let bg=document.getElementById('dsheet');if(bg)bg.remove();const f=esc(th.with.n.split(' ')[0]),want=th.about.side==='want';
  const T=TRS().filter(x=>x.thread===th.id).sort((a,b)=>b.id-a.id)[0],D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
@@ -11262,23 +11307,23 @@ function viewMessages(sel,soft){
  const bubble=(m,i)=>sep(m,i)+txtRow(m);
  const FL=th?flowOf(th):null,dealOn=false;
  const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
-  <div class="msgs" id="msgs">${TXT.length?TXT.map(bubble).join(''):'<p class="tsep">No messages yet</p>'}</div>${flowHTML(FL,th)}
-  <form class="compose cbar" id="compose">${dealOn?`<button type="button" class="cmo${needsAction(th)==='deal'?' alert':''}" data-dealbtn="1"${needsAction(th)==='deal'?` aria-label="Deal. ${ACTXT.deal}"`:''}>${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button>`:''}<label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
+  <div class="msgs" id="msgs">${TXT.length?TXT.map(bubble).join(''):'<p class="tsep">No messages yet</p>'}</div>
+  <form class="compose cbar" id="compose">${dealOn?`<button type="button" class="cmo${needsAction(th)==='deal'?' alert':''}" data-dealbtn="1"${needsAction(th)==='deal'?` aria-label="Deal. ${ACTXT.deal}"`:''}>${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button>`:''}<label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${flowHTML(FL,th)}${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
   :`<div class="thpane empty"><p class="lede">Pick a conversation.</p><p class="small">Offers, counters and deals all show up here.</p></div>`;
  const room=th?(()=>{const m=mktOf(th.about.itemHref||th.about.href),dd=th.about.d||(3+hash(th.with.n+'|'+th.about.t)%58),w=th.with;
   return `<div class="roomhd"><div class="rmtx"><p class="rmpath"><a href="${m.href}">${esc(m.n)}</a><i aria-hidden="true">›</i><a href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></p>
   <h1 class="clip" title="${esc(th.about.t)}"><a href="${th.about.itemHref||th.about.href}">${esc(th.about.t)}</a></h1>
-  <p class="rmwho"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
-  </div>`})():'';
+  <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
+  </div><p class="rmline"><a href="${th.about.itemHref||th.about.href}" title="${esc(th.about.t)}">${esc(th.about.t)}</a><span>· <a class="rmlk" href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></span></p>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
- const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / ${esc(th.with.n)}</p>${room}`:`<p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
+ const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<p class="crumb"><a href="#me">Profile</a> / Messages</p><div class="brhd"><div><h1>Messages</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
 ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`Nothing archived yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>`}</div>`;
  if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
   const sw=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);if(a&&b)a.replaceWith(b);else if(a&&!b)a.remove()};
   const same=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);return a&&b&&a.outerHTML===b.outerHTML};
-  if(!same('.roomhd'))sw('.roomhd');if(!same('nav.thl'))sw('nav.thl');
+  if(!same('.roomhd'))sw('.roomhd');if(!same('.rmline'))sw('.rmline');if(!same('nav.thl'))sw('nav.thl');
   {const a=app.querySelector('[data-dealbtn]'),b=tmp.querySelector('[data-dealbtn]');if(a&&b){if(a.outerHTML!==b.outerHTML)a.replaceWith(b)}else if(a)a.remove();else if(b)app.querySelector('#compose').prepend(b)}
-  {const a=app.querySelector('.thpane .flow'),b=tmp.querySelector('.thpane .flow');if(a&&b){if(a.outerHTML!==b.outerHTML)a.replaceWith(b)}else if(a)a.remove();else if(b)app.querySelector('#compose').before(b)}
+  {const a=app.querySelector('.thpane .flow'),b=tmp.querySelector('.thpane .flow');if(a&&b){if(a.outerHTML!==b.outerHTML)a.replaceWith(b)}else if(a)a.remove();else if(b)app.querySelector('#compose').after(b)}
   {/* the message list keeps its element (and scroll); only new bubbles are added, or the inside is refreshed */
    const a=app.querySelector('#msgs'),b=tmp.querySelector('#msgs');if(a&&b){const A=[...a.children],B=[...b.children];const pre=A.length<=B.length&&A.every((x,i)=>x.outerHTML===B[i].outerHTML);
     const nearEnd=a.scrollHeight-a.scrollTop-a.clientHeight<80;
@@ -11290,6 +11335,9 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  bindArc(()=>{if(th)backTo('messages');else viewMessages()});
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  if(!th)return;
+ {const w=app.querySelector('.w.inroom');if(w){const fit=()=>{const ww=app.querySelector('.w.inroom');if(!ww)return;if(!matchMedia('(max-width:760px)').matches){ww.style.removeProperty('--roomh');return}
+   const tb=document.getElementById('tabbar'),bot=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().top:innerHeight;ww.style.setProperty('--roomh',Math.max(320,Math.round(bot-(ww.getBoundingClientRect().top+scrollY)))+'px')};
+  if(!keepC&&matchMedia('(max-width:760px)').matches)scrollTo(0,0);fit();if(!window.__roomFit){window.__roomFit=1;addEventListener('resize',()=>{if(app.querySelector('.w.inroom'))requestAnimationFrame(()=>{const ww=app.querySelector('.w.inroom');if(!ww)return;const tb=document.getElementById('tabbar'),bot=tb&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect().top:innerHeight;if(matchMedia('(max-width:760px)').matches)ww.style.setProperty('--roomh',Math.max(320,Math.round(bot-(ww.getBoundingClientRect().top+scrollY)))+'px')})})}}}
  const box=$('#msgs');{const tp=app.querySelector('.thpane'),fl=tp&&tp.querySelector('.flow');if(tp)tp.style.setProperty('--flh',(fl?fl.offsetHeight:0)+'px')}if(!keepC)box.scrollTop=box.scrollHeight;
  /* swipe left on the messages to see when each was sent (the way phones do it); they slide back when you let go */
  if(!box.dataset.swt){box.dataset.swt=1;let x0=0,y0=0,on=0,lk=0;
@@ -11318,7 +11366,7 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  app.querySelectorAll('[data-otr]').forEach(b=>b.onclick=()=>{const p=thPost(th);if(p)openTrade({post:p,key:p.key,who:th.with})});
  app.querySelectorAll('[data-flhow]').forEach(b=>b.onclick=()=>flowSheet(th,flowOf(th)));
  app.querySelectorAll('[data-fltog]').forEach(b=>b.onclick=()=>{st.flOpen=!flOpen();try{localStorage.setItem('ck-flopen',st.flOpen?'1':'0')}catch(e){}viewMessages(th.id,true);const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;const t=app.querySelector('.thpane .flhd');if(t)t.focus({preventScroll:true})});
- app.querySelectorAll('[data-flhist]').forEach(b=>b.onclick=()=>{st.flHist=!st.flHist;viewMessages(th.id,true);const h=app.querySelector('.thpane .flh');if(h)h.scrollTop=h.scrollHeight});
+ app.querySelectorAll('[data-flhist]').forEach(b=>b.onclick=()=>flowHistSheet(th));
  /* the deal's own steps, right from the chat */
  app.querySelectorAll('[data-fds]').forEach(b=>b.onclick=()=>{const d=openDeal;if(!d)return;const a=b.dataset.fds,trd=d.role==='trade',f=th.with.n.split(' ')[0];
   if(a==='meet'&&d.step<=1){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${f} sees it too`)}
