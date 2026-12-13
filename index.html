@@ -6785,6 +6785,8 @@ html[data-theme=light] .bxitems .bxr .bxart{background:#141414}
 .pfm>summary{width:30px;height:30px}
 .pfempty{color:var(--mist);padding:14px 0}
 .pfw .bkxsold,.pfw .cboard,.pfw .bkhist{margin-top:18px}
+.pfms .pfmsb>.bxmenu{position:static;display:flex;flex-direction:column;gap:8px;min-width:0;padding:4px 0 6px;background:none;box-shadow:none}
+.pfms .pfmsb .pbtn,.pfms .pfmsb a.pbtn{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;font-size:14px;width:100%;margin:0}.pfms .pfmsb{padding-bottom:env(safe-area-inset-bottom)}
 #ckask .ckal{margin:6px 0 4px;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--mist)}#ckask .ckal li{margin:2px 0}
 html[data-theme=light] .pfh,html[data-theme=light] .pfrf,html[data-theme=light] .pfset{background:#060606}
 html[data-theme=light] .pfmenu{background:#0a0a0a}
@@ -6797,11 +6799,14 @@ html[data-theme=light] .pfart{background:#151515}
  .pfgrab{flex:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
  .pfhh{gap:10px}
  .pfdocked .pfundock{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--bone);flex:none;padding:0}.pfundock svg{width:16px;height:16px}
- #pfdock{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,calc(var(--pf,0) * .5));-webkit-tap-highlight-color:transparent}
+ #pfdock{position:fixed;inset:0;z-index:15;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+ #pfdock::before{content:'';position:absolute;inset:0;background:#000;opacity:calc(var(--pf,0) * .5);pointer-events:none}
  #pfdock>.pfh{position:absolute;margin:0!important;display:flex;flex-direction:column;will-change:transform;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);backface-visibility:hidden}
  #pfdock>.pfh .pflist{flex:1;min-height:0;max-height:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
  html.pfdk,html.pfdk body{overscroll-behavior:none}
- .pfrf{touch-action:pan-y;will-change:transform}
+ .pfrf{touch-action:pan-y}
+ .pfr{content-visibility:auto;contain-intrinsic-size:auto 64px}
+ .pfr:has(.pfm[open]){overflow:visible;z-index:5;content-visibility:visible}
  .pfh{padding-top:17px}.pfhh h2{font-size:14.5px}.pfsort select{padding:3px 9px;font-size:12px}.pfchips{margin:8px 0 2px}
 }
 </style>
@@ -13269,7 +13274,7 @@ async function viewColl(id){
   const ROOT=()=>PFD?PFD.el:app;
   app.querySelectorAll('.pfr').forEach(r=>{const f=r.querySelector('.pfrf'),A=r.querySelector('.pfra');let x0=null,y0=0,dx=0,base=0,lock=null,moved=false,W0=0,raf=0,t0=0;
    const shut=()=>ROOT().querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){const g=o.querySelector('.pfrf');g.style.transition='transform .26s cubic-bezier(.2,.85,.25,1)';g.style.transform='translate3d(0,0,0)';o.classList.remove('open')}});
-   const set=(x,anim)=>{f.style.transition=anim?'transform .26s cubic-bezier(.2,.85,.25,1)':'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`};
+   const set=(x,anim)=>{f.style.willChange='transform';f.style.transition=anim?'transform .26s cubic-bezier(.2,.85,.25,1)':'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`;if(anim){clearTimeout(f._wc);f._wc=setTimeout(()=>{f.style.willChange=''},320)}};
    r._sw=(op)=>{W0=A.offsetWidth;set(op?-W0:0,true);r.classList.toggle('open',op);if(op)shut()};
    f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=e.timeStamp;dx=0;lock=null;moved=false;W0=A.offsetWidth;base=r.classList.contains('open')?-W0:0},{passive:true});
    f.addEventListener('touchmove',e=>{if(x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(lock==null&&(Math.abs(mx)>8||Math.abs(my)>8))lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lock!=='x')return;
@@ -13776,11 +13781,37 @@ let PFD=null;
 function pfDock(el){if(PFD||innerWidth>760||!el||!el.isConnected)return null;const r=el.getBoundingClientRect();
  const hd=document.querySelector('header,.top,#top');const hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;const top=Math.round(Math.max(hb+6,8));
  const ph=document.createElement('div');ph.className='pfhold';const cs=getComputedStyle(el);ph.style.height=r.height+'px';ph.style.marginTop=cs.marginTop;ph.style.marginBottom=cs.marginBottom;el.before(ph);
- const host=document.createElement('div');host.id='pfdock';document.body.appendChild(host);
+ const host=document.createElement('div');host.id='pfdock';document.body.appendChild(host);pfDockDrag(host);
  el.style.left=r.left+'px';el.style.width=r.width+'px';el.style.top=top+'px';el.style.height=(innerHeight-top)+'px';host.appendChild(el);el.classList.add('pfdocked');
  const off=Math.max(0,Math.round(r.top-top));PFD={el,ph,host,top,off,y:off};el.style.transform=`translate3d(0,${off}px,0)`;host.style.setProperty('--pf','0');
  host.addEventListener('click',e=>{if(e.target===host)pfUndock()});
  document.documentElement.classList.add('pfdk');return PFD}
+function pfDockDrag(host){let S=null,y0=0,x0=0,dy=0,lock=false,pts=[],raf=0;
+ const paint=()=>{raf=0;if(S&&PFD)pfDockTo(dy,false)};
+ host.addEventListener('touchstart',e=>{S=null;if(!PFD||e.touches.length!==1)return;const t=e.target;
+  if(!t.closest||t.closest('.pfpull,.pfgrab,select,input,textarea,.bxmenu,.pfra'))return;
+  const L=PFD.el.querySelector('.pflist');const inList=L&&L.contains(t);if(inList&&L.scrollTop>0)return;
+  const tt=e.touches[0];S=PFD;y0=tt.clientY;x0=tt.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
+ host.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],y=t.clientY;
+  if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}
+   /* claim it as soon as it is clearly downward, so the list doesn't start its own bounce first */
+   if(y-y0>3&&e.cancelable)e.preventDefault();if(y-y0<8)return;lock=true;y0=y;S.el.classList.add('pfmv')}
+  dy=Math.max(0,y-y0);pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();if(e.cancelable)e.preventDefault();if(!raf)raf=requestAnimationFrame(paint)},{passive:false});
+ const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
+ const end=()=>{if(!S)return;const o=S;S=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!lock)return;eat();o.el.classList.remove('pfmv');
+  const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
+  if(dy>o.off*.3||(v>.4&&dy>40))pfUndock();else pfDockTo(0,true)};
+ host.addEventListener('touchend',end,{passive:true});host.addEventListener('touchcancel',end,{passive:true})}
+/* phones: a holding's ⋯ opens its actions as a bottom sheet (a dropdown would be cut off by the scrolling list or hide
+   under the tab bar). The menu itself moves into the sheet and back, so every button keeps its handler */
+function pfMenu(d){const m=d.querySelector('.bxmenu'),box=$('#intm');if(!m||!box)return;const r=d.closest('.pfr'),t=r&&r.querySelector('.pft2 b');
+ box.innerHTML=`<div class="sheet post pfms" role="dialog" aria-modal="true" aria-labelledby="pfms-h"><div class="sheethd"><h2 id="pfms-h">${esc(t?t.textContent:'This item')}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="pfmsb"></div></div>`;
+ box.querySelector('.pfmsb').appendChild(m);box.hidden=false;
+ const back=()=>{if(m.parentElement!==d)d.appendChild(m);d.open=false};
+ const close=()=>{back();box.hidden=true;box.innerHTML=''};
+ box.querySelector('[data-close]').onclick=close;box.onclick=e=>{if(e.target===box)close()};
+ m.addEventListener('click',function f(e){if(!e.target.closest('button,a'))return;m.removeEventListener('click',f,true);back();box.hidden=true},true)}
+document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.pfm>summary');if(!sm||innerWidth>760)return;e.preventDefault();e.stopPropagation();pfMenu(sm.parentElement)},true);
 function pfDockTo(y,anim,done){const o=PFD;if(!o)return;o.y=y;const el=o.el;el.style.transition=anim?'transform .3s cubic-bezier(.2,.85,.25,1)':'none';o.host.style.transition=anim?'background-color .3s ease':'none';
  el.style.transform=`translate3d(0,${Math.round(y)}px,0)`;o.host.style.setProperty('--pf',o.off?String(Math.max(0,Math.min(1,1-y/o.off))):'1');
  if(done){if(anim){let fired=false;const f=()=>{if(fired)return;fired=true;el.removeEventListener('transitionend',f);done()};el.addEventListener('transitionend',f);setTimeout(f,360)}else done()}}
@@ -14662,7 +14693,7 @@ ckApply();ckWatch();
 /* Dec 9 (JD): market component lists (#band). When a list is already at its top as you start pulling down, the
    page scrolls up instead, with a little momentum. Only then: a list that is mid-way scrolls as before, and the page
    never follows a flick that reaches the top mid-gesture (that version hijacked scrolling and was removed on Dec 4). */
-(()=>{const SEL='#band .hlist, #band .half .list, #app .book .lvcol';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0,pend=0,pr=0;
+(()=>{const SEL='#band .hlist, #band .half .list, #app .book .lvcol, #app .pfh .pflist';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0,pend=0,pr=0;
  /* the page moves once per frame (touch events can come faster than frames on 120 Hz phones) */
  const flush=()=>{pr=0;if(pend){const d=pend;pend=0;window.scrollBy(0,-d)}};
  /* while the page follows, the column headers drop their live blur (nothing sits under them with the list at its top),

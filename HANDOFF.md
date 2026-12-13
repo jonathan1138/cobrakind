@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797197964-3b0e
+  - Latest version: 1797198828-a292
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2088,3 +2088,10 @@ Built on top of 1796922100-de63.
 - Row swipe: horizontal lock at 8px (1.2:1), preventDefault only once locked; one rAF paint per frame with translate3d; rubber-bands past either end; settles with velocity (±0.4 px/ms) or the halfway point, with a .26s ease; opening one closes the others with the same ease. `.pfrf` has touch-action pan-y.
 - `data-itd` details find their row via `.pfr` too; Remove looks up its hidden button document-wide (the card can be in the dock).
 - Test: tools/check/baskets/portfolio_sheet.py [light] (synthetic touches frame by frame: card top and row left per frame, jumps, sink-back with no overshoot, same look docked, sort while docked, swipe open and closed, after a page scroll).
+
+## Holdings: pull down from the top like L2; action sheet; lighter layers (1797198828-a292)
+- Docked: `pfDockDrag(host)` mirrors sheetDrag. A downward drag anywhere on the card moves it down: in the header area always, in the list only once it is scrolled to its top. It claims the gesture after 3px down (preventDefault) and locks at 8px; upward or sideways lets go. Release past 30% of the way or on a flick (v>.4 and dy>40) puts it back on the page, otherwise it glides up again. The click that follows the drag is eaten.
+- On the page: `#app .pfh .pflist` joined the market lists' SEL, so a list at its top hands a downward pull to the page.
+- Phones: a holding's ⋯ opens `pfMenu` as a bottom sheet (#intm `.pfms`, titled with the item). The `.bxmenu` node moves in and back, so the handlers stay; a capture listener puts it back before a button's own handler runs. Desktop keeps the dropdown.
+- Lighter: the backdrop fades by opacity on `#pfdock::before`; rows only get will-change while moving; `.pfr` has content-visibility:auto (contain-intrinsic-size 64px), visible again when its menu is open.
+- Tests: portfolio_sheet.py adds the list-top pull (not at top: card stays; short pull settles back; long pull undocks with no jumps) and the action sheet (its last button reachable, What I paid opens). portfolio.py and all_my_stuff.py accept either the dropdown or the sheet.

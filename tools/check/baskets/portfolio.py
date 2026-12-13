@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     tap('[data-pffil=down]',1200);print('falling rows',pg.evaluate("document.querySelectorAll('.pfr').length"));tap('[data-pffil=all]',1200)
     pg.evaluate("document.querySelectorAll('.pfr')[1].classList.add('open')");pg.wait_for_timeout(400);pg.screenshot(path='/tmp/ks/pf_%s_swipe.png'%tag)
     tap('.pfr.open [data-pfcopy]',1200);print('copy sheet',pg.evaluate("[(document.querySelector('#intm h2')||{}).innerText,document.querySelectorAll('#intm .trpk.on').length]"));tap('#intm [data-close]',500)
-    tap('.pfr .pfm summary',300);tap('.pfr .pfm[open] [data-pfpaid]',600);pg.fill('#ckask input','150');pg.locator('#ckask button',has_text='Save').click();pg.wait_for_timeout(1200)
+    tap('.pfr .pfm summary',300);tap('.pfr .pfm[open] [data-pfpaid], #intm .pfms [data-pfpaid]',600);pg.fill('#ckask input','150');pg.locator('#ckask button',has_text='Save').click();pg.wait_for_timeout(1200)
     print('paid line',pg.evaluate("(document.querySelector('.pfpaid')||{}).innerText"))
     tap('[data-pfset]',600);pg.screenshot(path='/tmp/ks/pf_%s_set.png'%tag);print('settings',pg.evaluate("document.querySelector('#pfset').innerText.replace(/\\s+/g,' ').slice(0,160)"))
     print([e for e in errs if 'ERR_FAILED' not in e][:3])
