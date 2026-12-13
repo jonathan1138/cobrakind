@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797198828-a292
+  - Latest version: 1797200075-7077
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2095,3 +2095,15 @@ Built on top of 1796922100-de63.
 - Phones: a holding's ⋯ opens `pfMenu` as a bottom sheet (#intm `.pfms`, titled with the item). The `.bxmenu` node moves in and back, so the handlers stay; a capture listener puts it back before a button's own handler runs. Desktop keeps the dropdown.
 - Lighter: the backdrop fades by opacity on `#pfdock::before`; rows only get will-change while moving; `.pfr` has content-visibility:auto (contain-intrinsic-size 64px), visible again when its menu is open.
 - Tests: portfolio_sheet.py adds the list-top pull (not at top: card stays; short pull settles back; long pull undocks with no jumps) and the action sheet (its last button reachable, What I paid opens). portfolio.py and all_my_stuff.py accept either the dropdown or the sheet.
+
+## Holdings ride the same L2 sheet as the item board and the market panel (1797200075-7077)
+- JD: the separate dock felt off: the tab bar vanished under it, the chevron popped in and out. The custom dock (PFD, pfDock, pfDockDrag, #pfdock, .pfundock) is gone.
+- `lfMeasure` now also takes `.pfw>.pfh` as the sheet (anc = the card itself) and treats it like the market panel: the `mppin` class plus `--mpcut`.
+  - Everything above it in `.pfw` (the band, open settings, set checklist) recedes with the same scroll-linked shrink, dim and drift.
+  - The card docks (clicks) under the header, and the tab bar stays where it is.
+  - The card's own `.pfscroll` scrolls. A pull down at its top brings the card back, and a small tug springs back.
+  - Driven by the same LF touch, settle and glide code, so it behaves exactly like the market and item pages.
+- Template: `.pfscroll` wraps the list, sold, price history, board and note, so `.pfh` is the last thing on the page; `#app` padding-bottom drops to 14px while pinned. The docked card spans 63→766 with the tab bar at 789, the same as the pinball market panel.
+- The tab `.pfpull` uses the board grip's look (34×4 pill, white 30%, 14px strip, card padding-top 18px). A tap glides to the dock or back (`pfTabTap`, smooth scroll).
+- viewColl keeps `.pfscroll`'s scroll position across its own re-renders. Row swipe and the ⋯ action sheet are unchanged.
+- Test: tools/check/baskets/portfolio_sheet.py [light] now drives real touches through CDP, like l2sheet/pull_down.py. It covers: drag frames with no jumps, dock at 63, band receding, the inner list scrolling, pull-down at the top, small pull spring-back, sort keeping it docked, row swipe frames, the action sheet, tab taps, and the tab bar staying.

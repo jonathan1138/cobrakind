@@ -6792,18 +6792,18 @@ html[data-theme=light] .pfh,html[data-theme=light] .pfrf,html[data-theme=light] 
 html[data-theme=light] .pfmenu{background:#0a0a0a}
 html[data-theme=light] .pfart{background:#151515}
 @media(max-width:760px){.pfw{padding-left:12px;padding-right:12px}.pfb{padding:10px 14px 14px}.pfh{padding:14px 14px 6px}.pflist{margin:0 -14px;padding:0 14px}}
-.pfpull,.pfundock{display:none}
+.pfpull{display:none}
 @media(max-width:760px){
- .pfh>.pfpull{display:flex;position:absolute;z-index:6;left:50%;top:2px;transform:translateX(-50%);width:120px;height:22px;align-items:center;justify-content:center;padding:0;margin:0;border:0;background:transparent;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
- .pfh>.pfpull i{display:block;width:44px;height:5px;border-radius:3px;background:var(--ckm);opacity:.85}
- .pfgrab{flex:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+ .pfh>.pfpull{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent;transform:none;width:auto}
+ .pfh>.pfpull i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+ .pfh{padding-top:18px!important}
+ .pfgrab{flex:1}
  .pfhh{gap:10px}
- .pfdocked .pfundock{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--bone);flex:none;padding:0}.pfundock svg{width:16px;height:16px}
- #pfdock{position:fixed;inset:0;z-index:15;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
- #pfdock::before{content:'';position:absolute;inset:0;background:#000;opacity:calc(var(--pf,0) * .5);pointer-events:none}
- #pfdock>.pfh{position:absolute;margin:0!important;display:flex;flex-direction:column;will-change:transform;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);backface-visibility:hidden}
- #pfdock>.pfh .pflist{flex:1;min-height:0;max-height:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
- html.pfdk,html.pfdk body{overscroll-behavior:none}
+ html body #app:has(>.pfw>.pfh.mppin){padding-bottom:14px!important}
+ html body .pfw>.pfh.mppin{display:flex;flex-direction:column;height:calc(100dvh - var(--mpcut,120px));overflow:hidden;margin-bottom:0}
+ html body .pfw>.pfh.mppin>.pfscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+ html body .pfw>.pfh.mppin .pflist{max-height:none;overflow:visible;margin:0;padding:0}
+ .pfw{padding-bottom:0}
  .pfrf{touch-action:pan-y}
  .pfr{content-visibility:auto;contain-intrinsic-size:auto 64px}
  .pfr:has(.pfm[open]){overflow:visible;z-index:5;content-visibility:visible}
@@ -13102,7 +13102,7 @@ function bkFlow(w,who){const S=w?[['List it','Gather what you are after. Private
  return `<ol class="bkhow${w?' wb':''}" aria-label="${w?'How a want basket works':'How a basket works'}">${S.map(([t,d,k0],n)=>{const k=who!=null&&k0;return `${n?AR:''}<li${k&&who===k?' class="on"':''}>${k?`<button type="button" data-cf="who:${k}" aria-label="${t}: show ${({mine:'my baskets',show:'showcases',sale:'baskets for sale'})[k]}">`:''}<b><span class="bkn">${n+1}</span>${t}</b><span>${d}</span>${k?'</button>':''}</li>`}).join('')}</ol>`}
 
 async function viewColl(id){
- const l2was=PFD&&PFD.el.isConnected?{y:(PFD.el.querySelector('.pflist')||{}).scrollTop||0}:null;if(PFD)pfUndock(true);
+ const pfsc=(app.querySelector('.pfw .pfscroll')||{}).scrollTop||0;
  await bkIdxP();const LKS=new Set((st.bkIdx||[]).map(o=>o.key));
  const mineC=st.colls.find(c=>c.id===id),S0=COMMC.find(c=>c.id===id);
  if(!mineC&&!S0){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That basket is gone</h1><p class="lede"><a href="#baskets">Back to Baskets</a></p></div>`;return}
@@ -13216,13 +13216,13 @@ async function viewColl(id){
   ${stockH}${photosH}
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
- <section class="pfh"><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><button type="button" class="pfundock" aria-label="Put your holdings back">${ICHEV(1).replace('<svg','<svg style="transform:rotate(90deg)"')}</button><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <section class="pfh"><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Gaining'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}</div>
-  <div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div></section>
+  <div class="pfscroll"><div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
  ${histH}
  ${boardHTML(c,cc.its)}
- <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div>`:'';
+ <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div></section></div>`:'';
  if(PFPAGE)app.innerHTML=PFPAGE;else app.innerHTML=`<div class="w bkx bkx-${MODE}${W?' isw':''}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  ${HEAD}
  ${setH}
@@ -13256,8 +13256,7 @@ async function viewColl(id){
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
   {const g=app.querySelector('[data-pfset]'),ps=$('#pfset');if(g&&ps)g.onclick=()=>{ps.hidden=!ps.hidden;g.setAttribute('aria-expanded',!ps.hidden);g.classList.toggle('on',!ps.hidden);if(!ps.hidden)ps.scrollIntoView({behavior:'smooth',block:'nearest'})}}
-  pfDockBind();/* re-dock after every handler below is bound (they look in #app), before the next paint */
-  if(l2was&&innerWidth<=760)queueMicrotask(()=>{const h2=app.querySelector('.pfh');if(h2&&pfDock(h2)){pfDockTo(0,false);const ls=h2.querySelector('.pflist');if(ls)ls.scrollTop=l2was.y}});
+  {const sc=app.querySelector('.pfw .pfscroll');if(sc&&pfsc)sc.scrollTop=pfsc;const t=app.querySelector('.pfh .pfpull');if(t)t.onclick=e=>{e.preventDefault();pfTabTap()}}
   app.querySelectorAll('[data-pfr]').forEach(b=>b.onclick=()=>{st.pfRange=b.dataset.pfr;re()});
   app.querySelectorAll('[data-pffil]').forEach(b=>b.onclick=()=>{st.pfFil=b.dataset.pffil;re()});
   {const so=app.querySelector('[data-pfsort]');if(so)so.onchange=()=>{st.pfSort=so.value;re()}}
@@ -13271,7 +13270,7 @@ async function viewColl(id){
    mn.querySelectorAll('[data-pfv]').forEach(b=>b.onclick=async()=>{const v=b.dataset.pfv;mn.hidden=true;sb.setAttribute('aria-expanded','false');if(v===curV)return;const L2=(bkVOpts(c)[v]||[v])[0];
     if(await ckAsk({title:`Change to ${L2}?`,body:`${c.name} is ${curL.toLowerCase()} now. Here’s what changes:`,list:SAY[v]||[],ok:OK[v]||'Change it',no:`Keep it ${curL.toLowerCase()}`}))setVis(v)})}}
   /* swipe a holding left for quick actions; ⋯ has the rest */
-  const ROOT=()=>PFD?PFD.el:app;
+  const ROOT=()=>app;
   app.querySelectorAll('.pfr').forEach(r=>{const f=r.querySelector('.pfrf'),A=r.querySelector('.pfra');let x0=null,y0=0,dx=0,base=0,lock=null,moved=false,W0=0,raf=0,t0=0;
    const shut=()=>ROOT().querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){const g=o.querySelector('.pfrf');g.style.transition='transform .26s cubic-bezier(.2,.85,.25,1)';g.style.transform='translate3d(0,0,0)';o.classList.remove('open')}});
    const set=(x,anim)=>{f.style.willChange='transform';f.style.transition=anim?'transform .26s cubic-bezier(.2,.85,.25,1)':'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`;if(anim){clearTimeout(f._wc);f._wc=setTimeout(()=>{f.style.willChange=''},320)}};
@@ -13772,36 +13771,11 @@ async function viewMember(slug,tab){
    actions:[{label:`View ${r.who.split(' ')[0]}'s profile`,href:'#u-'+uslug(r.who)}]})};li.onclick=f;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.like;st.collLikes.has(k)?st.collLikes.delete(k):st.collLikes.add(k);saveColls();viewMember(slug,tab)});
 }
-/* ---- HOLDINGS DOCK (JD, Dec 13): on phones the Holdings card pulls up into a sheet like the L2 boards, but the card itself
-   rides up: same look, same width, same corners, no title bar swapped in. Drag the tab or the "Holdings" title; the card
-   follows your finger (transform only, one paint per frame) and settles up past a quarter of the way or on a flick, else
-   sinks back. Docked, its list fills the screen to the bottom; drag the tab or title down, tap the tab or the chevron to put it back.
-   A placeholder holds its place on the page, so nothing below moves. ---- */
-let PFD=null;
-function pfDock(el){if(PFD||innerWidth>760||!el||!el.isConnected)return null;const r=el.getBoundingClientRect();
- const hd=document.querySelector('header,.top,#top');const hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;const top=Math.round(Math.max(hb+6,8));
- const ph=document.createElement('div');ph.className='pfhold';const cs=getComputedStyle(el);ph.style.height=r.height+'px';ph.style.marginTop=cs.marginTop;ph.style.marginBottom=cs.marginBottom;el.before(ph);
- const host=document.createElement('div');host.id='pfdock';document.body.appendChild(host);pfDockDrag(host);
- el.style.left=r.left+'px';el.style.width=r.width+'px';el.style.top=top+'px';el.style.height=(innerHeight-top)+'px';host.appendChild(el);el.classList.add('pfdocked');
- const off=Math.max(0,Math.round(r.top-top));PFD={el,ph,host,top,off,y:off};el.style.transform=`translate3d(0,${off}px,0)`;host.style.setProperty('--pf','0');
- host.addEventListener('click',e=>{if(e.target===host)pfUndock()});
- document.documentElement.classList.add('pfdk');return PFD}
-function pfDockDrag(host){let S=null,y0=0,x0=0,dy=0,lock=false,pts=[],raf=0;
- const paint=()=>{raf=0;if(S&&PFD)pfDockTo(dy,false)};
- host.addEventListener('touchstart',e=>{S=null;if(!PFD||e.touches.length!==1)return;const t=e.target;
-  if(!t.closest||t.closest('.pfpull,.pfgrab,select,input,textarea,.bxmenu,.pfra'))return;
-  const L=PFD.el.querySelector('.pflist');const inList=L&&L.contains(t);if(inList&&L.scrollTop>0)return;
-  const tt=e.touches[0];S=PFD;y0=tt.clientY;x0=tt.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
- host.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],y=t.clientY;
-  if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}
-   /* claim it as soon as it is clearly downward, so the list doesn't start its own bounce first */
-   if(y-y0>3&&e.cancelable)e.preventDefault();if(y-y0<8)return;lock=true;y0=y;S.el.classList.add('pfmv')}
-  dy=Math.max(0,y-y0);pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();if(e.cancelable)e.preventDefault();if(!raf)raf=requestAnimationFrame(paint)},{passive:false});
- const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
- const end=()=>{if(!S)return;const o=S;S=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!lock)return;eat();o.el.classList.remove('pfmv');
-  const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
-  if(dy>o.off*.3||(v>.4&&dy>40))pfUndock();else pfDockTo(0,true)};
- host.addEventListener('touchend',end,{passive:true});host.addEventListener('touchcancel',end,{passive:true})}
+/* HOLDINGS ON THE L2 SHEET (JD, Dec 13): on phones the Holdings card is the page's sheet, run by lfMeasure / lfApply exactly
+   like the item board and the market panel: it rises as the page scrolls, the basket band recedes behind it, it docks
+   (clicks) under the header, its own content scrolls, and a pull down at the top of that content brings it back down.
+   The tab is a handle you can also tap: it glides to the dock or back. */
+function pfTabTap(){if(!LF.on||LF.bk!==app.querySelector('.pfw>.pfh'))return;const to=scrollY>=LF.S-1?0:LF.S;window.scrollTo({top:to,behavior:'smooth'})}
 /* phones: a holding's ⋯ opens its actions as a bottom sheet (a dropdown would be cut off by the scrolling list or hide
    under the tab bar). The menu itself moves into the sheet and back, so every button keeps its handler */
 function pfMenu(d){const m=d.querySelector('.bxmenu'),box=$('#intm');if(!m||!box)return;const r=d.closest('.pfr'),t=r&&r.querySelector('.pft2 b');
@@ -13812,28 +13786,6 @@ function pfMenu(d){const m=d.querySelector('.bxmenu'),box=$('#intm');if(!m||!box
  box.querySelector('[data-close]').onclick=close;box.onclick=e=>{if(e.target===box)close()};
  m.addEventListener('click',function f(e){if(!e.target.closest('button,a'))return;m.removeEventListener('click',f,true);back();box.hidden=true},true)}
 document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.pfm>summary');if(!sm||innerWidth>760)return;e.preventDefault();e.stopPropagation();pfMenu(sm.parentElement)},true);
-function pfDockTo(y,anim,done){const o=PFD;if(!o)return;o.y=y;const el=o.el;el.style.transition=anim?'transform .3s cubic-bezier(.2,.85,.25,1)':'none';o.host.style.transition=anim?'background-color .3s ease':'none';
- el.style.transform=`translate3d(0,${Math.round(y)}px,0)`;o.host.style.setProperty('--pf',o.off?String(Math.max(0,Math.min(1,1-y/o.off))):'1');
- if(done){if(anim){let fired=false;const f=()=>{if(fired)return;fired=true;el.removeEventListener('transitionend',f);done()};el.addEventListener('transitionend',f);setTimeout(f,360)}else done()}}
-function pfUndock(now){const o=PFD;if(!o)return;const fin=()=>{if(PFD!==o)return;PFD=null;const el=o.el;el.classList.remove('pfdocked');['left','width','top','height','transform','transition'].forEach(k=>el.style.removeProperty(k));
-  if(o.ph.isConnected)o.ph.replaceWith(el);else el.remove();o.host.remove();document.documentElement.classList.remove('pfdk')};
- if(now||!o.ph.isConnected){fin();return}const back=Math.max(0,Math.round(o.ph.getBoundingClientRect().top-o.top));o.off=back||o.off;pfDockTo(o.off,true,fin)}
-addEventListener('hashchange',()=>{if(PFD)pfUndock(true)});addEventListener('resize',()=>{if(PFD&&innerWidth>760)pfUndock(true)});
-function pfDockBind(){const el=app.querySelector('.pfh');if(!el||el.dataset.dk)return;el.dataset.dk='1';
- let D=null,raf=0;const H=()=>el.querySelectorAll('.pfpull,.pfgrab');
- const paint=()=>{raf=0;if(!D||!PFD)return;const o=PFD;const y=D.from==='page'?o.off-Math.max(0,D.dy):Math.max(0,-D.dy);pfDockTo(Math.min(o.off,Math.max(0,y)),false)};
- const start=e=>{if(innerWidth>760||e.touches.length!==1)return;const t=e.touches[0];D={y0:t.clientY,dy:0,pts:[{y:t.clientY,t:e.timeStamp}],from:PFD?'dock':'page',go:false}};
- const move=e=>{if(!D)return;const t=e.touches[0];D.dy=D.y0-t.clientY;D.pts.push({y:t.clientY,t:e.timeStamp});if(D.pts.length>6)D.pts.shift();if(e.cancelable)e.preventDefault();
-  if(!D.go){if(Math.abs(D.dy)<4)return;if(D.from==='page'){if(D.dy<0){D=null;return}if(!pfDock(el)){D=null;return}}D.go=true}
-  if(!raf)raf=requestAnimationFrame(paint)};
- const end=()=>{if(!D)return;const d=D;D=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!d.go)return;const o=PFD;if(!o)return;el.dataset.skip='1';setTimeout(()=>{delete el.dataset.skip},350);
-  const a=d.pts[0],b=d.pts[d.pts.length-1],v=(a.y-b.y)/Math.max(1,b.t-a.t);/* px per ms, up is positive */
-  if(d.from==='page'){if(d.dy>o.off*.25||v>.35)pfDockTo(0,true);else pfUndock()}
-  else{if(-d.dy>o.off*.25||v<-.35)pfUndock();else pfDockTo(0,true)}};
- H().forEach(h=>{h.addEventListener('touchstart',start,{passive:true});h.addEventListener('touchmove',move,{passive:false});h.addEventListener('touchend',end,{passive:true});h.addEventListener('touchcancel',end,{passive:true})});
- const tap=e=>{if(innerWidth>760||el.dataset.skip)return;e.preventDefault();if(PFD)pfUndock();else if(pfDock(el)){requestAnimationFrame(()=>pfDockTo(0,true))}};
- el.querySelector('.pfpull').addEventListener('click',tap);el.querySelector('.pfgrab').addEventListener('click',tap);
- const ud=el.querySelector('.pfundock');if(ud)ud.addEventListener('click',e=>{e.preventDefault();pfUndock()})}
 /* item page board: the Wants / Offers (Likes / Dislikes) header floats over both columns on light glass, so cards scroll up under it */
 function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.querySelector(':scope>.bkh'),L=bk.querySelector(':scope>.lvls.two');if(!H||!L||!bk.offsetHeight)return;
   if(bk.classList.contains('gbk')&&bk.dataset.w==String(innerWidth))return;
@@ -13921,8 +13873,8 @@ function lfMeasure(){
  if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
  /* the sheet: the item board, or (Dec 11, JD) a market page's panel (#band, Activity / Top 100 / Market stats / Reviews).
     What recedes is everything before it: the board's siblings, or the boxes before #band (crumb, hero, Explore row) */
- const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
- const anc=bk.classList.contains('gbk')?bk:bk.closest('#band');if(!anc||!anc.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb')||app.querySelector('.pfw>.pfh');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}
+ const anc=bk.classList.contains('gbk')||bk.classList.contains('pfh')?bk:bk.closest('#band');if(!anc||!anc.parentElement){if(LF.on||LF.els.length)lfOff();return}
  /* MARKET PANEL PINS (JD, Dec 11): once pulled up, the market panel fills the screen under the header and only its own content
     scrolls; the page ends exactly where it docks, so nothing behind it moves or changes. Pulling down at the top of its content
     lowers it again. Its height leaves out the header and whatever follows the panel on the page */
@@ -14693,7 +14645,7 @@ ckApply();ckWatch();
 /* Dec 9 (JD): market component lists (#band). When a list is already at its top as you start pulling down, the
    page scrolls up instead, with a little momentum. Only then: a list that is mid-way scrolls as before, and the page
    never follows a flick that reaches the top mid-gesture (that version hijacked scrolling and was removed on Dec 4). */
-(()=>{const SEL='#band .hlist, #band .half .list, #app .book .lvcol, #app .pfh .pflist';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0,pend=0,pr=0;
+(()=>{const SEL='#band .hlist, #band .half .list, #app .book .lvcol';let L=null,x0=0,y0=0,ly=0,mode=0,V=[],raf=0,pend=0,pr=0;
  /* the page moves once per frame (touch events can come faster than frames on 120 Hz phones) */
  const flush=()=>{pr=0;if(pend){const d=pend;pend=0;window.scrollBy(0,-d)}};
  /* while the page follows, the column headers drop their live blur (nothing sits under them with the list at its top),
