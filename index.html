@@ -6611,6 +6611,15 @@ html body :is(.pa.a,.pa.b):not(.ghost) :is(svg,b,span,small){color:#0B0A08!impor
 
 /* phones: 16px in the message box so the phone does not zoom the page in when it is tapped */
 @media(max-width:760px){html body .compose textarea{font-size:16px!important}}
+
+.throle{font-style:normal;font-weight:600;color:var(--mist)}
+html body .dact1{margin:10px 0 0}
+
+/* the line that says who buys and who sells must be read in full: it wraps to a second line instead of being cut (JD, Dec 13) */
+.flr1{align-items:flex-start}
+.flr1 .fldot{margin-top:5px}
+.flr1 b{padding-top:2px}
+.flr1 .flt2{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -10582,7 +10591,7 @@ async function trPickTheirs(D){const box=$('#intm'),{who}=D.o,first=who.n.split(
 
 /* ---------- send, answer, agree ---------- */
 const trClean=L=>L.map(({ref,t,sub,cond,v,href,photos,note,lock})=>({ref,t,sub,cond,v,href,photos:photos&&photos.length?photos:undefined,note:note||undefined,lock}));
-function trThread(who,p){const about={t:p.t,d:p.d||null,href:p.key?'#post-'+p.key:p.href,side:p.side,label:p.label,price:p.open?null:Math.round(p.price||0)||null,open:!!p.open,itemHref:p.href,cond:p.cond||''};
+function trThread(who,p){const about={t:p.t,d:p.d||null,href:p.key?'#post-'+p.key:p.href,side:p.side,...(p.mine?{mine:1}:{}),label:p.label,price:p.open?null:Math.round(p.price||0)||null,open:!!p.open,itemHref:p.href,cond:p.cond||''};
  let th=findThread(who,about);if(!th){th={id:nowTs(),with:whoMini(who),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}return th}
 function sendTrade(D){const {post:x,key,who}=D.o,first=who.n.split(' ')[0];const th=trThread(who,{...x,key});
  let t=D.edit&&trFind(D.edit);
@@ -10647,7 +10656,7 @@ async function trSeed(){if(trSeed.busy)return;trSeed.busy=1;try{
  const cash=sum<ask*.9?-trCashUp(ask*.95-sum):0;
  const t={id:nowTs()+Math.floor(R()*999),dir:'in',with:whoMini(who),post:{pid:p.id,key:pk,t:x.t,href:'#post-'+pk,itemHref:x.href,side:x.side,label:x.label||'',price:x.open?null:Math.round(x.price||0)||null,open:!!x.open,cond:x.cond||''},
   give:[mine],get:pick,cash,msg:`Hi, would you take ${pick.length>1?'these':'this'}${cash?` plus ${money(-cash)}`:''} for your ${x.t}?`,status:'pending',ts:nowTs()-6e5,hist:[{ts:nowTs()-6e5,by:'them',what:'Sent the offer'}]};
- const th=trThread(who,{...x,key:pk});t.thread=th.id;th.msgs.push({from:'them',ts:t.ts,text:t.msg,trade:t.id,tr:'offer'});th.ts=t.ts;th.unread=(th.unread||0)+1;
+ const th=trThread(who,{...x,key:pk,mine:1});t.thread=th.id;th.msgs.push({from:'them',ts:t.ts,text:t.msg,trade:t.id,tr:'offer'});th.ts=t.ts;th.unread=(th.unread||0)+1;
  TRS().unshift(t);saveTrades();saveDeals();updMsg()}catch(e){}finally{trSeed.busy=0}}
 addEventListener('ck:routed',()=>{if(/^#(me-|messages|trade-|home$)/.test(location.hash||'#home'))trSeed()});
 
@@ -11242,8 +11251,10 @@ const thPost=th=>{const a=th.about,k=(a.href||'').replace(/^#post-/,'');return /
 /* where a conversation stands. k: now (your move), wait (theirs), none (nothing on the table), deal (made, steps to go), done.
    idx: the step on the progress line (0 offer, 1 agree, 2 handoff, 3 paid or swapped, 4 rate, 5 all done) */
 function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')[0],M=th.msgs||[],want=th.about.side==='want';
+ /* who buys and who sells, said in every line (JD, Dec 13): on their for-sale post you are buying; on their wanted post you are selling */
+ const B=th.about.mine?want:!want,ing=B?'buying':'selling',verb=B?'Buy':'Sell';
  const D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
- if(D){const trd=D.role==='trade',buyer=D.role==='buyer',open={l:'Open the deal',c:'sec',href:'#deal-'+D.id},t=trd?`Trade agreed with ${f}`:`Deal at ${money(D.price)} with ${f}`;
+ if(D){const trd=D.role==='trade',buyer=D.role==='buyer',open={l:'Open the deal',c:'sec',href:'#deal-'+D.id},t=trd?`Trade agreed with ${f}`:buyer?`Buying from ${f} for ${money(D.price)}`:`Selling to ${f} for ${money(D.price)}`;
   if(D.step>=4)return {k:'done',eb:'Deal done',t:trd?`Traded with ${f}`:`Bought from ${f} for ${money(D.price)}`.replace('Bought from',buyer?'Bought from':'Sold to'),s:`You rated ${f} ${'★'.repeat(D.stars||0)}. The price is recorded as what it sold for.`,A:[{l:'Open the deal',c:'txt',href:'#deal-'+D.id}],idx:5,trade:trd};
   if(D.step<=1)return {k:'deal',eb:'Deal made',t,s:`Agree here how and where it changes hands, then mark it arranged.`,A:[{l:'We’ve arranged it',c:'ok',d:'data-fds="meet"'},open],idx:2,trade:trd};
   if(D.step===2)return {k:'deal',eb:'Handoff arranged',t,s:trd?'When you both have the items in hand, mark it swapped.':buyer?'When you have it in hand and have paid, mark it paid.':`When ${f} has it in hand and has paid you, mark it paid.`,A:[{l:trd?'Swapped':'Paid',c:'ok',d:'data-fds="pay"'},open],idx:3,trade:trd};
@@ -11257,18 +11268,18 @@ function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')
   return {k:'wait',trade:1,idx:1,eb:T.dir==='out'?'Trade offer sent':'Counter sent',t:T.dir==='out'?`Your trade offer is with ${f}`:`Your answer is with ${f}`,s:`${T.dir==='out'?`${theirL} for your ${mineL}. `:''}${f} can accept, counter or decline. You’ll see it here.`,A:[{l:'See the trade',c:'sec',href:'#trade-'+T.id}]}}
  const ci=M.reduce((a,m,i)=>m.from==='them'&&m.counter&&!m.done?i:a,-1);
  const myI=M.reduce((a,m,i)=>m.from==='me'&&m.offer&&!m.closed?i:a,-1),my=myI>=0?M[myI]:null;
- if(ci>=0){const c=M[ci].counter;return {k:'now',idx:1,eb:'Counteroffer',t:`${f} countered at ${money(c)}`,s:`${my?`You offered ${money(my.offer)}. `:''}Accept and it’s a deal, or send a different price.`,A:[{l:`Accept ${money(c)}`,c:'ok',d:`data-acc="${c}"`},{l:'Counter',c:'sec',d:'data-cnt="1"'},{l:'Decline',c:'no',d:'data-dec="1"'}]}}
+ if(ci>=0){const c=M[ci].counter;return {k:'now',idx:1,eb:'Counteroffer',t:B?`${f} counters: you buy at ${money(c)}`:`${f} counters: you sell at ${money(c)}`,s:`${my?`You offered ${money(my.offer)}. `:''}Accept and you’re ${ing} it for ${money(c)}, or send a different price.`,A:[{l:`${verb} for ${money(c)}`,c:'ok',d:`data-acc="${c}"`},{l:'Counter',c:'sec',d:'data-cnt="1"'},{l:'Decline',c:'no',d:'data-dec="1"'}]}}
  const pi=M.reduce((a,m,i)=>m.from!=='me'&&m.deal&&!m.dealId&&!m.declined?i:a,-1);
- if(pi>=0){const p=M[pi].price;return {k:'now',idx:1,eb:'Ready to confirm',t:`${f} agreed to ${money(p)}`,s:'Confirm and it’s a deal. Nothing is final until you confirm.',A:[{l:`Confirm deal at ${money(p)}`,c:'ok',d:`data-cdeal="${pi}"`},{l:'Not yet',c:'txt',d:`data-ndeal="${pi}"`}]}}
- if(my)return {k:'wait',idx:1,eb:`${offW(my.kind).replace(/^./,c=>c.toUpperCase())} sent`,t:`Your ${offW(my.kind)} of ${money(my.offer)} is with ${f}`,s:`${f} can accept, counter or decline. You’ll see it here.`,A:[{l:`Withdraw`,c:'txt',d:`data-wd="${myI}"`}]};
- return {k:'none',idx:0,eb:'No offer yet',t:want?`Talk it over, then offer to sell`:`Talk it over, then make an offer`,s:`Name a price, or offer a trade. If ${f} accepts, you both confirm and it’s a deal.`,A:[{l:want?'Offer to sell':'Make an offer',c:'sec',d:'data-mo="1"'}]}}
+ if(pi>=0){const p=M[pi].price;return {k:'now',idx:1,eb:'Ready to confirm',t:B?`${f} agreed: you buy at ${money(p)}`:`${f} agreed: you sell at ${money(p)}`,s:`Confirm and you’re ${ing} it for ${money(p)}. Nothing is final until you confirm.`,A:[{l:`Confirm: ${verb.toLowerCase()} for ${money(p)}`,c:'ok',d:`data-cdeal="${pi}"`},{l:'Not yet',c:'txt',d:`data-ndeal="${pi}"`}]}}
+ if(my)return {k:'wait',idx:1,eb:`${offW(my.kind).replace(/^./,c=>c.toUpperCase())} sent`,t:B?`Offer to buy at ${money(my.offer)} sent`:`Offer to sell at ${money(my.offer)} sent`,s:`${f} can accept, counter or decline. You’ll see it here.`,A:[{l:`Withdraw`,c:'txt',d:`data-wd="${myI}"`}]};
+ return {k:'none',idx:0,eb:'No offer yet',t:B?`You’re buying from ${f}`:`You’re selling to ${f}`,s:B?`Talk it over, then make an offer to buy, or offer a trade. If ${f} accepts, you both confirm.`:`Talk it over, then offer to sell, or offer a trade. If ${f} accepts, you both confirm.`,A:[{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]}}
 /* every step of the deal in this chat, with its time: offers, counters, trades, confirmations and the deal's steps */
-function flowHist(th){const f=th.with.n.split(' ')[0],L=[];
+function flowHist(th){const f=th.with.n.split(' ')[0],L=[],B=th.about.mine?th.about.side==='want':th.about.side!=='want';
  (th.msgs||[]).forEach(m=>{const who=m.from==='me'?'You':f;
   if(m.from==='sys'){L.push([m.ts,m.text]);return}
   if(m.offer)L.push([m.ts,`${who} ${m.kind==='buy'?'asked to buy at':m.kind==='sell'?'offered to sell at':'bid'} ${money(m.offer)}`]);
-  if(m.counter)L.push([m.ts,`${who} countered at ${money(m.counter)}`]);
-  if(m.from!=='me'&&m.deal)L.push([m.ts,`${who} agreed to ${money(m.price)}`]);
+  if(m.counter)L.push([m.ts,`${who} countered: ${B?'will sell':'will buy'} at ${money(m.counter)}`]);
+  if(m.from!=='me'&&m.deal)L.push([m.ts,`${who} agreed to ${B?'sell to you':'buy from you'} at ${money(m.price)}`]);
   if(m.trade){const t=trFind(m.trade);if(t)L.push([m.ts,{offer:m.from==='me'?`You offered a trade: ${trNames(t.give)} for ${trNames(t.get)}`:`${f} offered a trade: ${trNames(t.get)} for your ${trNames(t.give)}`,changed:`${who} changed the trade offer`,counter:`${who} countered the trade`,accepted:`${who} agreed to the trade`,declined:`${who} declined the trade`,withdrawn:`${who} withdrew the trade offer`}[m.tr]||`${who} updated the trade`])}});
  return L.sort((a,b)=>a[0]-b[0])}
 const FLSTEPS=t=>['Offer','Agree','Handoff',t?'Swapped':'Paid','Done'];
@@ -11304,7 +11315,7 @@ function viewMessages(sel,soft){
  const TX=T.filter(t=>threadEnd(t)),TA=T.filter(t=>!threadEnd(t));if(th){st.arcv=st.arcv||{};st.arcv.msgs=threadEnd(th)?'arc':'act'}
  const amode=arcMode('msgs'),TL=amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length);
  const last=t=>t.msgs[t.msgs.length-1]||{};
- const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
+ const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
  const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='arc'?'Nothing archived yet.':T.length?'No active conversations. Older ones are in Archived.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
@@ -11434,9 +11445,10 @@ function viewDeal(id){
  <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside">${trd?'You are trading':buyer?'You are buying':'You are selling'}</span><h1 class="clip" title="${esc(d.item.t)}">${esc(d.item.t)}</h1><p class="lede">${trd?`With ${esc(d.with.n)}: you give ${trN(trd.give.length)}${trd.cash>0?' and '+money(trd.cash):''}, you get ${trN(trd.get.length)}${trd.cash<0?' and '+money(-trd.cash):''}. <a href="#trade-${trd.id}">See the trade</a>`:`${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b>`}</p></div>
  <div class="dealwho"><span class="av big" style="--ac:${d.with.ac}" aria-hidden="true">${esc(d.with.ini)}</span><div><b>${esc(d.with.n)}</b>${stars(d.with)}</div>${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}</div></div>
  ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), trd?'mark it swapped':'mark it paid', 'rate '+esc(first)][step]}</p>`}
+ ${canceled?'':`<section class="pcard dact dact1" style="--gt:#141312">${act}</section>`}
  <section class="dhowbox"><ol class="dsteps">${DSTEPS.map(s=>trd&&s==='Paid'?'Swapped':s).map((s,k)=>`<li class="${canceled?'x':k<step?'done':k===step?'now':''}"><span>${k<step&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
- <details class="dhow"${st.dealHowSeen?'':' open'}><summary>${trd?'How trades work':'How deals work'}</summary>${dealHow(first,!buyer)}</details></section>
- <div class="dealgrid"><section class="pcard dact" style="--gt:#141312">${act}</section>
+ <details class="dhow"><summary>${trd?'How trades work':'How deals work'}</summary>${dealHow(first,!buyer)}</details></section>
+ <div class="dealgrid">${canceled?`<section class="pcard dact" style="--gt:#141312">${act}</section>`:''}
  <section class="pcard" style="--gt:#141312"><h3>Details</h3><dl class="ppfacts one">${[trd?['Value',money(d.price)+(trd.cash?`, with ${trCashTxt(trd.cash,first)}`:'')]:['Price',money(d.price)],['Item',d.item.t],['Handoff',canceled?'Not arranged':step>=2?'Arranged in Messages':'Not arranged yet'],['Started',tAgo(d.ts)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
  <div class="admact"><a class="pbtn" href="${d.item.href||'#m-aggregator'}">See the item</a>${!canceled&&step<4?'<button type="button" class="pbtn danger" data-ds="cancel">Cancel deal</button>':''}</div></section></div>
  <p class="small ppsafe">Meet in public, check the item before you pay, and keep payment inside Cobra Kind.</p></div>`;st.dealHowSeen=1;

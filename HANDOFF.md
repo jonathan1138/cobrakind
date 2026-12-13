@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797140487-c3d3
+  - Latest version: 1797173515-4615
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1978,3 +1978,9 @@ Built on top of 1796922100-de63.
 ## 1797140487-c3d3 — keyboard bug in phone chat
 - Cause: message box was 15px, so iOS zoomed the page in on focus and the room was re-measured mid-keyboard. Now: viewport maximum-scale=1, message box 16px on phones.
 - Room height = calc(100dvh - (room top + tab bar height)), measured once at render (not while typing); resize only re-measures on width change; page scrolled back to top when the keyboard closes (focusout / visualViewport). Test: tools/check/chat/keyboard.py.
+
+## 1797173515-4615 — who buys, who sells (JD, Dec 13)
+- Role: `B` (you are buying) = about.mine ? side==='want' : side!=='want'. `about.mine` set on threads about your own listing (trSeed via trThread {mine:1}). Cross-match threads use side 'offer' (buying) / 'want' (selling).
+- Guidance titles: "Dana counters: you buy at $27", "Dana agreed: you sell at $26", "Offer to buy at $180 sent", "Buying from Ana for $150", "You're buying from Sam"; sentences say "you're buying/selling it for $X"; buttons "Buy for $27", "Confirm: sell for $26", "Make an offer to buy". Title wraps to 2 lines rather than being cut. History lines say will sell / will buy.
+- Inbox rows: "Buying · item" / "Selling · item".
+- Deal page: the step's action card (rating, arrange, paid) sits right under "Your turn"; How deals work is folded (closed) under the step boxes.
