@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797174781-5ebf
+  - Latest version: 1797175869-74ed
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1987,3 +1987,6 @@ Built on top of 1796922100-de63.
 
 ## 1797174781-5ebf — finished deals say so
 - Deal page header: "✓ Deal done · You bought / You sold / You traded" in green (canceled: "Purchase/Sale/Trade canceled"); all five step boxes ticked once done. Chat guidance (done): "You rated Kim 4 of 5", Open the deal as a normal button. Test: tools/check/chat/deal_done.py.
+
+## 1797175869-74ed
+- Deal page Done card has an X (data-dhide): sets d.doneHid, card stays gone. Open question to JD: cap counteroffers (proposed 3 counters each, last one marked final, 48h expiry).

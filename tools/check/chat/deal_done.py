@@ -7,5 +7,5 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     ctx,pg,errs=page(b,True,False,SEED)
     pg.goto(BASE+'#home');pg.wait_for_timeout(1300);go(pg,'#messages-105',1500);pg.screenshot(path='/tmp/ks/done1.png')
-    go(pg,'#deal-9001',1500);pg.screenshot(path='/tmp/ks/done2.png')
+    go(pg,'#deal-9001',1500);pg.screenshot(path='/tmp/ks/done2.png');pg.locator('[data-dhide]').tap();pg.wait_for_timeout(400);go(pg,'#messages',800);go(pg,'#deal-9001',1200);print('card after x',pg.locator('.dact1').count());pg.screenshot(path='/tmp/ks/done3.png')
     print([e for e in errs if 'ERR_FAILED' not in e][:3])
