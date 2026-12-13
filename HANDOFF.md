@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797129913-7b53
+  - Latest version: 1797131270-6017
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1953,3 +1953,8 @@ Built on top of 1796922100-de63.
 - `--mbuy / --msell / --mtrd / --mwant` = the deal colour mixed 55% with --pg (dark); light mode mixes 62% toward white before the flip so it lands deeper. Used on the ticket switch pill, the send buttons, the listing dock button and the desktop listing buttons. Text #0B0A08.
 - Market picker (`.mkpm`): section labels 700 10.5px; market names, categories and footer links regular 13.5 / 11.5 / 12.5px.
 - Test: tools/check/trade/muted_colours.py [light].
+
+## 1797131270-6017 — guidance box folds; calmer trade panel
+- Guidance box header (`.flhd`, data-fltog) = progress line + summary (lead + title) + chevron; body (`.flbody`) = what it is, History, ?, sentence, buttons, history list. Folded by default, choice remembered (`ck-flopen`). Chat tests set ck-flopen=1 to reach the buttons (flow_shots.py takes `open`).
+- Trade builder: You get / You give borders neutral (--gline); balance bar neutral track, --mtrd fill.
+- Listing Message button 34px. Market hero (phones): title aligned to the bottom of its grid row, Join button 6px margin → 16px gaps above and below (tools/check/hero_gap.py).

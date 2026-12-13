@@ -6510,6 +6510,48 @@ html body :is(.mkpm .mkpe,#zzstd#zzstd#zzstd){font-size:12.5px!important}
 
 /* light mode is the dark page turned over, so its muted fills mix toward white before the flip: they come out a deeper, quieter tone that keeps the text readable */
 html[data-theme=light]{--mbuy:color-mix(in srgb,var(--upc) 62%,#fff);--msell:color-mix(in srgb,var(--dnc) 62%,#fff);--mtrd:color-mix(in srgb,var(--ckm) 62%,#fff);--mwant:color-mix(in srgb,var(--kind) 62%,#fff)}
+
+/* market hero on phones: the title sits down on the Join button, with the same gap as the button to the line below (JD, Dec 12) */
+@media(max-width:760px){html body :is(.w.hero:has(>.heroart) h1,#zzmw#zzmw#zzmw){align-self:end!important}
+ html body :is(.w.hero .mjrow,#zzmw#zzmw#zzmw){margin-top:6px!important;margin-bottom:0!important}}
+
+/* the guidance box, folding (JD, Dec 12) */
+html body .thpane .flow{padding:0!important}
+.flhd{display:block;width:100%;padding:9px 14px 9px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.flhd:focus-visible{outline:2px solid var(--ckm);outline-offset:-2px;border-radius:4px}
+.flhd .flpr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 8px}
+.flhd .flpr>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.flhd .flpr i{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+.flhd .flpr .done i{background:var(--upc)}
+.flhd .flpr .now i{background:var(--ckm)}
+.flhd .flpr em{font:500 10.5px/1.2 Inter,sans-serif;font-style:normal;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flhd .flpr .done em{color:var(--mist)}
+.flhd .flpr .now em{color:var(--ckm);font-weight:600}
+.flow:not(.open) .flhd .flpr em{display:none}
+.flow:not(.open) .flhd .flpr{margin-bottom:7px}
+.flsum{display:flex;align-items:center;gap:7px;min-width:0}
+.flsum b{flex:none;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ckm)}
+.flsum>span{flex:1 1 auto;min-width:0;font:500 13.5px/1.3 Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fldot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ckm);animation:flp 1.8s ease-out infinite}
+.flch{flex:none;color:var(--mist);transition:transform .2s}
+.flow.open .flch{transform:rotate(180deg)}
+.flow:is(.f-wait,.f-none) .flsum b{color:var(--mist)}
+.flow:is(.f-wait,.f-none) .fldot{background:var(--mist);animation:none}
+.flow.f-done .flsum b{color:var(--upc)}
+.flow.f-done .fldot{background:var(--upc);animation:none}
+.flbody{padding:0 14px 12px}
+.fleb2{display:flex;align-items:center;gap:6px;margin:2px 0 4px}
+.fleb2>span{flex:1 1 auto;min-width:0;font:600 12px Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fleb2 .flhb{margin-left:0}
+.fleb2 .flq{width:24px;height:24px;font-size:11.5px}
+html body .thpane .flow .flb{margin-top:9px}
+/* the trade builder: one neutral line around both sides, and the balance bar in the trade colour, not red and green */
+html body .trside.get,html body .trside.give{border-color:var(--gline)!important}
+html body .trbm{background:rgba(255,255,255,.12)!important}
+html body .trbm i{background:var(--mtrd)!important}
+html body .trsheet.wside .trbm i{background:var(--mwant)!important}
+/* the listing's Message button: tighter */
+html body #app .ppg .ppacts .pa[data-pa=msg]{height:34px!important;min-height:34px!important;padding:0 12px!important;font-size:13.5px!important}
 </style>
 </head>
 <body>
@@ -11171,15 +11213,22 @@ function flowHist(th){const f=th.with.n.split(' ')[0],L=[];
   if(m.trade){const t=trFind(m.trade);if(t)L.push([m.ts,{offer:m.from==='me'?`You offered a trade: ${trNames(t.give)} for ${trNames(t.get)}`:`${f} offered a trade: ${trNames(t.get)} for your ${trNames(t.give)}`,changed:`${who} changed the trade offer`,counter:`${who} countered the trade`,accepted:`${who} agreed to the trade`,declined:`${who} declined the trade`,withdrawn:`${who} withdrew the trade offer`}[m.tr]||`${who} updated the trade`])}});
  return L.sort((a,b)=>a[0]-b[0])}
 const FLSTEPS=t=>['Offer','Agree','Handoff',t?'Swapped':'Paid','Done'];
-function flowHTML(F,th){if(!F)return '';const f=esc(th.with.n.split(' ')[0]),H=flowHist(th),open=!!st.flHist;
+/* the guidance box folds to one line (JD, Dec 12): the progress line and a summary of where things stand stay in its header;
+   tap it for the details, the buttons and the history. Folded by default so the messages get the room; the choice is remembered */
+const flOpen=()=>{if(st.flOpen===undefined){try{st.flOpen=localStorage.getItem('ck-flopen')==='1'}catch(e){st.flOpen=false}}return !!st.flOpen};
+function flowHTML(F,th){if(!F)return '';const f=esc(th.with.n.split(' ')[0]),H=flowHist(th),open=flOpen(),hist=!!st.flHist;
  const btn=a=>a.href?`<a class="fb ${a.c}" href="${a.href}">${esc(a.l)}</a>`:`<button type="button" class="fb ${a.c}" ${a.d}>${esc(a.l)}</button>`;
  const lead={now:'Your move',deal:'Your move',wait:`Waiting on ${f}`,none:'Next step',done:'Done'}[F.k];
- return `<section class="flow f-${F.k}${F.trade?' trd':''}" aria-label="Where this deal stands">
-  <ol class="flpr" aria-label="Steps">${FLSTEPS(F.trade).map((s,i)=>`<li class="${i<F.idx?'done':i===F.idx?'now':''}"${i===F.idx?' aria-current="step"':''}><i></i><span>${s}</span></li>`).join('')}</ol>
-  <div class="fleb"><i aria-hidden="true"></i><b>${lead}</b><span>${esc(F.eb)}</span><button type="button" class="flhb" data-flhist="1" aria-expanded="${open}"${H.length?'':' disabled'}>History${H.length?`<small>${H.length}</small>`:''}</button><button type="button" class="flq" data-flhow="1" aria-label="How this works">?</button></div>
-  <p class="flt">${esc(F.t)}</p>${F.s?`<p class="fls">${esc(F.s)}</p>`:''}
-  ${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}
-  ${open&&H.length?`<ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol>`:''}</section>`}
+ return `<section class="flow f-${F.k}${F.trade?' trd':''}${open?' open':''}" aria-label="Where this deal stands">
+  <button type="button" class="flhd" data-fltog="1" aria-expanded="${open}" aria-controls="flbody">
+   <span class="flpr" aria-label="Step ${Math.min(F.idx+1,5)} of 5">${FLSTEPS(F.trade).map((s,i)=>`<span class="${i<F.idx?'done':i===F.idx?'now':''}"><i></i><em>${s}</em></span>`).join('')}</span>
+   <span class="flsum"><i class="fldot" aria-hidden="true"></i><b>${lead}</b><span>${esc(F.t)}</span><svg class="flch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+  </button>
+  ${open?`<div class="flbody" id="flbody">
+   <div class="fleb2"><span>${esc(F.eb)}</span><button type="button" class="flhb" data-flhist="1" aria-expanded="${hist}"${H.length?'':' disabled'}>History${H.length?`<small>${H.length}</small>`:''}</button><button type="button" class="flq" data-flhow="1" aria-label="How this works">?</button></div>
+   ${F.s?`<p class="fls">${esc(F.s)}</p>`:''}
+   ${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}
+   ${hist&&H.length?`<ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol>`:''}</div>`:''}</section>`}
 /* how it works, for the kind of conversation this is: a trade explains trades, a price explains prices, and the step you are on is marked */
 function flowSheet(th,F){let bg=document.getElementById('dsheet');if(bg)bg.remove();const f=esc(th.with.n.split(' ')[0]),want=th.about.side==='want';
  const T=TRS().filter(x=>x.thread===th.id).sort((a,b)=>b.id-a.id)[0],D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
@@ -11268,6 +11317,7 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  app.querySelectorAll('[data-trx]').forEach(b=>b.onclick=async()=>{const [a,id]=b.dataset.trx.split(':'),t=trFind(id);if(!t)return;const h=location.hash;await trAct(t,a);if(location.hash===h)viewMessages(th.id,true)});
  app.querySelectorAll('[data-otr]').forEach(b=>b.onclick=()=>{const p=thPost(th);if(p)openTrade({post:p,key:p.key,who:th.with})});
  app.querySelectorAll('[data-flhow]').forEach(b=>b.onclick=()=>flowSheet(th,flowOf(th)));
+ app.querySelectorAll('[data-fltog]').forEach(b=>b.onclick=()=>{st.flOpen=!flOpen();try{localStorage.setItem('ck-flopen',st.flOpen?'1':'0')}catch(e){}viewMessages(th.id,true);const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;const t=app.querySelector('.thpane .flhd');if(t)t.focus({preventScroll:true})});
  app.querySelectorAll('[data-flhist]').forEach(b=>b.onclick=()=>{st.flHist=!st.flHist;viewMessages(th.id,true);const h=app.querySelector('.thpane .flh');if(h)h.scrollTop=h.scrollHeight});
  /* the deal's own steps, right from the chat */
  app.querySelectorAll('[data-fds]').forEach(b=>b.onclick=()=>{const d=openDeal;if(!d)return;const a=b.dataset.fds,trd=d.role==='trade',f=th.with.n.split(' ')[0];

@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 SEED=open(__file__.replace('flow_actions','flow_shots')).read().split('SEED=r"""')[1].split('"""')[0]
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    ctx,pg,errs=page(b,True,False,SEED)
+    ctx,pg,errs=page(b,True,False,SEED+";localStorage.setItem('ck-flopen','1')")
     pg.goto(BASE+'#home');pg.wait_for_timeout(1400)
     F=lambda:pg.evaluate("(()=>{const f=document.querySelector('.thpane .flow');return f?f.className+' | '+f.innerText.replace(/\\s+/g,' ').slice(0,90):'none'})()")
     tap=lambda sel,w=900:(pg.locator(sel).first.tap(),pg.wait_for_timeout(w))
