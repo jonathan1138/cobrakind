@@ -1,4 +1,5 @@
-"""Basket holdings pull-up sheet on phones (the L2 sheet): tap or drag the tab, sort inside, swipe a row, drag down to close.
+"""Basket holdings dock on phones: drag the tab or title up (frame by frame), it docks and keeps its look; sort inside keeps it docked;
+   swipe a row (frame by frame); drag down to put it back. Measures every frame for jumps.
    python3 tools/check/baskets/portfolio_sheet.py [light]   (screenshots to /tmp/ks/pfs_*.png)"""
 import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
 from harness import *
@@ -7,25 +8,46 @@ LT='light' in sys.argv;tag='l' if LT else 'k'
 R=['g:snes:1674','g:snes:1671','g:snes:1887','g:snes:340','hw:snes:0','g:nes:100','pm:1','g:switch2:153','g:cdi:1724','g:snes:239','g:snes:1561','g:snes:394','g:nes:200','g:nes:300']
 colls=[{'id':'shelf','name':'SNES shelf','desc':'','side':'have','vis':'private','created':1,'items':[{'ref':r,'cond':'Complete in box','note':'','photos':[],'added':1+k} for k,r in enumerate(R)]}]
 INIT="try{localStorage.setItem('ck-colls',%s)}catch(e){}"%json.dumps(json.dumps(colls))
-DRAG="""(a)=>{const el=document.querySelector(a.sel),r=el.getBoundingClientRect(),x=r.left+r.width/2;let y=r.top+r.height/2;
- const T=y=>new Touch({identifier:1,target:el,clientX:x,clientY:y});
- el.dispatchEvent(new TouchEvent('touchstart',{touches:[T(y)],targetTouches:[T(y)],changedTouches:[T(y)],bubbles:true,cancelable:true}));
- let t=0;const step=()=>{y+=a.dy/8;document.dispatchEvent(new TouchEvent('touchmove',{touches:[T(y)],changedTouches:[T(y)],bubbles:true,cancelable:true}));};
- return new Promise(res=>{const iv=setInterval(()=>{step();if(++t>=8){clearInterval(iv);setTimeout(()=>{document.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(y)],bubbles:true}));res()},30)}},16)})}"""
+# drag: touches on the handle, frame by frame, recording the card top and header top each frame
+DRAG="""(a)=>{const el=document.querySelector(a.sel),r=el.getBoundingClientRect(),x=r.left+(a.x||r.width/2);let y=r.top+r.height/2,X=x;
+ const T=(X,y)=>new Touch({identifier:1,target:el,clientX:X,clientY:y});const log=[];
+ const card=()=>{const c=document.querySelector(a.watch);return c?Math.round(c.getBoundingClientRect()[a.prop||'top']):null};
+ el.dispatchEvent(new TouchEvent('touchstart',{touches:[T(X,y)],targetTouches:[T(X,y)],changedTouches:[T(X,y)],bubbles:true,cancelable:true}));log.push(card());
+ let t=0;return new Promise(res=>{const step=()=>{if(a.dx)X+=a.dx/a.n;else y+=a.dy/a.n;el.dispatchEvent(new TouchEvent('touchmove',{touches:[T(X,y)],targetTouches:[T(X,y)],changedTouches:[T(X,y)],bubbles:true,cancelable:true}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{log.push(card());if(++t<a.n)setTimeout(step,a.ms||16);else{el.dispatchEvent(new TouchEvent('touchend',{touches:[],targetTouches:[],changedTouches:[T(X,y)],bubbles:true}));
+   const after=[];let k=0;const f=()=>{after.push(card());if(++k<24)requestAnimationFrame(f);else res({during:log,after})};requestAnimationFrame(f)}}))};setTimeout(step,16)})}"""
+def jumps(L,lim):
+    return [ (i,L[i-1],L[i]) for i in range(1,len(L)) if L[i] is not None and L[i-1] is not None and abs(L[i]-L[i-1])>lim]
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     ctx,pg,errs=page(b,True,LT,INIT)
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500);go(pg,'#coll-shelf',2500)
-    print('tab',pg.evaluate("(()=>{const t=document.querySelector('.pfh>.l2pull'),h=document.querySelector('.pfh'),a=t.getBoundingClientRect(),b=h.getBoundingClientRect();return [getComputedStyle(t).display,Math.round(a.left+a.width/2-(b.left+b.width/2)),Math.round(a.top-b.top)]})()"))
+    top0=pg.evaluate("Math.round(document.querySelector('.pfh').getBoundingClientRect().top)");look0=pg.evaluate("(()=>{const h=document.querySelector('.pfh'),cs=getComputedStyle(h);return [Math.round(h.getBoundingClientRect().left),Math.round(h.getBoundingClientRect().width),cs.borderTopLeftRadius,cs.backgroundColor,cs.paddingTop]})()")
     pg.screenshot(path='/tmp/ks/pfs_%s_0.png'%tag)
-    pg.evaluate(DRAG,{'sel':'.pfh .pfgrab','dy':-420});pg.wait_for_timeout(700)
-    print('after drag up',pg.evaluate("[!!document.querySelector('#l2m .pfh'),(document.querySelector('#l2-h')||{}).innerText,document.querySelector('#l2m .pflist')?.clientHeight]"))
+    R0=pg.evaluate(DRAG,{'sel':'.pfh .pfgrab','dy':-60,'n':6,'watch':'.pfh'});pg.wait_for_timeout(500)
+    print('short pull sinks back',R0['during'],R0['after'][::3],pg.evaluate("[!document.querySelector('#pfdock'),Math.round(document.querySelector('.pfh').getBoundingClientRect().top)]"))
+    R1=pg.evaluate(DRAG,{'sel':'.pfh .pfgrab','dy':-200,'n':10,'watch':'.pfh'});pg.wait_for_timeout(400)
+    print('release glide',R1['after'][:12])
+    print('drag up: start',top0,'frames',R1['during'][:4],'...',R1['during'][-2:],'settle',R1['after'][-1],'jumps>40',jumps(R1['during'],40))
+    look1=pg.evaluate("(()=>{const h=document.querySelector('#pfdock .pfh');if(!h)return null;const cs=getComputedStyle(h);return [Math.round(h.getBoundingClientRect().left),Math.round(h.getBoundingClientRect().width),cs.borderTopLeftRadius,cs.backgroundColor,cs.paddingTop]})()")
+    print('same look',look0,look1,'| first frame moved by',(R1['during'][1]-top0) if R1['during'][1] is not None else None)
+    print('docked',pg.evaluate("[!!document.querySelector('#pfdock .pfh'),document.querySelector('#pfdock .pflist').clientHeight,Math.round(document.querySelector('#pfdock .pfh').getBoundingClientRect().bottom),innerHeight]"))
     pg.screenshot(path='/tmp/ks/pfs_%s_1.png'%tag)
-    pg.select_option('#l2m [data-pfsort]','name');pg.wait_for_timeout(1500)
-    print('sorted in sheet',pg.evaluate("[!!document.querySelector('#l2m .pfh'),[...document.querySelectorAll('#l2m .pft2 b')].slice(0,3).map(b=>b.innerText).join(' | ')]"))
-    pg.evaluate("document.querySelector('#l2m .pflist').scrollTop=300");pg.wait_for_timeout(200)
-    pg.evaluate("document.querySelectorAll('#l2m .pfr')[6].classList.add('open')");pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ks/pfs_%s_2.png'%tag)
-    pg.locator('#l2m [data-close]').click();pg.wait_for_timeout(600)
-    print('closed',pg.evaluate("[!!document.querySelector('#l2m .pfh'),!!document.querySelector('.w .pfh')]"))
-    pg.locator('.pfh>.l2pull').tap();pg.wait_for_timeout(700);print('tap opens',pg.evaluate("!!document.querySelector('#l2m .pfh')"))
+    pg.select_option('#pfdock [data-pfsort]','name');pg.wait_for_timeout(1500)
+    print('sorted docked',pg.evaluate("[!!document.querySelector('#pfdock .pfh'),[...document.querySelectorAll('#pfdock .pft2 b')].slice(0,3).map(b=>b.innerText).join(' | ')]"))
+    pg.evaluate("document.querySelector('#pfdock .pflist').scrollTop=240");pg.wait_for_timeout(200)
+    R2=pg.evaluate(DRAG,{'sel':'#pfdock .pfr:nth-child(6) .pfrf','x':300,'dx':-220,'n':14,'watch':'#pfdock .pfr:nth-child(6) .pfrf','prop':'left'})
+    print('row swipe frames',R2['during'],'settle',R2['after'][-1],'jumps>30',jumps(R2['during'],30),'open',pg.evaluate("document.querySelector('#pfdock .pfr:nth-child(6)').classList.contains('open')"))
+    pg.screenshot(path='/tmp/ks/pfs_%s_2.png'%tag)
+    R3=pg.evaluate(DRAG,{'sel':'#pfdock .pfr:nth-child(6) .pfrf','x':330,'dx':200,'n':12,'watch':'#pfdock .pfr:nth-child(6) .pfrf','prop':'left'})
+    print('row back frames',R3['during'],'settle',R3['after'][-1],'open',pg.evaluate("document.querySelector('#pfdock .pfr:nth-child(6)').classList.contains('open')"))
+    R4=pg.evaluate(DRAG,{'sel':'#pfdock .pfgrab','dy':300,'n':16,'watch':'.pfh'});pg.wait_for_timeout(500)
+    print('drag down frames',R4['during'][:3],'...',R4['after'][-3:],'jumps>40',jumps(R4['during']+R4['after'],40),'back on page',pg.evaluate("[!document.querySelector('#pfdock'),!!document.querySelector('.w .pfh'),Math.round(document.querySelector('.w .pfh').getBoundingClientRect().top)]"),'was',top0)
+    pg.locator('.pfh .pfpull').tap();pg.wait_for_timeout(700);print('tap docks',pg.evaluate("!!document.querySelector('#pfdock .pfh')"));pg.screenshot(path='/tmp/ks/pfs_%s_3.png'%tag)
+    pg.locator('#pfdock .pfundock').tap();pg.wait_for_timeout(700);print('chevron undocks',pg.evaluate("!document.querySelector('#pfdock')"))
+    go(pg,'#coll-shelf',1500);pg.evaluate("scrollTo(0,300)");pg.wait_for_timeout(300)
+    RP=pg.evaluate(DRAG,{'sel':'.w .pfr:nth-child(3) .pfrf','x':300,'dx':-200,'n':12,'watch':'.w .pfr:nth-child(3) .pfrf','prop':'left'})
+    print('on-page row swipe',RP['during'],'glide',RP['after'][:8])
+    RS=pg.evaluate(DRAG,{'sel':'.pfh .pfgrab','dy':-250,'n':10,'watch':'.pfh'});pg.wait_for_timeout(400)
+    print('dock after page scroll',RS['during'][:3],RS['after'][-1],pg.evaluate("Math.round(document.querySelector('#pfdock .pfh').getBoundingClientRect().top)"))
     print([e for e in errs if 'ERR_FAILED' not in e][:3])

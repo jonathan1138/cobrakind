@@ -6777,7 +6777,7 @@ html[data-theme=light] .bxitems .bxr .bxart{background:#141414}
 .pfx{width:64px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11px;cursor:pointer;color:#0B0A08}
 .pfx svg{width:18px;height:18px}.pfx.cp{background:color-mix(in srgb,#7FB2E5 70%,var(--pg))}.pfx.sl{background:var(--ckm)}.pfx.rm{background:var(--msell)}
 .pfrf{position:relative;z-index:1;display:flex;align-items:center;gap:12px;padding:9px 0;background:color-mix(in srgb,var(--pg) 88%,#fff);transition:transform .22s ease}
-.pfr.open .pfrf{transform:translateX(calc(-1 * var(--aw,192px)))}.isw .pfr.open .pfrf{--aw:128px}
+.pfr.open .pfrf{transform:translate3d(calc(-1 * var(--aw,192px)),0,0)}.isw .pfr.open .pfrf{--aw:128px}
 .pfart{flex:none;width:46px;height:46px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--pg) 70%,#fff)}
 .pfart>*{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border-radius:0!important}.pfart img,.pfart svg{width:100%;height:100%;object-fit:cover;display:block}
 .pft2{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--bone)}.pft2 b{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pft2 small{font-size:12px;color:var(--mist);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -6790,16 +6790,19 @@ html[data-theme=light] .pfh,html[data-theme=light] .pfrf,html[data-theme=light] 
 html[data-theme=light] .pfmenu{background:#0a0a0a}
 html[data-theme=light] .pfart{background:#151515}
 @media(max-width:760px){.pfw{padding-left:12px;padding-right:12px}.pfb{padding:10px 14px 14px}.pfh{padding:14px 14px 6px}.pflist{margin:0 -14px;padding:0 14px}}
-.pfh>.l2pull{display:none}
+.pfpull,.pfundock{display:none}
 @media(max-width:760px){
- html body .pfh>.l2pull{display:flex;top:2px;bottom:auto;width:120px;height:22px}
- html body .pfh>.l2pull i{width:44px;height:5px;border-radius:3px;background:var(--ckm)!important;opacity:.85}
- .pfgrab{flex:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+ .pfh>.pfpull{display:flex;position:absolute;z-index:6;left:50%;top:2px;transform:translateX(-50%);width:120px;height:22px;align-items:center;justify-content:center;padding:0;margin:0;border:0;background:transparent;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+ .pfh>.pfpull i{display:block;width:44px;height:5px;border-radius:3px;background:var(--ckm);opacity:.85}
+ .pfgrab{flex:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+ .pfhh{gap:10px}
+ .pfdocked .pfundock{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--bone);flex:none;padding:0}.pfundock svg{width:16px;height:16px}
+ #pfdock{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,calc(var(--pf,0) * .5));-webkit-tap-highlight-color:transparent}
+ #pfdock>.pfh{position:absolute;margin:0!important;display:flex;flex-direction:column;will-change:transform;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);backface-visibility:hidden}
+ #pfdock>.pfh .pflist{flex:1;min-height:0;max-height:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ html.pfdk,html.pfdk body{overscroll-behavior:none}
+ .pfrf{touch-action:pan-y;will-change:transform}
  .pfh{padding-top:17px}.pfhh h2{font-size:14.5px}.pfsort select{padding:3px 9px;font-size:12px}.pfchips{margin:8px 0 2px}
- html body #l2m .l2slot>.pfh{flex:1;min-height:0;display:flex;flex-direction:column;margin:0!important;border-radius:0;box-shadow:none;background:transparent;padding:0 6px}
- html body #l2m .l2slot>.pfh>.l2pull{display:none}
- html body #l2m .l2slot>.pfh .pflist{flex:1;min-height:0;max-height:none;margin:0 -6px;padding:0 6px}
- html body #l2m .l2slot:has(>.pfh),html body #l2m .l2slot>.pfh,html body #l2m .l2slot>.pfh .pflist,html body #l2m .l2slot>.pfh .pfr,html body #l2m .l2slot>.pfh .pfrf{background:inherit!important}
 }
 </style>
 </head>
@@ -12722,7 +12725,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
 /* phones: drag a sheet down to close it. Start anywhere but the map, a text box or a sideways row; if what is under the
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
    way its own × does; otherwise it springs back. A drag never counts as a tap */
-const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull,.pfgrab';
+const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull';
 function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
@@ -13094,7 +13097,7 @@ function bkFlow(w,who){const S=w?[['List it','Gather what you are after. Private
  return `<ol class="bkhow${w?' wb':''}" aria-label="${w?'How a want basket works':'How a basket works'}">${S.map(([t,d,k0],n)=>{const k=who!=null&&k0;return `${n?AR:''}<li${k&&who===k?' class="on"':''}>${k?`<button type="button" data-cf="who:${k}" aria-label="${t}: show ${({mine:'my baskets',show:'showcases',sale:'baskets for sale'})[k]}">`:''}<b><span class="bkn">${n+1}</span>${t}</b><span>${d}</span>${k?'</button>':''}</li>`}).join('')}</ol>`}
 
 async function viewColl(id){
- const l2was=l2Open&&l2Open.el.classList.contains('pfh')?{y:(l2Open.el.querySelector('.pflist')||{}).scrollTop||0}:null;
+ const l2was=PFD&&PFD.el.isConnected?{y:(PFD.el.querySelector('.pflist')||{}).scrollTop||0}:null;if(PFD)pfUndock(true);
  await bkIdxP();const LKS=new Set((st.bkIdx||[]).map(o=>o.key));
  const mineC=st.colls.find(c=>c.id===id),S0=COMMC.find(c=>c.id===id);
  if(!mineC&&!S0){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That basket is gone</h1><p class="lede"><a href="#baskets">Back to Baskets</a></p></div>`;return}
@@ -13208,7 +13211,7 @@ async function viewColl(id){
   ${stockH}${photosH}
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
- <section class="pfh"><button type="button" class="l2pull pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <section class="pfh"><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><button type="button" class="pfundock" aria-label="Put your holdings back">${ICHEV(1).replace('<svg','<svg style="transform:rotate(90deg)"')}</button><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Gaining'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}</div>
   <div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div></section>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
@@ -13236,7 +13239,7 @@ async function viewColl(id){
  {const sh=app.querySelector('[data-bkshare]');if(sh)sh.onclick=()=>openShare({title:c.name,text:`${c.name}, a basket on Cobra Kind`,url:location.href})}
  {const rp=app.querySelector('[data-bkrep]');if(rp)rp.onclick=()=>toast('Thanks. Our team will take a look')}
  app.querySelectorAll('[data-itd]').forEach(el=>{const f=e=>{if(e)e.preventDefault();const k=+el.dataset.itd,x=cc.its.find(y=>y.k===k);if(!x)return;
-   const pc=open&&cc.pieces&&!x.sold?(W?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask):null;const card=el.closest('.clit,.bxr,.bxtile');const ab=card&&card.querySelector('[data-askpc],[data-sold],[data-itph]');
+   const pc=open&&cc.pieces&&!x.sold?(W?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask):null;const card=el.closest('.clit,.bxr,.bxtile,.pfr');const ab=card&&card.querySelector('[data-askpc],[data-sold],[data-itph]');
    openDetail({tone:W?'a':'b',title:x.t,tag:cond(x),sub:esc(x.sub),
     media:x.phs&&x.phs.length?`<div class="dtph">${x.phs.slice(0,6).map((u,i)=>`<img src="${u}" alt="Photo ${i+1} of ${esc(x.t)}">`).join('')}</div>`:`<div class="dtart">${x.art||''}</div>`,
     quote:x.mi&&x.mi.note?x.mi.note:'',
@@ -13248,7 +13251,8 @@ async function viewColl(id){
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
   {const g=app.querySelector('[data-pfset]'),ps=$('#pfset');if(g&&ps)g.onclick=()=>{ps.hidden=!ps.hidden;g.setAttribute('aria-expanded',!ps.hidden);g.classList.toggle('on',!ps.hidden);if(!ps.hidden)ps.scrollIntoView({behavior:'smooth',block:'nearest'})}}
-  if(l2was&&innerWidth<=760){if(l2Open)l2Close();const h2=app.querySelector('.pfh');if(h2&&l2OpenSheet(h2,false)){const ls=h2.querySelector('.pflist');if(ls)ls.scrollTop=l2was.y}}
+  pfDockBind();/* re-dock after every handler below is bound (they look in #app), before the next paint */
+  if(l2was&&innerWidth<=760)queueMicrotask(()=>{const h2=app.querySelector('.pfh');if(h2&&pfDock(h2)){pfDockTo(0,false);const ls=h2.querySelector('.pflist');if(ls)ls.scrollTop=l2was.y}});
   app.querySelectorAll('[data-pfr]').forEach(b=>b.onclick=()=>{st.pfRange=b.dataset.pfr;re()});
   app.querySelectorAll('[data-pffil]').forEach(b=>b.onclick=()=>{st.pfFil=b.dataset.pffil;re()});
   {const so=app.querySelector('[data-pfsort]');if(so)so.onchange=()=>{st.pfSort=so.value;re()}}
@@ -13262,14 +13266,19 @@ async function viewColl(id){
    mn.querySelectorAll('[data-pfv]').forEach(b=>b.onclick=async()=>{const v=b.dataset.pfv;mn.hidden=true;sb.setAttribute('aria-expanded','false');if(v===curV)return;const L2=(bkVOpts(c)[v]||[v])[0];
     if(await ckAsk({title:`Change to ${L2}?`,body:`${c.name} is ${curL.toLowerCase()} now. Here’s what changes:`,list:SAY[v]||[],ok:OK[v]||'Change it',no:`Keep it ${curL.toLowerCase()}`}))setVis(v)})}}
   /* swipe a holding left for quick actions; ⋯ has the rest */
-  app.querySelectorAll('.pfr').forEach(r=>{const f=r.querySelector('.pfrf'),A=r.querySelector('.pfra');let x0=null,y0=0,dx=0,base=0,lock=null,moved=false;
-   const aw=()=>A.offsetWidth,shut=()=>app.querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){o.classList.remove('open')}});
-   f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;lock=null;moved=false;base=r.classList.contains('open')?-aw():0;f.style.transition='none'},{passive:true});
-   f.addEventListener('touchmove',e=>{if(x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(lock==null&&(Math.abs(mx)>6||Math.abs(my)>6))lock=Math.abs(mx)>Math.abs(my)?'x':'y';if(lock!=='x')return;moved=true;dx=mx;f.style.transform=`translateX(${Math.max(-aw(),Math.min(0,base+dx))}px)`},{passive:true});
-   f.addEventListener('touchend',()=>{if(x0==null)return;f.style.transition='';f.style.transform='';if(lock==='x'){const op=base+dx<-aw()/2;r.classList.toggle('open',op);if(op)shut()}x0=null},{passive:true});
-   f.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return}if(r.classList.contains('open')&&!e.target.closest('.pfm')){e.preventDefault();e.stopPropagation();r.classList.remove('open')}},true)});
+  const ROOT=()=>PFD?PFD.el:app;
+  app.querySelectorAll('.pfr').forEach(r=>{const f=r.querySelector('.pfrf'),A=r.querySelector('.pfra');let x0=null,y0=0,dx=0,base=0,lock=null,moved=false,W0=0,raf=0,t0=0;
+   const shut=()=>ROOT().querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){const g=o.querySelector('.pfrf');g.style.transition='transform .26s cubic-bezier(.2,.85,.25,1)';g.style.transform='translate3d(0,0,0)';o.classList.remove('open')}});
+   const set=(x,anim)=>{f.style.transition=anim?'transform .26s cubic-bezier(.2,.85,.25,1)':'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`};
+   r._sw=(op)=>{W0=A.offsetWidth;set(op?-W0:0,true);r.classList.toggle('open',op);if(op)shut()};
+   f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=e.timeStamp;dx=0;lock=null;moved=false;W0=A.offsetWidth;base=r.classList.contains('open')?-W0:0},{passive:true});
+   f.addEventListener('touchmove',e=>{if(x0==null)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(lock==null&&(Math.abs(mx)>8||Math.abs(my)>8))lock=Math.abs(mx)>Math.abs(my)*1.2?'x':'y';if(lock!=='x')return;
+    if(e.cancelable)e.preventDefault();moved=true;dx=mx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;const x=base+dx;set(x>0?x*.25:x<-W0?-W0+(x+W0)*.25:x,false)})},{passive:false});
+   const fin=e=>{if(x0==null)return;if(raf){cancelAnimationFrame(raf);raf=0}if(lock==='x'){const v=dx/Math.max(1,(e?e.timeStamp:t0)-t0);const op=v<-.4?true:v>.4?false:base+dx<-W0/2;r._sw(op)}x0=null};
+   f.addEventListener('touchend',fin,{passive:true});f.addEventListener('touchcancel',fin,{passive:true});
+   f.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;return}if(r.classList.contains('open')&&!e.target.closest('.pfm')){e.preventDefault();e.stopPropagation();r._sw(false)}},true)});
   app.querySelectorAll('[data-pfcopy]').forEach(b=>b.onclick=()=>bkCopyMove(mineC,re,+b.dataset.pfcopy));
-  app.querySelectorAll('[data-pfrm]').forEach(b=>b.onclick=()=>{const t2=app.querySelector(`[data-rmit="${b.dataset.pfrm}"]`);if(t2)t2.click()});
+  app.querySelectorAll('[data-pfrm]').forEach(b=>b.onclick=()=>{const t2=document.querySelector(`[data-rmit="${b.dataset.pfrm}"]`);if(t2)t2.click()});
   app.querySelectorAll('[data-pfsold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.pfsold,re));
   app.querySelectorAll('[data-pfsell]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.pfsell);if(x)mpPostHere(x.href||'','b',()=>toast('This one can’t be listed from here yet'))});
   app.querySelectorAll('[data-pfpaid]').forEach(b=>b.onclick=async()=>{const k=+b.dataset.pfpaid,it=mineC.items[k];if(!it)return;const v=await ckAsk({title:'What did you pay?',body:'Only you see this. It shows your gain or loss against today’s fair value.',ok:'Save',input:it.paid?String(it.paid):'',max:9});
@@ -13758,6 +13767,42 @@ async function viewMember(slug,tab){
    actions:[{label:`View ${r.who.split(' ')[0]}'s profile`,href:'#u-'+uslug(r.who)}]})};li.onclick=f;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  app.querySelectorAll('[data-like]').forEach(b=>b.onclick=e=>{e.preventDefault();const k=b.dataset.like;st.collLikes.has(k)?st.collLikes.delete(k):st.collLikes.add(k);saveColls();viewMember(slug,tab)});
 }
+/* ---- HOLDINGS DOCK (JD, Dec 13): on phones the Holdings card pulls up into a sheet like the L2 boards, but the card itself
+   rides up: same look, same width, same corners, no title bar swapped in. Drag the tab or the "Holdings" title; the card
+   follows your finger (transform only, one paint per frame) and settles up past a quarter of the way or on a flick, else
+   sinks back. Docked, its list fills the screen to the bottom; drag the tab or title down, tap the tab or the chevron to put it back.
+   A placeholder holds its place on the page, so nothing below moves. ---- */
+let PFD=null;
+function pfDock(el){if(PFD||innerWidth>760||!el||!el.isConnected)return null;const r=el.getBoundingClientRect();
+ const hd=document.querySelector('header,.top,#top');const hb=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;const top=Math.round(Math.max(hb+6,8));
+ const ph=document.createElement('div');ph.className='pfhold';const cs=getComputedStyle(el);ph.style.height=r.height+'px';ph.style.marginTop=cs.marginTop;ph.style.marginBottom=cs.marginBottom;el.before(ph);
+ const host=document.createElement('div');host.id='pfdock';document.body.appendChild(host);
+ el.style.left=r.left+'px';el.style.width=r.width+'px';el.style.top=top+'px';el.style.height=(innerHeight-top)+'px';host.appendChild(el);el.classList.add('pfdocked');
+ const off=Math.max(0,Math.round(r.top-top));PFD={el,ph,host,top,off,y:off};el.style.transform=`translate3d(0,${off}px,0)`;host.style.setProperty('--pf','0');
+ host.addEventListener('click',e=>{if(e.target===host)pfUndock()});
+ document.documentElement.classList.add('pfdk');return PFD}
+function pfDockTo(y,anim,done){const o=PFD;if(!o)return;o.y=y;const el=o.el;el.style.transition=anim?'transform .3s cubic-bezier(.2,.85,.25,1)':'none';o.host.style.transition=anim?'background-color .3s ease':'none';
+ el.style.transform=`translate3d(0,${Math.round(y)}px,0)`;o.host.style.setProperty('--pf',o.off?String(Math.max(0,Math.min(1,1-y/o.off))):'1');
+ if(done){if(anim){let fired=false;const f=()=>{if(fired)return;fired=true;el.removeEventListener('transitionend',f);done()};el.addEventListener('transitionend',f);setTimeout(f,360)}else done()}}
+function pfUndock(now){const o=PFD;if(!o)return;const fin=()=>{if(PFD!==o)return;PFD=null;const el=o.el;el.classList.remove('pfdocked');['left','width','top','height','transform','transition'].forEach(k=>el.style.removeProperty(k));
+  if(o.ph.isConnected)o.ph.replaceWith(el);else el.remove();o.host.remove();document.documentElement.classList.remove('pfdk')};
+ if(now||!o.ph.isConnected){fin();return}const back=Math.max(0,Math.round(o.ph.getBoundingClientRect().top-o.top));o.off=back||o.off;pfDockTo(o.off,true,fin)}
+addEventListener('hashchange',()=>{if(PFD)pfUndock(true)});addEventListener('resize',()=>{if(PFD&&innerWidth>760)pfUndock(true)});
+function pfDockBind(){const el=app.querySelector('.pfh');if(!el||el.dataset.dk)return;el.dataset.dk='1';
+ let D=null,raf=0;const H=()=>el.querySelectorAll('.pfpull,.pfgrab');
+ const paint=()=>{raf=0;if(!D||!PFD)return;const o=PFD;const y=D.from==='page'?o.off-Math.max(0,D.dy):Math.max(0,-D.dy);pfDockTo(Math.min(o.off,Math.max(0,y)),false)};
+ const start=e=>{if(innerWidth>760||e.touches.length!==1)return;const t=e.touches[0];D={y0:t.clientY,dy:0,pts:[{y:t.clientY,t:e.timeStamp}],from:PFD?'dock':'page',go:false}};
+ const move=e=>{if(!D)return;const t=e.touches[0];D.dy=D.y0-t.clientY;D.pts.push({y:t.clientY,t:e.timeStamp});if(D.pts.length>6)D.pts.shift();if(e.cancelable)e.preventDefault();
+  if(!D.go){if(Math.abs(D.dy)<4)return;if(D.from==='page'){if(D.dy<0){D=null;return}if(!pfDock(el)){D=null;return}}D.go=true}
+  if(!raf)raf=requestAnimationFrame(paint)};
+ const end=()=>{if(!D)return;const d=D;D=null;if(raf){cancelAnimationFrame(raf);raf=0}if(!d.go)return;const o=PFD;if(!o)return;el.dataset.skip='1';setTimeout(()=>{delete el.dataset.skip},350);
+  const a=d.pts[0],b=d.pts[d.pts.length-1],v=(a.y-b.y)/Math.max(1,b.t-a.t);/* px per ms, up is positive */
+  if(d.from==='page'){if(d.dy>o.off*.25||v>.35)pfDockTo(0,true);else pfUndock()}
+  else{if(-d.dy>o.off*.25||v<-.35)pfUndock();else pfDockTo(0,true)}};
+ H().forEach(h=>{h.addEventListener('touchstart',start,{passive:true});h.addEventListener('touchmove',move,{passive:false});h.addEventListener('touchend',end,{passive:true});h.addEventListener('touchcancel',end,{passive:true})});
+ const tap=e=>{if(innerWidth>760||el.dataset.skip)return;e.preventDefault();if(PFD)pfUndock();else if(pfDock(el)){requestAnimationFrame(()=>pfDockTo(0,true))}};
+ el.querySelector('.pfpull').addEventListener('click',tap);el.querySelector('.pfgrab').addEventListener('click',tap);
+ const ud=el.querySelector('.pfundock');if(ud)ud.addEventListener('click',e=>{e.preventDefault();pfUndock()})}
 /* item page board: the Wants / Offers (Likes / Dislikes) header floats over both columns on light glass, so cards scroll up under it */
 function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.querySelector(':scope>.bkh'),L=bk.querySelector(':scope>.lvls.two');if(!H||!L||!bk.offsetHeight)return;
   if(bk.classList.contains('gbk')&&bk.dataset.w==String(innerWidth))return;
@@ -13781,7 +13826,7 @@ function l2Place(){app.querySelectorAll('#band .split.l2on').forEach(sp=>{const 
 function l2Title(el){if(el.classList.contains('pfh')){const h=app.querySelector('.pfn');return h?h.textContent.trim():'Holdings'}
  if(el.classList.contains('book')){const h=app.querySelector('.ghead h1')||app.querySelector('h1');return h?h.textContent.trim():'Wants and offers'}
  const c=app.querySelector('p.crumb'),t=c&&c.textContent.split('/').pop().trim();return t||'Board'}
-function l2Board(p){return p.closest('.pfh')||p.closest('.book')||p.closest('#band')}
+function l2Board(p){return p.closest('.book')||p.closest('#band')}
 /* opens the sheet; with drag, it starts where the board sits on the page and l2To moves it */
 function l2OpenSheet(el,drag){if(!el||l2Open||innerWidth>760||!el.isConnected)return null;
  const top0=el.getBoundingClientRect().top;
@@ -13801,7 +13846,7 @@ function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove
  requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}})}
 /* the pull on the page (a drag that starts on the bar inside the sheet is the sheet's own drag-down, see sheetDrag) */
 (()=>{let D=null;
- document.addEventListener('touchstart',e=>{D=null;const p=e.target.closest&&e.target.closest('.l2pull,.pfgrab');if(!p||innerWidth>760||e.touches.length!==1||l2Open||p.closest('#l2m'))return;
+ document.addEventListener('touchstart',e=>{D=null;const p=e.target.closest&&e.target.closest('.l2pull');if(!p||innerWidth>760||e.touches.length!==1||l2Open||p.closest('#l2m'))return;
   D={p,el:l2Board(p),y0:e.touches[0].clientY,dy:0,pts:[{y:e.touches[0].clientY,t:e.timeStamp}],open:false}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!D)return;const y=e.touches[0].clientY;D.dy=D.y0-y;D.pts.push({y,t:e.timeStamp});if(D.pts.length>5)D.pts.shift();if(e.cancelable)e.preventDefault();
   if(!D.open){if(D.dy<4)return;if(!l2OpenSheet(D.el,true)){D=null;return}D.open=true}
@@ -13811,7 +13856,7 @@ function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove
   if(d.dy>o.off*.25||(v>.35&&d.dy>16))l2To(0,true,()=>{if(l2Open===o){o.sh.style.transition='';o.sh.style.transform=''}});
   else l2To(o.off,true,()=>{if(l2Open===o)l2Close()})};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
- document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull,.pfgrab');if(!p||p.dataset.skip||innerWidth>760||(p.classList.contains('pfgrab')&&p.closest('#l2m')))return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close();else l2OpenSheet(l2Board(p),false)},true);
+ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull');if(!p||p.dataset.skip)return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close();else l2OpenSheet(l2Board(p),false)},true);
 })();
 new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Place.f)return;l2Place.f=requestAnimationFrame(()=>{l2Place.f=0;try{l2Place()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{if(l2Open)l2Close()});

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797196962-8284
+  - Latest version: 1797197964-3b0e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2076,3 +2076,15 @@ Built on top of 1796922100-de63.
 ## Holdings tab bolder; the title pulls too (1797196962-8284)
 - The `.pfh` tab is now a 44×5 solid marigold bar in a 120×22 hit area. The "Holdings N" title (`h2.pfgrab`) is also a handle: the L2 touchstart and click handlers and SHEET_HANDLES accept `.l2pull,.pfgrab`. In the sheet, a tap on the title does nothing; only the tab or × closes it.
 - JD's 15:20 screenshot showed no tab at all. It was most likely the cached page from before 1797196658, so reload.
+
+## Holdings dock replaces the L2 sheet for baskets; smooth row swipe (1797197964-3b0e)
+- Holdings no longer use the generic L2 sheet: its swapped-in title bar and different padding made the docking jump. They now use their own dock (`PFD`, `pfDock`, `pfDockTo`, `pfUndock`, `pfDockBind`):
+  - the card itself moves into a fixed `#pfdock` (z-index 15: above the tab bar, below toasts and modals), keeping its exact left, width, radius and padding; its top is the app header's bottom + 6;
+  - a `.pfhold` placeholder keeps its height and margins on the page, so nothing shifts and it sinks back to the exact spot;
+  - it moves with translate3d only, painted once per frame with rAF; it settles past a quarter of the way or on a flick (0.35 px/ms), with a .3s ease;
+  - the backdrop dims with `--pf`;
+  - handles: the tab `.pfpull` and the title `.pfgrab` (touch-action none). Drag down or tap either, tap the chevron `.pfundock` (shown only when docked), or tap the backdrop to put it back;
+  - a hash change or a resize past 760 undocks at once. viewColl undocks before rendering and re-docks in a microtask after every handler is bound.
+- Row swipe: horizontal lock at 8px (1.2:1), preventDefault only once locked; one rAF paint per frame with translate3d; rubber-bands past either end; settles with velocity (±0.4 px/ms) or the halfway point, with a .26s ease; opening one closes the others with the same ease. `.pfrf` has touch-action pan-y.
+- `data-itd` details find their row via `.pfr` too; Remove looks up its hidden button document-wide (the card can be in the dock).
+- Test: tools/check/baskets/portfolio_sheet.py [light] (synthetic touches frame by frame: card top and row left per frame, jumps, sink-back with no overshoot, same look docked, sort while docked, swipe open and closed, after a page scroll).
