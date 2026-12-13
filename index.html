@@ -6620,6 +6620,10 @@ html body .dact1{margin:10px 0 0}
 .flr1 .fldot{margin-top:5px}
 .flr1 b{padding-top:2px}
 .flr1 .flt2{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* a finished deal says so at the top (JD, Dec 13) */
+html body .dealhd .ppside.dlok{color:var(--upc)!important}
+html body .dealhd .ppside.dlok i{font-style:normal;margin-right:2px}
 </style>
 </head>
 <body>
@@ -11255,7 +11259,7 @@ function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')
  const B=th.about.mine?want:!want,ing=B?'buying':'selling',verb=B?'Buy':'Sell';
  const D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
  if(D){const trd=D.role==='trade',buyer=D.role==='buyer',open={l:'Open the deal',c:'sec',href:'#deal-'+D.id},t=trd?`Trade agreed with ${f}`:buyer?`Buying from ${f} for ${money(D.price)}`:`Selling to ${f} for ${money(D.price)}`;
-  if(D.step>=4)return {k:'done',eb:'Deal done',t:trd?`Traded with ${f}`:`Bought from ${f} for ${money(D.price)}`.replace('Bought from',buyer?'Bought from':'Sold to'),s:`You rated ${f} ${'★'.repeat(D.stars||0)}. The price is recorded as what it sold for.`,A:[{l:'Open the deal',c:'txt',href:'#deal-'+D.id}],idx:5,trade:trd};
+  if(D.step>=4)return {k:'done',eb:'Deal done',t:trd?`Traded with ${f}`:`Bought from ${f} for ${money(D.price)}`.replace('Bought from',buyer?'Bought from':'Sold to'),s:`You rated ${f} ${D.stars||0} of 5. The price is recorded as what it sold for.`,A:[{l:'Open the deal',c:'sec',href:'#deal-'+D.id}],idx:5,trade:trd};
   if(D.step<=1)return {k:'deal',eb:'Deal made',t,s:`Agree here how and where it changes hands, then mark it arranged.`,A:[{l:'We’ve arranged it',c:'ok',d:'data-fds="meet"'},open],idx:2,trade:trd};
   if(D.step===2)return {k:'deal',eb:'Handoff arranged',t,s:trd?'When you both have the items in hand, mark it swapped.':buyer?'When you have it in hand and have paid, mark it paid.':`When ${f} has it in hand and has paid you, mark it paid.`,A:[{l:trd?'Swapped':'Paid',c:'ok',d:'data-fds="pay"'},open],idx:3,trade:trd};
   return {k:'deal',eb:trd?'Swapped':'Paid',t,s:`Last step: rate ${f} to finish the deal.`,A:[{l:`Rate ${f}`,c:'ok',href:'#deal-'+D.id}],idx:4,trade:trd}}
@@ -11442,11 +11446,11 @@ function viewDeal(id){
  :step===3?`<h3>${buyer?'Finish the deal':'Wrap it up'}</h3><p class="small">Rate ${esc(first)} to finish the deal.</p><p class="plab">Your rating</p><div class="rstars" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${d.stars===n}" data-star="${n}" class="${(d.stars||0)>=n?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea class="pin" id="dnote" rows="2" placeholder="Like: Smooth deal, exactly as described">${esc(d.note||'')}</textarea><div class="admact"><button type="button" class="pgo b" data-ds="done"${d.stars?'':' disabled'}>Finish and post rating</button>${buyer?'<button type="button" class="pbtn danger" data-ds="problem">Report a problem</button>':''}</div>`
  :`<h3>Done</h3><p class="small">Nice deal. You rated ${esc(first)} ${'★'.repeat(d.stars||0)}${d.note?`: "${esc(d.note)}"`:''}.</p>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#me-deals">Deals</a> / ${esc(d.item.t)}</p>
- <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside">${trd?'You are trading':buyer?'You are buying':'You are selling'}</span><h1 class="clip" title="${esc(d.item.t)}">${esc(d.item.t)}</h1><p class="lede">${trd?`With ${esc(d.with.n)}: you give ${trN(trd.give.length)}${trd.cash>0?' and '+money(trd.cash):''}, you get ${trN(trd.get.length)}${trd.cash<0?' and '+money(-trd.cash):''}. <a href="#trade-${trd.id}">See the trade</a>`:`${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b>`}</p></div>
+ <div class="dealhd ${buyer?'a':'b'}"><div><span class="ppside${!canceled&&step>=4?' dlok':''}">${!canceled&&step>=4?'<i aria-hidden="true">✓</i> Deal done · ':''}${canceled?(trd?'Trade canceled':buyer?'Purchase canceled':'Sale canceled'):step>=4?(trd?'You traded':buyer?'You bought':'You sold'):trd?'You are trading':buyer?'You are buying':'You are selling'}</span><h1 class="clip" title="${esc(d.item.t)}">${esc(d.item.t)}</h1><p class="lede">${trd?`With ${esc(d.with.n)}: you give ${trN(trd.give.length)}${trd.cash>0?' and '+money(trd.cash):''}, you get ${trN(trd.get.length)}${trd.cash<0?' and '+money(-trd.cash):''}. <a href="#trade-${trd.id}">See the trade</a>`:`${buyer?'From':'To'} ${esc(d.with.n)} for <b>${money(d.price)}</b>`}</p></div>
  <div class="dealwho"><span class="av big" style="--ac:${d.with.ac}" aria-hidden="true">${esc(d.with.ini)}</span><div><b>${esc(d.with.n)}</b>${stars(d.with)}</div>${d.thread?`<a class="pbtn" href="#messages-${d.thread}">Message ${esc(first)}</a>`:''}</div></div>
  ${canceled||step>=4?'':`<p class="dturn"><b>Your turn:</b> ${[ 'confirm the deal','arrange the handoff with '+esc(first), trd?'mark it swapped':'mark it paid', 'rate '+esc(first)][step]}</p>`}
  ${canceled?'':`<section class="pcard dact dact1" style="--gt:#141312">${act}</section>`}
- <section class="dhowbox"><ol class="dsteps">${DSTEPS.map(s=>trd&&s==='Paid'?'Swapped':s).map((s,k)=>`<li class="${canceled?'x':k<step?'done':k===step?'now':''}"><span>${k<step&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
+ <section class="dhowbox"><ol class="dsteps">${DSTEPS.map(s=>trd&&s==='Paid'?'Swapped':s).map((s,k)=>`<li class="${canceled?'x':k<step||step>=4?'done':k===step?'now':''}"><span>${(k<step||step>=4)&&!canceled?'✓':k+1}</span>${s}</li>`).join('')}</ol>
  <details class="dhow"><summary>${trd?'How trades work':'How deals work'}</summary>${dealHow(first,!buyer)}</details></section>
  <div class="dealgrid">${canceled?`<section class="pcard dact" style="--gt:#141312">${act}</section>`:''}
  <section class="pcard" style="--gt:#141312"><h3>Details</h3><dl class="ppfacts one">${[trd?['Value',money(d.price)+(trd.cash?`, with ${trCashTxt(trd.cash,first)}`:'')]:['Price',money(d.price)],['Item',d.item.t],['Handoff',canceled?'Not arranged':step>=2?'Arranged in Messages':'Not arranged yet'],['Started',tAgo(d.ts)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
