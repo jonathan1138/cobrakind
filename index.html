@@ -6727,6 +6727,13 @@ html[data-theme=light] .bxb,html[data-theme=light] .bxhm>summary,html[data-theme
 .bxset>summary small{font-size:12px;color:var(--mist)}
 .bxr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .bxtile{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bxitems{margin:16px 0 0;padding:4px 14px 6px;border-radius:16px;background:color-mix(in srgb,var(--pg) 86%,#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.bxitems .bxg{margin:12px 0 0}.bxitems .bxg+.bxg{margin-top:18px}
+.bxitems .bxgh{border-bottom-color:rgba(255,255,255,.1)}.bxitems .bxr{border-bottom-color:rgba(255,255,255,.07)}.bxitems .bxg .bxr:last-child{border-bottom:0}
+.bxitems .bxr .bxart{background:color-mix(in srgb,var(--pg) 70%,#fff)}
+html[data-theme=light] .bxitems{background:#060606;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html[data-theme=light] .bxitems .bxr .bxart{background:#141414}
+@media(max-width:760px){.bxitems{margin-left:-4px;margin-right:-4px;padding:4px 12px 6px}}
 </style>
 </head>
 <body>
@@ -12784,7 +12791,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 /* All my stuff (JD, Dec 13): every member starts with one basket holding everything they own. Trades pull from it, deals done
    add what you got to it, and you split it into baskets of your own. Private until you show or sell from it; it can't be deleted */
 const MYSTUFF='mystuff';
-function myStuff(){let c=(st.colls||[]).find(x=>x.all);if(!c){c={id:MYSTUFF,name:'All my stuff',desc:'Everything you own, in one place. Trade, show or sell from it, or copy things into baskets of your own.',side:'have',vis:'private',created:Date.now(),items:[],all:1};
+function myStuff(){let c=(st.colls||[]).find(x=>x.all);if(c&&/split it into baskets/.test(c.desc||'')){c.desc='Everything you own, in one place. Trade, show or sell from it, or copy things into baskets of your own.';saveColls()}if(!c){c={id:MYSTUFF,name:'All my stuff',desc:'Everything you own, in one place. Trade, show or sell from it, or copy things into baskets of your own.',side:'have',vis:'private',created:Date.now(),items:[],all:1};
   (st.colls||[]).filter(x=>x.side!=='want').forEach(x=>(x.items||[]).forEach(i=>{if(i&&i.ref&&!i.sold&&!c.items.some(j=>j.ref===i.ref))c.items.push({...i,from:'basket'})}));
   st.colls.unshift(c);saveColls()}return c}
 /* one thing you no longer have, taken out of All my stuff and any of your baskets that hold it (one copy each) */
@@ -13062,7 +13069,7 @@ async function viewColl(id){
  const LISTB=(()=>{const G=new Map();cc.live.forEach(x=>{const g=grpOf(x);if(!G.has(g))G.set(g,[]);G.get(g).push(x)});const GS=[...G].sort((p,q)=>q[1].length-p[1].length||p[0].localeCompare(q[0]));
   return GS.map(([g,X])=>`<section class="bxg"><h2 class="bxgh"><span>${esc(g)}</span><small>${X.length} · ${money(X.reduce((s,x)=>s+(x.fair||0),0))}</small></h2><div class="bxlist">${X.map(bxRow).join('')}</div></section>`).join('')})();
  const HI=MODE==='shelf'?cc.live.slice(0,PH.length?2:3):[],REST=MODE==='shelf'?cc.live.slice(HI.length):[];
- const LIST=MODE==='binder'?LISTB:`${REST.length?`<h2 class="bxsh">${HI.length?'Everything else':'In this basket'} <small>${REST.length}</small></h2><div class="bxwall">${REST.map(bxTile).join('')}</div>`:''}`;
+ const LIST=MODE==='binder'?`<div class="bxitems">${LISTB}</div>`:`${REST.length?`<h2 class="bxsh">${HI.length?'Everything else':'In this basket'} <small>${REST.length}</small></h2><div class="bxwall">${REST.map(bxTile).join('')}</div>`:''}`;
  const coll4=cc.live.slice(0,4);
  const collage=`<div class="bxcol n${Math.max(1,coll4.length)}" aria-hidden="true">${coll4.length?coll4.map(x=>`<span>${x.art}</span>`).join(''):`<span class="e">${BKICO(26)}</span>`}</div>`;
  const kindsL=bkKinds(cc.its);

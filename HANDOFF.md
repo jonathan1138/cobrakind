@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797187725-be93
+  - Latest version: 1797188600-3970
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2042,3 +2042,7 @@ Built on top of 1796922100-de63.
 - Rows no longer use `.clit` (too much old CSS); the data-itd detail handler looks in `.clit,.bxr,.bxtile`. A piece only shows "Listed" or links to its listing when it is public (open basket or mi.pub).
 - Owner settings (basket photos + How this basket is used + price controls) sit in `details.bxset` "Basket settings" below the items, open when the basket is for sale.
 - Tests: tools/check/baskets/new_look.py [light] [desktop]. private.py, pieces.py, trade_takes_out.py and all_my_stuff.py were updated for .bxr/.bxtile and the ⋯ menu.
+
+## Basket items panel (1797188600-3970)
+- Binder items sit in `.bxitems`, a lifted rounded panel (dark: pg 86% + white; light: #060606 pre-flip, so near white). Group headers and rows sit inside it, and the last row in each group has no rule.
+- myStuff() rewrites the old "split it into baskets" description saved in existing All my stuff baskets.
