@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797184648-dbfc
+  - Latest version: 1797185095-7a89
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2024,3 +2024,7 @@ Built on top of 1796922100-de63.
 - All my stuff add-sheet suggestions now come from the member's interests (catsFlat names), not the basket name.
 - Copying into All my stuff moved to the save points: basket session save (#ssave), item-page add to basket, set checklist, catalog request. The add step no longer copies (that duplicated items).
 - Tests: both harness copies (/home/claude/work/arcade/tests/harness.py and tools/check/l2sheet/harness.py) set ck-onb='skip' unless extra_init mentions ck-onb. err.py/err_light.py start at home (so they see the wizard) and include start-stuff. New test: tools/check/onboarding/wizard.py [light] [desktop].
+
+## Basket button beside watchlist stars (1797185095-7a89)
+- Search rows (the only list rows with the `.srstar` watchlist star) now have `.srbk` (ICO_COLL, 30px like the star) before the star: `data-bref` (ref), `data-bhref`, `data-bt`. A capture-phase click/keydown handler calls `srBkAdd`: `mpCtx(href)` gives title, sub, conditions and thumb, then `openAddColl`, which now starts on All my stuff (`it.coll || myStuff().id`). `after` flips every matching `.srbk` to `.on` (tick icon, --cobra). `inBk(ref)` = in any have basket.
+- Test: tools/check/search_basket.py [light] [desktop].

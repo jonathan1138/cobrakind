@@ -6662,6 +6662,8 @@ html body .clit.sold{display:none}
 .onbft .pgo{min-width:140px}
 body.onbon #tabbar{display:none!important}
 @media(max-width:760px){.onb{padding-left:16px;padding-right:16px}.onbft .pgo{flex:1}}
+html body .srbk{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-6px 0;border-radius:50%;color:var(--smoke);cursor:pointer;flex:none}
+html body .srbk svg{width:17px;height:17px}html body .srbk:hover{color:var(--bone)}html body .srbk.on{color:var(--cobra)}
 </style>
 </head>
 <body>
@@ -9722,6 +9724,15 @@ const SRSTAR='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"
 function srStarToggle(el){const ref=el.dataset.wref;if(!ref)return;const has=st.watch.some(x=>x.ref===ref);
  if(has){st.watch=st.watch.filter(x=>x.ref!==ref);toast('Removed from your watchlist')}else{st.watch.push({ref,c:1,e:0,at:Date.now(),t:el.dataset.wt||''});toast('Added to your watchlist')}
  saveWatch();const on=!has;document.querySelectorAll('[data-wref="'+CSS.escape(ref)+'"]').forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove ':'Add ')+(b.dataset.wt||'this')+(on?' from':' to')+' your watchlist')})}
+/* basket button on list rows (JD, Dec 13): wherever a row has the watchlist star it has this too. Opens the same Add to a basket
+   sheet as the item page, with the item's own conditions, and starts on All my stuff */
+const inBk=ref=>(st.colls||[]).some(c=>c.side!=='want'&&(c.items||[]).some(x=>x.ref===ref&&!x.sold));
+async function srBkAdd(el){const ref=el.dataset.bref,h=el.dataset.bhref||'';if(!ref)return;let c=null;try{c=await mpCtx(h)}catch(e){}
+ const CF=c&&c.cat?await catsFlat():{};
+ openAddColl({ref,title:c?c.title:el.dataset.bt||'This item',sub:c?c.sub:'',conds:c?c.conds:null,thumb:c?c.thumb:'',kind:c&&CF[c.cat]?CF[c.cat].n:'',coll:myStuff().id,
+  after:()=>{const on=inBk(ref);document.querySelectorAll('[data-bref="'+CSS.escape(ref)+'"]').forEach(b=>{b.classList.toggle('on',on);b.innerHTML=ICO_COLL(on)})}})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bref]');if(!b)return;e.preventDefault();e.stopPropagation();srBkAdd(b)},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bref]')){e.preventDefault();e.stopPropagation();srBkAdd(e.target)}},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wref]');if(!b)return;e.preventDefault();e.stopPropagation();srStarToggle(b)},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-wref]')){e.preventDefault();e.stopPropagation();srStarToggle(e.target)}},true);
 async function hubHead(tab,side){
@@ -9944,7 +9955,7 @@ async function viewSearch(){
   const mkW=W.length?W:[];const C=Object.keys(I.catTab).filter(c=>(!st.srMk.size||st.srMk.has(c))&&(!mkW.length||mkW.every(w=>X.DA(I.names[c]).includes(w)))&&(mkW.length||st.srMk.size)&&!LIVE[c]).slice(0,16);
   const LIVEsel=[...st.srMk].filter(m=>LIVE[m]);
   const lim=st.srShown||50;
-  const row=it=>{const ref=it.k==='c'?'':hrefRef(it.href),on=ref&&st.watch.some(x=>x.ref===ref);return `<a href="${it.href}" style="--mc:${it.mc}"><b>${esc(it.t)}</b><span class="agc">${esc(it.sub)}${it.k!=='c'&&it.y?', '+it.y:''}</span><span class="agy">${it.yrs?esc(it.yrs):it.y||''}</span><span class="aggo">${ref?`<span class="srstar${on?' on':''}" role="button" tabindex="0" data-wref="${esc(ref)}" data-wt="${esc(it.t)}" aria-pressed="${!!on}" aria-label="${on?'Remove '+esc(it.t)+' from':'Add '+esc(it.t)+' to'} your watchlist">${SRSTAR}</span>`:''}<span class="aggot">Market${CHEV}</span></span></a>`};
+  const row=it=>{const ref=it.k==='c'?'':hrefRef(it.href),on=ref&&st.watch.some(x=>x.ref===ref);return `<a href="${it.href}" style="--mc:${it.mc}"><b>${esc(it.t)}</b><span class="agc">${esc(it.sub)}${it.k!=='c'&&it.y?', '+it.y:''}</span><span class="agy">${it.yrs?esc(it.yrs):it.y||''}</span><span class="aggo">${ref?`<span class="srbk${inBk(ref)?' on':''}" role="button" tabindex="0" data-bref="${esc(ref)}" data-bhref="${esc(it.href)}" data-bt="${esc(it.t)}" aria-label="Add ${esc(it.t)} to a basket">${ICO_COLL(inBk(ref))}</span>`:''}${ref?`<span class="srstar${on?' on':''}" role="button" tabindex="0" data-wref="${esc(ref)}" data-wt="${esc(it.t)}" aria-pressed="${!!on}" aria-label="${on?'Remove '+esc(it.t)+' from':'Add '+esc(it.t)+' to'} your watchlist">${SRSTAR}</span>`:''}<span class="aggot">Market${CHEV}</span></span></a>`};
   const nOther=[...st.srMk].filter(m=>!LIVE[m]).length;
   sum.innerHTML=L.length?`<b>${fmt(L.length)}</b> item${L.length===1?'':'s'}${q?` for “${esc(st.q.trim())}”`:''}${st.srMk.size?' in '+esc(mkLabel()):''}. ${so==='az'&&!q?'Sorted A to Z.':''}`:(q||Object.values(st.srF).some(S=>S&&S.size)?`Nothing matches${q?` “${esc(st.q.trim())}”`:''}. Try fewer words or clear a filter.`:nOther&&!LIVEsel.length?'These markets are not open yet. Open one below to see its preview.':'');
   out.innerHTML=`${C.length?`<div class="srcats"><span class="small">Markets</span>${C.map(c=>`<a class="cat go" href="#cat-${c}">${esc(I.names[c])}${CHEV}</a>`).join('')}</div>`:''}
@@ -13309,7 +13320,7 @@ async function stuffPick(target,done){const box=$('#intm'),S=myStuff(),L=S.items
    openNewColl(id=>{NAV.h='coll-'+id},'',{side:'have',items:picked})}};
  draw()}
 function openAddColl(it){
- const box=$('#intm');const f={sel:it.coll||(st.colls[0]||{}).id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
+ const box=$('#intm');const f={sel:it.coll||myStuff().id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
  const draw=()=>{const has=st.colls.filter(c=>c.items.some(x=>x.ref===it.ref)).map(c=>c.id);const selC=f.sel==='new'?null:st.colls.find(c=>c.id===f.sel),W=selC?bkWant(selC):f.side==='want';
   box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="ac-h"><div class="sheethd"><h2 id="ac-h">Add to a basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
