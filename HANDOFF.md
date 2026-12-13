@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797185095-7a89
+  - Latest version: 1797186636-7a20
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2028,3 +2028,9 @@ Built on top of 1796922100-de63.
 ## Basket button beside watchlist stars (1797185095-7a89)
 - Search rows (the only list rows with the `.srstar` watchlist star) now have `.srbk` (ICO_COLL, 30px like the star) before the star: `data-bref` (ref), `data-bhref`, `data-bt`. A capture-phase click/keydown handler calls `srBkAdd`: `mpCtx(href)` gives title, sub, conditions and thumb, then `openAddColl`, which now starts on All my stuff (`it.coll || myStuff().id`). `after` flips every matching `.srbk` to `.on` (tick icon, --cobra). `inBk(ref)` = in any have basket.
 - Test: tools/check/search_basket.py [light] [desktop].
+
+## Copy or move; All my stuff always holds everything (1797186636-7a20)
+- `stuffSync()` runs on every load: anything unsold in a have basket is in All my stuff. Things leave All my stuff only when sold or traded (`takeOutEverywhere`, now also from a basket's Mark sold / Sold the whole basket) or when removed from All my stuff itself (`stuffRemove`, asks first, takes it out of every have basket). Removing from another basket leaves it in All my stuff.
+- One button per have basket, `data-bkcm` → `bkCopyMove(src)`: Copy/Move switch (All my stuff shows "Copy to a basket" and only copies), target chips (your other have baskets + New basket), pick items, then "Move 1 item to Best two". New basket → openNewColl with the items (a move takes them out after it's created).
+- "From All my stuff" is now a row in the Add an item sheet (`data-stfrom` → stuffPick(target)). The "Split into a basket" wording is gone everywhere.
+- The blotter's private basket pieces leave out All my stuff.
