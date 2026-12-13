@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797201131-c44c
+  - Latest version: 1797202653-8fa7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2118,3 +2118,8 @@ Built on top of 1796922100-de63.
 - Holdings rows: one delegated set of listeners on `.pfscroll` (`pfSwipe`) instead of four per row. It settles on the last few points' speed, and a tap on an open row closes it.
 - Checked unchanged and passing: LF (item board, market panel, holdings) via pull_down.py, dock_test.py, back_frames.py, swipe_test.py and portfolio_sheet.py.
 - Left as is on purpose: the document-level non-passive touchmove listeners (LF, edge swipe, overlay scroll lock) return at once when idle. Making them register per gesture risks iOS not honouring preventDefault on the first moves.
+
+## Stencil headline experiment (1797202653-8fa7)
+- The home and Markets headline ("EVERY MARKET, BOTH SIDES.", `.hmtop>h1` and `.hubhd h1`) is set in Big Shoulders Stencil Display 800, after JD's "Strike first" dojo wall image: uppercase, .03em tracking, 38–48px on phones, 56–84px on desktop.
+- The font is served with the page: `fonts/stencil-800.woff2` (Latin, 14KB) and `fonts/stencil-OFL.txt` (SIL OFL). It is preloaded, so there is no layout jump (jump 48, err clean).
+- To undo, delete the "EXPERIMENT (JD, Dec 13)" CSS block and the preload link. Other candidates tried: Saira Stencil One (wide and heavy), Stardos Stencil (serif), Allerta Stencil (light and wide); all are on npm via @fontsource.
