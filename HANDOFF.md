@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797140085-78f7
+  - Latest version: 1797140487-c3d3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1974,3 +1974,7 @@ Built on top of 1796922100-de63.
 
 ## 1797140085-78f7
 - All `.pa.a` / `.pa.b` action buttons (not .ghost) use the muted fills --mbuy / --msell with dark text (member Follow / Message, basket and set buttons, listing buy/sell). tools/check/bright_buttons.py sweeps pages for any button still in bright green or red (only Cancel deal, a danger outline, left as is).
+
+## 1797140487-c3d3 — keyboard bug in phone chat
+- Cause: message box was 15px, so iOS zoomed the page in on focus and the room was re-measured mid-keyboard. Now: viewport maximum-scale=1, message box 16px on phones.
+- Room height = calc(100dvh - (room top + tab bar height)), measured once at render (not while typing); resize only re-measures on width change; page scrolled back to top when the keyboard closes (focusout / visualViewport). Test: tools/check/chat/keyboard.py.
