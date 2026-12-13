@@ -1,0 +1,25 @@
+import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+from harness import *
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    ctx,pg,errs=page(b,True,False,"localStorage.setItem('ck-agg','[\"m:items\"]')")
+    pg.goto(BASE+'#home');pg.wait_for_timeout(1300);go(pg,'#m-aggregator',3000)
+    inlist=lambda:pg.evaluate("document.querySelectorAll('a[href=\"#post-16vl4ci\"],[data-from=\"16vl4ci\"]').length")
+    print('in aggregator before',inlist())
+    go(pg,'#post-16vl4ci',2000);pg.locator('.ppdock .btn').first.tap();pg.wait_for_timeout(800)
+    pg.locator('#intm [data-send]').tap();pg.wait_for_timeout(3000)
+    th=pg.evaluate("location.hash");print('chat',th)
+    if 'messages' not in th:
+        th=pg.evaluate("'#messages-'+JSON.parse(localStorage.getItem('ck-threads'))[0].id");go(pg,th,1500)
+    pg.wait_for_timeout(1500);pg.locator('.flow [data-cdeal]').tap();pg.wait_for_timeout(1000)
+    go(pg,'#post-16vl4ci',1500);print('listing after confirm:',pg.evaluate("[(document.querySelector('.ppgone')||{}).innerText,document.querySelectorAll('.ppdock').length]"))
+    go(pg,'#m-aggregator',2500);print('aggregator pending rows',pg.evaluate("document.querySelectorAll('.gpend').length"))
+    go(pg,th,1500);pg.locator('.flow [data-fds]').tap();pg.wait_for_timeout(600);pg.locator('.flow [data-fds]').tap();pg.wait_for_timeout(600)
+    pg.locator('.flow a.fb.ok').tap();pg.wait_for_timeout(1500)
+    pg.locator('[role=radio]').nth(3).tap();pg.wait_for_timeout(200)
+    print('deal page',pg.evaluate("location.hash"),pg.evaluate("[...document.querySelectorAll('[data-star],[data-ds]')].map(e=>e.outerHTML.slice(0,60)).slice(0,8)"))
+    pg.locator('[data-ds="done"]').tap();pg.wait_for_timeout(1200)
+    go(pg,'#post-16vl4ci',1500);print('listing after done:',pg.evaluate("(document.querySelector('.ppgone')||{}).innerText"));pg.screenshot(path='/tmp/ks/sold.png')
+    go(pg,'#m-aggregator',2500);print('in aggregator after',inlist())
+    print([e for e in errs if 'ERR_FAILED' not in e][:3])

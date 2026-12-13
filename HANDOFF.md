@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797178435-fd77
+  - Latest version: 1797179179-3646
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2003,3 +2003,8 @@ Built on top of 1796922100-de63.
 - Request ticket: +/− move on the tick (snapping to it), a small Step button cycles steps from tick/10 to tick×10 (TICKS list). Post ticket's increment starts at the tick too.
 - Counter (data-cnt passes their price as x.cnt): ticket titled "Counter Luis's $10,300", starts two ticks toward you (buying: their price − 2 ticks; selling: + 2 ticks), note "$200 under Luis's $10,300", message follows the price. The other side's counters land on the tick (`tickRound`).
 - Test: tools/check/chat/tick_counter.py.
+
+## 1797179179-3646 — items leave the market (JD, Dec 13)
+- `dealSettle(d,phase)`: made (createDeal) → listing key (thread.about.href #post-KEY) marked `pending` in `ck-gone`; done (Finish and post rating) → `sold`; canceled → cleared. Done also: your own post ends ("Sold"/"Traded", endPost), a basket-piece listing (bk<id>x<k>) and every basket piece you gave in a trade (`give[].src` "cid:k", kept by trClean now) get `sold:{ts,how}` via `bkTakeOut` — out of the basket's items and value; sold pieces hidden in basket grids (`.clit.sold`).
+- Lists: ladder rows and band map skip sold keys (pending rows faded `.gpend`); item-page books filter sold via `postKeyOf` (same key formula as regPost). Listing page: "Sale pending…" / "Sold. This item is off the market." banner, no buy/trade dock or buttons (Message stays).
+- Tests: tools/check/chat/listing_gone.py, tools/check/trade/trade_takes_out.py.

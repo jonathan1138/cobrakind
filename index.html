@@ -6629,6 +6629,14 @@ html body .dact1{position:relative}
 html body .dactx{position:absolute;top:10px;right:10px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:1px solid var(--gline);background:none;color:var(--mist);font:400 18px/1 Inter,sans-serif;cursor:pointer}
 
 html body .thpane .flow .fls em{font-style:normal;font-weight:600;color:var(--bone)}
+
+/* off the market (JD, Dec 13) */
+.ppgone{margin:10px 0 0;padding:10px 14px;border-radius:12px;border:1px solid var(--gline);font:400 13.5px/1.4 Inter,sans-serif;color:var(--mist)}
+.ppgone b{color:var(--bone);font-weight:600}
+.ppgone.sold b{color:var(--upc)}
+html body .ppg.gone .ppacts .pa:not([data-pa=msg]){display:none!important}
+html body .gpend{opacity:.55}
+html body .clit.sold{display:none}
 </style>
 </head>
 <body>
@@ -7092,8 +7100,8 @@ function bandRow(kind,key,x){
  else sub={near:`${x.d} mi away`,new:`posted ${ago(x.age)}`,most:kind==='wants'?`${x.n} people want it`:kind==='offers'?`${x.n} for sale`:`${x.n} replies`,free:x.price===0?'Free':`${x.pt}, ${x.d} mi`,close:`${money(x.gapAbs)} from a deal`,
   trusted:`${stars(x)} ${kind==='wants'?'buyer':'seller'}, ${x.d} mi`,deal:x.vs<0?`${Math.round(-x.vs*100)}% under fair value`:`${Math.round(x.vs*100)}% over fair value`,
   deliver:x.dl?`Can deliver, ${x.d} mi`:`Pickup only, ${x.d} mi`,interest:isMine(x)?`Matches your interests, ${x.d} mi`:`${x.d} mi away`}[key]||`${x.d} mi away`;
- if(!rated&&x.href){const pk=regPost(kind,x);return `<div class="tickw${x.mine?' mine':''}"><a class="tick" href="${x.href}" data-from="${pk}">${rowThumb(x)}${rowBy(x,pk,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b><span class="px${x.open?' open':''}">${esc(val)}</span><small>${x.bk?`<span class="bkpart">${BKICO(11)}Part of basket</span>`:''}<span class="smk">${esc(x.plat)}</span><span class="ssep">, </span><span class="ssub">${sub.includes('<span')?sub:esc(sub)}</span></small></a><a class="tlist" href="#post-${pk}" aria-label="See this listing">Listing<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 L15 12 L9 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`}
- const pk2=rated?'':regPost(kind,x);return `<a class="tick${x.mine?' mine':''}" href="${rated?x.href:'#post-'+pk2}">${rowThumb(x)}${rated?'':rowBy(x,pk2,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b>${rated?`<span class="px rvn"><b>${kind==='best'?x.pos:x.neg}</b><small>${kind==='best'?'positive':'negative'}</small></span>`:`<span class="px${x.open?' open':''}">${esc(val)}</span>`}<small>${esc(x.plat)}, ${sub.includes('<span')?sub:esc(sub)}</small></a>`;
+ if(!rated&&x.href){const pk=regPost(kind,x);if(goneOf(pk)==='sold')return '';return `<div class="tickw${x.mine?' mine':''}${goneOf(pk)?' gpend':''}"><a class="tick" href="${x.href}" data-from="${pk}">${rowThumb(x)}${rowBy(x,pk,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b><span class="px${x.open?' open':''}">${esc(val)}</span><small>${x.bk?`<span class="bkpart">${BKICO(11)}Part of basket</span>`:''}<span class="smk">${esc(x.plat)}</span><span class="ssep">, </span><span class="ssub">${sub.includes('<span')?sub:esc(sub)}</span></small></a><a class="tlist" href="#post-${pk}" aria-label="See this listing">Listing<svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 L15 12 L9 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`}
+ const pk2=rated?'':regPost(kind,x);if(pk2&&goneOf(pk2)==='sold')return '';return `<a class="tick${x.mine?' mine':''}${pk2&&goneOf(pk2)?' gpend':''}" href="${rated?x.href:'#post-'+pk2}">${rowThumb(x)}${rated?'':rowBy(x,pk2,kind)}<b>${x.mine?'<span class="metag">You</span> ':''}${esc(x.t)}</b>${rated?`<span class="px rvn"><b>${kind==='best'?x.pos:x.neg}</b><small>${kind==='best'?'positive':'negative'}</small></span>`:`<span class="px${x.open?' open':''}">${esc(val)}</span>`}<small>${esc(x.plat)}, ${sub.includes('<span')?sub:esc(sub)}</small></a>`;
 }
 let BAND=null;
 const OPEN_TXT='Open to price or trade',OPEN_SELL=OPEN_TXT;const OT=sell=>sell?OPEN_SELL:OPEN_TXT;
@@ -7180,7 +7188,7 @@ addEventListener('resize',()=>{if(placeL2Map.f)return;placeL2Map.f=requestAnimat
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeL2Map);
 function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>{t=(t||'').replace(/ near you$/,'');return t==='Offered'?'Sellers':t==='Wanted'?'Wants':t};
  const mk=(kind,x)=>{const pk=regPost(kind,x);const w=byOf(x,pk);return {p:x.price,pt:x.open?(x.pt||OT(kind!==K[0])):(x.pt||money(x.price)),who:w.n,d:x.mine?.6:x.d,k:pk,t:x.t,remote:x.d==null||x.where==='Remote',sel:`#band a[href="#post-${pk}"]`}};
- const side=(L,kind)=>[...L].filter(x=>x.d!=null).sort((a,b)=>(a.d||0)-(b.d||0)).slice(0,150).map(x=>mk(kind,x));
+ const side=(L,kind)=>[...L].filter(x=>x.d!=null).sort((a,b)=>(a.d||0)-(b.d||0)).slice(0,150).map(x=>mk(kind,x)).filter(r=>goneOf(r.k)!=='sold');
  const cr=document.querySelector('#app .crumb'),h1=document.querySelector('#app h1');const nm=(cr&&cr.innerText.split('/').pop().trim())||(h1?h1.innerText.replace(/\s+/g,' ').trim():'');return {title:nm||'Near you',sub:jobs?'People looking for work and employers hiring near you.':`${lab(BAND.titles[0])} and ${lab(BAND.titles[1]).toLowerCase()}, near you.`,
   seed:'band'+location.hash+(BAND.scope?BAND.scope():''),itemFirst:true,labA:lab(BAND.titles[0]),labB:lab(BAND.titles[1]),wants:side(d.a,K[0]),offers:side(d.b,K[1])}}
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;const b=m.previousElementSibling;b&&b.setAttribute('aria-expanded','false')})}
@@ -7414,7 +7422,8 @@ function itemPage(o){
  const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;vwOn(id);
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
  const TWp=(M.wants.find(x=>x.p!=null)||{}).p,LAp=(M.offers.find(x=>x.p!=null)||{}).p,spread=TWp!=null&&LAp!=null?LAp-TWp:null;
- const L=rt?Rr.likes:M.wants,Rt=rt?Rr.dis:M.offers,n=Math.max(L.length,Rt.length);
+ const gk=(x,w)=>postKeyOf(w?'want':'offer',{open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),d:x.self?0:x.d,mine:x.self?1:0});
+ const L=rt?Rr.likes:M.wants.filter(x=>goneOf(gk(x,1))!=='sold'),Rt=rt?Rr.dis:M.offers.filter(x=>goneOf(gk(x,0))!=='sold'),n=Math.max(L.length,Rt.length);
  if(!rt){const mr=x=>({p:x.p,pt:x.open?'Open':money(x.p),who:x.self?'You':x.n,d:x.self?0.6:x.d,k:(x.n||'')+'|'+Math.round(x.p||0),t:x.self?'Your post':''});st.mapCtx={title:o.title,sub:`${o.sub||''}${o.sub?'. ':''}${o.condLabel||''}. Wants and sellers near you.`,seed:o.id||location.hash,wants:M.wants.map((x,i)=>({...mr(x),sel:`[data-lk="l${i}"]`})),offers:M.offers.map((x,i)=>({...mr(x),sel:`[data-lk="r${i}"]`}))}}
  const top=Math.max(...L.map(x=>x.p||0),...Rt.map(x=>x.p||0));
  const w=x=>rt?(x.p/top*100):x.open?18:(Math.max(.25,1-(Math.abs(x.p-M.fair)/M.fair))*100);
@@ -10380,7 +10389,7 @@ async function viewPost(key){
  if(!x){try{const c=JSON.parse(localStorage.getItem('ck-lastpost')||'null');if(c&&c.key===key)x=c}catch(e){}}
  if(!x){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That post is gone</h1><p class="lede">It may have sold or been taken down. <a href="#m-aggregator">Back to the Aggregator</a></p></div>`;return}
  try{localStorage.setItem('ck-lastpost',JSON.stringify(x))}catch(e){}
- const I=await aggIndex();const R=rng('post'+key);
+ const I=await aggIndex();const R=rng('post'+key);const gs=goneOf(key);
  const cat=x.tags.find(t=>I.catTab[t])||(/^#pm-/.test(x.href)?'pinball-machines':/^#g-/.test(x.href)?gmCat((x.href.match(/^#g-([a-z0-9_]+)-/)||[])[1]):'');const tab=cat?I.catTab[cat]:'items';const T=TABS.find(t=>t[0]===tab);
  const want=x.side==='want',itemLink=/^#(g-|pm-|arc-|phone-|car-|fk-|pkmn-|mtgc-)/.test(x.href)?x.href:'';
  const generalTab=['jobs','services','community'].includes(tab);
@@ -10417,7 +10426,8 @@ async function viewPost(key){
  const whoCard=`<section class="ppc ppwho ppwide"><h3>${want?'Posted by':'Sold by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><div><b>${esc(who.n)}${me?' <span class="metag">You</span>':''}</b>${stars(who)}<span class="small">${deals} deals, member since ${since}${me?'':`. Usually replies ${reply}`}</span></div><div class="ppwhob">${me?'<a class="pbtn" href="#me-profile">Edit profile</a>':`<button type="button" class="pbtn" data-pa="msg">Message ${esc(who.n.split(' ')[0])}</button><a class="pbtn" href="#u-${uslug(who.n)}">View profile</a>`}</div></div></section>`;
  const mkt=itemLink||cat?`<a class="ppc ppmkt" href="${itemLink||'#'+(LIVE[cat]||'cat-'+cat)}"><span><b>${itemLink?`Go to the ${esc(x.t)} market`:`Go to the ${esc(I.names[cat])} market`}</b><span class="small">${itemLink?'Every want and offer for this item, fair value and recent deals':'Every want and offer in this category'}</span></span>${CHEV}</a>`:'';
  app.innerHTML=`<div class="w ppw"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-aggregator">Aggregator</a> / ${cat?`<a href="#${LIVE[cat]||'cat-'+cat}">${esc(I.names[cat])}</a>`:esc(T[1])}${itemLink?` / <a href="${itemLink}">${esc(x.t)}</a>`:''}</p>
- <div class="ppg ${want?'want':'offer'}${me?' minep':''}">
+ ${gs?`<p class="ppgone ${gs}" role="status">${gs==='sold'?'<b>Sold.</b> This item is off the market.':'<b>Sale pending.</b> A deal is in progress on this item, so it isn’t taking offers.'}</p>`:''}
+ <div class="ppg ${want?'want':'offer'}${me?' minep':''}${gs?' gone':''}">
   <div class="ppL">
    <div class="pphead">
     <span class="ppside">${esc(x.label)}</span>
@@ -10445,7 +10455,7 @@ async function viewPost(key){
  ${mkt}
  ${sim.length?`<section class="ppsim"><h3>More like this nearby</h3><div class="simgrid">${sim.map(simRow).join('')}</div></section>`:''}
  <p class="small ppsafe">Meet somewhere public, check it before you pay, and never pay by gift card or wire.</p>
- ${me?'':BKW?`<div class="dock ppdock"><a class="btn ${want?'b':'a'}" href="#basket-${esc(BK.id)}"><b>${want?'Offer the whole lot':'Buy the whole basket'}</b><span>${money(BK.total)} for ${BK.n}</span></a></div>`:`<div class="dock ppdock">${want?`<button class="btn b" data-pa="sell"><b>${rsP?'Offer sent':'Offer to sell'}</b><span>${rsP?'See your chat':'Cash or trade'}</span></button>`:`<button class="btn a" data-pa="buy"><b>${rsP?'Request sent':'Request to buy'}</b><span>${rsP?'See your chat':(x.open?'Name your price':esc(priceTxt)+' asking')+' · or trade'}</span></button>`}</div>`}</div>`;
+ ${me||gs?'':BKW?`<div class="dock ppdock"><a class="btn ${want?'b':'a'}" href="#basket-${esc(BK.id)}"><b>${want?'Offer the whole lot':'Buy the whole basket'}</b><span>${money(BK.total)} for ${BK.n}</span></a></div>`:`<div class="dock ppdock">${want?`<button class="btn b" data-pa="sell"><b>${rsP?'Offer sent':'Offer to sell'}</b><span>${rsP?'See your chat':'Cash or trade'}</span></button>`:`<button class="btn a" data-pa="buy"><b>${rsP?'Request sent':'Request to buy'}</b><span>${rsP?'See your chat':(x.open?'Name your price':esc(priceTxt)+' asking')+' · or trade'}</span></button>`}</div>`}</div>`;
  const tr=$('#pptrack');const fit=()=>app.querySelectorAll('.cvbox').forEach(bx=>bx.style.setProperty('--k',bx.clientWidth/800));fit();
  if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(tr)}
  const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
@@ -10603,7 +10613,7 @@ async function trPickTheirs(D){const box=$('#intm'),{who}=D.o,first=who.n.split(
  draw()}
 
 /* ---------- send, answer, agree ---------- */
-const trClean=L=>L.map(({ref,t,sub,cond,v,href,photos,note,lock})=>({ref,t,sub,cond,v,href,photos:photos&&photos.length?photos:undefined,note:note||undefined,lock}));
+const trClean=L=>L.map(({ref,t,sub,cond,v,href,photos,note,lock,src})=>({ref,t,sub,cond,v,href,photos:photos&&photos.length?photos:undefined,note:note||undefined,lock,src:src||undefined}));
 function trThread(who,p){const about={t:p.t,d:p.d||null,href:p.key?'#post-'+p.key:p.href,side:p.side,...(p.mine?{mine:1}:{}),label:p.label,price:p.open?null:Math.round(p.price||0)||null,open:!!p.open,itemHref:p.href,cond:p.cond||''};
  let th=findThread(who,about);if(!th){th={id:nowTs(),with:whoMini(who),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}return th}
 function sendTrade(D){const {post:x,key,who}=D.o,first=who.n.split(' ')[0];const th=trThread(who,{...x,key});
@@ -11248,7 +11258,24 @@ function simReply(th,mode,p){const theirs=th.about.price,M=th.msgs,R0=M.reduce((
  else if(mode==='offer'){const ref=theirs||Math.round(p*1.12),tk=tickOf({itemHref:th.about.itemHref,price:ref});if(p>=ref*.95||(lastMine&&p>=ref*.85))yes();else if(lastMine)no();else cnt(tickRound((p+ref)/2,tk))}
  else if(mode==='sell'){const ref=theirs||Math.round(p*.9),tk=tickOf({itemHref:th.about.itemHref,price:ref});if(p<=ref||(lastMine&&p<=ref*1.12))yes();else if(lastMine)no();else cnt(tickRound((p+ref)/2,tk))}}
 const markReset=th=>th.msgs.push({from:'sys',ts:nowTs(),text:'',reset:1});
-function createDeal({role,who,item,price,thread}){const d={id:nowTs()+Math.floor(Math.random()*999),role,with:whoMini(who),item,price,step:0,thread:thread||null,ts:nowTs(),meet:null,rated:0};st.deals.unshift(d);saveDeals();return d}
+function createDeal({role,who,item,price,thread}){const d={id:nowTs()+Math.floor(Math.random()*999),role,with:whoMini(who),item,price,step:0,thread:thread||null,ts:nowTs(),meet:null,rated:0};st.deals.unshift(d);saveDeals();dealSettle(d,'made');return d}
+/* a listing in a deal goes off the market (JD, Dec 13): "pending" from the moment both confirm (no new offers), "sold" when the deal
+   is done (it leaves every list), back on the market if the deal is canceled. When done, what you sold or traded away leaves your
+   things: your own post ends as sold, and a basket piece is marked sold, so it drops out of the basket and its value */
+const goneAll=()=>{if(!st.gone){try{st.gone=JSON.parse(localStorage.getItem('ck-gone')||'{}')||{}}catch(e){st.gone={}}}return st.gone};
+const goneOf=k=>k?goneAll()[k]||null:null;
+const goneSet=(k,v)=>{if(!k)return;const G=goneAll();if(v)G[k]=v;else delete G[k];try{localStorage.setItem('ck-gone',JSON.stringify(G))}catch(e){}};
+const postKeyOf=(side,x)=>(x.mine?'m':'')+(x.open?'o':'')+hash(side+'|'+x.t+'|'+x.plat+'|'+x.price+'|'+x.d).toString(36);
+function bkTakeOut(cid,k,ref,why){const c=(st.colls||[]).find(x=>String(x.id)===String(cid));if(!c)return;const it=c.items||(c.items=(c.refs||[]).map(r=>({ref:r})));
+ const j=ref?it.findIndex(i=>i&&i.ref===ref&&!i.sold):k;if(j<0||j>=it.length)return;it[j]={...it[j],sold:{ts:nowTs(),how:why||'sold'}}}
+async function dealSettle(d,phase){const th=st.threads.find(t=>t.id===d.thread),key=th&&/^#post-/.test(th.about.href||'')?th.about.href.slice(6):null;
+ if(phase==='made'){goneSet(key,'pending');return}
+ if(phase==='canceled'){goneSet(key,null);return}
+ goneSet(key,'sold');const iSell=d.role==='seller'||d.role==='trade';
+ if(key&&iSell&&POSTREG[key]&&POSTREG[key].mine&&(st.posts||[]).length){try{const I=await aggIndex();const p=st.posts.find(x=>{try{return regPost(x.side==='bid'?'wants':'offers',postRow(x,I))===key}catch(e){return false}});if(p)endPost(p.id,d.role==='trade'?'Traded':'Sold')}catch(e){}}
+ const bm=key&&/^bk(.+)x(\d+)$/.exec(key);if(bm&&iSell)bkTakeOut(bm[1],+bm[2],null,d.role==='trade'?'traded':'sold');
+ if(d.trade){const t=trFind(d.trade);if(t)(t.give||[]).forEach(g=>{if(g.src){const [cid,k]=String(g.src).split(':');bkTakeOut(cid,+k,g.ref,'traded')}})}
+ saveColls();saveDeals()}
 const DSTEPS=['Matched','Confirmed','Handoff arranged','Paid','Done'];
 /* which market a link belongs to, for grouping */
 function mktOf(href){const s=String(href||'');let m;
@@ -11488,7 +11515,7 @@ function cancelDeal(d,first,done){let bg=document.getElementById('dsheet');if(bg
  bg=document.getElementById('dsheet');let why='';const close=()=>bg.remove();
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;
  bg.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{why=R[+b.dataset.cr];bg.querySelectorAll('[data-cr]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});bg.querySelector('.dsgo').disabled=false});
- bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;d.endTs=nowTs();{const t=st.threads.find(x=>x.id===d.thread);if(t){closeReqs(t);markReset(t)}}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
+ bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;d.endTs=nowTs();dealSettle(d,'canceled');{const t=st.threads.find(x=>x.id===d.thread);if(t){closeReqs(t);markReset(t)}}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
 const dealKey=s=>String(s||'').replace(/^#/,'').replace(/-(market|reviews|ratings)$/,'');
 function dealPrints(h,cl){return doneDealsFor(h).filter(d=>!cl||!d.item||!d.item.cond||d.item.cond===cl).sort((a,b)=>(b.doneTs||b.ts)-(a.doneTs||a.ts)).map(d=>({p:d.price,w:'Your deal',mine:1}))}
 function doneDealsFor(h){const k=dealKey(h);return st.deals.filter(d=>d.step===4&&!d.canceled&&dealKey(d.item&&d.item.href)===k)}
@@ -11522,7 +11549,7 @@ function viewDeal(id){
   if(a==='confirm'){d.step=1;dealLog(d,`Deal confirmed by both of you at ${money(d.price)}.`)}
   if(a==='meet'){d.step=2;dealLog(d,'Handoff arranged.');toast(`Marked arranged. ${first} sees it in your chat`)}
   if(a==='pay'){d.step=3;dealLog(d,trd?'Marked swapped, items in hand.':`Marked paid at ${money(d.price)}, item in hand.`);toast(trd?'Marked swapped':'Marked paid')}
-  if(a==='done'){if(langBlock(app,[['#dnote']],{allow:(d.item&&d.item.t)||''}))return;d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
+  if(a==='done'){if(langBlock(app,[['#dnote']],{allow:(d.item&&d.item.t)||''}))return;d.note=$('#dnote').value;d.step=4;d.doneTs=nowTs();dealSettle(d,'done');dealLog(d,`Deal done at ${money(d.price)}.`);toast('Deal done. Rating posted')}
   re()});
 }
 function dealRow(d){const first=d.with.n,tr=d.role==='trade';return `<a class="mypost one dl ${tr?'trrowd':d.role==='buyer'?'a':'b'}" href="#deal-${d.id}"><span class="mpk">${tr?'Trade':d.role==='buyer'?'Bought':'Sold'}</span><span class="mpt"><b>${esc(d.item.t)}</b><small>${tr?'With':d.role==='buyer'?'From':'To'} ${esc(first)}<em class="dlm">, ${d.canceled?'canceled':d.step===4?'done':'your turn: '+['confirm','arrange handoff',tr?'mark swapped':'mark paid','finish'][d.step]}</em></small></span><b class="mpp">${money(d.price)}</b><span class="dlst ${d.canceled?'x':d.step===4?'done':'now'}">${d.canceled?'Canceled':d.step===4?'Done':'Your turn'}</span></a>`}
