@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797203854-eba6
+  - Latest version: 1797204514-9daf
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2128,3 +2128,9 @@ Built on top of 1796922100-de63.
 - Step 1 of #start now has a `.ptabs.onbtabs` row: Popular (ONB_KINDS) plus every TABS entry except Jobs and Community, each with a count of picks (`data-onbtc`). scrollHints adds the ‹ › arrows, and the current tab centres.
 - Each tab shows its groups (`.onbg`, from tabDoms, member boards included) as toggle chips. Picks go straight to st.interests; "N picked" and Clear (category picks only) sit above. `st.onbTab` remembers the tab.
 - Test: onboarding/wizard.py switches tabs (Vehicles groups, Collectibles 13 groups / 95 chips), picks Classic and collector cars, and checks the count and badge. Its add step searches "snes" when the suggestions don't list it.
+
+## Stencil reverted; settings card close; cards line up; Sort by (1797204514-9daf)
+- JD reverted the stencil headline: the CSS block, the preload and fonts/ are gone, from the repo and from the artifact.
+- Basket settings card: a header row `.pfseth` with a marigold round × (`data-pfsetx`) at the top right, which closes it the same way the gear does (focus goes back to the gear).
+- Cards no longer overlap: `.pfh` margin 3px, radius 20 all round, no upward shadow; `.pfset` margin 3px, radius 20. Band, settings and holdings sit 3px apart, open or closed. LF docking is unchanged (63→766).
+- The sort select has a faint "Sort by" label (`.pfsortl`).
