@@ -23,7 +23,7 @@ def serve(route):
 def page(browser,phone=False,light=False,extra_init=''):
     ctx=browser.new_context(viewport={'width':390,'height':844} if phone else {'width':1280,'height':900},is_mobile=phone,has_touch=phone,device_scale_factor=2 if phone else 1)
     ctx.route('**/*',serve)
-    init=("try{localStorage.setItem('ck.theme','light')}catch(e){}" if light else "try{localStorage.setItem('ck.theme','dark')}catch(e){}")+extra_init
+    init=("try{localStorage.setItem('ck.theme','light')}catch(e){}" if light else "try{localStorage.setItem('ck.theme','dark')}catch(e){}")+("" if "ck-onb" in extra_init else "try{localStorage.setItem('ck-onb','skip')}catch(e){}")+extra_init
     ctx.add_init_script(init)
     pg=ctx.new_page()
     errs=[]
