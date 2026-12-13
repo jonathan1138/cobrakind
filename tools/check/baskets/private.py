@@ -22,6 +22,6 @@ with sync_playwright() as pw:
     tap('#intm [data-go]',1800);print('after public',pg.evaluate("[document.querySelector('.ppside').textContent,[...document.querySelectorAll('.ppacts .pa')].map(a=>a.textContent)]"))
     go(pg,'#g-snes-1674',2500);print('board after',pg.evaluate("[...document.querySelectorAll('#app .bktag')].map(a=>a.textContent.trim())"))
     go(pg,'#basket-mpriv',2500);shot('4_basket',True)
-    print('basket buttons',pg.evaluate("[...document.querySelectorAll('.bxr [data-pubkey], .bxr .lst, .bxtile [data-pubkey], .bxtile .lst')].map(a=>a.textContent.trim())"))
+    print('basket buttons',pg.evaluate("[...document.querySelectorAll('.pfr [data-pubkey], .pfr .lst, .bxtile [data-pubkey], .bxtile .lst')].map(a=>a.textContent.trim())"))
     go(pg,'#me-posts',2500);print('public rows',pg.locator('.bkpcrow:not(.pv)').count(),'private rows',pg.locator('.mypost.pv').count());shot('5_myposts2',True)
     print([e for e in errs if 'ERR_FAILED' not in e][:5])

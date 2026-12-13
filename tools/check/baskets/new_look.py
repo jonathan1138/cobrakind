@@ -1,4 +1,4 @@
-"""Basket page look: binder (private, All my stuff) and shelf (showcase, for sale, someone else's).
+"""Basket page look for visitors: the shelf (someone else's showcase or basket for sale). Your own baskets: portfolio.py.
    python3 tools/check/baskets/new_look.py [light] [desktop]   (screenshots to /tmp/ks/bx_*.png)"""
 import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
 from harness import *
@@ -12,12 +12,9 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     ctx,pg,errs=page(b,PH,LT,INIT)
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500)
-    for h in ['coll-mystuff','coll-keep','coll-shelf','coll-forsale']:
+    for h in []:
         go(pg,'#'+h,2200);pg.screenshot(path='/tmp/ks/bx_%s_%s.png'%(tag,h.split('-')[1]),full_page=True)
         print(h,pg.evaluate("[document.querySelector('.bkx')?.className,document.querySelectorAll('.bxr').length,document.querySelectorAll('.bxtile').length,(document.querySelector('.bxmeta')||{}).innerText]"))
-    go(pg,'#coll-mystuff',1800);pg.locator('.bxr .bxm summary').first.click();pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ks/bx_%s_menu.png'%tag)
-    print('menu',pg.evaluate("[...document.querySelectorAll('.bxr .bxm[open] .bxmenu > *')].map(b=>b.innerText).join('|')"))
-    pg.locator('.bxr .bxt').first.click();pg.wait_for_timeout(800);print('detail',pg.evaluate("(document.querySelector('#intm h2,#intm .dtt,#intm b')||{}).innerText"))
     pg.goto(BASE+'#collections');pg.wait_for_timeout(1500);pg.locator('[data-cf="who:sale"]').first.click();pg.wait_for_timeout(1500)
     pg.locator('a[href^="#basket-"]:not([href="#basket-forsale"]):not([href="#basket-shelf"])').first.click();pg.wait_for_timeout(2200);pg.screenshot(path='/tmp/ks/bx_%s_visitor.png'%tag,full_page=True)
     print('visitor',pg.evaluate("location.hash"),pg.evaluate("[document.querySelector('.bkx')?.className,document.querySelectorAll('.bxtile').length,(document.querySelector('.bxprice')||{}).innerText]"))

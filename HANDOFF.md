@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797188600-3970
+  - Latest version: 1797195546-83e9
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2046,3 +2046,22 @@ Built on top of 1796922100-de63.
 ## Basket items panel (1797188600-3970)
 - Binder items sit in `.bxitems`, a lifted rounded panel (dark: pg 86% + white; light: #060606 pre-flip, so near white). Group headers and rows sit inside it, and the last row in each group has no rule.
 - myStuff() rewrites the old "split it into baskets" description saved in existing All my stuff baskets.
+
+## Basket portfolio page, the model for every basket of yours (1797195546-83e9)
+- When `mineC` is set, viewColl renders `PFPAGE` (`.w.pfw`); visitors still get the shelf (`.bkx-shelf`). It is the same page for All my stuff, have baskets and wish lists (W).
+- Band `.pfb` (marigold tint: color-mix ckm 15% over pg; light mode follows from the page flip):
+  - back link and gear (`data-pfset` toggles `#pfset`);
+  - kind line, name, total fair value, change over the range in $ and %, and a "Paid … · gain" line when items have `paid`;
+  - sparkline right-aligned with range buttons 1W/1M/3M/1Y/All (`st.pfRange`);
+  - Basket state dropdown (`data-pfstate`, `.pfmenu` of bkVOpts; All my stuff has no For sale). Picking one asks first through `ckAsk({list})`, which now renders a bullet list, then calls the existing `setVis`;
+  - for sale or wanted: the old price controls (`saleH`, same ids and handlers) in `.pfsale`;
+  - action icons `.pfa`: Add, Copy or move, Photos (opens settings and the photo picker), Board (scrolls to #cboard), Share. Wish lists get Add, Board, Share.
+- `#pfset` settings panel: Rename or the All my stuff note, stock photos, basket photos manager, Delete.
+- Holdings `.pfh`:
+  - sort select (`st.pfSort`: value, change, market, name, added) and Gaining/Falling chips (`st.pfFil`);
+  - `.pflist` scrolls (max 64dvh). Each row `.pfr` has art, title, market · condition, value with change % (plus gain vs paid);
+  - ⋯ (`details.pfm`) holds actsOf(x), What I paid (`data-pfpaid`, kept in step with All my stuff) and Sell this one (`mpPostHere`);
+  - swipe left (touch handlers) reveals `.pfra`: Copy (bkCopyMove with that item preselected, via the new 3rd arg), Sell / Sold it / Found it, Remove (clicks the hidden data-rmit).
+- Value history is simulated: `pfWalk(ref,fair)` is a seeded 3-year daily walk ending at today's fair value; `pfAt`, `pfChg`, `pfSpark`. The page note says so.
+- `paid` is set automatically on things bought (`d.price`) or traded for (the give value `g.v`) through stuffAdd.
+- Test: tools/check/baskets/portfolio.py [light] [desktop]; new_look.py now checks the visitor shelf only; the other basket tests use `.pfr`.

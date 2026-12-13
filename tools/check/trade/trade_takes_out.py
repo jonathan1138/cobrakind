@@ -30,5 +30,5 @@ with sync_playwright() as pw:
     go(pg,'#messages-%s'%t['thread'],1500);tap('.flow [data-fds]',600);tap('.flow [data-fds]',600);tap('.flow a.fb.ok',1500)
     pg.locator('[role=radio]').nth(3).tap();pg.wait_for_timeout(200);tap('[data-ds="done"]',1200)
     print('after done sold',sold(),'gone',pg.evaluate("localStorage.getItem('ck-gone')"))
-    go(pg,'#basket-cTest',1800);pg.screenshot(path='/tmp/ks/bk.png');print('basket visible items',pg.evaluate("document.querySelectorAll('.bxr:not(.sold),.bxtile').length"),pg.evaluate("(document.querySelector('.clfoot')||{}).innerText"))
+    go(pg,'#basket-cTest',1800);pg.screenshot(path='/tmp/ks/bk.png');print('basket visible items',pg.evaluate("document.querySelectorAll('.pfr,.bxtile').length"),pg.evaluate("(document.querySelector('.clfoot')||{}).innerText"))
     print([e for e in errs if 'ERR_FAILED' not in e][:3])
