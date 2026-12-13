@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797175869-74ed
+  - Latest version: 1797176671-f013
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1990,3 +1990,10 @@ Built on top of 1796922100-de63.
 
 ## 1797175869-74ed
 - Deal page Done card has an X (data-dhide): sets d.doneHid, card stays gone. Open question to JD: cap counteroffers (proposed 3 counters each, last one marked final, 48h expiry).
+
+## 1797176671-f013 — counter cap, expiry, keeping guidance and chat in step
+- Negotiation rounds count from the last fresh start (`m.reset`: withdraw, decline, not yet, their decline, deal canceled; `markReset`). Three counters each: their 3rd counter is `final` (Accept / Decline only); after your 3rd counter the Counter button goes and their answer is yes or no (`simReply`, shared by the ticket and "make it official").
+- Offers lapse after 48h (`OFFER_TTL`); guidance shows time left ("Counteroffer · 2 days left.") and "Offer expired" afterwards. Their decline shows "Offer declined".
+- Mismatch recovery: `chatPrice(M,since)` finds the last price named in the texts after the offer on the table ("$25", "do 25", "how about 21"…). If it differs: "You said $21 in the chat, but the offer is $27. Make it official?" + data-mism (sends it as your offer). In a deal (before paid): "The chat says $140, but the deal is $150…" + data-chg (asks them) → their yes (`m.chg`) → Confirm (data-chgok, logs the change, updates the deal) / Keep (data-chgno).
+- Guidance sentence now leads with the stage in bold (`F.eb`).
+- Tests: tools/check/chat/counter_cap.py, offer_expiry.py.

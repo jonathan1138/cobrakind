@@ -6627,6 +6627,8 @@ html body .dealhd .ppside.dlok i{font-style:normal;margin-right:2px}
 
 html body .dact1{position:relative}
 html body .dactx{position:absolute;top:10px;right:10px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:1px solid var(--gline);background:none;color:var(--mist);font:400 18px/1 Inter,sans-serif;cursor:pointer}
+
+html body .thpane .flow .fls em{font-style:normal;font-weight:600;color:var(--bone)}
 </style>
 </head>
 <body>
@@ -11216,13 +11218,21 @@ function startContact(x,who,mode,text,price,photos){
  if(mode==='japply'){theyReply(th,{text:`Thanks for applying. Could you tell me a little about your last job, and when you could start? We can set up a time to talk.`});return th}
  if(mode==='jreach'){theyReply(th,{text:`Thanks for reaching out! I'm interested. What are the hours, and is the pay firm? Happy to talk this week.`});return th}
  if(mode==='msg')theyReply(th,{text:want?`Yes, still looking. What condition is yours, and can you send a photo?`:`Yes, it's still available. When works for you to come see it?`});
- else if(mode==='buy')theyReply(th,{text:`I can sell it to you for ${money(p)}. Confirm below and it's a deal.`,deal:1,price:p});
- else if(mode==='offer'){const ref=theirs||Math.round(p*1.12);if(p>=ref*.95)theyReply(th,{text:`${money(p)} works for me. Confirm below and it's a deal.`,deal:1,price:p});else{const c=Math.round((p+ref)/2/(ref>500?10:1))*(ref>500?10:1);theyReply(th,{text:`Thanks for the offer. Could you do ${money(c)}?`,counter:c})}}
- else if(mode==='sell'){const ref=theirs||Math.round(p*.9);if(p<=ref)theyReply(th,{text:`${money(p)} works for me. Confirm below and it's a deal.`,deal:1,price:p});else theyReply(th,{text:`I can do ${money(ref)}. Would that work?`,counter:ref})}
+ else simReply(th,mode,p);
  return th;
 }
 // a reply that agrees to a price is only a proposal: the deal is made when the other person confirms it
 function settleThread(th){}
+/* the other side's answer to an offer (demo). Counters are capped at three each since the last fresh start: their third is
+   marked final, and your fourth offer (your third counter) gets a plain yes or no */
+function simReply(th,mode,p){const theirs=th.about.price,M=th.msgs,R0=M.reduce((a,m,i)=>m.reset?i:a,-1),live=M.slice(R0+1);
+ const myN=Math.max(0,live.filter(m=>m.from==='me'&&m.offer).length-1),thN=live.filter(m=>m.from==='them'&&m.counter).length,lastMine=myN>=3,fin=thN+1>=3;
+ const yes=()=>theyReply(th,{text:`${money(p)} works for me. Confirm below and it's a deal.`,deal:1,price:p}),no=()=>theyReply(th,{text:`Sorry, ${money(p)} doesn't work for me. Let me know if anything changes.`,decl:1,reset:1});
+ const cnt=c=>theyReply(th,fin?{text:`My final offer is ${money(c)}. That's as far as I can go.`,counter:c,final:1}:{text:`Thanks for the offer. Could you do ${money(c)}?`,counter:c});
+ if(mode==='buy')theyReply(th,{text:`I can sell it to you for ${money(p)}. Confirm below and it's a deal.`,deal:1,price:p});
+ else if(mode==='offer'){const ref=theirs||Math.round(p*1.12);if(p>=ref*.95||(lastMine&&p>=ref*.85))yes();else if(lastMine)no();else cnt(Math.round((p+ref)/2/(ref>500?10:1))*(ref>500?10:1))}
+ else if(mode==='sell'){const ref=theirs||Math.round(p*.9);if(p<=ref||(lastMine&&p<=ref*1.12))yes();else if(lastMine)no();else cnt(Math.round((p+ref)/2/(ref>500?10:1))*(ref>500?10:1))}}
+const markReset=th=>th.msgs.push({from:'sys',ts:nowTs(),text:'',reset:1});
 function createDeal({role,who,item,price,thread}){const d={id:nowTs()+Math.floor(Math.random()*999),role,with:whoMini(who),item,price,step:0,thread:thread||null,ts:nowTs(),meet:null,rated:0};st.deals.unshift(d);saveDeals();return d}
 const DSTEPS=['Matched','Confirmed','Handoff arranged','Paid','Done'];
 /* which market a link belongs to, for grouping */
@@ -11257,14 +11267,25 @@ const trNames=L=>L.slice(0,2).map(x=>x.t).join(', ')+(L.length>2?` and ${L.lengt
 const thPost=th=>{const a=th.about,k=(a.href||'').replace(/^#post-/,'');return /^#post-/.test(a.href||'')?{t:a.t,href:a.itemHref,side:a.side,label:a.label,price:a.price||0,open:a.open,cond:a.cond||'',key:k}:null};
 /* where a conversation stands. k: now (your move), wait (theirs), none (nothing on the table), deal (made, steps to go), done.
    idx: the step on the progress line (0 offer, 1 agree, 2 handoff, 3 paid or swapped, 4 rate, 5 all done) */
+const OFFER_TTL=48*36e5;
+const thBuy=th=>th.about.mine?th.about.side==='want':th.about.side!=='want';
+/* the last price named in the messages after a point in time: "$25", "do 25", "how about 21", "for 30". null if none */
+function chatPrice(M,since){for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.ts<since)break;if(m.from==='sys'||!m.text||m.offer||m.counter||m.deal||m.dealId||m.chg||m.chgReq||m.decl)continue;
+ const x=String(m.text).match(/\$\s?(\d{1,3}(?:,\d{3})+|\d{1,7})(?!\d)|\b(?:do|take|for|at|about|pay|offer|make it|meet at|settle on)\s+\$?(\d{1,3}(?:,\d{3})+|\d{1,7})\b/i);
+ if(x){const p=+String(x[1]||x[2]).replace(/,/g,'');if(p>0)return {p,from:m.from,i}}}return null}
 function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')[0],M=th.msgs||[],want=th.about.side==='want';
  /* who buys and who sells, said in every line (JD, Dec 13): on their for-sale post you are buying; on their wanted post you are selling */
  const B=th.about.mine?want:!want,ing=B?'buying':'selling',verb=B?'Buy':'Sell';
  const D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
  if(D){const trd=D.role==='trade',buyer=D.role==='buyer',open={l:'Open the deal',c:'sec',href:'#deal-'+D.id},t=trd?`Trade agreed with ${f}`:buyer?`Buying from ${f} for ${money(D.price)}`:`Selling to ${f} for ${money(D.price)}`;
   if(D.step>=4)return {k:'done',eb:'Deal done',t:trd?`Traded with ${f}`:`Bought from ${f} for ${money(D.price)}`.replace('Bought from',buyer?'Bought from':'Sold to'),s:`You rated ${f} ${D.stars||0} of 5. The price is recorded as what it sold for.`,A:[{l:'Open the deal',c:'sec',href:'#deal-'+D.id}],idx:5,trade:trd};
-  if(D.step<=1)return {k:'deal',eb:'Deal made',t,s:`Agree here how and where it changes hands, then mark it arranged.`,A:[{l:'We’ve arranged it',c:'ok',d:'data-fds="meet"'},open],idx:2,trade:trd};
-  if(D.step===2)return {k:'deal',eb:'Handoff arranged',t,s:trd?'When you both have the items in hand, mark it swapped.':buyer?'When you have it in hand and have paid, mark it paid.':`When ${f} has it in hand and has paid you, mark it paid.`,A:[{l:trd?'Swapped':'Paid',c:'ok',d:'data-fds="pay"'},open],idx:3,trade:trd};
+  /* a deal's price can still change before it's paid, but only when both confirm it */
+  const chgI=!trd&&D.step<=2?M.reduce((a,m,i)=>m.from==='them'&&m.chg&&!m.applied&&!m.rej&&m.ts>=D.ts?i:a,-1):-1;
+  if(chgI>=0){const np=M[chgI].chg;return {k:'now',eb:'Price change',t:`${f} agreed: you ${buyer?'buy':'sell'} at ${money(np)}`,s:`The deal is at ${money(D.price)}. Confirm and you’re ${buyer?'buying':'selling'} it for ${money(np)} instead.`,A:[{l:`Confirm: ${buyer?'buy':'sell'} for ${money(np)}`,c:'ok',d:`data-chgok="${chgI}"`},{l:`Keep ${money(D.price)}`,c:'txt',d:`data-chgno="${chgI}"`}],idx:2,trade:trd}}
+  const pend=!trd&&M.some(m=>m.chgReq&&m.ts>=D.ts&&!M.some(x=>x.chg===m.chgReq&&x.ts>=m.ts)),ds=!trd&&D.step<=2&&!pend?chatPrice(M,D.ts):null,dm=ds&&ds.p!==D.price?ds:null;
+  const dmS=dm?`The chat says ${money(dm.p)}, but the deal is ${money(D.price)}. Agreed on a new price? Ask ${f} to confirm it.`:'',dmB=dm?{l:`Change to ${money(dm.p)}`,c:'sec',d:`data-chg="${dm.p}"`}:null;
+  if(D.step<=1)return {k:'deal',eb:'Deal made',t,s:dmS||`Agree here how and where it changes hands, then mark it arranged.`,A:[{l:'We’ve arranged it',c:'ok',d:'data-fds="meet"'},dmB||open],idx:2,trade:trd};
+  if(D.step===2)return {k:'deal',eb:'Handoff arranged',t,s:dmS||(trd?'When you both have the items in hand, mark it swapped.':buyer?'When you have it in hand and have paid, mark it paid.':`When ${f} has it in hand and has paid you, mark it paid.`),A:[{l:trd?'Swapped':'Paid',c:'ok',d:'data-fds="pay"'},dmB||open],idx:3,trade:trd};
   return {k:'deal',eb:trd?'Swapped':'Paid',t,s:`Last step: rate ${f} to finish the deal.`,A:[{l:`Rate ${f}`,c:'ok',href:'#deal-'+D.id}],idx:4,trade:trd}}
  const T=TRS().filter(x=>x.thread===th.id&&trOpen(x)).sort((a,b)=>b.id-a.id)[0];
  if(T){const see={l:'See the trade',c:'sec',href:'#trade-'+T.id},mineL=trNames(T.give),theirL=trNames(T.get),cash=T.cash||0;
@@ -11273,19 +11294,34 @@ function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')
    if(T.status==='counter')return {k:'now',trade:1,idx:1,eb:'Counteroffer',t:`${f} countered your trade offer`,s:`${f} asks for one change: ${trCashTxt(T.counter.cash,f)}. Accept it to make the trade.`,A:[{l:'Accept the change',c:'trd',d:`data-trx="acccnt:${T.id}"`},see]};
    if(T.status==='accepted')return {k:'now',trade:1,idx:1,eb:'Ready to confirm',t:`${f} agreed to the trade`,s:`${theirL} for your ${mineL}. Confirm and it’s a deal. Nothing is final until you confirm.`,A:[{l:'Confirm the trade',c:'trd',d:`data-trx="confirm:${T.id}"`},see]}}
   return {k:'wait',trade:1,idx:1,eb:T.dir==='out'?'Trade offer sent':'Counter sent',t:T.dir==='out'?`Your trade offer is with ${f}`:`Your answer is with ${f}`,s:`${T.dir==='out'?`${theirL} for your ${mineL}. `:''}${f} can accept, counter or decline. You’ll see it here.`,A:[{l:'See the trade',c:'sec',href:'#trade-'+T.id}]}}
- const ci=M.reduce((a,m,i)=>m.from==='them'&&m.counter&&!m.done?i:a,-1);
- const myI=M.reduce((a,m,i)=>m.from==='me'&&m.offer&&!m.closed?i:a,-1),my=myI>=0?M[myI]:null;
- if(ci>=0){const c=M[ci].counter;return {k:'now',idx:1,eb:'Counteroffer',t:B?`${f} counters: you buy at ${money(c)}`:`${f} counters: you sell at ${money(c)}`,s:`${my?`You offered ${money(my.offer)}. `:''}Accept and you’re ${ing} it for ${money(c)}, or send a different price.`,A:[{l:`${verb} for ${money(c)}`,c:'ok',d:`data-acc="${c}"`},{l:'Counter',c:'sec',d:'data-cnt="1"'},{l:'Decline',c:'no',d:'data-dec="1"'}]}}
- const pi=M.reduce((a,m,i)=>m.from!=='me'&&m.deal&&!m.dealId&&!m.declined?i:a,-1);
- if(pi>=0){const p=M[pi].price;return {k:'now',idx:1,eb:'Ready to confirm',t:B?`${f} agreed: you buy at ${money(p)}`:`${f} agreed: you sell at ${money(p)}`,s:`Confirm and you’re ${ing} it for ${money(p)}. Nothing is final until you confirm.`,A:[{l:`Confirm: ${verb.toLowerCase()} for ${money(p)}`,c:'ok',d:`data-cdeal="${pi}"`},{l:'Not yet',c:'txt',d:`data-ndeal="${pi}"`}]}}
- if(my)return {k:'wait',idx:1,eb:`${offW(my.kind).replace(/^./,c=>c.toUpperCase())} sent`,t:B?`Offer to buy at ${money(my.offer)} sent`:`Offer to sell at ${money(my.offer)} sent`,s:`${f} can accept, counter or decline. You’ll see it here.`,A:[{l:`Withdraw`,c:'txt',d:`data-wd="${myI}"`}]};
- return {k:'none',idx:0,eb:'No offer yet',t:B?`You’re buying from ${f}`:`You’re selling to ${f}`,s:B?`Talk it over, then make an offer to buy, or offer a trade. If ${f} accepts, you both confirm.`:`Talk it over, then offer to sell, or offer a trade. If ${f} accepts, you both confirm.`,A:[{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]}}
+ /* counters are capped (JD, Dec 13): three each since the last fresh start, the third marked final; offers lapse after 48 hours */
+ const R0=M.reduce((a,m,i)=>m.reset?i:a,-1),live=M.slice(R0+1),myN=Math.max(0,live.filter(m=>m.from==='me'&&m.offer).length-1),left=Math.max(0,3-myN);
+ const old=m=>nowTs()-m.ts>OFFER_TTL,lapse=m=>{const h=Math.max(1,Math.ceil((OFFER_TTL-(nowTs()-m.ts))/36e5));return h>=24?`${Math.round(h/24)} day${Math.round(h/24)>1?'s':''} left`:`${h}h left`};
+ const ci=M.reduce((a,m,i)=>i>R0&&m.from==='them'&&m.counter&&!m.done?i:a,-1);
+ const myI=M.reduce((a,m,i)=>i>R0&&m.from==='me'&&m.offer&&!m.closed?i:a,-1),my=myI>=0?M[myI]:null;
+ const pi=M.reduce((a,m,i)=>i>R0&&m.from!=='me'&&m.deal&&!m.dealId&&!m.declined?i:a,-1);
+ /* when the chat and the offer disagree: a price said in the messages after the offer on the table, or with no offer at all */
+ const onTable=ci>=0?M[ci].counter:pi>=0?M[pi].price:my?my.offer:null,since=ci>=0?M[ci].ts:pi>=0?M[pi].ts:my?my.ts:0;
+ const said=chatPrice(M,since),mis=said&&said.p!==onTable?said:null;
+ const misBtn=mis?{l:`Send ${money(mis.p)} as your offer`,c:'sec',d:`data-mism="${mis.p}"`}:null;
+ const misS=mis?`${mis.from==='me'?'You':f} said ${money(mis.p)} in the chat, but ${onTable?`the offer is ${money(onTable)}`:'no offer is made yet'}. Make it official?`:'';
+ if(ci>=0&&!old(M[ci])){const c=M[ci].counter,fin=M[ci].final;
+  return {k:'now',idx:1,eb:fin?`Final offer · ${lapse(M[ci])}`:`Counteroffer · ${lapse(M[ci])}`,t:B?`${f}${fin?'’s final offer':' counters'}: you buy at ${money(c)}`:`${f}${fin?'’s final offer':' counters'}: you sell at ${money(c)}`,
+   s:(!fin&&left&&misS)||(fin?`${f} won’t go further. Accept and you’re ${ing} it for ${money(c)}, or decline.`:left?`${my?`You offered ${money(my.offer)}. `:''}Accept and you’re ${ing} it for ${money(c)}, or counter (${left} left).`:`You’ve used your 3 counters. Accept and you’re ${ing} it for ${money(c)}, or decline.`),
+   A:[{l:`${verb} for ${money(c)}`,c:'ok',d:`data-acc="${c}"`}].concat(misBtn&&!fin&&left?[misBtn]:!fin&&left?[{l:'Counter',c:'sec',d:'data-cnt="1"'}]:[],[{l:'Decline',c:'no',d:'data-dec="1"'}])}}
+ if(pi>=0&&!old(M[pi])){const p=M[pi].price;return {k:'now',idx:1,eb:`Ready to confirm · ${lapse(M[pi])}`,t:B?`${f} agreed: you buy at ${money(p)}`:`${f} agreed: you sell at ${money(p)}`,s:misS||`Confirm and you’re ${ing} it for ${money(p)}. Nothing is final until you confirm.`,A:[{l:`Confirm: ${verb.toLowerCase()} for ${money(p)}`,c:'ok',d:`data-cdeal="${pi}"`}].concat(misBtn?[misBtn]:[{l:'Not yet',c:'txt',d:`data-ndeal="${pi}"`}])}}
+ if(my&&!old(my))return {k:'wait',idx:1,eb:`${myN>=3?'Final offer':offW(my.kind).replace(/^./,c=>c.toUpperCase())} sent · ${lapse(my)}`,t:B?`Offer to buy at ${money(my.offer)} sent`:`Offer to sell at ${money(my.offer)} sent`,s:misS||`${f} can accept${myN>=3?' or decline: it was your last counter':', counter or decline'}. You’ll see it here.`,A:(misBtn?[misBtn]:[]).concat([{l:`Withdraw`,c:'txt',d:`data-wd="${myI}"`}])};
+ const gone=[ci>=0?M[ci]:null,pi>=0?M[pi]:null,my].filter(Boolean).sort((a,b)=>b.ts-a.ts)[0],lr=R0>=0?M[R0]:null;
+ if(!gone&&lr&&lr.decl)return {k:'none',idx:0,eb:'Offer declined',t:`${f} passed on your last offer`,s:misS||`You can still talk it over, or make a new offer. Counters start again from three.`,A:[misBtn||{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]};
+ if(gone)return {k:'none',idx:0,eb:'Offer expired',t:gone.from==='me'?`Your offer of ${money(gone.offer)} expired`:`${f}’s offer of ${money(gone.counter||gone.price)} expired`,s:misS||`Offers last 48 hours. Make a new one if you’re still ${ing}.`,A:[misBtn||{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]};
+ return {k:'none',idx:0,eb:'No offer yet',t:B?`You’re buying from ${f}`:`You’re selling to ${f}`,s:misS||(B?`Talk it over, then make an offer to buy, or offer a trade. If ${f} accepts, you both confirm.`:`Talk it over, then offer to sell, or offer a trade. If ${f} accepts, you both confirm.`),A:[misBtn||{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]}}
 /* every step of the deal in this chat, with its time: offers, counters, trades, confirmations and the deal's steps */
 function flowHist(th){const f=th.with.n.split(' ')[0],L=[],B=th.about.mine?th.about.side==='want':th.about.side!=='want';
  (th.msgs||[]).forEach(m=>{const who=m.from==='me'?'You':f;
-  if(m.from==='sys'){L.push([m.ts,m.text]);return}
+  if(m.from==='sys'){if(m.text)L.push([m.ts,m.text]);return}
+  if(m.decl)L.push([m.ts,`${f} declined your offer`]);if(m.chgReq)L.push([m.ts,`You asked to change the deal price to ${money(m.chgReq)}`]);if(m.chg)L.push([m.ts,`${f} agreed to change the price to ${money(m.chg)}`]);
   if(m.offer)L.push([m.ts,`${who} ${m.kind==='buy'?'asked to buy at':m.kind==='sell'?'offered to sell at':'bid'} ${money(m.offer)}`]);
-  if(m.counter)L.push([m.ts,`${who} countered: ${B?'will sell':'will buy'} at ${money(m.counter)}`]);
+  if(m.counter)L.push([m.ts,`${who} ${m.final?'made a final offer':'countered'}: ${B?'will sell':'will buy'} at ${money(m.counter)}`]);
   if(m.from!=='me'&&m.deal)L.push([m.ts,`${who} agreed to ${B?'sell to you':'buy from you'} at ${money(m.price)}`]);
   if(m.trade){const t=trFind(m.trade);if(t)L.push([m.ts,{offer:m.from==='me'?`You offered a trade: ${trNames(t.give)} for ${trNames(t.get)}`:`${f} offered a trade: ${trNames(t.get)} for your ${trNames(t.give)}`,changed:`${who} changed the trade offer`,counter:`${who} countered the trade`,accepted:`${who} agreed to the trade`,declined:`${who} declined the trade`,withdrawn:`${who} withdrew the trade offer`}[m.tr]||`${who} updated the trade`])}});
  return L.sort((a,b)=>a[0]-b[0])}
@@ -11300,7 +11336,7 @@ function flowHTML(F,th){if(!F)return '';const S=FLSTEPS(F.trade),k=Math.min(F.id
  return `<section class="flow f-${F.k}${F.trade?' trd':''}" aria-label="Where this deal stands">
   <span class="flpr" role="img" aria-label="${F.idx>=5?'All steps done':`Step ${k+1} of 5: ${S[k]}`}">${S.map((x,i)=>`<i class="${i<F.idx?'done':i===F.idx?'now':''}"></i>`).join('')}</span>
   <div class="flr1"><i class="fldot" aria-hidden="true"></i><b>${lead}</b><span class="flt2">${esc(F.t)}</span><button type="button" class="flhb" data-flhist="1"${flowHist(th).length?'':' disabled'}>History</button><button type="button" class="flq" data-flhow="1" aria-label="How this works">?</button></div>
-  ${F.s?`<p class="fls">${esc(F.s)}</p>`:''}${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}</section>`}
+  ${F.s?`<p class="fls">${F.eb?`<em>${esc(F.eb)}.</em> `:''}${esc(F.s)}</p>`:''}${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}</section>`}
 function flowHistSheet(th){let bg=document.getElementById('dsheet');if(bg)bg.remove();const H=flowHist(th);
  document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">History with ${esc(th.with.n.split(' ')[0])}</h2><ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol><div class="dsbtns"><button type="button" class="dsok">Close</button></div></div></div>`);
  bg=document.getElementById('dsheet');const close=()=>{bg.remove();removeEventListener('keydown',k_)};const k_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k_);
@@ -11394,13 +11430,17 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  $('#cmsg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e.target.value)}};
  app.querySelectorAll('[data-qr]').forEach(b=>b.onclick=()=>send(b.dataset.qr));
  {const d=app.querySelector('.qrd');if(d)d.addEventListener('toggle',()=>{st.qrOpen=d.open});const ta=$('#cmsg');if(ta&&!ta.dataset.fit){ta.dataset.fit=1;const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'};ta.addEventListener('input',fit)}const cs=app.querySelector('.csend');if(cs&&!cs.dataset.kf){cs.dataset.kf=1;cs.addEventListener('mousedown',e=>{if(document.activeElement===ta)e.preventDefault()});cs.addEventListener('touchend',e=>{if(document.activeElement!==ta)return;e.preventDefault();const f=$('#compose');if(f)f.requestSubmit()},{passive:false})}}
- app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
- app.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.wd];if(!m)return;m.closed=1;th.msgs.forEach(x=>{if(x.from!=='me'&&x.deal&&!x.dealId)x.declined=1});th.msgs.push({from:'sys',ts:nowTs(),text:`You withdrew your ${m.kind==='buy'?'buy request':m.kind==='sell'?'sell offer':'bid'} of ${money(m.offer)}.`});saveDeals();toast('Request withdrawn. You can send a new one');viewMessages(th.id)});
- app.querySelectorAll('[data-ndeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.ndeal];if(!m)return;m.declined=1;closeReqs(th);sendInThread(th,{text:'Not yet. Let me think about it.'});saveDeals();viewMessages(th.id)});
- app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:th.about.side==='want'?'seller':'buyer',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();NAV.h='deal-'+d.id});
- app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{th.msgs.forEach(m=>{if(m.counter)m.done=1});closeReqs(th);sendInThread(th,{text:'No thanks, I will pass for now.'});viewMessages(th.id)});
+ app.querySelectorAll('[data-cdeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.cdeal];if(!m||m.dealId||st.deals.some(x=>x.thread===th.id&&!x.canceled))return;const d=createDeal({role:thBuy(th)?'buyer':'seller',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:m.price,thread:th.id});d.step=1;m.dealId=d.id;sendInThread(th,{text:`Confirmed. Deal at ${money(m.price)}.`});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(m.price)}. Next: arrange the handoff.`,dealId:d.id});saveDeals();toast(`Deal made with ${th.with.n.split(' ')[0]} at ${money(m.price)}`);viewMessages(th.id)});
+ app.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.wd];if(!m)return;m.closed=1;th.msgs.forEach(x=>{if(x.from!=='me'&&x.deal&&!x.dealId)x.declined=1});th.msgs.push({from:'sys',ts:nowTs(),text:`You withdrew your ${m.kind==='buy'?'buy request':m.kind==='sell'?'sell offer':'bid'} of ${money(m.offer)}.`,reset:1});saveDeals();toast('Request withdrawn. You can send a new one');viewMessages(th.id)});
+ app.querySelectorAll('[data-ndeal]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.ndeal];if(!m)return;m.declined=1;closeReqs(th);sendInThread(th,{text:'Not yet. Let me think about it.'});markReset(th);saveDeals();viewMessages(th.id)});
+ app.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const c=+b.dataset.acc;th.msgs.forEach(m=>{if(m.counter)m.done=1});sendInThread(th,{text:`Deal at ${money(c)}.`});const d=createDeal({role:thBuy(th)?'buyer':'seller',who:th.with,item:{t:th.about.t,href:th.about.itemHref||th.about.href,cond:th.about.cond||''},price:c,thread:th.id});d.step=1;th.msgs.push({from:'them',ts:nowTs(),text:'Great, see you soon.',dealId:d.id,price:c});th.msgs.push({from:'sys',ts:nowTs(),text:`Deal confirmed by both of you at ${money(c)}. Next: arrange the handoff.`});saveDeals();NAV.h='deal-'+d.id});
+ app.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{th.msgs.forEach(m=>{if(m.counter)m.done=1});closeReqs(th);sendInThread(th,{text:'No thanks, I will pass for now.'});markReset(th);viewMessages(th.id)});
  const mo=()=>{if(reqState(th)==='pending'){toast('Your request is still open. Withdraw it first to send a new one');return}if(reqState(th)==='deal'){toast('You already have a deal in this chat');return}openContactNew({t:th.about.t,side:th.about.side,label:th.about.label,price:th.about.price||0,open:th.about.open,href:th.about.itemHref,key:(th.about.href||'').replace('#post-','')},th.with,th.about.side==='want'?'sell':'offer')};
  app.querySelectorAll('[data-mo]').forEach(b=>b.onclick=mo);
+ app.querySelectorAll('[data-mism]').forEach(b=>b.onclick=()=>{const p=+b.dataset.mism;if(!p||reqState(th)==='deal')return;closeReqs(th);th.msgs.forEach(m=>{if(m.counter)m.done=1;if(m.from!=='me'&&m.deal&&!m.dealId)m.declined=1});const kind=thBuy(th)?'offer':'sell';sendInThread(th,{text:`Let's make it official: ${money(p)}.`,offer:p,kind});simReply(th,kind,p);saveDeals();viewMessages(th.id,true)});
+ app.querySelectorAll('[data-chg]').forEach(b=>b.onclick=()=>{const p=+b.dataset.chg;if(!p||!openDeal)return;sendInThread(th,{text:`Can we change the deal price to ${money(p)}?`,chgReq:p});theyReply(th,{text:`Sure, ${money(p)} works for me.`,chg:p});saveDeals();viewMessages(th.id,true)});
+ app.querySelectorAll('[data-chgok]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.chgok];if(!m||!openDeal)return;const was=openDeal.price;openDeal.price=m.chg;m.applied=1;sendInThread(th,{text:`Confirmed, ${money(m.chg)}.`});dealLog(openDeal,`Price changed from ${money(was)} to ${money(m.chg)}, agreed by both of you.`);saveDeals();toast(`Deal price is now ${money(m.chg)}`);viewMessages(th.id,true)});
+ app.querySelectorAll('[data-chgno]').forEach(b=>b.onclick=()=>{const m=th.msgs[+b.dataset.chgno];if(!m||!openDeal)return;m.rej=1;sendInThread(th,{text:`Let's keep it at ${money(openDeal.price)}.`});saveDeals();viewMessages(th.id,true)});
  app.querySelectorAll('[data-cnt]').forEach(b=>b.onclick=()=>{closeReqs(th);th.msgs.forEach(m=>{if(m.counter)m.done=1});saveDeals();mo()});
  app.querySelectorAll('[data-dealbtn]').forEach(b=>b.onclick=()=>{if(openDeal)NAV.h='deal-'+openDeal.id});
  app.querySelectorAll('[data-trx]').forEach(b=>b.onclick=async()=>{const [a,id]=b.dataset.trx.split(':'),t=trFind(id);if(!t)return;const h=location.hash;await trAct(t,a);if(location.hash===h)viewMessages(th.id,true)});
@@ -11433,7 +11473,7 @@ function cancelDeal(d,first,done){let bg=document.getElementById('dsheet');if(bg
  bg=document.getElementById('dsheet');let why='';const close=()=>bg.remove();
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;
  bg.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{why=R[+b.dataset.cr];bg.querySelectorAll('[data-cr]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});bg.querySelector('.dsgo').disabled=false});
- bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;d.endTs=nowTs();{const t=st.threads.find(x=>x.id===d.thread);if(t)closeReqs(t)}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
+ bg.querySelector('.dsgo').onclick=()=>{d.canceled=1;d.reason=why;d.endTs=nowTs();{const t=st.threads.find(x=>x.id===d.thread);if(t){closeReqs(t);markReset(t)}}dealLog(d,`Deal canceled: ${why}.`);close();toast('Deal canceled');done()}}
 const dealKey=s=>String(s||'').replace(/^#/,'').replace(/-(market|reviews|ratings)$/,'');
 function dealPrints(h,cl){return doneDealsFor(h).filter(d=>!cl||!d.item||!d.item.cond||d.item.cond===cl).sort((a,b)=>(b.doneTs||b.ts)-(a.doneTs||a.ts)).map(d=>({p:d.price,w:'Your deal',mine:1}))}
 function doneDealsFor(h){const k=dealKey(h);return st.deals.filter(d=>d.step===4&&!d.canceled&&dealKey(d.item&&d.item.href)===k)}
