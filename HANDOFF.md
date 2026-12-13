@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797138947-9980
+  - Latest version: 1797139235-f47e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -1968,3 +1968,6 @@ Built on top of 1796922100-de63.
 
 ## 1797138947-9980
 - Phone chat card keeps its 16px inset, border and rounded corners (no edge-to-edge bleed), 8px above the tab bar.
+
+## 1797139235-f47e
+- Dark mode guidance box: raised neutral panel (--pg 90% + white) with a marigold top edge; the see-through marigold wash over navy read as muddy olive. Light mode keeps the cream wash.
