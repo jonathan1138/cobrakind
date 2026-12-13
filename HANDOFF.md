@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797196658-3669
+  - Latest version: 1797196962-8284
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2072,3 +2072,7 @@ Built on top of 1796922100-de63.
 - In the sheet, `.pflist` fills the height, and rows and their parents inherit the sheet's background so swipe actions stay hidden.
 - viewColl remembers whether the sheet was open (`l2was`, plus the list's scroll position) and reopens it after its own re-renders (sort, filter, range, item actions).
 - Test: tools/check/baskets/portfolio_sheet.py [light] (synthetic touch drag).
+
+## Holdings tab bolder; the title pulls too (1797196962-8284)
+- The `.pfh` tab is now a 44×5 solid marigold bar in a 120×22 hit area. The "Holdings N" title (`h2.pfgrab`) is also a handle: the L2 touchstart and click handlers and SHEET_HANDLES accept `.l2pull,.pfgrab`. In the sheet, a tap on the title does nothing; only the tab or × closes it.
+- JD's 15:20 screenshot showed no tab at all. It was most likely the cached page from before 1797196658, so reload.

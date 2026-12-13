@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500);go(pg,'#coll-shelf',2500)
     print('tab',pg.evaluate("(()=>{const t=document.querySelector('.pfh>.l2pull'),h=document.querySelector('.pfh'),a=t.getBoundingClientRect(),b=h.getBoundingClientRect();return [getComputedStyle(t).display,Math.round(a.left+a.width/2-(b.left+b.width/2)),Math.round(a.top-b.top)]})()"))
     pg.screenshot(path='/tmp/ks/pfs_%s_0.png'%tag)
-    pg.evaluate(DRAG,{'sel':'.pfh>.l2pull','dy':-420});pg.wait_for_timeout(700)
+    pg.evaluate(DRAG,{'sel':'.pfh .pfgrab','dy':-420});pg.wait_for_timeout(700)
     print('after drag up',pg.evaluate("[!!document.querySelector('#l2m .pfh'),(document.querySelector('#l2-h')||{}).innerText,document.querySelector('#l2m .pflist')?.clientHeight]"))
     pg.screenshot(path='/tmp/ks/pfs_%s_1.png'%tag)
     pg.select_option('#l2m [data-pfsort]','name');pg.wait_for_timeout(1500)

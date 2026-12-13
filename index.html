@@ -6792,8 +6792,9 @@ html[data-theme=light] .pfart{background:#151515}
 @media(max-width:760px){.pfw{padding-left:12px;padding-right:12px}.pfb{padding:10px 14px 14px}.pfh{padding:14px 14px 6px}.pflist{margin:0 -14px;padding:0 14px}}
 .pfh>.l2pull{display:none}
 @media(max-width:760px){
- html body .pfh>.l2pull{display:flex;top:3px;bottom:auto;width:96px;height:18px}
- html body .pfh>.l2pull i{width:38px;height:4px;background:color-mix(in srgb,var(--ckm) 70%,transparent)}
+ html body .pfh>.l2pull{display:flex;top:2px;bottom:auto;width:120px;height:22px}
+ html body .pfh>.l2pull i{width:44px;height:5px;border-radius:3px;background:var(--ckm)!important;opacity:.85}
+ .pfgrab{flex:1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
  .pfh{padding-top:17px}.pfhh h2{font-size:14.5px}.pfsort select{padding:3px 9px;font-size:12px}.pfchips{margin:8px 0 2px}
  html body #l2m .l2slot>.pfh{flex:1;min-height:0;display:flex;flex-direction:column;margin:0!important;border-radius:0;box-shadow:none;background:transparent;padding:0 6px}
  html body #l2m .l2slot>.pfh>.l2pull{display:none}
@@ -12721,7 +12722,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
 /* phones: drag a sheet down to close it. Start anywhere but the map, a text box or a sideways row; if what is under the
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
    way its own × does; otherwise it springs back. A drag never counts as a tap */
-const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull';
+const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull,.pfgrab';
 function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
@@ -13207,7 +13208,7 @@ async function viewColl(id){
   ${stockH}${photosH}
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
- <section class="pfh"><button type="button" class="l2pull pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2>Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <section class="pfh"><button type="button" class="l2pull pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="sr">Sort</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Gaining'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}</div>
   <div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div></section>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
@@ -13800,7 +13801,7 @@ function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove
  requestAnimationFrame(()=>{try{placeGrab();l2Place()}catch(e){}})}
 /* the pull on the page (a drag that starts on the bar inside the sheet is the sheet's own drag-down, see sheetDrag) */
 (()=>{let D=null;
- document.addEventListener('touchstart',e=>{D=null;const p=e.target.closest&&e.target.closest('.l2pull');if(!p||innerWidth>760||e.touches.length!==1||l2Open||p.closest('#l2m'))return;
+ document.addEventListener('touchstart',e=>{D=null;const p=e.target.closest&&e.target.closest('.l2pull,.pfgrab');if(!p||innerWidth>760||e.touches.length!==1||l2Open||p.closest('#l2m'))return;
   D={p,el:l2Board(p),y0:e.touches[0].clientY,dy:0,pts:[{y:e.touches[0].clientY,t:e.timeStamp}],open:false}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!D)return;const y=e.touches[0].clientY;D.dy=D.y0-y;D.pts.push({y,t:e.timeStamp});if(D.pts.length>5)D.pts.shift();if(e.cancelable)e.preventDefault();
   if(!D.open){if(D.dy<4)return;if(!l2OpenSheet(D.el,true)){D=null;return}D.open=true}
@@ -13810,7 +13811,7 @@ function l2Close(){const o=l2Open;if(!o)return;l2Open=null;o.el.classList.remove
   if(d.dy>o.off*.25||(v>.35&&d.dy>16))l2To(0,true,()=>{if(l2Open===o){o.sh.style.transition='';o.sh.style.transform=''}});
   else l2To(o.off,true,()=>{if(l2Open===o)l2Close()})};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
- document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull');if(!p||p.dataset.skip)return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close();else l2OpenSheet(l2Board(p),false)},true);
+ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.l2pull,.pfgrab');if(!p||p.dataset.skip||innerWidth>760||(p.classList.contains('pfgrab')&&p.closest('#l2m')))return;e.preventDefault();e.stopPropagation();if(p.closest('#l2m'))l2Close();else l2OpenSheet(l2Board(p),false)},true);
 })();
 new MutationObserver(()=>{if(l2Open&&!l2Open.ph.isConnected){l2Close();return}if(l2Place.f)return;l2Place.f=requestAnimationFrame(()=>{l2Place.f=0;try{l2Place()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 addEventListener('hashchange',()=>{if(l2Open)l2Close()});
