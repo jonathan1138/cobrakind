@@ -6816,6 +6816,10 @@ html[data-theme=light] .pfart{background:#151515}
 html body #app :is(.hmtop>h1,.hubhd h1){font-family:'CK Stencil',Impact,'Arial Narrow',sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(38px,11.4vw,48px)!important;line-height:.95!important}
 html body #app :is(.hmtop>h1,.hubhd h1) span{font-family:inherit!important;letter-spacing:inherit}
 @media(min-width:761px){html body #app :is(.hmtop>h1,.hubhd h1){font-size:clamp(56px,6vw,84px)!important}}
+.onbpick{display:flex;align-items:center;justify-content:space-between;margin:2px 0 0;font-size:13px;color:var(--mist)}
+.onb .onbtabs{margin:6px -4px 14px!important}.onb .onbtabs a{font-size:15px;padding:8px 10px 9px}
+.onbpanel{min-height:220px}.onbg{margin:0 0 16px}.onbg h3{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;margin:0 0 8px;color:var(--bone)}.onbg h3 small{font-weight:400;color:var(--mist);font-size:12px}
+.onbpanel .onbchip{font-size:13.5px;padding:7px 12px}
 </style>
 </head>
 <body>
@@ -12371,8 +12375,12 @@ async function viewStart(at){
   <label class="pblk"><span class="plab">ZIP code</span><input type="text" class="pin" id="onbz" maxlength="5" inputmode="numeric" autocomplete="postal-code" placeholder="5 digits" value="${V('zip')}"><small class="small">For local pickup and distances. Only your city shows.</small></label>`;
   ft=`<button type="button" class="pgo a" data-onbnext="1">Continue</button>`}
  else if(step===1){
-  body=`<h1>What do you collect?</h1><p class="lede">Pick a few. They show first in Choose a market, and the next step starts with them.</p>
-  <div class="onbchips" role="group" aria-label="What you collect">${ONB_KINDS.filter(k=>NM[k]).map(k=>{const on=st.interests.has(k);return `<button type="button" class="onbchip${on?' on':''}" data-onbk="${k}" aria-pressed="${on}">${esc(NM[k])}</button>`}).join('')}</div>`;
+  /* every market we have, in the Markets page's tabs (JD, Dec 13), with Popular first */
+  const OT=[['top','Popular'],...TABS.filter(t=>t[0]!=='jobs'&&t[0]!=='community').map(t=>[t[0],t[1]])],ot=OT.some(t=>t[0]===st.onbTab)?st.onbTab:'top';
+  body=`<h1>What do you collect?</h1><p class="lede">Pick as many as you like, from any kind of market. They show first in Choose a market, and the next step starts with them.</p>
+  <div class="onbpick"><span id="onbcnt"></span><button type="button" class="fclear" data-onbclr="1">Clear</button></div>
+  <nav class="ptabs onbtabs" aria-label="Kinds of markets">${OT.map(([k,l])=>`<a href="#start" data-onbt="${k}" class="${k===ot?'on':''}"${k===ot?' aria-current="page"':''}>${esc(l)}<small data-onbtc="${k}"></small></a>`).join('')}</nav>
+  <div id="onbpanel" class="onbpanel" role="group" aria-label="Markets"></div>`;
   ft=`<button type="button" class="fclear" data-onbback="1">Back</button><button type="button" class="pgo a" data-onbnext="1">Continue</button>`}
  else if(step===2){
   const I=n?await trInfo(L):{};const pct=Math.min(100,Math.round(n/ONB_GOAL*100));
@@ -12393,7 +12401,22 @@ async function viewStart(at){
  const go=k=>{onbStep(k);viewStart(k).then(()=>scrollTo(0,0))};
  app.querySelectorAll('[data-onbskip]').forEach(b=>b.onclick=()=>{onbSet('skip');toast('You can finish setting up from the menu, under Getting started');NAV.h='welcome'});
  app.querySelectorAll('[data-onbback]').forEach(b=>b.onclick=()=>go(step-1));
- app.querySelectorAll('[data-onbk]').forEach(b=>b.onclick=()=>{const k=b.dataset.onbk,on=!st.interests.has(k);on?st.interests.add(k):st.interests.delete(k);saveInterests();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ if(step===1){const CF=await catsFlat();const isCat=k=>!!CF[k]||NM[k];
+  const cnt=()=>{const n=[...st.interests].filter(isCat).length;const e=$('#onbcnt');if(e)e.textContent=n?`${n} picked`:'Nothing picked yet';
+   app.querySelectorAll('[data-onbtc]').forEach(async t=>{const k=t.dataset.onbtc;const L=k==='top'?ONB_KINDS:(await tabDoms(k)).flatMap(d=>d.g.flatMap(g=>g.c.map(c=>c.s)));const m=L.filter(x=>st.interests.has(x)).length;t.textContent=m?String(m):''})};
+  const chip=(k,n)=>{const on=st.interests.has(k);return `<button type="button" class="onbchip${on?' on':''}" data-onbk="${esc(k)}" aria-pressed="${on}">${esc(n||NM[k]||k)}</button>`};
+  const draw=async k=>{const P=$('#onbpanel');if(!P)return;let h='';
+   if(k==='top')h=`<div class="onbchips">${ONB_KINDS.filter(x=>NM[x]).map(x=>chip(x)).join('')}</div>`;
+   else{const D=await tabDoms(k);h=D.map(d=>d.g.map(g=>`<section class="onbg"><h3>${esc(g.n)}<small>${g.c.length}</small></h3><div class="onbchips">${g.c.map(c=>chip(c.s,c.n)).join('')}</div></section>`).join('')).join('')}
+   if(st.onbTab!==k&&k!=='top'&&!P.isConnected)return;P.innerHTML=h;
+   P.querySelectorAll('[data-onbk]').forEach(b=>b.onclick=()=>{const x=b.dataset.onbk,on=!st.interests.has(x);on?st.interests.add(x):st.interests.delete(x);saveInterests();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);cnt()})};
+  const TB=app.querySelector('.onbtabs');
+  app.querySelectorAll('[data-onbt]').forEach(a=>a.onclick=e=>{e.preventDefault();const k=a.dataset.onbt;st.onbTab=k;app.querySelectorAll('[data-onbt]').forEach(x=>{const on=x===a;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+   if(TB)TB.scrollTo({left:Math.max(0,a.offsetLeft-(TB.clientWidth-a.offsetWidth)/2),behavior:'smooth'});draw(k)});
+  {const on=TB&&TB.querySelector('a.on');if(on&&on.offsetLeft+on.offsetWidth>TB.clientWidth)TB.scrollLeft=on.offsetLeft-(TB.clientWidth-on.offsetWidth)/2}
+  const clr=app.querySelector('[data-onbclr]');if(clr)clr.onclick=()=>{[...st.interests].filter(isCat).forEach(x=>st.interests.delete(x));saveInterests();draw(app.querySelector('[data-onbt].on').dataset.onbt);cnt()};
+  try{scrollHints()}catch(e){}/* the ‹ › arrows, as on the Markets page */
+  await draw(app.querySelector('[data-onbt].on').dataset.onbt);cnt()}
  app.querySelectorAll('[data-onbadd]').forEach(b=>b.onclick=()=>openCollAddItem(S,()=>viewStart(2)));
  app.querySelectorAll('[data-onbfin]').forEach(b=>b.onclick=e=>{onbSet('done');onbStep(0);if(b.dataset.onbgo){e.preventDefault();NAV.h=b.dataset.onbgo.slice(1)}});
  app.querySelectorAll('[data-onbnext]').forEach(b=>b.onclick=()=>{

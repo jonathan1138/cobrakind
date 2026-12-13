@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797202653-8fa7
+  - Latest version: 1797203854-eba6
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2123,3 +2123,8 @@ Built on top of 1796922100-de63.
 - The home and Markets headline ("EVERY MARKET, BOTH SIDES.", `.hmtop>h1` and `.hubhd h1`) is set in Big Shoulders Stencil Display 800, after JD's "Strike first" dojo wall image: uppercase, .03em tracking, 38–48px on phones, 56–84px on desktop.
 - The font is served with the page: `fonts/stencil-800.woff2` (Latin, 14KB) and `fonts/stencil-OFL.txt` (SIL OFL). It is preloaded, so there is no layout jump (jump 48, err clean).
 - To undo, delete the "EXPERIMENT (JD, Dec 13)" CSS block and the preload link. Other candidates tried: Saira Stencil One (wide and heavy), Stardos Stencil (serif), Allerta Stencil (light and wide); all are on npm via @fontsource.
+
+## Wizard Interests: every market, in the Markets page's tabs (1797203854-eba6)
+- Step 1 of #start now has a `.ptabs.onbtabs` row: Popular (ONB_KINDS) plus every TABS entry except Jobs and Community, each with a count of picks (`data-onbtc`). scrollHints adds the ‹ › arrows, and the current tab centres.
+- Each tab shows its groups (`.onbg`, from tabDoms, member boards included) as toggle chips. Picks go straight to st.interests; "N picked" and Clear (category picks only) sit above. `st.onbTab` remembers the tab.
+- Test: onboarding/wizard.py switches tabs (Vehicles groups, Collectibles 13 groups / 95 chips), picks Classic and collector cars, and checks the count and badge. Its add step searches "snes" when the suggestions don't list it.
