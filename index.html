@@ -7099,12 +7099,19 @@ html body .pfw .pfr:not(.open):not(:has(>.pfrf[style*="translate"])) .pfra{visib
 html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)!important}
 html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(255,255,255,.09)!important}
 @media(max-width:760px){
- html body .pfw>.pfh.attop,html body .book.gbk.attop,html body #band.mpband .hotb.mpb.attop{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top-width:0!important;box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)!important}
- html[data-theme=light] body .pfw>.pfh.attop,html[data-theme=light] body .book.gbk.attop,html[data-theme=light] body #band.mpband .hotb.mpb.attop{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(255,255,255,.09)!important}
- html body .attop>.lfsh{display:none!important}}
+ html body .pfw>.pfh{--r:20px}html body .book.gbk,html body #band.mpband .hotb.mpb{--r:12px}
+ html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{border-top-left-radius:calc(var(--r) * var(--sq,1))!important;border-top-right-radius:calc(var(--r) * var(--sq,1))!important;
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(0,0,0,.35)!important}
+ html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(255,255,255,.09)!important}
+ html body .pfw>.pfh.attop,html body .book.gbk.attop,html body #band.mpband .hotb.mpb.attop{border-top-width:0!important}
+ html body .attop>.lfsh{display:none!important}
+ /* a pinned sheet ends the page: no rubber-band bounce past the dock, which slid it under the header for a moment */
+ html:has(.pfw>.pfh.mppin),html:has(#band.mpband .hotb.mpb.mppin),html:has(.pfw>.pfh.mppin) body,html:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}}
 /* holdings item cards: white on the white sheet, each with its own thin grey ring */
 html body .pfw .pfr{position:relative}
 html body .pfw .pfr::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;z-index:3}
+/* the sheets always paint above the page that recedes behind them (its pieces carry their own layers) */
+html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{position:relative;z-index:3;isolation:isolate}
 </style>
 </head>
 <body>
@@ -14401,6 +14408,10 @@ const LFCSS=(()=>{try{return CSS.supports('animation-timeline: scroll()')&&CSS.s
 function lfPos(el){let x=0,y=0;for(let n=el;n;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return [x,y]}
 function lfUnstyle(el){const s=el.style;s.transform=s.opacity=s.transformOrigin=s.pointerEvents='';s.animation='';s.animationTimeline='';s.animationRange='';s.removeProperty('--lfy');el.classList.remove('lfx','lfel');delete el.__lf}
 function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(LF.ro)LF.ro.disconnect();LF.obs=[];LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;LF.sh=null;LF.pe=false}
+/* a pinned sheet's height is set so the page ends exactly where it docks: its top then lands within the header's last pixel
+   (never a gap, never more than 1px under). Layout positions have fractions, so this checks the result and nudges the cut */
+function pinCut(bk,hb){for(let i=0;i<4;i++){const tD=bk.getBoundingClientRect().top+scrollY,mx=document.documentElement.scrollHeight-innerHeight,t=tD-mx;
+ if(t<=hb+.05&&t>hb-1)return;const d=t>hb?-Math.ceil(t-hb-.05):Math.floor(hb-t);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
 function lfMeasure(){
  if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
  /* basket settings open (JD, Dec 14): the page scrolls plainly so the whole settings card can be read; the holdings sheet
@@ -14419,7 +14430,7 @@ function lfMeasure(){
     if(pn&&!pn.querySelector(':scope>.mpnotec')){const c=n.cloneNode(true);c.classList.add('mpnotec');c.removeAttribute('id');
      /* buttons in the copy press the original's, which carry the handlers */c.querySelectorAll('button').forEach((b,i)=>{b.onclick=e=>{e.preventDefault();const o=n.querySelectorAll('button')[i];if(o)o.click()}});pn.appendChild(c)}n.classList.add('mpnoteh')}}
   const hd0=document.querySelector('body>header,header'),hb0=hd0&&getComputedStyle(hd0).position!=='static'?Math.max(0,hd0.getBoundingClientRect().bottom):0;
-  const after=Math.max(0,document.documentElement.scrollHeight-(lfPos(bk)[1]+bk.offsetHeight));bk.style.setProperty('--mpcut',(Math.floor(hb0+after)-1)+'px');bk.classList.add('mppin')}
+  const after=Math.max(0,document.documentElement.scrollHeight-(lfPos(bk)[1]+bk.offsetHeight));bk.style.setProperty('--mpcut',Math.round(hb0+after)+'px');bk.classList.add('mppin');pinCut(bk,hb0)}
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
   if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky'||el.offsetHeight<1)return;const [l,t]=lfPos(el);L.push({el,l,t})};
  const tops=[];for(let n=anc.parentElement.firstElementChild;n&&n!==anc;n=n.nextElementSibling){tops.push(n);if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
@@ -14919,7 +14930,12 @@ function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
 /* the holdings panel squares off only when it has reached the top bar (JD, Dec 14); on its way up it keeps its rounded, bordered top */
 {let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
- const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const on=innerWidth<=760&&p.getBoundingClientRect().top<=hd()+1;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on)};
+ const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=innerWidth<=760;
+  /* corners square off smoothly over the last 28px of the way up, not in one flip */
+  const k=ph?Math.max(0,Math.min(1,(t-h)/28)):1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
+  const on=ph&&t<=h+.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);
+  /* a pinned sheet docks at the end of the page: its top must end within the header's last pixel (never a gap, never more than 1px under); if a size change left it off, correct the cut once */
+  if(ph&&p.classList.contains('mppin')){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t>h+.05||t<=h-1)&&Math.abs(t-h)<8)pinCut(p,h)}};
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';

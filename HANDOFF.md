@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797285228-7fb2
+  - Latest version: 1797286659-e974
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2500,3 +2500,29 @@ JD: "precise alignment". The three sheets are:
 - tools/check/sheets_dock.py `l|k`: rest and dock of all three.
 - tools/check/baskets/filter_nojump.py.
 - The l2sheet pull_down and dock_test behave the same as before, 2px lower.
+
+## Sheets: smooth square-off, exact dock, no bounce (1797286659-e974)
+JD reported: "when it docks to top rounded corners flip to square then it kind of docks under slightly". Fixed for the holdings, L2 and market sheets.
+
+**Smooth square-off**
+- The watcher sets `--sq` (0..1) on the sheet over the last 28px before the header.
+- On phones the top radius is `calc(var(--r) * var(--sq))` (`--r` 20px for holdings, 12px for the others), and the top ring fades with it.
+- `.attop` still marks docked (top ≤ header + 0.5).
+
+**Exact dock**
+- For pinned sheets (holdings, market panel), the page now ends exactly where the sheet docks. `pinCut()` sets the height (`--mpcut`), reads back the docked top at max scroll and nudges it by whole px until the top sits within the header's last pixel (never a gap, never more than 1px under).
+- It runs inside `lfMeasure` (so it is right before you get there) and again from the watcher at the end of the page.
+- The old -1 made the page 1px too long: once docked you could scroll 1 more px and the sheet went under the header. That is gone; max scroll now equals the dock in every case tested.
+- L2: S = `ceil(top - header)`.
+- Measured at DPR 2 and 3, light and dark: basket 64.86, L2 64.19, #games 64.44, #pinball 64.81 (header 65), with max scroll equal to the dock.
+
+**No bounce**
+- `overscroll-behavior-y:none` on html/body while a pinned sheet is on the page. iOS rubber-band at the end of the page had slid the sheet under the header.
+
+**Layering**
+- The sheets are `position:relative; z-index:3; isolation:isolate`, so they always paint over the receding page layers.
+- JD's screenshot showed a white stripe across the note text in the docked basket. It may have been an iOS layer artifact; not reproduced here.
+
+**Tests**
+- tools/check/sheets_dock_px.py `<dpr> <l|k>`: approach radii and docked/end positions for 5 pages.
+- l2sheet/dock_test.py: S updated to the new formula.
