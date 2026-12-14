@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797262862-2a58
+  - Latest version: 1797265142-d5c1
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2249,3 +2249,8 @@ JD wanted a "Go to market" choice in New basket so a basket posts right away. Be
   - Has items: it deletes `goMkt` and opens `openGoLive` (price summed); Post puts it live.
   - Not yet leaves it Staged with the normal Go live button.
 - Test: tools/check/baskets/go_market.py [light]. It runs have and want end to end: create → Add sheet → add Marble Madness → Go live sheet → Post → vis sale/want, and the sheet does not reopen afterwards.
+
+## How it is used: one row on phones (1797265142-d5c1)
+- New basket: on phones (≤760px) Private / Showcase / Go to market (wishlist: Wishlist / Shared / Go to market) now sit in one row as titles only (`#ncvis.three`).
+- The picked option's description moves to the start of the note line under the row (`.ncvd`, bold bone colour, hidden above 760px).
+- Checked at 390 and 340px in dark and light: one row, no overflow.

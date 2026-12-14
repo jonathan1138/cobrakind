@@ -7028,7 +7028,12 @@ html body :is(#app .cpft>.pgo,#zzstd#zzstd#zzstd#zzstd){flex:none!important;widt
 .pfv[hidden]{display:none!important}
 .mkpick .mkph2{margin-top:14px}
 #ncvis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:480px){#ncvis.three{grid-template-columns:1fr 1fr}#ncvis.three [data-nv=mkt]{grid-column:1/-1}}
+/* phones (JD, Dec 14): the three choices sit in one row as titles only; the picked one's description leads the line under them */
+.ncvd{display:none}
+@media (max-width:760px){#ncvis.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #ncvis.three button{padding:10px 4px;text-align:center;min-height:0;display:flex;align-items:center;justify-content:center}
+ #ncvis.three button b{font-size:14px;line-height:1.2;white-space:nowrap}#ncvis.three button small{display:none}
+ .ncvd{display:inline;font-weight:600;color:var(--bone)}}
 </style>
 </head>
 <body>
@@ -13943,7 +13948,7 @@ function openNewColl(done,preset,opts){
  const nIt=((opts&&opts.items)||[]).length;if(f.vis==='sale'||f.vis==='want')f.vis='mkt';
  const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));O.mkt=['Go to market',W?'Post one bid for the lot as soon as you add what you want.':'Post it for sale as soon as it has things in it.'];if(!O[f.vis])f.vis=W?'private':'show';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);
   g.innerHTML=Object.entries(O).map(([k,[l,d]])=>`<button type="button" role="radio" data-nv="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('');
-  const M=f.vis==='mkt';$('#ncvn').textContent=M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, go live from the wishlist and set your bid.':'Add what’s in it first. When it’s ready, go live from the basket and set the price.';
+  const M=f.vis==='mkt';$('#ncvn').innerHTML=`<span class="ncvd">${esc(O[f.vis][1])} </span>`+esc(M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, go live from the wishlist and set your bid.':'Add what’s in it first. When it’s ready, go live from the basket and set the price.');
   n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncstk').style.display=W?'none':'';$('#ncgo').textContent=M?(nIt&&!W?'Create and set price':'Create and add items'):W?'Create wishlist':'Create basket';
   g.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{f.vis=b.dataset.nv;drawVis()})};
  box.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ns;f.vis=f.side==='want'?'private':'show';box.querySelectorAll('[data-ns]').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-checked',y===b)});drawVis()});
