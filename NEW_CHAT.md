@@ -28,7 +28,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1797211242-d34c**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797220013-3fda**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json` (markets.json with price ticks `tk`, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, mtg, search), `data/geo/` map regions |
 | Tests | `tools/check/` (err.py, err_light.py, jump.py, plus folders: `baskets/`, `chat/`, `trade/`, `l2sheet/`, `onboarding/`, `housekeeping/`). Test helper: `tools/check/l2sheet/harness.py` |
@@ -101,9 +101,11 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 - **Basket pieces are listings**: `bkPKey(c,k)` = `bk<id>x<k>`, `bkBuildIdx` / `bkIdxP()` (cleared by `saveColls`), `bkPostEntry`, `POSTREG`. Private (staged) pieces are private listings; `bkPubSheet` makes one piece public on its own.
 
 **Pages**
-- **Baskets tab** (`viewCollections`): lede "Get everything ready in private. Go live with one tap. Pull it back just as fast." "My baskets" (`bkMine`): All my stuff row, **Selling** (＋ Sell a basket, `--msell`) and **Wish lists** (＋ Post a wish list, `--mbuy`), rows with Staged / ● Live and Go live / Pull back. Other tabs (Showcases, For sale, Wanted, Following) still browse baskets as before.
+- **Baskets tab** (`viewCollections`, Dec 13 night): only your own things. All my stuff card (value, month change, sparkline, Sell some, Add what I own), Selling (＋ New For Sale Lot), Wish lists (＋ New Wish list), rows `bkRow2` with a Staged / Live chip (empty ones say Add items), lines to From people you follow (`#baskets-following`) and Basket done deals (`#baskets-done`), and a "Shopping for a lot?" card. Browsing other people's baskets moved out: lots to each market's **Lots tab**, showcases to member pages.
+- **Lots in markets**: every market page has a Lots tab (`mpLots`, `mpLotsTab`, `lotRow`); item pages show "Also in N lots" under the board and an In N lots strip (`itemLots`); member pages have a Lots tab (live lots + showcases).
 - **Basket page, yours** (`viewColl`, `PFPAGE`): a portfolio. Crumb "Baskets / name"; band `.pfb` with total, change, sparkline (`pfSpark`, ranges `PFR`, simulated history `pfWalk`/`pfAt`/`pfChg`), what you paid / gain, the **Staged/Live bar** (`.pflive`), lot price panel when live as a lot (`.pfsale`), action icons (Add, Copy or move, Photos, Board, Share), gear → settings card `#pfset` (× close, rename, Show on my profile, stock photos, photos, delete). Holdings `.pfh` on the same L2 pull-up sheet as item boards (`lfMeasure` picks `.pfw>.pfh`), Sort by, Gaining / Falling chips, rows `.pfr` with swipe actions (`pfSwipe`) and a ⋯ menu (phone action sheet `pfMenu`).
 - **Basket page, someone else's**: the `.bkx-shelf` page.
+- Archived is called **Done Deals** on Blotter, Deals, Listings and Baskets (Messages keeps Archived).
 - **Getting started wizard** (`viewStart`): Account → Interests (every market, in the Markets page's tabs) → All my stuff → Done. `onbDone`.
 - **Sets are parked** (`SETS_ON=false`): routes redirect to #baskets. JD's thinking: a set is just a filter over a market (a year of Topps, a Funko series); later maybe "make a basket from this filter, tick what I have, show what I need".
 
@@ -135,8 +137,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 ## 8. Open items
 
 **Baskets / lots (next steps JD asked about)**
-1. Lots in the other markets (pinball, Funko, cards, cars…): only console pages have Featured lots / Lots so far. `marketLots` takes any market name + ref filter.
-2. "In 3 lots from $95" on item pages.
+1. Done Dec 13 night: Lots tab on every market page, In N lots on item pages. Still open: Featured lots strip on the Activity tab?
 3. Blotter vs Baskets: proposed rule "Baskets manages groups, the Blotter shows every single order", with a small "from <basket>" tag on Blotter rows. Not built.
 4. Live health on a basket (views, watchers, offers), automatic upkeep (piece sells → lot price drops), wish-list matches in Needs you; later scheduled go-live. Proposed, not built.
 5. JD said the portfolio page "needs testing more"; he hasn't come back on the Staged/Live build yet.
@@ -164,6 +165,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 ## 10. Recent run of work (newest first)
 
 **Dec 13**
+- Night: Baskets tab is yours only; Lots tab on every market page; In N lots on item pages; member Lots tab; Done Deals; market hero Join under the intro, right-aligned to the title.
 - Market hero title and picture centred at every width; tab title "Cobrakind Classifieds"; meet-up wording on deals.
 - Staged / Live baskets, Go live review sheet, Pull back, Selling and Wish lists sections, Featured lots and Lots tab on console markets.
 - Sets parked; basket crumb "Baskets / name".

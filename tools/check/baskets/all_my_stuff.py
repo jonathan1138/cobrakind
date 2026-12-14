@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     def tap(sel,wait=900):
         el=pg.locator(sel).first;el.scroll_into_view_if_needed();el.tap();pg.wait_for_timeout(wait)
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500)
-    go(pg,'#collections',2000);pg.screenshot(path='/tmp/ks/st_%s_empty.png'%tag);print('empty colls',pg.evaluate(CO),'| callout',pg.evaluate("(document.querySelector('.stcall')||{}).innerText"))
+    go(pg,'#collections',2000);pg.screenshot(path='/tmp/ks/st_%s_empty.png'%tag);print('empty colls',pg.evaluate(CO),'| card',pg.evaluate("(document.querySelector('.bkall2')||{}).innerText"))
     go(pg,'#m-aggregator',3000);go(pg,'#post-16vl4ci',2500);tap('.ppdock .btn',900);tap('.kindsw [data-kind=trade]',1500)
     pg.screenshot(path='/tmp/ks/st_%s_trempty.png'%tag);print('nudge',pg.evaluate("(document.querySelector('.stnudge')||{}).innerText"))
     ctx.close()

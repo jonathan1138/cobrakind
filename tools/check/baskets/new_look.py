@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     for h in []:
         go(pg,'#'+h,2200);pg.screenshot(path='/tmp/ks/bx_%s_%s.png'%(tag,h.split('-')[1]),full_page=True)
         print(h,pg.evaluate("[document.querySelector('.bkx')?.className,document.querySelectorAll('.bxr').length,document.querySelectorAll('.bxtile').length,(document.querySelector('.bxmeta')||{}).innerText]"))
-    pg.goto(BASE+'#collections');pg.wait_for_timeout(1500);pg.locator('[data-cf="who:sale"]').first.click();pg.wait_for_timeout(1500)
-    pg.locator('a[href^="#basket-"]:not([href="#basket-forsale"]):not([href="#basket-shelf"])').first.click();pg.wait_for_timeout(2200);pg.screenshot(path='/tmp/ks/bx_%s_visitor.png'%tag,full_page=True)
+    pg.goto(BASE+'#games');pg.wait_for_timeout(2500);pg.locator('[data-mpt=lots]').first.click();pg.wait_for_timeout(1500)
+    pg.locator('a.lotr',has_not_text='Your lot').first.click();pg.wait_for_timeout(2200);pg.screenshot(path='/tmp/ks/bx_%s_visitor.png'%tag,full_page=True)
     print('visitor',pg.evaluate("location.hash"),pg.evaluate("[document.querySelector('.bkx')?.className,document.querySelectorAll('.bxtile').length,(document.querySelector('.bxprice')||{}).innerText]"))
     print([e for e in errs if 'ERR_FAILED' not in e][:3])

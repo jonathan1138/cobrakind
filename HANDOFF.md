@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797211242-d34c
+  - Latest version: 1797220013-3fda
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2167,3 +2167,13 @@ Built on top of 1796922100-de63.
 ## Handoff refresh (Dec 13, night)
 - NEW_CHAT.md rewritten for Dec 13 (baskets model, Staged/Live, lots, rules, tests, open items).
 - 38 test scripts pointed at the repo's own helper (`/home/claude/cobrakind/tools/check/l2sheet/harness.py`) instead of a workspace copy; harness default root is now /home/claude/cobrakind.
+
+## Baskets are yours; lots live in the markets (1797220013-3fda)
+- JD (Dec 13): the Baskets tab was "a mess" and buyers couldn't find lots in the markets. Mockup canvas "Baskets and lots mockup" (Design artifact f14b4dee-14c3-45ae-88ac-6b717f9065ed, dark and light rows) then built with JD's changes.
+- **Baskets tab** (`viewCollections`, rewritten): only your own things. Lede "Bundle up what you own and track its value, create your own for sale lots and wishlists." All my stuff card (`.bkall2`: value, change this month from `pfSpark` 30 days, sparkline, Sell some = `bkCopyMove(All my stuff)`, ＋ Add what I own = `openCollAddItem`). Selling (＋ New For Sale Lot) and Wish lists (＋ New Wish list), smaller 12px links (`.bknew2`). Rows `bkRow2` (`.bkr2`): status chip Staged / Live / Live lot; an empty basket shows Add items › (`data-bkadd`) instead of a dead Go live. Go live / Pull back live inside the basket page now. Lines to `#baskets-following` (`viewBkFollow`, followed members' baskets as rows) and `#baskets-done` ("Basket done deals", `viewBkDone`, the archive table). "Shopping for a lot?" card with chips to joined markets that open on their Lots tab (`data-lotsgo`). Gone from the tab: For sale / Showcases / Wanted / Following tabs, kind tabs, search, Markets filter, sort, Active/Archived, the stuff callout. `bkMine` removed.
+- **Lots tab on every market page** (`mpMount` tabs Activity · Top 100 · Trends · Lots · Reviews). `mpLots(key)` (refs filtered by `MPLOT[key]`, fx lines by kind) → `mpLotsTab`: For sale / Wanted switch (`S.ls`), group chips (console / maker / line…, `S.lg`, `MPLOTG` labels), sort (`S.lsort`), rows `lotRow` (`.lotr`, 2-up on desktop), Show 10 more, empty states with Start a for sale lot / Post a wish list. Sample lots added: l5 Bally trio (Noah P.), l6 wanted Williams (Ana R.), l7 Spider-Man Pops (Kim S.).
+- **Item pages** (`itemLots`, run from the itemPage hook): board footer "· Also in N lots, from $X ›" (scrolls to the strip) and an "In N lots" strip of `lotCard`s under the board, with "All lots in this market ›". Market mode only. The old "In baskets for sale" / "Wanted in baskets" sections are taken off (`fillBkHold` removes `#bkhold`).
+- **Member pages**: the Baskets tab is "Lots": Live lots and Showcases sections (`bkAnyRow`); stats show Lots. Listings tab unchanged.
+- **Done Deals**: the Archived switch reads Done Deals on Blotter, Deals, Listings and Baskets (`arcSw`; Messages keeps Archived).
+- **Market hero** (`heroJoin`): title, then the intro line, then Join, its right edge measured to the end of the title's longest line, at every width (divides out the dock scale). Re-run on resize, fonts and route.
+- Tests updated: baskets/stage_live.py (new tab, market page Lots, item lots), new_look.py (visitor via a market lot), all_my_stuff.py. err/err_light clean, jump 48.

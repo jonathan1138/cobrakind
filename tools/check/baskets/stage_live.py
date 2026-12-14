@@ -1,5 +1,5 @@
 """Staged / Live: a basket goes live through the review sheet (each piece, or one lot when it's all one market),
-   pulls back in one tap, an item can be live in one place at a time; Baskets tab sections; Featured lots and the Lots tab in a market.
+   pulls back in one tap, an item can be live in one place at a time; Baskets tab sections; Featured lots and the Lots tab on a console page, the market page Lots tab, In N lots on an item page.
    python3 tools/check/baskets/stage_live.py [light] [desktop]   (screenshots to /tmp/ks/sl_*.png)"""
 import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     J=lambda e:pg.evaluate(e)
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500)
     go(pg,'#baskets',2500);pg.screenshot(path='/tmp/ks/sl_%s_tab.png'%tag)
-    print('tab',J("[document.querySelector('.bkallr')&&document.querySelector('.bkallr').innerText.replace(/\\s+/g,' '),[...document.querySelectorAll('.bkmh h2')].map(h=>h.innerText).join('|'),[...document.querySelectorAll('.bkmr')].map(r=>r.innerText.replace(/\\s+/g,' ')).join(' / ')]"))
+    print('tab',J("[document.querySelector('.bkall2')&&document.querySelector('.bkall2').innerText.replace(/\\s+/g,' '),[...document.querySelectorAll('.bkmh2 h2')].map(h=>h.innerText).join('|'),[...document.querySelectorAll('.bkr2')].map(r=>r.innerText.replace(/\\s+/g,' ')).join(' / ')]"))
     go(pg,'#coll-attic',2200);pg.screenshot(path='/tmp/ks/sl_%s_staged.png'%tag)
     print('bar',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"))
     tap('[data-bkgo]',800);pg.screenshot(path='/tmp/ks/sl_%s_sheet.png'%tag)
@@ -30,7 +30,9 @@ with sync_playwright() as pw:
     # the lot in the Atari market
     go(pg,'#p-atari2600',2800);pg.screenshot(path='/tmp/ks/sl_%s_market.png'%tag)
     print('featured',J("[...document.querySelectorAll('.lotrow .lott')].map(x=>x.innerText).join(' | ')"))
-    tap('[data-tab=lots]',1800);pg.screenshot(path='/tmp/ks/sl_%s_lots.png'%tag);print('lots tab',location:=J("location.hash"),J("document.querySelectorAll('.lotgrid .lotc').length"))
+    tap('[data-tab=lots]',1800);pg.screenshot(path='/tmp/ks/sl_%s_lots.png'%tag);print('lots tab',J("location.hash"),J("document.querySelectorAll('.lotgrid .lotc').length"))
+    go(pg,'#games',2800);tap('[data-mpt=lots]',1500);pg.screenshot(path='/tmp/ks/sl_%s_mplots.png'%tag);print('market page lots',J("[...document.querySelectorAll('[data-mpls]')].map(b=>b.innerText).join('|')"),J("[...document.querySelectorAll('.lotr .lott')].map(x=>x.innerText).join(' | ')"))
+    go(pg,'#g-atari2600-7',2800);print('item lots',J("[(document.querySelector('.lvlots')||{}).innerText,document.querySelectorAll('#ilots .lotc').length]"))
     # mixed basket: one lot not allowed; item already live elsewhere blocks until pulled back
     go(pg,'#coll-mixed',2200);tap('[data-bkgo]',800);pg.screenshot(path='/tmp/ks/sl_%s_mixed.png'%tag)
     print('mixed',J("[document.querySelector('[data-glm=lot]').disabled,document.querySelector('[data-glm].on').dataset.glm,!!document.querySelector('.glwarn'),document.querySelector('[data-glgo]').disabled]"))
@@ -40,7 +42,7 @@ with sync_playwright() as pw:
     pg.locator('#ckask button',has_text='Pull it back').click();pg.wait_for_timeout(1500)
     print('pulled',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"),J("JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.id==='mixed').items.map(i=>i.ask).join(',')"))
     # wish list from the Baskets tab
-    go(pg,'#baskets',2200);tap('[data-bkgor=hunt]',800);print('want sheet',J("[document.querySelector('#gl-h').innerText,document.querySelector('[data-glgo]').innerText]"));tap('[data-glgo]',1800)
-    print('tab after',J("[...document.querySelectorAll('.bkmr')].map(r=>r.innerText.replace(/\\s+/g,' ')).join(' / ')"));pg.screenshot(path='/tmp/ks/sl_%s_tab2.png'%tag)
+    go(pg,'#coll-hunt',2200);tap('[data-bkgo]',800);print('want sheet',J("[document.querySelector('#gl-h').innerText,document.querySelector('[data-glgo]').innerText]"));tap('[data-glgo]',1800)
+    go(pg,'#baskets',2200);print('tab after',J("[...document.querySelectorAll('.bkr2')].map(r=>r.innerText.replace(/\\s+/g,' ')).join(' / ')"));pg.screenshot(path='/tmp/ks/sl_%s_tab2.png'%tag)
     go(pg,'#coll-mystuff',2000);print('all bar',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"))
     print('errs',[e for e in errs if 'ERR_FAILED' not in e][:3])
