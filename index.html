@@ -7027,6 +7027,8 @@ html body :is(#app .cpft>.pgo,#zzstd#zzstd#zzstd#zzstd){flex:none!important;widt
 .pfempty0{margin:10px 0 4px;font-size:14px;line-height:1.45;color:var(--mist)}
 .pfv[hidden]{display:none!important}
 .mkpick .mkph2{margin-top:14px}
+#ncvis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:480px){#ncvis.three{grid-template-columns:1fr 1fr}#ncvis.three [data-nv=mkt]{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -13669,6 +13671,9 @@ async function viewColl(id){
   app.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.sold,re));
   app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
+  /* made with Go to market: Add opens once while it's empty, and the Go live sheet opens as soon as it has something in it */
+  if(mineC.goMkt&&!bkOnMkt(mineC)){if(cc.live.length){delete mineC.goMkt;saveColls();setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openGoLive(mineC,c,cc,re)},350)}
+   else if(st.goMktAsk!==mineC.id){st.goMktAsk=mineC.id;setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openCollAddItem(mineC,re)},350)}}
   app.querySelectorAll('[data-bkcm]').forEach(b=>b.onclick=()=>bkCopyMove(mineC,re));
   (app.querySelector('[data-rename]')||{}).onclick=async()=>{const n=await ckAsk({title:'Rename basket',ok:'Save',input:mineC.name,max:60,clean:true});if(n&&n.trim()){mineC.name=n.trim().slice(0,60);saveColls();re()}};
   (app.querySelector('[data-delcoll]')||{}).onclick=async()=>{if(await ckAsk({title:`Delete "${mineC.name}"?`,body:'The basket and its photos go away. The items stay in the catalog.',ok:'Delete basket',danger:true})){st.colls=st.colls.filter(x=>x.id!==id);saveColls();toast('Basket deleted');NAV.h='baskets'}};
@@ -13933,10 +13938,13 @@ function openNewColl(done,preset,opts){
  <div class="pblk" id="ncphb"><p class="plab">Photos (optional)</p><div class="pphotos p5" id="ncph"></div><p class="small">Up to 5. The first one is the cover.</p></div>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="ncgo" disabled>Create basket</button></div></div>`;
  box.hidden=false;const n=$('#ncn');n.focus();const ph=[];
- const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));if(!O[f.vis])f.vis=W?'private':'show';const g=$('#ncvis');g.classList.toggle('wb',W);
+ /* Go to market (JD, Dec 14): a third choice that posts it as soon as it can. An empty basket has no price, so it opens Add first;
+    once something is in it the Go live sheet opens by itself with the price added up, and Post puts it on the market */
+ const nIt=((opts&&opts.items)||[]).length;if(f.vis==='sale'||f.vis==='want')f.vis='mkt';
+ const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));O.mkt=['Go to market',W?'Post one bid for the lot as soon as you add what you want.':'Post it for sale as soon as it has things in it.'];if(!O[f.vis])f.vis=W?'private':'show';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);
   g.innerHTML=Object.entries(O).map(([k,[l,d]])=>`<button type="button" role="radio" data-nv="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('');
-  $('#ncvn').textContent=W?'Add what you’re after first. When it’s ready, go live from the wishlist and set your bid.':'Add what’s in it first. When it’s ready, go live from the basket and set the price.';
-  n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncstk').style.display=W?'none':'';$('#ncgo').textContent=W?'Create wishlist':'Create basket';
+  const M=f.vis==='mkt';$('#ncvn').textContent=M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, go live from the wishlist and set your bid.':'Add what’s in it first. When it’s ready, go live from the basket and set the price.';
+  n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncstk').style.display=W?'none':'';$('#ncgo').textContent=M?(nIt&&!W?'Create and set price':'Create and add items'):W?'Create wishlist':'Create basket';
   g.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{f.vis=b.dataset.nv;drawVis()})};
  box.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ns;f.vis=f.side==='want'?'private':'show';box.querySelectorAll('[data-ns]').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-checked',y===b)});drawVis()});
  const drawPh=()=>{const g=$('#ncph');g.innerHTML=ph.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}">${k===0?'<i class="pmain">Cover</i>':''}<button type="button" data-nrm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')+Array.from({length:5-ph.length},(_,j)=>`<label class="pph add"><input type="file" accept="image/*" multiple class="ncfile"><span aria-hidden="true">+</span><small>${ph.length+j===0?'Cover':'Photo '+(ph.length+j+1)}</small></label>`).join('');
@@ -13944,7 +13952,7 @@ function openNewColl(done,preset,opts){
   g.querySelectorAll('[data-nrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.nrm,1);drawPh()})};drawPh();
  const go=$('#ncgo');drawVis();n.oninput=()=>{go.disabled=!n.value.trim()};go.disabled=!n.value.trim();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};
- go.onclick=()=>{if(langBlock(box,[['#ncn'],['#ncd']],{verb:'save'}))return;const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis,sale:f.vis==='sale'||f.vis==='want'?{pieces:true}:{},created:Date.now(),items:W?[]:((opts&&opts.items)||[]).map(i=>({...i,added:Date.now()})),photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Wishlist created':'Basket created');done&&done(c.id)};
+ go.onclick=()=>{if(langBlock(box,[['#ncn'],['#ncd']],{verb:'save'}))return;const W=f.side==='want';const c={id:'m'+Date.now().toString(36),side:f.side,stock:!W&&$('#ncstock').checked,name:n.value.trim(),desc:$('#ncd').value.trim(),vis:f.vis==='mkt'?'private':f.vis,sale:{},goMkt:f.vis==='mkt'?1:undefined,created:Date.now(),items:W?[]:((opts&&opts.items)||[]).map(i=>({...i,added:Date.now()})),photos:W?[]:ph,set:(opts&&opts.set)||undefined};st.colls.unshift(c);saveColls();box.hidden=true;toast(W?'Wishlist created':'Basket created');done&&done(c.id)};
 }
 /* pick things out of All my stuff: into an existing basket (target), or into a new one (target null). They stay in All my stuff too */
 /* Copy or move (JD, Dec 13): pick things in this basket, pick where they go (another of your baskets, or a new one), copy or move.

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797261972-7285
+  - Latest version: 1797262862-2a58
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2236,3 +2236,16 @@ JD searched "Madness": 91 items in Search, but "No market matches" in the Add to
 - The input is debounced 160ms. Placeholder: "Search items or markets".
 - Search rows (and the sheet) no longer repeat the year when the sub already has it ("Atari Games 1984, 1984").
 - Test: tools/check/baskets/add_search.py [light]. Madness, "zelda 1991" and stern give the same counts and top 5 in both places, and adding the first result saves it.
+
+## Go to market on new baskets (1797262862-2a58)
+JD wanted a "Go to market" choice in New basket so a basket posts right away. Because an empty basket has no price, it posts as soon as it can:
+- `openNewColl` gives a third option, `mkt`, labelled "Go to market". Have: "Post it for sale as soon as it has things in it." Want: "Post one bid for the lot as soon as you add what you want."
+  - Old callers that pass vis 'sale' or 'want' (`data-newbk`) now preselect it.
+  - The button says "Create and add items", or "Create and set price" when items came from Copy or move.
+  - The grid is 3 across; on phones ≤480px it is 2 across with Go to market full width (`#ncvis.three`).
+- The basket is created staged as 'private' with `goMkt:1`.
+- The basket view (mine): while `goMkt` is set and the basket is not on the market:
+  - Empty: it opens `openCollAddItem` once per session (`st.goMktAsk`).
+  - Has items: it deletes `goMkt` and opens `openGoLive` (price summed); Post puts it live.
+  - Not yet leaves it Staged with the normal Go live button.
+- Test: tools/check/baskets/go_market.py [light]. It runs have and want end to end: create → Add sheet → add Marble Madness → Go live sheet → Post → vis sale/want, and the sheet does not reopen afterwards.
