@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797259094-9959
+  - Latest version: 1797259791-f017
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2215,3 +2215,6 @@ Built on top of 1796922100-de63.
 
 ## First-load animation (1797259094-9959)
 - The static "Loading the catalog" text in `#app` is now `.ckload` (role=status): a marigold dot (`--cobra`) and a cyan dot (`--kind`) slide together in the screen's centre, pulse as they touch and part, 1.4s loop (CSS keyframes `ckldm`/`ckldc`), with "Loading the catalog" small underneath. Fixed and centred on the whole screen; light mode gets the light colours through the tokens; reduced motion shows the two dots still. Gone as soon as the first page renders. JD picked this ("meet in the middle") from three options.
+
+## Board post box (1797259791-f017)
+- JD: the hint text in the board's post box was too big. The box stays 16px for typing (iPhone zooms into smaller boxes) but its placeholder is 13.5px in the mist colour, like the board's other text; the box is a bit shorter; Post sits at the right at its own width (it had stretched across the row), the 0 of 500 counter at the left.
