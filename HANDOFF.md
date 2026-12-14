@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797280317-8d98
+  - Latest version: 1797280733-afb5
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2425,3 +2425,11 @@ JD: "be as clear as we can, check all spots".
 - The `.pfrf` foreground matches the card so swipe actions still slide under it.
 - The pull bar is slightly darker (alpha .45 dark, .5 light).
 - Check: tools/check/baskets/holdings_look.py (shots /tmp/ks/hold_*).
+
+## Board renamed Basket Message Board (1797280733-afb5)
+- Renamed to "Basket Message Board" in three places:
+  - The basket's board section header (`.cbt`).
+  - The action-row button (`.pfa.pfbd`; it wraps to three lines).
+  - The screen-reader label on the post box.
+- The action-row labels can now wrap (`.pfacts .pfa` white-space normal, `flex:1 1 0`). At 340px "Copy or move" used to run into "Photos".
+- Test: tools/check/baskets/board_name.py.
