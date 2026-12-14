@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797271652-a15a
+  - Latest version: 1797272331-e158
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2312,3 +2312,10 @@ JD: "Rename things to items."
   - Second set: graphite, slate, stone, silver, mauve grey, plum.
   - Silver is unreadable in dark mode (white + on a light circle).
 - Script: tools/check/baskets/wl_color_mock.py; edit OPTS to try others.
+
+## All my stuff stone with marigold, want lists marigold (1797272331-e158)
+- Current colour scheme:
+  - All my stuff (basket page `.pfw.isall` and Baskets tab `.bkall2`): `--stc = color-mix(--stn 70%, --ckm)`. `--stn` is stone, #B5ADA3 in dark and #9E968C in light (pre-flip).
+  - Selling baskets: cyan `--kind`.
+  - Want lists: marigold `--ckm`.
+- `--wlc` (slate) is still defined but unused.
