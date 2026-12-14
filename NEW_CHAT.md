@@ -28,7 +28,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1797254904-748d**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797256142-6b42**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json` (markets.json with price ticks `tk`, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, mtg, search), `data/geo/` map regions |
 | Tests | `tools/check/` (err.py, err_light.py, jump.py, plus folders: `baskets/`, `chat/`, `trade/`, `l2sheet/`, `onboarding/`, `housekeeping/`). Test helper: `tools/check/l2sheet/harness.py` |
@@ -157,7 +157,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 ## 9. Tests worth knowing (all under `tools/check/`)
 
 - Core: `err.py`, `err_light.py`, `jump.py` (48). Market heroes: `hero_sweep.py [light]` (0 fails).
-- Baskets: `baskets/stage_live.py` (Staged/Live, review sheet, one place at a time, lots, Baskets tab), `portfolio.py`, `portfolio_sheet.py` (real CDP touches), `all_my_stuff.py`, `private.py`, `pieces.py`, `new_look.py`. Args: `[light] [desktop]`; screenshots go to `/tmp/ks/` (create it).
+- Baskets: `baskets/settings_scroll.py` (settings card scrolls, docks after), `baskets/stage_live.py` (Staged/Live, review sheet, one place at a time, lots, Baskets tab), `portfolio.py`, `portfolio_sheet.py` (real CDP touches), `all_my_stuff.py`, `private.py`, `pieces.py`, `new_look.py`. Args: `[light] [desktop]`; screenshots go to `/tmp/ks/` (create it).
 - Chat / deals: `chat/flow_shots.py`, `flow_actions.py`, `counter_cap.py`, `offer_expiry.py`, `tick_counter.py`, `listing_gone.py`, `deal_done.py`, `room_layout.py`, `keyboard.py`.
 - Trades: `trade/trade_flow.py`, `trade_more.py`, `ticket_switch.py`, `muted_colours.py`, `trade_takes_out.py`.
 - Sheets and back: `l2sheet/pull_down.py`, `swipe_test.py`, `back_frames.py`, `back_stop.py`, `scroll_perf.py`; `map_card.py`, `sheet_drag.py`, `facet_selectall.py`, `search_basket.py`, `onboarding/wizard.py`, `hero_gap.py`.

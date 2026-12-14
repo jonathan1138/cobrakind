@@ -6318,7 +6318,7 @@ html body #intm .pgo.pubgo{background:#67E8F9!important;background-image:none!im
 /* card art (Pokémon, Magic) in a listing's photo: the card at its own shape, centred, not stretched into a tall dark column */
 html body .cv .ppart>.tcob{height:auto!important;width:min(46%,220px)!important;max-width:220px!important;aspect-ratio:63/88!important;flex:none!important;max-height:100%}
 /* a menu open in a box that docks (Browse on an item page) sits above the boxes after it: each docking box is its own layer on phones */
-html body :is(.lfx,.lfel):has(.menu:not([hidden]),[aria-expanded="true"]){position:relative;z-index:40!important}
+html body :is(.lfx,.lfel):has(.menu:not([hidden]),[aria-expanded="true"]:not([aria-controls="pfset"])){position:relative;z-index:40!important}
 /* phones (JD, Dec 12): the listing's buy / sell bar runs edge to edge, square, with less padding */
 @media(max-width:760px){
  html body #app .dock.ppdock{padding:0!important;gap:0!important;border-top:0!important}
@@ -13594,7 +13594,7 @@ async function viewColl(id){
   el.addEventListener('click',f);if(el.tagName==='P')el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
  app.querySelectorAll('[data-askpc]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.askpc);if(W){const pb=open?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):roundP(x.fair||0);const th=startContact({t:x.t,href:x.href,side:'want',price:pb,label:'Wanted in '+c.name},who,'msg',`Hi, I have ${x.t}, from your want basket "${c.name}". Still looking for one?`);NAV.h='messages-'+th.id;return}const th=startContact({t:x.t,href:x.href,side:'sell',price:x.ask,label:'From the basket '+c.name},who,'msg',`Hi, is ${x.t} from your basket "${c.name}" still available on its own?`);NAV.h='messages-'+th.id});
  if(mineC){
-  {const g=app.querySelector('[data-pfset]'),ps=$('#pfset');if(g&&ps){const tog=v=>{ps.hidden=!v;g.setAttribute('aria-expanded',v);g.classList.toggle('on',v);if(v)ps.scrollIntoView({behavior:'smooth',block:'nearest'});else g.focus({preventScroll:true})};
+  {const g=app.querySelector('[data-pfset]'),ps=$('#pfset');if(g&&ps){const tog=v=>{ps.hidden=!v;g.setAttribute('aria-expanded',v);g.classList.toggle('on',v);lfMeasure();if(v)ps.scrollIntoView({behavior:'smooth',block:'nearest'});else g.focus({preventScroll:true})};
    g.onclick=()=>tog(ps.hidden);const x=ps.querySelector('[data-pfsetx]');if(x)x.onclick=()=>tog(false)}}
   {const sc=app.querySelector('.pfw .pfscroll');if(sc&&pfsc)sc.scrollTop=pfsc;const t=app.querySelector('.pfh .pfpull');if(t)t.onclick=e=>{e.preventDefault();pfTabTap()}}
   app.querySelectorAll('[data-pfr]').forEach(b=>b.onclick=()=>{st.pfRange=b.dataset.pfr;re()});
@@ -14225,6 +14225,9 @@ function lfUnstyle(el){const s=el.style;s.transform=s.opacity=s.transformOrigin=
 function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(LF.ro)LF.ro.disconnect();LF.obs=[];LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;LF.sh=null;LF.pe=false}
 function lfMeasure(){
  if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
+ /* basket settings open (JD, Dec 14): the page scrolls plainly so the whole settings card can be read; the holdings sheet
+    neither pins nor slides over it until the card is closed */
+ {const ps=app.querySelector('.pfw>#pfset');if(ps&&!ps.hidden){if(LF.on||LF.els.length)lfOff();const h=app.querySelector('.pfw>.pfh');if(h)h.classList.remove('mppin');return}}
  /* the sheet: the item board, or (Dec 11, JD) a market page's panel (#band, Activity / Top 100 / Market stats / Reviews).
     What recedes is everything before it: the board's siblings, or the boxes before #band (crumb, hero, Explore row) */
  const bk=app.querySelector('.book.gbk')||app.querySelector('#band.mpband .hotb.mpb')||app.querySelector('.pfw>.pfh');if(!bk||bk.closest('#l2m')||!bk.parentElement){if(LF.on||LF.els.length)lfOff();return}

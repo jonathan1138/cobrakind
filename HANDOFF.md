@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797254904-748d
+  - Latest version: 1797256142-6b42
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2197,3 +2197,9 @@ Built on top of 1796922100-de63.
 - **Basket board folds** (`boardHTML`, `cbOpen`, `bindBoard`): closed by default on every basket page (yours and visitors'), header "Board N ›" toggles it, the Board action at the top opens it and scrolls to it; open state per basket in `st.cbOpen` (this session).
 - **Add sheet** (`openCollAddItem`): one column; All markets first, "Suggested for this basket N" is a folded `<details class="mkpane sg mksg">` under it.
 - JD says a major basket revamp is coming next.
+
+## Basket settings card: readable, no ghosting (1797256142-6b42)
+- JD: with Basket settings open, the card couldn't be read in full (any scroll snapped to the dock and the holdings sheet slid over it), and when docked the band's buttons showed through, faded, over the header and the sheet.
+- Ghosting: the rule that lifts a docking box when a menu in it is open (`:is(.lfx,.lfel):has(.menu:not([hidden]),[aria-expanded="true"])`, z-index 40) also matched the settings gear (aria-expanded=true), so the whole band sat above the header and the sheet. The gear (`aria-controls="pfset"`) is now left out.
+- Scrolling: `lfMeasure` turns the sheet effect off while `.pfw>#pfset` is open (lfOff, `.pfh` loses `mppin`), so the page scrolls normally through the card and the holdings follow it; the settings toggle re-runs `lfMeasure`, and closing docks again.
+- Test: tools/check/baskets/settings_scroll.py [light].
