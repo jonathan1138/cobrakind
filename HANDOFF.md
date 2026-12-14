@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797265142-d5c1
+  - Latest version: 1797265910-2905
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2254,3 +2254,14 @@ JD wanted a "Go to market" choice in New basket so a basket posts right away. Be
 - New basket: on phones (≤760px) Private / Showcase / Go to market (wishlist: Wishlist / Shared / Go to market) now sit in one row as titles only (`#ncvis.three`).
 - The picked option's description moves to the start of the note line under the row (`.ncvd`, bold bone colour, hidden above 760px).
 - Checked at 390 and 340px in dark and light: one row, no overflow.
+
+## No stock photos on baskets; Add sheet 95% tall (1797265910-2905)
+- Stock photos are gone from have baskets.
+  - `bkStock=c=>bkWant(c)`.
+  - The "Use stock photos" switch is removed from New basket and from the basket settings panel (`stockH=''`).
+  - New baskets save `stock:false`. Your own photos still work; an item without one shows its drawing. Wishlists keep catalogue pictures.
+- The Add to a basket sheet on phones is `height:95dvh`, a flex column. `#mkright` is the one scroll (its `.mklist`s are uncapped), and Suggested stays below, capped at 28vh.
+- PENDING, mock sent to JD and not built yet: basket card colours by kind. All my stuff green (`--upc`), selling baskets cyan (`--kind`), wishlists marigold (`--ckm`, as now).
+  - The plan is an accent `--pfac` on `.pfb` that drives `--pfbg`/`--pfb2`, the Add circle and the gear-on state.
+  - It needs an `isall` class on `.pfw` for All my stuff.
+  - Mock script: tools/check/baskets/card_colors_mock.py now|new (injects the CSS).
