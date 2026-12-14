@@ -6968,6 +6968,19 @@ html[data-theme=light] .bkshop2{background:var(--ckl-bg,#000)}
 .lotr.sc .lotp b{color:var(--bone);font-weight:500}
 .mlh{margin:16px 0 0;font-size:var(--t-xl,15px);font-weight:600}.mlh small{font-weight:400;color:var(--mist);margin-left:4px}
 .mlsub{margin:2px 0 0;color:var(--mist)}.mlh+.lotrs.one{margin-top:10px}.mlsub+.lotrs.one{margin-top:10px}
+/* MARKET HERO, one layout (JD, Dec 13 night): see heroFix. Ids in :is() beat every older hero rule */
+html body :is(.w.hero.mhx,#zzhx#zzhx#zzhx#zzhx#zzhx){display:block!important;grid-template-columns:none!important;grid-template-rows:none!important;min-height:0!important}
+html body :is(.w.hero.mhx>.mhero,#zzhx#zzhx#zzhx#zzhx#zzhx){display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;column-gap:clamp(12px,3vw,48px);margin:16px 0 6px;position:relative}
+@media(min-width:761px){html body :is(.w.hero.mhx>.mhero,#zzhx#zzhx#zzhx#zzhx#zzhx){grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:24px 0 10px}}
+html body :is(.w.hero.mhx .mhl,#zzhx#zzhx#zzhx#zzhx#zzhx){display:flex!important;flex-direction:column;justify-content:center;gap:8px;min-width:0;grid-column:1!important;grid-row:1!important;margin:0!important;padding:0!important}
+html body :is(.w.hero.mhx .mhl>h1,#zzhx#zzhx#zzhx#zzhx#zzhx){margin:0!important;padding:0!important;font-size:clamp(22px,calc(14px + 2.2vw),42px)!important;line-height:1.08!important;max-width:none!important;align-self:stretch!important;grid-row:auto!important;grid-column:auto!important;text-wrap:balance;overflow-wrap:break-word}
+html body :is(.w.hero.mhx .mhl>.lede,#zzhx#zzhx#zzhx#zzhx#zzhx){margin:0!important;max-width:none!important;font-size:clamp(13px,calc(11px + .35vw),15.5px)!important;line-height:1.45!important;grid-row:auto!important;grid-column:auto!important;text-wrap:pretty}
+html body :is(.w.hero.mhx .mhl>.mjrow,#zzhx#zzhx#zzhx#zzhx#zzhx){display:flex!important;justify-content:flex-end!important;margin:4px 0 0!important;order:99;grid-row:auto!important;grid-column:auto!important}
+html body :is(.w.hero.mhx .mhl>.mjrow>.mjoin,#zzhx#zzhx#zzhx#zzhx#zzhx){margin:0!important}
+html body :is(.w.hero.mhx .mhr,#zzhx#zzhx#zzhx#zzhx#zzhx){display:flex!important;align-items:center;justify-content:center;grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:stretch!important;position:static!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body :is(.w.hero.mhx .mhr::before,.w.hero.mhx .mhr::after,#zzhx#zzhx#zzhx#zzhx#zzhx){display:none!important}
+html body :is(.w.hero.mhx .mhr>*,#zzhx#zzhx#zzhx#zzhx#zzhx){display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:clamp(110px,22vw,290px)!important;margin:0 auto!important;zoom:1!important;transform:none!important;position:static!important}
+@media(max-width:560px){html body .w.hero.mhx .mhl>h1 br{display:none}}
 </style>
 </head>
 <body>
@@ -12220,10 +12233,19 @@ async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf
    (the right of its longest line). Measured, so it holds at every width and when the title wraps; the page may be part
    docked (a uniform scale on the hero), so the measure is divided by that scale */
 function heroJoin(){app.querySelectorAll('.mjrow').forEach(r=>{const b=r.firstElementChild,t=r.parentElement&&r.parentElement.querySelector(':scope>h1');if(!b||!t)return;
+ if(r.closest('.mhl')){r.style.justifyContent='';b.style.marginLeft='';return}
  const rg=document.createRange();rg.selectNodeContents(t);const R=[...rg.getClientRects()].filter(x=>x.width>0);if(!R.length)return;
  const right=Math.max(...R.map(x=>x.right)),hb=r.getBoundingClientRect(),s=r.offsetWidth?hb.width/r.offsetWidth:1;
  r.style.justifyContent='flex-start';b.style.marginLeft=Math.max(0,Math.round((right-hb.left)/(s||1)-b.offsetWidth))+'px'})}
 addEventListener('resize',()=>{clearTimeout(heroJoin.t);heroJoin.t=setTimeout(heroJoin,60)});
+/* MARKET HERO, one layout for every market and width (JD, Dec 13 night). The page's markup is regrouped before it paints:
+   the Market / Explore bar, then two halves: left the title, the intro and Join (pegged to the half's right edge, last row),
+   centred top to bottom; right the market's picture, scaled to its half at every width, phones included. The old per-width
+   hero rules stop matching once the picture and text leave their old wrappers */
+function heroFix(){const h=app.querySelector(':scope>.w.hero:not(.solo):not(.mhx)');if(!h)return;const a=h.querySelector('.heroart'),t=h.querySelector('h1');if(!a||!t)return;
+ const inner=t.parentElement,bar=inner.querySelector(':scope>.brbar');const M=document.createElement('div'),L=document.createElement('div');M.className='mhero';L.className='mhl';
+ [...inner.children].forEach(e=>{if(e!==bar)L.appendChild(e)});a.classList.add('mhr');M.append(L,a);h.classList.add('mhx');h.replaceChildren(...(bar?[bar]:[]),M)}
+new MutationObserver(heroFix).observe(app,{childList:true});
 addEventListener('ck:routed',()=>requestAnimationFrame(heroJoin));
 try{document.fonts.ready.then(()=>heroJoin())}catch(e){}
 async function favList(){const I=await aggIndex();return [...st.interests].filter(s=>I.catTab[s]).map(s=>({s,n:I.names[s],t:TABS.find(t=>t[0]===I.catTab[s])[1],href:'#'+(LIVE[s]||'cat-'+s),live:!!LIVE[s]}))}

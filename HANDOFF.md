@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797220378-cd49
+  - Latest version: 1797221564-e342
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2180,3 +2180,9 @@ Built on top of 1796922100-de63.
 
 ## Basket page header no longer floats (1797220378-cd49)
 - JD: on someone else's basket page the top block (owner, name, bid, buttons) stuck to the top of the screen as a see-through blurred layer over the header and the items. It was a `<header>` element, so the app header's own rule (`header{position:sticky;top:0;z-index:10;backdrop-filter:blur}`) applied to it. It is now `<section class="bxsh2" aria-label="About this basket">` and scrolls away with the page. Don't use `<header>` inside pages.
+
+## Market hero: one two-half layout everywhere (1797221564-e342)
+- JD: the title / intro / Join / picture block on market pages kept breaking on smaller screens; asked for two halves. Rather than patch the many old per-width rules, `heroFix()` (MutationObserver on #app childList, so it runs before paint) regroups any `.w.hero:not(.solo)` with a `.heroart`: the Market / Explore bar first, then `.mhero` = `.mhl` (h1, intro, anything else, Join last via order) + `.mhr` (the picture). The hero gets `.mhx`; old rules that matched `.w.hero:has(>.heroart)` or `.w.hero>div` stop applying.
+- CSS block "MARKET HERO, one layout": `:is(…,#zzhx×5)` beats the old rules. Phones: columns 1.3fr / 1fr; 761px up: equal halves. Left half centred top to bottom; title `clamp(22px, 14px + 2.2vw, 42px)` balanced wrap; intro 13–15.5px; Join on the left half's right edge, last row (`heroJoin` now skips `.mhl`). Picture scales to its half (`max-height: clamp(110px, 22vw, 290px)`), no panel, shown on phones too. Under 560px the `<br>` in the games titles is ignored so the title flows.
+- Fixed markup isn't changed; `fitHeroArt` no longer matches (left in, inert). Hub (`.hubhd`) and Jobs (`.jobhero`) heroes are `.solo` and untouched.
+- New test `tools/check/hero_sweep.py [light]`: 11 markets × 10 widths (340–1440); checks Join on the half's right edge, picture ≥70px in the right half, no overlap, nothing off screen, title not clipped; contact sheets `/tmp/ks/hero_<d|l>_<market>.png`. 0 fails dark and light. err/err_light clean, jump 48, dock_test pinball ok.
