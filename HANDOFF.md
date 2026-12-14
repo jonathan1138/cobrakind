@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797286659-e974
+  - Latest version: 1797287331-5786
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2526,3 +2526,15 @@ JD reported: "when it docks to top rounded corners flip to square then it kind o
 **Tests**
 - tools/check/sheets_dock_px.py `<dpr> <l|k>`: approach radii and docked/end positions for 5 pages.
 - l2sheet/dock_test.py: S updated to the new formula.
+
+## Rising, chip spacing, message headers, Done Deals in Messages (1797287331-5786)
+- Holdings chips: "Gaining" is renamed "Rising". There is now a 14px gap between the chips row and the list.
+- Messages:
+  - Each market group header (`.thg>summary`) is grey like a market card header: rgba .05 fill with a .10 line under it. The conversations stay white.
+  - The Active / Archived switch now reads "Done Deals" here too (`arcSw` now uses Done Deals everywhere). Empty-state texts were updated to match.
+- PENDING: JD asked for mock-ups of a grey-outlined holdings sheet with white content (his earlier tries "didn't work"). Four options were sent (/tmp/ks/holdings_options.png, script tools/check/baskets/holdings_options_mock.py):
+  - A: grey tray, white cards float on it
+  - B: white sheet, list in a grey well
+  - C: pale grey sheet, white table with dividers
+  - D: grey frame, one white rounded inner card with dividers
+  - Awaiting his pick.
