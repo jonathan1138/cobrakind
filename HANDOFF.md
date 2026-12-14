@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797277579-7d5f
+  - Latest version: 1797278177-aa6d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2370,3 +2370,9 @@ JD rejected pale green, went back to stone with marigold, and swapped it with th
 - **Wording.** The pieces total reads "Total across listings" (wants: "Total across your wants").
 - **The lot hint** is "**A lot needs everything in one market.** **This one spans N markets** - <markets>." The second bold part is red (`.glred`, `--dnc`).
 - **Test:** tools/check/baskets/go_live_chips.py (every chip, pieces and lot).
+
+## Go live renamed Sell These (1797278177-aa6d)
+- **Sell baskets:** the staged bar's button (`data-bkgo`) now reads "Sell These".
+- **Staged hint:** "Get it ready, then tap Sell These." The empty version reads "…then tap Sell These and set the price."
+- **Want lists:** still say Go live.
+- **Unchanged:** the sheet title ("Go live with the …").
