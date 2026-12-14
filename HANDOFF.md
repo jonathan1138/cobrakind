@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797272800-9de0
+  - Latest version: 1797273223-f36b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2326,3 +2326,11 @@ JD: "Rename things to items."
 - `--stc` is `color-mix(--stn 85%, --ckm)`, a sage with a touch of gold.
 - Selling stays cyan and want lists marigold.
 - Tried and rejected so far: bright green (`--upc`), slate, stone with marigold.
+
+## FINAL basket card colours (1797273223-f36b)
+JD rejected pale green, went back to stone with marigold, and swapped it with the wants marigold. Current scheme:
+- All my stuff: marigold `--ckm` (basket page `.pfw.isall` and Baskets tab `.bkall2`).
+- Selling baskets: cyan `--kind`.
+- Want lists: stone with marigold, `--stc = color-mix(--stn 70%, --ckm)`. `--stn` is #B5ADA3 dark / #9E968C light.
+- `--wlc` (slate) is defined but unused.
+- JD said he'll "live with it"; don't revisit unless he asks.
