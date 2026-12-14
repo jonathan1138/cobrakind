@@ -7104,7 +7104,6 @@ html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html
  html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{border-top-left-radius:calc(var(--r) * var(--sq,1))!important;border-top-right-radius:calc(var(--r) * var(--sq,1))!important;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(0,0,0,.35)!important}
  html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(255,255,255,.09)!important}
- html body .pfw>.pfh.attop,html body .book.gbk.attop,html body #band.mpband .hotb.mpb.attop{border-top-width:0!important}
  html body .attop>.lfsh{display:none!important}
  /* a pinned sheet ends the page: no rubber-band bounce past the dock, which slid it under the header for a moment */
  html:has(.pfw>.pfh.mppin),html:has(#band.mpband .hotb.mpb.mppin),html:has(.pfw>.pfh.mppin) body,html:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}}
@@ -7126,8 +7125,6 @@ html body #band.mpband .hotb.mpb.mppin>.mppanel{border-bottom-left-radius:12px;b
    top bar's colour just above its top edge, and the receding page is hidden once the sheet is up. The docked list fades out at the bottom
    instead of cutting a card in half */
 @media(max-width:760px){
- html body .pfw>.pfh.attop,html body .book.gbk.attop,html body #band.mpband .hotb.mpb.attop{box-shadow:0 -3px 0 0 var(--hdbg,var(--pg)),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)!important}
- html[data-theme=light] body .pfw>.pfh.attop,html[data-theme=light] body .book.gbk.attop,html[data-theme=light] body #band.mpband .hotb.mpb.attop{box-shadow:0 -3px 0 0 var(--hdbg,var(--pg)),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(255,255,255,.09)!important}
  html:has(.pfw>.pfh.attop) .lfx,html:has(.book.gbk.attop) .lfx,html:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
  html body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
  html body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}}
@@ -14430,7 +14427,7 @@ function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(L
 /* a pinned sheet's height is set so the page ends exactly where it docks: its top then lands within the header's last pixel
    (never a gap, never more than 1px under). Layout positions have fractions, so this checks the result and nudges the cut */
 function pinCut(bk,hb){for(let i=0;i<4;i++){const tD=bk.getBoundingClientRect().top+scrollY,mx=document.documentElement.scrollHeight-innerHeight,t=tD-mx;
- if(t<=hb+.05&&t>hb-1)return;const d=t>hb?-Math.ceil(t-hb-.05):Math.floor(hb-t);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
+ if(t>=hb&&t<hb+1)return;const d=t<hb?Math.ceil(hb-t):-Math.floor(t-hb);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
 function lfMeasure(){
  if(innerWidth>760){if(LF.on||LF.els.length)lfOff();return}
  /* basket settings open (JD, Dec 14): the page scrolls plainly so the whole settings card can be read; the holdings sheet
@@ -14456,7 +14453,7 @@ function lfMeasure(){
  if(!L.length){lfOff();return}
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
  /* docks exactly at the header's bottom edge (JD, Dec 14: precise, flush). Rounded up, so a fraction of a pixel tucks under the header and no sliver of the page shows */
- const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.ceil(top-hb),max);if(S<40){lfOff();return}
+ const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.floor(top-hb),max);if(S<40){lfOff();return}
  const css=LFCSS&&!(()=>{try{return localStorage.getItem('ck-lfjs')}catch(e){return null}})();
  const keep=new Set(L.map(x=>x.el));LF.els.forEach(x=>{if(!keep.has(x.el))lfUnstyle(x.el)});
  if(LF.sh&&LF.sh.parentElement!==bk){LF.sh.remove();LF.sh=null}
@@ -14951,10 +14948,10 @@ function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el
 {let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
  const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=innerWidth<=760;
   /* corners square off smoothly over the last 28px of the way up, not in one flip */
-  const k=ph?Math.max(0,Math.min(1,(t-h)/28)):1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
-  {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+2.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
+  const k=1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
+  {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+1.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
   /* a pinned sheet docks at the end of the page: its top must end within the header's last pixel (never a gap, never more than 1px under); if a size change left it off, correct the cut once */
-  if(ph&&p.classList.contains('mppin')){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t>h+.05||t<=h-1)&&Math.abs(t-h)<8)pinCut(p,h)}};
+  if(ph&&p.classList.contains('mppin')){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t<h||t>=h+1)&&Math.abs(t-h)<8)pinCut(p,h)}};
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797289299-ba9e
+  - Latest version: 1797290340-f107
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2560,3 +2560,21 @@ JD sent "😳😞" with a docked basket screenshot. On his iPhone, beige bits of
 **Not verified**
 - There is no WebKit here, so the device-specific gap is covered rather than reproduced.
 - JD hasn't said exactly what upset him; asked him to point at it.
+
+## Sheets keep their shape and stop just below the top bar (1797290340-f107)
+This is the docking model now; it replaces the square-off attempts. JD's screenshots showed corners squaring as the sheet neared the top and then, on release, the sheet "goes under the header": a square, borderless top merges with the bar and reads as tucked under it.
+
+**New model, for the holdings, L2 and market sheets**
+- The sheet NEVER changes shape: rounded corners and the thin ring all round, at rest and docked. `--sq` is pinned to 1.
+- The `.attop` square styles and the 3px top strip are removed.
+- It docks with its top edge inside the first pixel BELOW the header: `top ∈ [hb, hb+1)`, never under it.
+  - L2: `S = floor(top - hb)`.
+  - Pinned sheets: `pinCut` targets `[hb, hb+1)`, and the page ends exactly there.
+- `.attop` (top ≤ hb + 1.5) now only hides the receding page (`.lfx` opacity 0), so the rounded corners show the plain page.
+- Kept: overscroll none, and the docked list fading in and out.
+
+**Measured at DPR 3, light and dark** (header bottom 65): basket 65.86, L2 65.19, #games 65.44, #pinball 65.81, with max scroll equal to the dock.
+
+**Touch dock_test:** every swipe lands exactly on the dock (480), and the next swipe scrolls the column without moving the page.
+
+**Tests:** `dock_test` S and `sheets_dock_px` thresholds updated.

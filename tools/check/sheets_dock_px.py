@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         for i in range(160):
             m=pg.evaluate(M);pg.evaluate("window.scrollBy(0,%d)"%(5 if m['top']-m['hdr']>6 else 1));pg.wait_for_timeout(12);m=pg.evaluate(M)
             if m['top']-m['hdr']<40:path.append((round(m['top']-m['hdr'],1),m['rad'],m['sq']))
-            if m['top']<=m['hdr']+0.01:break
+            if m['top']<=m['hdr']+0.99:break
         pg.wait_for_timeout(1500);m=pg.evaluate(M);print(DPR,h,'dock',m,'| approach',path[::3][:8])
         if 'g-snes' not in h:
             pg.evaluate("window.scrollTo(0,99999)");pg.wait_for_timeout(700);pg.evaluate("window.scrollTo(0,99999)");pg.wait_for_timeout(700);print(DPR,h,'  end',pg.evaluate(M))
