@@ -6736,7 +6736,7 @@ html[data-theme=light] .bxitems .bxr .bxart{background:#141414}
 @media(max-width:760px){.bxitems{margin-left:-4px;margin-right:-4px;padding:4px 12px 6px}}
 .pfw{max-width:760px;margin:0 auto;padding-top:10px}
 .pfb{--pfbg:color-mix(in srgb,var(--ckm) 15%,var(--pg));--pfb2:color-mix(in srgb,var(--ckm) 30%,var(--pg));background:var(--pfbg);border-radius:20px;padding:12px 16px 16px;color:var(--bone)}
-.pft{display:flex;align-items:center;justify-content:space-between}
+.pft{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pftx{min-width:0}.pfw>.crumb{margin:0 0 10px}
 .pfback{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mist);text-decoration:none}.pfback svg{width:16px;height:16px}
 .pfgear{width:36px;height:36px;border-radius:50%;border:0;background:var(--pfb2);color:var(--bone);display:grid;place-items:center;cursor:pointer}.pfgear.on{background:var(--ckm);color:#0B0A08}
 .pfk{margin:6px 0 0;font-size:12px;color:var(--mist)}
@@ -12460,7 +12460,7 @@ async function viewWelcome(){
  const F=[
   ['Fair value and last deal','Every item shows what it really sold for, the spread, and a fair value by condition and edition.','<path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/>','#home'],
   ['Watchlist','Star anything and follow its price. Moves show at a glance.','<path d="M12 3.5 L14.5 8.8 L20.2 9.5 L16 13.4 L17.1 19 L12 16.2 L6.9 19 L8 13.4 L3.8 9.5 L9.5 8.8 Z"/>','#watchlist'],
-  ['Sets','Checklists built from the catalog. See what you have and what is still missing.','<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 12 L11 15 L16 9"/>','#sets'],
+  ...(SETS_ON?[['Sets','Checklists built from the catalog. See what you have and what is still missing.','<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 12 L11 15 L16 9"/>','#sets']]:[]),
   ['Messages and deals','Offers, counters and a deal both sides confirm, step by step to the handoff.','<path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/>','#messages'],
   ['Ratings and reviews','Honest notes on items and on people: Good Stuff, or Not Great.','<path d="M4 18.5 V6 H20 V15.5 H8 Z M8 9.5 H16 M8 12.5 H13"/>','#me-reputation'],
   ['Start a market','Anything the catalog does not have yet gets its own market, with its own board.','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5 V15.5 M8.5 12 H15.5"/>','#new-market'],
@@ -13122,7 +13122,7 @@ async function viewCollections(){
  const empty=f.who==='fol'?[st.follows.length?'The people you follow have no baskets out yet.':'You are not following anyone yet.','Open a member profile from a listing or a basket and tap Follow.']:f.who==='mine'?['No baskets yet.','Start one here, or tap Add to a basket on any item page.']:f.who==='sale'?['No baskets for sale yet.','Put one of yours up for sale from its page.']:f.who==='want'?['No want baskets yet.','Start a want basket: a wish list you can keep, share, or post with one bid for the lot.']:['Nothing here yet.','Showcases are baskets members show off but are not selling.'];
  const tabs=[['mine',`My baskets${mineA.length?' ('+mineA.length+')':''}`],['show','Showcases'],['sale',`For sale${nSale?' ('+nSale+')':''}`],['want',`Wanted${nWant?' ('+nWant+')':''}`],['fol',`Following${st.follows.length?' ('+st.follows.length+')':''}`]];
  const KINDS=[['all','All'],['Video games','Games'],['hw','Consoles'],['Pinball','Pinball'],['Cars','Cars'],['Funko Pop','Funko']];
- app.innerHTML=`<div class="w"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Group items from any market, then track them, showcase them or sell them as one.</p></div><span class="bkhb"><a class="pa ghost" href="#sets">Sets</a></span></div>
+ app.innerHTML=`<div class="w"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Group items from any market, then track them, showcase them or sell them as one.</p></div>${SETS_ON?'<span class="bkhb"><a class="pa ghost" href="#sets">Sets</a></span>':''}</div>
  ${bkFlow(f.who==='want',f.who)}
  <section class="bkboard" aria-label="Baskets">
   <div class="bkbtop"><button type="button" class="bkbtn a" data-newwant="1">Basket what I want</button><div class="bkbtabs" role="tablist" aria-label="Show">${tabs.map(([v,l])=>`<button role="tab" type="button" class="pill${f.who===v?' on':''}" data-cf="who:${v}" aria-selected="${f.who===v}">${l}</button>`).join('')}</div><button type="button" class="bkbtn b" data-newcoll="1">Basket what I have</button></div>
@@ -13180,7 +13180,7 @@ async function viewColl(id){
    <label class="pf tg"><span>${W?'Take single pieces too<small>Sellers can offer you one item. When you find one, your bid drops by that piece\'s share of what is left.</small>':'Sell single pieces too<small>Buyers can ask for one item. When a piece sells, the basket price drops by that piece\'s share of what is left.</small>'}</span><input type="checkbox" role="switch" id="bkpcs"${cc.pieces?' checked':''}><i aria-hidden="true"></i></label>
    <div class="bkbtns"><button type="button" class="pbtn" data-soldall="1">${W?'Bought the whole lot':'Sold the whole basket'}</button></div></div>`):''}</section>`:'';
  const histH=cc.hist.length?`<details class="sec rdeals bkhist" open><summary><h2>${W?'Bid changes':'Price changes'}</h2><span class="small">${cc.hist.length} piece${cc.hist.length===1?'':'s'} ${W?'found':'sold'}</span></summary><div class="bkhl">${cc.hist.map(h=>`<div><span><b>${esc(h.t)}</b> ${W?'found':'sold'}${h.p?' for '+money(h.p):''}${h.where==='else'?' elsewhere':''}<small>${tAgo(h.ts)}</small></span><span class="bkhp">${money(h.from)} <i aria-hidden="true">→</i> <b>${money(h.to)}</b></span></div>`).join('')}</div></details>`:'';
- const setH=SET?setChecklist(SET,SM,c,I,!!mineC):'';
+ const setH=SET&&SETS_ON?setChecklist(SET,SM,c,I,!!mineC):'';
  const first=(o.n||'').split(' ')[0];
  const pxB=open?money(cc.ask):money(cc.fairLive||cc.fairAll);
  const pxCap=open?`${W?'Bid for the lot':'Basket price'}${cc.save>0?`, ${cc.save}% under fair value`:''}`:cc.done?(W?'Got it all':'Sold'):W?'Would cost about, at fair value':'Worth about, at fair value';
@@ -13250,11 +13250,10 @@ async function viewColl(id){
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${x.art}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}</small></a>
   <span class="pfrv">${money(x.fair)}<small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${actsOf(x)}${W?'':`<button type="button" class="pbtn sm" data-pfpaid="${x.k}">${pd?'Paid '+money(pd)+' · change':'What I paid'}</button>`}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}</div></details></div></div>`};
- const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}">
+ const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  <section class="pfb">
-  <div class="pft"><a class="pfback" href="#baskets">${ICHEV(-1)}<span>Baskets</span></a><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div>
-  <p class="pfk">${mineC.all?'Everything you own':W?'Wish list':'Basket'} · ${trN(cc.live.length,'thing')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
-  <h1 class="pfn">${esc(c.name)}</h1>
+  <div class="pft"><div class="pftx"><p class="pfk">${mineC.all?'Everything you own':W?'Wish list':'Basket'} · ${trN(cc.live.length,'thing')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
+  <h1 class="pfn">${esc(c.name)}</h1></div><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div>
   <div class="pfv"><div class="pfvl"><b class="pftot">${money(cc.fairLive)}</b><span class="pfchg ${dV>.5?'up':dV<-.5?'dn':''}">${dol(dV)} (${pct(dP)}) <i>${{'1W':'past week','1M':'past month','3M':'past 3 months','1Y':'past year','All':'since 2023'}[rk]}</i></span>${paidT?`<span class="pfpaid">Paid ${money(paidT)}${PD.length<cc.live.length?` for ${PD.length} of ${cc.live.length}`:''} · <b class="${paidV-paidT>=0?'up':'dn'}">${dol(paidV-paidT)}</b></span>`:''}</div>
    <div class="pfsp"><div class="pfspl ${dV<-.5?'dn':''}">${cc.live.length?SPK.svg:''}</div><div class="pfrg" role="radiogroup" aria-label="Range">${Object.keys(PFR).map(k=>`<button type="button" role="radio" data-pfr="${k}" aria-checked="${k===rk}" class="${k===rk?'on':''}">${k}</button>`).join('')}</div></div></div>
   <div class="pfstw"><button type="button" class="pfst" data-pfstate="1" aria-haspopup="listbox" aria-expanded="false"><span class="pfsti">${VIC[curV]||''}</span><span class="pfstx"><small>Basket state</small><b>${esc(curL)}</b></span>${ICHEV(1).replace('<svg','<svg style="transform:rotate(90deg)"')}</button>
@@ -13730,7 +13729,10 @@ SETS.forEach(S=>{S.size=S.m.length;S.has=new Set(S.m)});
 const setsOf=ref=>SETS.filter(S=>S.has.has(ref));
 async function setMembers(S){return S.m.map(ref=>({ref}))}
 function setProgress(S,refs){const R=new Set(refs);const have=S.m.filter(r=>R.has(r)).length;return {have,pct:Math.round(have/S.size*100)}}
-const setChip=ref=>setsOf(ref).map(S=>`<span><b>Part of a set</b> <a href="#set-${S.id}">${esc(S.short)}</a></span>`).join('');
+/* SETS ARE PARKED (JD, Dec 13): no button, chip, home card or route leads to them; a set address goes to Baskets.
+   To bring them back: SETS_ON=true. Later plan: "start a basket from a filter or a list" in basket creation, factory sets as catalog items */
+const SETS_ON=false;
+const setChip=ref=>!SETS_ON?'':setsOf(ref).map(S=>`<span><b>Part of a set</b> <a href="#set-${S.id}">${esc(S.short)}</a></span>`).join('');
 const SETCL=['Complete, every piece boxed','Complete, loose'],SETMULT=[1,.42];
 function setMarket(S,ci,sum){const R=rng('setm'+S.id+'-'+ci),fair=sum*(1.12+R()*.1)*SETMULT[ci];const tags=['completist','collector','collector','new member'];
  const wants=[...Array(1+Math.floor(R()*3))].map(()=>({p:fair*(.7+R()*.22),d:4+Math.floor(R()*90),...person(R,tags,'buy list')})).sort((a,b)=>b.p-a.p);
@@ -14600,6 +14602,7 @@ async function route(){try{sweepPosts()}catch(e){}
   else if(h==='jobs')await viewJobs();
   else if((m=h.match(/^jobs-([a-z-]+)$/)))await viewJobs(m[1]);
   else if((m=h.match(/^job-([a-z0-9-]+)$/)))await viewJobRole(m[1]);
+  else if(!SETS_ON&&(h==='sets'||/^set-/.test(h))){history.replaceState(null,'','#baskets');await viewCollections()}
   else if(h==='sets')await viewSets();
   else if((m=h.match(/^set-([a-z0-9-]+?)(?:-(reviews|ratings|market))?$/))){if(last!==h)st.cond=0;if(m[2])st.mode=m[2]==='market'?'market':'ratings';await viewSet(m[1])}
   else if(h==='watchlist')await viewWatchlist();

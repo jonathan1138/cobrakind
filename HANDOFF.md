@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797206266-1dce
+  - Latest version: 1797208079-0d82
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2141,3 +2141,9 @@ Built on top of 1796922100-de63.
 - Search filter sheets (`openFacet`): a top row `[data-selall]` toggles Select all / Unselect all for the values listed (with "shown" when the find field narrows them), shows a dash when only some are ticked (aria-pressed mixed), and keeps the list's scroll position.
 - Test: tools/check/facet_selectall.py.
 - Next up, per JD: a Baskets page overhaul (JD asked for Sets to be explained first).
+
+## Sets parked; basket page crumb (1797208079-0d82)
+- SETS ARE PARKED (JD, Dec 13): `SETS_ON=false` hides the Sets button on Baskets, the "Part of a set" chips on item pages, the Sets card on Home, and the set checklist on set baskets; #sets and #set-… go to Baskets. All the code stays.
+- JD's view, for when Sets come back: a set is mostly a filter on a market (Pokémon set code, Funko series, "1997 Topps"). Plan: "Start a basket from a filter or a list" in basket creation (tick what you have, see what's missing and its value); "complete" rules on the filter (base set only, licensed only); factory sets as catalog items with their own market; hand-collated sets as a basket listed as a lot; hand-picked lists (Power Nine) as published lists.
+- Basket portfolio page: the standard crumb "Baskets / name" with the back button sits above the band; the gear moved beside the name.
+- NEXT (JD): Baskets browsing overhaul. Flaw: a buyer looking for an "Atari 2600 bundle" must go to Baskets, not to the Atari 2600 market. Mockups proposed: bundles live in markets, and the Baskets tab becomes "your collection" (portfolio).
