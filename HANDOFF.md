@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797265910-2905
+  - Latest version: 1797266358-14ce
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2265,3 +2265,13 @@ JD wanted a "Go to market" choice in New basket so a basket posts right away. Be
   - The plan is an accent `--pfac` on `.pfb` that drives `--pfbg`/`--pfb2`, the Add circle and the gear-on state.
   - It needs an `isall` class on `.pfw` for All my stuff.
   - Mock script: tools/check/baskets/card_colors_mock.py now|new (injects the CSS).
+
+## Basket card colours by kind (1797266358-14ce), BUILT (was pending above)
+- The basket page card `.pfb` gets an accent `--pfac`:
+  - All my stuff: green `--upc`. `.pfw` now has the `isall` class.
+  - Have baskets: cyan `--kind`.
+  - Wishlists: marigold `--ckm`.
+- `--pfac` drives `--pfbg` (15%) and `--pfb2` (30%), which colour the card, the Staged/Live bar, the round buttons and the 1M chip. It also colours the solid Add circle and the open gear.
+- Light mode uses each token's light value.
+- The sparkline stays marigold. Go live stays maroon for selling and green for wishlists, unchanged.
+- Check script: tools/check/baskets/card_colors_mock.py now (shots /tmp/ks/m2_now_*).

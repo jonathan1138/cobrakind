@@ -7041,6 +7041,12 @@ html body :is(#app .cpft>.pgo,#zzstd#zzstd#zzstd#zzstd){flex:none!important;widt
  .mkpick .mkcols>#mkright{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
  .mkpick .mkcols>#mkright .mklist{max-height:none;overflow:visible}
  .mkpick .mkcols>.mksg{flex:none}.mkpick .mkcols>.mksg .mklist{max-height:28vh}}
+/* basket card colours by kind (JD, Dec 14): All my stuff green, baskets you sell from cyan, wishlists marigold.
+   One accent (--pfac) tints the card, its bar and round buttons; the Add circle and the open gear use it solid. Light mode uses each token's light value */
+html body .pfw .pfb{--pfac:var(--ckm);--pfbg:color-mix(in srgb,var(--pfac) 15%,var(--pg));--pfb2:color-mix(in srgb,var(--pfac) 30%,var(--pg))}
+html body .pfw.isall .pfb{--pfac:var(--upc)}
+html body .pfw:not(.isw):not(.isall) .pfb{--pfac:var(--kind)}
+html body .pfw .pfb .pfa:first-child>span,html body .pfw .pfb .pfgear.on{background:var(--pfac)}
 </style>
 </head>
 <body>
@@ -13592,7 +13598,7 @@ async function viewColl(id){
  const PCS=bkMode(c)==='pieces',MKS=bkMkts(cc.live),nL=cc.live.length,shown=mineC&&(sale?(mineC.sale&&mineC.sale.prev):mineC.vis)==='show';
  const PFLIVE=!mineC?'':mineC.all?`<div class="pflive st"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>Private</b><small>Everything you own. Only you see it. To sell some, put them in a basket.</small></span><button type="button" class="pflb gs" data-bkcm2="1">Sell some</button></div>`
   :cc.done?'':`<div class="pflive ${sale?'on':'st'} ${W?'wt':'hv'}"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>${sale?'Live':'Staged'}</b><small>${sale?(PCS?`${trN(nL,W?'want':'listing')} in ${trN(MKS.length,'market')}`:`${W?'One bid for the lot':esc(lotName(c,cc)||'One lot')} · ${money(cc.ask)}`):nL?`Only you see it${shown?', and your profile':''}. Get it ready, then go live.`:`Only you see it. ${W?'Add what you’re after':'Add what’s in it'}, then go live and set the ${W?'bid':'price'}.`}</small></span>${sale?'<button type="button" class="pflb pull" data-bkpull="1">Pull back</button>':`<button type="button" class="pflb ${W?'gw':'gs'}" data-bkgo="1"${nL?'':' disabled'}>Go live</button>`}</div>`;
- const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
+ const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}${mineC.all?' isall':''}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  <section class="pfb">
   <div class="pft"><div class="pftx"><p class="pfk">${mineC.all?'Everything you own':W?'Wishlist':'Basket'} · ${trN(cc.live.length,'thing')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
   <h1 class="pfn">${esc(c.name)}</h1></div><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div>
