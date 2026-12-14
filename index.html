@@ -7071,6 +7071,8 @@ html body #intm .glv .glpin input:not(#zz1):not(#zz2),html body #intm .glv .glpi
 .glpct.sm button{min-height:36px;padding:4px 2px;font-size:12px;white-space:nowrap}
 @media(max-width:380px){.glpct.sm button{font-size:11px}}
 .glhint b{font-weight:600;color:var(--bone)}.glhint b.glred{color:var(--dnc)}
+@media(max-width:760px){html body .ptabs{scroll-snap-type:x mandatory;scroll-padding-left:0}html body .ptabs>a{scroll-snap-align:start}html body .ptabs::after{content:'';flex:none;width:var(--tabpad,0px)}}
+@media(max-width:760px){html body .ptabs.fadeR{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}}
 </style>
 </head>
 <body>
@@ -10178,7 +10180,7 @@ async function viewHub(tab){
   return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
  <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
  </div>`;
- const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb&&(on.offsetLeft+on.offsetWidth>tb.clientWidth))tb.scrollLeft=on.offsetLeft-(tb.clientWidth-on.clientWidth)/2;
+ const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb)tabAlign(tb,on);
 }
 function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec">${doms.length>1?`<h3>${esc(d.n)}</h3>`:''}<div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
  <div class="cats">${g.c.map(c=>`<button type="button" class="cat${sel.has(c.s)?' sel':''}${LIVE[c.s]?' on':''}" data-cat="${c.s}" aria-pressed="${sel.has(c.s)}"${sel.has(c.s)?` aria-label="Remove ${esc(c.n)}"`:''}>${esc(c.n)}${sel.has(c.s)?'<span class="cx" aria-hidden="true">×</span>':''}</button>`).join('')}</div></div>`}).join('')}</div></section>`).join('')}
@@ -14872,15 +14874,24 @@ async function viewWatchlist(){
 }
 function autoPost(){const a=st.autoPost;if(!a)return;st.autoPost=null;const h=(location.hash||'').slice(1).replace(/-(market|ratings|reviews)$/,'');if(h!==a.h.replace(/-(market|ratings|reviews)$/,''))return;const b=app.querySelector('.dock [data-act="'+a.side+'"]')||app.querySelector('[data-act="'+a.side+'"]');if(b)setTimeout(()=>{b.click();setTimeout(()=>{const i=document.querySelector('.sheet.post [data-f="title"]');if(i&&!i.value&&a.t){i.value=a.t;i.dispatchEvent(new Event('input',{bubbles:true}))}},80)},250)}
 {const sc=()=>document.body.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',sc,{passive:true});sc()}
+/* market tabs on a phone (JD, Dec 14): never show a tab cut in half at the left edge. The strip always starts on a whole tab,
+   keeps the picked one fully in view, as near the middle as whole tabs allow; the arrows step one whole tab at a time */
+function tabStarts(el){const L=el.getBoundingClientRect().left-el.scrollLeft;return [...el.children].filter(a=>a.offsetWidth).map(a=>Math.round(a.getBoundingClientRect().left-L))}
+/* room after the last tab, so the strip can stop with a whole tab at its left edge even at the very end */
+function tabPad(el){if(innerWidth>760){el.style.removeProperty('--tabpad');return}el.style.setProperty('--tabpad','0px');const S=tabStarts(el),W=el.clientWidth,end=el.scrollWidth;if(end<=W+2)return;
+ const x=S.find(v=>v>=end-W-1);if(x==null)return;const pad=Math.max(0,Math.round(x+W-end));el.style.setProperty('--tabpad',pad+'px')}
+function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=el.scrollWidth-W;if(max<=2)return;const L=el.getBoundingClientRect().left-el.scrollLeft,a=cur.getBoundingClientRect().left-L,b=a+cur.offsetWidth,mid=a-(W-cur.offsetWidth)/2;
+ const ok=S.filter(x=>x<=a+1&&x+W>=b-1);let t=ok.length?ok.reduce((p,x)=>Math.abs(x-mid)<Math.abs(p-mid)?x:p,ok[0]):a;el.scrollLeft=Math.max(0,Math.min(max,t))}
+function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';
  const w=document.createElement('div');w.className='shw';w.style.margin=cs.margin;if(cs.gridArea&&cs.gridArea!=='auto'&&cs.gridArea!=='auto / auto / auto / auto')w.style.gridArea=cs.gridArea;
  el.parentNode.insertBefore(w,el);el.style.margin='0';
- const mk=d=>{const b=document.createElement('button');b.type='button';b.className='shb '+d;b.setAttribute('aria-label',d==='l'?'Scroll left':'Scroll right');b.innerHTML=d==='l'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';b.onclick=e=>{e.preventDefault();el.scrollBy({left:(d==='l'?-1:1)*Math.max(120,el.clientWidth*.7),behavior:'smooth'})};return b};
+ const mk=d=>{const b=document.createElement('button');b.type='button';b.className='shb '+d;b.setAttribute('aria-label',d==='l'?'Scroll left':'Scroll right');b.innerHTML=d==='l'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';b.onclick=e=>{e.preventDefault();if(el.matches('.ptabs')){tabStep(el,d==='l'?-1:1);return}el.scrollBy({left:(d==='l'?-1:1)*Math.max(120,el.clientWidth*.7),behavior:'smooth'})};return b};
  const l=mk('l'),r=mk('r');w.append(l,el,r);
- {const cur=el.querySelector('[aria-current],[aria-pressed="true"],.on');if(cur){const d=cur.getBoundingClientRect().left-el.getBoundingClientRect().left;el.scrollLeft+=d-el.clientWidth/2+cur.offsetWidth/2}}
- const upd=()=>{const max=el.scrollWidth-el.clientWidth;l.disabled=el.scrollLeft<=4;r.disabled=el.scrollLeft>=max-4};
- el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();setTimeout(upd,300)})}
+ {const cur=el.querySelector('[aria-current],[aria-pressed="true"],.on');if(cur){if(el.matches('.ptabs'))tabAlign(el,cur);else{const d=cur.getBoundingClientRect().left-el.getBoundingClientRect().left;el.scrollLeft+=d-el.clientWidth/2+cur.offsetWidth/2}}}
+ const upd=()=>{const max=el.scrollWidth-el.clientWidth;l.disabled=el.scrollLeft<=4;r.disabled=el.scrollLeft>=max-4;el.classList.toggle('fadeR',!r.disabled)};
+ if(el.matches('.ptabs')){tabPad(el);addEventListener('resize',()=>tabPad(el))}el.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();setTimeout(upd,300)})}
 function openShare(o){const url=o.url||location.href,t=o.text||o.title||'Cobra Kind',E=encodeURIComponent;
  const ic=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
  const mono=l=>`<span class="shmono" aria-hidden="true">${l}</span>`;

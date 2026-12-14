@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797278902-bd71
+  - Latest version: 1797279945-baad
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2408,3 +2408,11 @@ JD: "be as clear as we can, check all spots".
 **Tests**
 - New: tools/check/baskets/sell_wording.py.
 - stage_live.py now uses "Cancel listings".
+
+## Front page market tabs: no half tab at the left (1797279945-baad)
+- On phones `.ptabs` uses scroll-snap (start).
+- `tabAlign(el,cur)` scrolls so a whole tab starts at the left edge and the picked tab is fully visible, as near the middle as whole tabs allow. It replaced the old centring in `viewHub` and `scrollHints`.
+- `tabStep` makes the arrows move one whole tab.
+- `tabPad` adds room after the last tab (`--tabpad` on `::after`) so the end also starts on a whole tab.
+- While more tabs are to the right, the right edge fades out (`.fadeR` mask).
+- Test: tools/check/hub_tabs.py [light]. It checks every tab and the arrows at 340/375/393/430; 0 fails.
