@@ -7070,6 +7070,7 @@ html{--stc:color-mix(in srgb,var(--stn) 70%,var(--ckm))}
 html body #intm .glv .glpin input:not(#zz1):not(#zz2),html body #intm .glv .glpin input:not(#zz1):not(#zz2):focus{background:transparent!important;border:0!important;box-shadow:none!important;height:30px;min-height:0;width:64px;padding:0!important;color:var(--bone)!important}
 .glpct.sm button{min-height:36px;padding:4px 2px;font-size:12px;white-space:nowrap}
 @media(max-width:380px){.glpct.sm button{font-size:11px}}
+.glhint b{font-weight:600;color:var(--bone)}.glhint b.glred{color:var(--dnc)}
 </style>
 </head>
 <body>
@@ -13460,10 +13461,11 @@ const bkLiveElsewhere=(mc,refs)=>{const W=mc.side==='want';return st.colls.filte
 const theName=n=>/^(the|my|a|an|our|your)\s/i.test(n)?n:'the '+n;
 const GLPCT=[[-.1,'10% under'],[-.05,'5% under'],[0,'Fair value'],[.05,'5% over'],[.1,'10% over']];
 function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=bkMkts(L),one=M.length===1,S=mc.sale||{};if(!L.length){toast(W?'Add what you’re after first':'Add something first, then go live');return}
- let mode=one?(S.mode||(L.length>=5?'lot':'pieces')):'pieces',pr=S.price==='open'?'open':'set',view='main',ln=S.lotName||lotAuto(L);
+ let mode=one?(S.mode||(L.length>=5?'lot':'pieces')):'pieces',pr=S.price==='open'?'open':'set',view='main',ln=S.lotName||lotAuto(L),allP=null,lotPct=null;
  const dOff=W?-.1:-.05,fp=(f,p)=>Math.max(1,p===0?Math.round(f||0):roundP((f||0)*(1+p)));
  const P={};L.forEach(x=>{P[x.k]=x.mi&&x.mi.ask?Math.round(x.mi.ask):fp(x.fair,dOff)});
  let lotAsk=S.ask!=null?Math.round(S.ask):fp(cc.fairLive,dOff);
+ if(!L.some(x=>x.mi&&x.mi.ask))allP=dOff;if(S.ask==null)lotPct=dOff;
  const nm=()=>{const i=box.querySelector('#glname');if(i)ln=i.value};
  const keepP=()=>box.querySelectorAll('[data-glpi]').forEach(i=>{const v=Math.round(+String(i.value).replace(/[^\d]/g,'')||0);if(v>0)P[i.dataset.glpi]=v});
  const pctOn=(v,f)=>{const h=GLPCT.find(([p])=>fp(f,p)===v);return h?h[0]:null};
@@ -13474,21 +13476,21 @@ function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=b
   const go=W?(pcs?`Post ${trN(L.length,'want')}`:open?'Post the want':`Post the bid, ${money(tot)}`):(pcs?`Post ${trN(L.length,'listing')}`:open?'Post the lot':`Post the lot, ${money(tot)}`);
   const MD=[['pieces',W?'Post a want in each item’s market':'List each item to that item’s market',1],['lot',W?'Bid on it all together as a lot':'Sell all together as a lot',one]];
   const PR=[['open','Open to price or trade'],['set',W?'Set a bid':'Set a price']];
-  const ap=pcs&&!open?allPct():null,under=!open&&cc.fairLive&&tot<cc.fairLive?Math.round((1-tot/cc.fairLive)*100):0,over=!open&&cc.fairLive&&tot>cc.fairLive?Math.round((tot/cc.fairLive-1)*100):0;
+  const ap=pcs&&!open?allP:null,under=!open&&cc.fairLive&&tot<cc.fairLive?Math.round((1-tot/cc.fairLive)*100):0,over=!open&&cc.fairLive&&tot>cc.fairLive?Math.round((tot/cc.fairLive-1)*100):0;
   box.innerHTML=`<div class="sheet post glv ${W?'isbid':'issell'}" role="dialog" aria-modal="true" aria-labelledby="gl-h"><div class="sheethd"><h2 id="gl-h">${W?'Post '+esc(c.name):'Go live with '+esc(theName(c.name))}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="glsec"><span class="gll">Post this ${W?'want list':'basket'} as:</span><div class="glmode gl2" role="radiogroup" aria-label="Post this basket as">${MD.map(([k,l,ok])=>`<button type="button" role="radio" data-glm="${k}" aria-checked="${mode===k}" class="${mode===k?'on':''}"${ok?'':' disabled'}><b>${l}</b></button>`).join('')}</div>
-   ${one?'':`<p class="glhint">A lot needs everything in one market. This one spans ${M.length}: ${esc(M.join(', '))}.</p>`}
+   ${one?'':`<p class="glhint"><b>A lot needs everything in one market.</b> <b class="glred">This one spans ${M.length} markets</b> - ${esc(M.join(', '))}.</p>`}
    ${pcs?'':`<label class="gll" for="glname">Lot name</label><input id="glname" class="glname" type="text" maxlength="60" value="${esc(ln)}" autocomplete="off">`}</div>
   <div class="glsec"><span class="gll">${W?'Bids':'Prices'}</span><div class="glmode gl2" role="radiogroup" aria-label="${W?'Bids':'Prices'}">${PR.map(([k,l])=>`<button type="button" role="radio" data-glpr="${k}" aria-checked="${pr===k}" class="${pr===k?'on':''}"><b>${l}</b></button>`).join('')}</div></div>
   ${!open&&pcs?`<div class="glsec"><span class="gll">Set them all to</span><div class="glpr glpct sm" role="group" aria-label="Set every ${word}">${GLPCT.map(([v,l])=>`<button type="button" data-glo="${v}" aria-pressed="${ap===v}" class="${ap===v?'on':''}">${l}</button>`).join('')}</div></div>`:''}
   <div class="gllist${!open&&pcs?' edit':''}">${L.map(x=>`<div class="glr"><span class="glart" aria-hidden="true">${x.art}</span><span class="glt"><span>${esc(x.t)}</span><small>${esc(x.grp||x.kind||'')}${!open&&pcs&&x.fair?` · fair ${money(x.fair)}`:''}</small></span><span class="glp">${open?`<em>Open</em>`:pcs?`<label class="glpin"><span aria-hidden="true">$</span><input type="text" inputmode="numeric" enterkeyhint="next" data-glpi="${x.k}" value="${P[x.k]}" aria-label="${Word} for ${esc(x.t)}"></label>`:`<i>${money(x.fair)}</i>`}</span></div>`).join('')}</div>
-  <div class="gltot"><span>${open?(W?'Your bids':'Your prices'):pcs?(W?'All your bids':'All your prices'):(W?'Your bid for the lot':'Lot price')}${under?`<small>${under}% under fair value</small>`:over?`<small class="ov">${over}% over fair value</small>`:open?`<small class="op">Buyers ${W?'offer':'make an offer'} or propose a trade</small>`:''}</span>${open?`<b class="glopen">${OPEN_TXT}</b>`:pcs?`<b>${money(tot)}</b>`:`<button type="button" class="gllotp" data-gllot="1"><b>${money(tot)}</b><small>Change</small></button>`}</div>
+  <div class="gltot"><span>${open?(W?'Your bids':'Your prices'):pcs?(W?'Total across your wants':'Total across listings'):(W?'Your bid for the lot':'Lot price')}${under?`<small>${under}% under fair value</small>`:over?`<small class="ov">${over}% over fair value</small>`:open?`<small class="op">Buyers ${W?'offer':'make an offer'} or propose a trade</small>`:''}</span>${open?`<b class="glopen">${OPEN_TXT}</b>`:pcs?`<b>${money(tot)}</b>`:`<button type="button" class="gllotp" data-gllot="1"><b>${money(tot)}</b><small>Change</small></button>`}</div>
   ${busy.length?`<div class="glwarn">${busy.map(o=>`<p><b>${esc(o.name)}</b> is live with some of these. An item can be live in one place at a time.</p><button type="button" class="pbtn sm" data-glpb="${esc(o.id)}">Pull back ${esc(o.name)}</button>`).join('')}</div>`:''}
   <p class="glnote">${pcs?(W?'Each want goes up in its own market, where sellers can offer you that piece.':'Each item goes up as its own listing in its market. Anyone can see it and make an offer.'):(W?`One bid for the whole lot goes up in ${esc(M[0])}, under Lots. Sellers can offer you the lot.`:`The lot goes up in ${esc(M[0])}, under Lots. Anyone can see it and make an offer.`)} Pull it back anytime with one tap. Prices and photos stay.</p>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Not yet</button><button type="button" class="glgo ${W?'wt':'sl'}" data-glgo="1"${busy.length?' disabled':''}>${go}</button></div></div>`;
   box.hidden=false;bind()};
  /* the lot's price, its own little step */
- const drawLot=()=>{const f=cc.fairLive||0,on=pctOn(lotAsk,f),d=f?Math.round((lotAsk/f-1)*100):0;
+ const drawLot=()=>{const f=cc.fairLive||0,on=lotPct!=null&&fp(f,lotPct)===lotAsk?lotPct:null,d=f?Math.round((lotAsk/f-1)*100):0;
   box.innerHTML=`<div class="sheet post glv gllot ${W?'isbid':'issell'}" role="dialog" aria-modal="true" aria-labelledby="gll-h"><div class="sheethd"><button type="button" class="mkback" data-glback="1" aria-label="Back">${ICHEV(-1)}</button><h2 id="gll-h">${W?'Your bid for the lot':'Price the lot'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <p class="glfv">Fair value of all ${trN(L.length,'item')}: <b>${money(f)}</b></p>
   <div class="glpr glpct" role="radiogroup" aria-label="${Word} from fair value">${GLPCT.map(([v,l])=>`<button type="button" role="radio" data-glo="${v}" aria-checked="${on===v}" class="${on===v?'on':''}">${l}<small>${money(fp(f,v))}</small></button>`).join('')}</div>
@@ -13498,9 +13500,9 @@ function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=b
   box.hidden=false;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-glback]').forEach(b=>b.onclick=()=>{view='main';draw()});
-  box.querySelectorAll('[data-glo]').forEach(b=>b.onclick=()=>{lotAsk=fp(f,+b.dataset.glo);drawLot()});
-  box.querySelectorAll('[data-glst]').forEach(b=>b.onclick=()=>{lotAsk=Math.max(1,lotAsk+5*(+b.dataset.glst));drawLot()});
-  const i=box.querySelector('#gllp');i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'').slice(0,8);const v=+i.value||0;if(v>0){lotAsk=v;const t=box.querySelector('[data-gllotok]');if(t)t.textContent='Use '+money(v);const r=box.querySelector('.glrel');if(r&&f){const dd=Math.round((v/f-1)*100);r.textContent=dd<0?`${-dd}% under fair value`:dd>0?`${dd}% over fair value`:'At fair value'}box.querySelectorAll('.glpct [data-glo]').forEach(b=>{const o=fp(f,+b.dataset.glo)===v;b.classList.toggle('on',o);b.setAttribute('aria-checked',o)})}};
+  box.querySelectorAll('[data-glo]').forEach(b=>b.onclick=()=>{lotPct=+b.dataset.glo;lotAsk=fp(f,lotPct);drawLot()});
+  box.querySelectorAll('[data-glst]').forEach(b=>b.onclick=()=>{lotPct=null;lotAsk=Math.max(1,lotAsk+5*(+b.dataset.glst));drawLot()});
+  const i=box.querySelector('#gllp');i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'').slice(0,8);const v=+i.value||0;if(v>0){lotAsk=v;const t=box.querySelector('[data-gllotok]');if(t)t.textContent='Use '+money(v);const r=box.querySelector('.glrel');if(r&&f){const dd=Math.round((v/f-1)*100);r.textContent=dd<0?`${-dd}% under fair value`:dd>0?`${dd}% over fair value`:'At fair value'}lotPct=null;box.querySelectorAll('.glpct [data-glo]').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-checked','false')})}};
   i.onblur=()=>drawLot();
   box.querySelector('[data-gllotok]').onclick=()=>{view='main';draw()}};
  const bind=()=>{const pcs=mode==='pieces';
@@ -13508,11 +13510,11 @@ function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=b
   box.querySelectorAll('[data-glm]').forEach(b=>b.onclick=()=>{if(b.disabled)return;nm();keepP();mode=b.dataset.glm;if(mode==='lot'&&pr==='set'&&!S.ask&&!st.glLotSeen){st.glLotSeen=1;view='lot'}draw()});
   box.querySelectorAll('[data-glpr]').forEach(b=>b.onclick=()=>{nm();keepP();pr=b.dataset.glpr;if(pr==='set'&&mode==='lot')view='lot';draw()});
   box.querySelectorAll('[data-gllot]').forEach(b=>b.onclick=()=>{nm();view='lot';draw()});
-  box.querySelectorAll('.glsec [data-glo]').forEach(b=>b.onclick=()=>{nm();const p=+b.dataset.glo;L.forEach(x=>{P[x.k]=fp(x.fair,p)});const y=(box.querySelector('.sheet')||{}).scrollTop||0;draw();const sh=box.querySelector('.sheet');if(sh)sh.scrollTop=y});
+  box.querySelectorAll('.glsec [data-glo]').forEach(b=>b.onclick=()=>{nm();const p=+b.dataset.glo;allP=p;L.forEach(x=>{P[x.k]=fp(x.fair,p)});const y=(box.querySelector('.sheet')||{}).scrollTop||0;draw();const sh=box.querySelector('.sheet');if(sh)sh.scrollTop=y});
   const ins=[...box.querySelectorAll('[data-glpi]')];
   ins.forEach((i,n)=>{i.oninput=()=>{i.value=i.value.replace(/[^\d]/g,'').slice(0,8);const v=+i.value||0;if(v>0)P[i.dataset.glpi]=v;
     const tot=L.reduce((a,x)=>a+P[x.k],0),t=box.querySelector('.gltot b');if(t)t.textContent=money(tot);const g=box.querySelector('[data-glgo]');if(g&&!W)g.textContent=`Post ${trN(L.length,'listing')}`;
-    const ap=allPct();box.querySelectorAll('.glsec [data-glo]').forEach(b=>{const o=ap===+b.dataset.glo;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+    allP=null;box.querySelectorAll('.glsec [data-glo]').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});
     const sm=box.querySelector('.gltot small');if(sm&&cc.fairLive){const u=Math.round((1-tot/cc.fairLive)*100);sm.className=u<0?'ov':'';sm.textContent=u>0?`${u}% under fair value`:u<0?`${-u}% over fair value`:'At fair value'}};
    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const nx=ins[n+1];if(nx){nx.focus();nx.select()}else i.blur()}};
    i.onfocus=()=>{try{i.select()}catch(e){}}});

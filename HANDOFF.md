@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797276494-6204
+  - Latest version: 1797277579-7d5f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2361,3 +2361,12 @@ JD rejected pale green, went back to stone with marigold, and swapped it with th
 - **Tests:**
   - New: tools/check/baskets/go_live2.py [light].
   - stage_live.py updated for the lot step.
+
+## Go live fixes (1797277579-7d5f)
+- **% chips light up for the one tapped.** Before, a cheap item ($12) rounds the same at 5% and 10% over, so matching by value failed.
+  - The sheet now remembers the chip tapped (`allP` for pieces, `lotPct` for the lot).
+  - Any hand edit, or the lot ± stepper, clears it.
+  - It starts on 5% under (wants 10% under) when nothing had a price.
+- **Wording.** The pieces total reads "Total across listings" (wants: "Total across your wants").
+- **The lot hint** is "**A lot needs everything in one market.** **This one spans N markets** - <markets>." The second bold part is red (`.glred`, `--dnc`).
+- **Test:** tools/check/baskets/go_live_chips.py (every chip, pieces and lot).
