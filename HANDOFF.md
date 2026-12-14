@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797220013-3fda
+  - Latest version: 1797220378-cd49
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2177,3 +2177,6 @@ Built on top of 1796922100-de63.
 - **Done Deals**: the Archived switch reads Done Deals on Blotter, Deals, Listings and Baskets (`arcSw`; Messages keeps Archived).
 - **Market hero** (`heroJoin`): title, then the intro line, then Join, its right edge measured to the end of the title's longest line, at every width (divides out the dock scale). Re-run on resize, fonts and route.
 - Tests updated: baskets/stage_live.py (new tab, market page Lots, item lots), new_look.py (visitor via a market lot), all_my_stuff.py. err/err_light clean, jump 48.
+
+## Basket page header no longer floats (1797220378-cd49)
+- JD: on someone else's basket page the top block (owner, name, bid, buttons) stuck to the top of the screen as a see-through blurred layer over the header and the items. It was a `<header>` element, so the app header's own rule (`header{position:sticky;top:0;z-index:10;backdrop-filter:blur}`) applied to it. It is now `<section class="bxsh2" aria-label="About this basket">` and scrolls away with the page. Don't use `<header>` inside pages.

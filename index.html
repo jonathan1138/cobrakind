@@ -13458,10 +13458,10 @@ async function viewColl(id){
  const VL={private:'Private',show:'Showcase',sale:'For sale',want:'Wanted, on the market'}[bkVis(c)]||sl;
  const HEAD=MODE==='binder'?`<header class="bxhd">${collage}<div class="bxhx"><span class="bxk">${mineC&&mineC.all?'Everything you own':W?'Wish list':'Basket'} · ${LOCK_I}${esc(VL)}</span><h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p></div></header>
   ${c.desc?`<p class="bxdesc">${esc(c.desc)}</p>`:''}${bar}`
-  :`<header class="bxsh2"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${mineC?'Your basket':esc(o.n)+'’s basket'}</b><small>${mineC?esc(st.prof.home||''):memberStats(o.n).deals+' deals'}</small></span><span class="bxchip ${bkVis(c)}">${esc(VL)}</span></div>
+  :`<section class="bxsh2" aria-label="About this basket"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${mineC?'Your basket':esc(o.n)+'’s basket'}</b><small>${mineC?esc(st.prof.home||''):memberStats(o.n).deals+' deals'}</small></span><span class="bxchip ${bkVis(c)}">${esc(VL)}</span></div>
    <h1>${esc(c.name)}</h1>${c.desc?`<p class="bxdesc">${esc(c.desc)}</p>`:''}<p class="bxmeta">${meta}</p>
    ${open?`<div class="bxprice ${W?'isbid':'issell'}"><span><small>${W?'Bid for the lot':'Basket price'}</small><b>${money(cc.ask)}</b><i>${cc.save>0?`${cc.save}% under fair value · `:''}${cc.pieces?(W?'lot or single pieces':'whole or by the piece'):(W?'whole lot':'whole basket')}</i></span>${mineC?'':`<button type="button" class="bxb pri" data-offerbk="1">${W?'Offer to fill it':'Make an offer'}</button>`}</div>${howTxt?`<p class="bxhow">${howTxt}</p>`:''}`:cc.done?`<p class="bxdone">${W?'Got it all':'Sold'}</p>`:''}
-   ${bar}${mineC?'':`<div class="bxvote">${bkVote(c)}</div>`}</header>
+   ${bar}${mineC?'':`<div class="bxvote">${bkVote(c)}</div>`}</section>
   ${HI.length||PH.length?`<section class="bxhi n${(PH.length?1:0)+HI.length}">${PH.length?`<div class="bxhph">${bkStageHTML(bkSlides(c,PH,[]),c.name)}</div>`:''}${HI.map(bxTile).join('')}</section>`:''}`;
  /* ---- your basket is a portfolio (JD, Dec 13): what it's worth and how that's moving, one basket state at a time,
     then your holdings to manage. Same page for All my stuff and every basket of yours. Visitors still get the shelf ---- */
