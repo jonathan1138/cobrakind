@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797282019-6a38
+  - Latest version: 1797283589-8a08
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2457,3 +2457,12 @@ JD: "be as clear as we can, check all spots".
   - no top margin
   - shadow only below
 - Check: tools/check/baskets/holdings_dock.py (docked shots /tmp/ks/dock_*).
+
+## Holdings panel: rounded while it moves, square only at the top bar (1797283589-8a08)
+- **Bug in 1797282019-6a38.** The flush/square/no-border rule keyed off `.mppin`. But `.mppin` is on whenever the panel is in pinned mode, including mid-lift over the top card, so the panel lost its rounded, bordered top mid-screen.
+- **Fix.** A small rAF scroll watcher adds `.attop` only when `.pfh.mppin` has actually reached the header bottom (±2px). The square/flush styles now key off `.pfh.mppin.attop`.
+- **At rest** the panel sits flush against the top card (`margin-top:0`, gap 0) with its rounded corners and thin coloured border.
+- **Card corner sliver.** Item cards: `.pfrf` radius 0, inside `.pfr`, which clips with `overflow:hidden` and radius 14. The swipe actions `.pfra` stay hidden while a row is closed and not being dragged (`:has(.pfrf[style*=translate])`), so no coloured sliver shows at the card corner.
+- **Checks:**
+  - tools/check/baskets/holdings_dock.py: rest/mid/dock/back at 393/340 in dark and light, 3 baskets. Rest is always gap 0 and radius 20; docked is always `.attop` with border 0.
+  - tools/check/baskets/holdings_mid.py: steps through scroll positions.

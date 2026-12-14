@@ -7078,7 +7078,8 @@ html body .pfw{--pfac:var(--stc)}html body .pfw.isall{--pfac:var(--ckm)}html bod
 html body .pfw .pfh{background:color-mix(in srgb,var(--pg) 90%,#fff);border:1.5px solid color-mix(in srgb,var(--pfac) 45%,var(--pg));box-shadow:0 -3px 14px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3)}
 html body .pfw .pfr{border-bottom:0!important;border-radius:14px;margin:0 0 6px;background:color-mix(in srgb,var(--pg) 78%,#fff)}
 html body .pfw .pfr:last-child{margin-bottom:2px}
-html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 78%,#fff);padding:9px 10px;border-radius:14px}
+html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 78%,#fff);padding:9px 10px;border-radius:0}
+html body .pfw .pfr{isolation:isolate}
 html body .pfw .pflist{padding-top:4px}
 html body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.45)}
 html[data-theme=light] body .pfw .pfh{background:#0D0D10;box-shadow:0 -3px 14px rgba(255,255,255,.09),0 8px 22px rgba(255,255,255,.08)}
@@ -7089,8 +7090,11 @@ html body .pfacts .pfa{white-space:normal;text-align:center;line-height:1.15;min
 html body .bkmore.go{border:1.5px solid color-mix(in srgb,var(--upc) 70%,transparent);color:var(--upc);background:color-mix(in srgb,var(--upc) 10%,transparent);font-weight:700;height:50px}
 html body .bkmore.go:hover{background:color-mix(in srgb,var(--upc) 16%,transparent)}
 /* docked under the top bar (JD, Dec 14): flush, square top, no top border or shadow showing above it */
-html body .pfw>.pfh.mppin{border-top-width:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important}
-html[data-theme=light] body .pfw>.pfh.mppin{box-shadow:0 8px 22px rgba(255,255,255,.08)!important}
+html body .pfw>.pfh{margin-top:0!important}
+html body .pfw>.pfh.mppin.attop{border-top-width:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important}
+html[data-theme=light] body .pfw>.pfh.mppin.attop{box-shadow:0 8px 22px rgba(255,255,255,.08)!important}
+/* the swipe actions stay hidden while a row is closed, so no coloured sliver shows at the card's rounded corner */
+html body .pfw .pfr:not(.open):not(:has(>.pfrf[style*="translate"])) .pfra{visibility:hidden}
 </style>
 </head>
 <body>
@@ -14901,6 +14905,10 @@ function tabPad(el){if(innerWidth>760){el.style.removeProperty('--tabpad');retur
 function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=el.scrollWidth-W;if(max<=2)return;const L=el.getBoundingClientRect().left-el.scrollLeft,a=cur.getBoundingClientRect().left-L,b=a+cur.offsetWidth,mid=a-(W-cur.offsetWidth)/2;
  const ok=S.filter(x=>x<=a+1&&x+W>=b-1);let t=ok.length?ok.reduce((p,x)=>Math.abs(x-mid)<Math.abs(p-mid)?x:p,ok[0]):a;el.scrollLeft=Math.max(0,Math.min(max,t))}
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
+/* the holdings panel squares off only when it has reached the top bar (JD, Dec 14); on its way up it keeps its rounded, bordered top */
+{let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
+ const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh');if(!p)return;const on=p.classList.contains('mppin')&&p.getBoundingClientRect().top<=hd()+2;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on)};
+ const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';
  const w=document.createElement('div');w.className='shw';w.style.margin=cs.margin;if(cs.gridArea&&cs.gridArea!=='auto'&&cs.gridArea!=='auto / auto / auto / auto')w.style.gridArea=cs.gridArea;
