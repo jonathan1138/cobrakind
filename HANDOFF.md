@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797257082-3caf
+  - Latest version: 1797258343-045a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2206,3 +2206,9 @@ Built on top of 1796922100-de63.
 
 ## Holdings rows always drawn (1797257082-3caf)
 - JD (iPhone): with basket settings open, the first holdings rows showed only their divider lines. `.pfr` had `content-visibility:auto` (phones); iPhone Safari kept rows it had skipped as blank after the sheet switched between pinned and plain scrolling. Removed (a basket's rows are few). Chrome never showed it, so check this kind of thing on the phone. Avoid content-visibility:auto in anything that moves between scroll containers.
+
+## Someone else's basket, laid out like a listing; no ratings on baskets (1797258343-045a)
+- JD: no rankings or reviews on baskets, just a board with comments; items as cards; Posted by was broken; order things like a listing (section header, then content).
+- Visitor page (`viewColl`, shelf mode, not yours): wrapper gets `.ppw` (the listing page's class, so `.ppc` sections and the Posted by card use the listing styles). Order: crumb, basket photos (only if the owner added some, `PHOTOS`), header (owner, name, count/value line, price panel, note, buttons), **About this basket** (`.ppc.ppdesc.bxabout`, the description moved out of the header), **In this basket N** (`.ppc.bxsec` holding `.bxwall`, every item a card: `html body .bkx.ppw .bxtile` overrides the old `background:none!important`), **Posted by** (same card as listings, now lays out right), Board (folded), dock.
+- The three big hero tiles (HI) are gone for visitors; every item is in the card grid.
+- Ratings removed: the Good Stuff / Not Great chips under the basket header and on basket cards (`bkVote` no longer called; `bkVote`/`bkVoteN` left in, unused), and the per-post Good Stuff / Not Great on board posts (and in the post's detail sheet). Board posts keep Reply / Report / Delete.

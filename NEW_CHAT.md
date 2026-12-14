@@ -28,7 +28,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1797257082-3caf**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797258343-045a**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json` (markets.json with price ticks `tk`, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, mtg, search), `data/geo/` map regions |
 | Tests | `tools/check/` (err.py, err_light.py, jump.py, plus folders: `baskets/`, `chat/`, `trade/`, `l2sheet/`, `onboarding/`, `housekeeping/`). Test helper: `tools/check/l2sheet/harness.py` |
@@ -104,7 +104,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 - **Baskets tab** (`viewCollections`, Dec 13 night): only your own things. Collection header (＋ Add to collection) over the All my stuff card (value, month change, sparkline, Sell some), Selling (＋ New For Sale Lot), Wishlists (＋ New Wishlist; one word everywhere), rows `bkRow2` with a Staged / Live chip (empty ones say Add items), lines to From people you follow (`#baskets-following`) and Basket done deals (`#baskets-done`), and a "Shopping for a lot?" card. Browsing other people's baskets moved out: lots to each market's **Lots tab**, showcases to member pages.
 - **Lots in markets**: every market page has a Lots tab (`mpLots`, `mpLotsTab`, `lotRow`); item pages show "Also in N lots" under the board and an In N lots strip (`itemLots`); member pages have a Lots tab (live lots + showcases).
 - **Basket page, yours** (`viewColl`, `PFPAGE`): a portfolio. Crumb "Baskets / name"; band `.pfb` with total, change, sparkline (`pfSpark`, ranges `PFR`, simulated history `pfWalk`/`pfAt`/`pfChg`), what you paid / gain, the **Staged/Live bar** (`.pflive`), lot price panel when live as a lot (`.pfsale`), action icons (Add, Copy or move, Photos, Board, Share), gear → settings card `#pfset` (× close, rename, Show on my profile, stock photos, photos, delete). Holdings `.pfh` on the same L2 pull-up sheet as item boards (`lfMeasure` picks `.pfw>.pfh`), Sort by, Gaining / Falling chips, rows `.pfr` with swipe actions (`pfSwipe`) and a ⋯ menu (phone action sheet `pfMenu`).
-- **Basket page, someone else's**: the `.bkx-shelf` page.
+- **Basket page, someone else's**: the `.bkx-shelf` page, laid out like a listing (`.ppw`): photos, header, About this basket, In this basket (item cards), Posted by, Board. No ratings on baskets or board posts.
 - Archived is called **Done Deals** on Blotter, Deals, Listings and Baskets (Messages keeps Archived).
 - **Getting started wizard** (`viewStart`): Account → Interests (every market, in the Markets page's tabs) → All my stuff → Done. `onbDone`.
 - **Sets are parked** (`SETS_ON=false`): routes redirect to #baskets. JD's thinking: a set is just a filter over a market (a year of Topps, a Funko series); later maybe "make a basket from this filter, tick what I have, show what I need".
