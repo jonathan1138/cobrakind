@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797271084-c562
+  - Latest version: 1797271652-a15a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2300,3 +2300,15 @@ JD: "Rename things to items."
   - Item lots line
   - Go to market note
 - Left alone: "Nothing/Something/Everything", and sample review text.
+
+## Want list cards in slate (1797271652-a15a)
+- JD didn't like the green, so wishlist basket cards are now slate. The new token is `--wlc`: #94A3B8 dark, #7F8EA6 light (pre-flip).
+- The current scheme:
+  - All my stuff: marigold
+  - Selling: cyan
+  - Want lists: slate
+- Options shown to JD:
+  - First set: violet, rose, indigo, coral.
+  - Second set: graphite, slate, stone, silver, mauve grey, plum.
+  - Silver is unreadable in dark mode (white + on a light circle).
+- Script: tools/check/baskets/wl_color_mock.py; edit OPTS to try others.
