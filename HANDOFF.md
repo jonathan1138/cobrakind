@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797266358-14ce
+  - Latest version: 1797267914-142b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2275,3 +2275,8 @@ JD wanted a "Go to market" choice in New basket so a basket posts right away. Be
 - Light mode uses each token's light value.
 - The sparkline stays marigold. Go live stays maroon for selling and green for wishlists, unchanged.
 - Check script: tools/check/baskets/card_colors_mock.py now (shots /tmp/ks/m2_now_*).
+
+## Baskets tab: Collections / Want Lists, green All my stuff card (1797267914-142b)
+- Baskets tab headers: "Collections" (was Collection), and "Want Lists" with "＋ New Want List" (was Wishlists / ＋ New Wishlist).
+- Everywhere else still says "wishlist"; the rename was not asked for.
+- The `.bkall2` card is tinted green (`--upc` 15% fill, 30% border) to match the All my stuff basket page.

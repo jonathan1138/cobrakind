@@ -6935,7 +6935,7 @@ html[data-theme=light] .lotr{background:var(--ckl-bg,#000)}
 /* Baskets tab, yours only (JD, Dec 13) */
 .bkw2{max-width:760px}
 .bkw2 .bkhd+.bkmh2{margin-top:14px}
-.bkall2{margin:4px 0 0;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--ckm) 15%,var(--pg));border:1px solid color-mix(in srgb,var(--ckm) 30%,transparent)}
+.bkall2{margin:4px 0 0;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--upc) 15%,var(--pg));border:1px solid color-mix(in srgb,var(--upc) 30%,transparent)}
 .bka2t,.bka2v{display:flex;align-items:center;gap:12px;color:var(--bone);text-decoration:none}
 .bka2t .bkmrt{flex:1;min-width:0}.bka2t>svg{flex:none;opacity:.7}
 .bkall2 .bkmrc{width:52px;height:52px}
@@ -13390,13 +13390,13 @@ async function viewCollections(){
  let shop=[...st.interests].map(kOf).filter(Boolean);shop=[...new Set(shop.length?shop:['retro','pinball','funko'])].slice(0,6);
  const nm=k=>AI.names[MPCFG[k].mk]||k;
  app.innerHTML=`<div class="w bkw2"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Bundle up what you own and track its value, create your own for sale lots and wishlists, and post them to the market all at once.</p></div></div>
- <div class="bkmh2"><h2>Collection <span>${n}</span></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
+ <div class="bkmh2"><h2>Collections <span>${n}</span></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'thing')} · only you see it</small></span>${ICHEV(1)}</a>
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
   ${n?'<div class="bka2b"><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>':''}</section>
  <div class="bkmh2"><h2>Selling <span>${SL.length}</span></h2><button type="button" class="bknew2" data-newcoll="1">＋ New For Sale Lot</button></div>
  ${SL.length?SL.map(c=>bkRow2(c,CC.get(c.id))).join(''):'<p class="bkemp2">Nothing for sale yet. Pick things from All my stuff, price them in private, then go live as one lot or as single listings.</p>'}
- <div class="bkmh2"><h2>Wishlists <span>${WL.length}</span></h2><button type="button" class="bknew2" data-newwant="1">＋ New Wishlist</button></div>
+ <div class="bkmh2"><h2>Want Lists <span>${WL.length}</span></h2><button type="button" class="bknew2" data-newwant="1">＋ New Want List</button></div>
  ${WL.length?WL.map(c=>bkRow2(c,CC.get(c.id))).join(''):'<p class="bkemp2">No wishlists yet. List what you’re after and what you’d pay, then post it when you’re ready and sellers come to you.</p>'}
  <div class="bklines" role="navigation" aria-label="More baskets"><a href="#baskets-following"><span>From people you follow <small>· ${st.follows.length?trN(fol.length,'basket'):'you follow nobody yet'}</small></span>${ICHEV(1)}</a><a href="#baskets-done"><span>Basket done deals <small>· ${done.length}</small></span>${ICHEV(1)}</a></div>
  <div class="bkshop2"><p><b>Shopping for a lot?</b> Lots are in each market now, under its Lots tab.</p><div class="bkshopc">${shop.map(k=>`<a class="pill" href="#${MPCFG[k].home||k}" data-lotsgo="${k}">${esc(nm(k))}</a>`).join('')}</div></div>
