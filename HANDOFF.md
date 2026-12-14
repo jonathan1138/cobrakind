@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797281656-52c8
+  - Latest version: 1797282019-6a38
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2448,3 +2448,12 @@ JD: "be as clear as we can, check all spots".
 - It is lifted with a soft shadow above and below. Light mode uses white rgba shadows because the page is inverted.
 - Item cards are unchanged.
 - Check: tools/check/baskets/holdings_raised.py.
+
+## Holdings: off-white panel, flush when docked (1797282019-6a38)
+- In light mode the holdings panel is now off-white, a few shades from white (pre-flip #0D0D10). The item cards are pure white.
+- When pulled up and docked under the top bar (`.pfh.mppin`), the panel sits flush:
+  - no top border
+  - square top corners
+  - no top margin
+  - shadow only below
+- Check: tools/check/baskets/holdings_dock.py (docked shots /tmp/ks/dock_*).
