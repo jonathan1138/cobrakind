@@ -22,7 +22,7 @@ with sync_playwright() as pw:
                 go(pg,'#collections',1800);pg.evaluate("location.hash='#basket-'+JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.all).id");pg.wait_for_timeout(2000)
             else: go(pg,h,2000)
             if MODE=='new':
-                pg.add_style_tag(content=CSS);pg.evaluate("(()=>{const w=document.querySelector('.pfw');if(w&&/Everything you own/.test(w.innerText))w.classList.add('isall')})()");pg.wait_for_timeout(300)
+                pg.add_style_tag(content=CSS);pg.evaluate("(()=>{const w=document.querySelector('.pfw');if(w&&/My collection/.test(w.innerText))w.classList.add('isall')})()");pg.wait_for_timeout(300)
             r=pg.evaluate("(()=>{const e=document.querySelector('.pfb').getBoundingClientRect();return [e.top,e.bottom]})()")
             pg.screenshot(path='/tmp/ks/m2_%s_%s_%s.png'%(MODE,'l' if LT else 'k',k),clip={'x':0,'y':max(0,r[0]-8),'width':390,'height':r[1]-r[0]+16})
         print(errs);ctx.close()

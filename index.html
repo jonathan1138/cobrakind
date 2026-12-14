@@ -6935,7 +6935,7 @@ html[data-theme=light] .lotr{background:var(--ckl-bg,#000)}
 /* Baskets tab, yours only (JD, Dec 13) */
 .bkw2{max-width:760px}
 .bkw2 .bkhd+.bkmh2{margin-top:14px}
-.bkall2{margin:4px 0 0;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--upc) 15%,var(--pg));border:1px solid color-mix(in srgb,var(--upc) 30%,transparent)}
+.bkall2{margin:4px 0 0;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--ckm) 15%,var(--pg));border:1px solid color-mix(in srgb,var(--ckm) 30%,transparent)}
 .bka2t,.bka2v{display:flex;align-items:center;gap:12px;color:var(--bone);text-decoration:none}
 .bka2t .bkmrt{flex:1;min-width:0}.bka2t>svg{flex:none;opacity:.7}
 .bkall2 .bkmrc{width:52px;height:52px}
@@ -7041,10 +7041,10 @@ html body :is(#app .cpft>.pgo,#zzstd#zzstd#zzstd#zzstd){flex:none!important;widt
  .mkpick .mkcols>#mkright{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
  .mkpick .mkcols>#mkright .mklist{max-height:none;overflow:visible}
  .mkpick .mkcols>.mksg{flex:none}.mkpick .mkcols>.mksg .mklist{max-height:28vh}}
-/* basket card colours by kind (JD, Dec 14): All my stuff green, baskets you sell from cyan, wishlists marigold.
+/* basket card colours by kind (JD, Dec 14, swapped the same day): All my stuff marigold, baskets you sell from cyan, wishlists green.
    One accent (--pfac) tints the card, its bar and round buttons; the Add circle and the open gear use it solid. Light mode uses each token's light value */
-html body .pfw .pfb{--pfac:var(--ckm);--pfbg:color-mix(in srgb,var(--pfac) 15%,var(--pg));--pfb2:color-mix(in srgb,var(--pfac) 30%,var(--pg))}
-html body .pfw.isall .pfb{--pfac:var(--upc)}
+html body .pfw .pfb{--pfac:var(--upc);--pfbg:color-mix(in srgb,var(--pfac) 15%,var(--pg));--pfb2:color-mix(in srgb,var(--pfac) 30%,var(--pg))}
+html body .pfw.isall .pfb{--pfac:var(--ckm)}
 html body .pfw:not(.isw):not(.isall) .pfb{--pfac:var(--kind)}
 html body .pfw .pfb .pfa:first-child>span,html body .pfw .pfb .pfgear.on{background:var(--pfac)}
 </style>
@@ -13600,7 +13600,7 @@ async function viewColl(id){
   :cc.done?'':`<div class="pflive ${sale?'on':'st'} ${W?'wt':'hv'}"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>${sale?'Live':'Staged'}</b><small>${sale?(PCS?`${trN(nL,W?'want':'listing')} in ${trN(MKS.length,'market')}`:`${W?'One bid for the lot':esc(lotName(c,cc)||'One lot')} · ${money(cc.ask)}`):nL?`Only you see it${shown?', and your profile':''}. Get it ready, then go live.`:`Only you see it. ${W?'Add what you’re after':'Add what’s in it'}, then go live and set the ${W?'bid':'price'}.`}</small></span>${sale?'<button type="button" class="pflb pull" data-bkpull="1">Pull back</button>':`<button type="button" class="pflb ${W?'gw':'gs'}" data-bkgo="1"${nL?'':' disabled'}>Go live</button>`}</div>`;
  const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}${mineC.all?' isall':''}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  <section class="pfb">
-  <div class="pft"><div class="pftx"><p class="pfk">${mineC.all?'Everything you own':W?'Wishlist':'Basket'} · ${trN(cc.live.length,'thing')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
+  <div class="pft"><div class="pftx"><p class="pfk">${mineC.all?'My collection':W?'Basket of Want list items':'Basket of Sell items'} · ${trN(cc.live.length,'thing')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
   <h1 class="pfn">${esc(c.name)}</h1></div><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div>
   ${!cc.live.length?`<p class="pfempty0">${W?'Nothing on the list yet. Add what you’re after and see what it would cost.':'Nothing in it yet. Add things and see what they’re worth.'}</p>`:''}<div class="pfv"${cc.live.length?'':' hidden'}><div class="pfvl"><b class="pftot">${money(cc.fairLive)}</b><span class="pfchg ${dV>.5?'up':dV<-.5?'dn':''}">${dol(dV)} (${pct(dP)}) <i>${{'1W':'past week','1M':'past month','3M':'past 3 months','1Y':'past year','All':'since 2023'}[rk]}</i></span>${paidT?`<span class="pfpaid">Paid ${money(paidT)}${PD.length<cc.live.length?` for ${PD.length} of ${cc.live.length}`:''} · <b class="${paidV-paidT>=0?'up':'dn'}">${dol(paidV-paidT)}</b></span>`:''}</div>
    <div class="pfsp"><div class="pfspl ${dV<-.5?'dn':''}">${cc.live.length?SPK.svg:''}</div><div class="pfrg" role="radiogroup" aria-label="Range">${Object.keys(PFR).map(k=>`<button type="button" role="radio" data-pfr="${k}" aria-checked="${k===rk}" class="${k===rk?'on':''}">${k}</button>`).join('')}</div></div></div>
