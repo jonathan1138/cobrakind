@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw
 LT='light' in sys.argv
 MK=['games','modern','pinball','arcade','phones','funko','fx-minis','fx-plush','pokemon','mtg','cars']
-W=[340,375,414,560,700,768,900,1024,1280,1440]
+W=[340,375,393,430,560,700,768,900,1024,1280,1440]
 M="""()=>{const h=document.querySelector('.w.hero.mhx');if(!h)return {err:'no mhx'};const R=e=>e?e.getBoundingClientRect():null;
  const L=R(h.querySelector('.mhl')),A=R(h.querySelector('.mhr>*')),AR=R(h.querySelector('.mhr')),T=h.querySelector('.mhl>h1'),J=R(h.querySelector('.mjoin')),D=R(h.querySelector('.mhl>.lede'));
  const bad=[];if(!J)bad.push('no join');else{if(Math.abs(J.right-L.right)>1.5)bad.push('join not at right '+Math.round(J.right-L.right));if(J.bottom>L.bottom+1)bad.push('join below half')}
