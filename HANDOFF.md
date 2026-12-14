@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797280733-afb5
+  - Latest version: 1797281219-dfb6
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2433,3 +2433,10 @@ JD: "be as clear as we can, check all spots".
   - The screen-reader label on the post box.
 - The action-row labels can now wrap (`.pfacts .pfa` white-space normal, `flex:1 1 0`). At 340px "Copy or move" used to run into "Photos".
 - Test: tools/check/baskets/board_name.py.
+
+## Holdings panel in the basket's colour; optional labels; green Add another (1797281219-dfb6)
+- `--pfac` is now also set on `.pfw` (stone-marigold by default, marigold for All my stuff, cyan for selling). This replaces the grey from 1797280317-8d98.
+- The holdings panel `.pfh` uses `color-mix(--pfac 15%, --pg)`, the same tint as the top card, in both themes. Item cards stay white in light and grey in dark.
+- Add sheets (`openAddStage` and `openAddColl`): "(optional)" on Photos of yours, Description and Note is now a faint grey "optional" (`.popt`).
+- The session sheet's "＋ Add another" now reads "＋ Add another item" (`.bkmore.go`): green `--upc` text with a green border and tint, 50px tall.
+- Test: tools/check/baskets/holdings_tint.py.

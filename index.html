@@ -7074,16 +7074,20 @@ html body #intm .glv .glpin input:not(#zz1):not(#zz2),html body #intm .glv .glpi
 @media(max-width:760px){html body .ptabs{scroll-snap-type:x mandatory;scroll-padding-left:0}html body .ptabs>a{scroll-snap-align:start}html body .ptabs::after{content:'';flex:none;width:var(--tabpad,0px)}}
 @media(max-width:760px){html body .ptabs.fadeR{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}}
 /* holdings (JD, Dec 14): the panel and its header grey, every item a white card on it, the pull bar a touch darker */
-html body .pfw .pfh{background:color-mix(in srgb,var(--pg) 90%,#fff)}
+html body .pfw{--pfac:var(--stc)}html body .pfw.isall{--pfac:var(--ckm)}html body .pfw:not(.isw):not(.isall){--pfac:var(--kind)}
+html body .pfw .pfh{background:color-mix(in srgb,var(--pfac) 15%,var(--pg))}
 html body .pfw .pfr{border-bottom:0!important;border-radius:14px;margin:0 0 6px;background:color-mix(in srgb,var(--pg) 78%,#fff)}
 html body .pfw .pfr:last-child{margin-bottom:2px}
 html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 78%,#fff);padding:9px 10px;border-radius:14px}
 html body .pfw .pflist{padding-top:4px}
 html body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.45)}
-html[data-theme=light] body .pfw .pfh{background:#1D1E22}
+html[data-theme=light] body .pfw .pfh{background:color-mix(in srgb,var(--pfac) 15%,var(--pg))}
 html[data-theme=light] body .pfw .pfr,html[data-theme=light] body .pfw .pfrf{background:#000}
 html[data-theme=light] body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.5)}
 html body .pfacts .pfa{white-space:normal;text-align:center;line-height:1.15;min-width:0;flex:1 1 0}.pfa.pfbd{max-width:84px}
+.popt{font-weight:400;color:var(--smoke);font-size:.88em;margin-left:4px}
+html body .bkmore.go{border:1.5px solid color-mix(in srgb,var(--upc) 70%,transparent);color:var(--upc);background:color-mix(in srgb,var(--upc) 10%,transparent);font-weight:700;height:50px}
+html body .bkmore.go:hover{background:color-mix(in srgb,var(--upc) 16%,transparent)}
 </style>
 </head>
 <body>
@@ -13941,8 +13945,8 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
  const draw=()=>{box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="as-h"><div class="sheethd"><button type="button" class="mkback" data-asback="1" aria-label="Back to markets">${ICHEV(-1)}</button><h2 id="as-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
   ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
-  ${W?'':`<div class="pblk"><p class="plab">Photos of yours (optional)</p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. ${coll.onAdd?'They show with your trade offer, so the other person sees yours.':'They show as a slideshow on this item in your basket.'}</p></div>`}
-  <label class="pblk"><span class="plab">${W?'Note (optional)':'Description (optional)'}</span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
+  ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. ${coll.onAdd?'They show with your trade offer, so the other person sees yours.':'They show as a slideshow on this item in your basket.'}</p></div>`}
+  <label class="pblk"><span class="plab">${W?'Note':'Description'} <span class="popt">optional</span></span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-asback="1">Back</button><button type="button" class="pgo a" id="asgo">Add</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-asback]').forEach(b=>b.onclick=()=>openCollAddItem(coll,done,1));
@@ -13956,7 +13960,7 @@ function openBkSession(coll,done){const box=$('#intm'),S=bkSess(coll),W=bkWant(c
  box.innerHTML=`<div class="sheet post bksess" role="dialog" aria-modal="true" aria-labelledby="bs2-h"><div class="sheethd"><h2 id="bs2-h">${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <p class="small" style="margin:0 0 10px">${n?`${n} item${n===1?'':'s'} ready to ${W?'add to your want list':'add'}. Save the basket to keep ${n===1?'it':'them'}.`:'Nothing added yet.'}</p>
  <div class="bksl">${S.items.map((x,k)=>`<div class="bksr"><span class="bksth">${x.thumb}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond&&(W?x.cond+' or better':x.cond),x.photos.length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Remove ${esc(x.t)}">×</button></div>`).join('')}</div>
- <button type="button" class="bkmore" data-more="1">＋ Add another</button>
+ <button type="button" class="bkmore go" data-more="1">＋ Add another item</button>
  <div class="sheetft"><button type="button" class="fclear" data-scancel="1">Cancel</button><button type="button" class="pgo a" id="ssave"${n?'':' disabled'}>Save basket</button></div></div>`;
  box.hidden=false;box.onclick=e=>{if(e.target===box)box.hidden=true};
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
@@ -14102,8 +14106,8 @@ function openAddColl(it){
   <div class="pblk"><p class="plab">Basket</p><div class="clpick" role="radiogroup" aria-label="Basket">${st.colls.map(c=>{const v=bkVis(c);return `<button type="button" role="radio" data-sel="${c.id}" aria-checked="${f.sel===c.id}" class="${f.sel===c.id?'on':''}"><b>${esc(c.name)}</b><small>${(n=>`${n} item${n===1?'':'s'}`)(c.items.filter(x=>!x.sold).length)}, ${bkWant(c)?'want basket, '+BKVW[v][0].toLowerCase():BKV[v][0].toLowerCase()}${has.includes(c.id)?', already has this':''}</small></button>`}).join('')}<button type="button" role="radio" data-sel="new" aria-checked="${f.sel==='new'}" class="${f.sel==='new'?'on':''}"><b>＋ New basket</b><small>Start a new one</small></button></div>
   ${f.sel==='new'?`<div class="bkside sm" role="radiogroup" aria-label="It holds" style="margin-top:8px">${[['want','Items I want'],['have','Items I have']].map(([k,l])=>`<button type="button" role="radio" data-as="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b></button>`).join('')}</div><input type="text" class="pin" id="acn" maxlength="60" autocomplete="off" autocorrect="off" name="ck-basket-name" placeholder="Name it, like: ${esc(W?(it.kind==='Pinball'?'Next machines for the garage':'Games I am still missing'):it.kind==='Pinball'?'Garage machines':'Super Nintendo and games')}" value="${esc(f.name)}" style="margin-top:8px"><div class="bkvis sm${W?' wb':''}" role="radiogroup" aria-label="How it is used" style="margin-top:8px">${Object.entries(W?BKVW:BKV).map(([k,[l]])=>`<button type="button" role="radio" data-av="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b></button>`).join('')}</div>`:''}</div>
   ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
-  ${W?'':`<div class="pblk"><p class="plab">Photos of yours (optional)</p><div class="pphotos p6" id="acph">${phSlots(f.photos,ITMAXPH,'acf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
-  <label class="pblk"><span class="plab">Note (optional)</span><input type="text" class="pin" id="acnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
+  ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="acph">${phSlots(f.photos,ITMAXPH,'acf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
+  <label class="pblk"><span class="plab">Note <span class="popt">optional</span></span><input type="text" class="pin" id="acnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="acgo">Add to basket</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{keepF();f.sel=b.dataset.sel;draw();const n=$('#acn');if(n)n.focus()});
