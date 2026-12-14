@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797283589-8a08
+  - Latest version: 1797285228-7fb2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2466,3 +2466,37 @@ JD: "be as clear as we can, check all spots".
 - **Checks:**
   - tools/check/baskets/holdings_dock.py: rest/mid/dock/back at 393/340 in dark and light, 3 baskets. Rest is always gap 0 and radius 20; docked is always `.attop` with border 0.
   - tools/check/baskets/holdings_mid.py: steps through scroll positions.
+
+## THE THREE SHEETS dock and look the same (1797285228-7fb2)
+JD: "precise alignment". The three sheets are:
+- the basket holdings (`.pfw>.pfh`)
+- an item's Wants/Offers board (L2, `.book.gbk`)
+- a market panel (`#band.mpband .hotb.mpb`)
+
+**Docking (`lfMeasure`)**
+- The 2px tuck under the header is gone. `S = ceil(top - headerBottom)`, and pinned sheets use `--mpcut = floor(hb0 + after) - 1`.
+- Every sheet now docks between 0 and 1px under the header bottom. The header covers that fraction, so no page sliver ever shows.
+- Measured docked tops (header bottom 65): basket 64.86, L2 64.19, market 64.44.
+
+**Square when docked**
+- The `.attop` watcher (rAF on scroll, plus a 400ms tick) now covers all three, on phones only. A sheet counts as docked when its top is at or above the header bottom + 1px.
+- `.attop`: square top, no top ring, ring down the sides and along the bottom, still raised. The `.lfsh` rising shadow is hidden.
+
+**At rest**
+- All three have a thin grey ring (inset 1px rgba(255,255,255,.18)) and are slightly raised (0 6px 18px shadow; light mode uses the inverted white rgba).
+- The holdings sheet touches the top card (gap 0).
+
+**Holdings colours**
+- JD: "go back to white full, thin grey border". The coloured border is removed.
+- Light: sheet white (pre-flip #000), item cards white, each with a thin grey ring (`.pfr::after`).
+- Dark: sheet pg 94% + white, cards pg 86% + white.
+
+**No jump on Gaining/Falling, sort or range**
+- Each redraw rebuilt `.pfh` without `.mppin`, so for a frame it was unpinned: 60px taller, rounded, and the rows jumped.
+- The new markup now carries the old `mppin`/`attop` classes and `--mpcut` when it is the same basket (`.pfw[data-bk]`).
+- Measured: 0px change in scroll, top or height, at rest and docked.
+
+**Tests**
+- tools/check/sheets_dock.py `l|k`: rest and dock of all three.
+- tools/check/baskets/filter_nojump.py.
+- The l2sheet pull_down and dock_test behave the same as before, 2px lower.

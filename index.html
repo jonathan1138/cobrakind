@@ -7075,14 +7075,14 @@ html body #intm .glv .glpin input:not(#zz1):not(#zz2),html body #intm .glv .glpi
 @media(max-width:760px){html body .ptabs.fadeR{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}}
 /* holdings (JD, Dec 14): the panel and its header grey, every item a white card on it, the pull bar a touch darker */
 html body .pfw{--pfac:var(--stc)}html body .pfw.isall{--pfac:var(--ckm)}html body .pfw:not(.isw):not(.isall){--pfac:var(--kind)}
-html body .pfw .pfh{background:color-mix(in srgb,var(--pg) 90%,#fff);border:1.5px solid color-mix(in srgb,var(--pfac) 45%,var(--pg));box-shadow:0 -3px 14px rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.3)}
-html body .pfw .pfr{border-bottom:0!important;border-radius:14px;margin:0 0 6px;background:color-mix(in srgb,var(--pg) 78%,#fff)}
+html body .pfw .pfh{background:color-mix(in srgb,var(--pg) 94%,#fff);border:0}
+html body .pfw .pfr{border-bottom:0!important;border-radius:14px;margin:0 0 6px;background:color-mix(in srgb,var(--pg) 86%,#fff)}
 html body .pfw .pfr:last-child{margin-bottom:2px}
-html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 78%,#fff);padding:9px 10px;border-radius:0}
+html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 86%,#fff);padding:9px 10px;border-radius:0}
 html body .pfw .pfr{isolation:isolate}
 html body .pfw .pflist{padding-top:4px}
 html body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.45)}
-html[data-theme=light] body .pfw .pfh{background:#0D0D10;box-shadow:0 -3px 14px rgba(255,255,255,.09),0 8px 22px rgba(255,255,255,.08)}
+html[data-theme=light] body .pfw .pfh{background:#000}
 html[data-theme=light] body .pfw .pfr,html[data-theme=light] body .pfw .pfrf{background:#000}
 html[data-theme=light] body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.5)}
 html body .pfacts .pfa{white-space:normal;text-align:center;line-height:1.15;min-width:0;flex:1 1 0}.pfa.pfbd{max-width:84px}
@@ -7091,10 +7091,20 @@ html body .bkmore.go{border:1.5px solid color-mix(in srgb,var(--upc) 70%,transpa
 html body .bkmore.go:hover{background:color-mix(in srgb,var(--upc) 16%,transparent)}
 /* docked under the top bar (JD, Dec 14): flush, square top, no top border or shadow showing above it */
 html body .pfw>.pfh{margin-top:0!important}
-html body .pfw>.pfh.mppin.attop{border-top-width:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;box-shadow:0 8px 22px rgba(0,0,0,.3)!important}
-html[data-theme=light] body .pfw>.pfh.mppin.attop{box-shadow:0 8px 22px rgba(255,255,255,.08)!important}
 /* the swipe actions stay hidden while a row is closed, so no coloured sliver shows at the card's rounded corner */
 html body .pfw .pfr:not(.open):not(:has(>.pfrf[style*="translate"])) .pfra{visibility:hidden}
+/* THE THREE SHEETS (JD, Dec 14): the basket's holdings, an item's Wants / Offers board (L2) and a market's panel look and dock
+   the same way. At rest: a thin grey ring and slightly raised. Docked under the top bar (.attop, phones): flush and square on top,
+   no ring or shadow above it, the ring down the sides and along the bottom, still raised */
+html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)!important}
+html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 18px rgba(255,255,255,.09)!important}
+@media(max-width:760px){
+ html body .pfw>.pfh.attop,html body .book.gbk.attop,html body #band.mpband .hotb.mpb.attop{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top-width:0!important;box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)!important}
+ html[data-theme=light] body .pfw>.pfh.attop,html[data-theme=light] body .book.gbk.attop,html[data-theme=light] body #band.mpband .hotb.mpb.attop{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(255,255,255,.09)!important}
+ html body .attop>.lfsh{display:none!important}}
+/* holdings item cards: white on the white sheet, each with its own thin grey ring */
+html body .pfw .pfr{position:relative}
+html body .pfw .pfr::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;z-index:3}
 </style>
 </head>
 <body>
@@ -13690,7 +13700,9 @@ async function viewColl(id){
  const PCS=bkMode(c)==='pieces',MKS=bkMkts(cc.live),nL=cc.live.length,shown=mineC&&(sale?(mineC.sale&&mineC.sale.prev):mineC.vis)==='show';
  const PFLIVE=!mineC?'':mineC.all?`<div class="pflive st"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>Private</b><small>Everything you own. Only you see it. To sell some, put them in a basket.</small></span><button type="button" class="pflb gs" data-bkcm2="1">Sell some</button></div>`
   :cc.done?'':`<div class="pflive ${sale?'on':'st'} ${W?'wt':'hv'}"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>${sale?'Live':'Staged'}</b><small>${sale?(PCS?`${trN(nL,W?'want':'listing')} in ${trN(MKS.length,'market')}`:`${W?'One bid for the lot':esc(lotName(c,cc)||'One lot')} · ${askT(cc)}`):nL?`${shown?'On your profile, not on the markets':'Private. Only you see it'}. Get it ready, then tap ${W?'Post Want Listings':'Sell These'}.`:`Only you see it. ${W?'Add what you’re after':'Add what’s in it'}, then tap ${W?'Post Want Listings and set the bid':'Sell These and set the price'}.`}</small></span>${sale?`<button type="button" class="pflb pull" data-bkpull="1">${W?'Cancel Want Listings':'Cancel Market Listings'}</button>`:`<button type="button" class="pflb ${W?'gw':'gs'}" data-bkgo="1"${nL?'':' disabled'}>${W?'Post Want Listings':'Sell These'}</button>`}</div>`;
- const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}${mineC.all?' isall':''}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
+ /* redraws (Gaining / Falling, sort, range) keep the sheet exactly as it was: pinned, docked and the same height, so nothing jumps (JD, Dec 14) */
+ const pfOld=app.querySelector('.pfw>.pfh'),pfKeep=pfOld&&pfOld.classList.contains('mppin')&&app.querySelector('.pfw')&&app.querySelector('.pfw').dataset.bk===String(c.id)?{cls:' mppin'+(pfOld.classList.contains('attop')?' attop':''),cut:pfOld.style.getPropertyValue('--mpcut')}:null;
+ const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}${mineC.all?' isall':''}" data-bk="${esc(String(c.id))}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  <section class="pfb">
   <div class="pft"><div class="pftx"><p class="pfk">${mineC.all?'My collection':W?'Basket of Want list items':'Basket of Sell items'} · ${trN(cc.live.length,'item')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
   <h1 class="pfn">${esc(c.name)}</h1></div><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div>
@@ -13706,7 +13718,7 @@ async function viewColl(id){
   ${stockH}${photosH}
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
- <section class="pfh"><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="pfsortl">Sort by</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <section class="pfh${pfKeep?pfKeep.cls:''}"${pfKeep&&pfKeep.cut?` style="--mpcut:${pfKeep.cut}"`:''}><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="pfsortl">Sort by</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Gaining'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}</div>
   <div class="pfscroll"><div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
@@ -14407,14 +14419,14 @@ function lfMeasure(){
     if(pn&&!pn.querySelector(':scope>.mpnotec')){const c=n.cloneNode(true);c.classList.add('mpnotec');c.removeAttribute('id');
      /* buttons in the copy press the original's, which carry the handlers */c.querySelectorAll('button').forEach((b,i)=>{b.onclick=e=>{e.preventDefault();const o=n.querySelectorAll('button')[i];if(o)o.click()}});pn.appendChild(c)}n.classList.add('mpnoteh')}}
   const hd0=document.querySelector('body>header,header'),hb0=hd0&&getComputedStyle(hd0).position!=='static'?Math.max(0,hd0.getBoundingClientRect().bottom):0;
-  const after=Math.max(0,document.documentElement.scrollHeight-(lfPos(bk)[1]+bk.offsetHeight));bk.style.setProperty('--mpcut',Math.round(hb0-2+after)+'px');bk.classList.add('mppin')}
+  const after=Math.max(0,document.documentElement.scrollHeight-(lfPos(bk)[1]+bk.offsetHeight));bk.style.setProperty('--mpcut',(Math.floor(hb0+after)-1)+'px');bk.classList.add('mppin')}
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
   if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky'||el.offsetHeight<1)return;const [l,t]=lfPos(el);L.push({el,l,t})};
  const tops=[];for(let n=anc.parentElement.firstElementChild;n&&n!==anc;n=n.nextElementSibling){tops.push(n);if(n.classList.contains('ghead'))[...n.children].forEach(add);else add(n)}
  if(!L.length){lfOff();return}
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
- /* +2: the board tucks 2px under the header's bottom edge, so no sliver of the receding page shows between them (JD, Dec 11) */
- const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.round(Math.min(top-hb+2,max));if(S<40){lfOff();return}
+ /* docks exactly at the header's bottom edge (JD, Dec 14: precise, flush). Rounded up, so a fraction of a pixel tucks under the header and no sliver of the page shows */
+ const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.ceil(top-hb),max);if(S<40){lfOff();return}
  const css=LFCSS&&!(()=>{try{return localStorage.getItem('ck-lfjs')}catch(e){return null}})();
  const keep=new Set(L.map(x=>x.el));LF.els.forEach(x=>{if(!keep.has(x.el))lfUnstyle(x.el)});
  if(LF.sh&&LF.sh.parentElement!==bk){LF.sh.remove();LF.sh=null}
@@ -14907,7 +14919,7 @@ function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
 /* the holdings panel squares off only when it has reached the top bar (JD, Dec 14); on its way up it keeps its rounded, bordered top */
 {let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
- const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh');if(!p)return;const on=p.classList.contains('mppin')&&p.getBoundingClientRect().top<=hd()+2;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on)};
+ const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const on=innerWidth<=760&&p.getBoundingClientRect().top<=hd()+1;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on)};
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';
