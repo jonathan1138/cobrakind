@@ -7026,6 +7026,7 @@ html body :is(#app .cpft>.pgo,#zzstd#zzstd#zzstd#zzstd){flex:none!important;widt
 .cpft{gap:10px;margin-top:8px}
 .pfempty0{margin:10px 0 4px;font-size:14px;line-height:1.45;color:var(--mist)}
 .pfv[hidden]{display:none!important}
+.mkpick .mkph2{margin-top:14px}
 </style>
 </head>
 <body>
@@ -10272,6 +10273,10 @@ async function viewCategory(s){
 const SRF=[['genre','Genre'],['series','Funko line'],['maker','Maker'],['platform','Platform'],['decade','Decade'],['era','Era'],['body','Body style'],['tset','Card set'],['rarity','Rarity'],['ptype','Pokémon type'],['mcolor','Color'],['mtype','Card type']];
 const SRSORT=[['match','Best match'],['az','A to Z'],['za','Z to A'],['new','Newest'],['old','Oldest'],['pop','Most popular']];
 const X0=t=>{const k=String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^[^a-z0-9]+/,'');return (/^[0-9]/.test(k)?'~':'')+k};
+/* one set of search rules (JD, Dec 14: "why doesn't adding to a basket follow the same search rules as the search panel?").
+   The Search tab and the Add to basket sheet both use these: every word must be in the item's name, maker or platform, a year matches its year */
+const srQOn=(it,W)=>W.every(w=>it.s.includes(w)||(/^(18|19|20)\d\d$/.test(w)&&(it.cy?it.cy.some(r=>+w>=r[0]&&+w<=r[1]):String(it.y)===w)));
+const srBest=(X,q)=>{const D=X.DA(q).trim();return (a,b)=>((X.DA(b.t).startsWith(D))-(X.DA(a.t).startsWith(D)))||(b.pop-a.pop)||a.t.localeCompare(b.t)};
 async function srIndex(){
  if(st.srIdx)return st.srIdx;
  const [S,F,PB,CA,FK,FXM,PKD,MTN,ARD,PND]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null),mtgNames().catch(()=>null),arcData().catch(()=>null),pnData().catch(()=>null)]);
@@ -10298,7 +10303,7 @@ async function viewSearch(){
  
  const mkOn=it=>!st.srMk.size||it.mks.some(m=>st.srMk.has(m));
  const words=()=>X.DA(st.q).split(/\s+/).filter(Boolean);
- const qOn=(it,W)=>W.every(w=>it.s.includes(w)||(/^(18|19|20)\d\d$/.test(w)&&(it.cy?it.cy.some(r=>+w>=r[0]&&+w<=r[1]):String(it.y)===w)));
+ const qOn=srQOn;
  const fOn=(it,skip)=>Object.entries(st.srF).every(([k,S])=>{if(k===skip||!S||!S.size)return true;const v=it.f[k];return Array.isArray(v)?v.some(x=>S.has(x)):S.has(v)});
  const base=skip=>{const W=words();return X.items.filter(it=>mkOn(it)&&qOn(it,W)&&fOn(it,skip))};
  const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),ar=has('arcade-machines'),ph=has('cell-phones'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s)),pk=!!L&&L.includes('pokemon-tcg'),mt=!!L&&L.includes('magic-the-gathering');
@@ -10319,12 +10324,12 @@ async function viewSearch(){
  const draw=()=>{
   const W=words(),q=X.DA(st.q).trim();const L=base();const so=curSort();
   const by={az:(a,b)=>(a.nl-b.nl)||(a.a<b.a?-1:a.a>b.a?1:0),za:(a,b)=>(a.nl-b.nl)||(a.a<b.a?1:a.a>b.a?-1:0),new:(a,b)=>(b.y||0)-(a.y||0)||a.t.localeCompare(b.t),old:(a,b)=>((a.y||9999)-(b.y||9999))||a.t.localeCompare(b.t),pop:(a,b)=>(b.pop-a.pop)||a.t.localeCompare(b.t),
-   match:(a,b)=>((X.DA(b.t).startsWith(q))-(X.DA(a.t).startsWith(q)))||(b.pop-a.pop)||a.t.localeCompare(b.t)};
+   match:srBest(X,st.q)};
   L.sort(by[so]);
   const mkW=W.length?W:[];const C=Object.keys(I.catTab).filter(c=>(!st.srMk.size||st.srMk.has(c))&&(!mkW.length||mkW.every(w=>X.DA(I.names[c]).includes(w)))&&(mkW.length||st.srMk.size)&&!LIVE[c]).slice(0,16);
   const LIVEsel=[...st.srMk].filter(m=>LIVE[m]);
   const lim=st.srShown||50;
-  const row=it=>{const ref=it.k==='c'?'':hrefRef(it.href),on=ref&&st.watch.some(x=>x.ref===ref);return `<a href="${it.href}" style="--mc:${it.mc}"><b>${esc(it.t)}</b><span class="agc">${esc(it.sub)}${it.k!=='c'&&it.y?', '+it.y:''}</span><span class="agy">${it.yrs?esc(it.yrs):it.y||''}</span><span class="aggo">${ref?`<span class="srbk${inBk(ref)?' on':''}" role="button" tabindex="0" data-bref="${esc(ref)}" data-bhref="${esc(it.href)}" data-bt="${esc(it.t)}" aria-label="Add ${esc(it.t)} to a basket">${ICO_COLL(inBk(ref))}</span>`:''}${ref?`<span class="srstar${on?' on':''}" role="button" tabindex="0" data-wref="${esc(ref)}" data-wt="${esc(it.t)}" aria-pressed="${!!on}" aria-label="${on?'Remove '+esc(it.t)+' from':'Add '+esc(it.t)+' to'} your watchlist">${SRSTAR}</span>`:''}<span class="aggot">Market${CHEV}</span></span></a>`};
+  const row=it=>{const ref=it.k==='c'?'':hrefRef(it.href),on=ref&&st.watch.some(x=>x.ref===ref);return `<a href="${it.href}" style="--mc:${it.mc}"><b>${esc(it.t)}</b><span class="agc">${esc(it.sub)}${it.k!=='c'&&it.y&&!String(it.sub).includes(it.y)?', '+it.y:''}</span><span class="agy">${it.yrs?esc(it.yrs):it.y||''}</span><span class="aggo">${ref?`<span class="srbk${inBk(ref)?' on':''}" role="button" tabindex="0" data-bref="${esc(ref)}" data-bhref="${esc(it.href)}" data-bt="${esc(it.t)}" aria-label="Add ${esc(it.t)} to a basket">${ICO_COLL(inBk(ref))}</span>`:''}${ref?`<span class="srstar${on?' on':''}" role="button" tabindex="0" data-wref="${esc(ref)}" data-wt="${esc(it.t)}" aria-pressed="${!!on}" aria-label="${on?'Remove '+esc(it.t)+' from':'Add '+esc(it.t)+' to'} your watchlist">${SRSTAR}</span>`:''}<span class="aggot">Market${CHEV}</span></span></a>`};
   const nOther=[...st.srMk].filter(m=>!LIVE[m]).length;
   sum.innerHTML=L.length?`<b>${fmt(L.length)}</b> item${L.length===1?'':'s'}${q?` for “${esc(st.q.trim())}”`:''}${st.srMk.size?' in '+esc(mkLabel()):''}. ${so==='az'&&!q?'Sorted A to Z.':''}`:(q||Object.values(st.srF).some(S=>S&&S.size)?`Nothing matches${q?` “${esc(st.q.trim())}”`:''}. Try fewer words or clear a filter.`:nOther&&!LIVEsel.length?'These markets are not open yet. Open one below to see its preview.':'');
   out.innerHTML=`${C.length?`<div class="srcats"><span class="small">Markets</span>${C.map(c=>`<a class="cat go" href="#cat-${c}">${esc(I.names[c])}${CHEV}</a>`).join('')}</div>`:''}
@@ -13877,12 +13882,19 @@ async function openCollAddItem(coll,done,fromSess){
  let sugg=coll.onAdd?[]:I.filter(c=>c.k!=='hw'||H.hw).map(c=>({c,s:mkScore(c,T,H,inB.has(c.id)||inH.has(c.id)?.6:0)})).filter(x=>x.s>=.7).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,12).map(x=>x.c);
  /* every suggested system near the top also offers its consoles and accessories, right under it */
  if(!H.hw){const out=[];sugg.forEach((c,k)=>{out.push(c);if(c.k==='games'&&k<3){const h=I.find(x=>x.id==='h:'+c.pk);if(h)out.push(h)}});sugg=out.slice(0,13)}
- const f={view:'kinds',q:''};
+ const f={view:'kinds',q:'',lim:30};
+ /* items first, found with the Search tab's own rules; markets after */
+ let XS=st.srIdx||null;if(!XS)srIndex().then(x=>{XS=x;if(f.q.trim()&&!box.hidden){const r=$('#mkright');if(r){r.innerHTML=right();bindRight()}}}).catch(()=>{});
+ const IK={g:'Video games',p:'Pinball',f:'Funko',x:'Funko',k:'Pokémon',j:'Magic',h:'Phones',a:'Arcade'};
+ let FI=[],FIq=null;
+ const findItems=v=>{if(!XS)return null;if(FIq===v)return FI;const W=XS.DA(v).split(/\s+/).filter(Boolean);FIq=v;FI=XS.items.filter(it=>it.k!=='c'&&srQOn(it,W)).sort(srBest(XS,v));return FI};
  const row=(c,tag)=>`<button type="button" class="mkrow" data-mk="${esc(c.id)}"><span><b>${esc(c.n)}</b><small>${esc(c.sub)}</small></span>${tag?`<i class="mkk">${esc(tag)}</i>`:''}${CHEV}</button>`;
  const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',arcade:'Arcade',phones:'Phones',cars:'Cars',funko:'Funko',pokemon:'Pokémon',mtg:'Magic'};
  const right=()=>{const v=f.q.trim();
-  if(v){const Q=mkToks(v);const R=I.map(c=>({c,s:Q.reduce((a,t)=>{let b=0;c.words.forEach(w=>{const x=mkSim(t,w);if(x>b)b=x});return a+(b||-5)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,24);
-   return `<div class="mkph"><span>Markets matching "${esc(v)}"</span></div><div class="mklist">${R.length?R.map(x=>row(x.c,KL[x.c.k])).join(''):'<p class="small mknone">No market matches. Try a shorter word, or search a whole kind below.</p>'}</div>`}
+  if(v){const FI=findItems(v),lim=f.lim;
+   const items=`<div class="mkph"><span>${FI?`${fmt(FI.length)} item${FI.length===1?'':'s'} for “${esc(v)}”`:'Finding items…'}</span></div><div class="mklist">${FI?(FI.length?FI.slice(0,lim).map((it,k)=>`<button type="button" class="mkrow" data-fi="${k}"><span><b>${esc(it.t)}</b><small>${esc(it.sub)}${it.y&&!String(it.sub).includes(it.y)?', '+it.y:''}</small></span>${IK[it.k]?`<i class="mkk">${IK[it.k]}</i>`:''}${CHEV}</button>`).join('')+(FI.length>lim?`<button type="button" class="mkrow all" data-fimore="1"><span><b>Show ${fmt(Math.min(30,FI.length-lim))} more</b></span></button>`:''):'<p class="small mknone">No items match. Try fewer words.</p>'):''}</div>`;
+   const Q=mkToks(v);const R=I.map(c=>({c,s:Q.reduce((a,t)=>{let b=0;c.words.forEach(w=>{const x=mkSim(t,w);if(x>b)b=x});return a+(b||-5)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,24);
+   return items+(R.length?`<div class="mkph mkph2"><span>Markets matching “${esc(v)}”</span></div><div class="mklist">${R.map(x=>row(x.c,KL[x.c.k])).join('')}</div>`:'')}
   if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${MKKINDS.map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
   let groups;if(f.view==='games'||f.view==='hw'){const G=new Map();[...L].sort((a,b)=>a.yr-b.yr).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>b[1].reduce((s,c)=>s+c.pop,0)-a[1].reduce((s,c)=>s+c.pop,0))}
@@ -13890,10 +13902,10 @@ async function openCollAddItem(coll,done,fromSess){
   else groups=[[f.view==='pinball'||f.view==='arcade'||f.view==='phones'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',[...L].sort((a,b)=>f.view==='cars'?a.n.localeCompare(b.n):b.pop-a.pop).slice(0,f.view==='cars'?200:30)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const draw=()=>{box.innerHTML=`<div class="sheet post mkpick" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
-  ${BSRCH('mkq','Search markets, like snes or stern',f.q,'Search markets')}
+  ${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}
   <div class="mkcols one"><section class="mkpane" id="mkright">${right()}</section>${sugg.length?`<details class="mkpane sg mksg"><summary class="mkph"><span>Suggested for this basket <small>${sugg.length}</small></span>${ICHEV(1)}</summary><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">${coll.all?'From what you collect':'From the name '+esc(coll.name)}${inB.size?' and what is already in it':''}.</p></details>`:''}</div>
   ${!coll.all&&!W&&!coll.onAdd&&stuffLive().some(i=>!(coll.items||[]).some(j=>j.ref===i.ref&&!j.sold))?`<button type="button" class="mkrow stfrom" data-stfrom="1"><span><b>From All my stuff</b><small>Pick things you already listed as yours</small></span>${CHEV}</button>`:''}
-  <p class="small mkfoot">Not in the catalog? Pick its market, then add it for review from the search.</p>
+  <p class="small mkfoot">Not in the catalog? Pick its market, then add it for review from its search.</p>
   <div class="sheetft">${nS?`<button type="button" class="fclear" data-tosess="1">Back to your list (${nS})</button>`:'<button type="button" class="fclear" data-close="1">Cancel</button>'}</div></div>`;bind()};
  const go=(kind,q)=>{if(kind==='hw'){const p=P.find(x=>x.short===q);if(p)openHwPick(p,side,coll,done);return}openFinder(kind,side,ctx=>openAddStage({ref:hrefRef(ctx.href),title:ctx.title,sub:ctx.sub,conds:ctx.conds,thumb:ctx.thumb},coll,done),
    {noGen:1,onCat:req=>{coll.items.unshift({ref:'cx:'+req.id,cond:'',note:'',added:Date.now()});if(!coll.all&&coll.side!=='want')stuffAdd('cx:'+req.id,{from:'basket'});saveColls();done&&done()}}).then(()=>{if(!q)return;const i=$('#fdq');if(i){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}));i.focus()}})};
@@ -13901,10 +13913,13 @@ async function openCollAddItem(coll,done,fromSess){
   r.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{f.view=b.dataset.kind;r.innerHTML=right();bindRight();r.scrollTop=0});
   r.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{f.view='kinds';r.innerHTML=right();bindRight()});
   r.querySelectorAll('[data-kind-all]').forEach(b=>b.onclick=()=>go(b.dataset.kindAll,''));
+  r.querySelectorAll('[data-fi]').forEach(b=>b.onclick=async()=>{const it=FI[+b.dataset.fi];if(!it)return;let c=null;try{c=await mpCtx(it.href)}catch(e){}
+   openAddStage({ref:hrefRef(it.href),title:c?c.title:it.t,sub:c?c.sub:it.sub,conds:c?c.conds:null,thumb:c?c.thumb:''},coll,done)});
+  r.querySelectorAll('[data-fimore]').forEach(b=>b.onclick=()=>{const y=r.scrollTop;f.lim+=30;r.innerHTML=right();bindRight();r.scrollTop=y});
   bindRows(r)};
  const bindRows=el=>el.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const c=I.find(x=>x.id===b.dataset.mk);if(c)go(c.k,c.q)});
  const bind=()=>{box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.querySelectorAll('[data-stfrom]').forEach(b=>b.onclick=()=>stuffPick(coll,done));box.querySelectorAll('[data-tosess]').forEach(b=>b.onclick=()=>openBkSession(coll,done));bindRows(box.querySelector('.mkpane.sg')||document.createElement('div'));bindRight();
-  const q=$('#mkq');q.oninput=()=>{f.q=q.value;const r=$('#mkright');r.innerHTML=right();bindRight()}};
+  let tm;const q=$('#mkq');q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{f.q=q.value;f.lim=30;const r=$('#mkright');r.innerHTML=right();bindRight();r.scrollTop=0},160)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
 }
 function openNewColl(done,preset,opts){

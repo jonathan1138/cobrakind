@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797261319-2df6
+  - Latest version: 1797261972-7285
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2228,3 +2228,11 @@ JD: "How can a basket with zero items have a price?" Rules now:
 - An empty basket hides `.pfv` (the $0 value, change line and range chips) and shows `.pfempty0` instead.
 - The price is set only in the Go live sheet, which adds up the items (My prices / Fair value / 5% / 10% under).
 - Test: /home/claude/work/t/empty.py (scratch).
+
+## Add to basket searches items with the Search tab's rules (1797261972-7285)
+JD searched "Madness": 91 items in Search, but "No market matches" in the Add to basket sheet, because that sheet only searched market names.
+- Both now use the same global helpers: `srQOn(it,W)` (every word in the name, maker or platform; a year matches its year) and `srBest(X,q)` (best-match sort). `viewSearch` uses them too.
+- `openCollAddItem` searches `srIndex()` items first, which gives the same counts and order as Search. The items show as "N items for …" with a kind tag, 30 at a time plus a Show more button. Tapping one runs `mpCtx`, then `openAddStage`. Matching markets show below the items. Cars are left out, as they are in Search's basket button.
+- The input is debounced 160ms. Placeholder: "Search items or markets".
+- Search rows (and the sheet) no longer repeat the year when the sub already has it ("Atari Games 1984, 1984").
+- Test: tools/check/baskets/add_search.py [light]. Madness, "zelda 1991" and stern give the same counts and top 5 in both places, and adding the first result saves it.
