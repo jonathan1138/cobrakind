@@ -7009,6 +7009,15 @@ html[data-theme=light] body .bkx.ppw .bxtile{background:var(--ckl-bg,#000)!impor
 .bkx.ppw .bxtile .bxcta{padding:0 2px 2px;margin:0}
 .bkx.ppw .bxtile .bxcta .pbtn{width:100%;justify-content:center}
 .bkx.ppw>.bxhi{margin:6px 0 14px}
+/* first load (JD, Dec 14): a marigold want and a cyan offer slide together in the middle of the screen and part again */
+.ckload{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;z-index:1}
+.ckld{position:relative;width:96px;height:20px}
+.ckld i{position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--cobra);animation:ckldm 1.4s cubic-bezier(.65,0,.35,1) infinite}
+.ckld i+i{left:80px;background:var(--kind);animation-name:ckldc}
+@keyframes ckldm{0%,100%{transform:translateX(0)}45%{transform:translateX(32px) scale(1)}50%{transform:translateX(32px) scale(1.18)}55%{transform:translateX(32px) scale(1)}}
+@keyframes ckldc{0%,100%{transform:translateX(0)}45%{transform:translateX(-32px) scale(1)}50%{transform:translateX(-32px) scale(1.18)}55%{transform:translateX(-32px) scale(1)}}
+.ckldt{font-size:12px;color:var(--mist);letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){.ckld i{animation:none;transform:translateX(24px)}.ckld i+i{transform:translateX(-24px)}}
 </style>
 </head>
 <body>
@@ -7019,7 +7028,7 @@ html[data-theme=light] body .bkx.ppw .bxtile{background:var(--ckl-bg,#000)!impor
 <nav class="dtabs" id="dtabs" aria-label="Main"></nav>
 <div class="mew"><button type="button" class="me" id="me" aria-haspopup="true" aria-expanded="false" ><span id="mei">JD</span><span class="sr"> account menu</span><i class="medot" hidden></i></button><div class="memenu" id="mem" hidden></div></div>
 </div></header>
-<main id="app" aria-live="polite"><div class="w"><p class="empty">Loading the catalog</p></div></main>
+<main id="app" aria-live="polite"><div class="ckload" role="status"><span class="ckld" aria-hidden="true"><i></i><i></i></span><span class="ckldt">Loading the catalog</span></div></main>
 <button type="button" class="totop" id="totop" aria-label="Back to top" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 V5"/><path d="M6 11 L12 5 L18 11"/></svg></button>
 <nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a><a href="#me-posts" data-tab="me-posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 H17 L13.5 4.5 M20 16 H7 L10.5 19.5"/></svg><span>Blotter</span></a></nav>
 <div class="toast" id="toast" role="status"></div>
