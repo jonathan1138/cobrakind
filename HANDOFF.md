@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797259791-f017
+  - Latest version: 1797261319-2df6
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2218,3 +2218,13 @@ Built on top of 1796922100-de63.
 
 ## Board post box (1797259791-f017)
 - JD: the hint text in the board's post box was too big. The box stays 16px for typing (iPhone zooms into smaller boxes) but its placeholder is 13.5px in the mist colour, like the board's other text; the box is a bit shorter; Post sits at the right at its own width (it had stretched across the row), the 0 of 500 counter at the left.
+
+## Empty baskets have no price (1797261319-2df6)
+JD: "How can a basket with zero items have a price?" Rules now:
+- New baskets start Staged. `openNewColl` offers only Private / Showcase (sale and want are filtered out).
+- `bkTidy()` runs at the start of `saveColls` and from `stuffSync` on load. Any basket that is not "all", is live as sale or want, has no items and has no `sale.done` goes back to `sale.prev` or 'private', and `sale` is reset to `{}`.
+- `openGoLive` on an empty basket toasts "Add something first, then go live" (wishlist: "Add what you're after first"). The Go live button is disabled while the basket is empty.
+- Staged bar on an empty basket: "Only you see it. Add what's in it, then go live and set the price."
+- An empty basket hides `.pfv` (the $0 value, change line and range chips) and shows `.pfempty0` instead.
+- The price is set only in the Go live sheet, which adds up the items (My prices / Fair value / 5% / 10% under).
+- Test: /home/claude/work/t/empty.py (scratch).
