@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797279945-baad
+  - Latest version: 1797280317-8d98
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2416,3 +2416,12 @@ JD: "be as clear as we can, check all spots".
 - `tabPad` adds room after the last tab (`--tabpad` on `::after`) so the end also starts on a whole tab.
 - While more tabs are to the right, the right edge fades out (`.fadeR` mask).
 - Test: tools/check/hub_tabs.py [light]. It checks every tab and the arrows at 340/375/393/430; 0 fails.
+
+## Holdings: grey panel, white item cards (1797280317-8d98)
+- The holdings panel `.pfh` (with its header: title, sort, chips) is grey.
+  - Light: pre-flip #1D1E22, shows about #E3E3E6.
+  - Dark: pg 90% + white.
+- Every `.pfr` row is its own card: 14px radius, 6px gap, no divider. Background white in light (pre-flip #000) and a lighter grey in dark (pg 78% + white).
+- The `.pfrf` foreground matches the card so swipe actions still slide under it.
+- The pull bar is slightly darker (alpha .45 dark, .5 light).
+- Check: tools/check/baskets/holdings_look.py (shots /tmp/ks/hold_*).
