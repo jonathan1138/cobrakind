@@ -1,6 +1,6 @@
 """Getting started wizard: a new member lands on #start, sets up the account, picks what they collect, fills All my stuff, finishes.
    python3 tools/check/onboarding/wizard.py [light] [desktop]   (screenshots to /tmp/ks/onb_*.png)"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

@@ -1,7 +1,7 @@
 """Map sheet list card (phones), real touches through CDP: drag the card up (frame by frame, by transform), it settles at the top;
    the list scrolls; pull down at its top sends it back to half; tap the grab bar; a pull down from half closes the sheet.
    python3 tools/check/map_card.py [light]"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv

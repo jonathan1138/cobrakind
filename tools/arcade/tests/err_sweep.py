@@ -1,6 +1,6 @@
 # Error sweep: arcade routes plus the shared pages it touches, desktop and phone, dark and light. Prints ERR [...]
 import sys
-sys.path.insert(0,'/home/claude/work/arcade/tests')
+sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 R=['#home','#m-items','#m-live','#arcade','#arcade-all','#armakers','#armk-namco','#argenres','#areras','#arseries','#arc-pacman','#arc-pacman-reviews','#arc-galaga','#arc-mslug','#arc-starwars','#arc-pong',

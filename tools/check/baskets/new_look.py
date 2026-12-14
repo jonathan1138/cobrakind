@@ -1,6 +1,6 @@
 """Basket page look for visitors: the shelf (someone else's showcase or basket for sale). Your own baskets: portfolio.py.
    python3 tools/check/baskets/new_look.py [light] [desktop]   (screenshots to /tmp/ks/bx_*.png)"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

@@ -1,7 +1,7 @@
 """Basket pieces are listings (Dec 12): basket page cards open the piece's listing; listing tag and buttons (pieces / whole-only);
    item board rows and Aggregator rows tagged; your own pieces in My listings; the request sheet doesn't move as the price changes.
    python3 tools/check/baskets/pieces.py [light] [desktop]   screens to /tmp/bp_*.png"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

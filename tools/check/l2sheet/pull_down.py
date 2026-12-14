@@ -1,5 +1,5 @@
 """Docked panel: a pull down with the list at its top pulls the panel back down (JD, Dec 12); with the list scrolled, it scrolls the list."""
-import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:

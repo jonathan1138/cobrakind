@@ -1,5 +1,5 @@
 # Visual regression: screenshot many pages and states into OUT dir. Usage: shoot.py OUTDIR
-import sys,os,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,os,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 OUT=sys.argv[1];os.makedirs(OUT,exist_ok=True)

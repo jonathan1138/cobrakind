@@ -1,6 +1,6 @@
 """Private listings (Dec 12): items in your private baskets and showcases are private listings; make one public from My listings,
    its listing page or the basket page; it then shows on its item's board, tagged; make it private again.  screens /tmp/pv_*.png"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

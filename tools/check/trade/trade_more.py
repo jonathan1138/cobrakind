@@ -1,5 +1,5 @@
 """Find an item for a trade, change an offer, withdraw it; series console picker; bold system cards. Screens to /tmp/tm_*.png"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 INIT="try{localStorage.setItem('ck-agg','[\"m:items\"]');localStorage.removeItem('ck-trades')}catch(e){}"

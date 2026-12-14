@@ -1,6 +1,6 @@
 """Scroll smoothness: frames and main-thread work while scrolling an item board (L2) and a market panel on a phone.
    python3 tools/check/l2sheet/scroll_perf.py [cpu-slowdown, default 4]"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 SLOW=float(sys.argv[1]) if len(sys.argv)>1 else 4

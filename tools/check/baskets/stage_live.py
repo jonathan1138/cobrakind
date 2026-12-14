@@ -1,7 +1,7 @@
 """Staged / Live: a basket goes live through the review sheet (each piece, or one lot when it's all one market),
    pulls back in one tap, an item can be live in one place at a time; Baskets tab sections; Featured lots and the Lots tab in a market.
    python3 tools/check/baskets/stage_live.py [light] [desktop]   (screenshots to /tmp/ks/sl_*.png)"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

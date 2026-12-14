@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 SEED=open('/home/claude/cobrakind/tools/check/chat/flow_shots.py').read().split('SEED=r"""')[1].split('"""')[0]

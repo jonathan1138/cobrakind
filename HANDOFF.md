@@ -2163,3 +2163,7 @@ Built on top of 1796922100-de63.
 - Market heroes (all markets): phone widths centre the title on the picture (an old `:is(...#zzmw x3)` rule pinned h1 to the row bottom; overridden with 4 ids). 761px up: picture column is `min(460px,40%)` so the title isn't squeezed at 761–900. Desktop centres the picture on the title + description + Join block.
 - Page/tab title and artifact title: "Cobrakind Classifieds".
 - Deal step 1 text: "Agree in chat with the seller / the buyer / <name for trades> on where to meet up to trade, then mark it arranged."
+
+## Handoff refresh (Dec 13, night)
+- NEW_CHAT.md rewritten for Dec 13 (baskets model, Staged/Live, lots, rules, tests, open items).
+- 38 test scripts pointed at the repo's own helper (`/home/claude/cobrakind/tools/check/l2sheet/harness.py`) instead of a workspace copy; harness default root is now /home/claude/cobrakind.

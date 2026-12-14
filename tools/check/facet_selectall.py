@@ -1,7 +1,7 @@
 """Search filter sheets: a Select all / Unselect all row on top picks or drops every value listed (the find field narrows it).
    Also: A to Z series lists open fully on desktop the first time; the desktop Explore strip fits its cards.
    python3 tools/check/facet_selectall.py"""
-import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:

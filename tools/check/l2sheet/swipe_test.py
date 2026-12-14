@@ -1,5 +1,5 @@
 # Edge-swipe back test on phone: tap through real links, then pull from the left edge and see where we land.
-import sys,os;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,os;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 SEED=open(os.path.join(os.path.dirname(__file__),'seed_deal_chat.js')).read()

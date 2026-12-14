@@ -2,7 +2,7 @@
    drag the page up -> the card rises and docks under the header, the band recedes; inside, the list scrolls; at its top a pull
    down brings the card back; a small pull springs back; the tab taps up and down; rows swipe; ⋯ opens the action sheet.
    Records scrollY each frame while dragging to catch jumps. python3 tools/check/baskets/portfolio_sheet.py [light]"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;tag='l' if LT else 'k'

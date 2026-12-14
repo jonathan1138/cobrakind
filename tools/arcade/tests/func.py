@@ -1,6 +1,6 @@
 # Functional checks for the arcade market. Prints PASS/FAIL lines and a final count.
 import sys,json
-sys.path.insert(0,'/home/claude/work/arcade/tests')
+sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 R=[]

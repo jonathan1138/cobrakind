@@ -1,6 +1,6 @@
 """All my stuff: every member has it, it fills from have baskets, trades pull from it, deals done take out what you gave and add what you got.
    python3 tools/check/baskets/all_my_stuff.py [light]   (screenshots to /tmp/ks/st_*.png)"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH=True;tag='l' if LT else 'k'

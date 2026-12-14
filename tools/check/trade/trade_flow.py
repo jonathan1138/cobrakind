@@ -1,6 +1,6 @@
 """Trade flow: offer a trade on a listing (baskets + find), the reply, the trade page, Deals, and an incoming trade with a counter.
    python3 tools/check/trade/trade_flow.py [light] [desktop]   (screenshots to /tmp/tr_*.png)"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

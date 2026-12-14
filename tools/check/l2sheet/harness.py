@@ -2,7 +2,7 @@
 import mimetypes,os
 from urllib.parse import urlparse,unquote
 import os
-ROOT=os.environ.get('CKROOT','/home/claude/site')
+ROOT=os.environ.get('CKROOT','/home/claude/cobrakind')
 BASE='http://ck.test/index.html'
 import json
 LIVEF={f['path'] for f in json.load(open('/home/claude/files.json'))}

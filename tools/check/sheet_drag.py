@@ -1,6 +1,6 @@
 """Bottom sheets (#intm, sheetDrag), real touches through CDP: drag the title row down frame by frame; a short drag springs
    back, a long one closes. python3 tools/check/sheet_drag.py"""
-import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:

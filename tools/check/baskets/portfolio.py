@@ -1,7 +1,7 @@
 """Basket portfolio page (owner): band with value, change and chart, Staged / Live bar,
    action icons, settings, holdings with sort, filters, swipe actions and what you paid.
    python3 tools/check/baskets/portfolio.py [light] [desktop]   (screenshots to /tmp/ks/pf_*.png)"""
-import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 LT='light' in sys.argv;PH='desktop' not in sys.argv;tag=('l' if LT else 'k')+('p' if PH else 'd')

@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/home/claude/work/arcade/tests')
+import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 REC="""(()=>{window.__f=[];const t0=performance.now();const f=()=>{const p=document.querySelector('#app #band .mppanel'),u=document.querySelector('.ckunder');window.__f.push([Math.round(performance.now()-t0),Math.round(scrollY),p?Math.round(p.scrollTop):-1,u?1:0,document.body.classList.contains('ckback')?1:0,Math.round(document.getElementById('app').getBoundingClientRect().top),location.hash]);if(performance.now()-t0<1600)requestAnimationFrame(f)};requestAnimationFrame(f)})()"""
