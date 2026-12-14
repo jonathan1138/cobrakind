@@ -1,4 +1,4 @@
-"""Basket portfolio page (owner): band with value, change and chart, basket state dropdown with a confirm,
+"""Basket portfolio page (owner): band with value, change and chart, Staged / Live bar,
    action icons, settings, holdings with sort, filters, swipe actions and what you paid.
    python3 tools/check/baskets/portfolio.py [light] [desktop]   (screenshots to /tmp/ks/pf_*.png)"""
 import sys,json;sys.path.insert(0,'/home/claude/work/arcade/tests')
@@ -18,11 +18,9 @@ with sync_playwright() as pw:
     pg.goto(BASE+'#home');pg.wait_for_timeout(1500)
     for h in ['mystuff','shelf','forsale','wants']:
         go(pg,'#coll-'+h,2200);pg.screenshot(path='/tmp/ks/pf_%s_%s.png'%(tag,h))
-        print(h,pg.evaluate("[!!document.querySelector('.pfw'),document.querySelectorAll('.pfr').length,(document.querySelector('.pfv')||{}).innerText,(document.querySelector('.pfst b')||{}).innerText,[...document.querySelectorAll('.pfa')].map(a=>a.innerText).join('|')]"))
+        print(h,pg.evaluate("[!!document.querySelector('.pfw'),document.querySelectorAll('.pfr').length,(document.querySelector('.pfv')||{}).innerText,(document.querySelector('.pflx b')||{}).innerText,[...document.querySelectorAll('.pfa')].map(a=>a.innerText).join('|')]"))
     go(pg,'#coll-mystuff',2000)
-    tap('[data-pfstate]',400);pg.screenshot(path='/tmp/ks/pf_%s_menu.png'%tag);print('options',pg.evaluate("[...document.querySelectorAll('[data-pfv]')].map(b=>b.innerText.split('\\n')[0]).join('|')"))
-    tap('[data-pfv=show]',700);pg.screenshot(path='/tmp/ks/pf_%s_ask.png'%tag);print('ask',pg.evaluate("document.querySelector('#ckask').innerText.replace(/\\s+/g,' ')"))
-    pg.locator('#ckask button',has_text='Show it').click();pg.wait_for_timeout(1500);print('state now',pg.evaluate("document.querySelector('.pfst b').innerText"),pg.evaluate("JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.all).vis"))
+    print('bar',pg.evaluate("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"))
     tap('[data-pfr="1Y"]',1200);print('1Y',pg.evaluate("document.querySelector('.pfchg').innerText"))
     pg.select_option('[data-pfsort]','change');pg.wait_for_timeout(1200);print('by change',pg.evaluate("[...document.querySelectorAll('.pfrv small')].slice(0,4).map(s=>s.innerText).join(' ')"))
     tap('[data-pffil=down]',1200);print('falling rows',pg.evaluate("document.querySelectorAll('.pfr').length"));tap('[data-pffil=all]',1200)

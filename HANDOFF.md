@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797208079-0d82
+  - Latest version: 1797210568-6d1f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2147,3 +2147,14 @@ Built on top of 1796922100-de63.
 - JD's view, for when Sets come back: a set is mostly a filter on a market (Pokémon set code, Funko series, "1997 Topps"). Plan: "Start a basket from a filter or a list" in basket creation (tick what you have, see what's missing and its value); "complete" rules on the filter (base set only, licensed only); factory sets as catalog items with their own market; hand-collated sets as a basket listed as a lot; hand-picked lists (Power Nine) as published lists.
 - Basket portfolio page: the standard crumb "Baskets / name" with the back button sits above the band; the gear moved beside the name.
 - NEXT (JD): Baskets browsing overhaul. Flaw: a buyer looking for an "Atari 2600 bundle" must go to Baskets, not to the Atari 2600 market. Mockups proposed: bundles live in markets, and the Baskets tab becomes "your collection" (portfolio).
+
+## Staged / Live and lots (1797210568-6d1f)
+- Simplified model (JD asked "too complicated?"): every basket is **Staged** (private; Show on my profile is a settings switch) or **Live**. One tap each way.
+- Portfolio page: the Basket state dropdown is gone; `.pflive` bar shows Staged/Live with **Go live** (sell = --msell, want = --mbuy) or **Pull back**. All my stuff never goes live: its bar says Private with **Sell some** (copy or move).
+- `openGoLive(mc,c,cc,done)`: review sheet. How it goes out: Each piece / One lot (lot only when `bkMkts(cc.live)` is one market; defaults to lot at 5+ pieces). Prices: My prices / Fair value / 5% / 10% under (wants 10% / 20%). Lists every item with its market and price, total, button says what happens ("Post 6 listings", "Post the lot, $720"). An item can be live in one place at a time: `bkLiveElsewhere` warns and offers Pull back of the other basket; Post is disabled until then.
+- Data: `sale.mode` 'pieces'|'lot' (`bkMode`, legacy = lot), `sale.lotName` (`lotAuto`: "Lot of Atari 2600 games"), `sale.prev` (staged vis to return to), `sale.off`. Lot panel lost "Sell single pieces too".
+- `bkPullBack` (ckAsk) → `bkPull`. Deals under way carry on.
+- Baskets tab "My baskets": `bkMine` — All my stuff row, **Selling** (＋ Sell a basket, sell colour) and **Wish lists** (＋ Post a wish list, buy colour); rows show Staged/Live with Go live / Pull back. Old 1-2-3 flow removed; lede is the value line.
+- Markets: `marketLots(mkt,refOk)` + `lotCard`; platform pages get **Featured lots** (horizontal) and a **Lots** tab (`#p-<key>-lots`). Sample lots l1–l4 (Atari 2600 x3, NES) in COMMC.
+- Test: tools/check/baskets/stage_live.py [light] [desktop].
+- Not yet: lots on pinball/Funko/other markets, "In 3 lots from $95" on item pages, Blotter "from <basket>" tag, live stats.
