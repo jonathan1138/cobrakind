@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797210568-6d1f
+  - Latest version: 1797211242-d34c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2158,3 +2158,8 @@ Built on top of 1796922100-de63.
 - Markets: `marketLots(mkt,refOk)` + `lotCard`; platform pages get **Featured lots** (horizontal) and a **Lots** tab (`#p-<key>-lots`). Sample lots l1–l4 (Atari 2600 x3, NES) in COMMC.
 - Test: tools/check/baskets/stage_live.py [light] [desktop].
 - Not yet: lots on pinball/Funko/other markets, "In 3 lots from $95" on item pages, Blotter "from <basket>" tag, live stats.
+
+## Hero centering, tab title, meet-up text (1797211242-d34c)
+- Market heroes (all markets): phone widths centre the title on the picture (an old `:is(...#zzmw x3)` rule pinned h1 to the row bottom; overridden with 4 ids). 761px up: picture column is `min(460px,40%)` so the title isn't squeezed at 761–900. Desktop centres the picture on the title + description + Join block.
+- Page/tab title and artifact title: "Cobrakind Classifieds".
+- Deal step 1 text: "Agree in chat with the seller / the buyer / <name for trades> on where to meet up to trade, then mark it arranged."
