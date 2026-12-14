@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797278177-aa6d
+  - Latest version: 1797278902-bd71
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2376,3 +2376,35 @@ JD rejected pale green, went back to stone with marigold, and swapped it with th
 - **Staged hint:** "Get it ready, then tap Sell These." The empty version reads "…then tap Sell These and set the price."
 - **Want lists:** still say Go live.
 - **Unchanged:** the sheet title ("Go live with the …").
+
+## Clear sell / want wording everywhere (1797278902-bd71)
+JD: "be as clear as we can, check all spots".
+
+**Sell baskets**
+- The staged button reads "Sell These".
+- The sheet title is "Sell the <name>" (`theName`).
+- The live button reads "Cancel Market Listings".
+
+**Want lists**
+- The staged button reads "Post Want Listings".
+- The sheet title is "Post want listings for the <name>".
+- The live button reads "Cancel Want Listings".
+
+**Shared wording**
+- The staged hint is "Private. Only you see it." or "On your profile, not on the markets.", then "Get it ready, then tap Sell These / Post Want Listings."
+- The cancel confirm reads "Cancel the market/want listings for the <name>?" with the buttons "Cancel listings" / "Keep them listed". Its toast is "Market/Want listings cancelled…".
+- The sheet note reads "Cancel the market/want listings anytime with one tap."
+- In the sheet's conflict warning, the button reads "Cancel <name>’s listings".
+- The other "go live" texts are reworded too: the empty toast, the New basket note, and the lots blurbs in a market's Lots tab and the Baskets tab. They now say "sell it as one lot" or "post one bid for the lot".
+
+**Settings toggle**
+- It is renamed and inverted to "Private - Only I can see these items" (checked = private; unchecked = on your profile).
+- It sits in `#bkshow`; the `onchange` handler is flipped to match.
+
+**Action row**
+- Add is now the LAST icon (`.pfa.pfadd`, accent colour).
+- The CSS moved from `:first-child` to `.pfadd`.
+
+**Tests**
+- New: tools/check/baskets/sell_wording.py.
+- stage_live.py now uses "Cancel listings".

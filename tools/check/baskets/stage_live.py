@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     tap('[data-glpb]',800);print('after pull other',J("[!!document.querySelector('.glwarn'),document.querySelector('[data-glgo]').disabled,document.querySelector('[data-glgo]').innerText]"))
     tap('[data-glgo]',1800);print('mixed live',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"))
     tap('[data-bkpull]',700);pg.screenshot(path='/tmp/ks/sl_%s_pull.png'%tag);print('pull ask',J("document.querySelector('#ckask').innerText.replace(/\\s+/g,' ')"))
-    pg.locator('#ckask button',has_text='Pull it back').click();pg.wait_for_timeout(1500)
+    pg.locator('#ckask button',has_text='Cancel listings').click();pg.wait_for_timeout(1500)
     print('pulled',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"),J("JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.id==='mixed').items.map(i=>i.ask).join(',')"))
     # wish list from the Baskets tab
     go(pg,'#coll-hunt',2200);tap('[data-bkgo]',800);print('want sheet',J("[document.querySelector('#gl-h').innerText,document.querySelector('[data-glgo]').innerText]"));tap('[data-glgo]',1800)
