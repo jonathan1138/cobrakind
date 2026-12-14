@@ -7075,15 +7075,16 @@ html body #intm .glv .glpin input:not(#zz1):not(#zz2),html body #intm .glv .glpi
 @media(max-width:760px){html body .ptabs.fadeR{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}}
 /* holdings (JD, Dec 14): the panel and its header grey, every item a white card on it, the pull bar a touch darker */
 html body .pfw{--pfac:var(--stc)}html body .pfw.isall{--pfac:var(--ckm)}html body .pfw:not(.isw):not(.isall){--pfac:var(--kind)}
-html body .pfw .pfh{background:color-mix(in srgb,var(--pg) 94%,#fff);border:0}
-html body .pfw .pfr{border-bottom:0!important;border-radius:14px;margin:0 0 6px;background:color-mix(in srgb,var(--pg) 86%,#fff)}
+html body .pfw .pfh{background:color-mix(in srgb,var(--pg) 93%,#fff);border:0}
+html body .pfw .pfr{border-bottom:0!important;border-radius:14px;margin:0 0 8px;background:color-mix(in srgb,var(--pg) 84%,#fff);box-shadow:0 1px 3px rgba(0,0,0,.4)}
 html body .pfw .pfr:last-child{margin-bottom:2px}
-html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 86%,#fff);padding:9px 10px;border-radius:0}
+html body .pfw .pfrf{background:color-mix(in srgb,var(--pg) 84%,#fff);padding:9px 10px;border-radius:14px}
 html body .pfw .pfr{isolation:isolate}
 html body .pfw .pflist{padding-top:4px}
 html body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.45)}
-html[data-theme=light] body .pfw .pfh{background:#000}
+html[data-theme=light] body .pfw .pfh{background:#1D1E22}
 html[data-theme=light] body .pfw .pfr,html[data-theme=light] body .pfw .pfrf{background:#000}
+html[data-theme=light] body .pfw .pfr{box-shadow:0 1px 3px rgba(255,255,255,.12)}
 html[data-theme=light] body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.5)}
 html body .pfacts .pfa{white-space:normal;text-align:center;line-height:1.15;min-width:0;flex:1 1 0}.pfa.pfbd{max-width:84px}
 .popt{font-weight:400;color:var(--smoke);font-size:.88em;margin-left:4px}
@@ -7109,7 +7110,7 @@ html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html
  html:has(.pfw>.pfh.mppin),html:has(#band.mpband .hotb.mpb.mppin),html:has(.pfw>.pfh.mppin) body,html:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}}
 /* holdings item cards: white on the white sheet, each with its own thin grey ring */
 html body .pfw .pfr{position:relative}
-html body .pfw .pfr::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;z-index:3}
+html body .pfw .pfr::after{display:none}
 /* the sheets always paint above the page that recedes behind them (its pieces carry their own layers) */
 html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{position:relative;z-index:3;isolation:isolate}
 /* holdings: room between the Rising / Falling row and the list (JD, Dec 14) */
@@ -7118,6 +7119,9 @@ html body .pfw .pfchips{margin-bottom:14px!important}
 html body .thg>summary{background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.10)}
 html body .thg:not([open])>summary{border-bottom-color:transparent}
 html body .thg{border-bottom:1px solid rgba(255,255,255,.10)!important}
+/* rounded corners hold on iPhone too: the docked sheet's own scroller is rounded at the bottom, so cards scrolling past the corners are clipped by it */
+html body .pfw>.pfh.mppin>.pfscroll{border-bottom-left-radius:20px;border-bottom-right-radius:20px}
+html body #band.mpband .hotb.mpb.mppin>.mppanel{border-bottom-left-radius:12px;border-bottom-right-radius:12px}
 </style>
 </head>
 <body>

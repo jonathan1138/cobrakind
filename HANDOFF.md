@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797287331-5786
+  - Latest version: 1797288487-73e0
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2538,3 +2538,13 @@ JD reported: "when it docks to top rounded corners flip to square then it kind o
   - C: pale grey sheet, white table with dividers
   - D: grey frame, one white rounded inner card with dividers
   - Awaiting his pick.
+
+## Holdings option A built: grey tray, white cards (1797288487-73e0)
+- JD picked option A.
+- `.pfh` is grey: light pre-flip #1D1E22, dark pg 93% + white. It keeps the thin ring, the raise and the smooth square-off.
+- Item cards `.pfr` are white (light #000 pre-flip, dark pg 84% + white), 14px radius, 8px gap, soft 0 1px 3px shadow. The `::after` ring is off.
+- Rounded corners ("not working" on JD's iPhone):
+  - `.pfrf` now carries the 14px radius itself, so cards look rounded even where iOS doesn't clip composited children to the parent's radius.
+  - The docked sheet's own scrollers (`.pfh.mppin>.pfscroll`, `.hotb.mpb.mppin>.mppanel`) have bottom radii, so content scrolling past the bottom corners is clipped by them.
+- No WebKit is available in this sandbox (the Playwright download is blocked), so this is unverified on real Safari.
+- Check: tools/check/baskets/holdings_A.py.
