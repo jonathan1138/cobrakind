@@ -7122,6 +7122,15 @@ html body .thg{border-bottom:1px solid rgba(255,255,255,.10)!important}
 /* rounded corners hold on iPhone too: the docked sheet's own scroller is rounded at the bottom, so cards scrolling past the corners are clipped by it */
 html body .pfw>.pfh.mppin>.pfscroll{border-bottom-left-radius:20px;border-bottom-right-radius:20px}
 html body #band.mpband .hotb.mpb.mppin>.mppanel{border-bottom-left-radius:12px;border-bottom-right-radius:12px}
+/* docked (JD, Dec 14 "😳"): nothing of the page behind may peek between the top bar and the sheet. The sheet carries a 3px strip in the
+   top bar's colour just above its top edge, and the receding page is hidden once the sheet is up. The docked list fades out at the bottom
+   instead of cutting a card in half */
+@media(max-width:760px){
+ html body .pfw>.pfh.attop,html body .book.gbk.attop,html body #band.mpband .hotb.mpb.attop{box-shadow:0 -3px 0 0 var(--hdbg,var(--pg)),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35)!important}
+ html[data-theme=light] body .pfw>.pfh.attop,html[data-theme=light] body .book.gbk.attop,html[data-theme=light] body #band.mpband .hotb.mpb.attop{box-shadow:0 -3px 0 0 var(--hdbg,var(--pg)),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),0 6px 18px rgba(255,255,255,.09)!important}
+ html:has(.pfw>.pfh.attop) .lfx,html:has(.book.gbk.attop) .lfx,html:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
+ html body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
+ html body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}}
 </style>
 </head>
 <body>
@@ -14943,7 +14952,7 @@ function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el
  const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=innerWidth<=760;
   /* corners square off smoothly over the last 28px of the way up, not in one flip */
   const k=ph?Math.max(0,Math.min(1,(t-h)/28)):1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
-  const on=ph&&t<=h+.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);
+  {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+2.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
   /* a pinned sheet docks at the end of the page: its top must end within the header's last pixel (never a gap, never more than 1px under); if a size change left it off, correct the cut once */
   if(ph&&p.classList.contains('mppin')){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t>h+.05||t<=h-1)&&Math.abs(t-h)<8)pinCut(p,h)}};
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}

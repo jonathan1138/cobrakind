@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797288487-73e0
+  - Latest version: 1797289299-ba9e
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2548,3 +2548,15 @@ JD reported: "when it docks to top rounded corners flip to square then it kind o
   - The docked sheet's own scrollers (`.pfh.mppin>.pfscroll`, `.hotb.mpb.mppin>.mppanel`) have bottom radii, so content scrolling past the bottom corners is clipped by them.
 - No WebKit is available in this sandbox (the Playwright download is blocked), so this is unverified on real Safari.
 - Check: tools/check/baskets/holdings_A.py.
+
+## Docked sheets: nothing peeks above, list fades (1797289299-ba9e)
+JD sent "😳😞" with a docked basket screenshot. On his iPhone, beige bits of the receding top card showed in a sliver between the top bar and the sheet. The header there is about 61px, a different height from our 65.
+
+**Fixes**
+- `.attop` now applies within header + 2.5px. Docked sheets add a `0 -3px 0 var(--hdbg)` shadow, a 3px strip in the top bar's own colour that covers any sub-pixel gap. `--hdbg` is read from the header by the watcher; `.pfh.mppin` has `overflow:hidden`, so a pseudo-element would be clipped.
+- While a sheet is docked, the receding page pieces (`.lfx`) are `opacity:0 !important`, so nothing of it can show.
+- The docked holdings list (`.pfh.mppin>.pfscroll`) fades out over its last 30px instead of cutting a card. Once scrolled (`.scd`, set by the watcher), it also fades in over its first 16px under the chips.
+
+**Not verified**
+- There is no WebKit here, so the device-specific gap is covered rather than reproduced.
+- JD hasn't said exactly what upset him; asked him to point at it.
