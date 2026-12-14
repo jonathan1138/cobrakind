@@ -24,7 +24,9 @@ with sync_playwright() as pw:
     tap('[data-bkgo]',800);pg.screenshot(path='/tmp/ks/sl_%s_sheet.png'%tag)
     print('sheet',J("[document.querySelector('[data-glm].on').dataset.glm,document.querySelector('#glname')&&document.querySelector('#glname').value,document.querySelector('[data-glgo]').innerText,document.querySelectorAll('.glr').length]"))
     tap('[data-glm=pieces]',500);print('pieces btn',J("document.querySelector('[data-glgo]').innerText"))
-    tap('[data-glm=lot]',500);tap('[data-glo="0.1"]',500);print('lot 10% btn',J("document.querySelector('[data-glgo]').innerText"))
+    tap('[data-glm=lot]',500)
+    if not pg.locator('#gllp').count():tap('[data-gllot]',500)
+    pg.screenshot(path='/tmp/ks/sl_%s_lotprice.png'%tag);tap('[data-glo="-0.1"]',400);tap('[data-gllotok]',500);print('lot 10% btn',J("document.querySelector('[data-glgo]').innerText"))
     tap('[data-glgo]',1800);pg.screenshot(path='/tmp/ks/sl_%s_live.png'%tag)
     print('live bar',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"),J("(()=>{const c=JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.id==='attic');return [c.vis,c.sale.mode,c.sale.ask,c.sale.lotName]})()"))
     # the lot in the Atari market

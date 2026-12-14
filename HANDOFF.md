@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797273223-f36b
+  - Latest version: 1797276494-6204
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2334,3 +2334,30 @@ JD rejected pale green, went back to stone with marigold, and swapped it with th
 - Want lists: stone with marigold, `--stc = color-mix(--stn 70%, --ckm)`. `--stn` is #B5ADA3 dark / #9E968C light.
 - `--wlc` (slate) is defined but unused.
 - JD said he'll "live with it"; don't revisit unless he asks.
+
+## Go live sheet redesign (1797276494-6204)
+`openGoLive` was rewritten from JD's brief.
+- **Title.** Have baskets: "Go live with the <name>". `theName()` skips adding "the" when the name already starts with the/my/a/an/our/your. Wants keep "Post <name>".
+- **"Post this basket as:"** One row of two choices (`.glmode.gl2`, titles only, they wrap):
+  - "List each item to that item’s market" (`data-glm=pieces`)
+  - "Sell all together as a lot" (`data-glm=lot`)
+  - Wants say "Post a want in each item’s market" / "Bid on it all together as a lot".
+  - If items span several markets, the lot choice is disabled and `.glhint` names the markets.
+- **"Prices":** one row, "Open to price or trade" (`data-glpr=open`) or "Set a price" / "Set a bid" (`data-glpr=set`).
+- **Set a price, pieces:**
+  - "Set them all to" is one row of 5 chips (`.glpct.sm`, `data-glo` -0.1/-0.05/0/0.05/0.1).
+  - Each item has its own price input (`data-glpi`, `.glpin`). Enter moves to the next input, and the total, % vs fair value and chip state update live.
+  - Defaults: `mi.ask`, else 5% under (wants 10% under).
+- **Set a price, lot:**
+  - The lot-price step (`view='lot'`, `drawLot`) shows the fair value total, 5 chips with $ amounts, a ±$5 stepper and input, and the relative % with Use $X / Back.
+  - It opens when Set a price is picked on a lot, the first time lot is picked, or from the "Change" button under the lot total (`data-gllot`).
+- **Saved data:** `sale.price` is 'open' or 'set' and `sale.off=-1`. Pieces write `it.ask`; a lot writes `sale.ask`.
+- **OPEN PRICING across the app:**
+  - `bkCalc` returns `open` (live and `sale.price` is 'open') and sets `x.open` on items; `save` is 0 when open.
+  - `askT(cc)` gives `OPEN_TXT` or `money(cc.ask)`, and replaced every `money(cc.ask)`. Special wording in the Baskets tab row sub, the sold-all text and the visitor Make an offer button.
+  - Piece listings (`bkPostEntry`) show pt=`OPEN_TXT`, open=1, and `bk.open`; `bk.total` is null. `mergeMine2` puts open pieces in the open rows.
+  - The listing page's `BK.total` null shows "open to price or trade" and the whole-basket button has no price.
+- **Not done:** the basket settings lot price stepper (`bkask`) still shows a number for open lots.
+- **Tests:**
+  - New: tools/check/baskets/go_live2.py [light].
+  - stage_live.py updated for the lot step.
