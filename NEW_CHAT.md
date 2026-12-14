@@ -28,7 +28,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1797256142-6b42**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797257082-3caf**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json` (markets.json with price ticks `tk`, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, mtg, search), `data/geo/` map regions |
 | Tests | `tools/check/` (err.py, err_light.py, jump.py, plus folders: `baskets/`, `chat/`, `trade/`, `l2sheet/`, `onboarding/`, `housekeeping/`). Test helper: `tools/check/l2sheet/harness.py` |
@@ -131,7 +131,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 - CSS is layered with high-specificity overrides (`html body #app …!important`, `:is(…,#zzmw#zzmw#zzmw)`). Check the computed style, and beat it with one more id in `:is()` if needed.
 - Always `export CKROOT=/home/claude/cobrakind` (the harness default is now that path too), or an old build is served.
 - The local server and long Playwright runs die; restart the server, and give long checks a big timeout or run them in the background and wait.
-- Masks on scrolling rows break taps in iPhone Safari; use overlay fades. Message box must be 16px on phones (iOS zoom).
+- Masks on scrolling rows break taps in iPhone Safari; use overlay fades. `content-visibility:auto` left holdings rows blank in iPhone Safari (Dec 14): don't use it. Message box must be 16px on phones (iOS zoom).
 - Edit anchors drift: if a replace finds 0 matches, re-grep and re-anchor; never loosen the assertion.
 
 ## 8. Open items

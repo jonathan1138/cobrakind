@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797256142-6b42
+  - Latest version: 1797257082-3caf
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2203,3 +2203,6 @@ Built on top of 1796922100-de63.
 - Ghosting: the rule that lifts a docking box when a menu in it is open (`:is(.lfx,.lfel):has(.menu:not([hidden]),[aria-expanded="true"])`, z-index 40) also matched the settings gear (aria-expanded=true), so the whole band sat above the header and the sheet. The gear (`aria-controls="pfset"`) is now left out.
 - Scrolling: `lfMeasure` turns the sheet effect off while `.pfw>#pfset` is open (lfOff, `.pfh` loses `mppin`), so the page scrolls normally through the card and the holdings follow it; the settings toggle re-runs `lfMeasure`, and closing docks again.
 - Test: tools/check/baskets/settings_scroll.py [light].
+
+## Holdings rows always drawn (1797257082-3caf)
+- JD (iPhone): with basket settings open, the first holdings rows showed only their divider lines. `.pfr` had `content-visibility:auto` (phones); iPhone Safari kept rows it had skipped as blank after the sheet switched between pinned and plain scrolling. Removed (a basket's rows are few). Chrome never showed it, so check this kind of thing on the phone. Avoid content-visibility:auto in anything that moves between scroll containers.

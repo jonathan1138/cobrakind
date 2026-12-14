@@ -6807,8 +6807,9 @@ html[data-theme=light] .pfart{background:#151515}
  html body .pfw>.pfh.mppin .pflist{max-height:none;overflow:visible;margin:0;padding:0}
  .pfw{padding-bottom:0}
  .pfrf{touch-action:pan-y}
- .pfr{content-visibility:auto;contain-intrinsic-size:auto 64px}
- .pfr:has(.pfm[open]){overflow:visible;z-index:5;content-visibility:visible}
+ /* Dec 14: no content-visibility:auto on holdings rows. iPhone Safari left rows blank (lines only) after the sheet moved
+    between pinned and plain scrolling, e.g. with basket settings open; a basket's rows are few, so nothing is gained */
+ .pfr:has(.pfm[open]){overflow:visible;z-index:5}
  .pfh{padding-top:17px}.pfhh h2{font-size:14.5px}.pfsort select{padding:3px 9px;font-size:12px}.pfchips{margin:8px 0 2px}
 }
 .onbpick{display:flex;align-items:center;justify-content:space-between;margin:2px 0 0;font-size:13px;color:var(--mist)}
