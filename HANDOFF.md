@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797269335-db55
+  - Latest version: 1797271084-c562
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2284,3 +2284,19 @@ JD wanted a "Go to market" choice in New basket so a basket posts right away. Be
 ## Colours swapped, basket kind labels (1797269335-db55)
 - JD swapped the card colours. All my stuff is now marigold `--ckm` (basket page `.pfw.isall` and the Baskets tab `.bkall2`). Wishlists are green `--upc`. Selling stays cyan `--kind`.
 - The basket page kicker (`.pfk`) now reads "My collection · N things" for All my stuff, "Basket of Sell items · …" for have baskets and "Basket of Want list items · …" for want baskets.
+
+## "Things" renamed to "items" (1797271084-c562)
+JD: "Rename things to items."
+- Every count says items. `trN(...,'thing')` became 'item', and `meta` plus the lots `n2` default changed too.
+- New basket and Add to a basket now say "Items I want" and "Items I have".
+- Changed in the app's own text:
+  - Empty states
+  - Onboarding
+  - All my stuff blurbs
+  - Trade sheet ("’s items to trade", "Put your items up against")
+  - Private listings
+  - Payment ("items you win")
+  - Member Showcases
+  - Item lots line
+  - Go to market note
+- Left alone: "Nothing/Something/Everything", and sample review text.
