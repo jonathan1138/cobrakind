@@ -7426,6 +7426,17 @@ html body .bkexr .bkexsc{-webkit-mask-image:none!important;mask-image:none!impor
 }
 @media(max-width:370px){html body header .hd>.logo{font-size:16px!important}}
 @media(max-width:760px){html body :is(.w.hero.mhx .mhl>.mjrow:not(:has(>.mjpost)),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){justify-content:flex-end!important}html body :is(.w.hero.mhx .mhl>.mjrow:not(:has(>.mjpost))>.mjoin,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){flex:0 0 auto!important;padding:0 18px!important}}
+/* market hero buttons (JD, Dec 15 later): the app's muted buy / sell fills, like the ticket; on phones a little smaller, Join in the middle */
+html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost.a:not(.rt),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){background:var(--mbuy)!important;color:#0B0A08!important}
+html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost.b:not(.rt),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){background:var(--msell)!important;color:#0B0A08!important}
+@media(max-width:760px){
+ html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost.a,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){order:1}
+ html body :is(.w.hero.mhx .mhl>.mjrow>.mjoin,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){order:2}
+ html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost.b,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){order:3}
+ html body :is(.w.hero.mhx .mhl>.mjrow:has(>.mjpost),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){gap:7px!important}
+ html body :is(.w.hero.mhx .mhl>.mjrow:has(>.mjpost)>:is(.mjpost,.mjoin),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){height:32px!important;min-height:32px!important;border-radius:16px!important;padding:0 8px!important;font-size:var(--mjfs,13px)!important}
+ html body :is(.w.hero.mhx .mhl>.mjrow>.mjoin svg,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){width:11px!important;height:11px!important}
+}
 </style>
 </head>
 <body>
@@ -12706,7 +12717,7 @@ function heroJoin(){heroFit();app.querySelectorAll('.mjrow').forEach(r=>{const b
 addEventListener('resize',()=>{clearTimeout(heroJoin.t);heroJoin.t=setTimeout(heroJoin,60)});
 /* phones: the hero's buttons share one line; step the type down a half point at a time until they fit (never below 11px) */
 function heroFit(){app.querySelectorAll('.mhl>.mjrow').forEach(r=>{r.style.removeProperty('--mjfs');if(innerWidth>760)return;
- const over=()=>[...r.children].some(b=>b.scrollWidth>b.clientWidth+1)||r.scrollWidth>r.clientWidth+1;let f=14;while(over()&&f>11){f-=.5;r.style.setProperty('--mjfs',f+'px')}})}
+ const over=()=>[...r.children].some(b=>b.scrollWidth>b.clientWidth+1)||r.scrollWidth>r.clientWidth+1;let f=r.querySelector('.mjpost')?13:14;while(over()&&f>11){f-=.5;r.style.setProperty('--mjfs',f+'px')}})}
 /* MARKET HERO, one layout for every market and width (JD, Dec 13 night). The page's markup is regrouped before it paints:
    the Market / Explore bar, then two halves: left the title, the intro and Join (pegged to the half's right edge, last row),
    centred top to bottom; right the market's picture, scaled to its half at every width, phones included. The old per-width

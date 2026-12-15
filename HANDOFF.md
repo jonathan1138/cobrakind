@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797346808-081d (Dec 15b: A–Z lists, risers/fallers, hero buttons, quieter header, scroll safety)
+  - Latest version: 1797347216-3541 (Dec 15c: hero buttons muted, smaller, Join in the middle)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2652,3 +2652,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Phone header quieter: 54px, menu 34px/20px icon, wordmark Inter 500 17px, picker 34px Inter 500 14px, avatar 30px.
 - Scroll safety (JD: "cannot scroll up", "lost bottom toolbar" on iPhone; not reproducible in Chrome): lfS() = min(LF.S, real page end) for the dock check, move clamp and glides; docked also when the panel has .attop. The .attop watcher no longer re-cuts (pinCut) while touching or within 450ms of any scroll, and at most every 1.5s. A heal() watchdog undoes a frozen page (app fixed/transformed, body.ckback/ckdraw, tabbar/header transform) once nothing has moved for 2.5s, and at once on visibilitychange/pageshow (not while the drawer is open).
 - Tests: tools/check/dec15b.py (--shots). dec15.py A–Z compare no longer strips dots.
+
+## Dec 15c — hero buttons (1797347216-3541)
+- Market hero Post a want / Place a sell use the app's muted fills (--mbuy / --msell, dark text) at every width (ratings markets keep their like/dislike colours).
+- Phones: 32px high, 13px type (heroFit starts at 13 when the post buttons are there), order Post a want | Join | Place a sell.
+- dec15b.py checks order, 32px height and the muted fills.
