@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797348389-22cf (Dec 15d: Popular lists A–Z, room above Filters / Sort)
+  - Latest version: 1797350706-3fd7 (Dec 15e: basket card cleanup + kind chip; quiet cards with sayings)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2662,3 +2662,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Find sheets (Post a want / Place a sell in every market): the starting "Popular" list (and Magic's "Most valuable") keeps its picks but runs A to Z via popAZ() (string t, else n, else make+model; numeric compare). Typed searches still rank best match first.
 - `.w>.extool` (Filters / Sort row) has 14px above it, so it no longer touches the search box.
 - Test: tools/check/dec15d.py.
+
+## Dec 15e — basket card cleanup, quiet cards (1797350706-3fd7)
+- Basket page card (.pfw>.pfb), every kind: dark mode uses the selling cyan (--kind), light mode the All my stuff colour (--ckm).
+- Upper right, by the gear: .pfkind chip — Selling (.ks, --kind), Want list (.kw, --stc), Collection (.ka, plain white; light mode #000 pre-flip so it shows white).
+- The status box (.pflive) is gone. Its status is the kicker line (.pfstat: dot, then Private / Staged · Private|On your profile / Live · listings or lot and ask). PFSTAT and PFCTA consts sit next to PFLIVE (PFLIVE is no longer used).
+- Action row: ⋯ (details.pfmore, menu .pfmenu opening upward: Copy (or move), Photos, Board, Share; closes on a pick or a tap elsewhere), then the action (Sell some / Sell These / Post Want Listings / Cancel ...), then + Add (pill in the card's accent).
+- Quiet cards: MPQ sayings (mk for markets, bk for baskets whose markets are quiet, bk0 for empty baskets) + mpQuiet(what,pool), picked at random each draw; the first is "Brand new market, brand new day! Once there’s more activity in this market, this panel will show {what}."
+  - Market Activity: in brand-new mode (E, "See this page as a brand-new market") every card draws with a saying, then the grow card. In sparse markets, flat charts, empty or zero lists, no Top 100 moves and no top review get a saying.
+  - Basket performance: empty basket → the four cards with bk0 sayings (desktop aside now shows for empty baskets too); no live market for its items → You vs your markets and Your markets get bk sayings; no movers → one Rising and falling saying.
+- Older tests updated for the new card (.pfb .pfk instead of .pflive; Board via the ⋯ menu; phone hero fits on the full-width row).
+- Test: tools/check/dec15e.py (--shots).

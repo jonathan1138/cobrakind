@@ -21,7 +21,7 @@ with sync_playwright() as pw:
         chk(pg.evaluate("getComputedStyle(document.querySelector('.bkc2 .bkemp2')).borderTopWidth")=='0px','no top line')
         if SHOT:pg.screenshot(path='/tmp/ks/b14_baskets_%s.png'%tag)
         pg.goto(BASE+'#basket-mystuff');pg.wait_for_timeout(2500)
-        chk(pg.locator('.pfbd').inner_text().strip()=='Board','Board on desktop')
+        chk(pg.locator('.pfbd').evaluate('e=>e.textContent.trim()')=='Board','Board on desktop')
         # public want basket
         pg.goto(BASE+'#basket-l3');pg.wait_for_timeout(3000)
         txt=pg.locator('#app').inner_text();chk('I have these items' in txt and 'fill it' not in txt,'I have these items')
@@ -63,9 +63,9 @@ with sync_playwright() as pw:
         print('  errs',errs);ctx.close()
     # phone
     ctx,pg,errs=page(b,True,False,INIT);pg.goto(BASE+'#games');pg.wait_for_timeout(3500)
-    j=rect(pg,'[data-mjoin]');p2=rect(pg,'.mjpost.b');hl=rect(pg,'.mhl')
-    chk(j['r']<=hl['r']+1 and p2['r']<=hl['r']+1,'phone hero fits')
+    j=rect(pg,'[data-mjoin]');p2=rect(pg,'.mjpost.b');W=pg.evaluate('innerWidth')
+    chk(j['r']<=W-15 and p2['r']<=W-15,'phone hero fits (one full-width row since Dec 15)')
     if SHOT:pg.screenshot(path='/tmp/ks/b14_hero_ph.png')
-    pg.goto(BASE+'#basket-mystuff');pg.wait_for_timeout(2500);chk(pg.locator('.pfbd').inner_text().strip()=='Board','Board on phone')
+    pg.goto(BASE+'#basket-mystuff');pg.wait_for_timeout(2500);chk(pg.locator('.pfbd').evaluate('e=>e.textContent.trim()')=='Board','Board on phone')
     print('  errs',errs);ctx.close();b.close()
 print('ALL PASS' if ok else 'SOME FAIL')

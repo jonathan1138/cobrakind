@@ -15,5 +15,5 @@ with sync_playwright() as pw:
             print(W,LT,id,r)
             pg.evaluate("document.querySelector('.pfacts').scrollIntoView({block:'center'})");pg.wait_for_timeout(300)
             if id=='zb':pg.screenshot(path='/tmp/ks/bd_%d_%s.png'%(W,'l' if LT else 'k'),clip={'x':0,'y':250,'width':W,'height':300})
-            pg.locator('[data-pfbd]').tap();pg.wait_for_timeout(800);print('   header:',pg.evaluate("document.querySelector('.cbt').innerText"),pg.evaluate("document.querySelector('.cbt').getAttribute('aria-expanded')"))
+            pg.locator('.pfmore>summary').tap();pg.wait_for_timeout(300);pg.locator('[data-pfbd]').tap();pg.wait_for_timeout(800);print('   header:',pg.evaluate("document.querySelector('.cbt').innerText"),pg.evaluate("document.querySelector('.cbt').getAttribute('aria-expanded')"))
         print([e for e in errs if 'ERR_FAILED' not in e][:2]);ctx.close()

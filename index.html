@@ -7439,6 +7439,45 @@ html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost.b:not(.rt),#zzhx#zzhx#zzhx#zzhx#zz
 }
 /* room between a list's search box and its Filters / Sort row (JD, Dec 15) */
 html body #app .w>.extool{margin-top:14px!important}
+/* ===== basket card, cleaned up (JD, Dec 15) =====
+   One colour for every basket's card: the selling cyan in dark mode, the All my stuff colour in light mode. Upper right, by the gear,
+   a chip says what it is (Selling cyan, Want list stone, Collection plain white). The status box is gone: Staged / Live / Private sits
+   on the small line over the name; the action sits by Add; Copy, Photos, Board and Share are in the ⋯ menu */
+html:not([data-theme=light]) body .pfw.pfw .pfb{--pfac:var(--kind);--pfbg:color-mix(in srgb,var(--kind) 15%,var(--pg));--pfb2:color-mix(in srgb,var(--kind) 30%,var(--pg))}
+html[data-theme=light] body .pfw.pfw .pfb{--pfac:var(--ckm);--pfbg:color-mix(in srgb,var(--ckm) 15%,var(--pg));--pfb2:color-mix(in srgb,var(--ckm) 30%,var(--pg))}
+html body .pfw .pfb{padding:14px 16px 14px!important}
+html body .pfw .pfb .pft{display:flex;align-items:flex-start;gap:10px}
+html body .pfw .pfb .pftx{flex:1 1 auto;min-width:0}
+html body .pfw .pfb .pftr{flex:none;display:flex;align-items:center;gap:8px}
+html body .pfw .pfb .pfkind{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;color:#0B0A08}
+html body .pfw .pfb .pfkind.ks{background:var(--kind)}
+html body .pfw .pfb .pfkind.kw{background:var(--stc)}
+html body .pfw .pfb .pfkind.ka{background:#F4F4F2}
+html[data-theme=light] body .pfw .pfb .pfkind.ka{background:#000;color:#E9E9E7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+html body .pfw .pfb .pfk{display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;margin:2px 0 2px!important}
+html body .pfw .pfb .pfstat{display:inline-flex;align-items:center;gap:6px}
+html body .pfw .pfb .pfstat>i{width:7px;height:7px;border-radius:50%;background:var(--mist);flex:none}
+html body .pfw .pfb .pfstat.on>i{background:var(--upc);box-shadow:0 0 0 3px color-mix(in srgb,var(--upc) 25%,transparent)}
+html body .pfw .pfb .pfacts{display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px!important;margin:14px 0 0!important}
+html body .pfw .pfb .pfmore{position:relative;flex:none}
+html body .pfw .pfb .pfmore>summary{list-style:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pfb2);color:var(--bone);cursor:pointer}
+html body .pfw .pfb .pfmore>summary::-webkit-details-marker{display:none}
+html body .pfw .pfb .pfmore[open]>summary{background:var(--pfac);color:#0B0A08}
+html body .pfw .pfb .pfmore>.pfmenu{position:absolute;left:0;top:auto!important;right:auto!important;height:auto!important;max-height:none!important;bottom:calc(100% + 8px)!important;z-index:30;min-width:210px;padding:6px;border-radius:16px;background:color-mix(in srgb,var(--pg) 88%,#fff);border:1px solid var(--hair);box-shadow:0 14px 34px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px}
+html body .pfw .pfb .pfmenu>.pfa{flex:none!important;max-width:none!important;flex-direction:row!important;justify-content:flex-start;gap:12px;height:44px;padding:0 10px;border-radius:11px;color:var(--bone)!important;font:500 14.5px Inter,system-ui,sans-serif!important;text-align:left!important;white-space:nowrap!important}
+html body .pfw .pfb .pfmenu>.pfa:hover{background:color-mix(in srgb,var(--pg) 70%,#fff)}
+html body .pfw .pfb .pfmenu>.pfa>span{width:30px;height:30px;background:var(--pfb2)}
+html body .pfw .pfb .pfmenu>.pfa>span svg{width:16px;height:16px}
+html body .pfw .pfb .pfacts>.pflb{flex:1 1 auto;height:44px;border-radius:22px;font-size:14px}
+html body .pfw .pfb .pfacts>.pfadd{flex:none!important;flex-direction:row!important;gap:6px;height:44px;padding:0 16px 0 8px;border-radius:22px;background:var(--pfac);color:#0B0A08!important;font:600 14px Inter,system-ui,sans-serif!important}
+html body .pfw .pfb .pfacts>.pfadd>span{width:28px;height:28px;background:transparent!important;color:#0B0A08}
+html body .pfw .pfb .pfacts>.pfadd:only-of-type:first-child{margin-left:auto}
+html body .pfw .pfb .pfacts:not(:has(>.pflb))>.pfadd{margin-left:auto}
+/* quiet cards (JD, Dec 15): a card with too little activity to fill it says what it will show */
+.mpquiet{margin:10px 0 2px;padding:14px 16px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--bone) 22%,transparent);background:color-mix(in srgb,var(--bone) 4%,transparent)}
+.mpquiet>b{display:block;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--bone)}
+.mpquiet>p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--mist)}
+.mpchc>.mpquiet{min-height:96px;display:flex;flex-direction:column;justify-content:center}
 </style>
 </head>
 <body>
@@ -13816,7 +13855,10 @@ const PFTK={'1W':'7d','1M':'30d','3M':'90d','1Y':'1y','All':'1y'};
 const pfRs=(a,N)=>[...Array(N)].map((_,i)=>{const t=i/(N-1)*(a.length-1),j=Math.floor(t),f=t-j;return a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*f});
 const pfMk=x=>x.mkt||{},pfBid=x=>{const w=pfMk(x).wants;return w&&w[0]?w[0].p:0},pfAsk=x=>{const o=pfMk(x).offers;return o&&o[0]?o[0].p:0},pfLast=x=>{const p=pfMk(x).prints;return p&&p[0]||null};
 async function bkPerf(c,cc,rk,W,only){
- const L=cc.live.filter(x=>x.fair);if(!L.length)return '';
+ const L=cc.live.filter(x=>x.fair);
+ /* nothing priced in it yet (JD, Dec 15): the same cards, each saying what it will show */
+ if(!L.length){if(only==='tiles')return '';const q=(t,w)=>`<section class="pfpc"><h3>${t}</h3>${mpQuiet(w,'bk0')}</section>`;
+  return `<div class="pfph"><h2>Performance</h2><span></span></div>${q('You vs your markets',W?'how your list is doing against the markets it’s in':'how your basket is doing against the markets it’s in')}${q(W?'Where the cost is':'Where your value is','where '+(W?'the cost':'your value')+' sits, by console, maker or set')}${q('Rising and falling','which of your items are rising and falling')}${q('Your markets','each of your markets at a glance: index, buyers, for sale and demand')}`}
  const [D0,N0]=PFR[rk],N=Math.min(N0,40),at=(x,i)=>pfAt(x,Math.round(D0*(1-i/(N-1))));
  const val=[...Array(N)].map((_,i)=>L.reduce((s,x)=>s+at(x,i),0)),pc=a=>a[0]?(a[a.length-1]-a[0])/a[0]*100:0,R=rng('pfp'+c.id+rk),dr=()=>(R()-.42)*Math.min(.4,.04+D0/365*.3);
  const nW=L.reduce((s,x)=>s+(pfMk(x).wants||[]).length,0),nO=L.reduce((s,x)=>s+(pfMk(x).offers||[]).length,0),nS=L.reduce((s,x)=>s+(pfMk(x).prints||[]).length,0);
@@ -13847,8 +13889,9 @@ async function bkPerf(c,cc,rk,W,only){
  const where=`<section class="pfpc"><h3>Where ${W?'the cost':'your value'} is</h3><div class="pfpal">${[...G].sort((a,b)=>b[1].v-a[1].v).slice(0,6).map(([k,g])=>`<div><span><b>${esc(k)}</b><small>${trN(g.n,W?'want':'item')} · ${Math.round(g.v/tot*100)}%</small></span><span class="pfpav"><b>${money(g.v)}</b>${mpPct(g.v0?(g.v-g.v0)/g.v0*100:0)}</span><i style="--w:${(g.v/tot*100).toFixed(1)}%"></i></div>`).join('')}</div></section>`;
  const mv=[...L].map(x=>({x,c:pfChg(x,D0)*100})).sort((a,b)=>b.c-a.c),li=A=>A.map(({x,c})=>`<a class="pfpli" href="${x.href||'#'}"><span><b>${esc(x.t)}</b><small>${esc(x.sub||'')}</small></span><span class="pfpav"><b>${money(x.fair)}</b>${mpPct(c)}</span></a>`).join('');
  const up=mv.filter(m=>m.c>.05).slice(0,3),dn=mv.filter(m=>m.c<-.05).reverse().slice(0,3);
- const movers=`<section class="pfpc"><h3>Rising most <small>${per}</small></h3>${up.length?li(up):'<p class="pfpsub">Nothing rose in this period.</p>'}<h3 class="pfph2">Falling most <small>${per}</small></h3>${dn.length?li(dn):'<p class="pfpsub">Nothing fell in this period.</p>'}</section>`;
- const mkts=MK.length?`<section class="pfpc"><h3>Your markets <small>${esc(tf[1])}</small></h3>${MK.map(m=>`<a class="pfpmk" href="#${esc(MPCFG[m.k].home||m.k)}" data-pfmk="${esc(m.k)}"><b class="pfpmn">${esc(m.n)}</b><span class="pfpmg"><span><small>Index</small><b>${m.idx.v}</b>${mpPct(m.idx.c)}</span><span><small>Buyers</small><b>${m.buy.v}</b>${mpPct(m.buy.c)}</span><span><small>For sale</small><b>${m.sell.v}</b>${mpPct(m.sell.c)}</span><span><small>Demand</small><b class="ka">${m.dem.v}</b>${mpPct(m.dem.c)}</span></span>${mpSpark(m.idx.a,m.idx.c>=0?'up':'dn')}</a>`).join('')}</section>`:'';
+ const movers=!up.length&&!dn.length?`<section class="pfpc"><h3>Rising and falling <small>${per}</small></h3>${mpQuiet('which of your items are rising and falling','bk')}</section>`:`<section class="pfpc"><h3>Rising most <small>${per}</small></h3>${up.length?li(up):'<p class="pfpsub">Nothing rose in this period.</p>'}<h3 class="pfph2">Falling most <small>${per}</small></h3>${dn.length?li(dn):'<p class="pfpsub">Nothing fell in this period.</p>'}</section>`;
+ const mkts=MK.length?`<section class="pfpc"><h3>Your markets <small>${esc(tf[1])}</small></h3>${MK.map(m=>`<a class="pfpmk" href="#${esc(MPCFG[m.k].home||m.k)}" data-pfmk="${esc(m.k)}"><b class="pfpmn">${esc(m.n)}</b><span class="pfpmg"><span><small>Index</small><b>${m.idx.v}</b>${mpPct(m.idx.c)}</span><span><small>Buyers</small><b>${m.buy.v}</b>${mpPct(m.buy.c)}</span><span><small>For sale</small><b>${m.sell.v}</b>${mpPct(m.sell.c)}</span><span><small>Demand</small><b class="ka">${m.dem.v}</b>${mpPct(m.dem.c)}</span></span>${mpSpark(m.idx.a,m.idx.c>=0?'up':'dn')}</a>`).join('')}</section>`:`<section class="pfpc"><h3>Your markets</h3>${mpQuiet('each of your markets at a glance: index, buyers, for sale and demand','bk')}</section>`;
+ if(!vs)vs=`<section class="pfpc"><h3>You vs your markets</h3>${mpQuiet(W?'how your list is doing against the markets it’s in':'how your basket is doing against the markets it’s in','bk')}</section>`;
  return `<div class="pfph"><h2>Performance</h2><span>${per}</span></div>${tiles}${vs}${where}${movers}${mkts}<p class="note">${W?'Buy-now cost adds up the lowest ask on each item.':'Sell-now value adds up the top bid on each item.'} Demand is buyers per seller for your exact items. Market numbers are each market’s Activity tab.</p>`}
 function openPfPerf(c,cc,rk,W){const box=$('#intm');
  box.innerHTML=`<div class="sheet wide pfpsh" role="dialog" aria-modal="true" aria-labelledby="pfp-h"><div class="sheethd"><h2 id="pfp-h">${esc(c.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="pfpw"><p class="pfpsub">Working it out…</p></div></div>`;
@@ -14224,17 +14267,20 @@ async function viewColl(id){
  const PCS=bkMode(c)==='pieces',MKS=bkMkts(cc.live),nL=cc.live.length,shown=mineC&&(sale?(mineC.sale&&mineC.sale.prev):mineC.vis)==='show';
  const PFLIVE=!mineC?'':mineC.all?`<div class="pflive st"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>Private</b><small>Everything you own. Only you see it. To sell some, put them in a basket.</small></span><button type="button" class="pflb gs" data-bkcm2="1">Sell some</button></div>`
   :cc.done?'':`<div class="pflive ${sale?'on':'st'} ${W?'wt':'hv'}"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>${sale?'Live':'Staged'}</b><small>${sale?(PCS?`${trN(nL,W?'want':'listing')} in ${trN(MKS.length,'market')}`:`${W?'One bid for the lot':esc(lotName(c,cc)||'One lot')} · ${askT(cc)}`):nL?`${shown?'On your profile, not on the markets':'Private. Only you see it'}. Get it ready, then tap ${W?'Post Want Listings':'Sell These'}.`:`Only you see it. ${W?'Add what you’re after':'Add what’s in it'}, then tap ${W?'Post Want Listings and set the bid':'Sell These and set the price'}.`}</small></span>${sale?`<button type="button" class="pflb pull" data-bkpull="1">${W?'Cancel Want Listings':'Cancel Market Listings'}</button>`:`<button type="button" class="pflb ${W?'gw':'gs'}" data-bkgo="1"${nL?'':' disabled'}>${W?'Post Want Listings':'Sell These'}</button>`}</div>`;
+ /* the card, quieter (JD, Dec 15): where it stands goes on the small line under the name's kicker, the one action button sits
+    by Add, and Copy / Photos / Board / Share live in a ⋯ menu */
+ const PFSTAT=!mineC?'':mineC.all?'Private':cc.done?'Done':sale?(PCS?`Live · ${trN(nL,W?'want':'listing')} in ${trN(MKS.length,'market')}`:`Live · ${W?'One bid for the lot':esc(lotName(c,cc)||'One lot')} · ${askT(cc)}`):`Staged · ${shown?'On your profile':'Private'}`;
+ const PFCTA=!mineC?'':mineC.all?`<button type="button" class="pflb gs" data-bkcm2="1">Sell some</button>`:cc.done?'':sale?`<button type="button" class="pflb pull" data-bkpull="1">${W?'Cancel Want Listings':'Cancel Market Listings'}</button>`:`<button type="button" class="pflb ${W?'gw':'gs'}" data-bkgo="1"${nL?'':' disabled'}>${W?'Post Want Listings':'Sell These'}</button>`;
  /* redraws (Rising / Falling, sort, range) keep the sheet exactly as it was: pinned, docked and the same height, so nothing jumps (JD, Dec 14) */
  const pfOld=app.querySelector('.pfw>.pfh'),pfKeep=pfOld&&pfOld.classList.contains('mppin')&&app.querySelector('.pfw')&&app.querySelector('.pfw').dataset.bk===String(c.id)?{cls:' mppin'+(pfOld.classList.contains('attop')?' attop':''),cut:pfOld.style.getPropertyValue('--mpcut')}:null;
  const PFPAGE=mineC?`<div class="w pfw${W?' isw':''}${mineC.all?' isall':''}" data-bk="${esc(String(c.id))}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  <section class="pfb">
-  <div class="pft"><div class="pftx"><p class="pfk">${mineC.all?'My collection':W?'Basket of Want list items':'Basket of Sell items'} · ${trN(cc.live.length,'item')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
-  <h1 class="pfn">${esc(c.name)}</h1></div><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div>
+  <div class="pft"><div class="pftx"><p class="pfk"><span class="pfstat${sale&&!mineC.all?' on':''}"><i aria-hidden="true"></i>${PFSTAT}</span> · ${trN(cc.live.length,'item')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}</p>
+  <h1 class="pfn">${esc(c.name)}</h1></div><div class="pftr"><span class="pfkind ${mineC.all?'ka':W?'kw':'ks'}">${mineC.all?'Collection':W?'Want list':'Selling'}</span><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div></div>
   ${!cc.live.length?`<p class="pfempty0">${W?'Nothing on the list yet. Add what you’re after and see what it would cost.':'Nothing in it yet. Add items and see what they’re worth.'}</p>`:''}<div class="pfv"${cc.live.length?'':' hidden'}><div class="pfvl"><b class="pftot">${money(cc.fairLive)}</b><span class="pfchg ${dV>.5?'up':dV<-.5?'dn':''}">${dol(dV)} (${pct(dP)}) <i>${{'1W':'past week','1M':'past month','3M':'past 3 months','1Y':'past year','All':'since 2023'}[rk]}</i></span>${paidT?`<span class="pfpaid">Paid ${money(paidT)}${PD.length<cc.live.length?` for ${PD.length} of ${cc.live.length}`:''} · <b class="${paidV-paidT>=0?'up':'dn'}">${dol(paidV-paidT)}</b></span>`:''}${cc.live.length&&!cc.done?'<button type="button" class="pfpl" data-pfperf="1">Performance and market data ›</button>':''}</div>
    <div class="pfsp"><div class="pfspl ${dV<-.5?'dn':''}">${cc.live.length?SPK.svg:''}</div><div class="pfrg" role="radiogroup" aria-label="Range">${Object.keys(PFR).map(k=>`<button type="button" role="radio" data-pfr="${k}" aria-checked="${k===rk}" class="${k===rk?'on':''}">${k}</button>`).join('')}</div></div></div>
-  ${PFLIVE}
   ${sale&&saleH&&bkMode(c)!=='pieces'?`<div class="pfsale">${saleH}</div>`:''}
-  <div class="pfacts">${W?'':`<button type="button" class="pfa" data-bkcm="1"><span>${I_COPY}</span>${mineC.all?'Copy':'Copy or move'}</button><button type="button" class="pfa" data-pfph="1"><span>${I_PH}</span>Photos</button>`}<button type="button" class="pfa pfbd" data-pfbd="1" aria-label="Basket Message Board"><span>${I_BD}</span>Board</button><button type="button" class="pfa" data-bkshare="1"><span>${ICON_SHARE}</span>Share</button><button type="button" class="pfa pfadd" data-additem="1"><span>${I_ADD}</span>Add</button></div>
+  <div class="pfacts"><details class="pfmore"><summary aria-label="More: copy, photos, board, share"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary><div class="pfmenu" role="menu">${W?'':`<button type="button" class="pfa" role="menuitem" data-bkcm="1"><span>${I_COPY}</span>${mineC.all?'Copy':'Copy or move'}</button><button type="button" class="pfa" role="menuitem" data-pfph="1"><span>${I_PH}</span>Photos</button>`}<button type="button" class="pfa pfbd" role="menuitem" data-pfbd="1" aria-label="Basket Message Board"><span>${I_BD}</span>Board</button><button type="button" class="pfa" role="menuitem" data-bkshare="1"><span>${ICON_SHARE}</span>Share</button></div></details>${PFCTA}<button type="button" class="pfa pfadd" data-additem="1"><span>${I_ADD}</span>Add</button></div>
  </section>
  <section class="pfset" id="pfset" hidden><div class="pfseth"><h2>Basket settings</h2><button type="button" class="pfsetx" data-pfsetx="1" aria-label="Close basket settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button></div>
   ${mineC.all?'<p class="small pfnote">All my stuff always holds everything you own. It can’t be renamed, deleted or sold as one lot.</p>':`<div class="pfsrow"><span><b>Name</b><small>${esc(c.name)}</small></span><button type="button" class="pbtn sm" data-rename="1">Rename</button></div>`}
@@ -14249,7 +14295,7 @@ async function viewColl(id){
  ${histH}
  ${boardHTML(c,cc.its)}
  <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div></section></div>`:'';
- if(PFPAGE){app.innerHTML=PFPAGE;if(cc.live.length&&!cc.done){const pw=app.querySelector('.pfw');
+ if(PFPAGE){app.innerHTML=PFPAGE;if(!cc.done){const pw=app.querySelector('.pfw');
   if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Performance and market data');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(!C0)bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected)as.innerHTML=h})}
   app.querySelectorAll('[data-pfperf]').forEach(b=>b.onclick=()=>openPfPerf(c,cc,rk,W))}}
  else app.innerHTML=`<div class="w bkx bkx-${MODE}${W?' isw':''}${mineC?'':' ppw'}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
@@ -14836,6 +14882,8 @@ function pfSwipe(root){if(!root||root.dataset.sw)return;root.dataset.sw='1';cons
  /* a swipe is not a tap; a tap on an open row closes it (its action buttons still work) */
  root.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.pfr');if(!r)return;if(r._mv){e.preventDefault();e.stopPropagation();return}
   if(r.classList.contains('open')&&!e.target.closest('.pfm,.pfra')){e.preventDefault();e.stopPropagation();sw(r,false)}},true)}
+/* the basket card's ⋯ menu closes once something in it is picked, or on a tap anywhere else (JD, Dec 15) */
+document.addEventListener('click',e=>{document.querySelectorAll('.pfmore[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.pfmenu>button'))d.open=false})},true);
 /* wider screens: a holding's ⋯ menu floats over the page, placed under (or over) its button, so the list can't cut it off (JD, Dec 14) */
 document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('.pfm')||innerWidth<=760)return;const m=d.querySelector('.bxmenu');if(!m)return;
  if(!d.open){m.style.cssText='';return}
@@ -15127,6 +15175,32 @@ const MPMSG={
  /* the first-post box in an empty side of the board: one short line under "Post the first want" / "Be the first to sell". 20 each */
  boxa:['You set the price. Sellers come to you','Name what you\'d pay. Sellers reach out','The first want gets every seller\'s eye','Nobody bidding against you','Your price leads the board','Tell sellers what you\'re after','Be the buyer sellers hear from first','Post once, let sellers find you','No competition. Just your price','First in, first seen','Start the bidding your way','Sellers are waiting for a number','Set the bar for this market','Your want, front and center','A quiet side. Make some noise','Hunting one? Say so here','The first bid sets the tone','One post opens this side','Get ahead of other buyers','Every buyer starts here'],
  boxb:['No competition. You set the price','Buyers are waiting. Be the one','Your listing would be the only one','The first listing gets every buyer\'s eye','No sellers yet. Name your price','Got one? Put it up first','The only listing gets all the looks','Sell to buyers already here','Your price leads the board','First in, first seen','An open field. Your terms','Start the asking your way','Buyers want a number to beat','Set the bar for this market','Your listing, front and center','A quiet side. Make some noise','Garage find? List it here','One post opens this side','Beat other sellers to it','Every seller starts here']};
+/* a quiet card (JD, Dec 15): when a market or a basket's markets have too little activity to fill a card, the card stays and says
+   what it will show once there is more. Picked at random each time it draws; {what} is what that card shows */
+const MPQ={
+ mk:[['Brand new market, brand new day!','Once there’s more activity in this market, this panel will show {what}.'],
+  ['Quiet for now','This fills in as collectors post and trade. Soon it’ll show {what}.'],
+  ['Waiting on the first wave','A few more wants, listings and deals, and you’ll see {what} here.'],
+  ['Every market starts somewhere','This one is just getting going. Check back for {what}.'],
+  ['Fresh paint, still drying','When the trading picks up, this is where {what} will show.'],
+  ['Early days here','There isn’t enough going on yet to show {what}. Every post helps.'],
+  ['Nothing to chart yet','As members trade, this panel lights up with {what}.'],
+  ['Be part of the first chapter','Post a want or list one. That’s how {what} starts to show up here.'],
+  ['The calm before the rush','Once more collectors are in, you’ll see {what}.'],
+  ['Give it a little time','The numbers need a few more deals before they can show {what}.'],
+  ['Doors open, lights on','Members are just arriving. Soon this panel will show {what}.'],
+  ['First pages of the story','Each want, listing and review writes a little more. Next up: {what}.']],
+ bk:[['Brand new market, brand new day!','Once there’s more activity in your markets, this panel will show {what}.'],
+  ['Your markets are warming up','As collectors post and trade, this fills in with {what}.'],
+  ['Not much trading yet','There isn’t enough going on in these markets to show {what}. It fills in on its own.'],
+  ['Early days for your stuff','Give it a few more deals in your markets and you’ll see {what}.'],
+  ['Quiet out there','When the markets your items are in pick up, this panel shows {what}.'],
+  ['Nothing to chart yet','Your basket is ready. The markets just need a little more activity to show {what}.']],
+ bk0:[['Nothing in here yet','Add a few items and this panel will show {what}.'],
+  ['An empty basket, full of promise','Put something in and you’ll see {what}.'],
+  ['Start with one thing','Add an item and this panel fills in with {what}.'],
+  ['Ready when you are','Fill the basket and come back for {what}.']]};
+function mpQuiet(what,pool){const [h,p]=mpPick(MPQ[pool||'mk'],{what});return `<div class="mpquiet"><b>${esc(h)}</b><p>${esc(p)}</p></div>`}
 const mpPick=(L,v)=>{const m=L[Math.floor(Math.random()*L.length)],f=x=>x.replace(/\{(\w+)\}/g,(_,k)=>v[k]==null?'':v[k]);return Array.isArray(m)?m.map(f):f(m)};
 function mpScore(like,n){if(!n)return 0;const p=Math.max(0,Math.min(1,like/100)),z=1.96,z2=z*z;return Math.max(0,Math.round(100*((p+z2/(2*n)-z*Math.sqrt((p*(1-p)+z2/(4*n))/n))/(1+z2/n))))}
 /* the ranking week: it starts on Sunday (the last update); the next update is the coming Sunday */
@@ -15186,20 +15260,26 @@ function mpActData(key,D,tk){const tf=MPTF.find(t=>t[0]===tk)||MPTF[1],[,,days,n
 function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
  let h=`<div class="mptf" role="group" aria-label="Time frame">${MPTF.map(([k,l,,,,sh])=>`<button type="button" class="pill${k===S.tf?' on':''}" aria-pressed="${k===S.tf}" aria-label="${l}" data-mptf="${k}">${sh}</button>`).join('')}</div>`;
  h+=`<div class="mpstats">${A.tiles.filter(t=>!t.hide).map(t=>`<button type="button" class="mpst" data-mpst="${t.k}" aria-label="${esc(t.l)}: ${E?'none yet':esc(t.v)}. Open the chart"><small>${t.l}</small><b class="${t.cls}">${E?(t.money?'–':'0'):t.v}</b>${E?'<i>Be the first</i>':mpPct(t.c)}${E?'':mpSpark(t.a,t.cls||(t.c>=0?'up':'dn'),t.bars)}</button>`).join('')}</div>`;
- if(E)return h+mpEmptyCard(MPI.grow,'market',{n1:C.n1,n2:C.n2},[['rate','Write a review'],['want','Post a want'],['sell','List for sale']])+mpThanks();
+ if(E){const n2=C.n2,q=(t,w,cls)=>`<section class="mpcard ${cls||'mplist'}"><h3 class="mph2">${t}</h3>${mpQuiet(w)}</section>`;
+  h+=`<div class="mpgrid2">${q('Market index','the market index, how prices across these '+n2+' are moving','mpchc')}${q('Buyers and sellers','how many buyers and sellers are here over time','mpchc')}</div>`;
+  h+=`<div class="mpgrid2">${q('Top risers','the '+n2+' whose fair value is climbing fastest')}${q('Top fallers','the '+n2+' whose fair value is slipping most')}</div>`;
+  h+=`<div class="mpgrid2">${q('Most watched','the '+n2+' collectors keep on their watchlists')}${q('Most viewed','the '+n2+' getting the most looks')}</div>`;
+  h+=q('Top 100 moves','the week’s climbers and drops in the Top 100','mplist mpsolo')+q('Top review','the best review from a collector here','mprw mpsolo');
+  return h+mpEmptyCard(MPI.grow,'market',{n1:C.n1,n2:C.n2},[['rate','Write a review'],['want','Post a want'],['sell','List for sale']])+mpThanks()}
  const tk2=k=>A.tiles.find(t=>t.k===k),ix=tk2('idx'),bu=tk2('buy'),se=tk2('sell');
- h+=`<div class="mpgrid2"><section class="mpcard mpchc"><h3 class="mph2">Market index <b>${ix.v}</b> ${mpPct(ix.c)}</h3>${mpChart([{a:ix.a,cls:ix.c>=0?'up':'dn'}],{money:1,from:A.tf[4],label:'Market index over '+A.tf[1]})}</section>
-  <section class="mpcard mpchc"><h3 class="mph2">Buyers and sellers</h3>${mpChart([{a:bu.a,cls:'ka',label:'Buyers'},{a:se.a,cls:'kb',label:'For sale'}],{from:A.tf[4],label:'Buyers and sellers over '+A.tf[1]})}</section></div>`;
+ h+=`<div class="mpgrid2"><section class="mpcard mpchc"><h3 class="mph2">Market index <b>${ix.v}</b> ${mpPct(ix.c)}</h3>${(ix.a||[]).some(v=>v)?mpChart([{a:ix.a,cls:ix.c>=0?'up':'dn'}],{money:1,from:A.tf[4],label:'Market index over '+A.tf[1]}):mpQuiet('the market index, how prices across these '+C.n2+' are moving')}</section>
+  <section class="mpcard mpchc"><h3 class="mph2">Buyers and sellers</h3>${[...(bu.a||[]),...(se.a||[])].some(v=>v)?mpChart([{a:bu.a,cls:'ka',label:'Buyers'},{a:se.a,cls:'kb',label:'For sale'}],{from:A.tf[4],label:'Buyers and sellers over '+A.tf[1]}):mpQuiet('how many buyers and sellers are here over time')}</section></div>`;
  const R=rng('mpgl'+key+S.tf+D.W.key),days=A.tf[2],sw=Math.min(.45,.03+days/365*.42),M=D.I.slice(0,150).map(x=>({x,c:(R()-.5)*2*sw*100})),up=[...M].sort((a,b)=>b.c-a.c).slice(0,5),dn=[...M].sort((a,b)=>a.c-b.c).slice(0,5);
  const mv=L=>L.map(({x,c})=>`<a class="mpli" ${mpGo(x,'market')}><span><b>${esc(x.t)}</b> <small>${esc(x.sub)}</small></span><span class="mpliv"><b>${money(x.fv())}</b>${mpPct(c)}</span></a>`).join('');
- h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Top risers <small>fair value, ${A.tf[1]}</small></h3>${mv(up)}</section><section class="mpcard mplist"><h3 class="mph2">Top fallers <small>fair value, ${A.tf[1]}</small></h3>${mv(dn)}</section></div>`;
+ h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Top risers <small>fair value, ${A.tf[1]}</small></h3>${up.some(m=>m.c>0)?mv(up):mpQuiet('the '+C.n2+' whose fair value is climbing fastest')}</section><section class="mpcard mplist"><h3 class="mph2">Top fallers <small>fair value, ${A.tf[1]}</small></h3>${dn.some(m=>m.c<0)?mv(dn):mpQuiet('the '+C.n2+' whose fair value is slipping most')}</section></div>`;
  const pk=D.I.slice(0,12)[Math.floor(rng('mprw'+S.tf+D.W.key+key)()*12)],rv=pk&&pk.r.likes[0];
  const ups=D.I.filter(x=>x.rk<=100&&x.mv>0).sort((a,b)=>b.mv-a.mv).slice(0,3),dns=D.I.filter(x=>x.rk<=100&&x.mv<0).sort((a,b)=>a.mv-b.mv).slice(0,2),nw=D.I.filter(x=>x.nw).slice(0,1);
  /* most watched (on people's watchlists now) and most viewed (views in the period), Dec 11 */
  const WV=mpWV(key,D,S.tf,A),wrow=(r,k)=>`<a class="mpli" ${mpGo(r.x,'market')}><span><b>${esc(r.x.t)}</b> <small>${esc(r.x.sub)}</small></span><span class="mpliv"><b>${fmt(r[k])}</b>${mpPct(r[k+'c'])}</span></a>`;
- h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Most watched <small>on watchlists now</small></h3>${WV.w.map(r=>wrow(r,'w')).join('')}</section><section class="mpcard mplist"><h3 class="mph2">Most viewed <small>views, ${A.tf[1]}</small></h3>${WV.v.map(r=>wrow(r,'v')).join('')}</section></div>`;
- h+=`<section class="mpcard mplist mpsolo"><h3 class="mph2">Top 100 moves <small>week ${D.W.wk}</small></h3>${[...nw,...ups,...dns].map(x=>`<a class="mpli" ${mpGo(x,'ratings')}><span><b>${esc(x.t)}</b> <small>#${x.rk}</small></span>${mpMv(x)}</a>`).join('')||'<p class="small">No moves this week.</p>'}</section>`;
+ h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Most watched <small>on watchlists now</small></h3>${WV.w.some(r=>r.w>0)?WV.w.map(r=>wrow(r,'w')).join(''):mpQuiet('the '+C.n2+' collectors keep on their watchlists')}</section><section class="mpcard mplist"><h3 class="mph2">Most viewed <small>views, ${A.tf[1]}</small></h3>${WV.v.some(r=>r.v>0)?WV.v.map(r=>wrow(r,'v')).join(''):mpQuiet('the '+C.n2+' getting the most looks')}</section></div>`;
+ h+=`<section class="mpcard mplist mpsolo"><h3 class="mph2">Top 100 moves <small>week ${D.W.wk}</small></h3>${[...nw,...ups,...dns].map(x=>`<a class="mpli" ${mpGo(x,'ratings')}><span><b>${esc(x.t)}</b> <small>#${x.rk}</small></span>${mpMv(x)}</a>`).join('')||mpQuiet('the week’s climbers and drops in the Top 100')}</section>`;
  /* the top review closes the page (JD, Dec 11) */
+ if(!rv)h+=`<section class="mpcard mprw mpsolo"><h3 class="mph2">Top review</h3>${mpQuiet('the best review from a collector here')}</section>`;
  if(rv)h+=`<section class="mpcard mprw mpsolo"><h3 class="mph2">Top review</h3><button type="button" class="mprwq" data-mptoprv="1"><q>${esc(revText(rv,true))}</q><small>${esc(rv.n)}, ${esc(rv.w||'collector')} · <b>${esc(pk.t)}</b> · <span class="lk">Good Stuff</span> · ▲ ${fmt(rv.p||0)}</small></button></section>`;
  A.pk=pk;A.rv=rv;S._A=A;return h}
 /* sample watch and view counts for the Activity cards: watchers follow how much a machine is talked about (reviews),

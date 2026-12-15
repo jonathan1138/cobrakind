@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         go(pg,'#coll-'+h,2200);pg.screenshot(path='/tmp/ks/pf_%s_%s.png'%(tag,h))
         print(h,pg.evaluate("[!!document.querySelector('.pfw'),document.querySelectorAll('.pfr').length,(document.querySelector('.pfv')||{}).innerText,(document.querySelector('.pflx b')||{}).innerText,[...document.querySelectorAll('.pfa')].map(a=>a.innerText).join('|')]"))
     go(pg,'#coll-mystuff',2000)
-    print('bar',pg.evaluate("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"))
+    print('bar',pg.evaluate("document.querySelector('.pfb .pfk').innerText.replace(/\\s+/g,' ')"))
     tap('[data-pfr="1Y"]',1200);print('1Y',pg.evaluate("document.querySelector('.pfchg').innerText"))
     pg.select_option('[data-pfsort]','change');pg.wait_for_timeout(1200);print('by change',pg.evaluate("[...document.querySelectorAll('.pfrv small')].slice(0,4).map(s=>s.innerText).join(' ')"))
     tap('[data-pffil=down]',1200);print('falling rows',pg.evaluate("document.querySelectorAll('.pfr').length"));tap('[data-pffil=all]',1200)

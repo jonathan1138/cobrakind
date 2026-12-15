@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     go(pg,'#basket-op',2200);tap('[data-bkgo]',900);tap('[data-glpr=open]',500)
     print('open sheet',J("[document.querySelector('.gltot').innerText.replace(/\\s+/g,' '),document.querySelectorAll('[data-glpi]').length,document.querySelector('[data-glgo]').innerText]"))
     pg.screenshot(path='/tmp/ks/g2_%s_open.png'%tag)
-    tap('[data-glgo]',1500);print('posted open',J(C+"('op')"),'| bar',J("document.querySelector('.pflive').innerText.replace(/\\s+/g,' ')"))
+    tap('[data-glgo]',1500);print('posted open',J(C+"('op')"),'| bar',J("document.querySelector('.pfb .pfk').innerText.replace(/\\s+/g,' ')"))
     go(pg,'#g-snes-1887',3000);pg.wait_for_timeout(800)
     print('board shows',J("(()=>{const t=document.body.innerText;return [t.includes('Open to price or trade'),t.includes('Open one')]})()"))
     pg.screenshot(path='/tmp/ks/g2_%s_board.png'%tag)
