@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797359546-e088 (Dec 15l: All my stuff cyan in dark mode, no purple)
+  - Latest version: 1797360419-2b15 (Dec 15m: Holdings Preview | List, Preview by default)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2708,3 +2708,12 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ## Dec 15l — no purple (1797359546-e088)
 - Baskets page All my stuff card (.bkall2), dark mode: the selling cyan (--kind 15% on pg, 30% border), the same as every basket's own card. The plum (#A8517A) is gone everywhere, including the old .pfw.isall override. Light mode is unchanged.
+
+## Dec 15m — Holdings Preview | List (1797360419-2b15)
+- Holdings chips row has a .pfview switch: Preview (default) | List, remembered in localStorage ck-pfview.
+- Preview: .pfscroll.pfspv holds pfSplit(HL), a .bxsp.pfsplit (NOT .pfsp: that class is the card's sparkline). Same list + wheel previews as other people's baskets (bxSplitBind drives both), following Sort and All / Rising / Falling.
+  - Rows: art, name, "$value · condition". The highlight is cyan in dark mode and the card accent in light.
+  - Previews: name, group · condition, "Worth about" ("Would cost about" for want lists) + change, the Top bid / Lowest ask line, then Details or See the listing and a ⋯ (.pfm; on phones it opens pfMenu, whose title now also reads from .bxpvb>b). The ⋯ holds the item actions + What I paid + Sell this one + Copy or move.
+  - Docked, the split fills the sheet (pinned .pfscroll.pfspv is a column flex, no fade mask). .bxsp has grid-template-rows minmax(0,1fr) so its panes never grow past it.
+- List: the old rows with swipe actions, unchanged.
+- Tests: tools/check/dec15m.py (--shots). baskets/perf.py and baskets/portfolio.py now start in List.

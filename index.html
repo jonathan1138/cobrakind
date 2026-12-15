@@ -7573,6 +7573,25 @@ html body .bxsp .bxpv:not(.cur) .bxflag{display:none}
 html body .bxsv>.bxpvs{flex:none;scroll-snap-align:center}
 html body .bxsp .bxpvs>.bxpv{scroll-snap-align:none!important}
 html body textarea#dnote::placeholder{color:var(--smoke);opacity:1}
+/* Holdings: List | Preview (JD, Dec 15). Preview is the split from other people's baskets, filling the holdings sheet */
+html body .pfh .pfchips{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+html body .pfh .pfview{margin-left:auto;display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--hair);background:color-mix(in srgb,var(--bone) 4%,transparent)}
+html body .pfh .pfview>button{height:30px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mist);font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+html body .pfh .pfview>button.on{background:var(--bone);color:var(--pg)}
+html body .pfscroll.pfspv>.bxsp{height:min(70vh,600px)}
+html body .pfw>.pfh.mppin>.pfscroll.pfspv{overflow:hidden!important;display:flex;flex-direction:column;-webkit-mask-image:none!important;mask-image:none!important}
+html body .pfw>.pfh.mppin>.pfscroll.pfspv>.bxsp{flex:1 1 auto;height:auto;min-height:0}
+html body .pfsplit .bxpvv>i{font-style:normal;font-weight:600;margin-left:4px;color:var(--mist)}
+html body .pfsplit .bxpvv>i.up{color:var(--upc)}html body .pfsplit .bxpvv>i.dn{color:var(--dnc)}
+html body .pfsplit .pfmx{font-size:11.5px;color:var(--mist);margin-top:2px}
+html body .pfsplit .pfpvact{display:flex;gap:6px;align-items:center;margin-top:8px}
+html body .pfsplit .pfpvact>.bxpvgo{flex:1 1 auto;margin-top:0}
+html body .pfsplit .pfpvact>.pfm{flex:none;position:relative}
+html body .pfsplit .pfpvact>.pfm>summary{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair);list-style:none;cursor:pointer;color:var(--bone)}
+html body .pfsplit .pfpvact>.pfm>summary::-webkit-details-marker{display:none}
+html body .pfw .pfsplit .bxli.on{background:color-mix(in srgb,var(--pfac,var(--kind)) 16%,transparent);border-color:color-mix(in srgb,var(--pfac,var(--kind)) 50%,transparent)}
+html body .bxsp{grid-template-rows:minmax(0,1fr)}
+html:not([data-theme=light]) body .pfw .pfsplit .bxli.on{background:color-mix(in srgb,var(--kind) 14%,transparent);border-color:color-mix(in srgb,var(--kind) 45%,transparent)}
 </style>
 </head>
 <body>
@@ -14386,6 +14405,16 @@ async function viewColl(id){
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${x.art}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}</small>${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
   <span class="pfrv">${money(x.fair)}<small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${actsOf(x)}${W?'':`<button type="button" class="pbtn sm" data-pfpaid="${x.k}">${pd?'Paid '+money(pd)+' · change':'What I paid'}</button>`}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}</div></details></div></div>`};
+ /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
+ const pfView=(()=>{try{return localStorage.getItem('ck-pfview')||'preview'}catch(e){return 'preview'}})();
+ const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
+  return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${x.art}${L?'<i class="bxflag">Listed</i>':''}</a>
+  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}</small><span class="bxpvv">${W?'Would cost about':'Worth about'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
+  <div class="pfpvact"><a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'Details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${actsOf(x)}${W?'':`<button type="button" class="pbtn sm" data-pfpaid="${x.k}">${pd?'Paid '+money(pd)+' · change':'What I paid'}</button>`}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}${W?'':`<button type="button" class="pbtn sm" data-pfcopy="${x.k}">Copy or move</button>`}</div></details></div></div></article></div>`};
+ const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${x.art}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}</small></span></button>`;
+ const UPA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+ const pfSplit=L=>`<div class="bxsp pfsplit"><div class="bxsl" role="list">${L.map(pfLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden>${UPA}</button><div class="bxsv" tabindex="0" aria-label="Item previews">${L.map(pfPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${L.length>1?'':' hidden'}>${UPA.replace('M6 15l6-6 6 6','M6 9l6 6 6-6')}</button></div></div>`;
  const PCS=bkMode(c)==='pieces',MKS=bkMkts(cc.live),nL=cc.live.length,shown=mineC&&(sale?(mineC.sale&&mineC.sale.prev):mineC.vis)==='show';
  const PFLIVE=!mineC?'':mineC.all?`<div class="pflive st"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>Private</b><small>Everything you own. Only you see it. To sell some, put them in a basket.</small></span><button type="button" class="pflb gs" data-bkcm2="1">Sell some</button></div>`
   :cc.done?'':`<div class="pflive ${sale?'on':'st'} ${W?'wt':'hv'}"><span class="pfld" aria-hidden="true"></span><span class="pflx"><b>${sale?'Live':'Staged'}</b><small>${sale?(PCS?`${trN(nL,W?'want':'listing')} in ${trN(MKS.length,'market')}`:`${W?'One bid for the lot':esc(lotName(c,cc)||'One lot')} · ${askT(cc)}`):nL?`${shown?'On your profile, not on the markets':'Private. Only you see it'}. Get it ready, then tap ${W?'Post Want Listings':'Sell These'}.`:`Only you see it. ${W?'Add what you’re after':'Add what’s in it'}, then tap ${W?'Post Want Listings and set the bid':'Sell These and set the price'}.`}</small></span>${sale?`<button type="button" class="pflb pull" data-bkpull="1">${W?'Cancel Want Listings':'Cancel Market Listings'}</button>`:`<button type="button" class="pflb ${W?'gw':'gs'}" data-bkgo="1"${nL?'':' disabled'}>${W?'Post Want Listings':'Sell These'}</button>`}</div>`;
@@ -14411,8 +14440,8 @@ async function viewColl(id){
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
  <section class="pfh${pfKeep?pfKeep.cls:''}"${pfKeep&&pfKeep.cut?` style="--mpcut:${pfKeep.cut}"`:''}><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="pfsortl">Sort by</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
-  <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Rising'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}</div>
-  <div class="pfscroll"><div class="pflist">${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div>
+  <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Rising'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}<div class="pfview" role="group" aria-label="View">${[['preview','Preview'],['list','List']].map(([k,l])=>`<button type="button" data-pfview="${k}" aria-pressed="${k===pfView}" class="${k===pfView?'on':''}">${l}</button>`).join('')}</div></div>
+  <div class="pfscroll${pfView==='preview'&&HL.length?' pfspv':''}">${pfView==='preview'&&HL.length?pfSplit(HL):''}<div class="pflist"${pfView==='preview'&&HL.length?' hidden':''}>${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
  ${histH}
  ${boardHTML(c,cc.its)}
@@ -14459,6 +14488,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pfr]').forEach(b=>b.onclick=()=>{st.pfRange=b.dataset.pfr;re()});
   app.querySelectorAll('[data-pffil]').forEach(b=>b.onclick=()=>{st.pfFil=b.dataset.pffil;re()});
   {const so=app.querySelector('[data-pfsort]');if(so)so.onchange=()=>{st.pfSort=so.value;re()}}
+  app.querySelectorAll('[data-pfview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-pfview',b.dataset.pfview)}catch(e){}re()});
   {const pb=app.querySelector('[data-pfbd]');if(pb)pb.onclick=()=>{const b2=$('#cboard');if(b2){cbOpen(c,true);b2.scrollIntoView({behavior:'smooth',block:'start'})}}}
   {const ph=app.querySelector('[data-pfph]');if(ph)ph.onclick=()=>{const ps=$('#pfset'),g=app.querySelector('[data-pfset]');if(ps&&ps.hidden&&g)g.click();const f2=$('#clphin');if(f2)f2.click()}}
   {const g=app.querySelector('[data-bkgo]');if(g)g.onclick=()=>openGoLive(mineC,c,cc,re)}
@@ -15019,7 +15049,7 @@ addEventListener('scroll',()=>{if(innerWidth>760)document.querySelectorAll('.pfm
 function pfTabTap(){if(!LF.on||LF.bk!==app.querySelector('.pfw>.pfh'))return;const to=scrollY>=LF.S-1?0:LF.S;window.scrollTo({top:to,behavior:'smooth'})}
 /* phones: a holding's ⋯ opens its actions as a bottom sheet (a dropdown would be cut off by the scrolling list or hide
    under the tab bar). The menu itself moves into the sheet and back, so every button keeps its handler */
-function pfMenu(d){const m=d.querySelector('.bxmenu'),box=$('#intm');if(!m||!box)return;const r=d.closest('.pfr'),t=r&&r.querySelector('.pft2 b');
+function pfMenu(d){const m=d.querySelector('.bxmenu'),box=$('#intm');if(!m||!box)return;const r=d.closest('.pfr,.bxpv'),t=r&&r.querySelector('.pft2 b,.bxpvb>b');
  box.innerHTML=`<div class="sheet post pfms" role="dialog" aria-modal="true" aria-labelledby="pfms-h"><div class="sheethd"><h2 id="pfms-h">${esc(t?t.textContent:'This item')}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="pfmsb"></div></div>`;
  box.querySelector('.pfmsb').appendChild(m);box.hidden=false;
  const back=()=>{if(m.parentElement!==d)d.appendChild(m);d.open=false};

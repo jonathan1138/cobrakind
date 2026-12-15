@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 R0=[['g:snes:1887',180,'Complete in box'],['g:snes:1671',95,'Cart only'],['g:snes:1674',0,'Complete in box'],['g:snes:340',60,'Cart only'],['g:nes:334',120,'Complete in box'],['hw:snes:0',75,'Good'],['pm:829',1400,'Shopped']]
 colls=[{'id':'mystuff','name':'All my stuff','desc':'','side':'have','vis':'private','created':1,'all':1,'items':[dict(ref=r,cond=c,note='',photos=[],added=1,**({'paid':p} if p else {})) for r,p,c in R0]},
  {'id':'wl','name':'Zelda I want','desc':'','side':'want','vis':'private','created':2,'items':[{'ref':'g:nes:2092','cond':'','note':'','photos':[],'added':1},{'ref':'g:snes:1887','cond':'','note':'','photos':[],'added':1}]}]
-INIT="try{localStorage.setItem('ck-colls',%s)}catch(e){}"%json.dumps(json.dumps(colls))
+INIT="try{localStorage.setItem('ck-colls',%s);localStorage.setItem('ck-pfview','list')}catch(e){}"%json.dumps(json.dumps(colls))
 SHOT='--shots' in sys.argv;ok=True
 def chk(c,m):
     global ok
