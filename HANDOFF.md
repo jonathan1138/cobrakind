@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797354916-a3b2 (Dec 15g: basket items split; no price on lot items; empty basket Add)
+  - Latest version: 1797355879-36fe (Dec 15h: split divider, centred preview, arrows)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2685,3 +2685,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Item listing (#post-…) that sells only inside a lot (BKW, not private): no price line. Instead a "Part of a lot" chip (want: "On a want list") and "No price on its own. The price covers all N together". The basket box and the buy bar still carry the lot price. Piece listings keep their own price.
 - Own basket card, empty: no Sell some / Sell These / Post Want Listings; .pfacts.pfnone makes Add fill the row in the muted green (--mbuy), labelled "Add items" (want: "Add what you’re after").
 - Tests: tools/check/dec15g.py; dec14_batch now checks no .bxtile cards instead of no "See the listing".
+
+## Dec 15h — the split, refined (1797355879-36fe)
+- In this basket: a 1px line (.bxsvw border-left) between the list and the previews. The previews sit in .bxsvw with ::before/::after 22% spacers and snap to centre, so the chosen one sits mid-pane with its neighbours peeking. Round ↑ / ↓ buttons (.bxnav) over the pane step to the previous / next item and hide at either end. A row tap centres its preview; the highlight follows whichever preview is nearest the middle.
+- Per-item action buttons in a preview wrap instead of overflowing.
+- Own basket kicker: a live basket sold as separate listings reads just "Live · N listings in M markets" (no duplicate "· items · markets" that could disagree).
+- dec15g.py checks centring, both arrows, the last-item arrow hiding and the divider.
