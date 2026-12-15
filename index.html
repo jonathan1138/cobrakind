@@ -7562,6 +7562,11 @@ html body .bxnav.up{top:4px}
 html body .bxnav.dn{bottom:4px}
 html body .bxnav[hidden]{display:none}
 html body .bxpvb>.bxcta>*{width:100%!important;max-width:100%!important;box-sizing:border-box;white-space:normal!important;height:auto!important;min-height:36px!important;padding:6px 10px!important;font-size:13px!important;line-height:1.2!important;border-radius:18px!important}
+/* the previews above and below the chosen one step back (JD, Dec 15): faded, greyed and a touch smaller, so the middle one leads */
+html body .bxpv{transition:opacity .25s ease,filter .25s ease,transform .25s ease;transform-origin:center}
+html body .bxsp .bxpv:not(.cur){opacity:.42;filter:grayscale(.7);transform:scale(.95)}
+html body .bxsp .bxpv:not(.cur) .bxflag{display:none}
+@media(prefers-reduced-motion:reduce){html body .bxpv{transition:none}}
 </style>
 </head>
 <body>
@@ -13931,7 +13936,7 @@ const CKBASKET=`<svg class="ckmark ckbk" viewBox="-3.5 -11.5 69 70.5" aria-hidde
 const bkCol=(cc,n)=>cc.live.length?`<span class="bkmrc n${Math.min(4,Math.max(1,n))}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}</span>`:`<span class="bkmrc n1 bkcob" aria-hidden="true"><span>${ckMarkSm()}</span></span>`;
 function bxSplitBind(){const sp=app.querySelector('.bxsp');if(!sp)return;const L=[...sp.querySelectorAll('.bxli')],V=sp.querySelector('.bxsv'),P=[...V.querySelectorAll('.bxpv')],up=sp.querySelector('.bxnav.up'),dn=sp.querySelector('.bxnav.dn');let cur=0;
  /* the chosen preview sits in the middle of the pane, the ones above and below peek in, and the arrows say there is more (JD, Dec 15) */
- const mark=i=>{cur=i;L.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'true':'false')});if(up)up.hidden=i<=0;if(dn)dn.hidden=i>=P.length-1;
+ const mark=i=>{cur=i;P.forEach((p,k)=>p.classList.toggle('cur',k===i));L.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'true':'false')});if(up)up.hidden=i<=0;if(dn)dn.hidden=i>=P.length-1;
   const b=L[i],sl=sp.querySelector('.bxsl');if(b&&sl&&sl.scrollHeight>sl.clientHeight){const t=b.offsetTop-sl.offsetTop;if(t<sl.scrollTop||t+b.offsetHeight>sl.scrollTop+sl.clientHeight)sl.scrollTo({top:Math.max(0,t-8),behavior:'smooth'})}};
  const go=i=>{i=Math.max(0,Math.min(P.length-1,i));lock=Date.now();mark(i);const p=P[i];V.scrollTo({top:p.offsetTop-V.offsetTop-(V.clientHeight-p.offsetHeight)/2,behavior:'smooth'})};
  let lock=0;L.forEach((b,i)=>b.onclick=()=>go(i));[up,dn].forEach(b=>{if(b)b.onclick=()=>go(cur+(+b.dataset.bxnav))});

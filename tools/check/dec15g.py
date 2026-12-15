@@ -20,6 +20,8 @@ with sync_playwright() as pw:
         pg.locator('.bxnav.dn').click();pg.wait_for_timeout(900)
         N=pg.evaluate("[[...document.querySelectorAll('.bxli')].findIndex(b=>b.classList.contains('on')),document.querySelector('.bxnav.dn').hidden]")
         chk(N==[4,True],f'{tag}: the down arrow steps to the last item and hides {N}')
+        F=pg.evaluate("[...document.querySelectorAll('.bxpv')].map(p=>[p.classList.contains('cur'),+getComputedStyle(p).opacity])")
+        chk(F[4][0] and F[4][1]==1 and all(o<.6 for c,o in F[:4]),f'{tag}: only the chosen preview is full strength, the rest step back')
         D=pg.evaluate("(()=>{const w=document.querySelector('.bxsvw');return getComputedStyle(w).borderLeftWidth+' '+getComputedStyle(w).borderLeftStyle})()")
         chk(D.startswith('1px solid'),f'{tag}: thin line between list and previews ({D})')
         pg.evaluate("(()=>{const v=document.querySelector('.bxsv'),p=document.querySelectorAll('.bxpv')[1];v.scrollTop=p.offsetTop-v.offsetTop-(v.clientHeight-p.offsetHeight)/2})()");pg.wait_for_timeout(900)

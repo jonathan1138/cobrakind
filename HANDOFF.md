@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797355879-36fe (Dec 15h: split divider, centred preview, arrows)
+  - Latest version: 1797356375-9351 (Dec 15i: neighbouring previews step back)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2691,3 +2691,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Per-item action buttons in a preview wrap instead of overflowing.
 - Own basket kicker: a live basket sold as separate listings reads just "Live · N listings in M markets" (no duplicate "· items · markets" that could disagree).
 - dec15g.py checks centring, both arrows, the last-item arrow hiding and the divider.
+
+## Dec 15i — neighbouring previews step back (1797356375-9351)
+- In this basket: the chosen preview gets .cur (set in bxSplitBind's mark). The others are opacity .42, grayscale .7, scale .95, with their Listed tag hidden; a .25s ease between (off with reduced motion).
+- dec15g.py checks only the chosen one is full strength.
