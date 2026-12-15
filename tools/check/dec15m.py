@@ -44,7 +44,7 @@ with sync_playwright() as pw:
         chk(not L[0] and L[1]==6,f'{tag}: List shows the rows {L}')
         pg.reload();pg.wait_for_timeout(3000);chk(pg.evaluate("!document.querySelector('.pfh .pfsplit')&&document.querySelector('[data-pfview=list]').classList.contains('on')"),f'{tag}: List remembered')
         pg.locator('[data-pfview=preview]').click();pg.wait_for_timeout(1200)
-        go(pg,'basket-ww',2600);chk(pg.evaluate("document.querySelectorAll('.pfh .pfsplit .bxpv').length==2&&/Would cost about/.test(document.querySelector('.pfsplit .bxpvv').textContent)"),f'{tag}: want list previews say Would cost about')
+        go(pg,'basket-ww',2600);chk(pg.evaluate("document.querySelectorAll('.pfh .pfsplit .bxpv').length==2&&/Would cost/.test(document.querySelector('.pfsplit .bxpvv').textContent)"),f'{tag}: want list previews say Would cost')
         if SH:pg.evaluate("scrollTo(0,0)");pg.wait_for_timeout(300);go(pg,'basket-mystuff',2600);pg.evaluate("document.querySelector('.pfh').scrollIntoView({block:'start'});scrollBy(0,-70)");pg.wait_for_timeout(600);pg.screenshot(path=f'/tmp/ks/d15m_{tag}.png')
         print('  errs',[e for e in errs if 'ERR_FAILED' not in e]);ctx.close()
     b.close()

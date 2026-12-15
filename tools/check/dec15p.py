@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         pg.goto(BASE+'#basket-mystuff');pg.wait_for_timeout(3000)
         pg.evaluate("scrollTo(0,document.documentElement.scrollHeight)");pg.wait_for_timeout(1200)
         C=pg.evaluate("[...document.querySelectorAll('.pfsplit .bxpv .pfpdb')].map(b=>b.className.split(' ').pop()+':'+b.innerText.replace(/\\n/g,' '))")
-        chk(len(C)==4 and sum(c.startswith('need') for c in C)==3 and any(c.startswith('set') and '$1,500' in c for c in C) and all('for now' in c for c in C if c.startswith('need')),f'{tag}: every preview card asks for what you paid, with a guide price {C}')
+        chk(len(C)==4 and sum(c.startswith('need') for c in C)==3 and any(c.startswith('set') and '$1,500' in c for c in C) and all(('Last sold' in c or 'Fair value' in c) for c in C if c.startswith('need')),f'{tag}: every preview card asks for what you paid, with a guide price {C}')
         if SH:pg.screenshot(path=f'/tmp/ks/d15p_card_{tag}.png')
         # ⋯ menu: What I paid first
         pg.evaluate("document.querySelector('.pfsplit .bxpv.cur .pfm>summary').click()");pg.wait_for_timeout(500)

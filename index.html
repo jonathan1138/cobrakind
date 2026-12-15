@@ -7706,6 +7706,27 @@ html[data-theme=light] #ckzoom .ztop{background:linear-gradient(rgba(255,255,255
 #ckzoom.zd .znav,#ckzoom.zd .zhint{opacity:0;pointer-events:none}
 #ckzoom .zhint{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;text-align:center;font:500 12px Inter,sans-serif;opacity:.6;pointer-events:none;transition:opacity .2s}
 @media(max-width:760px){#ckzoom .znav{display:none}}
+
+/* a fitted preview picture stays square, centred on its own backdrop (JD, Dec 15) */
+html body .bxpva.bxfit{aspect-ratio:auto;align-self:center;margin:6px auto 0;border-radius:10px;flex:none}
+/* Holdings sheet on phones: the message board is one slim row, no footnote (JD, Dec 15) */
+@media(max-width:760px){html body .pfw .pfh .cboard.fold{margin-top:10px;padding:2px 12px;border-radius:10px}
+ html body .pfw .pfh .cboard.fold .cbh h2{font-size:15px}
+ html body .pfw .pfh .pfscroll>p.note{display:none}
+ html body .pfw .pfh .pfscroll.pfspv{padding-bottom:4px}}
+@media(max-width:760px){html body .pfsplit .bxpvb{padding:9px 11px 11px;gap:2px}
+ html body .pfsplit .bxpvb>b{font-size:15.5px}
+ html body .pfsplit .bxpvb>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .pfsplit .bxpvb>small.pfmx{display:none}
+ html body .pfsplit .bxpvv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .pfsplit .pfpdb{margin:6px 0 0;padding:6px 9px}
+ html body .pfsplit .pfpdb b{font-size:14.5px}
+ html body .pfsplit .pfpdb i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ html body .pfsplit .pfpvact{margin-top:7px}}
+/* a short pane (small phones) drops the card's second line and the guide price line so the picture keeps some size */
+html body .bxpv.bxtight .bxpvb>small{display:none}
+html body .bxpv.bxtight .pfpdb{flex-direction:row;flex-wrap:wrap;column-gap:6px;align-items:baseline}html body .bxpv.bxtight .pfpdb i{flex-basis:100%}
+html body .bxpv.bxtight .pfpdb{padding:5px 9px}
 </style>
 </head>
 <body>
@@ -14162,7 +14183,14 @@ function bxSplitBind(){const sp=app.querySelector('.bxsp');if(!sp)return;const L
   p.style.transform=RM?`scale(${(1-.25*k).toFixed(3)})`:`rotateX(${(-Math.max(-1.4,Math.min(1.4,d))*28).toFixed(1)}deg) scale(${(1-.25*k).toFixed(3)})`;
   p.style.opacity=(1-.7*k).toFixed(3);p.style.filter=k>.02?`grayscale(${(.8*k).toFixed(2)})`:''})};
  let raf=0;V.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;wheel();if(Date.now()-lock<700)return;const c=V.scrollTop+V.clientHeight/2;let k=0,d=1e9;P.forEach((p,i)=>{const m=p.offsetTop-V.offsetTop+p.offsetHeight/2,e=Math.abs(m-c);if(e<d){d=e;k=i}});if(k!==cur)mark(k)})},{passive:true});
- requestAnimationFrame(()=>{if(P[0])V.scrollTop=P[0].offsetTop-V.offsetTop-(V.clientHeight-P[0].offsetHeight)/2;mark(0);wheel()})}
+ /* every card fits the pane between the arrows (JD, Dec 15): the picture gives up height first, kept square and centred */
+ const fit=()=>{const room=V.clientHeight-(P.length>1?90:12);if(room<120)return;P.forEach(p=>{const a=p.querySelector('.bxpva');if(!a)return;
+  const one=()=>{a.style.width=a.style.height='';const w=a.offsetWidth,bh=p.offsetHeight-a.offsetHeight;return [w,room-bh]};
+  p.classList.remove('bxtight');let [w,t]=one();if(t<110){p.classList.add('bxtight');[w,t]=one()}t=Math.round(Math.max(64,Math.min(w,t)));
+  if(t<w){a.style.width=a.style.height=t+'px';a.classList.add('bxfit')}else a.classList.remove('bxfit')})};
+ const centre=()=>{const p=P[cur];if(p)V.scrollTop=p.offsetTop-V.offsetTop-(V.clientHeight-p.offsetHeight)/2};
+ let lastH=0;if(window.ResizeObserver)new ResizeObserver(()=>{if(Math.abs(V.clientHeight-lastH)<2)return;lastH=V.clientHeight;fit();lock=Date.now();centre();wheel()}).observe(V);
+ requestAnimationFrame(()=>{lastH=V.clientHeight;fit();if(P[0])V.scrollTop=P[0].offsetTop-V.offsetTop-(V.clientHeight-P[0].offsetHeight)/2;mark(0);wheel()})}
 function bkRow2(c,cc){const W=bkWant(c),n=cc.live.length,LV=bkOnMkt(c)&&!cc.done,lot=LV&&bkMode(c)!=='pieces',MK=bkMkts(cc.live);
  /* a card like All my stuff's, half its height (JD, Dec 15): what it is on the left, its value and where it stands on the right */
  const sub=n?`${trN(n,W?'want':'item')}${lot?` · ${cc.open?'open to price or trade':(W?'bid ':'lot at ')+askT(cc)}`:''}${MK.length>1?` · ${MK.length} markets`:''}`:(W?'Empty · add what you’re after':'Empty · add what you’d sell');
@@ -14609,7 +14637,7 @@ async function viewColl(id){
   I_OK=IC('<path d="M5 12.5 L10 17 L19 7.5"/>'),I_GEAR=IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>');
  const sw2=x=>W?{k:'sold',l:'Found it',i:I_OK}:open?{k:'sold',l:'Sold it',i:I_OK}:{k:'sell',l:'Sell',i:I_SELL};
  const pfPdB=(x,pd)=>{if(pd){const d=(x.fair||0)-pd;return `<button type="button" class="pfpdb set" data-pfpaid="${x.k}"><small>What I paid</small><b>${money(pd)}</b><i class="${d>0?'up':d<0?'dn':''}">${dol(d)}</i></button>`}
-  const R=pfRef(x);return `<button type="button" class="pfpdb need" data-pfpaid="${x.k}"><small>What I paid</small><b>Please set</b><i>${esc(R.l)} ${money(R.p)} for now</i></button>`};
+  const R=pfRef(x);return `<button type="button" class="pfpdb need" data-pfpaid="${x.k}"><small>What I paid</small><b>Please set</b><i>${R.l==='Last market price'?'Last sold':esc(R.l)} ${money(R.p)}</i></button>`};
  const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
   return `<div class="pfr" data-k="${x.k}"><div class="pfra">${W?'':`<button type="button" class="pfx cp" data-pfcopy="${x.k}">${I_COPY}<span>Copy</span></button>`}<button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-pfrm="${x.k}">${I_DEL}<span>Remove</span></button></div>
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${x.art}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}</small>${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
@@ -14619,7 +14647,7 @@ async function viewColl(id){
  const pfView=(()=>{try{return localStorage.getItem('ck-pfview')||'preview'}catch(e){return 'preview'}})();
  const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
   return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${x.art}${L?'<i class="bxflag">Listed</i>':''}</a>
-  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}</small><span class="bxpvv">${W?'Would cost about':'Worth about'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
+  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
   <div class="pfpvact"><a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'Details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':`<button type="button" class="pbtn sm pdm${pd?'':' need'}" data-pfpaid="${x.k}">${pd?'What I paid: '+money(pd)+' · change':'What I paid · <b>Please set</b>'}</button>`}${actsOf(x)}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}${W?'':`<button type="button" class="pbtn sm" data-pfcopy="${x.k}">Copy or move</button>`}</div></details></div></div></article></div>`};
  const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${x.art}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}</small></span></button>`;

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797363772-83cd** (Dec 15: pull-up sheets on Blotter/Watchlist/Baskets; What I paid control; photo zoom)
+  - Latest version: **1797365503-e7f2** (Dec 15: Holdings preview cards fit the pane; slim message board row)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2724,3 +2724,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - What I paid: first in every ⋯ menu ("Please set" in marigold dashed until set). openPaid(): −/+ price control, inputmode=decimal (number pad), last market price (pfRef: last print, else fair value) as placeholder and a Use it chip, live gain vs fair value. Preview cards show a What I paid box (Please set + "Last market price $X for now"); list rows show "Paid? Set". setPaid(k,after) syncs All my stuff and other have-baskets.
 - Details card (openDetail now takes bind(box,draw)): wider (680 desktop, 94dvh phones), dtGal() big swipe gallery with every photo plus the drawing, counter/dots, Add photos (opens openItemPhotos, up to ITMAXPH=6) and What I paid / Last market price rows.
 - ckZoom(S,i,name): full-screen viewer, swipe between, tap to zoom 2.5x at the point, pinch to 5x, drag to pan, arrows/Esc on desktop. Test tools/check/dec15p.py.
+
+
+## Dec 15 (1797365503-e7f2): preview cards fit; slim message board
+- bxSplitBind fit(): each preview card fits the pane between the arrows (room = pane − 90px). The picture shrinks first, kept square and centred (.bxfit, min 64px). On short panes .bxtight drops the card's second line. A ResizeObserver refits and recentres on dock/undock.
+- Phone card text: "Worth $X +%" / "Would cost $X" (no "about"), one-line ellipses, Top bid line hidden on phones, the paid box guide reads "Last sold $X".
+- Holdings sheet on phones: message board one 46px row, footnote hidden; desktop keeps the footnote. Test tools/check/dec15q.py (4 phone sizes, both themes).
