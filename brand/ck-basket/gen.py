@@ -4,8 +4,11 @@ i=svg.index('<g transform="translate(58.201 -1.600) scale(-0.875 0.875)">');j=sv
 snake=svg[i:j]
 POLY='M39 -14H66V15H44L41 4L39 -3Z'
 HD=float(sys.argv[1]) if len(sys.argv)>1 else 15
+DY=float(sys.argv[2]) if len(sys.argv)>2 else 0
+POLY='M39 %.2fH66V%.2fH44L41 %.2fL39 %.2fZ'%(-14+DY,15+DY,4+DY,-3+DY)
 HX0,HY0,HX1,HY1=(38,-14,62,-0.5)
-def icon(guide=False,rimY=13.5,tilt=7,taper=3.0,sp=9.6,rows=4,SX=-1.5,SY=-7.5):
+def icon(guide=False,rimY=13.5,tilt=7,taper=3.0,sp=9.6,rows=4,SX=-1.5,SY=None):
+    SY=-7.5+DY if SY is None else SY
     o=['<defs><clipPath id="CLIPa"><rect x="-20" y="-60" width="120" height="%.2f"/></clipPath><clipPath id="CLIPh"><path d="%s"/></clipPath></defs>'%(60+rimY+1.5,POLY)]
     sn=f'<g transform="translate({SX} {SY})">{snake}</g>'
     o.append(f'<g clip-path="url(#CLIPa)">{sn}</g>')
