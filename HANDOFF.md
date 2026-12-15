@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797366228-aa26** (Dec 15: red Set price paid reminder in the Holdings list)
+  - Latest version: **1797366918-a8ba** (Dec 15: Baskets sheet CK basket header, tighter spacing)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2734,3 +2734,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ## Dec 15 (1797366228-aa26): red reminder
 - pfLi: unpriced, unsold holdings (not want lists) get <i class="bxpdr">Set price paid</i> in --dnc red under price · condition on the left of the Holdings preview; it goes once a price is set. Checked in dec15p.py.
+
+
+## Dec 15 (1797366918-a8ba): Baskets sheet header and spacing
+- puSheet takes icon: Baskets passes ckMarkSm() (the CK basket, unique clip ids) shown 30px before "Your baskets".
+- Phones, .pubk sheet: section heads 34px tall (14px above, 6px below; first 2px), cards 8px apart, header 4px below, Explore 20px above.

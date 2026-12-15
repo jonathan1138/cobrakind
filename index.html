@@ -7730,6 +7730,18 @@ html body .bxpv.bxtight .pfpdb{padding:5px 9px}
 
 /* a red reminder under each holding until what you paid is set (JD, Dec 15) */
 html body .bxln>i.bxpdr{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--dnc);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Baskets sheet (JD, Dec 15): the CK basket in its header, and tighter spacing between sections and cards */
+html body .pugw>.pfh.pug>.pfhh>.pfgrab{display:flex;align-items:center;gap:8px}
+html body .pug .pfgrab>.puic{flex:none;width:30px;height:30px;display:block}
+html body .pug .pfgrab>.puic>svg{width:100%;height:100%;display:block}
+@media(max-width:760px){html body .pubk>.pfh.pug>.pfhh{margin-bottom:4px}
+ html body .pubk>.pfh.pug .bkmh2{margin:14px 0 6px;min-height:0}
+ html body .pubk>.pfh.pug .bkrow3>.bkcol:first-child>.bkmh2{margin-top:2px}
+ html body .pubk>.pfh.pug .bkmh2>*{min-height:34px!important;height:34px}
+ html body .pubk>.pfh.pug .bkall2{margin-top:0}
+ html body .pubk>.pfh.pug .bkcb{gap:8px}
+ html body .pubk>.pfh.pug .bkex{margin-top:20px}}
 </style>
 </head>
 <body>
@@ -14290,7 +14302,7 @@ async function bkExplore(el){const S=st.bkex||(st.bkex={k:'all'});
    Done after the page draws, by moving the page's own elements (their handlers come with them). Wider screens are untouched */
 function puSheet(o){if(innerWidth>760||!o||!o.parent||!o.body||!o.body.length)return null;
  const w=document.createElement('div');w.className='pfw pugw '+(o.cls||'');const sec=document.createElement('section');sec.className='pfh pug';
- sec.innerHTML=`<button type="button" class="pfpull" aria-label="Pull ${esc(o.title)} up"><i></i></button><div class="pfhh"><h2 class="pfgrab">${esc(o.title)}${o.count!=null?` <span>${o.count}</span>`:''}</h2>${o.right||''}</div><div class="pfscroll"></div>`;
+ sec.innerHTML=`<button type="button" class="pfpull" aria-label="Pull ${esc(o.title)} up"><i></i></button><div class="pfhh"><h2 class="pfgrab">${o.icon?`<span class="puic" aria-hidden="true">${o.icon}</span>`:''}${esc(o.title)}${o.count!=null?` <span>${o.count}</span>`:''}</h2>${o.right||''}</div><div class="pfscroll"></div>`;
  const sc=sec.querySelector('.pfscroll');const first=(o.top&&o.top[0])||o.body[0];o.parent.insertBefore(w,first);
  (o.top||[]).forEach(e=>{if(e)w.appendChild(e)});if(o.summary){const t=document.createElement('div');t.innerHTML=o.summary;[...t.children].forEach(e=>w.appendChild(e))}
  o.body.forEach(e=>{if(e)sc.appendChild(e)});w.appendChild(sec);
@@ -14336,7 +14348,7 @@ async function viewCollections(){
  {const ex=$('#bkex');if(ex)bkExplore(ex)}
  /* phones: Baskets' summary on top, the baskets and Explore in the pull-up sheet */
  {const W0=app.querySelector('.w.bkw2');if(W0&&!wide){const sum=L=>L.reduce((t,c)=>t+((CC.get(c.id)||{}).fairLive||0),0);
-  puSheet({parent:W0,cls:'pubk',top:[W0.querySelector('.clhead')],title:'Your baskets',count:(A?1:0)+SL.length+WL.length,
+  puSheet({parent:W0,cls:'pubk',top:[W0.querySelector('.clhead')],icon:ckMarkSm(),title:'Your baskets',count:(A?1:0)+SL.length+WL.length,
    summary:`<div class="pusum">${puTile('All my stuff',money(ac.fairLive),sp?`<span class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</span> this month`:'add what you own','',`#basket-${esc(A?A.id:'mystuff')}`)}${puTile('Selling',String(SL.length),SL.length?`${money(sum(SL))} · ${nLive(SL)} live`:'none yet')}${puTile('Want lists',String(WL.length),WL.length?`${money(sum(WL))} · ${nLive(WL)} posted`:'none yet')}</div>`,
    body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))})}}
  const wb=$("#bkwb");if(wb){st.bkwbI=Object.assign(st.bkwbI||{},I);await bkBench(wb,rer)}
