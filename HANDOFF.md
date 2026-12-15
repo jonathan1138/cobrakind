@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797347216-3541 (Dec 15c: hero buttons muted, smaller, Join in the middle)
+  - Latest version: 1797348389-22cf (Dec 15d: Popular lists A–Z, room above Filters / Sort)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2657,3 +2657,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Market hero Post a want / Place a sell use the app's muted fills (--mbuy / --msell, dark text) at every width (ratings markets keep their like/dislike colours).
 - Phones: 32px high, 13px type (heroFit starts at 13 when the post buttons are there), order Post a want | Join | Place a sell.
 - dec15b.py checks order, 32px height and the muted fills.
+
+## Dec 15d — Popular lists A–Z, filter row spacing (1797348389-22cf)
+- Find sheets (Post a want / Place a sell in every market): the starting "Popular" list (and Magic's "Most valuable") keeps its picks but runs A to Z via popAZ() (string t, else n, else make+model; numeric compare). Typed searches still rank best match first.
+- `.w>.extool` (Filters / Sort row) has 14px above it, so it no longer touches the search box.
+- Test: tools/check/dec15d.py.

@@ -7437,6 +7437,8 @@ html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost.b:not(.rt),#zzhx#zzhx#zzhx#zzhx#zz
  html body :is(.w.hero.mhx .mhl>.mjrow:has(>.mjpost)>:is(.mjpost,.mjoin),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){height:32px!important;min-height:32px!important;border-radius:16px!important;padding:0 8px!important;font-size:var(--mjfs,13px)!important}
  html body :is(.w.hero.mhx .mhl>.mjrow>.mjoin svg,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){width:11px!important;height:11px!important}
 }
+/* room between a list's search box and its Filters / Sort row (JD, Dec 15) */
+html body #app .w>.extool{margin-top:14px!important}
 </style>
 </head>
 <body>
@@ -9105,7 +9107,7 @@ async function openFunkoFinder(side,then,opts){
   let L=W.length?F.filter(m=>W.every(w=>(m.t+' '+m.n+' '+m.l+' '+m.s+' '+(m.x||'')).toLowerCase().includes(w))):[...F].sort((a,b)=>fkFair(b)-fkFair(a)).slice(0,10);
   L=L.sort((a,b)=>(b.t.toLowerCase().startsWith(v)-a.t.toLowerCase().startsWith(v))||((parseInt(a.n)||9999)-(parseInt(b.n)||9999))).slice(0,14);
   const C=st.catalog.filter(c=>c.kind==='funko'&&(!W.length||W.every(w=>(c.title+' '+(c.number||'')+' '+(c.license||'')).toLowerCase().includes(w)))).slice(0,4);
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length||C.length?C.map(c=>`<button type="button" role="listitem" data-cx="${c.id}"><b>${esc(c.title)}</b><span>New in the catalog, ${esc(cxSub(c))}</span>${CHEV}</button>`).join('')+L.map(m=>`<button type="button" role="listitem" data-fi="${m.i}"><b>${esc(m.t)}</b><span>${esc(fkSub(m))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words, or add it below.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length||C.length?C.map(c=>`<button type="button" role="listitem" data-cx="${c.id}"><b>${esc(c.title)}</b><span>New in the catalog, ${esc(cxSub(c))}</span>${CHEV}</button>`).join('')+L.map(m=>`<button type="button" role="listitem" data-fi="${m.i}"><b>${esc(m.t)}</b><span>${esc(fkSub(m))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words, or add it below.</p>');
   res.querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>then(fkCtx(F.find(m=>m.i===+b.dataset.fi))));res.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>then(customCtx(st.catalog.find(c=>String(c.id)===b.dataset.cx))))};
  q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -9604,7 +9606,7 @@ async function openArcFinder(side,then,opts){
   let L=W.length?D.R.filter(m=>W.every(w=>ARSRCH(m,DA).includes(w))):D.R.filter(m=>AFAME[m.k]).sort((a,b)=>AFAME[b.k]-AFAME[a.k]).slice(0,10);
   if(W.length){const sc=m=>W.reduce((t,w)=>t+(DA(m.t)===w?6:DA(m.t).startsWith(w)?3:DA(m.t).split(/[^a-z0-9]+/).includes(w)?2:0),0)+((m.b||0)/50)+(AFAME[m.k]?2:0);L.forEach(m=>m._sc=sc(m));L=[...L].sort((a,b)=>b._sc-a._sc)}
   L=L.slice(0,30);
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-ark="${esc(m.k)}"><b>${esc(m.t)}</b><span>${esc(arcSub(m))}, ${esc(m.g.toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-ark="${esc(m.k)}"><b>${esc(m.t)}</b><span>${esc(arcSub(m))}, ${esc(m.g.toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>then(arcCtx(D.byK.get(b.dataset.ark))))};
  q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -9825,7 +9827,7 @@ async function openPhnFinder(side,then,opts){
   let L=W.length?D.R.filter(m=>W.every(w=>PNSRCH(m,DA).includes(w))):PNTOP.map(k=>D.byId.get(k)).filter(Boolean).slice(0,10);
   if(W.length){const sc=m=>W.reduce((t,w)=>t+(DA(pnName(m))===w?6:DA(m.n).split(/[^a-z0-9+]+/).includes(w)?2:0),0)+(PNTOP.includes(m.id)?3:0)+(m.y||2000)/2000;L.forEach(m=>m._sc=sc(m));L=[...L].sort((a,b)=>b._sc-a._sc)}
   L=L.slice(0,30);
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-pnk="${esc(m.id)}"><b>${esc(m.n)}</b><span>${esc(pnSub(m))}, ${esc(PNFORM[m.f].toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-pnk="${esc(m.id)}"><b>${esc(m.n)}</b><span>${esc(pnSub(m))}, ${esc(PNFORM[m.f].toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-pnk]').forEach(b=>b.onclick=()=>then(pnCtx(D.byId.get(b.dataset.pnk))))};
  q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -9998,7 +10000,7 @@ async function openPkmnFinder(side,then,opts){
   let L=W.length?D.C.filter(c=>W.every(w=>PKSRCH(c,DA).includes(w))):[...D.C].sort((a,b)=>pkmnFair(b)-pkmnFair(a)).slice(0,10);
   if(W.length){const sc=c=>W.reduce((t,w)=>t+(c.n.toLowerCase()===w||pkmnNum(c).toLowerCase()===w?3:0)+(DA(c.s.n)===w?3:DA(c.s.n).split(/[^a-z0-9]+/).includes(w)||DA(c.s.code||'')===w?2:0)+(DA(c.t).split(/[^a-z0-9]+/).includes(w)?2:0),0);L.forEach(c=>c._sc=sc(c));L=[...L].sort((a,b)=>b._sc-a._sc||pkmnFair(b)-pkmnFair(a))}
   L=L.slice(0,30);
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(c=>`<button type="button" role="listitem" data-pki="${esc(c.id)}"><b>${esc(c.t)}</b><span>${esc(pkmnSub(c))}, ${esc(c.r||'no rarity')}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(c=>`<button type="button" role="listitem" data-pki="${esc(c.id)}"><b>${esc(c.t)}</b><span>${esc(pkmnSub(c))}, ${esc(c.r||'no rarity')}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-pki]').forEach(b=>b.onclick=()=>then(pkmnCtx(D.byId.get(b.dataset.pki))))};
  q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -10194,7 +10196,7 @@ async function openMtgFinder(side,then,opts){
   else{const nameHit=e=>W.some(w=>(e._s||(e._s=DA(e.t))).includes(w));const E=NM.N.filter(nameHit);
    E.forEach(e=>e.p.forEach(p=>{const hay=e._s+' '+DA(p.s.n+' '+p.s.code)+' '+p.key.toLowerCase();if(W.every(w=>hay.includes(w)))L.push(p)}));
    const q0=DA(q.value.trim());L.sort((a,b)=>(b.e._s===q0)-(a.e._s===q0)||(b.e._s.startsWith(W[0]))-(a.e._s.startsWith(W[0]))||b.u-a.u);L=L.slice(0,30)}
-  res.innerHTML=(W.length?'':'<p class="plab">Most valuable</p>')+(L.length?L.map(p=>`<button type="button" role="listitem" data-mtk="${esc(p.s.code+':'+p.key)}"><b>${esc(p.t)}</b><span>${esc(p.s.n)} #${esc(p.key.replace(/_/g,'★'))}, ${esc(MTGRN[p.r]||'')}${p.u?', '+money(p.u):''}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Most valuable</p>')+(L.length?L.map(p=>`<button type="button" role="listitem" data-mtk="${esc(p.s.code+':'+p.key)}"><b>${esc(p.t)}</b><span>${esc(p.s.n)} #${esc(p.key.replace(/_/g,'★'))}, ${esc(MTGRN[p.r]||'')}${p.u?', '+money(p.u):''}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-mtk]').forEach(b=>b.onclick=async()=>{const [cd,k]=b.dataset.mtk.split(':');const c=await mtgCard(cd,k);if(c)then(mtgCtx(c))})};
  await mtgTop(10);q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -10214,7 +10216,7 @@ async function openFxFinder(k,side,then,opts){
  const show=()=>{const v=q.value.trim().toLowerCase();const W=v.split(/\s+/).filter(Boolean);
   let L=W.length?F.filter(m=>W.every(w=>(m.t+' '+m.l+' '+(m.x||'')).toLowerCase().includes(w))):[...F].sort((a,b)=>fxFair(b)-fxFair(a)).slice(0,10);
   L=L.sort((a,b)=>(b.t.toLowerCase().startsWith(v)-a.t.toLowerCase().startsWith(v))||a.t.localeCompare(b.t)).slice(0,14);
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-xi="${m.i}"><b>${esc(m.t)}</b><span>${esc(fxSub(m))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-xi="${m.i}"><b>${esc(m.t)}</b><span>${esc(fxSub(m))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-xi]').forEach(b=>b.onclick=()=>then(fxCtx(F.find(m=>m.i===+b.dataset.xi))))};
  q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -11669,7 +11671,7 @@ async function openFinder(kind,side,then,opts){
    L=W.length?PB.filter(m=>W.every(w=>hay(m).includes(w))):PB.filter(m=>popular.includes(m.t)&&(m.pr||0)>1000);
    L=L.sort((a,b)=>(b.t.toLowerCase().startsWith(v)-a.t.toLowerCase().startsWith(v))||((b.pr||0)-(a.pr||0))).slice(0,14).map(m=>({ref:String(m.i),t:m.t,s:`${m.mf}${m.y?', '+m.y:''}`}));}
   const C=st.catalog.filter(c=>c.kind===kind&&(W.length?W.every(w=>(c.title+' '+(c.maker||'')+' '+(c.year||'')+' '+(PK[c.console]?PK[c.console].short:'')).toLowerCase().includes(w)):true)).slice(0,4).map(c=>({ref:'cx:'+c.id,t:c.title,s:'New in the catalog, '+(games?(PK[c.console]?PK[c.console].short:''):c.maker)+(c.year?', '+c.year:'')}));L=[...C,...L];
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(x=>`<button type="button" role="listitem" data-ref='${esc(x.ref)}'><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(x=>`<button type="button" role="listitem" data-ref='${esc(x.ref)}'><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-ref]').forEach(b=>b.onclick=async()=>{const r=b.dataset.ref;if(r.startsWith('hw:')){const a=r.split(':');then(hwCtx(PK[a[1]],+a[2]));return}if(r.startsWith('cx:')){then(customCtx(st.catalog.find(c=>String(c.id)===r.slice(3))));return}const c=await itemCtx(kind,games?JSON.parse(r):+r);then(c)});
  };
  q.oninput=show;show();
@@ -12438,6 +12440,8 @@ async function viewPDesigners(){
 }
 const pmc=n=>PINC[hash(n)%PINC.length];
 const ptint=n=>`color-mix(in srgb,${pmc(n)} 20%,#121110)`;
+/* the Popular lists in the find sheets keep their picks but run A to Z (JD, Dec 15) */
+function popAZ(L){const k=x=>String(typeof x.t==='string'?x.t:typeof x.n==='string'?x.n:((x.mk||'')+' '+(x.md||''))).replace(/^[^A-Za-z0-9]+/,'');return [...L].sort((a,b)=>k(a).localeCompare(k(b),undefined,{numeric:true,sensitivity:'base'}))}
 const azKey=n=>n.replace(/^[^A-Za-z0-9]+/,'').toUpperCase();
 function azGrid(L,card,v,sort){let X=L.filter(x=>!v||x.n.toLowerCase().includes(v));if(!X.length)return '<p class="empty">No maker matches that.</p>';
  if(sort==='big')return `<div class="mkgrid">${X.map(card).join('')}</div>`;
@@ -12632,7 +12636,7 @@ async function openCarFinder(side,then,opts){
  const show=()=>{const v=q.value.trim().toLowerCase();const W=v.split(/\s+/).filter(Boolean);
   let L=W.length?CA.filter(e=>W.every(w=>carHit(e,w))):pop.map(s=>CA.find(e=>e.s===s)).filter(Boolean);
   L=L.sort((a,b)=>(b.md.toLowerCase().startsWith(v)-a.md.toLowerCase().startsWith(v))||((b.col||0)-(a.col||0))||a.mk.localeCompare(b.mk)).slice(0,14);
-  res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(e=>`<button type="button" role="listitem" data-cs="${e.s}"><b>${esc(e.mk+' '+e.md)}</b><span>${esc(carYears(e))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(e=>`<button type="button" role="listitem" data-cs="${e.s}"><b>${esc(e.mk+' '+e.md)}</b><span>${esc(carYears(e))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>then(carCtx(CA.find(e=>e.s===b.dataset.cs))))};
  q.oninput=show;show();box.hidden=false;q.focus();
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
