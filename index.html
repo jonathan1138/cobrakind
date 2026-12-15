@@ -7563,10 +7563,14 @@ html body .bxnav.dn{bottom:4px}
 html body .bxnav[hidden]{display:none}
 html body .bxpvb>.bxcta>*{width:100%!important;max-width:100%!important;box-sizing:border-box;white-space:normal!important;height:auto!important;min-height:36px!important;padding:6px 10px!important;font-size:13px!important;line-height:1.2!important;border-radius:18px!important}
 /* the previews above and below the chosen one step back (JD, Dec 15): faded, greyed and a touch smaller, so the middle one leads */
-html body .bxpv{transition:opacity .25s ease,filter .25s ease,transform .25s ease;transform-origin:center}
-html body .bxsp .bxpv:not(.cur){opacity:.42;filter:grayscale(.7);transform:scale(.95)}
+/* slot-machine wheel (JD, Dec 15 later): bxWheel() sets each preview's tilt, size, fade and grey from its distance to the
+   middle on every scroll frame, so they grow and turn to face you as they come in and fall away as they leave */
+html body .bxsvw>.bxsv{perspective:900px;perspective-origin:50% 50%}
+html body .bxsp .bxpv{transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden}
 html body .bxsp .bxpv:not(.cur) .bxflag{display:none}
-@media(prefers-reduced-motion:reduce){html body .bxpv{transition:none}}
+/* the snap point is a plain holder, so a tilted card never moves where it rests */
+html body .bxsv>.bxpvs{flex:none;scroll-snap-align:center}
+html body .bxsp .bxpvs>.bxpv{scroll-snap-align:none!important}
 </style>
 </head>
 <body>
@@ -13940,8 +13944,13 @@ function bxSplitBind(){const sp=app.querySelector('.bxsp');if(!sp)return;const L
   const b=L[i],sl=sp.querySelector('.bxsl');if(b&&sl&&sl.scrollHeight>sl.clientHeight){const t=b.offsetTop-sl.offsetTop;if(t<sl.scrollTop||t+b.offsetHeight>sl.scrollTop+sl.clientHeight)sl.scrollTo({top:Math.max(0,t-8),behavior:'smooth'})}};
  const go=i=>{i=Math.max(0,Math.min(P.length-1,i));lock=Date.now();mark(i);const p=P[i];V.scrollTo({top:p.offsetTop-V.offsetTop-(V.clientHeight-p.offsetHeight)/2,behavior:'smooth'})};
  let lock=0;L.forEach((b,i)=>b.onclick=()=>go(i));[up,dn].forEach(b=>{if(b)b.onclick=()=>go(cur+(+b.dataset.bxnav))});
- let raf=0;V.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(Date.now()-lock<700)return;const c=V.scrollTop+V.clientHeight/2;let k=0,d=1e9;P.forEach((p,i)=>{const m=p.offsetTop-V.offsetTop+p.offsetHeight/2,e=Math.abs(m-c);if(e<d){d=e;k=i}});if(k!==cur)mark(k)})},{passive:true});
- requestAnimationFrame(()=>{if(P[0])V.scrollTop=P[0].offsetTop-V.offsetTop-(V.clientHeight-P[0].offsetHeight)/2;mark(0)})}
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wheel=()=>{const c=V.scrollTop+V.clientHeight/2,h=Math.max(1,V.clientHeight/2);P.forEach(p=>{const m=p.offsetTop-V.offsetTop+p.offsetHeight/2,d=(m-c)/h,a=Math.min(1.4,Math.abs(d)),k=Math.min(1,a);
+  if(a>=1.4&&p._far)return;p._far=a>=1.4;
+  p.style.transform=RM?`scale(${(1-.12*k).toFixed(3)})`:`rotateX(${(-Math.max(-1.4,Math.min(1.4,d))*32).toFixed(1)}deg) scale(${(1-.2*k).toFixed(3)})`;
+  p.style.opacity=(1-.6*k).toFixed(3);p.style.filter=k>.02?`grayscale(${(.8*k).toFixed(2)})`:''})};
+ let raf=0;V.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;wheel();if(Date.now()-lock<700)return;const c=V.scrollTop+V.clientHeight/2;let k=0,d=1e9;P.forEach((p,i)=>{const m=p.offsetTop-V.offsetTop+p.offsetHeight/2,e=Math.abs(m-c);if(e<d){d=e;k=i}});if(k!==cur)mark(k)})},{passive:true});
+ requestAnimationFrame(()=>{if(P[0])V.scrollTop=P[0].offsetTop-V.offsetTop-(V.clientHeight-P[0].offsetHeight)/2;mark(0);wheel()})}
 function bkRow2(c,cc){const W=bkWant(c),n=cc.live.length,LV=bkOnMkt(c)&&!cc.done,lot=LV&&bkMode(c)!=='pieces',MK=bkMkts(cc.live);
  /* a card like All my stuff's, half its height (JD, Dec 15): what it is on the left, its value and where it stands on the right */
  const sub=n?`${trN(n,W?'want':'item')}${lot?` · ${cc.open?'open to price or trade':(W?'bid ':'lot at ')+askT(cc)}`:''}${MK.length>1?` · ${MK.length} markets`:''}`:(W?'Empty · add what you’re after':'Empty · add what you’d sell');
@@ -14324,9 +14333,9 @@ async function viewColl(id){
  /* In this basket, split (JD, Dec 15): the items listed on the left, a scrolling preview of each on the right with a button to its
     listing. Tapping a row brings its preview up; scrolling the previews moves the highlight. Values here are each item's fair
     value ("worth about"), never a price: in a lot only the basket has a price */
- const bxPv=(x,i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',A=mineC?'':actsOf(x);return `<article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${x.art}${L?'<i class="bxflag">Listed</i>':''}</a>
+ const bxPv=(x,i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',A=mineC?'':actsOf(x);return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${x.art}${L?'<i class="bxflag">Listed</i>':''}</a>
   <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(cond(x))}${x.sub?` · ${esc(x.sub)}`:''}</small><span class="bxpvv">Worth about <b>${money(x.fair)}</b></span>
-  <a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'See the details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>${A?`<div class="bxcta">${A}</div>`:''}</div></article>`};
+  <a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'See the details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>${A?`<div class="bxcta">${A}</div>`:''}</div></article></div>`};
  const bxLi=(x,i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${x.art}</span><span class="bxln"><b>${esc(x.t)}</b><small>${esc(cond(x))}</small></span></button>`;
  const LIST=MODE==='binder'?`<div class="bxitems">${LISTB}</div>`:`${REST.length?`<section class="ppc ppwide bxsec bxsplit"><h3>${W?'On the list':'In this basket'} <small>${REST.length}</small></h3><div class="bxsp"><div class="bxsl" role="list">${REST.map(bxLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><div class="bxsv" tabindex="0" aria-label="Item previews">${REST.map(bxPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${REST.length>1?'':' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div></section>`:''}`;
  const coll4=cc.live.slice(0,4);
