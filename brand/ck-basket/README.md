@@ -9,3 +9,6 @@ Built with `python3 gen.py 15 1` (handle depth 15, snake lowered 1 unit so its m
 
 `variants/ck-logo-faces-left.svg`: the CK logo with only its snake mirrored (board keeps gold left, blue right). `basket-and-logo.png`: the right-facing basket and the left-facing logo side by side, facing each other, dark and light.
 `logo-and-basket.png`: the other way round, the CK logo facing right and the basket facing left, face to face, dark and light.
+
+## Matched to the logo (Dec 14)
+`variants/deep-bowl-handle-faces-{left,right}-logo-height.svg`: the basket built to stand beside the CK logo. The snake is the logo's own size at the logo's own height (no shift), the rim drops to y 20 so the mouth still touches it, and three rows (spacing 9.9) bring the foot down to the logo's bottom. Both drawn in viewBox `-3.5 -4.6 69 63`, the same as the logo copy in `logo-and-basket-matched.png`, so they line up when shown at the same size.
