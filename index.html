@@ -7741,11 +7741,11 @@ html body .pug .pfgrab>.puic>svg{width:100%;height:100%;display:block}
  html body .pubk>.pfh.pug .bkmh2>*{min-height:34px!important;height:34px}
  html body .pubk>.pfh.pug .bkall2{margin-top:0}
  html body .pubk>.pfh.pug .bkcb{gap:8px}
- html body .pubk>.pfh.pug .bkex{margin-top:20px}}
+ html body .pubk>.pfh.pug .bkex{margin-top:16px;padding-top:16px}}
 
 /* the split is framed (JD, Dec 15): a line under the section header, the divider between list and preview, and a line along the bottom, all one weight */
 html body .bxsp{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);box-sizing:border-box}
-html body .bxsp>.bxsl{padding-top:8px;padding-bottom:8px;box-sizing:border-box}
+html body .bxsp>.bxsl{padding-top:14px!important;padding-bottom:8px!important;box-sizing:border-box}
 
 /* Sell this item: one pick sells on its own, upper right of the picks (JD, Dec 15) */
 html body .bkcm .cmhd{display:flex;align-items:center;gap:10px}
@@ -7753,6 +7753,14 @@ html body .bkcm .cmhd>.plab{margin-right:auto}
 html body .bkcm .cmsell{flex:none;padding:8px 14px;border-radius:999px;border:0;background:var(--msell);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 html[data-theme=light] body .bkcm .cmsell{color:#000}
 html body .bkcm .cmhint{margin:2px 0 8px;color:var(--mist)}
+
+/* the keyboard Done button */
+#kbdone{position:fixed;right:12px;bottom:10px;z-index:2147483100;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--gline);background:var(--pg);color:var(--bone);font:600 15px Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#kbdone[hidden]{display:none}
+
+/* a thin line between your baskets and Explore, centred in the gap (JD, Dec 15) */
+html body .bkex{border-top:1px solid var(--hair);margin-top:24px;padding-top:24px}
+@media(max-width:760px){html body .pubk>.pfh.pug .bkex{margin-top:16px;padding-top:16px}}
 </style>
 </head>
 <body>
@@ -11665,7 +11673,8 @@ async function viewPost(key){
     bottom of the facts box; the picture scales to fit inside. Stacked on phones it keeps its 4:3 shape */
  const ppAl=()=>{const L=app.querySelector('.ppL'),R=app.querySelector('.ppR'),h=L&&L.querySelector('h1'),f=L&&L.querySelector('.ppfacts');if(!L||!R||!h||!f)return;
   const lb=L.getBoundingClientRect(),rb=R.getBoundingClientRect();
-  if(rb.left<lb.right-2){if(R.classList.contains('ppfit')){R.classList.remove('ppfit');R.style.marginTop='';R.style.height=''}fit();return}
+  /* stacked (phones: the columns are display:contents with no box) means no side-by-side fit (fixes lost photos on phones, Dec 15) */
+  if(getComputedStyle(R).display==='contents'||getComputedStyle(L).display==='contents'||rb.width<2||rb.left<lb.right-2){if(R.classList.contains('ppfit')){R.classList.remove('ppfit');R.style.marginTop='';R.style.height=''}fit();return}
   const t=Math.round(h.getBoundingClientRect().top-lb.top),H=Math.max(240,Math.round(f.getBoundingClientRect().bottom-h.getBoundingClientRect().top));
   R.classList.add('ppfit');R.style.marginTop=t+'px';R.style.height=H+'px';fit()};
  ppAl();requestAnimationFrame(ppAl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ppAl);
@@ -16476,6 +16485,19 @@ addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();loadJobs();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.postsArc=loadPosts('ck-postsarc');st.rates=loadPosts('ck-rates');sweepPosts();updMe();updAdmin();updMsg();
 load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{await imgPrep()}catch(e){}route();imgPolicyWatch()}).catch(()=>{app.innerHTML='<div class="w"><p class="empty">The catalog did not load. Reload the page.</p></div>'});
 }
+
+/* Done button over the phone keyboard (JD, Dec 15): any text field shows it, a tap closes the keyboard */
+(()=>{if(!matchMedia('(pointer:coarse)').matches)return;
+ const b=document.createElement('button');b.type='button';b.id='kbdone';b.hidden=true;b.setAttribute('aria-label','Close the keyboard');
+ b.innerHTML='Done<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 8h.01M11 8h.01M15 8h.01M8 11.5h8M9 19l3 2.5 3-2.5"/></svg>';
+ document.body.appendChild(b);
+ const isT=e=>!!e&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type)));
+ const place=()=>{const v=window.visualViewport,kb=v?Math.max(0,innerHeight-(v.height+v.offsetTop)):0;b.style.bottom=(kb+10)+'px'};
+ document.addEventListener('focusin',e=>{if(isT(e.target)){place();b.hidden=false}});
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!isT(document.activeElement))b.hidden=true},80));
+ if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
+ b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
+ b.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();b.hidden=true}})();
 </script>
 </body>
 </html>

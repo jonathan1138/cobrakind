@@ -22,7 +22,8 @@ with sync_playwright() as pw:
             chk(pg.locator('.pfperf>.pfph').is_hidden(),'%d: no Performance header'%w)
             if SHOT:pg.screenshot(path='/tmp/ks/c_page%d_%s.png'%(w,tag))
         # menu
-        pg.locator('.pfm>summary').first.click();pg.wait_for_timeout(400)
+        pg.evaluate("(document.querySelector('.bxpv.cur .pfm>summary')||document.querySelector('.pfm>summary')).scrollIntoView({block:'center'})");pg.wait_for_timeout(700)
+        pg.evaluate("(document.querySelector('.bxpv.cur .pfm>summary')||document.querySelector('.pfm>summary')).click()");pg.wait_for_timeout(400)
         m=rect(pg,'.pfm[open] .bxmenu');top=pg.evaluate("(()=>{const m=document.querySelector('.pfm[open] .bxmenu').getBoundingClientRect();const e=document.elementFromPoint(m.left+m.width/2,m.top+m.height/2);return !!(e&&e.closest('.bxmenu'))})()")
         chk(m and m['h']>40 and top,'menu shows on top, %s'%(m and round(m['h'])))
         if SHOT:pg.screenshot(path='/tmp/ks/c_menu_%s.png'%tag)

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797369262-22a7** (Dec 15: framed split; Sell this item for one pick; queue 60% and closer)
+  - Latest version: **1797370942-54c9** (Dec 15: listing photos back on phones; keyboard Done; list padding; Explore divider)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2745,3 +2745,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - .bxsp (both splits) has a hairline top and bottom joining the list/preview divider; .bxsl gets 8px top/bottom padding (no padding on the preview side, so centring is unchanged).
 - bkCopyMove (Sell some / Copy to a basket / Copy or move): exactly one pick on a have-side source shows a "Sell this item ›" pill (muted sell red) at the right of the "1 item picked" row. It opens the sell sheet via mpPostHere(collInfo href,'b'). Two or more picks hide it and show "Two or more go in a basket…". Test dec15r.py.
 - Wheel: neighbours at 60% size (sc=1-.4k), translated toward the focus card by ((1-sc*cos(tilt))*h/2+6)*min(1,a), giving a gap of about 10px on phones. dec15g checks 60% and gap ≤16px.
+
+
+## Dec 15 (1797370942-54c9): listing photos, keyboard Done, padding, divider
+- BUG FIXED: listing photos had been missing on phones since acb62e2 (Dec 14 "listing photo fit"). ppAl() measured the stacked .ppL/.ppR (display:contents, no box) as side by side, set .ppfit with height 0, and .ppcarw went to 0px. It now skips the fit when either column is display:contents or R has no width. Desktop keeps the fit. Test dec15s.py.
+- #kbdone: coarse-pointer only. A "Done" pill appears on focus of any text field, sits 10px above the keyboard (visualViewport), blurs on tap, and hides on focusout.
+- .bxsp>.bxsl padding-top 14px (!important to beat the base 2px rule) so the first card clears the split's top line.
+- .bkex: border-top hairline centred in the gap (24/24; 16/16 in the phone Baskets sheet).
+- dec14b menu check now scrolls the preview ⋯ into view first (it sat just below the fold at 1000px tall).
