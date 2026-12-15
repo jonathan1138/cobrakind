@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797350706-3fd7 (Dec 15e: basket card cleanup + kind chip; quiet cards with sayings)
+  - Latest version: 1797353796-7e2e (Dec 15f: Baskets page cards and folding sections)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2673,3 +2673,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   - Basket performance: empty basket → the four cards with bk0 sayings (desktop aside now shows for empty baskets too); no live market for its items → You vs your markets and Your markets get bk sayings; no movers → one Rising and falling saying.
 - Older tests updated for the new card (.pfb .pfk instead of .pflive; Board via the ⋯ menu; phone hero fits on the full-width row).
 - Test: tools/check/dec15e.py (--shots).
+
+## Dec 15f — Baskets page calmer (1797353796-7e2e)
+- Selling and Want list baskets (bkRow2 → .bkr2) are cards like All my stuff's, about half its height (76px vs 172px on a phone): collage, name, "N items · M markets" (lot ask when live as a lot), and on the right the value (.bkr2v) over the status chip. Neutral ground (dark: pg 90% + white; light: white), 1px border in the side's colour (selling --kind, want --stc), radius 20.
+- All my stuff (.bkall2) tighter: 12/14 padding, 44px collage, 24px value, 36px buttons, smaller sparkline on phones.
+- Section headers are .bkfold buttons with a chevron. Phones: tap to fold, remembered in localStorage ck-bkfold {c1,c2,c3}; folded shows only the header. Desktop (≥761): never folds (chevron hidden, no clicks), columns stay equal height; the grey tray behind the cards is gone there, the ghost "＋ New" fills the rest.
+- Test: tools/check/dec15f.py.
