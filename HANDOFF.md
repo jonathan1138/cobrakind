@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797293973-2231
+  - Latest version: 1797295064-5757
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2586,3 +2586,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Plum dark: `.bkall2` and `.pfw.isall .pfb` (--pfbg/--pfb2) use color-mix(#A8517A 19%/32%, pg). Light unchanged.
 - Phones unchanged (bench not built, stats/steps hidden).
 - Test: tools/check/baskets/bench.py (--shots). Next idea JD liked: performance dashboard and holdings table with market data (mock: work/bkd/perf.js).
+
+## Performance and market data on your baskets (1797295064-5757)
+- JD: "Where are the market metrics?" Built from the mock (work/bkd/perf.js).
+- `collInfo` now keeps each item's market object as `mkt` (wants/offers/prints) and its Cobra Kind market slug as `ms` (games via GMK[gmOf(p)].cat; fx via fxs).
+- `bkPerf(c,cc,rk,W,only)`: six tiles (have: value, gain on paid, sell-now value = top bids, buyers wanting yours, demand = wants/offers, sold lately; want: would cost, buy-now cost = lowest asks, sellers, other buyers, demand, sold lately); You vs your markets chart (basket indexed vs value-weighted market idx from mpData+mpActData, resampled with pfRs); Where your value is (by grp); Rising/Falling most; Your markets (index, buyers, for sale, demand from each market's Activity). Range follows the header chips (PFTK maps to MPTF; All uses 1y for markets).
+- Basket page: ≥1100px `.pfw.pfwide` grid with `aside.pfperf` (cached in st.pfpC); narrower and phones get "Performance and market data ›" (`.pfpl`) opening `openPfPerf` sheet. Holdings rows add `.pfmx`: "Top bid · wants · sold" (want lists: "Lowest ask · sellers").
+- Desktop Baskets tab: `.bkperf` six tiles for All my stuff (only='tiles') with a link to the full page.
+- Test: tools/check/baskets/perf.py (--shots). Dock tests unchanged.
