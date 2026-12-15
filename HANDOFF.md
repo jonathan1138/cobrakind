@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797360419-2b15 (Dec 15m: Holdings Preview | List, Preview by default)
+  - Latest version: **1797363772-83cd** (Dec 15: pull-up sheets on Blotter/Watchlist/Baskets; What I paid control; photo zoom)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2717,3 +2717,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   - Docked, the split fills the sheet (pinned .pfscroll.pfspv is a column flex, no fade mask). .bxsp has grid-template-rows minmax(0,1fr) so its panes never grow past it.
 - List: the old rows with swipe actions, unchanged.
 - Tests: tools/check/dec15m.py (--shots). baskets/perf.py and baskets/portfolio.py now start in List.
+
+
+## Dec 15 (1797363772-83cd): pull-up sheets on Blotter, Watchlist, Baskets; What I paid; photo zoom
+- puSheet()/puTile(): phones only. Blotter: P&L vs fair value today, Sold, Bought, Open now (blotterPL()). Watchlist: Watching, Worth, Rising most, Falling most; sort/Edit in the sheet header. Baskets: All my stuff / Selling / Want lists tiles. Desktop unchanged. Test tools/check/dec15n.py.
+- What I paid: first in every ⋯ menu ("Please set" in marigold dashed until set). openPaid(): −/+ price control, inputmode=decimal (number pad), last market price (pfRef: last print, else fair value) as placeholder and a Use it chip, live gain vs fair value. Preview cards show a What I paid box (Please set + "Last market price $X for now"); list rows show "Paid? Set". setPaid(k,after) syncs All my stuff and other have-baskets.
+- Details card (openDetail now takes bind(box,draw)): wider (680 desktop, 94dvh phones), dtGal() big swipe gallery with every photo plus the drawing, counter/dots, Add photos (opens openItemPhotos, up to ITMAXPH=6) and What I paid / Last market price rows.
+- ckZoom(S,i,name): full-screen viewer, swipe between, tap to zoom 2.5x at the point, pinch to 5x, drag to pan, arrows/Esc on desktop. Test tools/check/dec15p.py.
