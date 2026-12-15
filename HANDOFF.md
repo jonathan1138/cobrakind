@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797308991-4aea
+  - Latest version: 1797309479-91ba
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2617,3 +2617,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Build a basket folds: `.bkwbtg` Hide/Open, saved in localStorage 'ck-bkwb' ('0' = shut).
 - `bkExplore(el)` → `#bkex` (desktop and phones): filter pills Everything / For sale / Wanted / Collections (st.bkex.k); one shelf per market (primary market by value from x.ms), header with fanned thumbnails, counts and "Lots in this market ›" (data-lotsgo); `.bkexsc` snap scroller of `.bkexc` cards (collage, kind ribbon cyan/stone/marigold, price or bid or worth, owner, pieces, age), arrows on desktop hover devices, edge fades. The old "Shopping for a lot?" box is gone (shelves link to Lots).
 - Tests: tools/check/dec14b.py (--shots); perf.py updated for the button.
+
+## Empty baskets use the CK mark (1797309479-91ba)
+- JD disliked the drawn cobra-in-basket. `ckMarkSm()` clones the real logo mark from `#hamb svg.ckmark` (like the home page hero), with its clipPath ids renamed per copy (ckb<n>), into `.bkmrc.bkcob` / the empty collage. The CKCOBRA drawing is gone.

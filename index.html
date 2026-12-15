@@ -7359,6 +7359,7 @@ html body :is(.bka2b .bka2p,#zzstd#zzstd#zzstd#zzstd){flex:none!important;backgr
 .bkexk,.bkexn{z-index:3}.bkexa>span{position:relative;z-index:1}
 .bkexf .pill{white-space:nowrap}.bkexf .pill small{display:inline!important}
 @media(max-width:760px){.bkexg2{display:none}.bkexmh{gap:12px}}
+html body :is(.bkcob>span>svg.ckbk,#zzst#zzst){display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -13704,9 +13705,9 @@ const collCard=basketCard;
 /* MY BASKETS (JD, Dec 13): All my stuff, then what you're selling and what you're after, each Staged or Live with one tap to flip it */
 /* BASKETS TAB (JD, Dec 13): only your own things. All my stuff as a portfolio card, then what you're selling and your wishlists,
    then a line each for people you follow and basket done deals. Lots other people sell live in each market's Lots tab */
-/* an empty basket (JD, Dec 14): the Cobra Kind cobra peeking out of a basket, in the logo's two colours, so empty rows line up with full ones */
-const CKCOBRA=`<svg class="ckcobra" viewBox="0 0 40 40" aria-hidden="true"><path class="cbs" d="M20 7.5c5.2 0 11.2 3 11.7 7.4.5 4.1-5.4 5.2-8 7.6h-7.4c-2.6-2.4-8.5-3.5-8-7.6.5-4.4 6.5-7.4 11.7-7.4z"/><path class="cbb" d="M20 11.2c2.6 0 4 2.1 3.4 4.6-.5 2.2-1.8 3.6-2.2 6.7h-2.4c-.4-3.1-1.7-4.5-2.2-6.7-.6-2.5.8-4.6 3.4-4.6z"/><ellipse class="cbm" cx="13.6" cy="14.6" rx="1.9" ry="1.2"/><ellipse class="cbm" cx="26.4" cy="14.6" rx="1.9" ry="1.2"/><ellipse class="cbh" cx="20" cy="7.2" rx="4.3" ry="3.7"/><circle class="cbe" cx="18.3" cy="6.6" r="1"/><circle class="cbe" cx="21.7" cy="6.6" r="1"/><path class="cbt" d="M20 10.4v1.9m0 0-1 1.1m1-1.1 1 1.1"/><rect class="cbr" x="4" y="21" width="32" height="4.2" rx="2.1"/><path class="cbk" d="M6.4 25.2h27.2l-2.6 10.6c-.2.9-1 1.5-1.9 1.5H10.9c-.9 0-1.7-.6-1.9-1.5z"/><path class="cbw" d="M12.5 25.5v11.6M16.8 25.5v11.6M21.1 25.5v11.6M25.4 25.5v11.6M7.6 31h24.8"/></svg>`;
-const bkCol=(cc,n)=>cc.live.length?`<span class="bkmrc n${Math.min(4,Math.max(1,n))}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}</span>`:`<span class="bkmrc n1 bkcob" aria-hidden="true"><span>${CKCOBRA}</span></span>`;
+/* an empty basket (JD, Dec 14): the Cobra Kind mark from the header and home page, so empty rows line up with full ones */
+let ckMarkN=0;const ckMarkSm=()=>{const m=document.querySelector('#hamb svg.ckmark');if(!m)return '';const n=++ckMarkN;return m.outerHTML.replace('class="ckmark"','class="ckmark ckbk"').replace(/ckl(top|tl|fr)/g,'ckb'+n+'$1').replace(/ width="\d+" height="\d+"/,'')};
+const bkCol=(cc,n)=>cc.live.length?`<span class="bkmrc n${Math.min(4,Math.max(1,n))}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}</span>`:`<span class="bkmrc n1 bkcob" aria-hidden="true"><span>${ckMarkSm()}</span></span>`;
 function bkRow2(c,cc){const W=bkWant(c),n=cc.live.length,LV=bkOnMkt(c)&&!cc.done,lot=LV&&bkMode(c)!=='pieces',MK=bkMkts(cc.live);
  const sub=n?`${trN(n,W?'want':'item')} · ${lot?(cc.open?(W?'lot, open to price or trade':'lot, open to price or trade'):(W?'bid ':'lot at ')+askT(cc)):money(cc.fairLive)}${MK.length>1?` · ${MK.length} markets`:''}`:(W?'Empty · add what you’re after':'Empty · add what you’d sell');
  return `<div class="bkr2${LV?' on':''}${W?' wt':' sl'}"><a class="bkr2a" href="#basket-${esc(c.id)}">${bkCol(cc,n)}<span class="bkmrt"><b>${esc(c.name)}</b><small>${sub}</small></span></a>
@@ -14078,7 +14079,7 @@ async function viewColl(id){
  const HI=[],REST=MODE==='shelf'?cc.live:[];
  const LIST=MODE==='binder'?`<div class="bxitems">${LISTB}</div>`:`${REST.length?`<section class="ppc ppwide bxsec"><h3>${W?'On the list':'In this basket'} <small>${REST.length}</small></h3><div class="bxwall">${REST.map(bxTile).join('')}</div></section>`:''}`;
  const coll4=cc.live.slice(0,4);
- const collage=coll4.length?`<div class="bxcol n${coll4.length}" aria-hidden="true">${coll4.map(x=>`<span>${x.art}</span>`).join('')}</div>`:`<div class="bxcol n1 bkcob" aria-hidden="true"><span>${CKCOBRA}</span></div>`;
+ const collage=coll4.length?`<div class="bxcol n${coll4.length}" aria-hidden="true">${coll4.map(x=>`<span>${x.art}</span>`).join('')}</div>`:`<div class="bxcol n1 bkcob" aria-hidden="true"><span>${ckMarkSm()}</span></div>`;
  const kindsL=bkKinds(cc.its);
  const meta=`${cc.live.length} ${W?'wanted':cc.live.length===1?'item':'items'}${cc.fairLive?` · about ${money(cc.fairLive)}`:''}${kindsL.length>1?` · ${kindsL.length} markets`:''}${cc.sold.length?` · ${cc.sold.length} ${W?'found':'sold'}`:''}`;
  const moreBk=`<details class="bxm bxhm"><summary aria-label="More for this basket"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${mineC?`${mineC.all?'':'<button type="button" class="pbtn sm" data-rename="1">Rename</button>'}${mineC.all?'':'<button type="button" class="pbtn danger sm" data-delcoll="1">Delete basket</button>'}${mineC.all?'<span class="small bxmnote">All my stuff always holds everything you own. It can\'t be renamed or deleted.</span>':''}`:`<button type="button" class="pbtn sm" data-bkrep="1">Report</button>`}</div></details>`;
