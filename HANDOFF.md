@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797358459-4dcd (Dec 15k: wheel neighbours 75% / 30%; Optional comments)
+  - Latest version: 1797359546-e088 (Dec 15l: All my stuff cyan in dark mode, no purple)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2705,3 +2705,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Wheel: k = min(1,|d|/0.55), so the neighbours reach full step-back at their resting place. Scale is 1-0.25k (neighbours 75%), opacity 1-0.7k (30%), tilt 28°. The same scale applies with reduced motion (no tilt).
 - Deal rating comment (#dnote): placeholder "Optional comments" in grey (was "Like: Smooth deal, exactly as described").
 - dec15g.py checks neighbours ≤0.31 opacity and 75% width.
+
+## Dec 15l — no purple (1797359546-e088)
+- Baskets page All my stuff card (.bkall2), dark mode: the selling cyan (--kind 15% on pg, 30% border), the same as every basket's own card. The plum (#A8517A) is gone everywhere, including the old .pfw.isall override. Light mode is unchanged.
