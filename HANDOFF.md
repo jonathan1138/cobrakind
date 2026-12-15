@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797295064-5757
+  - Latest version: 1797301919-05b7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2594,3 +2594,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Basket page: ≥1100px `.pfw.pfwide` grid with `aside.pfperf` (cached in st.pfpC); narrower and phones get "Performance and market data ›" (`.pfpl`) opening `openPfPerf` sheet. Holdings rows add `.pfmx`: "Top bid · wants · sold" (want lists: "Lowest ask · sellers").
 - Desktop Baskets tab: `.bkperf` six tiles for All my stuff (only='tiles') with a link to the full page.
 - Test: tools/check/baskets/perf.py (--shots). Dock tests unchanged.
+
+## Board label on phones (1797301919-05b7)
+- JD: the action says just "Board" on phones (≤760px) so labels stay on one line; desktop keeps "Basket Message Board". `.pfbdx` wraps "Basket Message "; the button keeps aria-label "Basket Message Board".

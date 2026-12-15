@@ -7241,6 +7241,8 @@ html[data-theme=light] :is(.pfperf,.pfpsh){--pfpp:#000}
 @media(min-width:761px){.bkperf{margin-top:24px}.bkperfh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}.bkperfh h2{margin:0;font:700 20px/1.2 'Space Grotesk',Inter,sans-serif}.bkperfh h2 span{font:400 13px Inter,sans-serif;color:var(--mist);margin-left:8px}.bkperfh a{font-size:13px;font-weight:600;color:var(--bone)}
  .bkperf .pfpst{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1060px){.bkperf .pfpst{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* phones: the action just says Board, so the row stays one line of labels (JD, Dec 14) */
+.pfbdx{font-style:normal}@media(max-width:760px){.pfbdx{display:none}}
 </style>
 </head>
 <body>
@@ -13965,7 +13967,7 @@ async function viewColl(id){
    <div class="pfsp"><div class="pfspl ${dV<-.5?'dn':''}">${cc.live.length?SPK.svg:''}</div><div class="pfrg" role="radiogroup" aria-label="Range">${Object.keys(PFR).map(k=>`<button type="button" role="radio" data-pfr="${k}" aria-checked="${k===rk}" class="${k===rk?'on':''}">${k}</button>`).join('')}</div></div></div>
   ${PFLIVE}
   ${sale&&saleH&&bkMode(c)!=='pieces'?`<div class="pfsale">${saleH}</div>`:''}
-  <div class="pfacts">${W?'':`<button type="button" class="pfa" data-bkcm="1"><span>${I_COPY}</span>${mineC.all?'Copy':'Copy or move'}</button><button type="button" class="pfa" data-pfph="1"><span>${I_PH}</span>Photos</button>`}<button type="button" class="pfa pfbd" data-pfbd="1"><span>${I_BD}</span>Basket Message Board</button><button type="button" class="pfa" data-bkshare="1"><span>${ICON_SHARE}</span>Share</button><button type="button" class="pfa pfadd" data-additem="1"><span>${I_ADD}</span>Add</button></div>
+  <div class="pfacts">${W?'':`<button type="button" class="pfa" data-bkcm="1"><span>${I_COPY}</span>${mineC.all?'Copy':'Copy or move'}</button><button type="button" class="pfa" data-pfph="1"><span>${I_PH}</span>Photos</button>`}<button type="button" class="pfa pfbd" data-pfbd="1" aria-label="Basket Message Board"><span>${I_BD}</span><em class="pfbdx">Basket Message </em>Board</button><button type="button" class="pfa" data-bkshare="1"><span>${ICON_SHARE}</span>Share</button><button type="button" class="pfa pfadd" data-additem="1"><span>${I_ADD}</span>Add</button></div>
  </section>
  <section class="pfset" id="pfset" hidden><div class="pfseth"><h2>Basket settings</h2><button type="button" class="pfsetx" data-pfsetx="1" aria-label="Close basket settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button></div>
   ${mineC.all?'<p class="small pfnote">All my stuff always holds everything you own. It can’t be renamed, deleted or sold as one lot.</p>':`<div class="pfsrow"><span><b>Name</b><small>${esc(c.name)}</small></span><button type="button" class="pbtn sm" data-rename="1">Rename</button></div>`}
