@@ -7400,6 +7400,32 @@ html body :is(.bkcob>span>svg.ckbk,#zzst#zzst){display:block;width:100%;height:1
 @media(max-width:370px){html body header .hd>.logo{font-size:17.5px!important;margin-right:2px!important}html body header .hd{gap:5px!important}}
 /* Explore shelves: no fade at the edges (JD, Dec 15) */
 html body .bkexr .bkexsc{-webkit-mask-image:none!important;mask-image:none!important}
+/* market hero on phones (JD, Dec 15): Post a want, Place a sell and Join on one line under the title and picture, full width;
+   the type steps down (heroJoin sets --mjfs) only if a narrow phone needs it to fit */
+@media(max-width:760px){
+ html body :is(.w.hero.mhx>.mhero,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){grid-template-rows:1fr auto auto 1fr;row-gap:8px}
+ html body :is(.w.hero.mhx .mhl,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){display:contents!important}
+ html body :is(.w.hero.mhx .mhl>h1,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){grid-column:1!important;grid-row:2!important;align-self:end!important}
+ html body :is(.w.hero.mhx .mhl>.lede,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){grid-column:1!important;grid-row:3!important;align-self:start!important}
+ html body :is(.w.hero.mhx .mhr,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){grid-column:2!important;grid-row:1 / 5!important}
+ html body :is(.w.hero.mhx .mhl>.mjrow,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){grid-column:1 / -1!important;grid-row:5!important;flex-wrap:nowrap!important;justify-content:stretch!important;gap:8px!important;margin:10px 0 0!important;min-width:0}
+ html body :is(.w.hero.mhx .mhl>.mjrow>.mjpost,.w.hero.mhx .mhl>.mjrow>.mjoin,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){flex:1 1 auto!important;min-width:0;justify-content:center;height:36px!important;min-height:36px!important;padding:0 10px!important;border-radius:18px!important;font-size:var(--mjfs,14px)!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+ html body :is(.w.hero.mhx .mhl>.mjrow>.mjoin svg,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){width:12px!important;height:12px!important}
+}
+/* phone top bar, quieter (JD, Dec 15 later): smaller type and icons, the wordmark not bold */
+@media(max-width:760px){
+ html body header .hd{gap:6px!important;height:54px}
+ html body header .hd>.hamb{width:34px!important;height:34px!important}
+ html body header .hd>.hamb .hbic{width:20px;height:20px}
+ html body header .hd>.hamb .hbadge{min-width:14px!important;height:14px!important;font:700 9px/14px Inter,system-ui,sans-serif!important}
+ html body header .hd>.logo{font:500 17px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em!important}
+ html body header .hd>.mkpw>.mkp{height:34px!important;font:500 14px Inter,system-ui,sans-serif!important;padding:0 11px!important}
+ html body header .hd>.mkpw>.mkp .mkpic{width:14px;height:14px}
+ html body header .hd>.mkpw>.mkp .mkpch{width:14px;height:14px}
+ html body header .hd>.mew>.me{width:30px!important;height:30px!important;font-size:11.5px!important}
+}
+@media(max-width:370px){html body header .hd>.logo{font-size:16px!important}}
+@media(max-width:760px){html body :is(.w.hero.mhx .mhl>.mjrow:not(:has(>.mjpost)),#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){justify-content:flex-end!important}html body :is(.w.hero.mhx .mhl>.mjrow:not(:has(>.mjpost))>.mjoin,#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx#zzhx){flex:0 0 auto!important;padding:0 18px!important}}
 </style>
 </head>
 <body>
@@ -7440,7 +7466,7 @@ const DISC=new Set(['tgcd','cdi','segacd','3do','neogeocd','pcfx','saturn','psx'
 const MAKERC={Magnavox:'#9BB4E0',Fairchild:'#D29B6C',RCA:'#86A9CF',Atari:'#E07F5A',Bally:'#C9A64C',Interton:'#8FBF93',Mattel:'#CF9E70',VTech:'#7CC3BE',
 Emerson:'#C9A098',Coleco:'#6FA6E3',GCE:'#B3B3B3',Entex:'#C4B66E',Casio:'#6DBBAA',Philips:'#5E9DE6',Sega:'#4E8FF0',Nintendo:'#E8695F',Epoch:'#D98E6E',
 NEC:'#F09048',SNK:'#5DBB92',Watara:'#AAB76A','The 3DO Company':'#88A8D2',Tiger:'#E2AC4A',Bandai:'#6E9EDD',Sony:'#98A8BC',Microsoft:'#6CC24A',Nokia:'#5B8FD6'};
-const st={lmode:'market',sel:{},tabsOn:new Set(),sort:{wants:'top',offers:'low',best:'like',worst:'dislike',cwants:'new',coffers:'new',jwants:'new',joffers:'pay'},interests:new Set(),ed:0,pf:{q:'',era:'all',mk:'all',pl:'all',sort:'prod'},agreed:new Set(),mode:'market',cond:1,shown:72,q:'',f:{q:'',reg:'all',gen:'all',sort:'az'},tab:'games'};
+const st={lmode:'market',sel:{},tabsOn:new Set(),sort:{wants:'top',offers:'low',best:'like',worst:'dislike',cwants:'new',coffers:'new',jwants:'new',joffers:'pay'},interests:new Set(),ed:0,pf:{q:'',era:'all',mk:'all',pl:'all',sort:'az'},agreed:new Set(),mode:'market',cond:1,shown:72,q:'',f:{q:'',reg:'all',gen:'all',sort:'az'},tab:'games'};
 let P=[],PK={};
 
 function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
@@ -9029,7 +9055,7 @@ async function viewFunkoAll(preset){
  <div class="agbar nos ag3"><select id="fal" aria-label="Line"><option value="all">All lines</option>${Ls.map(x=>`<option${f.l===x?' selected':''}>${esc(x)}</option>`).join('')}</select>${S.length>1?`<select id="fas" aria-label="Series"><option value="all">All series</option>${S.map(x=>`<option${f.s===x?' selected':''}>${esc(x)}</option>`).join('')}</select>`:''}
  <select id="fax" aria-label="Exclusive"><option value="all">Any release</option><option value="any"${f.x==='any'?' selected':''}>Any exclusive</option><option value="none"${f.x==='none'?' selected':''}>Not exclusive</option>${X.map(x=>`<option${f.x===x?' selected':''}>${esc(x)}</option>`).join('')}</select>
  <select id="favar" aria-label="Variant"><option value="all">Any version</option><option value="any"${f.v==='any'?' selected':''}>Any variant</option><option value="none"${f.v==='none'?' selected':''}>Regular only</option>${FKV.map(([k,l])=>`<option value="${k}"${f.v===k?' selected':''}>${l}</option>`).join('')}</select>
- <select id="fasort" aria-label="Sort"><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <select id="fasort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
  <div id="fares"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean).map(w=>w.replace(/^#/,''));
@@ -9477,7 +9503,7 @@ async function viewArcade(){
  bindDeal('arcade');vwMarket('arcade-machines');await mpMount('arcade');
 }
 async function viewArcAll(preset){
- const D=await arcData();BRC.arc=D.R.length;BRC.amk=D.makers.length;const f=st.ara=Object.assign({q:'',g:'all',mk:'all',era:'all',scr:'all',pl:'all',brd:'all',sort:'best',shown:100},st.ara||{});if(preset){Object.assign(f,{g:'all',mk:'all',era:'all',scr:'all',pl:'all',brd:'all',sort:'best'},preset,{shown:100})}
+ const D=await arcData();BRC.arc=D.R.length;BRC.amk=D.makers.length;const f=st.ara=Object.assign({q:'',g:'all',mk:'all',era:'all',scr:'all',pl:'all',brd:'all',sort:'az',shown:100},st.ara||{});if(preset){Object.assign(f,{g:'all',mk:'all',era:'all',scr:'all',pl:'all',brd:'all',sort:'az'},preset,{shown:100})}
  const MKS=D.makers.filter(x=>x.c>=8).map(x=>x.n).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'})),BRDS=[...new Set(D.R.map(m=>m.brd).filter(Boolean))].sort();
  const title=f.g!=='all'?f.g+' games':f.era!=='all'?f.era:'All games';
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#arcade">Arcade machines</a> / ${esc(title)}</p>${arcLinks('arcade-all')}${BHEAD('arcade',esc(title),`Search ${fmt(D.R.length)} arcade games by name, maker, year or series. Pick one to open its market.`,BSRCH('araq','Name, maker or year, like galaga or capcom 1991',f.q,'Search arcade games'))}
@@ -9487,7 +9513,7 @@ async function viewArcAll(preset){
  <select id="arascr" aria-label="Screen"><option value="all">Any screen</option><option value="v"${f.scr==='v'?' selected':''}>Vertical screen</option><option value="h"${f.scr==='h'?' selected':''}>Horizontal screen</option></select>
  <select id="arapl" aria-label="Players"><option value="all">Any players</option><option value="1"${f.pl==='1'?' selected':''}>1 player</option><option value="2"${f.pl==='2'?' selected':''}>2 players</option><option value="3"${f.pl==='3'?' selected':''}>3 or more</option></select>
  <select id="arabrd" aria-label="Board"><option value="all">Any board</option>${BRDS.map(b=>`<option${f.brd===b?' selected':''}>${esc(b)}</option>`).join('')}</select>
- <select id="arasort" aria-label="Sort"><option value="best"${f.sort==='best'?' selected':''}>Best known first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <select id="arasort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="best"${f.sort==='best'?' selected':''}>Best known first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
  <div id="arares"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
@@ -9518,7 +9544,7 @@ async function viewArcMaker(s){
  <div class="aglist arl">${L.map(m=>`<a href="#arc-${m.k}" style="--mc:${arcColor(m)}"><b>${esc(m.t)}</b><span class="agc">${m.y?(m.ys||m.y)+', ':''}${esc(m.g.toLowerCase())}</span><span class="agy">${money(arcMarket(m,ACW,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></div>`;
 }
 async function viewArcGenres(){
- const D=await arcData();const by={};D.R.forEach(m=>(by[m.g]=by[m.g]||[]).push(m));const G=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+ const D=await arcData();const by={};D.R.forEach(m=>(by[m.g]=by[m.g]||[]).push(m));const G=Object.keys(by).sort((a,b)=>azKey(a).localeCompare(azKey(b),undefined,{numeric:true}));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#arcade">Arcade machines</a> / By genre</p>${arcLinks('argenres')}${BHEAD('arcade','Genres','Arcade games grouped by how they play, from shooters and fighters to drivers and quiz machines.','')}${BSRCH('agq','Search all arcade games','','Search arcade games')}
  <div class="eragrid gengrid">${G.map((g,ix)=>{const L=by[g];const top=[...L].sort((a,b)=>(AFAME[b.k]||0)-(AFAME[a.k]||0)||(b.b||0)-(a.b||0)).slice(0,5);const ys=L.map(m=>m.y).filter(Boolean),nm=new Set(L.map(m=>m.mf)).size;const c=ARCC[ix%ARCC.length];
   return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(g)}</h2><span class="small">${fmt(L.length)} games</span></div><p class="erad">${ys.length?`${Math.min(...ys)} to ${Math.max(...ys)}, `:''}${fmt(nm)} maker${nm===1?'':'s'}</p>
@@ -9720,7 +9746,7 @@ async function viewPhones(){
  bindDeal('phones');vwMarket('cell-phones');await mpMount('phones');
 }
 async function viewPhAll(preset){
- const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const f=st.pna=Object.assign({q:'',b:'all',era:'all',form:'all',os:'all',sort:'new',shown:100},st.pna||{});if(preset){Object.assign(f,{b:'all',era:'all',form:'all',os:'all',sort:'new'},preset,{shown:100})}
+ const D=await pnData();BRC.pn=D.R.length;BRC.pnb=D.brands.length;const f=st.pna=Object.assign({q:'',b:'all',era:'all',form:'all',os:'all',sort:'az',shown:100},st.pna||{});if(preset){Object.assign(f,{b:'all',era:'all',form:'all',os:'all',sort:'az'},preset,{shown:100})}
  const BS=D.brands.filter(x=>x.c>=10).map(x=>x.n).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
  const title=f.b!=='all'?f.b+' phones':f.form!=='all'?PNFORM[f.form]+' phones':f.era!=='all'?f.era:'All phones';
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#phones">Phones</a> / ${esc(title)}</p>${phnLinks('phones-all')}${BHEAD('phones',esc(title),`Search ${fmt(D.R.length)} phones by name, brand, year, colour or storage. Pick one to open its market.`,BSRCH('pnaq','Name, brand or year, like razr or iphone 2007',f.q,'Search phones'))}
@@ -9728,7 +9754,7 @@ async function viewPhAll(preset){
  <select id="pnaera" aria-label="Era"><option value="all">All eras</option>${PNERAS.map(([e])=>`<option${f.era===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
  <select id="pnaform" aria-label="Type"><option value="all">Any type</option>${Object.entries(PNFORM).map(([k,l])=>`<option value="${k}"${f.form===k?' selected':''}>${esc(l)}</option>`).join('')}</select>
  <select id="pnaos" aria-label="System"><option value="all">Any system</option>${['Feature phone','iOS','Android','Windows Phone','Windows Mobile','Symbian','BlackBerry','Palm'].map((o,i)=>`<option value="${i}"${f.os===String(i)?' selected':''}>${esc(o)}</option>`).join('')}</select>
- <select id="pnasort" aria-label="Sort"><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <select id="pnasort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
  <div id="pnares"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
@@ -9758,7 +9784,7 @@ async function viewPhBrand(s){
  <div class="aglist arl">${L.map(m=>`<a href="#phone-${m.id}" style="--mc:${pnColor(m)}"><b>${esc(m.n)}</b><span class="agc">${m.y||''}${m.y?', ':''}${esc(PNFORM[m.f].toLowerCase())}</span><span class="agy">${money(pnMarket(m,PNW,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></div>`;
 }
 async function viewPhGroups(kind){
- const D=await pnData();const isT=kind==='types';const G=isT?Object.keys(PNFORM).map(k=>[k,PNFORM[k],PNFORMD[k]]):PNERAS.map(e=>[e[0],e[0],e[1]]);
+ const D=await pnData();const isT=kind==='types';const G=isT?Object.keys(PNFORM).map(k=>[k,PNFORM[k],PNFORMD[k]]).sort((a,b)=>azKey(a[1]).localeCompare(azKey(b[1]),undefined,{numeric:true})):PNERAS.map(e=>[e[0],e[0],e[1]]);
  const by={};D.R.forEach(m=>{const k=isT?m.f:pnEra(m);if(k)(by[k]=by[k]||[]).push(m)});
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#phones">Phones</a> / ${isT?'By type':'By era'}</p>${phnLinks(isT?'phones-types':'phones-years')}${BHEAD('phones',isT?'Types':'Eras',isT?'Phones grouped by shape: slabs, keypad bars, flips, sliders, keyboards and foldables.':'How phones changed, from the first bricks to foldables.','')}
  <div class="eragrid">${G.filter(g=>by[g[0]]).map(([k,n,d],ix)=>{const L=by[k];const top=[...L].sort((a,b)=>(PNFAME[b.id]||0)-(PNFAME[a.id]||0)||(PNTOP.includes(b.id)?1:0)-(PNTOP.includes(a.id)?1:0)||pnFair(b)-pnFair(a)).slice(0,5);const ys=L.map(m=>m.y).filter(Boolean);const c=ARCC[ix%ARCC.length];
@@ -9908,18 +9934,18 @@ async function viewPkmnSets(era){const D=await pkmnData();const g=era?D.SER.find
   setLists($('#psg'),$('#psqall'),'psOpen'+(era||''),G.map(({x,L})=>({key:x.n,title:x.n,sub:`${L.length} set${L.length===1?'':'s'}, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`,items:L.map(s=>({href:'#pkmn-set-'+s.id,n:s.n,meta:`${fmt(s.cards.length)} card${s.cards.length===1?'':'s'}, ${s.d.slice(0,4)}`}))})),!!q)};
  $('#psq').oninput=e=>{st.psQ=e.target.value;draw()};draw()}
 async function viewPkmnSet(id){const D=await pkmnData();const s=D.SI.get(id);if(!s)return notFound();
- const f=st.pset&&st.pset.id===id?st.pset:(st.pset={id,q:'',sort:'num'});const S=SETS.find(x=>x.id==='pk-'+id);
+ const f=st.pset&&st.pset.id===id?st.pset:(st.pset={id,q:'',sort:'az'});const S=SETS.find(x=>x.id==='pk-'+id);
  const chase=[...s.cards].sort((a,b)=>pkmnFair(b)-pkmnFair(a)).slice(0,8);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#pokemon">Pokémon cards</a> / <a href="#pokemon-era-${slug(s.se)}">${esc(s.se)}</a> / ${esc(s.n)}</p>${BHEAD('pokemon',esc(s.n),`${esc(s.se)} era, released ${esc(s.d)}. ${fmt(s.cards.length)} cards${s.pt&&s.cards.length>s.pt?` (${s.pt} in the main set, the rest are secret rares)`:''}.${S?` <a href="#set-${S.id}">Collect the whole set</a>.`:''}`,BSRCH('pkq','Name or number, like charizard or 4',f.q,'Search this set'))}
  <section class="sec"><div class="sechd"><h2>Chase cards</h2><p class="small">The most valuable in this set</p></div><div class="fkshelf tcshelf">${chase.map(tcCard).join('')}</div></section>
- <div class="agbar nos"><select id="pksort" aria-label="Sort"><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div><div id="pkres"></div></div>`;
+ <div class="agbar nos"><select id="pksort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div><div id="pkres"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);let L=s.cards.filter(c=>!W.length||W.every(w=>PKSRCH(c,DA).includes(w)));
   const num=c=>parseInt(c.n)||9999;L=[...L].sort(f.sort==='az'?(a,b)=>a.t.localeCompare(b.t):f.sort==='val'?(a,b)=>pkmnFair(b)-pkmnFair(a):(a,b)=>num(a)-num(b)||a.n.localeCompare(b.n));
   $('#pkres').innerHTML=`<p class="small agn">${fmt(L.length)} card${L.length===1?'':'s'}</p>${L.length?`<div class="aglist tcl">${L.map(c=>`<a href="#pkmn-${c.id}" style="--mc:${tcCol(c)}"><b>${esc(c.t)}</b><span class="agc">${esc(pkmnNum(c))}, ${esc(c.r||'No rarity')}</span><span class="agy">${money(pkmnMarket(c,TCNM,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>`:'<p class="empty">Nothing matches. Try fewer words.</p>'}`};
  $('#pkq').oninput=e=>{f.q=e.target.value;draw()};$('#pksort').onchange=e=>{f.sort=e.target.value;draw()};draw()}
 async function viewPkmnAll(preset){
- const D=await pkmnData();const f=st.pka=Object.assign({q:'',se:'all',set:'all',r:'all',ty:'all',sort:'new',shown:100},st.pka||{});if(preset){Object.assign(f,{se:'all',set:'all',r:'all',ty:'all',sort:'new'},preset,{shown:100})}
+ const D=await pkmnData();const f=st.pka=Object.assign({q:'',se:'all',set:'all',r:'all',ty:'all',sort:'az',shown:100},st.pka||{});if(preset){Object.assign(f,{se:'all',set:'all',r:'all',ty:'all',sort:'az'},preset,{shown:100})}
  const RS=[...new Set(D.C.map(c=>c.r).filter(Boolean))].sort((a,b)=>(PKRB[a]||0)-(PKRB[b]||0)||a.localeCompare(b));const TY=[...Object.keys(TCTYPE),'Trainer','Energy'];
  const sets=f.se==='all'?[...D.S].reverse():[...(D.SER.find(g=>g.n===f.se)||{sets:[]}).sets].reverse();
  const title=f.r==='chase'?'Chase cards':f.set!=='all'?(D.SI.get(f.set)||{}).n||'All cards':'All cards';
@@ -9928,7 +9954,7 @@ async function viewPkmnAll(preset){
  <select id="pkaset" aria-label="Set"><option value="all">All sets</option>${sets.map(s=>`<option value="${s.id}"${f.set===s.id?' selected':''}>${esc(s.n)}</option>`).join('')}</select>
  <select id="pkar" aria-label="Rarity"><option value="all">Any rarity</option><option value="chase"${f.r==='chase'?' selected':''}>Chase (ultra rare and up)</option>${RS.map(r=>`<option${f.r===r?' selected':''}>${esc(r)}</option>`).join('')}</select>
  <select id="pkaty" aria-label="Type"><option value="all">Any type</option>${TY.map(t=>`<option${f.ty===t?' selected':''}>${esc(t)}</option>`).join('')}</select>
- <select id="pkasort" aria-label="Sort"><option value="new"${f.sort==='new'?' selected':''}>Newest set first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest set first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <select id="pkasort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest set first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest set first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
  <div id="pkares"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
@@ -10100,11 +10126,11 @@ async function viewMtgSets(ty){const SS=await mtgSets();if(ty&&!SS.S.some(s=>s.t
   setLists($('#msg'),$('#msqall'),'msOpen'+(ty||''),[...G].map(([y,ss])=>({key:String(y),title:String(y),sub:`${ss.length} set${ss.length===1?'':'s'}`,items:ss.map(s=>({href:'#mtg-set-'+s.code,n:s.n,meta:`${fmt(s.cnt)} card${s.cnt===1?'':'s'}, ${MTGTYN[s.ty]||s.ty}`}))})),!!q)};
  $('#msq').oninput=e=>{st.msQ=e.target.value;draw()};draw()}
 async function viewMtgSet(code){const SS=await mtgSets();const s=SS.byCode.get(code);if(!s)return notFound();const C=await mtgSetCards(code);
- const f=st.mset&&st.mset.code===code?st.mset:(st.mset={code,q:'',sort:'num'});const kids=SS.S.filter(x=>x.par===code),par=s.par&&SS.byCode.get(s.par);const S2=SETS.filter(x=>x.mk==='magic-the-gathering'&&x.m.some(r=>r.startsWith('mtg:'+code+':')));
+ const f=st.mset&&st.mset.code===code?st.mset:(st.mset={code,q:'',sort:'az'});const kids=SS.S.filter(x=>x.par===code),par=s.par&&SS.byCode.get(s.par);const S2=SETS.filter(x=>x.mk==='magic-the-gathering'&&x.m.some(r=>r.startsWith('mtg:'+code+':')));
  const chase=[...C].sort((a,b)=>mtgFair(b)-mtgFair(a)).slice(0,8);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#mtg">Magic</a> / <a href="#mtg-type-${s.ty}">${esc(MTGTYN[s.ty]||s.ty)}</a> / ${esc(s.n)}</p>${BHEAD('mtg',esc(s.n),`${esc(MTGTYN[s.ty]||s.ty)}, released ${esc(s.d)}. ${fmt(C.length)} printings.${par?` Part of <a href="#mtg-set-${par.code}">${esc(par.n)}</a>.`:''}${kids.length?` With ${kids.map(k=>`<a href="#mtg-set-${k.code}">${esc(k.n)}</a>`).join(', ')}.`:''}${S2.map(x=>` <a href="#set-${x.id}">Collect ${esc(x.short)}</a>.`).join('')}`,BSRCH('mtq','Name or number, like lotus or 232',f.q,'Search this set'))}
  <section class="sec"><div class="sechd"><h2>Chase cards</h2><p class="small">The most valuable in this set</p></div><div class="fkshelf tcshelf">${chase.map(mtgCardL).join('')}</div></section>
- <div class="agbar nos"><select id="mtsort" aria-label="Sort"><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div><div id="mtres"></div></div>`;
+ <div class="agbar nos"><select id="mtsort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="num"${f.sort==='num'?' selected':''}>By number</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div><div id="mtres"></div></div>`;
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);let L=C.filter(c=>!W.length||W.every(w=>DA(c.t+' '+c.cn+' '+c.tl+' '+c.a).includes(w)));
   const num=c=>parseInt(c.cn)||99999;L=[...L].sort(f.sort==='az'?(a,b)=>a.t.localeCompare(b.t):f.sort==='val'?(a,b)=>mtgFair(b)-mtgFair(a):(a,b)=>num(a)-num(b)||a.cn.localeCompare(b.cn));
@@ -11825,16 +11851,17 @@ function viewYears(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / By year</p>${gameLinks(X.yr,gm)}${BHEAD(X.home,'Consoles by launch year',`${PL.length} consoles and handhelds from ${Y0} to ${Y1}, each on the year it came out. Bar length shows how many games it has. Pick one to see its games.`,'')}
  <section class="sec"><div class="tl" style="--tlc:${TC}"><div class="years">${yrs.join('')}</div><div class="lane">${lane}</div></div></section></div>`;
 }
-function viewConsoles(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
+function viewConsoles(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];const srt=st.conSort||'az';
  const M={};PL.forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));
- const groups=Object.entries(M).sort((a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
+ const groups=Object.entries(M).sort(srt==='az'?(a,b)=>azKey(a[0]).localeCompare(azKey(b[0]),undefined,{numeric:true}):(a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
  const max=Math.log(Math.max(...PL.map(p=>p.games))+1);const q=(st.conQ||'').toLowerCase();
  const card=p=>`<a class="ccard" href="${conHref(p)}" style="--mc:${MAKERC[p.maker]||'#999'}"><span class="cy">${p.year}</span><b>${esc(p.name)}</b><span class="cn">${conFair(p)!=null?`About ${money(conFair(p))}, `:''}${fmt(p.games)} games${p.kind==='handheld'?', handheld':''}</span><i style="width:${Math.max(6,Math.log(p.games+1)/max*100).toFixed(0)}%"></i><span class="cgo">Open market${CHEV}</span></a>`;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / By console</p>${gameLinks(X.con,gm)}${BHEAD(X.home,'Every console',`${PL.length} consoles and handhelds from ${groups.length} makers. Pick one to open the market for the console itself. Its games are one tap away from there.`,'')}${BSRCH('conq','Find a console',st.conQ,'Find a console')}
- <div id="congrid">${conGroups(groups,q,card)}</div></div>`;
- const i=$('#conq');i.oninput=()=>{st.conQ=i.value;$('#congrid').innerHTML=conGroups(groups,i.value.toLowerCase(),card)};
+ ${azSeg(srt).replace('Sort makers','Sort consoles')}<div id="congrid">${conGroups(groups,q,card,srt)}</div></div>`;
+ const i=$('#conq');i.oninput=()=>{st.conQ=i.value;$('#congrid').innerHTML=conGroups(groups,i.value.toLowerCase(),card,srt)};
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.conSort=b.dataset.azs;viewConsoles(gm)});
 }
-function conGroups(groups,q,card){const G=groups.map(([m,ps])=>[m,ps.filter(p=>!q||(p.name+' '+p.short+' '+m).toLowerCase().includes(q)).sort((a,b)=>a.year-b.year)]).filter(g=>g[1].length);
+function conGroups(groups,q,card,srt){const G=groups.map(([m,ps])=>[m,ps.filter(p=>!q||(p.name+' '+p.short+' '+m).toLowerCase().includes(q)).sort(srt==='az'?(a,b)=>azKey(a.name).localeCompare(azKey(b.name),undefined,{numeric:true}):(a,b)=>a.year-b.year)]).filter(g=>g[1].length);
  return G.length?G.map(([m,ps])=>`<section class="mgrp" style="--gt:${mtint(m)};--mc:${MAKERC[m]||'#999'}"><div class="mgh"><h2><a href="#maker-${slug(m)}">${esc(m)}</a></h2><span class="small">${ps.length} system${ps.length>1?'s':''}, ${fmt(ps.reduce((s,p)=>s+p.games,0))} games</span></div><div class="cgrid">${ps.map(card).join('')}</div></section>`).join(''):'<p class="empty">No console matches that.</p>'}
 /* genre and publisher come from the search facets, row for row with the search list; modern games also carry
    region masks (data/mregion.json, built by tools/games/build_mregion.py) and how many consoles share the title */
@@ -11849,7 +11876,7 @@ async function gameFacets(gm){
  if(gm==='modern'){if(!S._on){const C=new Map();S.forEach(r=>{const k=gtNorm(r[0]);if(!C.has(k))C.set(k,new Set());C.get(k).add(r[1])});S._on=C}const C=S._on;nOn=r=>(C.get(gtNorm(r[0]))||{size:1}).size;rOf=r=>parseInt((MR[r[1]]||'')[r[2]]||'0',16)}
  return {S0,S,gOf,pOf,nOn,rOf}}
 async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm==='modern'?MCLASSICS:CLASSICS,mod=gm==='modern';
- const {S,gOf,pOf,nOn,rOf}=await gameFacets(gm);const sk=mod?'agm':'ag';const f=st[sk]||(st[sk]={q:'',con:'all',dec:'all',sort:'pop',shown:100});if(!f.kind)f.kind='games';for(const k of ['gen','pub','plat','reg'])if(!f[k])f[k]='all';
+ const {S,gOf,pOf,nOn,rOf}=await gameFacets(gm);const sk=mod?'agm':'ag';const f=st[sk]||(st[sk]={q:'',con:'all',dec:'all',sort:'az',shown:100});if(!f.kind)f.kind='games';for(const k of ['gen','pub','plat','reg'])if(!f[k])f[k]='all';
  const PUBS=mod?(()=>{const C=Object.create(null);S.forEach(r=>{const p=pOf(r);if(p&&p!=='N/A')C[p]=(C[p]||0)+1});return Object.keys(C).filter(p=>C[p]>=12||p===f.pub).sort((a,b)=>a.localeCompare(b))})():[];
  const GENS=[...new Set(S.map(gOf).filter(g=>g&&g!=='N/A'&&g!=='Demo'))].sort((a,b)=>a.localeCompare(b));
  const HC=hwAll(gm,'consoles').length,HA=hwAll(gm,'acc').length,hwk=f.kind!=='games';
@@ -11863,7 +11890,7 @@ async function viewAllGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm],CS=gm
  ${hwk||!mod?'':`<select id="agpub" aria-label="Publisher"><option value="all">All publishers</option>${PUBS.map(p=>`<option${f.pub===p?' selected':''}>${esc(p)}</option>`).join('')}</select>
  <select id="agplat" aria-label="Platforms">${MPLAT.map(([v,n])=>`<option value="${v}"${f.plat===v?' selected':''}>${n}</option>`).join('')}</select>
  <select id="agreg" aria-label="Region">${MREG.map(([v,n])=>`<option value="${v}"${f.reg===v?' selected':''}>${n}</option>`).join('')}</select>`}
- <select id="agsort" aria-label="Sort"><option value="pop"${f.sort==='pop'?' selected':''}>Best known first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option></select></div>
+ <select id="agsort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="pop"${f.sort==='pop'?' selected':''}>Best known first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Decade">${['all',...decs].map(d=>`<button type="button" class="pill${f.dec===d?' on':''}" data-dec="${d}" aria-pressed="${f.dec===d}">${d==='all'?'Any year':d}</button>`).join('')}</div>
  <div id="agres"></div></div>`;
  const draw=()=>{const W=f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -11887,7 +11914,7 @@ const goAgm=o=>{st.agm={...(st.agm||{}),q:'',con:'all',dec:'all',gen:'all',pub:'
 const gameTop=(L,CS,n)=>{const A=[...L].sort((a,b)=>(CS.has(b[0])-CS.has(a[0]))||(b[4]-a[4])||(PK[b[1]].games-PK[a[1]].games)||(a[0]<b[0]?-1:a[0]>b[0]?1:0));const seen=new Set(),out=[];for(const r of A){const k=gtNorm(r[0]);if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=n)break}return out};
 async function viewMGenres(){st.gm='modern';const X=GMK.modern;
  const {S,gOf}=await gameFacets('modern');
- if(!S._gen){const by=Object.create(null);S.forEach(r=>{const g=gOf(r);if(g&&g!=='N/A'&&g!=='Demo')(by[g]=by[g]||[]).push(r)});S._gen=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([n,L])=>[n,L,gameTop(L,MCLASSICS,5)])}
+ if(!S._gen){const by=Object.create(null);S.forEach(r=>{const g=gOf(r);if(g&&g!=='N/A'&&g!=='Demo')(by[g]=by[g]||[]).push(r)});S._gen=Object.entries(by).sort((a,b)=>azKey(a[0]).localeCompare(azKey(b[0]),undefined,{numeric:true})).map(([n,L])=>[n,L,gameTop(L,MCLASSICS,5)])}
  const G=S._gen;
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#modern">${X.n}</a> / By genre</p>${gameLinks('mgenres','modern')}${BHEAD('modern','Genres',`${G.length} genres across ${fmt(S.length)} games, from action to board games. Open one to search just that genre.`,'')}
  <div class="eragrid gengrid">${G.map(([n,L],ix)=>{const c=PINC[ix%PINC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} games</span></div>
@@ -11897,7 +11924,7 @@ async function viewMGenres(){st.gm='modern';const X=GMK.modern;
 }
 async function viewMPublishers(){st.gm='modern';const X=GMK.modern;
  const {S,pOf}=await gameFacets('modern');const C=Object.create(null);S.forEach(r=>{const p=pOf(r);if(!p||p==='N/A')return;const x=C[p]||(C[p]={n:p,c:0,y0:9999,y1:0,on:{}});x.c++;if(r[3]){x.y0=Math.min(x.y0,r[3]);x.y1=Math.max(x.y1,r[3])}x.on[r[1]]=(x.on[r[1]]||0)+1});
- const L=Object.values(C).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n));const srt=st.mpSort||'big';
+ const L=Object.values(C).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n));const srt=st.mpSort||'az';
  const card=x=>{const on=Object.entries(x.on).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>PK[e[0]].short).join(', ');return `<a class="mkcard" href="#mall-games" data-gopub="${esc(x.n)}" style="--gt:${ptint(x.n)};--mc:${pmc(x.n)}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} game${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}${on?', '+esc(on):''}</span></a>`};
  const draw=v=>azGrid(srt==='big'?L.slice(0,v?600:120):L,card,v,srt).replace('No maker matches that.','No publisher matches that.');
  const bind=()=>{bindAz();app.querySelectorAll('[data-gopub]').forEach(a=>a.onclick=()=>goAgm({pub:a.dataset.gopub}))};
@@ -11907,11 +11934,12 @@ async function viewMPublishers(){st.gm='modern';const X=GMK.modern;
  const i=$('#mpq');i.oninput=()=>{$('#mpgrid').innerHTML=draw(i.value.trim().toLowerCase());bind()};
 }
 function viewMakers(){st.gm='retro';
- const M={};PM('retro').forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));
- const L=Object.entries(M).sort((a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
+ const M={};PM('retro').forEach(p=>(M[p.maker]=M[p.maker]||[]).push(p));const srt=st.gmkSort||'az';
+ const L=Object.entries(M).sort(srt==='az'?(a,b)=>azKey(a[0]).localeCompare(azKey(b[0]),undefined,{numeric:true}):(a,b)=>b[1].reduce((s,p)=>s+p.games,0)-a[1].reduce((s,p)=>s+p.games,0));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#games">Retro video games</a> / By maker</p>${gameLinks('makers')}${BHEAD('games','Makers',`${L.length} companies built the hardware in this catalog.`,'')}${BSRCH('mkq','Find a maker','','Find a maker')}
- <div class="mkgrid">${L.map(([m,ps])=>{const y0=Math.min(...ps.map(p=>p.year)),y1=Math.max(...ps.map(p=>p.year));return `<a class="mkcard" href="#maker-${slug(m)}" style="--gt:${mtint(m)};--mc:${MAKERC[m]||'#999'}"><b>${esc(m)}</b><span class="small">${ps.length} system${ps.length>1?'s':''}, ${fmt(ps.reduce((s,p)=>s+p.games,0))} games, ${y0===y1?y0:y0+' to '+y1}</span><span class="mksys">${ps.sort((a,b)=>a.year-b.year).map(p=>`<i>${esc(p.short)}</i>`).join('')}</span></a>`}).join('')}</div></div>`;
+ ${azSeg(srt)}<div class="mkgrid">${L.map(([m,ps])=>{const y0=Math.min(...ps.map(p=>p.year)),y1=Math.max(...ps.map(p=>p.year));return `<a class="mkcard" href="#maker-${slug(m)}" style="--gt:${mtint(m)};--mc:${MAKERC[m]||'#999'}"><b>${esc(m)}</b><span class="small">${ps.length} system${ps.length>1?'s':''}, ${fmt(ps.reduce((s,p)=>s+p.games,0))} games, ${y0===y1?y0:y0+' to '+y1}</span><span class="mksys">${ps.sort((a,b)=>a.year-b.year).map(p=>`<i>${esc(p.short)}</i>`).join('')}</span></a>`}).join('')}</div></div>`;
  const mq=$('#mkq');if(mq)mq.oninput=()=>{const v=mq.value.trim().toLowerCase();app.querySelectorAll('.mkgrid .mkcard').forEach(a=>{a.hidden=!!v&&!a.textContent.toLowerCase().includes(v)})};
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.gmkSort=b.dataset.azs;viewMakers()});
 }
 function viewMaker(s){
  const ps=P.filter(p=>slug(p.maker)===s).sort((a,b)=>a.year-b.year);if(!ps.length)return notFound();const m=ps[0].maker;
@@ -11924,11 +11952,12 @@ function viewMaker(s){
  <div class="gpanels">${ps.filter(p=>p.hw.length).map((p,k)=>`<div class="gpanel" style="--gt:${GTINT[k%GTINT.length]}"><h3 class="gname"><a href="#p-${p.key}">${esc(p.short)}</a><small>${p.hw.length} item${p.hw.length>1?'s':''}</small></h3><div class="hwl">${p.hw.map((h,j)=>`<a href="#hw-${p.key}-${j}"><b>${esc(h.n)}</b>${h.y?`<small>${h.y}</small>`:''}</a>`).join('')}</div></div>`).join('')}</div></section></div>`;
 }
 async function viewFranchises(gm='retro'){st.gm=gm;const X=GMK[gm];
- const F=await load('data/franchises.json');const E=Object.entries(F).map(([n,l])=>[n,l.filter(x=>PK[x[0]]&&gmOf(PK[x[0]])===gm)]).filter(([n,l])=>l.length>=(gm==='modern'?2:3)).sort((a,b)=>b[1].length-a[1].length);const q=(st.frQ||'').toLowerCase();
+ const F=await load('data/franchises.json');const E=Object.entries(F).map(([n,l])=>[n,l.filter(x=>PK[x[0]]&&gmOf(PK[x[0]])===gm)]).filter(([n,l])=>l.length>=(gm==='modern'?2:3)).sort((st.frSort||'az')==='az'?(a,b)=>azKey(a[0]).localeCompare(azKey(b[0]),undefined,{numeric:true}):(a,b)=>b[1].length-a[1].length);const q=(st.frQ||'').toLowerCase();const srt=st.frSort||'az';
  const draw=v=>E.filter(([n])=>!v||n.toLowerCase().includes(v)).map(([n,l],k)=>{const ks=[...new Set(l.map(x=>x[0]))];const mk=PK[ks[0]]?PK[ks[0]].maker:'';return `<a class="mkcard" href="#${X.frp}${slug(n)}" style="--gt:${mtint(mk)};--mc:${MAKERC[mk]||'#999'}"><b>${esc(n)}</b><span class="small">${l.length} games on ${ks.length} console${ks.length>1?'s':''}</span><span class="mksys">${ks.slice(0,6).map(k=>`<i>${esc(PK[k]?PK[k].short:k)}</i>`).join('')}${ks.length>6?`<i>+${ks.length-6}</i>`:''}</span></a>`}).join('')||'<p class="empty">No series matches that.</p>';
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / By series</p>${gameLinks(X.fr,gm)}${BHEAD(X.home,'Series',`${E.length} series, tagged across consoles. Biggest first.`,'')}${BSRCH('frq','Find a series',st.frQ,'Find a series')}
- <div class="mkgrid" id="frgrid">${draw(q)}</div></div>`;
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#${X.home}">${X.n}</a> / By series</p>${gameLinks(X.fr,gm)}${BHEAD(X.home,'Series',`${E.length} series, tagged across consoles.`,'')}${BSRCH('frq','Find a series',st.frQ,'Find a series')}
+ ${azSeg(srt).replace('Sort makers','Sort series')}<div class="mkgrid" id="frgrid">${draw(q)}</div></div>`;
  const i=$('#frq');i.oninput=()=>{st.frQ=i.value;$('#frgrid').innerHTML=draw(i.value.toLowerCase())};
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.frSort=b.dataset.azs;viewFranchises(gm)});
 }
 // ---------- condition scales for markets ----------
 const COND_PRESETS={
@@ -12380,14 +12409,14 @@ function pinDesigners(PB){const C={};PB.forEach(m=>pinDes(m).forEach(n=>{const x
 async function viewPGenres(){
  const PB=await load('data/pinball.json');const by={};PB.forEach(m=>pinGen(m).forEach(g=>(by[g]=by[g]||[]).push(m)));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / By genre</p>${pinLinks('pgenres')}${BHEAD('pinball','Genres','Machines grouped by what they are about, from baseball to monsters. A machine can sit in more than one genre.','')}${BSRCH('pgq','Search all machines','','Search machines')}
- <div class="eragrid gengrid">${PGEN.filter(g=>by[g[0]]).map(([k,n,,d],ix)=>{const L=by[k];const top=[...L].sort((a,b)=>(b.pr||0)-(a.pr||0)).slice(0,5);const c=PINC[ix%PINC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} machines</span></div><p class="erad">${esc(d)}</p>
+ <div class="eragrid gengrid">${PGEN.filter(g=>by[g[0]]).sort((a,b)=>azKey(a[1]).localeCompare(azKey(b[1]),undefined,{numeric:true})).map(([k,n,,d],ix)=>{const L=by[k];const top=[...L].sort((a,b)=>(b.pr||0)-(a.pr||0)).slice(0,5);const c=PINC[ix%PINC.length];return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(n)}</h2><span class="small">${fmt(L.length)} machines</span></div><p class="erad">${esc(d)}</p>
   <div class="eratop">${top.map(m=>`<a href="#pm-${m.i}"><b>${esc(m.t)}</b><small>${esc(m.mf)}${m.y?', '+m.y:''}</small></a>`).join('')}</div>
   <a class="pbtn" href="#pinball-all" data-gogen="${k}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
  app.querySelectorAll('[data-gogen]').forEach(a=>a.onclick=()=>{st.pa={...(st.pa||{}),q:'',era:'all',mk:'all',d:'all',g:a.dataset.gogen,shown:100}});
  const q=$('#pgq');if(q)q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.pa={...(st.pa||{}),q:q.value,era:'all',g:'all',shown:100};NAV.h='pinball-all'}};
 }
 async function viewPDesigners(){
- const PB=await load('data/pinball.json');const L=pinDesigners(PB);const srt=st.pdSort||'big';
+ const PB=await load('data/pinball.json');const L=pinDesigners(PB);const srt=st.pdSort||'az';
  const card=x=>{const mk=Object.entries(x.mk).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>e[0]).join(', ');return `<a class="mkcard" href="#pinball-all" data-godes="${esc(x.n)}" style="--gt:${ptint(x.n)};--mc:${pmc(x.n)}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} machine${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}${mk?', '+esc(mk):''}</span></a>`};
  const draw=v=>azGrid(srt==='big'?L.slice(0,v?400:120):L,card,v,srt).replace('No maker matches that.','No designer matches that.');
  const bind=()=>{bindAz();app.querySelectorAll('[data-godes]').forEach(a=>a.onclick=()=>{st.pa={...(st.pa||{}),q:'',era:'all',mk:'all',g:'all',d:a.dataset.godes,shown:100}})};
@@ -12401,7 +12430,7 @@ const ptint=n=>`color-mix(in srgb,${pmc(n)} 20%,#121110)`;
 const azKey=n=>n.replace(/^[^A-Za-z0-9]+/,'').toUpperCase();
 function azGrid(L,card,v,sort){let X=L.filter(x=>!v||x.n.toLowerCase().includes(v));if(!X.length)return '<p class="empty">No maker matches that.</p>';
  if(sort==='big')return `<div class="mkgrid">${X.map(card).join('')}</div>`;
- X=[...X].sort((a,b)=>azKey(a.n).localeCompare(azKey(b.n)));const G={};X.forEach(x=>{const k=/^[A-Z]/.test(azKey(x.n))?azKey(x.n)[0]:'#';(G[k]=G[k]||[]).push(x)});const ks=Object.keys(G).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
+ X=[...X].sort((a,b)=>azKey(a.n).localeCompare(azKey(b.n),undefined,{numeric:true}));const G={};X.forEach(x=>{const k=/^[A-Z]/.test(azKey(x.n))?azKey(x.n)[0]:'#';(G[k]=G[k]||[]).push(x)});const ks=Object.keys(G).sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b));
  return `${v?'':`<nav class="azbar" aria-label="Jump to letter">${ks.map(k=>`<a href="javascript:void 0" data-az="${k}">${k}</a>`).join('')}</nav>`}${ks.map(k=>`<section class="azsec" id="az-${k==='#'?'num':k}"><h3>${k}</h3><div class="mkgrid">${G[k].map(card).join('')}</div></section>`).join('')}`}
 function bindAz(){app.querySelectorAll('[data-az]').forEach(a=>a.onclick=()=>{const el=document.getElementById('az-'+(a.dataset.az==='#'?'num':a.dataset.az));if(el){const bar=app.querySelector('.azbar');const off=bar?bar.getBoundingClientRect().bottom-Math.max(0,bar.getBoundingClientRect().top)+(parseFloat(getComputedStyle(bar).top)||0)+8:90;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'smooth'})}})}
 const azSeg=(cur)=>`<div class="seg azseg" role="group" aria-label="Sort makers"><button type="button" data-azs="az" class="${cur==='az'?'on':''}" aria-pressed="${cur==='az'}">A to Z</button><button type="button" data-azs="big" class="${cur==='big'?'on':''}" aria-pressed="${cur==='big'}">Most first</button></div>`;
@@ -12424,7 +12453,7 @@ async function viewPEras(){
  const eq=$('#peq');if(eq)eq.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.pa={...(st.pa||{}),q:eq.value,era:'all',shown:100};NAV.h='pinball-all'}};
 }
 async function viewPinAll(){
- const PB=await load('data/pinball.json'),meta=await load('data/pinball_meta.json');const f=st.pa=Object.assign({q:'',era:'all',mk:'all',g:'all',d:'all',pl:'all',made:'all',sort:'prod',shown:100},st.pa||{});
+ const PB=await load('data/pinball.json'),meta=await load('data/pinball_meta.json');const f=st.pa=Object.assign({q:'',era:'all',mk:'all',g:'all',d:'all',pl:'all',made:'all',sort:'az',shown:100},st.pa||{});
  const DS=pinDesigners(PB).filter(x=>x.c>=5||x.n===f.d).sort((a,b)=>a.n.localeCompare(b.n));
  const makers=meta.makers.filter(x=>x.n!=='Unknown'&&(x.c>=8||(x.y1||0)>=2015)).sort((a,b)=>a.n.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.n.replace(/^[^A-Za-z0-9]+/,''),undefined,{sensitivity:'base'}));
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#pinball">Pinball</a> / All machines</p>${pinLinks('pinball-all')}${BHEAD('pinball','All machines',`Search all ${fmt(PB.length)} machines. Pick one to open its market.`,'')}${BSRCH('paq','Title, theme, designer or nickname, like TAF or Lawlor',f.q,'Search machines')}
@@ -12434,7 +12463,7 @@ async function viewPinAll(){
  <select id="pad" aria-label="Designer"><option value="all">All designers</option>${DS.map(x=>`<option${f.d===x.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>
  <select id="papl" aria-label="Players"><option value="all">Any players</option><option value="1"${f.pl==='1'?' selected':''}>1 player</option><option value="2"${f.pl==='2'?' selected':''}>2 players</option><option value="4"${f.pl==='4'?' selected':''}>4 or more</option></select>
  <select id="pamade" aria-label="Number made">${PMADE.map(([k,l])=>`<option value="${k}"${f.made===k?' selected':''}>${esc(l)}</option>`).join('')}</select>
- <select id="pasort" aria-label="Sort"><option value="prod"${f.sort==='prod'?' selected':''}>Most made first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
+ <select id="pasort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="prod"${f.sort==='prod'?' selected':''}>Most made first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Era">${[['all','Any era'],...ERAS.map(([e])=>[e,e])].map(([v,l])=>`<button type="button" class="pill${f.era===v?' on':''}" data-pera="${esc(v)}" aria-pressed="${f.era===v}">${esc(l)}</button>`).join('')}</div>
  <div id="pares"></div></div>`;
  const draw=()=>{const W=f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -12524,7 +12553,7 @@ async function viewCars(){
  app.querySelectorAll('[data-gobs]').forEach(b=>b.onclick=()=>{st.ca={...(st.ca||{}),bs:b.dataset.gobs,shown:100};NAV.h='cars-all'});
 }
 async function viewCarsAll(){
- const CA=await load('data/cars.json'),MK=await carMakes();const f=st.ca=Object.assign({q:'',mk:'all',bs:'all',dec:'all',cls:'all',stat:'all',sort:'col',shown:100},st.ca||{});
+ const CA=await load('data/cars.json'),MK=await carMakes();const f=st.ca=Object.assign({q:'',mk:'all',bs:'all',dec:'all',cls:'all',stat:'all',sort:'az',shown:100},st.ca||{});
  const cls=e=>CTIER.luxe.includes(e.mk)?'exotic':CTIER.prem.includes(e.mk)?'premium':'everyday';
  const decs=[...new Set(CA.flatMap(carDecs))].sort((a,b)=>b-a);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#cars">Cars</a> / All cars</p>${carLinks('cars-all')}${BHEAD('cars','All cars',`Search all ${fmt(CA.length)} models. Pick one to open its market.`,'')}${BSRCH('caq','Make or model, like bronco or 911',f.q,'Search cars')}
@@ -12532,7 +12561,7 @@ async function viewCarsAll(){
  <select id="cadec" aria-label="Decade"><option value="all">Any year</option>${decs.map(d=>`<option value="${d}"${String(f.dec)===String(d)?' selected':''}>${d}s</option>`).join('')}</select>
  <select id="cacls" aria-label="Class"><option value="all">Any class</option>${[['exotic','Exotic'],['premium','Premium'],['everyday','Everyday']].map(([k,l])=>`<option value="${k}"${f.cls===k?' selected':''}>${l}</option>`).join('')}</select>
  <select id="castat" aria-label="Status"><option value="all">Old and new</option>${[['col','Collector cars'],['cur','Still made'],['gone','No longer made']].map(([k,l])=>`<option value="${k}"${f.stat===k?' selected':''}>${l}</option>`).join('')}</select>
- <select id="casort" aria-label="Sort"><option value="col"${f.sort==='col'?' selected':''}>Collector cars first</option><option value="az"${f.sort==='az'?' selected':''}>A to Z by make</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
+ <select id="casort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z by make</option><option value="col"${f.sort==='col'?' selected':''}>Collector cars first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option></select></div>
  <div class="pchips agdec" role="group" aria-label="Body style">${[['all','Any body'],...BSORD.map(b=>[b,b])].map(([v,l])=>`<button type="button" class="pill${f.bs===v?' on':''}" data-cbs="${esc(v)}" aria-pressed="${f.bs===v}">${esc(l)}</button>`).join('')}</div><div id="cares"></div></div>`;
  const draw=()=>{const W=f.q.toLowerCase().split(/\s+/).filter(Boolean);
   let L=CA.filter(e=>(f.mk==='all'||e.mk===f.mk)&&(f.bs==='all'||e.bs.includes(f.bs))&&(f.cls==='all'||cls(e)===f.cls)&&(f.stat==='all'||(f.stat==='col'?!!e.col:f.stat==='cur'?carY1(e)>=2024:carY1(e)<2024))&&(f.dec==='all'||carDecs(e).includes(+f.dec))&&(!W.length||W.every(w=>carHit(e,w))));
@@ -12669,12 +12698,15 @@ async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf
 /* market hero (JD, Dec 13): title, then the intro line, then Join, its right edge lined up with the end of the title's text
    (the right of its longest line). Measured, so it holds at every width and when the title wraps; the page may be part
    docked (a uniform scale on the hero), so the measure is divided by that scale */
-function heroJoin(){app.querySelectorAll('.mjrow').forEach(r=>{const b=r.firstElementChild,t=r.parentElement&&r.parentElement.querySelector(':scope>h1');if(!b||!t)return;
+function heroJoin(){heroFit();app.querySelectorAll('.mjrow').forEach(r=>{const b=r.firstElementChild,t=r.parentElement&&r.parentElement.querySelector(':scope>h1');if(!b||!t)return;
  if(r.closest('.mhl')){r.style.justifyContent='';b.style.marginLeft='';return}
  const rg=document.createRange();rg.selectNodeContents(t);const R=[...rg.getClientRects()].filter(x=>x.width>0);if(!R.length)return;
  const right=Math.max(...R.map(x=>x.right)),hb=r.getBoundingClientRect(),s=r.offsetWidth?hb.width/r.offsetWidth:1;
  r.style.justifyContent='flex-start';b.style.marginLeft=Math.max(0,Math.round((right-hb.left)/(s||1)-b.offsetWidth))+'px'})}
 addEventListener('resize',()=>{clearTimeout(heroJoin.t);heroJoin.t=setTimeout(heroJoin,60)});
+/* phones: the hero's buttons share one line; step the type down a half point at a time until they fit (never below 11px) */
+function heroFit(){app.querySelectorAll('.mhl>.mjrow').forEach(r=>{r.style.removeProperty('--mjfs');if(innerWidth>760)return;
+ const over=()=>[...r.children].some(b=>b.scrollWidth>b.clientWidth+1)||r.scrollWidth>r.clientWidth+1;let f=14;while(over()&&f>11){f-=.5;r.style.setProperty('--mjfs',f+'px')}})}
 /* MARKET HERO, one layout for every market and width (JD, Dec 13 night). The page's markup is regrouped before it paints:
    the Market / Explore bar, then two halves: left the title, the intro and Join (pegged to the half's right edge, last row),
    centred top to bottom; right the market's picture, scaled to its half at every width, phones included. The old per-width
@@ -13292,6 +13324,15 @@ function unfreeze(y){pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute
  const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
 function setPull(p){curP=p;const t=`translate3d(${p}px,0,0)`;app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
 function endPull(y){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unfreeze(y)}
+/* safety net (JD, Dec 15: "cannot scroll", "lost bottom toolbar"): a back swipe or menu drag turns the page into a still window
+   (position fixed, no scrolling) and moves the header and bottom bar with it. If a gesture is ever cut off before it puts the page
+   back (the phone took the touch, the app went to the background), the page stayed frozen. Undo it once nothing is moving */
+{let lastT=Date.now();const t=()=>{lastT=Date.now()};addEventListener('touchstart',t,{passive:true,capture:true});addEventListener('touchend',t,{passive:true,capture:true});addEventListener('touchcancel',t,{passive:true,capture:true});
+ const heal=force=>{const d=document.getElementById('ckdrawer');if(d&&!d.hidden)return;if(!force&&(pulling||anim||Date.now()-lastT<2500))return;
+  const stuck=frozen||document.body.classList.contains('ckback')||document.body.classList.contains('ckdraw')||(app.style.position==='fixed')||(app.style.transform&&app.style.transform!=='none');
+  if(stuck){try{endPull()}catch(e){}if(app.style.position==='fixed'||(app.style.transform&&!/^translate3d\(0px, 0px, 0px\)$|^none$/.test(app.style.transform)))app.removeAttribute('style');else app.style.removeProperty('transform');document.querySelectorAll('.ckunder').forEach(u=>u.remove());const tb=document.getElementById('tabbar'),h=document.querySelector('header');if(tb)tb.style.transform='';if(h)h.style.transform=''}};
+ setInterval(()=>heal(false),1000);addEventListener('ck:routed',()=>setTimeout(()=>heal(false),2600));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)heal(true)});addEventListener('pageshow',()=>heal(true))}
 function drawerEls(){let d=document.getElementById('ckdrawer'),sc=document.querySelector('.ckscrim');
  if(!d){d=document.createElement('aside');d.id='ckdrawer';d.className='ckdrawer';d.setAttribute('aria-label','Menu');d.hidden=true;document.body.appendChild(d);
   d.addEventListener('click',e=>{const t=e.target.closest('[data-dkmine]');if(t){dkMineOpen=!dkMineOpen;t.setAttribute('aria-expanded',dkMineOpen);const l=d.querySelector('.dkmlist');if(l)l.hidden=!dkMineOpen;return}
@@ -14499,7 +14540,8 @@ async function openCollAddItem(coll,done,fromSess){
   if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${[...MKKINDS].sort((a,b)=>AZ(a[1],b[1])).map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
   let groups;if(f.view==='games'||f.view==='hw'||f.view==='pokemon'||f.view==='mtg'){const G=new Map();[...L].sort((a,b)=>AZ(a.n,b.n)).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>AZ(a[0],b[0]))}
-  else groups=[[f.view==='pinball'||f.view==='arcade'||f.view==='phones'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',(f.view==='cars'?[...L]:[...L].sort((a,b)=>b.pop-a.pop).slice(0,30)).sort((a,b)=>AZ(a.n,b.n)).slice(0,200)]];
+  /* every maker, brand or line big enough to browse, A to Z (JD, Dec 15: Apple was missing because only the 30 with the most models showed) */
+  else groups=[[{pinball:'Makers',arcade:'Makers',phones:'Brands',cars:'Makes'}[f.view]||'Lines',L.filter(c=>f.view==='cars'||f.view==='funko'||c.pop>=(f.view==='phones'?10:8)).sort((a,b)=>AZ(a.n,b.n)).slice(0,300)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const draw=()=>{box.innerHTML=`<div class="sheet post mkpick" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}
@@ -14955,7 +14997,7 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
   const P=LF.bk.parentElement;if(M.some(m=>m.target===P||(m.target.classList&&m.target.classList.contains('ghead'))))lfRe()}).observe(app,{childList:true,subtree:true});
  /* settle open or docked once scrolling stops part-way, the way you were going: up docks past 20%, down opens past 20% */
  const ease=t=>1-Math.pow(1-t,3);
- function settle(){if(!LF.on||LF.touch||LF.mom||LF.anim)return;const y=scrollY;if(y<=0||y>=LF.S)return;const f=y/LF.S,to=(LF.dir>=0?f>.06:f>.8)?LF.S:0,t0=performance.now(),dur=Math.round(180+200*Math.abs(to-y)/LF.S);
+ function settle(){if(!LF.on||LF.touch||LF.mom||LF.anim)return;const y=scrollY;if(y<=0||y>=lfS()-1)return;const f=y/LF.S,to=(LF.dir>=0?f>.06:f>.8)?LF.S:0,t0=performance.now(),dur=Math.round(180+200*Math.abs(to-y)/LF.S);
   const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,Math.round(y+(to-y)*ease(k)));lfApply();if(k<1&&LF.anim)LF.anim=requestAnimationFrame(step);else LF.anim=0};LF.anim=requestAnimationFrame(step)}
  /* Dock click (Dec 11, JD: "no matter how hard or soft the user scrolls up, the panel clicks to the top, never over-scrolls
     or keeps going unless they scroll again"). While the board is below the header, a drag anywhere on the page (header or
@@ -14966,7 +15008,11 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  /* the list that scrolls under the finger inside the docked panel, if any */
  const lfScroller=g=>{for(let e=g;e&&e!==app;e=e.parentElement){if(e.scrollHeight>e.clientHeight+1){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll')return e}}return null};
  const flush=()=>{pr=0;if(!T)return;try{window.scrollTo(0,T.py);lfApply()}catch(e){T=null}};
- const move=(o,a)=>{o.py=Math.max(0,Math.min(LF.S,o.py+a));if(!pr)pr=requestAnimationFrame(flush)};
+ /* the dock as the page stands now (JD, Dec 15). On iPhone the page can end a little above the measured dock (Safari's bar
+    shrinking, a later re-cut), and then a docked panel read as 'not docked' and every upward swipe in its list was
+    held for the page, which could not move: the list would not scroll. Use whichever comes first */
+ const lfS=()=>Math.max(1,Math.min(LF.S,document.documentElement.scrollHeight-innerHeight));
+ const move=(o,a)=>{o.py=Math.max(0,Math.min(lfS(),o.py+a));if(!pr)pr=requestAnimationFrame(flush)};
  function stopMom(){if(LF.mom){cancelAnimationFrame(LF.mom.raf);LF.mom=0}}
  const glide=(to,v)=>{const y=scrollY,d=Math.abs(to-y);if(d<1){if(to!==y)window.scrollTo(0,to);lfApply();return}
   /* ease-out cubic starts at 3·d/dur px per ms, so this duration matches the finger's speed */
@@ -14977,7 +15023,7 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
   if(!g||!g.closest||!app.contains(g)||g.closest('input,textarea,select,[contenteditable],#l2m'))return;
   /* docked (JD, Dec 12): a pull down inside the panel, once the list under the finger is at its top, pulls the whole panel back
      down to show the page above it, the same way it came up, instead of stretching the list away from its top */
-  if(scrollY>LF.S+1)return;const dk=scrollY>=LF.S-1,sc=dk?lfScroller(g):null;if(sc&&sc.scrollTop>0)return;
+  const S=lfS();if(scrollY>S+1)return;const dk=scrollY>=S-1||!!(LF.bk&&LF.bk.classList.contains('attop')),sc=dk?lfScroller(g):null;if(sc&&sc.scrollTop>0)return;
   const t=e.touches[0];T={x0:t.clientX,y0:t.clientY,fy:t.clientY,mode:0,V:[],py:scrollY,dk,sc}},{passive:true});
  document.addEventListener('touchmove',e=>{if(!T)return;const t=e.touches[0];
   if(!T.mode){const dx=t.clientX-T.x0,dy=t.clientY-T.y0;if(!dx&&!dy)return;if(T.dk?dy>0&&dy>=Math.abs(dx)&&!(T.sc&&T.sc.scrollTop>0):dy<0&&-dy>=Math.abs(dx)){T.mode=1;T.py=scrollY}else{T=null;return}}
@@ -14986,8 +15032,8 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
   try{window.scrollTo(0,o.py);lfApply()}catch(x){return}
   const now=o.V.length?o.V[o.V.length-1][0]:0,R=o.V.filter(v=>now-v[0]<100),v=R.length>1?R.reduce((s,x)=>s+x[1],0)/Math.max(16,now-R[0][0]):0;
   /* from docked, a short tug springs back unless it was a real flick down */
-  if(o.dk&&LF.S-o.py<48&&v>-.6){glide(LF.S,.5);return}
-  if(v>.05)glide(LF.S,v);else if(v<-.05)glide(0,v);else{clearTimeout(end.t);end.t=setTimeout(settle,60)}};
+  const S=lfS();if(o.dk&&S-o.py<48&&v>-.6){glide(S,.5);return}
+  if(v>.05)glide(S,v);else if(v<-.05)glide(0,v);else{clearTimeout(end.t);end.t=setTimeout(settle,60)}};
  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
 })();
 
@@ -15131,7 +15177,7 @@ function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
   <section class="mpcard mpchc"><h3 class="mph2">Buyers and sellers</h3>${mpChart([{a:bu.a,cls:'ka',label:'Buyers'},{a:se.a,cls:'kb',label:'For sale'}],{from:A.tf[4],label:'Buyers and sellers over '+A.tf[1]})}</section></div>`;
  const R=rng('mpgl'+key+S.tf+D.W.key),days=A.tf[2],sw=Math.min(.45,.03+days/365*.42),M=D.I.slice(0,150).map(x=>({x,c:(R()-.5)*2*sw*100})),up=[...M].sort((a,b)=>b.c-a.c).slice(0,5),dn=[...M].sort((a,b)=>a.c-b.c).slice(0,5);
  const mv=L=>L.map(({x,c})=>`<a class="mpli" ${mpGo(x,'market')}><span><b>${esc(x.t)}</b> <small>${esc(x.sub)}</small></span><span class="mpliv"><b>${money(x.fv())}</b>${mpPct(c)}</span></a>`).join('');
- h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Top gainers <small>fair value, ${A.tf[1]}</small></h3>${mv(up)}</section><section class="mpcard mplist"><h3 class="mph2">Top losers <small>fair value, ${A.tf[1]}</small></h3>${mv(dn)}</section></div>`;
+ h+=`<div class="mpgrid2"><section class="mpcard mplist"><h3 class="mph2">Top risers <small>fair value, ${A.tf[1]}</small></h3>${mv(up)}</section><section class="mpcard mplist"><h3 class="mph2">Top fallers <small>fair value, ${A.tf[1]}</small></h3>${mv(dn)}</section></div>`;
  const pk=D.I.slice(0,12)[Math.floor(rng('mprw'+S.tf+D.W.key+key)()*12)],rv=pk&&pk.r.likes[0];
  const ups=D.I.filter(x=>x.rk<=100&&x.mv>0).sort((a,b)=>b.mv-a.mv).slice(0,3),dns=D.I.filter(x=>x.rk<=100&&x.mv<0).sort((a,b)=>a.mv-b.mv).slice(0,2),nw=D.I.filter(x=>x.nw).slice(0,1);
  /* most watched (on people's watchlists now) and most viewed (views in the period), Dec 11 */
@@ -15409,7 +15455,10 @@ function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el
   const k=1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
   {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+1.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
   /* a pinned sheet docks at the end of the page: its top must end within the header's last pixel (never a gap, never more than 1px under); if a size change left it off, correct the cut once */
-  if(ph&&p.classList.contains('mppin')){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t<h||t>=h+1)&&Math.abs(t-h)<8)pinCut(p,h)}};
+  /* never while a finger is down or the page or a list is still moving (JD, Dec 15): re-cutting resizes the docked list, and on
+     iPhone a list resized mid-scroll drops the gesture, so it looked stuck. Wait for a still moment, and at most every 1.5s */
+  if(ph&&p.classList.contains('mppin')&&!LF.touch&&performance.now()-lastMove>450&&performance.now()-(p._pcT||0)>1500){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t<h||t>=h+1)&&Math.abs(t-h)<8){p._pcT=performance.now();pinCut(p,h)}}};
+ let lastMove=0;const mark=()=>{lastMove=performance.now()};addEventListener('scroll',mark,{passive:true,capture:true});addEventListener('touchmove',mark,{passive:true,capture:true});
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';
@@ -15785,7 +15834,14 @@ function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidd
  addEventListener('ck:routed',()=>{mkpClose();mkpUpdate()});addEventListener('resize',()=>{clearTimeout(mkpCentre.t);mkpCentre.t=setTimeout(mkpCentre,100)});try{document.fonts&&document.fonts.ready.then(mkpCentre)}catch(e){}mkpUpdate()}}
 window.addEventListener('hashchange',route);
 /* a filter that is set (not "all") is lit; the sort menu never is */
-const litSel=root=>(root||document).querySelectorAll('.agbar select').forEach(x=>{if(x.getAttribute('aria-label')!=='Sort')x.classList.toggle('on',x.value!=='all')});
+/* filter menus that are lists of names run A to Z (JD, Dec 15). The first option ("All ...", "Not exclusive", "Regular only") stays
+   on top and "<unknown>" goes last; menus with a natural order (eras, decades, sizes, rarity, card colours) are left alone */
+const AZSEL=['agpub','pag','aramk','arabrd','pnaform','pnaos','pkaty','mtaty','fax','favar'];
+function azSel(root){AZSEL.forEach(id=>{const x=(root||document).querySelector('#'+id);if(!x||x.dataset.azd)return;x.dataset.azd='1';const v=x.value;
+ const O=[...x.options],keep=O.filter((o,i)=>i===0||/^(all|any|every|not |regular only)/i.test(o.text.trim())),rest=O.filter(o=>!keep.includes(o));
+ const key=o=>o.text.trim().replace(/^[^A-Za-z0-9<]+/,'');rest.sort((a,b)=>{const ua=/^<?unknown>?$/i.test(key(a)),ub=/^<?unknown>?$/i.test(key(b));return ua-ub||key(a).localeCompare(key(b),undefined,{sensitivity:'base',numeric:true})});
+ [...keep,...rest].forEach(o=>x.appendChild(o));x.value=v})}
+const litSel=root=>{try{azSel(root)}catch(e){}(root||document).querySelectorAll('.agbar select').forEach(x=>{if(x.getAttribute('aria-label')!=='Sort')x.classList.toggle('on',x.value!=='all')})};
 document.addEventListener('change',e=>{const x=e.target;if(x&&x.matches&&x.matches('.agbar select'))litSel(x.closest('.agbar'))});
 new MutationObserver(()=>litSel(app)).observe(app,{childList:true});
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});

@@ -11,7 +11,7 @@ def chk(c,m):
     print(('PASS ' if c else 'FAIL ')+m);ok=ok and c
 import locale
 def az(L):
-    bad=[(a,b) for a,b in zip(L,L[1:]) if a.lower().replace('.','')>b.lower().replace('.','')]
+    bad=[(a,b) for a,b in zip(L,L[1:]) if a.lower()>b.lower()]
     if bad:print('   out of order:',bad[:3])
     return not bad
 with sync_playwright() as pw:

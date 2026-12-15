@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797343361-9807 (Dec 15: phone header, A–Z pickers, Optional placeholder, no shelf fade)
+  - Latest version: 1797346808-081d (Dec 15b: A–Z lists, risers/fallers, hero buttons, quieter header, scroll safety)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2640,3 +2640,15 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Description (#asnote) / Note (#acnote): label has no 'optional'; placeholder just 'Optional'; nothing prefilled.
 - Explore shelves: edge fade mask removed (.bkexr .bkexsc mask none).
 - Tests: tools/check/dec15.py; tools/check/gfonts.py serves Google Fonts locally from @fontsource (fonts.googleapis blocked in sandbox).
+
+## Dec 15b — A–Z everywhere, risers/fallers, hero buttons, quieter header, scroll safety (1797346808-081d)
+- A–Z by default: every "All ..." page (games retro/modern, pinball, phones, arcade, Pokémon, cars, Funko, MTG) and the set checklists (Pokémon, MTG) open A to Z, with A to Z first in the Sort menu. Group pages default A to Z with the A to Z / Most first toggle: Makers, Every console (makers and consoles inside), Series (retro and modern), Publishers, Designers. Genres (modern, pinball, arcade) and phone Types are A to Z.
+- Filter menus that are name lists sort A to Z via azSel() in litSel (AZSEL ids: agpub, pag, aramk, arabrd, pnaform, pnaos, pkaty, mtaty, fax, favar); first option and All/Any/Not/Regular only stay on top, <unknown> last. Left in natural order: eras, decades, number made, rarity, MTG colours (WUBRG), Pokémon series/sets (newest first), regions, players.
+- Kept on purpose: market Top 100 and movers (ranked), Lots (deal order), watchlist and basket holdings (user's own sort), maker detail pages (by year), MTG sets by year.
+- azKey comparisons are numeric (7 before 187).
+- Add sheet: makers/brands/lines list shows every one big enough to browse (phones ≥10 models, arcade/pinball ≥8), A to Z, headed Brands/Makers/Lines/Makes. Apple was missing because only the top 30 by model count showed (Apple has 52 models, 48th).
+- Market Activity: "Top gainers/losers" → "Top risers/fallers".
+- Phone market hero: .mhl is display:contents on ≤760; Post a want / Place a sell / Join sit on one full-width row (grid row 5); heroFit() steps --mjfs from 14px down to 11px until they fit. A lone Join stays its own size at the right.
+- Phone header quieter: 54px, menu 34px/20px icon, wordmark Inter 500 17px, picker 34px Inter 500 14px, avatar 30px.
+- Scroll safety (JD: "cannot scroll up", "lost bottom toolbar" on iPhone; not reproducible in Chrome): lfS() = min(LF.S, real page end) for the dock check, move clamp and glides; docked also when the panel has .attop. The .attop watcher no longer re-cuts (pinCut) while touching or within 450ms of any scroll, and at most every 1.5s. A heal() watchdog undoes a frozen page (app fixed/transformed, body.ckback/ckdraw, tabbar/header transform) once nothing has moved for 2.5s, and at once on visibilitychange/pageshow (not while the drawer is open).
+- Tests: tools/check/dec15b.py (--shots). dec15.py A–Z compare no longer strips dots.
