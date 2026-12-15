@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797370942-54c9** (Dec 15: listing photos back on phones; keyboard Done; list padding; Explore divider)
+  - Latest version: **1797371519-53d4** (Dec 15: Sell in the picked row)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2753,3 +2753,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - .bxsp>.bxsl padding-top 14px (!important to beat the base 2px rule) so the first card clears the split's top line.
 - .bkex: border-top hairline centred in the gap (24/24; 16/16 in the phone Baskets sheet).
 - dec14b menu check now scrolls the preview ⋯ into view first (it sat just below the fold at 1000px tall).
+
+
+## Dec 15 (1797371519-53d4): Sell in the picked row
+- bkCopyMove: with exactly one pick (have side), that row is wrapped in .trpkw with a sibling "Sell ›" button (.cmsell, data-cmsell=k) absolutely placed where the price was. The price is hidden there and moves under the name ("… · $1,670"). The header pill was removed. dec15r updated; baskets/portfolio now uses the #pdin/#pdgo paid control.
