@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797353796-7e2e (Dec 15f: Baskets page cards and folding sections)
+  - Latest version: 1797354916-a3b2 (Dec 15g: basket items split; no price on lot items; empty basket Add)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2679,3 +2679,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - All my stuff (.bkall2) tighter: 12/14 padding, 44px collage, 24px value, 36px buttons, smaller sparkline on phones.
 - Section headers are .bkfold buttons with a chevron. Phones: tap to fold, remembered in localStorage ck-bkfold {c1,c2,c3}; folded shows only the header. Desktop (≥761): never folds (chevron hidden, no clicks), columns stay equal height; the grey tray behind the cards is gone there, the ghost "＋ New" fills the rest.
 - Test: tools/check/dec15f.py.
+
+## Dec 15g — In this basket split, lot items unpriced, empty basket Add (1797354916-a3b2)
+- Someone's basket page (MODE shelf), "In this basket": .bxsplit with .bxsp grid 50/50 (min(72vh,620px) high). Left .bxsl rows (.bxli: 40px art, name, condition); right .bxsv scroll-snap previews (.bxpv: square art, name, condition · sub, "Worth about $fair", .bxpvgo "See the listing ›" to #post-… or "See the details", plus the page's per-item actions). bxSplitBind(): a row tap scrolls its preview to the top and lights the row; scrolling the previews moves the highlight. Replaces the .bxtile card wall (bxTile kept, unused there).
+- Item listing (#post-…) that sells only inside a lot (BKW, not private): no price line. Instead a "Part of a lot" chip (want: "On a want list") and "No price on its own. The price covers all N together". The basket box and the buy bar still carry the lot price. Piece listings keep their own price.
+- Own basket card, empty: no Sell some / Sell These / Post Want Listings; .pfacts.pfnone makes Add fill the row in the muted green (--mbuy), labelled "Add items" (want: "Add what you’re after").
+- Tests: tools/check/dec15g.py; dec14_batch now checks no .bxtile cards instead of no "See the listing".

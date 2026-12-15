@@ -25,9 +25,9 @@ with sync_playwright() as pw:
         # public want basket
         pg.goto(BASE+'#basket-l3');pg.wait_for_timeout(3000)
         txt=pg.locator('#app').inner_text();chk('I have these items' in txt and 'fill it' not in txt,'I have these items')
-        chk(pg.locator('text=See the listing').count()==0,'no See the listing')
+        chk(pg.locator('.bxtile').count()==0,'no item cards with buttons (Dec 15: split list + preview instead)')
         pg.goto(BASE+'#basket-l4');pg.wait_for_timeout(3000)
-        chk(pg.locator('text=See the listing').count()==0,'no See the listing (sale lot)')
+        chk(pg.locator('.bxtile').count()==0,'no item cards (sale lot)')
         c=rect(pg,'.ppwho');bb=rect(pg,'.ppwhob');av=rect(pg,'.ppwho .av')
         chk(bb['r']<=c['r']-8 and abs((bb['t']+bb['h']/2)-(av['t']+av['h']/2))<6,'poster buttons inside and centred %s %s'%(round(bb['r']),round(c['r'])))
         if SHOT:pg.evaluate("document.querySelector('.ppwho').scrollIntoView({block:'center'})");pg.wait_for_timeout(300);pg.screenshot(path='/tmp/ks/b14_poster_%s.png'%tag)
