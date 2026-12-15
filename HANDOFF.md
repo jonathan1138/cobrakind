@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797357280-122d (Dec 15j: basket previews as a slot-machine wheel)
+  - Latest version: 1797358459-4dcd (Dec 15k: wheel neighbours 75% / 30%; Optional comments)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2700,3 +2700,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - In this basket previews: wheel() in bxSplitBind runs on every scroll frame. For each preview, d = distance of its centre from the pane's middle in half-pane units; k = min(1,|d|). It sets rotateX(-d·32°, clamped ±1.4), scale 1-0.2k, opacity 1-0.6k and grayscale 0.8k. .bxsv has perspective 900px. With reduced motion: scale and fade only, no tilt. Cards beyond 1.4 are left as they were (no style churn).
 - Each article sits in a plain .bxpvs holder that carries scroll-snap-align:center, so a tilted card never shifts its rest point (snapping used the transformed box before).
 - The Dec 15i class-based fade is replaced by this; .cur still hides the Listed tag on the others.
+
+## Dec 15k — wheel neighbours smaller, rating hint (1797358459-4dcd)
+- Wheel: k = min(1,|d|/0.55), so the neighbours reach full step-back at their resting place. Scale is 1-0.25k (neighbours 75%), opacity 1-0.7k (30%), tilt 28°. The same scale applies with reduced motion (no tilt).
+- Deal rating comment (#dnote): placeholder "Optional comments" in grey (was "Like: Smooth deal, exactly as described").
+- dec15g.py checks neighbours ≤0.31 opacity and 75% width.
