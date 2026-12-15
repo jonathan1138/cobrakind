@@ -7727,6 +7727,9 @@ html body .bxpva.bxfit{aspect-ratio:auto;align-self:center;margin:6px auto 0;bor
 html body .bxpv.bxtight .bxpvb>small{display:none}
 html body .bxpv.bxtight .pfpdb{flex-direction:row;flex-wrap:wrap;column-gap:6px;align-items:baseline}html body .bxpv.bxtight .pfpdb i{flex-basis:100%}
 html body .bxpv.bxtight .pfpdb{padding:5px 9px}
+
+/* a red reminder under each holding until what you paid is set (JD, Dec 15) */
+html body .bxln>i.bxpdr{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--dnc);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -14650,7 +14653,7 @@ async function viewColl(id){
   <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
   <div class="pfpvact"><a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'Details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':`<button type="button" class="pbtn sm pdm${pd?'':' need'}" data-pfpaid="${x.k}">${pd?'What I paid: '+money(pd)+' · change':'What I paid · <b>Please set</b>'}</button>`}${actsOf(x)}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}${W?'':`<button type="button" class="pbtn sm" data-pfcopy="${x.k}">Copy or move</button>`}</div></details></div></div></article></div>`};
- const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${x.art}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}</small></span></button>`;
+ const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${x.art}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}</small>${W||x.sold||(x.mi&&x.mi.paid>0)?'':'<i class="bxpdr">Set price paid</i>'}</span></button>`;
  const UPA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
  const pfSplit=L=>`<div class="bxsp pfsplit"><div class="bxsl" role="list">${L.map(pfLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden>${UPA}</button><div class="bxsv" tabindex="0" aria-label="Item previews">${L.map(pfPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${L.length>1?'':' hidden'}>${UPA.replace('M6 15l6-6 6 6','M6 9l6 6 6-6')}</button></div></div>`;
  const PCS=bkMode(c)==='pieces',MKS=bkMkts(cc.live),nL=cc.live.length,shown=mineC&&(sale?(mineC.sale&&mineC.sale.prev):mineC.vis)==='show';

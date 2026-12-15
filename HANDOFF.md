@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797365503-e7f2** (Dec 15: Holdings preview cards fit the pane; slim message board row)
+  - Latest version: **1797366228-aa26** (Dec 15: red Set price paid reminder in the Holdings list)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2730,3 +2730,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - bxSplitBind fit(): each preview card fits the pane between the arrows (room = pane − 90px). The picture shrinks first, kept square and centred (.bxfit, min 64px). On short panes .bxtight drops the card's second line. A ResizeObserver refits and recentres on dock/undock.
 - Phone card text: "Worth $X +%" / "Would cost $X" (no "about"), one-line ellipses, Top bid line hidden on phones, the paid box guide reads "Last sold $X".
 - Holdings sheet on phones: message board one 46px row, footnote hidden; desktop keeps the footnote. Test tools/check/dec15q.py (4 phone sizes, both themes).
+
+
+## Dec 15 (1797366228-aa26): red reminder
+- pfLi: unpriced, unsold holdings (not want lists) get <i class="bxpdr">Set price paid</i> in --dnc red under price · condition on the left of the Holdings preview; it goes once a price is set. Checked in dec15p.py.

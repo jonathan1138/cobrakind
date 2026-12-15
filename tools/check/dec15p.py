@@ -29,6 +29,9 @@ with sync_playwright() as pw:
         C=pg.evaluate("[...document.querySelectorAll('.pfsplit .bxpv .pfpdb')].map(b=>b.className.split(' ').pop()+':'+b.innerText.replace(/\\n/g,' '))")
         chk(len(C)==4 and sum(c.startswith('need') for c in C)==3 and any(c.startswith('set') and '$1,500' in c for c in C) and all(('Last sold' in c or 'Fair value' in c) for c in C if c.startswith('need')),f'{tag}: every preview card asks for what you paid, with a guide price {C}')
         if SH:pg.screenshot(path=f'/tmp/ks/d15p_card_{tag}.png')
+        RB=pg.evaluate("[...document.querySelectorAll('.pfsplit .bxli')].map(b=>(b.querySelector('b').textContent)+':'+!!b.querySelector('.bxpdr'))")
+        chk(sorted(RB)==sorted(['Gorgar:true','Fathom:false','Contra:true','Super Mario World:true']),f'{tag}: red Set what you paid reminder on the left for unpriced items only {RB}')
+        cl=pg.evaluate("getComputedStyle(document.querySelector('.pfsplit .bxpdr')).color");print('   reminder colour',cl)
         # ⋯ menu: What I paid first
         pg.evaluate("document.querySelector('.pfsplit .bxpv.cur .pfm>summary').click()");pg.wait_for_timeout(500)
         M=pg.evaluate("[...document.querySelectorAll('#intm .pfmsb button,#intm .pfmsb a')].map(b=>b.textContent.trim())")
@@ -47,6 +50,8 @@ with sync_playwright() as pw:
         pg.click('#pdgo');pg.wait_for_timeout(1500)
         C2=pg.evaluate("[...document.querySelectorAll('.pfsplit .bxpv .pfpdb.set')].map(b=>b.innerText.replace(/\\n/g,' '))")
         chk(any('$2,400' in c for c in C2),f'{tag}: saved, the card shows it {C2}')
+        chk(pg.evaluate("[...document.querySelectorAll('.pfsplit .bxli')].filter(b=>/Gorgar/.test(b.textContent)).every(b=>!b.querySelector('.bxpdr'))"),f'{tag}: the reminder goes once it is set')
+        if SH:pg.screenshot(path=f'/tmp/ks/d15p_rem_{tag}.png')
         # details card: big gallery with every photo
         pg.evaluate("document.querySelectorAll('.pfsplit .bxli').forEach((b,i)=>{if(/Gorgar/.test(b.textContent))b.click()})");pg.wait_for_timeout(1200)
         pg.evaluate("[...document.querySelectorAll('.pfsplit .bxpv')].find(p=>/Gorgar/.test(p.innerText)).querySelector('.bxpvgo').click()");pg.wait_for_timeout(900)
