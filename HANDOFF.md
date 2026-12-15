@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797306307-aae5
+  - Latest version: 1797308991-4aea
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2608,3 +2608,12 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Lots tab desktop: lot cards bigger (art 120px, 140px ≥1200).
 - Empty baskets show no stock basket icon: bkCol returns '' with no items; the basket page collage is omitted when empty.
 - Test: tools/check/dec14_batch.py (--shots).
+
+## Explore baskets, Performance sheet, cobra placeholder, basket page fill (1797308991-4aea)
+- Basket page: performance aside from 761px (was 1100), aside width clamp(280px,34vw,400px), no "Performance / past month" header in the aside so tile tops meet .pfb; 761–980 tiles one column.
+- Holdings ⋯ (desktop >760): `.pfm` menu floats (position fixed, placed under/over the button, corrected for any containing block), closes on outside click and scroll. Phones keep the bottom sheet (pfMenu).
+- `CKCOBRA` SVG: marigold cobra (hood, spectacle marks, tongue) in a teal basket; `bkCol` uses it (`.bkmrc.bkcob`) for empty baskets, and the basket page collage when empty. Light mode eyes/marks pre-flipped.
+- Baskets tab: performance tiles row removed. All my stuff card has a marigold `.bka2p` Performance button (beside Sell some) → `openPfPerf` sheet: 90dvh from the bottom, page blurred (#intm:has(.pfpsh)), desktop 2-column layout with 6 tiles across.
+- Build a basket folds: `.bkwbtg` Hide/Open, saved in localStorage 'ck-bkwb' ('0' = shut).
+- `bkExplore(el)` → `#bkex` (desktop and phones): filter pills Everything / For sale / Wanted / Collections (st.bkex.k); one shelf per market (primary market by value from x.ms), header with fanned thumbnails, counts and "Lots in this market ›" (data-lotsgo); `.bkexsc` snap scroller of `.bkexc` cards (collage, kind ribbon cyan/stone/marigold, price or bid or worth, owner, pieces, age), arrows on desktop hover devices, edge fades. The old "Shopping for a lot?" box is gone (shelves link to Lots).
+- Tests: tools/check/dec14b.py (--shots); perf.py updated for the button.

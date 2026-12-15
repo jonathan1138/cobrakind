@@ -7232,8 +7232,8 @@ html[data-theme=light] :is(.pfperf,.pfpsh){--pfpp:#000}
 .pfpmk .mpspk{height:26px}
 .pfperf .note,.pfpsh .note{margin-top:12px;font-size:12px}
 .pfpsh .pfpw{padding-bottom:12px}
-@media(min-width:1100px){
- html body .pfw.pfwide{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto auto auto auto 1fr;column-gap:24px;align-items:start}
+@media(min-width:761px){
+ html body .pfw.pfwide{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,34vw,400px);grid-template-rows:auto auto auto auto auto 1fr;column-gap:24px;align-items:start}
  html body .pfw.pfwide>*:not(.pfperf){grid-column:1}
  html body .pfw.pfwide>.pfperf{grid-column:2;grid-row:2/-1}
  html body .pfw.pfwide :is(.pfpl,#zzstd#zzstd){display:none}
@@ -7277,6 +7277,88 @@ html body #band.mpband .hasdock:has(>.bdock:not(.bjoin)) .mppanel:is(.mp-lots,.m
 }
 @media(min-width:1200px){html body .mp-lots .lotr .lotart.lotra{width:140px;height:140px}}
 html body :is(.bkwbt:not(:has(.bkmrc)),#zzstd#zzstd){padding-left:12px}
+/* basket page beside its performance (JD, Dec 14): no heading over the tiles, so their tops meet the basket card */
+html body .pfw.pfwide>.pfperf>.pfph{display:none}
+@media(min-width:761px) and (max-width:980px){html body .pfw.pfwide{column-gap:16px}html body .pfw.pfwide .pfpst{grid-template-columns:1fr}html body .pfw.pfwide .pfpmg{grid-template-columns:1fr 1fr}}
+.ckcobra{width:100%;height:100%;display:block}
+.ckcobra .cbs{fill:var(--cobra)}.ckcobra .cbb{fill:color-mix(in srgb,var(--cobra) 55%,#fff)}.ckcobra .cbe{fill:#0B0A08}
+.ckcobra .cbt{fill:none;stroke:#E2475B;stroke-width:1.1;stroke-linecap:round}
+.ckcobra .cbr{fill:color-mix(in srgb,var(--kind) 80%,#fff)}.ckcobra .cbk{fill:var(--kind)}
+.ckcobra .cbw{fill:none;stroke:color-mix(in srgb,var(--kind) 55%,#000);stroke-width:1.1;opacity:.55}
+html body :is(.bkcob,#zzst#zzst){background:color-mix(in srgb,var(--pg) 86%,#fff)!important;display:grid!important;place-items:center}
+html body :is(.bkcob>span,#zzst#zzst){width:78%!important;height:78%!important;display:block;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.ckcobra .cbh{fill:color-mix(in srgb,var(--cobra) 88%,#fff)}.ckcobra .cbm{fill:#0B0A08;opacity:.45}
+html[data-theme=light] .ckcobra :is(.cbe,.cbm){fill:#F4F4F4}
+/* All my stuff: a marigold Performance button beside Sell some (JD, Dec 14) */
+html body .bkall2 .bka2b{display:flex;gap:8px}
+html body :is(.bka2p,#zzstd#zzstd){flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--ckm);color:#0B0A08;font:700 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body :is(.bka2p:hover,#zzstd#zzstd){filter:brightness(1.06)}
+html body .bkall2 .bka2b .bka2s{flex:1;min-width:0}
+/* performance sheet: rises from the bottom, 90% of the screen, the page blurred behind */
+html body #intm:has(>.sheet.pfpsh){-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;background:rgba(14,21,36,.34)!important;align-items:flex-end!important}
+html body #intm>.sheet.pfpsh{height:90vh;height:90dvh;max-height:none!important;margin:auto auto 0!important;border-radius:22px 22px 0 0!important;overflow:auto;animation:pfpup .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfpup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){html body #intm>.sheet.pfpsh{animation:none}}
+@media(min-width:761px){
+ html body #intm>.sheet.pfpsh{width:min(1100px,calc(100% - 48px))}
+ .pfpsh .pfpw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .pfpsh .pfpw>:is(.pfph,.pfpst,.note,.pfpsub){grid-column:1/-1}
+ .pfpsh .pfpw .pfpst{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .pfpsh .pfpw>.pfpc{margin-top:0}
+}
+@media(min-width:761px) and (max-width:1000px){.pfpsh .pfpw .pfpst{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Build a basket folds away */
+.bkwbh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+html body :is(.bkwbtg,#zzstd#zzstd){flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:none;color:var(--bone);font:600 13px Inter,sans-serif;cursor:pointer}
+@media(min-width:761px){.bkwb.shut{padding:16px 20px}}
+/* explore baskets across markets */
+.bkex{margin-top:28px;--bkp:var(--ckd-bg,#112233);--bkl:rgba(255,255,255,.1)}
+html[data-theme=light] .bkex{--bkp:#000}
+.bkexh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bkexh h2{margin:0;font:700 22px/1.2 'Space Grotesk',Inter,sans-serif}.bkexh small{display:block;margin-top:4px;font-size:13px;color:var(--mist);max-width:560px;line-height:1.45}
+.bkexf{display:flex;gap:6px;flex-wrap:wrap}.bkexf .pill small{opacity:.65;margin-left:3px}.bkexf .pill[disabled]{opacity:.4}
+.bkexm{margin-top:22px}
+.bkexmh{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.bkexfan{position:relative;flex:none;width:66px;height:44px}
+.bkexfan>span{position:absolute;top:2px;width:32px;height:40px;border-radius:7px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.35),0 0 0 2px var(--pg);background:color-mix(in srgb,var(--pg) 88%,#fff);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.bkexfan>span>*{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border-radius:0!important}
+.bkexfan>span:nth-child(1){left:0;transform:rotate(-12deg)}.bkexfan>span:nth-child(2){left:11px;transform:rotate(-4deg);top:0}.bkexfan>span:nth-child(3){left:22px;transform:rotate(4deg);top:0}.bkexfan>span:nth-child(4){left:33px;transform:rotate(12deg)}
+.bkexm:hover .bkexfan>span:nth-child(1){transform:rotate(-18deg) translateX(-3px)}.bkexm:hover .bkexfan>span:nth-child(4){transform:rotate(18deg) translateX(3px)}
+.bkexmt{flex:1;min-width:0}.bkexmt b{display:block;font:700 17px/1.2 'Space Grotesk',Inter,sans-serif}.bkexmt small{display:block;font-size:12.5px;color:var(--mist);margin-top:2px}
+.bkexgo{flex:none;font-size:13px;font-weight:600;color:var(--bone);text-decoration:none;opacity:.85}.bkexgo:hover{opacity:1;text-decoration:underline}
+.bkexr{position:relative}
+.bkexsc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:4px 2px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.bkexsc::-webkit-scrollbar{display:none}
+.bkexr.can:not(.atr) .bkexsc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.bkexr.can:not(.atl):not(.atr) .bkexsc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 48px),transparent)}
+.bkexr.can.atr:not(.atl) .bkexsc{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.bkexc{flex:none;width:232px;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:18px;background:var(--bkp);box-shadow:inset 0 0 0 1px var(--bkl);color:var(--bone);text-decoration:none;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.bkexc:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--bkl),0 12px 26px rgba(0,0,0,.3)}
+html[data-theme=light] .bkexc:hover{box-shadow:inset 0 0 0 1px var(--bkl),0 12px 26px rgba(255,255,255,.12)}
+.bkexc.sale{--kc:var(--kind)}.bkexc.want{--kc:var(--stc,#C9B48A)}.bkexc.show{--kc:var(--ckm)}
+.bkexa{position:relative;height:156px;display:grid;gap:2px;background:color-mix(in srgb,var(--pg) 88%,#fff);overflow:hidden}
+.bkexa.n1{grid-template:1fr/1fr}.bkexa.n2{grid-template:1fr/1fr 1fr}.bkexa.n3,.bkexa.n4{grid-template:1fr 1fr/1fr 1fr}.bkexa.n3>span:first-child{grid-row:1/3}
+.bkexa>span{overflow:hidden;min-width:0;min-height:0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bkexa>span>*{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border-radius:0!important}
+.bkexc:hover .bkexa>span{transform:scale(1.06)}.bkexc:hover .bkexa>span:nth-child(2n){transform:scale(1.06) rotate(1.5deg)}.bkexc:hover .bkexa>span:nth-child(2n+1){transform:scale(1.06) rotate(-1.5deg)}
+.bkexk{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:99px;background:var(--kc);color:#0B0A08;font:700 11px Inter,sans-serif;font-style:normal;letter-spacing:.02em;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.bkexn{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:99px;background:rgba(11,10,8,.72);color:#fff;font:700 11px Inter,sans-serif;font-style:normal}
+html[data-theme=light] .bkexn{background:rgba(244,244,244,.8);color:#000}
+.bkexb{display:flex;flex-direction:column;gap:5px;padding:12px 14px 14px;flex:1}
+.bkext{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.bkexp{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.bkexp b{font:700 17px 'Space Grotesk',Inter,sans-serif;color:var(--kc)}.bkexp i{font-style:normal;font-size:11.5px;color:var(--mist)}
+.bkexo{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mist);margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkexav{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:var(--bone);font:700 9px Inter,sans-serif;font-style:normal}
+html body :is(.bkexar,#zzstd#zzstd){position:absolute;top:60px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:var(--bkp);color:var(--bone);font:600 22px/1 Inter,sans-serif;display:none;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px var(--bkl)}
+.bkexar.l{left:-14px}.bkexar.r{right:-14px}
+@media(min-width:761px) and (hover:hover){html body .bkexr.can :is(.bkexar,#zzstd#zzstd){display:grid}html body .bkexr :is(.bkexar[disabled],#zzstd#zzstd){opacity:0;pointer-events:none}}
+@media(max-width:760px){.bkexc{width:200px}.bkexa{height:136px}.bkexh h2{font-size:20px}.bkexf{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bkexf::-webkit-scrollbar{display:none}.bkexf .pill{flex:none}}
+html body #intm:has(>.sheet.pfpsh){padding:0!important}
+html body #intm>.sheet.pfpsh{border-bottom:0!important}
+html body :is(.bka2b .bka2p,#zzstd#zzstd#zzstd#zzstd){flex:none!important;background:var(--ckm)!important;color:#0B0A08!important;border-color:transparent!important;font-weight:700!important;padding:0 16px!important;display:inline-flex;align-items:center;gap:7px}
+.bkexk,.bkexn{z-index:3}.bkexa>span{position:relative;z-index:1}
+.bkexf .pill{white-space:nowrap}.bkexf .pill small{display:inline!important}
+@media(max-width:760px){.bkexg2{display:none}.bkexmh{gap:12px}}
 </style>
 </head>
 <body>
@@ -13622,8 +13704,9 @@ const collCard=basketCard;
 /* MY BASKETS (JD, Dec 13): All my stuff, then what you're selling and what you're after, each Staged or Live with one tap to flip it */
 /* BASKETS TAB (JD, Dec 13): only your own things. All my stuff as a portfolio card, then what you're selling and your wishlists,
    then a line each for people you follow and basket done deals. Lots other people sell live in each market's Lots tab */
-/* an empty basket shows no picture at all, not a stock basket icon (JD, Dec 14) */
-const bkCol=(cc,n)=>cc.live.length?`<span class="bkmrc n${Math.min(4,Math.max(1,n))}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}</span>`:'';
+/* an empty basket (JD, Dec 14): the Cobra Kind cobra peeking out of a basket, in the logo's two colours, so empty rows line up with full ones */
+const CKCOBRA=`<svg class="ckcobra" viewBox="0 0 40 40" aria-hidden="true"><path class="cbs" d="M20 7.5c5.2 0 11.2 3 11.7 7.4.5 4.1-5.4 5.2-8 7.6h-7.4c-2.6-2.4-8.5-3.5-8-7.6.5-4.4 6.5-7.4 11.7-7.4z"/><path class="cbb" d="M20 11.2c2.6 0 4 2.1 3.4 4.6-.5 2.2-1.8 3.6-2.2 6.7h-2.4c-.4-3.1-1.7-4.5-2.2-6.7-.6-2.5.8-4.6 3.4-4.6z"/><ellipse class="cbm" cx="13.6" cy="14.6" rx="1.9" ry="1.2"/><ellipse class="cbm" cx="26.4" cy="14.6" rx="1.9" ry="1.2"/><ellipse class="cbh" cx="20" cy="7.2" rx="4.3" ry="3.7"/><circle class="cbe" cx="18.3" cy="6.6" r="1"/><circle class="cbe" cx="21.7" cy="6.6" r="1"/><path class="cbt" d="M20 10.4v1.9m0 0-1 1.1m1-1.1 1 1.1"/><rect class="cbr" x="4" y="21" width="32" height="4.2" rx="2.1"/><path class="cbk" d="M6.4 25.2h27.2l-2.6 10.6c-.2.9-1 1.5-1.9 1.5H10.9c-.9 0-1.7-.6-1.9-1.5z"/><path class="cbw" d="M12.5 25.5v11.6M16.8 25.5v11.6M21.1 25.5v11.6M25.4 25.5v11.6M7.6 31h24.8"/></svg>`;
+const bkCol=(cc,n)=>cc.live.length?`<span class="bkmrc n${Math.min(4,Math.max(1,n))}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}</span>`:`<span class="bkmrc n1 bkcob" aria-hidden="true"><span>${CKCOBRA}</span></span>`;
 function bkRow2(c,cc){const W=bkWant(c),n=cc.live.length,LV=bkOnMkt(c)&&!cc.done,lot=LV&&bkMode(c)!=='pieces',MK=bkMkts(cc.live);
  const sub=n?`${trN(n,W?'want':'item')} · ${lot?(cc.open?(W?'lot, open to price or trade':'lot, open to price or trade'):(W?'bid ':'lot at ')+askT(cc)):money(cc.fairLive)}${MK.length>1?` · ${MK.length} markets`:''}`:(W?'Empty · add what you’re after':'Empty · add what you’d sell');
  return `<div class="bkr2${LV?' on':''}${W?' wt':' sl'}"><a class="bkr2a" href="#basket-${esc(c.id)}">${bkCol(cc,n)}<span class="bkmrt"><b>${esc(c.name)}</b><small>${sub}</small></span></a>
@@ -13672,6 +13755,39 @@ function openPfPerf(c,cc,rk,W){const box=$('#intm');
  box.innerHTML=`<div class="sheet wide pfpsh" role="dialog" aria-modal="true" aria-labelledby="pfp-h"><div class="sheethd"><h2 id="pfp-h">${esc(c.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div><div class="pfpw"><p class="pfpsub">Working it out…</p></div></div>`;
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=e=>{if(e.target===box)box.hidden=true};box.hidden=false;
  bkPerf(c,cc,rk,W).then(h=>{const w=box.querySelector('.pfpw');if(w){w.innerHTML=h;w.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{box.hidden=true}))}})}
+/* EXPLORE BASKETS ACROSS MARKETS (JD, Dec 14): one shelf per market, each a sideways scroll of member baskets.
+   Pick what to browse: lots for sale, want lists, or collections people show off. Each shelf says which market it is
+   and fans out a few of the things in it; each card is a collage of the basket with its price or bid */
+const BKEXK={sale:['For sale','sale'],want:['Wanted','want'],show:['Collection','show']};
+async function bkExplore(el){const S=st.bkex||(st.bkex={k:'all'});
+ const B=commBaskets().filter(c=>c.vis!=='private');
+ const I=await collInfo([...new Set(B.flatMap(c=>c.refs))]);if(!el.isConnected)return;
+ const AI=await aggIndex(),keys=Object.keys(MPCFG);
+ const kindOf=c=>bkWant(c)?'want':c.vis==='sale'?'sale':'show';
+ const G=new Map();
+ B.forEach(c=>{const cc=bkCalc(c,I);if(!cc.live.length||cc.done)return;const t={};cc.live.forEach(x=>{if(x.ms)t[x.ms]=(t[x.ms]||0)+(x.fair||1)});
+  const ms=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],k=keys.find(k=>MPCFG[k].mk===ms)||'other';(G.get(k)||G.set(k,[]).get(k)).push({c,cc,kd:kindOf(c)})});
+ const cnt={all:0,sale:0,want:0,show:0};G.forEach(L=>L.forEach(o=>{cnt.all++;cnt[o.kd]++}));
+ if(S.k!=='all'&&!cnt[S.k])S.k='all';
+ const nmK=k=>k==='other'?'Everything else':AI.names[MPCFG[k].mk]||k;
+ const ini=n=>String(n).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+ const card=({c,cc,kd})=>{const n=cc.live.length,A=cc.live.slice(0,4),W=kd==='want';
+  const pr=kd==='show'?`<b>${money(cc.fairLive)}</b><i>worth about</i>`:`<b>${cc.ask!=null?askT(cc):money(cc.fairLive)}</b><i>${W?'bid for the lot':cc.save>0?cc.save+'% under fair value':'for the lot'}</i>`;
+  return `<a class="bkexc ${kd}" href="#basket-${esc(c.id)}"><span class="bkexa n${Math.min(4,n)}" aria-hidden="true">${A.map(x=>`<span>${x.art}</span>`).join('')}<em class="bkexk">${BKEXK[kd][0]}</em>${n>4?`<i class="bkexn">+${n-4}</i>`:''}</span>
+   <span class="bkexb"><b class="bkext">${esc(c.name)}</b><span class="bkexp">${pr}</span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(ini(c.owner))}</i>${esc(c.owner)} · ${trN(n,'piece')} · ${lotAge(c.days||0)}</span></span></a>`};
+ const shelves=[...G].map(([k,L])=>[k,S.k==='all'?L:L.filter(o=>o.kd===S.k),L]).filter(([,F])=>F.length).sort((a,b)=>b[1].length-a[1].length);
+ const fan=L=>{const A=[];L.forEach(o=>o.cc.live.forEach(x=>{if(A.length<4&&!A.some(y=>y.r===x.r))A.push(x)}));return `<span class="bkexfan n${A.length}" aria-hidden="true">${A.map(x=>`<span>${x.art}</span>`).join('')}</span>`};
+ const sum=L=>['sale','want','show'].map(k=>[k,L.filter(o=>o.kd===k).length]).filter(x=>x[1]).map(([k,v])=>`${v} ${k==='sale'?'for sale':k==='want'?'wanted':v===1?'collection':'collections'}`).join(' · ');
+ el.innerHTML=`<div class="bkexh"><div><h2>Explore baskets across markets</h2><small>Lots for sale, want lists and collections from members. Swipe along a market, tap one to look inside.</small></div>
+  <div class="bkexf" role="group" aria-label="Show">${[['all','Everything'],['sale','For sale'],['want','Wanted'],['show','Collections']].map(([k,l])=>`<button type="button" class="pill${S.k===k?' on':''}" data-exk="${k}" aria-pressed="${S.k===k}"${cnt[k]?'':' disabled'}>${l} <small>${cnt[k]}</small></button>`).join('')}</div></div>
+  ${shelves.length?shelves.map(([k,F,L])=>`<section class="bkexm" aria-label="${esc(nmK(k))}"><div class="bkexmh">${fan(F)}<span class="bkexmt"><b>${esc(nmK(k))}</b><small>${sum(L)}</small></span>${k==='other'?'':`<a class="bkexgo" href="#${esc(MPCFG[k].home||k)}" data-lotsgo="${esc(k)}">Lots<span class="bkexg2"> in this market</span> ›</a>`}</div>
+   <div class="bkexr"><button type="button" class="bkexar l" data-exs="-1" aria-label="Back">‹</button><div class="bkexsc">${F.map(card).join('')}</div><button type="button" class="bkexar r" data-exs="1" aria-label="More">›</button></div></section>`).join(''):'<p class="pfpsub">Nothing here yet.</p>'}`;
+ el.querySelectorAll('[data-exk]').forEach(b=>b.onclick=()=>{S.k=b.dataset.exk;bkExplore(el)});
+ el.querySelectorAll('[data-lotsgo]').forEach(a=>a.onclick=()=>{const M=mpSt(a.dataset.lotsgo);M.t='lots';M.ls='sale';M.lg=''});
+ el.querySelectorAll('.bkexr').forEach(r=>{const sc=r.querySelector('.bkexsc'),L=r.querySelector('.l'),R=r.querySelector('.r');
+  const upd=()=>{const m=sc.scrollWidth-sc.clientWidth;r.classList.toggle('can',m>4);L.disabled=sc.scrollLeft<4;R.disabled=sc.scrollLeft>m-4;r.classList.toggle('atl',sc.scrollLeft<4);r.classList.toggle('atr',sc.scrollLeft>m-4)};
+  r.querySelectorAll('[data-exs]').forEach(b=>b.onclick=()=>sc.scrollBy({left:+b.dataset.exs*Math.max(240,sc.clientWidth*.8),behavior:'smooth'}));
+  sc.addEventListener('scroll',upd,{passive:true});upd();setTimeout(upd,400)})}
 async function viewCollections(){
  const mine=myBaskets(),A=mine.find(c=>c.all),act=mine.filter(c=>!c.all&&!bkEnd(c)),done=mine.filter(c=>!c.all&&bkEnd(c)),SL=act.filter(c=>!bkWant(c)),WL=act.filter(c=>bkWant(c));
  const fol=commBaskets().filter(c=>st.follows.includes(c.owner)&&c.vis!=='private');
@@ -13689,14 +13805,14 @@ async function viewCollections(){
  <div class="bkrow3"><section class="bkcol bkc1"><div class="bkmh2"><h2>Collections <span>${A?1:0}</span></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · only you see it</small></span>${ICHEV(1)}</a>
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
-  ${n?'<div class="bka2b"><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>':''}</section></section>
+  ${n?`<div class="bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:''}</section></section>
  <section class="bkcol bkc2 sl"><div class="bkmh2"><h2>Selling <span>${SL.length}</span></h2><button type="button" class="bknew2" data-newcoll="1">＋ New For Sale Lot</button></div>
  <div class="bkcb">${SL.length?SL.map(c=>bkRow2(c,CC.get(c.id))).join(''):emp(0)}</div></section>
  <section class="bkcol bkc3 wt"><div class="bkmh2"><h2>Want Lists <span>${WL.length}</span></h2><button type="button" class="bknew2" data-newwant="1">＋ New Want List</button></div>
  <div class="bkcb">${WL.length?WL.map(c=>bkRow2(c,CC.get(c.id))).join(''):emp(1)}</div></section></div>
- ${wide&&n?`<section class="bkperf" aria-label="Performance"><div class="bkperfh"><h2>Performance <span>All my stuff · past month</span></h2><a href="#basket-${esc(A.id)}">Full performance and market data ›</a></div><div class="pfperf" id="bkperfin"><p class="pfpsub">Working it out…</p></div></section>`:''}${wide?'<section class="bkwb" id="bkwb" aria-label="Build a basket"></section>':''}
+ ${wide?'<section class="bkwb" id="bkwb" aria-label="Build a basket"></section>':''}<section class="bkex" id="bkex" aria-label="Explore baskets across markets"><p class="pfpsub">Gathering baskets…</p></section>
  <div class="bkfoot2"><div class="bklines" role="navigation" aria-label="More baskets"><a href="#baskets-following"><span>From people you follow <small>· ${st.follows.length?trN(fol.length,'basket'):'you follow nobody yet'}</small></span>${ICHEV(1)}</a><a href="#baskets-done"><span>Basket done deals <small>· ${done.length}</small></span>${ICHEV(1)}</a></div>
- <div class="bkshop2"><p><b>Shopping for a lot?</b> Lots are in each market now, under its Lots tab.</p><div class="bkshopc">${shop.map(k=>`<a class="pill" href="#${MPCFG[k].home||k}" data-lotsgo="${k}">${esc(nm(k))}</a>`).join('')}</div></div></div>
+ </div>
  <p class="note">Values use each item's fair value in its market; the month's change is simulated until there is real sales history.</p></div>`;
  const rer=()=>{const y=scrollY;return viewCollections().then(()=>scrollTo(0,y))};
  const MS=()=>st.colls.find(x=>x.all)||myStuff();
@@ -13704,9 +13820,10 @@ async function viewCollections(){
  app.querySelectorAll('[data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
  app.querySelectorAll('[data-stadd]').forEach(b=>b.onclick=()=>openCollAddItem(MS(),()=>rer()));
  app.querySelectorAll('[data-stsell]').forEach(b=>b.onclick=()=>bkCopyMove(MS(),()=>rer()));
+ app.querySelectorAll('[data-stperf]').forEach(b=>b.onclick=()=>openPfPerf(A,ac,st.pfRange||'1M',false));
  app.querySelectorAll('[data-bkadd]').forEach(b=>b.onclick=()=>{const mc=st.colls.find(x=>x.id===b.dataset.bkadd);if(mc)openCollAddItem(mc,()=>rer())});
  app.querySelectorAll('[data-lotsgo]').forEach(a=>a.onclick=()=>{const S=mpSt(a.dataset.lotsgo);S.t='lots';S.ls='sale';S.lg=''});
- const bp=$('#bkperfin');if(bp)bkPerf(A,ac,'1M',false,'tiles').then(h=>{if(bp.isConnected)bp.innerHTML=h});
+ {const ex=$('#bkex');if(ex)bkExplore(ex)}
  const wb=$("#bkwb");if(wb){st.bkwbI=Object.assign(st.bkwbI||{},I);await bkBench(wb,rer)}
 }
 /* BUILD A BASKET (desktop, JD Dec 14): search on the left with the Search tab's own rules, the basket on the right.
@@ -13725,10 +13842,15 @@ async function bkBench(el,rer){
  await fill([...tg.flatMap(c=>c.items.filter(i=>!i.sold).map(i=>i.ref))]);
  const isNew=r=>S.nw.some(x=>x.t===String(T.id)&&x.r===r);
  const inT=r=>T.items.some(i=>i.ref===r&&!i.sold);
- el.innerHTML=`<div class="bkwbh"><h2>Build a basket</h2><small>Find items on the left. Tap ＋ and they land in the basket on the right.</small></div>
+ const shut=(()=>{try{return localStorage.getItem('ck-bkwb')==='0'}catch(e){return false}})();
+ const hd=`<div class="bkwbh"><div><h2>Build a basket</h2><small>${shut?'Search everything and drop it straight into any basket.':'Find items on the left. Tap ＋ and they land in the basket on the right.'}</small></div><button type="button" class="bkwbtg" data-wbtog="1" aria-expanded="${!shut}">${shut?'Open':'Hide'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shut?'M6 9l6 6 6-6':'M6 15l6-6 6 6'}"/></svg></button></div>`;
+ el.classList.toggle('shut',shut);
+ const tog=()=>{try{localStorage.setItem('ck-bkwb',shut?'1':'0')}catch(e){}bkBench(el,rer)};
+ if(shut){el.innerHTML=hd;el.querySelector('[data-wbtog]').onclick=tog;return}
+ el.innerHTML=`${hd}
  <div class="bkwbp"><div class="bkwbf"><label class="bkwbs">${BKWMAG}<input id="bkwbq" type="search" placeholder="Search items to add" value="${esc(S.q)}" autocomplete="off" aria-label="Search items to add"></label><div class="bkwbk" id="bkwbk"></div><div class="bkwbr" id="bkwbr"></div></div>
  <div class="bkwbg" aria-hidden="true"><span>→</span></div><div class="bkwbb" id="bkwbb"></div></div>`;
- const box=$('#bkwbb'),res=$('#bkwbr'),kch=$('#bkwbk');
+ const box=$('#bkwbb'),res=$('#bkwbr'),kch=$('#bkwbk');el.querySelector('[data-wbtog]').onclick=tog;
  /* the basket side */
  const L=its(),tot=L.reduce((s,{i})=>s+((II[i.ref]&&II[i.ref].fair)||0),0),nwV=L.filter(({i})=>isNew(i.ref)).reduce((s,{i})=>s+((II[i.ref]&&II[i.ref].fair)||0),0);
  const tab=c=>{const l=c.items.filter(i=>!i.sold).map(i=>II[i.ref]).filter(Boolean),w=bkWant(c);return `<button type="button" class="bkwbt ${c.all?'al':w?'wt':'sl'}${c===T?' on':''}" data-wbt="${esc(String(c.id))}" aria-pressed="${c===T}">${bkCol({live:l},l.length)}<span><b>${esc(c.name)}</b><small>${trN(l.length,w?'want':'item')}</small></span></button>`};
@@ -13956,7 +14078,7 @@ async function viewColl(id){
  const HI=[],REST=MODE==='shelf'?cc.live:[];
  const LIST=MODE==='binder'?`<div class="bxitems">${LISTB}</div>`:`${REST.length?`<section class="ppc ppwide bxsec"><h3>${W?'On the list':'In this basket'} <small>${REST.length}</small></h3><div class="bxwall">${REST.map(bxTile).join('')}</div></section>`:''}`;
  const coll4=cc.live.slice(0,4);
- const collage=coll4.length?`<div class="bxcol n${coll4.length}" aria-hidden="true">${coll4.map(x=>`<span>${x.art}</span>`).join('')}</div>`:'';
+ const collage=coll4.length?`<div class="bxcol n${coll4.length}" aria-hidden="true">${coll4.map(x=>`<span>${x.art}</span>`).join('')}</div>`:`<div class="bxcol n1 bkcob" aria-hidden="true"><span>${CKCOBRA}</span></div>`;
  const kindsL=bkKinds(cc.its);
  const meta=`${cc.live.length} ${W?'wanted':cc.live.length===1?'item':'items'}${cc.fairLive?` · about ${money(cc.fairLive)}`:''}${kindsL.length>1?` · ${kindsL.length} markets`:''}${cc.sold.length?` · ${cc.sold.length} ${W?'found':'sold'}`:''}`;
  const moreBk=`<details class="bxm bxhm"><summary aria-label="More for this basket"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${mineC?`${mineC.all?'':'<button type="button" class="pbtn sm" data-rename="1">Rename</button>'}${mineC.all?'':'<button type="button" class="pbtn danger sm" data-delcoll="1">Delete basket</button>'}${mineC.all?'<span class="small bxmnote">All my stuff always holds everything you own. It can\'t be renamed or deleted.</span>':''}`:`<button type="button" class="pbtn sm" data-bkrep="1">Report</button>`}</div></details>`;
@@ -14029,7 +14151,7 @@ async function viewColl(id){
  ${boardHTML(c,cc.its)}
  <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div></section></div>`:'';
  if(PFPAGE){app.innerHTML=PFPAGE;if(cc.live.length&&!cc.done){const pw=app.querySelector('.pfw');
-  if(pw&&matchMedia('(min-width:1100px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Performance and market data');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(!C0)bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected)as.innerHTML=h})}
+  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Performance and market data');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(!C0)bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected)as.innerHTML=h})}
   app.querySelectorAll('[data-pfperf]').forEach(b=>b.onclick=()=>openPfPerf(c,cc,rk,W))}}
  else app.innerHTML=`<div class="w bkx bkx-${MODE}${W?' isw':''}${mineC?'':' ppw'}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  ${PHOTOS}${HEAD}
@@ -14613,6 +14735,15 @@ function pfSwipe(root){if(!root||root.dataset.sw)return;root.dataset.sw='1';cons
  /* a swipe is not a tap; a tap on an open row closes it (its action buttons still work) */
  root.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.pfr');if(!r)return;if(r._mv){e.preventDefault();e.stopPropagation();return}
   if(r.classList.contains('open')&&!e.target.closest('.pfm,.pfra')){e.preventDefault();e.stopPropagation();sw(r,false)}},true)}
+/* wider screens: a holding's ⋯ menu floats over the page, placed under (or over) its button, so the list can't cut it off (JD, Dec 14) */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('.pfm')||innerWidth<=760)return;const m=d.querySelector('.bxmenu');if(!m)return;
+ if(!d.open){m.style.cssText='';return}
+ document.querySelectorAll('.pfm[open]').forEach(o=>{if(o!==d)o.open=false});
+ const b=d.querySelector('summary').getBoundingClientRect();m.style.position='fixed';m.style.zIndex='70';m.style.right='auto';m.style.bottom='auto';
+ const h=m.offsetHeight,w=m.offsetWidth,T=innerHeight-b.bottom>h+12?b.bottom+6:Math.max(72,b.top-h-6),Lx=Math.max(8,b.right-w);
+ m.style.top=T+'px';m.style.left=Lx+'px';const r=m.getBoundingClientRect();m.style.top=(T+(T-r.top))+'px';m.style.left=(Lx+(Lx-r.left))+'px'},true);
+document.addEventListener('click',e=>{if(innerWidth<=760)return;document.querySelectorAll('.pfm[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+addEventListener('scroll',()=>{if(innerWidth>760)document.querySelectorAll('.pfm[open]').forEach(d=>d.open=false)},{passive:true});
 function pfTabTap(){if(!LF.on||LF.bk!==app.querySelector('.pfw>.pfh'))return;const to=scrollY>=LF.S-1?0:LF.S;window.scrollTo({top:to,behavior:'smooth'})}
 /* phones: a holding's ⋯ opens its actions as a bottom sheet (a dropdown would be cut off by the scrolling list or hide
    under the tab bar). The menu itself moves into the sheet and back, so every button keeps its handler */
