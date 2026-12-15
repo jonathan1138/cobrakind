@@ -7763,6 +7763,10 @@ html body .bkex{border-top:1px solid var(--hair);margin-top:24px;padding-top:24p
 @media(max-width:760px){html body .pubk>.pfh.pug .bkex{margin-top:16px;padding-top:16px}}
 html body .bkcm .trpkw{position:relative}
 html body .bkcm .trpkw>.cmsell{position:absolute;right:0;top:50%;transform:translateY(-50%);padding:8px 16px}
+
+/* the picked count stands out (JD, Dec 15) */
+html body .bkcm .cmhd>.plab.cmn{display:inline-flex;align-items:center;gap:7px;font:700 16px Inter,system-ui,sans-serif!important;color:var(--ckm)!important;letter-spacing:0!important;text-transform:none!important}
+html body .bkcm .cmhd>.plab.cmn>b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--ckm);color:var(--pg);font:800 14px Inter,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -15098,7 +15102,7 @@ async function bkCopyMove(src,done,pre){const box=$('#intm'),AL=!!src.all,L=src.
   box.innerHTML=`<div class="sheet post trsheet bkcm" role="dialog" aria-modal="true" aria-labelledby="cm-h"><div class="sheethd"><h2 id="cm-h">${AL?'Copy to a basket':'Copy or move'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${AL?'<p class="small trlead">They stay in All my stuff. It always keeps everything you own.</p>':`<div class="cmseg" role="radiogroup" aria-label="Copy or move">${[['copy','Copy','Keep them here too'],['move','Move','Take them out of here']].map(([k,l,d])=>`<button type="button" role="radio" data-cmm="${k}" aria-checked="${f.mode===k}" class="${f.mode===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div><p class="small trlead">Either way, they stay in All my stuff.</p>`}
   <p class="plab">To</p><div class="cmto" role="radiogroup" aria-label="To">${TT.map(c=>{const on=String(f.to)===String(c.id);return `<button type="button" role="radio" data-cmt="${c.id}" aria-checked="${on}" class="${on?'on':''}">${esc(c.name)}<small>${trN((c.items||[]).filter(i=>!i.sold).length)}</small></button>`}).join('')}<button type="button" role="radio" data-cmt="new" aria-checked="${f.to==='new'}" class="nw${f.to==='new'?' on':''}">＋ New basket</button></div>
-  <div class="cmhd"><p class="plab">${n?trN(n)+' picked':'Pick what goes'}</p>${L.length>1?`<button type="button" class="fclear" data-cmall="1">${n===L.length?'Clear':'Pick all'}</button>`:''}</div>${n>1&&src.side!=='want'?'<p class="small cmhint">Two or more go in a basket. Pick where they go above, or a new one.</p>':''}
+  <div class="cmhd"><p class="plab${n?' cmn':''}" aria-live="polite">${n?`<b>${n}</b> ${n===1?'item':'items'} picked`:'Pick what goes'}</p>${L.length>1?`<button type="button" class="fclear" data-cmall="1">${n===L.length?'Clear':'Pick all'}</button>`:''}</div>${n>1&&src.side!=='want'?'<p class="small cmhint">Two or more go in a basket. Pick where they go above, or a new one.</p>':''}
   ${L.length?`<section class="trbk">${L.map(({it,k})=>{const i=I[it.ref]||{t:it.t||'Item'},on=sel.has(k),one=on&&n===1&&src.side!=='want';const row=`<button type="button" class="trpk${on?' on':''}" data-sppk="${k}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt({t:i.t,ref:it.ref,photos:itPhotos(it)},I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,it.cond].filter(Boolean).join(', '))}${one?' · '+money(i.fair||0):''}</small></span><b class="trv"${one?' aria-hidden="true" style="visibility:hidden"':''}>${money(i.fair||0)}</b></button>`;
    /* one pick sells right from its row, in place of its price (JD, Dec 15) */
    return one?`<div class="trpkw">${row}<button type="button" class="cmsell" data-cmsell="${k}" aria-label="Sell ${esc(i.t)}">Sell <span aria-hidden="true">›</span></button></div>`:row}).join('')}</section>`:'<p class="small trlead">Nothing in this basket yet.</p>'}
