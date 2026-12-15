@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797373761-e037** (Dec 15: picked count bold with a marigold badge)
+  - Latest version: **1797374883-6415** (Dec 15: Card colour lab removed)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2761,3 +2761,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ## Dec 15 (1797373761-e037): picked count stands out
 - bkCopyMove: "N items picked" is .plab.cmn, bold 16px in --ckm, with the number in a filled --ckm round badge (aria-live polite). It matches the ticked checkboxes. dec15r checks it.
+
+
+## Dec 15 (1797374883-6415): Card colour lab removed
+- Removed: the admin "Card colours (lab)" ☰ menu item and its handler; the whole CARD COLOUR LAB JS (CKC*, ckPre, ckApply, ckWatch, cardLab, ckMini, ckMatrix, ckHex2Hsv/ckHsv2Hex, ckDragPanel, ckPlace, ckSaveLocal; the db settings/cards listener); the ckApply() call on theme switch; the .cklab/.cklabpill CSS; and the html.ckol/html.cksh outline and shadow overrides. -141 lines.
+- Kept: the board card colours as fixed CSS (:root --ckd-bg #112233, --ckl-bg #000000 pre-flip = white) and the rules that apply them. These equal the lab's defaults. Any colour saved "for everyone" in db settings/cards is no longer read. localStorage ck.cards / ck.labfull / ck.labpos are unused now.
