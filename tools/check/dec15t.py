@@ -39,6 +39,6 @@ with sync_playwright() as pw:
             chk(R['y']<R['max']-100 and not R['attop'],f"{tag} {h}: pulling the sheet down undocks it (y {R['y']}/{R['max']})")
         print('  errs',[e for e in errs if 'ERR_FAILED' not in e]);ctx.close()
     ctx,pg,errs=page(b,False,False,'');pg.goto(BASE+'#basket-l2');pg.wait_for_timeout(3500)
-    chk(pg.evaluate("!document.querySelector('.pubx')&&!!document.querySelector('.bxsec.bxsplit')"),'desktop: unchanged, no sheet')
+    chk(pg.evaluate("!!document.querySelector('.pubx>.pfh.pug .bxsp')&&!document.querySelector('.bxsec.bxsplit')"),'desktop: the same pull-up sheet on desktop (JD, Dec 15)')
     print('  errs',[e for e in errs if 'ERR_FAILED' not in e]);b.close()
 print('ALL PASS' if ok else 'SOME FAIL')

@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797376330-0aa8** (Dec 15: others\' baskets pull-up sheet; fainter Condition; desktop header unbolded; home copy)
+  - Latest version: **1797378771-b21a** (Dec 15: pull-up sheets on desktop; Sellers on item boards; home gap)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2773,3 +2773,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Market board Condition label (.ghead .gp .gpl): 70% --smoke, weight 400.
 - Desktop header: wordmark and market picker at weight 500 (phones already were).
 - Home .hmlede: JD's exact three lines, separated by <br>.
+
+
+## Dec 15 (1797378771-b21a): pull-up sheets on desktop too
+- JD chose "Full pull-up" on desktop. Width gates removed from lfMeasure, puSheet, the Blotter/Baskets/visitor wraps, the LF MutationObserver and the attop/pinCut watcher (ph=true). The phone-only sheet CSS (31 rules with mppin/attop/lfsh/pfspv/.pug/.gbk/.mpb/pfpull/pubx) is copied into an @media(min-width:761px) block ("PULL-UP SHEETS ON DESKTOP TOO"). pubk spacing stays phone-only.
+- Wheel/trackpad: a non-passive wheel listener in the LF IIFE. Until docked it scrolls the page, even over the sheet's lists. Docked, lists scroll natively. Wheel up at a list's top lowers the sheet. It works when LF is off too: a pinned sheet far down the page, like desktop Holdings, still ends the page at its dock. After 180ms it settles when LF is on.
+- Desktop Holdings: .pfw.pfwide>.pfh spans both columns in row 7 under the card and the performance column (pfperf rows 2/7).
+- Desktop Blotter keeps its side menu: puSheet goes into .pbody (parent pb, no top), and pbody is not removed.
+- bxSplitBind fit(): one() now removes .bxfit before measuring (it was measuring the collapsed width on refits, which undid the fit).
+- Item board header and home sample: "Offers" is now "Sellers" (.lvl>.r.kb label, aria-label, .hmhd .b).
+- Home on phones: hero padding-bottom 20px, stats margin-top 0 (was 48px to the line).
+- Tests: dec15u.py (desktop wheel on 6 pages, both themes). dec15n/t now expect the sheet on desktop.
