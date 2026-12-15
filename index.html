@@ -7128,6 +7128,79 @@ html body #band.mpband .hotb.mpb.mppin>.mppanel{border-bottom-left-radius:12px;b
  html:has(.pfw>.pfh.attop) .lfx,html:has(.book.gbk.attop) .lfx,html:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
  html body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
  html body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}}
+/* BASKETS ON DESKTOP (JD, Dec 14): full width, header summary, three kinds side by side, workbench. Phones keep the single column */
+.bkstat,.bksteps,.bkcta,.bkwb{display:none}
+.bkemp2>p{margin:0}
+html:not([data-theme=light]) .bkall2{background:color-mix(in srgb,#A8517A 19%,var(--pg));border-color:color-mix(in srgb,#E08AAE 30%,transparent)}
+html:not([data-theme=light]) body .pfw.isall .pfb{--pfbg:color-mix(in srgb,#A8517A 19%,var(--pg));--pfb2:color-mix(in srgb,#A8517A 32%,var(--pg))}
+@media(min-width:761px){
+ .bkw2.bkw3{max-width:1180px;--bkp:var(--ckd-bg,#112233);--bkl:rgba(255,255,255,.1)}
+ html[data-theme=light] .bkw3{--bkp:#000}
+ .bkw3>.clhead.bkhd{display:flex;justify-content:space-between;align-items:flex-end;gap:28px}
+ .bkw3>.bkhd>div:first-child{flex:1;min-width:0}.bkw3>.bkhd .lede{max-width:560px}
+ .bkstat{display:flex;gap:10px;flex:none}
+ .bkstat>*{display:block;padding:10px 14px;border-radius:14px;background:var(--bkp);min-width:118px;box-shadow:inset 0 0 0 1px var(--bkl);color:var(--bone);text-decoration:none}
+ .bkstat small{display:block;font-size:12px;color:var(--mist)}.bkstat b{display:block;font:700 21px/1.2 'Space Grotesk',Inter,sans-serif;margin-top:2px}
+ .bkstat i{font-style:normal;font-size:12px;color:var(--mist)}.bkstat i.up{color:var(--upc)}.bkstat i.dn{color:var(--dnc)}
+ .bkrow3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+ .bkcol{display:flex;flex-direction:column;min-width:0}.bkcol>.bkmh2{margin:20px 0 8px}
+ .bkcol .bkall2{flex:1;margin:0;display:flex;flex-direction:column}.bkcol .bkall2 .bka2b{margin-top:auto;padding-top:12px}
+ .bkcb{flex:1;display:flex;flex-direction:column}
+ .bkcb .bkemp2{flex:1;display:flex;flex-direction:column;gap:12px;border:0;background:var(--bkp);box-shadow:inset 0 0 0 1px var(--bkl);border-top:3px solid var(--bkac);border-radius:16px}
+ .bkc2{--bkac:var(--kind)}.bkc3{--bkac:var(--stc,#C9B48A)}
+ .bksteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+ .bksteps li{padding:10px;border-radius:12px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:1px;min-width:0}
+ .bksteps span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px Inter,sans-serif;background:var(--bkac);color:#0B0A08;margin-bottom:6px}
+ .bksteps b{font-size:13px;color:var(--bone)}.bksteps small{font-size:12px;color:var(--mist);line-height:1.35}
+ html body :is(.bkcta,#zzstd#zzstd){display:block;margin-top:auto;width:100%;height:42px;border-radius:99px;border:1.5px solid var(--bkac);color:var(--bkac);background:none;font:700 13.5px Inter,sans-serif;cursor:pointer}
+ .bkfoot2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.bkfoot2>.bkshop2{margin-top:18px}
+ /* workbench */
+ .bkwb{display:block;margin-top:24px;background:var(--bkp);border-radius:20px;padding:20px;box-shadow:inset 0 0 0 1px var(--bkl)}
+ .bkwbh h2{margin:0;font:700 20px/1.2 'Space Grotesk',Inter,sans-serif}.bkwbh small{display:block;margin-top:3px;font-size:13px;color:var(--mist)}
+ .bkwbp{display:grid;grid-template-columns:minmax(0,1.2fr) 44px minmax(0,1fr);margin-top:14px;align-items:start}
+ .bkwbg{display:grid;place-items:center;padding-top:120px;color:var(--mist)}.bkwbg span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:15px}
+ .bkwbs{display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:var(--mist)}
+ html[data-theme] body .bkwbs input#bkwbq#bkwbq,html body .bkwbs input#bkwbq#bkwbq{flex:1;min-width:0;height:auto!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--bone);font:500 15px Inter,sans-serif;outline:0}
+ .bkwbk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.bkwbk:empty{display:none}
+ .bkwbc{margin:12px 0 8px;font-size:12px;color:var(--mist)}
+ .bkwbe{margin:14px 2px;font-size:13px;line-height:1.5;color:var(--mist)}.bkwbe b{color:var(--bone)}
+ .bkwbgr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .bkwbi{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--bkl);min-width:0}
+ .bkwbi.on{box-shadow:inset 0 0 0 1.5px var(--upc);background:color-mix(in srgb,var(--upc) 7%,transparent)}
+ .bkwbth{flex:none;width:44px;height:44px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--pg) 88%,#fff)}
+ .bkwbth>*{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border-radius:0!important}
+ .bkwbtt{flex:1;min-width:0}.bkwbtt>b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkwbtt>small{display:block;font-size:12px;color:var(--mist);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body :is(.bkwbad,#zzstd#zzstd){flex:none;width:34px;height:34px;min-height:0;border-radius:50%;border:1.5px solid var(--upc);color:var(--upc);background:none;display:grid;place-items:center;padding:0;cursor:pointer}
+ html body :is(.bkwbad.on,#zzstd#zzstd){background:var(--upc);color:#06120A}
+ html body :is(.bkwbm,#zzstd#zzstd){display:block;width:100%;margin-top:10px;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:none;color:var(--bone);font:600 13px Inter,sans-serif;cursor:pointer}
+ .bkwbb{border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--bkl);padding:12px;display:flex;flex-direction:column}
+ .bkwbts{display:flex;gap:6px;flex-wrap:wrap}
+ html body :is(.bkwbt,#zzstd#zzstd){display:flex;align-items:center;gap:8px;height:46px;min-height:0;padding:0 12px 0 6px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:none;color:var(--bone);font:600 13px Inter,sans-serif;text-align:left;cursor:pointer;max-width:220px}
+ html body :is(.bkwbt.on,#zzstd#zzstd){border-color:var(--bkac2,var(--ckm));background:color-mix(in srgb,var(--bkac2,var(--ckm)) 12%,transparent)}
+ .bkwbt.sl{--bkac2:var(--kind)}.bkwbt.wt{--bkac2:var(--stc,#C9B48A)}
+ .bkwbt>span{min-width:0}.bkwbt b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkwbt small{display:block;font-size:11px;color:var(--mist);font-weight:500}
+ .bkwbt .bkmrc{width:34px;height:34px;border-radius:8px}
+ html body :is(.bkwbt.nw,#zzstd#zzstd){padding:0 10px;font-size:12.5px;color:var(--mist);border-style:dashed;font-weight:500}
+ .bkwbln{margin:8px 2px 0;font-size:12px;color:var(--mist)}
+ .bkwbl{margin-top:10px;max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+ .bkwbi.in{box-shadow:none;padding:7px 8px}.bkwbi.in.new{background:color-mix(in srgb,var(--upc) 9%,transparent)}
+ .bkwbcd{color:var(--mist)}.bkwbj{font-style:normal;color:var(--upc);font-weight:600;margin-left:6px}
+ .bkwbcs{font:500 11.5px Inter,sans-serif;color:var(--bone);background:rgba(255,255,255,.08);border:0;border-radius:99px;padding:2px 8px;max-width:150px}
+ .bkwbv{flex:none;font-size:13.5px}
+ html body :is(.bkwbx,#zzstd#zzstd){flex:none;width:28px;height:28px;min-height:0;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--mist);font-size:16px;padding:0;cursor:pointer}
+ .bkwbd{margin-top:8px;padding:16px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.2);text-align:center;font-size:13px;color:var(--mist)}
+ .bkwbft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bkl)}
+ .bkwbft small{display:block;font-size:12px;color:var(--mist)}.bkwbft b{font:700 22px 'Space Grotesk',Inter,sans-serif}.bkwbft i{font-style:normal;font-size:12px;color:var(--upc);margin-left:8px}
+ .bkwbfb{display:flex;gap:8px}
+ .bkwbop,html body :is(.bkwbgo,#zzstd#zzstd){display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:99px;font:600 13.5px Inter,sans-serif;white-space:nowrap;cursor:pointer;text-decoration:none}
+ .bkwbop{border:1px solid rgba(255,255,255,.22);color:var(--bone)}
+ html body :is(.bkwbgo,#zzstd#zzstd){border:0;background:var(--upc);color:#06120A;font-weight:700}
+}
+@media(min-width:761px) and (max-width:1060px){
+ .bkrow3{grid-template-columns:1fr 1fr}.bkc1{grid-column:1/3}
+ .bkwbp{grid-template-columns:1fr}.bkwbg{display:none}.bkwbb{margin-top:16px}
+ .bkw3>.clhead.bkhd{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -13473,17 +13546,23 @@ async function viewCollections(){
  const AI=await aggIndex(),keys=Object.keys(MPCFG),kOf=s=>keys.find(k=>MPCFG[k].mk===s);
  let shop=[...st.interests].map(kOf).filter(Boolean);shop=[...new Set(shop.length?shop:['retro','pinball','funko'])].slice(0,6);
  const nm=k=>AI.names[MPCFG[k].mk]||k;
- app.innerHTML=`<div class="w bkw2"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Bundle up what you own and track its value, create your own for sale lots and wishlists, and post them to the market all at once.</p></div></div>
- <div class="bkmh2"><h2>Collections <span>${n}</span></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
+ /* desktop (JD, Dec 14): full width, a summary in the header, the three kinds side by side, and a workbench to build baskets. Phones keep the single column */
+ const wide=matchMedia('(min-width:761px)').matches,nLive=L=>L.filter(c=>bkOnMkt(c)).length;
+ const stat=`<div class="bkstat" aria-label="Summary"><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</i>`:'<i>no items yet</i>'}</a><div><small>Selling</small><b>${SL.length}</b><i>${nLive(SL)} live</i></div><div><small>Want lists</small><b>${WL.length}</b><i>${nLive(WL)} posted</i></div></div>`;
+ const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after'],['Set','what you’d pay'],['Post','and sellers come to you']]:[['Pick','from All my stuff'],['Price','it in private'],['Sell These','as one lot or singles']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
+ const emp=w=>`<div class="bkemp2"><p>${w?'No wishlists yet. List what you’re after and what you’d pay, then post it when you’re ready and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, price them in private, then sell them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
+ app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Bundle up what you own and track its value, create your own for sale lots and wishlists, and post them to the market all at once.</p></div>${stat}</div>
+ <div class="bkrow3"><section class="bkcol bkc1"><div class="bkmh2"><h2>Collections <span>${A?1:0}</span></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · only you see it</small></span>${ICHEV(1)}</a>
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
-  ${n?'<div class="bka2b"><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>':''}</section>
- <div class="bkmh2"><h2>Selling <span>${SL.length}</span></h2><button type="button" class="bknew2" data-newcoll="1">＋ New For Sale Lot</button></div>
- ${SL.length?SL.map(c=>bkRow2(c,CC.get(c.id))).join(''):'<p class="bkemp2">Nothing for sale yet. Pick items from All my stuff, price them in private, then sell them as one lot or as single listings.</p>'}
- <div class="bkmh2"><h2>Want Lists <span>${WL.length}</span></h2><button type="button" class="bknew2" data-newwant="1">＋ New Want List</button></div>
- ${WL.length?WL.map(c=>bkRow2(c,CC.get(c.id))).join(''):'<p class="bkemp2">No wishlists yet. List what you’re after and what you’d pay, then post it when you’re ready and sellers come to you.</p>'}
- <div class="bklines" role="navigation" aria-label="More baskets"><a href="#baskets-following"><span>From people you follow <small>· ${st.follows.length?trN(fol.length,'basket'):'you follow nobody yet'}</small></span>${ICHEV(1)}</a><a href="#baskets-done"><span>Basket done deals <small>· ${done.length}</small></span>${ICHEV(1)}</a></div>
- <div class="bkshop2"><p><b>Shopping for a lot?</b> Lots are in each market now, under its Lots tab.</p><div class="bkshopc">${shop.map(k=>`<a class="pill" href="#${MPCFG[k].home||k}" data-lotsgo="${k}">${esc(nm(k))}</a>`).join('')}</div></div>
+  ${n?'<div class="bka2b"><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>':''}</section></section>
+ <section class="bkcol bkc2 sl"><div class="bkmh2"><h2>Selling <span>${SL.length}</span></h2><button type="button" class="bknew2" data-newcoll="1">＋ New For Sale Lot</button></div>
+ <div class="bkcb">${SL.length?SL.map(c=>bkRow2(c,CC.get(c.id))).join(''):emp(0)}</div></section>
+ <section class="bkcol bkc3 wt"><div class="bkmh2"><h2>Want Lists <span>${WL.length}</span></h2><button type="button" class="bknew2" data-newwant="1">＋ New Want List</button></div>
+ <div class="bkcb">${WL.length?WL.map(c=>bkRow2(c,CC.get(c.id))).join(''):emp(1)}</div></section></div>
+ ${wide?'<section class="bkwb" id="bkwb" aria-label="Build a basket"></section>':''}
+ <div class="bkfoot2"><div class="bklines" role="navigation" aria-label="More baskets"><a href="#baskets-following"><span>From people you follow <small>· ${st.follows.length?trN(fol.length,'basket'):'you follow nobody yet'}</small></span>${ICHEV(1)}</a><a href="#baskets-done"><span>Basket done deals <small>· ${done.length}</small></span>${ICHEV(1)}</a></div>
+ <div class="bkshop2"><p><b>Shopping for a lot?</b> Lots are in each market now, under its Lots tab.</p><div class="bkshopc">${shop.map(k=>`<a class="pill" href="#${MPCFG[k].home||k}" data-lotsgo="${k}">${esc(nm(k))}</a>`).join('')}</div></div></div>
  <p class="note">Values use each item's fair value in its market; the month's change is simulated until there is real sales history.</p></div>`;
  const rer=()=>{const y=scrollY;return viewCollections().then(()=>scrollTo(0,y))};
  const MS=()=>st.colls.find(x=>x.all)||myStuff();
@@ -13493,6 +13572,72 @@ async function viewCollections(){
  app.querySelectorAll('[data-stsell]').forEach(b=>b.onclick=()=>bkCopyMove(MS(),()=>rer()));
  app.querySelectorAll('[data-bkadd]').forEach(b=>b.onclick=()=>{const mc=st.colls.find(x=>x.id===b.dataset.bkadd);if(mc)openCollAddItem(mc,()=>rer())});
  app.querySelectorAll('[data-lotsgo]').forEach(a=>a.onclick=()=>{const S=mpSt(a.dataset.lotsgo);S.t='lots';S.ls='sale';S.lg=''});
+ const wb=$("#bkwb");if(wb){st.bkwbI=Object.assign(st.bkwbI||{},I);await bkBench(wb,rer)}
+}
+/* BUILD A BASKET (desktop, JD Dec 14): search on the left with the Search tab's own rules, the basket on the right.
+   Tap ＋ and the item lands in the basket you picked; tap the tick or × to take it back out. Live baskets are changed from their own page */
+const BKIK={g:'Video games',p:'Pinball',f:'Funko',x:'Funko',k:'Pokémon',j:'Magic',h:'Phones',a:'Arcade'};
+const BKWPLUS='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+ BKWOK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ BKWMAG='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+async function bkBench(el,rer){
+ const S=st.bkwb||(st.bkwb={q:'',t:'',k:'',lim:12,nw:[]}),II=st.bkwbI||(st.bkwbI={});
+ const NOW=Date.now();S.nw=S.nw.filter(x=>NOW-x.ts<15*60e3);
+ const mine=myBaskets().filter(c=>c.all||!bkEnd(c)),tg=mine.filter(c=>c.all||!bkOnMkt(c)),nLive=mine.filter(c=>!c.all&&bkOnMkt(c)).length;
+ const T=tg.find(c=>String(c.id)===String(S.t))||tg.find(c=>c.all);if(!T){el.remove();return}
+ const W=bkWant(T),its=()=>T.items.map((i,k)=>({i,k})).filter(x=>!x.i.sold);
+ const fill=async refs=>{const n=[...new Set(refs.filter(r=>r&&!(r in II)))];if(n.length){const o=await collInfo(n);n.forEach(r=>II[r]=o[r]||null)}};
+ await fill([...tg.flatMap(c=>c.items.filter(i=>!i.sold).map(i=>i.ref))]);
+ const isNew=r=>S.nw.some(x=>x.t===String(T.id)&&x.r===r);
+ const inT=r=>T.items.some(i=>i.ref===r&&!i.sold);
+ el.innerHTML=`<div class="bkwbh"><h2>Build a basket</h2><small>Find items on the left. Tap ＋ and they land in the basket on the right.</small></div>
+ <div class="bkwbp"><div class="bkwbf"><label class="bkwbs">${BKWMAG}<input id="bkwbq" type="search" placeholder="Search items to add" value="${esc(S.q)}" autocomplete="off" aria-label="Search items to add"></label><div class="bkwbk" id="bkwbk"></div><div class="bkwbr" id="bkwbr"></div></div>
+ <div class="bkwbg" aria-hidden="true"><span>→</span></div><div class="bkwbb" id="bkwbb"></div></div>`;
+ const box=$('#bkwbb'),res=$('#bkwbr'),kch=$('#bkwbk');
+ /* the basket side */
+ const L=its(),tot=L.reduce((s,{i})=>s+((II[i.ref]&&II[i.ref].fair)||0),0),nwV=L.filter(({i})=>isNew(i.ref)).reduce((s,{i})=>s+((II[i.ref]&&II[i.ref].fair)||0),0);
+ const tab=c=>{const l=c.items.filter(i=>!i.sold).map(i=>II[i.ref]).filter(Boolean),w=bkWant(c);return `<button type="button" class="bkwbt ${c.all?'al':w?'wt':'sl'}${c===T?' on':''}" data-wbt="${esc(String(c.id))}" aria-pressed="${c===T}">${bkCol({live:l},l.length)}<span><b>${esc(c.name)}</b><small>${trN(l.length,w?'want':'item')}</small></span></button>`};
+ const go=!T.all&&L.length?`<button type="button" class="bkwbgo" data-wbgo="1">${W?'Post Want Listings':'Sell These'}</button>`:'';
+ box.innerHTML=`<div class="bkwbts" role="group" aria-label="Which basket">${tg.map(tab).join('')}<button type="button" class="bkwbt nw" data-wbnew="sale">＋ For sale lot</button><button type="button" class="bkwbt nw" data-wbnew="want">＋ Want list</button></div>
+  ${nLive?`<p class="bkwbln">${nLive===1?'Your live basket is':'Your '+nLive+' live baskets are'} not shown here. Open ${nLive===1?'it':'them'} to change what’s listed.</p>`:''}
+  <div class="bkwbl">${L.length?L.map(({i,k})=>{const x=II[i.ref];return `<div class="bkwbi in${isNew(i.ref)?' new':''}"><span class="bkwbth">${x?x.art:''}</span><span class="bkwbtt"><b>${esc(x?x.t:i.t||'Item')}</b><small><span class="bkwbcd" data-wbcd="${k}">${esc(i.cond||(W?'Any condition':'Condition'))}</span>${isNew(i.ref)?'<i class="bkwbj">Just added</i>':''}</small></span><b class="bkwbv">${x&&x.fair?money(x.fair):'–'}</b><button type="button" class="bkwbx" data-wbrm="${k}" aria-label="Remove ${esc(x?x.t:'item')} from ${esc(T.name)}">×</button></div>`}).join(''):''}
+  <div class="bkwbd">${L.length?'Search on the left and tap ＋ to add more':`${esc(T.name)} is empty. Search on the left and tap ＋ to add items.`}</div></div>
+  <div class="bkwbft"><span><small>${W?'Would cost about':'Basket value'}</small><b>${money(tot)}</b>${nwV?`<i>+${money(nwV)} just now</i>`:''}</span><span class="bkwbfb"><a class="bkwbop" href="#basket-${esc(String(T.id))}">Open basket</a>${go}</span></div>`;
+ /* condition: a picker with the item's own conditions, loaded as each row draws */
+ box.querySelectorAll('[data-wbcd]').forEach(async sp=>{const k=+sp.dataset.wbcd,i=T.items[k],x=II[i.ref];if(!x||!x.href)return;let c=null;try{c=await mpCtx(x.href)}catch(e){}if(!c||!c.conds||!sp.isConnected)return;
+  const o=[...(i.cond&&!c.conds.includes(i.cond)?[i.cond]:[]),...c.conds];sp.outerHTML=`<select class="bkwbcs" data-wbcs="${k}" aria-label="Condition">${i.cond?'':`<option value="">${W?'Any condition':'Condition'}</option>`}${o.map(v=>`<option${v===i.cond?' selected':''}>${esc(v)}</option>`).join('')}</select>`;
+  const s=box.querySelector(`[data-wbcs="${k}"]`);if(s)s.onchange=()=>{T.items[k].cond=s.value;saveColls();toast('Condition saved')}});
+ box.querySelectorAll('[data-wbt]').forEach(b=>b.onclick=()=>{S.t=b.dataset.wbt;rer()});
+ box.querySelectorAll('[data-wbnew]').forEach(b=>b.onclick=()=>openNewColl(id=>{S.t=id;rer()},'',b.dataset.wbnew==='want'?{side:'want'}:undefined));
+ box.querySelectorAll('[data-wbgo]').forEach(b=>b.onclick=()=>{T.goMkt=1;saveColls();NAV.h='basket-'+T.id});
+ const rm=async k=>{const it=T.items[k];if(!it)return;
+  if(T.all){const nb=(st.colls||[]).filter(c=>!c.all&&c.side!=='want'&&(c.items||[]).some(i=>i.ref===it.ref&&!i.sold)).length;
+   if(nb&&!(await ckAsk({title:'Remove it from everything you own?',body:`It also comes out of ${nb===1?'1 other basket':nb+' other baskets'}. Use this when you no longer have it. If you sold it, mark it sold instead.`,ok:'Remove everywhere',no:'Keep it',danger:true})))return;
+   stuffRemove(it.ref)}else T.items.splice(k,1);
+  S.nw=S.nw.filter(x=>!(x.t===String(T.id)&&x.r===it.ref));saveColls();toast(`Removed from ${T.name}`);rer()};
+ box.querySelectorAll('[data-wbrm]').forEach(b=>b.onclick=()=>rm(+b.dataset.wbrm));
+ /* the search side */
+ let XS=st.srIdx||null;
+ const find=()=>{const q=S.q.trim();if(!q||!XS)return null;if(st.bkwbF&&st.bkwbF.q===q&&st.bkwbF.X===XS)return st.bkwbF.FI;const Wd=XS.DA(q).split(/\s+/).filter(Boolean);const FI=XS.items.filter(it=>it.k!=='c'&&BKIK[it.k]&&srQOn(it,Wd)).sort(srBest(XS,q));st.bkwbF={q,X:XS,FI};return FI};
+ const add=async it=>{const r=hrefRef(it.href);if(!r)return;let cond='';try{const c=await mpCtx(it.href);if(c&&c.conds&&!W)cond=c.conds[Math.min(st.cond||0,c.conds.length-1)]}catch(e){}
+  T.items.unshift({ref:r,cond,note:'',photos:[],added:Date.now()});
+  if(!T.all&&!W&&!stuffLive().some(i=>i.ref===r))stuffAdd(r,{t:it.t,cond,from:'basket'});
+  S.nw.push({t:String(T.id),r,ts:Date.now()});saveColls();toast(`Added to ${T.name}`);rer()};
+ const drawRes=()=>{const q=S.q.trim();
+  if(!q){kch.innerHTML='';res.innerHTML=`<p class="bkwbe">Type a game, a pinball machine, a card, a phone or a toy. Tap ＋ and it goes into <b>${esc(T.name)}</b>.</p>`;return}
+  if(!XS){kch.innerHTML='';res.innerHTML='<p class="bkwbe">Getting search ready…</p>';srIndex().then(x=>{XS=x;if(el.isConnected)drawRes()}).catch(()=>{});return}
+  const FI=find(),cnt={};FI.forEach(it=>{const k=BKIK[it.k];cnt[k]=(cnt[k]||0)+1});const K=Object.keys(cnt);if(S.k&&!cnt[S.k])S.k='';
+  kch.innerHTML=K.length>1?[['',`All ${fmt(FI.length)}`],...K.map(k=>[k,`${k} ${fmt(cnt[k])}`])].map(([k,l])=>`<button type="button" class="pill${S.k===k?' on':''}" data-wbk="${esc(k)}" aria-pressed="${S.k===k}">${esc(l)}</button>`).join(''):'';
+  const F=S.k?FI.filter(it=>BKIK[it.k]===S.k):FI,V=F.slice(0,S.lim);
+  res.innerHTML=F.length?`<p class="bkwbc">${fmt(F.length)} item${F.length===1?'':'s'} for “${esc(q)}”</p><div class="bkwbgr">${V.map((it,j)=>{const r=hrefRef(it.href),on=r&&inT(r),x=r&&II[r];
+   return `<div class="bkwbi${on?' on':''}" data-wbr="${esc(r||'')}"><span class="bkwbth">${x?x.art:''}</span><span class="bkwbtt"><b>${esc(it.t)}</b><small>${esc(it.sub)}${it.y&&!String(it.sub).includes(it.y)?' '+it.y:''}<span class="bkwbfv">${x&&x.fair?' · '+money(x.fair):''}</span></small></span>${r?`<button type="button" class="bkwbad${on?' on':''}" data-wbadd="${j}" aria-label="${on?'Take '+esc(it.t)+' out of':'Add '+esc(it.t)+' to'} ${esc(T.name)}">${on?BKWOK:BKWPLUS}</button>`:''}</div>`}).join('')}</div>${F.length>V.length?`<button type="button" class="bkwbm" data-wbmore="1">Show ${fmt(Math.min(12,F.length-V.length))} more</button>`:''}`:`<p class="bkwbe">No items match “${esc(q)}”. Try fewer words.</p>`;
+  res.querySelectorAll('[data-wbadd]').forEach(b=>b.onclick=()=>{const it=V[+b.dataset.wbadd],r=hrefRef(it.href);if(inT(r)){const k=T.items.findIndex(i=>i.ref===r&&!i.sold);rm(k)}else add(it)});
+  res.querySelectorAll('[data-wbmore]').forEach(b=>b.onclick=()=>{S.lim+=12;drawRes()});
+  kch.querySelectorAll('[data-wbk]').forEach(b=>b.onclick=()=>{S.k=b.dataset.wbk;S.lim=12;drawRes()});
+  /* pictures and fair values fill in as their data arrives */
+  const R=V.map(it=>hrefRef(it.href)).filter(r=>r&&!(r in II));if(R.length)fill(R).then(()=>{if(!el.isConnected||S.q.trim()!==q)return;res.querySelectorAll('[data-wbr]').forEach(d=>{const x=II[d.dataset.wbr];if(!x)return;const th=d.querySelector('.bkwbth');if(th&&!th.innerHTML)th.innerHTML=x.art;const fv=d.querySelector('.bkwbfv');if(fv&&!fv.textContent&&x.fair)fv.textContent=' · '+money(x.fair)})})};
+ drawRes();
+ let tm;const qi=$('#bkwbq');qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{S.q=qi.value;S.lim=12;S.k='';drawRes()},160)};
 }
 /* Basket done deals: baskets that sold whole or piece by piece, and wishlists you filled */
 async function viewBkDone(){const done=myBaskets().filter(c=>!c.all&&bkEnd(c));

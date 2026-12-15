@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797290340-f107
+  - Latest version: 1797293973-2231
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2578,3 +2578,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 **Touch dock_test:** every swipe lands exactly on the dock (480), and the next swipe scrolls the column without moving the page.
 
 **Tests:** `dock_test` S and `sheets_dock_px` thresholds updated.
+
+## Desktop Baskets: full width, summary, three columns, Build a basket workbench; plum dark card (1797293973-2231)
+- JD Dec 14: desktop Baskets felt sparse. Mocks A (builder rail), B (workbench), C (own/sell/want verbs) in /home/claude/work/bkd; built **B** with **Plum** for dark.
+- `viewCollections` rewritten: `.bkw3` (1180 wide on ≥761px), `.bkstat` header tiles (Collection / Selling / Want lists), `.bkrow3` with `.bkcol` sections (Collections | Selling | Want Lists). Empty Selling/Want show `.bksteps` + `.bkcta` on desktop only. Footer lines in `.bkfoot2` (NOT .bkmore, that class exists). Collections count is now the number of collections, not items.
+- `bkBench(el,rer)` (desktop only, mounted when matchMedia ≥761px): search with srIndex/srQOn/srBest (items only, kinds in BKIK, kind chips), 12 at a time; ＋ adds to the target basket (cond = item's default cond, want lists no cond), have baskets also go into All my stuff; tick/× removes (All my stuff asks if in other baskets, like the basket page). Targets = All my stuff + staged baskets; live baskets are left out with a note. Tabs + ＋ For sale lot / ＋ Want list (openNewColl, then targets it). Condition select loads via mpCtx. Footer: value, "+$ just now", Open basket, Sell These / Post Want Listings (sets goMkt, opens basket). State in st.bkwb (q,t,k,lim,nw), info cache st.bkwbI, results cache st.bkwbF.
+- Plum dark: `.bkall2` and `.pfw.isall .pfb` (--pfbg/--pfb2) use color-mix(#A8517A 19%/32%, pg). Light unchanged.
+- Phones unchanged (bench not built, stats/steps hidden).
+- Test: tools/check/baskets/bench.py (--shots). Next idea JD liked: performance dashboard and holdings table with market data (mock: work/bkd/perf.js).
