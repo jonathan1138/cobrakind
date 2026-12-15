@@ -6,3 +6,5 @@ Built with `python3 gen.py 15 1` (handle depth 15, snake lowered 1 unit so its m
 
 ## Variants (Dec 14)
 `variants/` has every basket (deep bowl + handle = live, snake in a basket, deep bowl, woven, woven + handle), each facing right (head on the blue sellers' rim) and left (head on the gold buyers' rim; only the snake is mirrored, the board keeps gold left and blue right). `sheet.png` shows them all, dark and light. Rebuild with `gen_variants.py`.
+
+`variants/ck-logo-faces-left.svg`: the CK logo with only its snake mirrored (board keeps gold left, blue right). `basket-and-logo.png`: the right-facing basket and the left-facing logo side by side, facing each other, dark and light.
