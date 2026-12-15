@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797366918-a8ba** (Dec 15: Baskets sheet CK basket header, tighter spacing)
+  - Latest version: **1797369262-22a7** (Dec 15: framed split; Sell this item for one pick; queue 60% and closer)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2739,3 +2739,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 ## Dec 15 (1797366918-a8ba): Baskets sheet header and spacing
 - puSheet takes icon: Baskets passes ckMarkSm() (the CK basket, unique clip ids) shown 30px before "Your baskets".
 - Phones, .pubk sheet: section heads 34px tall (14px above, 6px below; first 2px), cards 8px apart, header 4px below, Explore 20px above.
+
+
+## Dec 15 (1797369262-22a7): framed split, single-item sell, closer queue
+- .bxsp (both splits) has a hairline top and bottom joining the list/preview divider; .bxsl gets 8px top/bottom padding (no padding on the preview side, so centring is unchanged).
+- bkCopyMove (Sell some / Copy to a basket / Copy or move): exactly one pick on a have-side source shows a "Sell this item ›" pill (muted sell red) at the right of the "1 item picked" row. It opens the sell sheet via mpPostHere(collInfo href,'b'). Two or more picks hide it and show "Two or more go in a basket…". Test dec15r.py.
+- Wheel: neighbours at 60% size (sc=1-.4k), translated toward the focus card by ((1-sc*cos(tilt))*h/2+6)*min(1,a), giving a gap of about 10px on phones. dec15g checks 60% and gap ≤16px.

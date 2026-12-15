@@ -7742,6 +7742,17 @@ html body .pug .pfgrab>.puic>svg{width:100%;height:100%;display:block}
  html body .pubk>.pfh.pug .bkall2{margin-top:0}
  html body .pubk>.pfh.pug .bkcb{gap:8px}
  html body .pubk>.pfh.pug .bkex{margin-top:20px}}
+
+/* the split is framed (JD, Dec 15): a line under the section header, the divider between list and preview, and a line along the bottom, all one weight */
+html body .bxsp{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);box-sizing:border-box}
+html body .bxsp>.bxsl{padding-top:8px;padding-bottom:8px;box-sizing:border-box}
+
+/* Sell this item: one pick sells on its own, upper right of the picks (JD, Dec 15) */
+html body .bkcm .cmhd{display:flex;align-items:center;gap:10px}
+html body .bkcm .cmhd>.plab{margin-right:auto}
+html body .bkcm .cmsell{flex:none;padding:8px 14px;border-radius:999px;border:0;background:var(--msell);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html[data-theme=light] body .bkcm .cmsell{color:#000}
+html body .bkcm .cmhint{margin:2px 0 8px;color:var(--mist)}
 </style>
 </head>
 <body>
@@ -14194,8 +14205,10 @@ function bxSplitBind(){const sp=app.querySelector('.bxsp');if(!sp)return;const L
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wheel=()=>{const c=V.scrollTop+V.clientHeight/2,h=Math.max(1,V.clientHeight/2);P.forEach(p=>{const m=p.offsetTop-V.offsetTop+p.offsetHeight/2,d=(m-c)/h,a=Math.min(1.4,Math.abs(d)),k=Math.min(1,a/.55);
   if(a>=1.4&&p._far)return;p._far=a>=1.4;
-  /* neighbours sit at 75% size and 30% strength (JD, Dec 15), the one in the middle at full */
-  p.style.transform=RM?`scale(${(1-.25*k).toFixed(3)})`:`rotateX(${(-Math.max(-1.4,Math.min(1.4,d))*28).toFixed(1)}deg) scale(${(1-.25*k).toFixed(3)})`;
+  /* neighbours sit at 60% size and 30% strength (JD, Dec 15), the one in the middle at full */
+  /* 60% size outside, pulled in toward the one in focus so the queue sits close (JD, Dec 15) */
+  const sc=1-.4*k,rx=RM?0:Math.min(1.4,a)*28*Math.PI/180,ty=-Math.sign(d)*((1-sc*Math.cos(rx))*p.offsetHeight*.5+6)*Math.min(1,a);
+  p.style.transform=RM?`translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(3)})`:`translateY(${ty.toFixed(1)}px) rotateX(${(-Math.max(-1.4,Math.min(1.4,d))*28).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
   p.style.opacity=(1-.7*k).toFixed(3);p.style.filter=k>.02?`grayscale(${(.8*k).toFixed(2)})`:''})};
  let raf=0;V.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;wheel();if(Date.now()-lock<700)return;const c=V.scrollTop+V.clientHeight/2;let k=0,d=1e9;P.forEach((p,i)=>{const m=p.offsetTop-V.offsetTop+p.offsetHeight/2,e=Math.abs(m-c);if(e<d){d=e;k=i}});if(k!==cur)mark(k)})},{passive:true});
  /* every card fits the pane between the arrows (JD, Dec 15): the picture gives up height first, kept square and centred */
@@ -15074,7 +15087,7 @@ async function bkCopyMove(src,done,pre){const box=$('#intm'),AL=!!src.all,L=src.
   box.innerHTML=`<div class="sheet post trsheet bkcm" role="dialog" aria-modal="true" aria-labelledby="cm-h"><div class="sheethd"><h2 id="cm-h">${AL?'Copy to a basket':'Copy or move'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${AL?'<p class="small trlead">They stay in All my stuff. It always keeps everything you own.</p>':`<div class="cmseg" role="radiogroup" aria-label="Copy or move">${[['copy','Copy','Keep them here too'],['move','Move','Take them out of here']].map(([k,l,d])=>`<button type="button" role="radio" data-cmm="${k}" aria-checked="${f.mode===k}" class="${f.mode===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div><p class="small trlead">Either way, they stay in All my stuff.</p>`}
   <p class="plab">To</p><div class="cmto" role="radiogroup" aria-label="To">${TT.map(c=>{const on=String(f.to)===String(c.id);return `<button type="button" role="radio" data-cmt="${c.id}" aria-checked="${on}" class="${on?'on':''}">${esc(c.name)}<small>${trN((c.items||[]).filter(i=>!i.sold).length)}</small></button>`}).join('')}<button type="button" role="radio" data-cmt="new" aria-checked="${f.to==='new'}" class="nw${f.to==='new'?' on':''}">＋ New basket</button></div>
-  <div class="cmhd"><p class="plab">${n?trN(n)+' picked':'Pick what goes'}</p>${L.length>1?`<button type="button" class="fclear" data-cmall="1">${n===L.length?'Clear':'Pick all'}</button>`:''}</div>
+  <div class="cmhd"><p class="plab">${n?trN(n)+' picked':'Pick what goes'}</p>${n===1&&src.side!=='want'?`<button type="button" class="cmsell" data-cmsell="1">Sell this item <span aria-hidden="true">›</span></button>`:''}${L.length>1?`<button type="button" class="fclear" data-cmall="1">${n===L.length?'Clear':'Pick all'}</button>`:''}</div>${n>1&&src.side!=='want'?'<p class="small cmhint">Two or more go in a basket. Pick where they go above, or a new one.</p>':''}
   ${L.length?`<section class="trbk">${L.map(({it,k})=>{const i=I[it.ref]||{t:it.t||'Item'},on=sel.has(k);return `<button type="button" class="trpk${on?' on':''}" data-sppk="${k}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt({t:i.t,ref:it.ref,photos:itPhotos(it)},I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,it.cond].filter(Boolean).join(', '))}</small></span><b class="trv">${money(i.fair||0)}</b></button>`}).join('')}</section>`:'<p class="small trlead">Nothing in this basket yet.</p>'}
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" data-cmgo="1"${n&&f.to?'':' disabled'}>${esc(lab)}</button></div></div>`;
   box.hidden=false;const sh=box.querySelector('.sheet');
@@ -15084,6 +15097,8 @@ async function bkCopyMove(src,done,pre){const box=$('#intm'),AL=!!src.all,L=src.
   box.querySelectorAll('[data-cmt]').forEach(b=>b.onclick=()=>{f.to=b.dataset.cmt;redraw()});
   box.querySelectorAll('[data-cmall]').forEach(b=>b.onclick=()=>{if(sel.size===L.length)sel.clear();else L.forEach(({k})=>sel.add(k));redraw()});
   box.querySelectorAll('[data-sppk]').forEach(b=>b.onclick=()=>{const k=+b.dataset.sppk;sel.has(k)?sel.delete(k):sel.add(k);redraw()});
+  /* one item can be sold on its own (JD, Dec 15); two or more go in a basket */
+  {const sb=box.querySelector('[data-cmsell]');if(sb)sb.onclick=()=>{const it=src.items[[...sel][0]],i=it&&I[it.ref];box.hidden=true;mpPostHere((i&&i.href)||'','b',()=>toast('This one can’t be listed from here yet'))}}
   box.querySelector('[data-cmgo]').onclick=()=>{const K=[...sel].sort((a,b)=>a-b),picked=K.map(k=>{const {sold,from,...rest}=src.items[k];return rest}),mv=!AL&&f.mode==='move';
    const takeOut=()=>{if(mv){K.slice().reverse().forEach(k=>src.items.splice(k,1))}};
    if(f.to==='new'){openNewColl(id=>{takeOut();saveColls();toast(`${mv?'Moved':'Copied'} ${trN(picked.length)}`);NAV.h='coll-'+id},'',{side:'have',items:picked});return}
