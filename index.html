@@ -11,8 +11,8 @@
 <meta name="claude:search" content="Cobra Kind is a two-sided marketplace prototype where every item has its own market, with wants on one side and haves on the other. People browse video games, pinball machines, cars, Funko Pops, jobs and member-made markets, post wants and offers, write reviews, message each other and build baskets. It has a navy glass look with marigold and cyan accents, maps and a light mode. It resembles a classifieds board crossed with a stock order book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet';window.ckFontsIn&&ckFontsIn()">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet';window.ckFontsIn&&ckFontsIn()">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* VOICE: a live market for old games. Quick, confident, a little loud where money meets.
    IDEA: the order book's spread. Wants grow in gold from the left, offers in jade from the right, and the gap sits on a center spine.
@@ -7380,6 +7380,26 @@ html body :is(.bkcob>span>svg.ckbk,#zzst#zzst){display:block;width:100%;height:1
  html body .bkcol .bkall2 .bka2sp{flex:1;width:auto;max-width:58%;display:flex;align-items:center;margin-left:12px}
  html body .bkcol .bkall2 .bka2sp svg{width:100%;height:100%;max-height:150px;min-height:40px}
 }
+/* phone top bar (JD, Dec 15): one family and one line. The wordmark is Inter like the market picker, sized to sit with the menu icon;
+   everything centres on the same line, the picker stretches to the avatar so "Choose a market" fits, the menu badge sits inside the icon's corner */
+@media(max-width:760px){
+ html body header .hd{display:flex!important;align-items:center!important;gap:6px!important;height:60px;padding-left:10px!important;padding-right:12px!important}
+ html body header .hd>.hamb{flex:none;width:38px!important;height:38px!important;display:grid!important;place-items:center;margin:0!important;padding:0!important;position:relative}
+ html body header .hd>.hamb .hbic{width:23px;height:23px}
+ html body header .hd>.hamb .hbadge{top:2px!important;right:1px!important;min-width:15px!important;height:15px!important;padding:0 3px!important;border-radius:8px!important;font:700 9.5px/15px Inter,system-ui,sans-serif!important;box-shadow:0 0 0 2px var(--pg)}
+ html body header .hd>.logo{flex:none;margin:0 4px 0 0!important;font:700 19px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.025em!important;gap:0!important;align-self:center}
+ html body header .hd>.logo :is(span,b,i){font:inherit!important;letter-spacing:inherit!important;font-style:normal}
+ html body header .hd>.mkpw{flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;margin:0!important;position:relative!important;left:auto!important;top:auto!important;transform:none!important}
+ html body header .hd>.mkpw>.mkp{width:100%!important;max-width:none!important;height:38px!important;padding:0 12px!important;gap:8px!important;justify-content:flex-start;font:600 15px Inter,system-ui,sans-serif!important}
+ html body header .hd>.mkpw>.mkp .mkpl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font:inherit!important}
+ html body header .hd>.mkpw>.mkp .mkpch{flex:none;margin-left:auto}
+ html body header .hd>.mew{flex:none;margin:0 0 0 4px!important}
+ html body header .hd>.mew>.me{width:34px!important;height:34px!important}
+}
+@media(max-width:400px){html body header .hd>.mkpw>.mkp .mkpic{display:none}html body header .hd>.mkpw>.mkp{padding:0 11px 0 13px!important}}
+@media(max-width:370px){html body header .hd>.logo{font-size:17.5px!important;margin-right:2px!important}html body header .hd{gap:5px!important}}
+/* Explore shelves: no fade at the edges (JD, Dec 15) */
+html body .bkexr .bkexsc{-webkit-mask-image:none!important;mask-image:none!important}
 </style>
 </head>
 <body>
@@ -14416,7 +14436,7 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
   ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
   ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. ${coll.onAdd?'They show with your trade offer, so the other person sees yours.':'They show as a slideshow on this item in your basket.'}</p></div>`}
-  <label class="pblk"><span class="plab">${W?'Note':'Description'} <span class="popt">optional</span></span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
+  <label class="pblk"><span class="plab">${W?'Note':'Description'}</span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="Optional" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-asback="1">Back</button><button type="button" class="pgo a" id="asgo">Add</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-asback]').forEach(b=>b.onclick=()=>openCollAddItem(coll,done,1));
@@ -14474,11 +14494,12 @@ async function openCollAddItem(coll,done,fromSess){
    const items=`<div class="mkph"><span>${FI?`${fmt(FI.length)} item${FI.length===1?'':'s'} for “${esc(v)}”`:'Finding items…'}</span></div><div class="mklist">${FI?(FI.length?FI.slice(0,lim).map((it,k)=>`<button type="button" class="mkrow" data-fi="${k}"><span><b>${esc(it.t)}</b><small>${esc(it.sub)}${it.y&&!String(it.sub).includes(it.y)?', '+it.y:''}</small></span>${IK[it.k]?`<i class="mkk">${IK[it.k]}</i>`:''}${CHEV}</button>`).join('')+(FI.length>lim?`<button type="button" class="mkrow all" data-fimore="1"><span><b>Show ${fmt(Math.min(30,FI.length-lim))} more</b></span></button>`:''):'<p class="small mknone">No items match. Try fewer words.</p>'):''}</div>`;
    const Q=mkToks(v);const R=I.map(c=>({c,s:Q.reduce((a,t)=>{let b=0;c.words.forEach(w=>{const x=mkSim(t,w);if(x>b)b=x});return a+(b||-5)},0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,24);
    return items+(R.length?`<div class="mkph mkph2"><span>Markets matching “${esc(v)}”</span></div><div class="mklist">${R.map(x=>row(x.c,KL[x.c.k])).join('')}</div>`:'')}
-  if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${MKKINDS.map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
+  /* every list in this picker runs A to Z, ignoring capitals (JD, Dec 15) */
+  const AZ=(a,b)=>String(a).localeCompare(String(b),undefined,{sensitivity:'base',numeric:true});
+  if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${[...MKKINDS].sort((a,b)=>AZ(a[1],b[1])).map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
-  let groups;if(f.view==='games'||f.view==='hw'){const G=new Map();[...L].sort((a,b)=>a.yr-b.yr).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>b[1].reduce((s,c)=>s+c.pop,0)-a[1].reduce((s,c)=>s+c.pop,0))}
-  else if(f.view==='pokemon'||f.view==='mtg'){const G=new Map();[...L].sort((a,b)=>b.pop-a.pop).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G]}
-  else groups=[[f.view==='pinball'||f.view==='arcade'||f.view==='phones'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',[...L].sort((a,b)=>f.view==='cars'?a.n.localeCompare(b.n):b.pop-a.pop).slice(0,f.view==='cars'?200:30)]];
+  let groups;if(f.view==='games'||f.view==='hw'||f.view==='pokemon'||f.view==='mtg'){const G=new Map();[...L].sort((a,b)=>AZ(a.n,b.n)).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>AZ(a[0],b[0]))}
+  else groups=[[f.view==='pinball'||f.view==='arcade'||f.view==='phones'?'Biggest makers':f.view==='cars'?'Makes':'Biggest lines',(f.view==='cars'?[...L]:[...L].sort((a,b)=>b.pop-a.pop).slice(0,30)).sort((a,b)=>AZ(a.n,b.n)).slice(0,200)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const draw=()=>{box.innerHTML=`<div class="sheet post mkpick" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}
@@ -14577,7 +14598,7 @@ function openAddColl(it){
   ${f.sel==='new'?`<div class="bkside sm" role="radiogroup" aria-label="It holds" style="margin-top:8px">${[['want','Items I want'],['have','Items I have']].map(([k,l])=>`<button type="button" role="radio" data-as="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b></button>`).join('')}</div><input type="text" class="pin" id="acn" maxlength="60" autocomplete="off" autocorrect="off" name="ck-basket-name" placeholder="Name it, like: ${esc(W?(it.kind==='Pinball'?'Next machines for the garage':'Games I am still missing'):it.kind==='Pinball'?'Garage machines':'Super Nintendo and games')}" value="${esc(f.name)}" style="margin-top:8px"><div class="bkvis sm${W?' wb':''}" role="radiogroup" aria-label="How it is used" style="margin-top:8px">${Object.entries(W?BKVW:BKV).map(([k,[l]])=>`<button type="button" role="radio" data-av="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b></button>`).join('')}</div>`:''}</div>
   ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
   ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="acph">${phSlots(f.photos,ITMAXPH,'acf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
-  <label class="pblk"><span class="plab">Note <span class="popt">optional</span></span><input type="text" class="pin" id="acnote" maxlength="120" placeholder="${W?'Like: Must have the manual':'Like: Bought at a garage sale in 1999'}" value="${esc(f.note)}"></label>
+  <label class="pblk"><span class="plab">Note</span><input type="text" class="pin" id="acnote" maxlength="120" placeholder="Optional" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="acgo">Add to basket</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{keepF();f.sel=b.dataset.sel;draw();const n=$('#acn');if(n)n.focus()});

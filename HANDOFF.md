@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797311787-576e
+  - Latest version: 1797343361-9807 (Dec 15: phone header, A–Z pickers, Optional placeholder, no shelf fade)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2633,3 +2633,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ## CK basket: mouth on the rim (1797311787-576e)
 - Snake (and the head clip polygon) lowered 1 unit so the mouth touches the top of the blue rim. `gen.py 15 1`.
+
+## Dec 15 — phone header, A–Z, Optional, no fade (1797343361-9807)
+- Phone header (≤760): flex row; wordmark Inter 700 19px; picker fills to avatar (38px, Inter 600 15px); badge inside the hamburger. Font URL loads Inter 400–700.
+- Add-to-basket picker: every list A–Z (AZ comparator). Kinds A–Z; grouped lists sort groups and rows A–Z; 'Biggest makers/lines' = top 30 by count then A–Z. 'Suggested for this basket' stays in relevance order.
+- Description (#asnote) / Note (#acnote): label has no 'optional'; placeholder just 'Optional'; nothing prefilled.
+- Explore shelves: edge fade mask removed (.bkexr .bkexsc mask none).
+- Tests: tools/check/dec15.py; tools/check/gfonts.py serves Google Fonts locally from @fontsource (fonts.googleapis blocked in sandbox).
