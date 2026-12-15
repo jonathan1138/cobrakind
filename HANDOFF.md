@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797301919-05b7
+  - Latest version: 1797306307-aae5
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2597,3 +2597,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ## Board label on phones (1797301919-05b7)
 - JD: the action says just "Board" on phones (≤760px) so labels stay on one line; desktop keeps "Basket Message Board". `.pfbdx` wraps "Basket Message "; the button keeps aria-label "Basket Message Board".
+
+## Dec 14 batch (1797306307-aae5)
+- Desktop Baskets: Want Lists | Collections | Selling (CSS order on .bkc3/.bkc1/.bkc2; 761–1060 Collections full row first); header tiles Want lists | Collection | Selling; empty Selling/Want panels lose the coloured top line. Step 3: "Sell These · as one lot or singles, all at once"; want "Post · your list, and sellers come to you".
+- Basket page action is "Board" at every width (aria-label keeps Basket Message Board).
+- Someone else's basket: "Offer to fill it" → "I have these items" everywhere (bid box, dock "Offer some or all of them", sheet title, pieces button); item cards no longer have "See the listing".
+- Posted by / Sold by (≥761): grid avatar | info | buttons, buttons right and centred inside the card.
+- Listing page photo: `ppAl()` puts `.ppR.ppfit` top at the h1 top and bottom at the .ppfacts bottom when side by side; the 800×600 `.cv` scales with k=min(w/800,h/600) and centres via --ox/--oy. Phones unchanged.
+- Market hero: `.mjpost.a/.b` (Post a want / Place a sell, green/rose like the dock) go just left of Join in .mjrow (wraps on phones); they click the page's own deal buttons. Docked footer (.hotb>.bdock, not the phone .bjoin) hidden on Lots and Reviews.
+- Lots tab desktop: lot cards bigger (art 120px, 140px ≥1200).
+- Empty baskets show no stock basket icon: bkCol returns '' with no items; the basket page collage is omitted when empty.
+- Test: tools/check/dec14_batch.py (--shots).
