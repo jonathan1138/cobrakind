@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797374883-6415** (Dec 15: Card colour lab removed)
+  - Latest version: **1797376330-0aa8** (Dec 15: others\' baskets pull-up sheet; fainter Condition; desktop header unbolded; home copy)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2766,3 +2766,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 ## Dec 15 (1797374883-6415): Card colour lab removed
 - Removed: the admin "Card colours (lab)" ☰ menu item and its handler; the whole CARD COLOUR LAB JS (CKC*, ckPre, ckApply, ckWatch, cardLab, ckMini, ckMatrix, ckHex2Hsv/ckHsv2Hex, ckDragPanel, ckPlace, ckSaveLocal; the db settings/cards listener); the ckApply() call on theme switch; the .cklab/.cklabpill CSS; and the html.ckol/html.cksh outline and shadow overrides. -141 lines.
 - Kept: the board card colours as fixed CSS (:root --ckd-bg #112233, --ckl-bg #000000 pre-flip = white) and the rules that apply them. These equal the lab's defaults. Any colour saved "for everyone" in db settings/cards is no longer read. localStorage ck.cards / ck.labfull / ck.labpos are unused now.
+
+
+## Dec 15 (1797376330-0aa8): visitor basket sheet and small fixes
+- Someone else's basket, want list or collection (not binder), on phones: before bxSplitBind, .bxsec.bxsplit becomes a puSheet ('pubx', title In this basket / On the list, item count). Body: the split, the board, and the note (note hidden). Posted by, sold items (bkxsold) and past deals (bkhist) move above the sheet. The scroll area is pfspv, so the split flexes to fill when docked. The bottom padding of .w and #app is trimmed when pinned, so the sheet ends about 24px above the Make an offer bar. Desktop is unchanged. Test dec15t.py.
+- Market board Condition label (.ghead .gp .gpl): 70% --smoke, weight 400.
+- Desktop header: wordmark and market picker at weight 500 (phones already were).
+- Home .hmlede: JD's exact three lines, separated by <br>.

@@ -7717,6 +7717,20 @@ html body .bkcm .trpkw>.cmsell{position:absolute;right:0;top:50%;transform:trans
 /* the picked count stands out (JD, Dec 15) */
 html body .bkcm .cmhd>.plab.cmn{display:inline-flex;align-items:center;gap:7px;font:700 16px Inter,system-ui,sans-serif!important;color:var(--ckm)!important;letter-spacing:0!important;text-transform:none!important}
 html body .bkcm .cmhd>.plab.cmn>b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--ckm);color:var(--pg);font:800 14px Inter,system-ui,sans-serif}
+
+/* someone else's basket as a pull-up sheet on phones (JD, Dec 15) */
+html body .pugw>.pumk{display:none}
+@media(max-width:760px){html body .pubx>.pfh.pug:not(.mppin)>.pfscroll.pfspv>.bxsp{height:min(66vh,560px)}
+ html body .w:has(>.pubx>.pfh.mppin){padding-bottom:0!important}
+ html body #app:has(.pubx>.pfh.mppin){padding-bottom:6px!important}
+ html body .pubx>.pfh.pug>.pfscroll>.cboard.fold{margin-top:10px;padding:2px 12px;border-radius:10px}
+ html body .pubx>.pfh.pug>.pfscroll>p.note{display:none}}
+
+/* the market board's Condition label is fainter, so it doesn't read as part of the buttons next to it (JD, Dec 15) */
+html body .ghead>.ctlrow>.gp .gpl{color:color-mix(in srgb,var(--smoke) 70%,transparent)!important;font-weight:400!important}
+/* the header wordmark and market picker are unbolded on desktop too (JD, Dec 15) */
+@media(min-width:761px){html body header .hd>.logo{font-weight:500!important}
+ html body header .hd>.mkpw>.mkp{font-weight:500!important}}
 </style>
 </head>
 <body>
@@ -13476,7 +13490,7 @@ async function viewWelcome(){
  app.innerHTML=`<div class="w hm">
  <section class="hmhero">
   <div class="hmht"><div class="hmtop"><h1>Every market,<br><span>both sides.</span></h1>${(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hmmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckw$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})()}</div>
-   <p class="hmlede">See what people want and what people have, side by side. Collectibles like games, pinball, cars and Funko, and your community too: jobs, local services, leagues, swap meets, rides and free stuff. Post a want or place a sell, watch the spread close, and make the deal when you both agree.</p>
+   <p class="hmlede">See what people want and what people have, side by side.<br>Collectibles like games, pinball, cars and Funko, and your community too: jobs, local services, leagues, swap meets, rides and free stuff.<br>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p>
    <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn cy" href="#baskets">Explore Baskets</a></div></div>
   ${book}
  </section>
@@ -14692,6 +14706,14 @@ async function viewColl(id){
  ${!mineC&&open?`<div class="dock ppdock">${W?`<button class="btn b" data-offerbk="1"><b>I have these items</b><span>Offer some or all of them</span></button>`:`<button class="btn a" data-offerbk="1"><b>Make an offer</b><span>${cc.open?'Open to price or trade':askT(cc)+' for the basket'}</span></button>`}</div>`:''}</div>`;
  const re=()=>{const y=scrollY;return viewColl(id).then(()=>scrollTo(0,y))};
  bindBoard(c,re);bindSetChecklist(SET,SM,mineC,re);
+ /* someone else's basket or collection on a phone (JD, Dec 15): In this basket is a pull-up sheet like your Holdings.
+    Posted by, sold items and past deals stay on the page above it; the board rides along at the bottom of the sheet */
+ if(!mineC&&innerWidth<=760){const sx=app.querySelector('.bxsec.bxsplit'),sp=sx&&sx.querySelector('.bxsp');if(sx&&sp){const P=sx.parentElement;
+  [':scope>.ppwho',':scope>.bkxsold',':scope>.bkhist'].forEach(q=>{const e=P.querySelector(q);if(e)P.insertBefore(e,sx)});
+  const mk=document.createElement('div');mk.className='pumk';P.insertBefore(mk,sx);
+  const brd=P.querySelector(':scope>.cboard'),note=P.querySelector(':scope>p.note');
+  const sec=puSheet({parent:P,cls:'pubx',top:[mk],title:W?'On the list':'In this basket',count:sp.querySelectorAll('.bxli').length,body:[sp,brd,note]});
+  if(sec){const sc=sec.querySelector('.pfscroll');if(sc)sc.classList.add('pfspv');sx.remove()}}}
  bxSplitBind();
  bindStage(app.querySelector('.bkstage'),bkSlides(c,PH,[]));bindIcars(cc.its);
  const who={n:c.owner,ini:o.ini,ac:o.ac,st:4};
