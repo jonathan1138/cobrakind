@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797310792-bc5f
+  - Latest version: 1797311099-9e67
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2624,3 +2624,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 ## CK basket icon; collection centre and equal heights (1797310792-bc5f)
 - Empty baskets show the CK basket (`CKBASKET`, see brand/ck-basket/): logo rows as a basket with handle, the logo snake rising out, body behind the handle, head in front on the blue rim. JD loved it.
 - Desktop Baskets row: columns 1fr | 1.5fr | 1fr (≥1061) so All my stuff is widest in the middle; all three stretch to the same height. Want Lists and Selling sit in a grey tray (`.bkcb`, like Holdings) with white basket cards and a dashed `.bkghost` "+ New …" filling the rest (desktop only). The collection card's chart grows into the extra height.
+
+## CK basket handle under the neck (1797311099-9e67)
+- JD: the handle goes through the gap under the snake's neck. Handle is drawn behind the whole snake and lower (control points rimY-15), so it shows on the left, through the gap under the neck, and behind the head on the right. Head unchanged, on the blue rim. brand/ck-basket updated.
