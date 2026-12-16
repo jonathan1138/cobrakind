@@ -1,0 +1,33 @@
+/* MOCK (JD, Dec 15): the market page's pull-up panel (Activity / Top 100 / Trends / Lots / Reviews) in the Level 2 card's style.
+   The panel goes white (light) / deep navy (dark) with the home card's gradient edge; tab and time-range selection colours stay.
+   Three ways to treat the tiles inside: A soft grey tiles, B tiles tinted by their own colour, C no tiles, hairlines only.
+   Dark-mode values; light mode comes from the app's invert. Nothing here ships */
+html:is(.mkA,.mkB,.mkC) body #band.mpband .hotb.mpb{border:1px solid transparent!important;border-radius:22px!important;
+ background:linear-gradient(#111a2b,#0d1524) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box!important;
+ box-shadow:0 30px 80px -30px rgba(0,0,0,.75),0 0 60px -20px rgba(103,232,249,.18)!important;padding:10px 12px 16px!important}
+html[data-theme=light]:is(.mkA,.mkB,.mkC) body #band.mpband .hotb.mpb{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box!important;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)!important}
+/* the tab row: no grey band behind it, a hairline under it */
+html:is(.mkA,.mkB,.mkC) body #band .mptabs{background:none!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)!important;border:0!important;padding-bottom:10px!important}
+html:is(.mkA,.mkB,.mkC) body #band .mptabs .pill:not(.on),html:is(.mkA,.mkB,.mkC) body #band .mptf .pill:not(.on){background:transparent!important}
+/* A. soft tiles: a touch off the card colour, no outline */
+html.mkA body #band :is(.mpst,.mpcard){background:rgba(255,255,255,.045)!important;box-shadow:none!important;border:0!important;border-radius:14px!important}
+html[data-theme=light].mkA body #band :is(.mpst,.mpcard){background:#0c0c0e!important}
+html.mkA body #band .mpcard .mph2{background:none!important}
+/* B. tinted tiles: each tile in its own colour, number in that colour; chart cards soft like A */
+html.mkB body #band .mpst{--tc:#FB7185;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 13%,transparent),color-mix(in srgb,var(--tc) 3%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 28%,transparent)!important;border-radius:14px!important}
+html.mkB body #band .mpst:nth-child(2),html.mkB body #band .mpst:nth-child(6){--tc:#F5B82E}
+html.mkB body #band .mpst:nth-child(3){--tc:#67E8F9}
+html.mkB body #band .mpst:nth-child(5){--tc:#4ADE80}
+html.mkB body #band .mpst:nth-child(1){--tc:#A5B4C8}
+html.mkB body #band .mpst>b{color:color-mix(in srgb,var(--tc) 80%,var(--bone))!important}
+html.mkB body #band .mpst:nth-child(1)>b{color:var(--bone)!important}
+html.mkB body #band .mpcard{background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;border-radius:14px!important}
+html[data-theme=light].mkB body #band .mpcard{background:#0c0c0e!important}
+html.mkB body #band .mpcard .mph2{background:none!important}
+/* C. open: no boxes; the six figures sit in a row split by hairlines, cards are separated by a line, like the home card's footer */
+html.mkC body #band .mpstats{gap:0!important;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+html.mkC body #band .mpst{background:none!important;box-shadow:none!important;border-radius:0!important;border-left:1px solid rgba(255,255,255,.08)!important;padding:12px 14px!important}
+html.mkC body #band .mpst:nth-child(3n+1){border-left:0!important}
+html.mkC body #band .mpcard{background:none!important;box-shadow:none!important;border-radius:0!important;border-top:1px solid rgba(255,255,255,.08)!important}
+html.mkC body #band .mpcard .mph2{background:none!important}
+@media(max-width:760px){html.mkC body #band .mpst:nth-child(3n+1){border-left:1px solid rgba(255,255,255,.08)!important}html.mkC body #band .mpst:nth-child(2n+1){border-left:0!important}html.mkC body #band .mpst{border-bottom:1px solid rgba(255,255,255,.08)!important}}
