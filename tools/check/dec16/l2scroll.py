@@ -14,7 +14,7 @@ with sync_playwright() as pw:
         if not ph:pg.set_viewport_size({'width':1280,'height':900})
         pg.goto(BASE+'#'+h);pg.wait_for_timeout(3200)
         r=pg.evaluate("(()=>{const o=document.querySelector('.book.gbk .dpb .dpob');return {rows:o.querySelectorAll('.hmr').length,sh:o.scrollHeight,ch:o.clientHeight,all:!!document.querySelector('.dpb .dpall'),bt:getComputedStyle(o).borderTopWidth}})()");print(T,r)
-        if r['all'] or r['sh']<=r['ch'] or r['bt']!='1px':F+=1
+        if r['all'] or r['sh']>r['ch']+1 or r['bt']!='1px':F+=1
         pg.evaluate("document.querySelector('.dpb').scrollIntoView({block:'start'});scrollBy(0,-60)");pg.wait_for_timeout(1600);pg.screenshot(path=f'/tmp/ks/scr_{T}.png')
         pg.evaluate("document.querySelector('.book.gbk .dpb .dpob').scrollTop=200");pg.wait_for_timeout(300);pg.screenshot(path=f'/tmp/ks/scr_{T}_down.png')
         E=[e for e in errs if 'ERR_FAILED' not in e];F+=len(E);ctx.close()

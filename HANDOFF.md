@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797393890-0f0a (Dec 16: L2 inner scroll + lines; header holds still)
+  - Latest version: 1797395738-6abc (Dec 16: own-row fix, trade sides, review sheet wording)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2839,3 +2839,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   desktop 640px), thin line top and bottom of the rows and one down the middle (background, attachment local). LF pull-up: a `.ghead`
   with its own background is held/receded as one element (was: its children only, so the white card rode up). Tests: dec16/l2scroll.py,
   dec16/tuckpull.py.
+- (live 1797394718-d15f) L2 no inner scroll (all rows, lines kept). Swipe-back/drawer: `freeze()` captures each `.lfx` element's opacity
+  and transform into --fzo/--fzt and `body:is(.ckback,.ckdraw) #app .lfx` holds them (iPhone scroll-linked anim jumped to its end, header
+  vanished). Home one-column (761-1000px): hero buttons left-aligned.
+- (live 1797395738-6abc) BUG FIX: your own rows on Level 2 used class `.me`, which is the app's 36px avatar button style, so your posts
+  collapsed to marigold circles. Renamed `.dpme`. Trade rows (`trRow`): "You're buying/selling" (trBuying: on your post you are its side,
+  on theirs the opposite) and the price in the other side's colour (buying = cyan, selling = marigold). Following `.rlist` and Done Deals
+  `.arct` on white/risen with grey/dark header strip. Review sheet: count under the review ("▲ 99 people agree"), button "Click to agree" /
+  "Click to disagree". Review ladders (item + market) get the top/bottom/middle lines. Tests: dec16/mine.py, tradepx.py, rvsheet.py.
