@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797392198-c969 (Dec 16: market card outlines)
+  - Latest version: 1797392419-0c95 (Dec 16: card pictures clipped to edges)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2833,3 +2833,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - (live 1797391937-42e6) Market Lots tab: each `#band .lotr` is a slightly raised card (white light / #1c2742 dark, hairline + soft shadow, hover lift).
 - (live 1797392113-9644) Home hero, 761-1000px (sample card dropped under): `.hmht` is fit-content so the buttons centre under the text.
 - (live 1797392198-c969) Market `.mpcard` outlined 1.5px in its header colour (dark #0e1524, light grey).
+- (live 1797392419-0c95) `.bkexc` and `a.lotc`: picture block clip-path rounded to the card's top corners (Safari let hover-scaled tiles escape), and the edge line moved to an ::after drawn above the pictures.

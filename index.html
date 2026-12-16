@@ -8086,6 +8086,14 @@ html:root body #band .lotr{background:#1c2742!important;padding:12px!important;b
 html[data-theme=light]:root body #band .lotr{background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 20px -12px rgba(255,255,255,.3)!important}
 @media(hover:hover){html:root body #band a.lotr:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){html:root body #band .lotr{transition:none}}
+/* basket and lot cards: the pictures stay inside the card's rounded edge (JD, Dec 15). The picture block is clipped to the card's
+   top corners (Safari lets scaled tiles escape overflow:hidden), and the card's edge line is drawn above the pictures, not under */
+html body .bkexc{position:relative;isolation:isolate}
+html body .bkexc>.bkexa{clip-path:inset(0 round 18px 18px 0 0);-webkit-clip-path:inset(0 round 18px 18px 0 0)}
+html body .bkexc::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--bkl);pointer-events:none;z-index:3}
+html body a.lotc{position:relative;isolation:isolate}
+html body a.lotc>.lotart{clip-path:inset(0 round 16px 16px 0 0);-webkit-clip-path:inset(0 round 16px 16px 0 0)}
+html body a.lotc::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;z-index:3}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
