@@ -1,0 +1,23 @@
+/* MOCK v3 (JD, Dec 15): the header and the Level 2 board feel like one piece, with the board sliding up over the header as now.
+   S1 Seam: header on flat white, butting straight onto the board; the board's rounded top and a soft shadow are the only seam.
+   S2 Tuck: the header's white runs on under the board, which overlaps it a little, like a sheet laid on a page.
+   S3 Wash: no white block; the header sits on a soft marigold-to-cyan wash (the home card's colours), fading down into the board.
+   Dark-mode values; light inverts. Nothing here ships */
+html:is(.hs1,.hs2) body #app .w .ghead{background:#111a2b;padding:22px 24px 18px!important;margin:4px 0 0;border:0;border-radius:0;box-shadow:none}
+html[data-theme=light]:is(.hs1,.hs2) body #app .w .ghead{background:#000}
+html.hs2 body #app .w .ghead{padding-bottom:46px!important;margin-bottom:-26px}
+html.hs3 body #app .w .ghead{position:relative;padding:22px 24px 30px!important;margin:4px 0 0;border:0;border-radius:0}
+html.hs3 body #app .w .ghead::before{content:'';position:absolute;inset:0 -24px -40px;z-index:-1;pointer-events:none;
+ background:radial-gradient(120% 90% at 10% 0%,rgba(245,184,46,.13),transparent 60%),radial-gradient(110% 90% at 95% 10%,rgba(103,232,249,.12),transparent 62%),linear-gradient(to bottom,rgba(255,255,255,.03),transparent)}
+html.hs3 body #app .w .ghead{isolation:isolate}
+/* the board's top edge casts a soft shadow up onto the header: the seam */
+html:is(.hs1,.hs2,.hs3) body #app .book.gbk.dpon{position:relative;z-index:4}
+html:is(.hs1,.hs2,.hs3) body #app .book.gbk.dpon>.dpb{box-shadow:0 -14px 30px -18px rgba(0,0,0,.75),0 30px 80px -30px rgba(0,0,0,.75)!important}
+html[data-theme=light]:is(.hs1,.hs2,.hs3) body #app .book.gbk.dpon>.dpb{box-shadow:0 -12px 28px -16px rgba(255,255,255,.28)!important}
+/* inside the header: figures under one line, the switch and conditions at the foot, no boxes */
+html:is(.hs1,.hs2,.hs3) body #app .w .ghead>.figs{border-top:1px solid rgba(255,255,255,.09)!important;border-bottom:0!important;margin:6px 0 0!important;padding-top:12px}
+html:is(.hs1,.hs2,.hs3) body #app .w .ghead>.figs>div{border:0!important;text-align:center}
+html:is(.hs1,.hs2,.hs3) body #app .w .ghead>.figs>div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)}
+html:is(.hs1,.hs2,.hs3) body #app .w .ghead>.ctlrow{background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.09)!important;border-radius:0!important;padding:14px 0 2px!important;margin-top:2px;width:100%!important;max-width:none!important;justify-content:center}
+html:is(.hs1,.hs2,.hs3) body #app .w .ghead>.ctlrow>*{background:transparent!important;box-shadow:none!important}
+html:is(.hs1,.hs2,.hs3) body #app .w .ghead>.gsegrow{border-top:1px solid rgba(255,255,255,.09);padding-top:12px;margin-top:4px}
