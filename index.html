@@ -7732,49 +7732,52 @@ html body .ghead>.ctlrow>.gp .gpl{color:color-mix(in srgb,var(--smoke) 70%,trans
 @media(min-width:761px){html body header .hd>.logo{font-weight:500!important}
  html body header .hd>.mkpw>.mkp{font-weight:500!important}}
 
-/* PULL-UP SHEETS ON DESKTOP TOO (JD, Dec 15): the phone sheet rules, for wider screens as well */
+/* PULL-UP SHEETS ON DESKTOP, a switch in the menu (JD, Dec 15; off by default): the phone sheet rules, for wider screens when html.deskcards */
 @media(min-width:761px){
-html body .book.gbk>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
-html body .book.gbk>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
-html body .book.gbk:has(>.bkgrip){padding-top:20px!important}
-html body .book.gbk:has(>.bkgrip)>.bkh{top:12px!important}
-html body #band.mpband .hotb.mpb>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
-html body #band.mpband .hotb.mpb>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
-html body #band.mpband .hotb.mpb:has(>.bkgrip){padding-top:18px!important}
-html body #band.mpband .hotb.mpb.mppin>.mppanel{overflow-x:hidden!important;overscroll-behavior-x:none}
-html body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
-html body #band.mpband .hotb.mpb.mppin>.mppanel{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
-.pfh>.pfpull{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent;transform:none;width:auto}
-.pfh>.pfpull i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
-.pfgrab{flex:1}
-html body #app:has(>.pfw>.pfh.mppin){padding-bottom:14px!important}
-html body .pfw>.pfh.mppin{display:flex;flex-direction:column;height:calc(100dvh - var(--mpcut,120px));overflow:hidden;margin-bottom:0}
-html body .pfw>.pfh.mppin>.pfscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
-html body .pfw>.pfh.mppin .pflist{max-height:none;overflow:visible;margin:0;padding:0}
-html body .book.gbk,html body #band.mpband .hotb.mpb{--r:12px}
-html body .pfw>.pfh,html body .book.gbk,html body #band.mpband .hotb.mpb{border-top-left-radius:calc(var(--r) * var(--sq,1))!important;border-top-right-radius:calc(var(--r) * var(--sq,1))!important;
+html.deskcards body .book.gbk>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
+html.deskcards body .book.gbk>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+html.deskcards body .book.gbk:has(>.bkgrip){padding-top:20px!important}
+html.deskcards body .book.gbk:has(>.bkgrip)>.bkh{top:12px!important}
+html.deskcards body #band.mpband .hotb.mpb>.bkgrip{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent}
+html.deskcards body #band.mpband .hotb.mpb>.bkgrip i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+html.deskcards body #band.mpband .hotb.mpb:has(>.bkgrip){padding-top:18px!important}
+html.deskcards body #band.mpband .hotb.mpb.mppin>.mppanel{overflow-x:hidden!important;overscroll-behavior-x:none}
+html.deskcards body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
+html.deskcards body #band.mpband .hotb.mpb.mppin>.mppanel{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
+html.deskcards .pfh>.pfpull{display:flex;position:absolute;left:0;right:0;top:0;height:14px;z-index:5;align-items:center;justify-content:center;border:0;padding:0;margin:0;background:transparent;cursor:grab;-webkit-tap-highlight-color:transparent;transform:none;width:auto}
+html.deskcards .pfh>.pfpull i{display:block;width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+html.deskcards .pfgrab{flex:1}
+html.deskcards body #app:has(>.pfw>.pfh.mppin){padding-bottom:14px!important}
+html.deskcards body .pfw>.pfh.mppin{display:flex;flex-direction:column;height:calc(100dvh - var(--mpcut,120px));overflow:hidden;margin-bottom:0}
+html.deskcards body .pfw>.pfh.mppin>.pfscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+html.deskcards body .pfw>.pfh.mppin .pflist{max-height:none;overflow:visible;margin:0;padding:0}
+html.deskcards body .book.gbk,html.deskcards body #band.mpband .hotb.mpb{--r:12px}
+html.deskcards body .pfw>.pfh,html.deskcards body .book.gbk,html.deskcards body #band.mpband .hotb.mpb{border-top-left-radius:calc(var(--r) * var(--sq,1))!important;border-top-right-radius:calc(var(--r) * var(--sq,1))!important;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(0,0,0,.35)!important}
-html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(255,255,255,.09)!important}
-html body .attop>.lfsh{display:none!important}
-html:has(.pfw>.pfh.mppin),html:has(#band.mpband .hotb.mpb.mppin),html:has(.pfw>.pfh.mppin) body,html:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}
-html:has(.pfw>.pfh.attop) .lfx,html:has(.book.gbk.attop) .lfx,html:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
-html body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
-html body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}
-html body .pfw .pfh .pfscroll.pfspv{padding-bottom:4px}
-html body .pubx>.pfh.pug:not(.mppin)>.pfscroll.pfspv>.bxsp{height:min(66vh,560px)}
-html body .w:has(>.pubx>.pfh.mppin){padding-bottom:0!important}
-html body #app:has(.pubx>.pfh.mppin){padding-bottom:6px!important}
-html body .pubx>.pfh.pug>.pfscroll>.cboard.fold{margin-top:10px;padding:2px 12px;border-radius:10px}
-html body .pubx>.pfh.pug>.pfscroll>p.note{display:none}
+html.deskcards[data-theme=light] body .pfw>.pfh,html.deskcards[data-theme=light] body .book.gbk,html.deskcards[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(255,255,255,.09)!important}
+html.deskcards body .attop>.lfsh{display:none!important}
+html.deskcards:has(.pfw>.pfh.mppin),html.deskcards:has(#band.mpband .hotb.mpb.mppin),html.deskcards:has(.pfw>.pfh.mppin) body,html.deskcards:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}
+html.deskcards:has(.pfw>.pfh.attop) .lfx,html.deskcards:has(.book.gbk.attop) .lfx,html.deskcards:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
+html.deskcards body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
+html.deskcards body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}
+html.deskcards body .pfw .pfh .pfscroll.pfspv{padding-bottom:4px}
+html.deskcards body .pubx>.pfh.pug:not(.mppin)>.pfscroll.pfspv>.bxsp{height:min(66vh,560px)}
+html.deskcards body .w:has(>.pubx>.pfh.mppin){padding-bottom:0!important}
+html.deskcards body #app:has(.pubx>.pfh.mppin){padding-bottom:6px!important}
+html.deskcards body .pubx>.pfh.pug>.pfscroll>.cboard.fold{margin-top:10px;padding:2px 12px;border-radius:10px}
+html.deskcards body .pubx>.pfh.pug>.pfscroll>p.note{display:none}
 }
 
 /* desktop Holdings as a pull-up sheet (JD, Dec 15): the sheet runs the full width under the card and the performance column,
    so it can lift over both and dock under the header */
-@media(min-width:761px){html body .pfw.pfwide>.pfh{grid-column:1/-1!important;grid-row:7!important;margin-top:24px}
- html body .pfw.pfwide>.pfperf{grid-row:2/7!important}}
+@media(min-width:761px){html.deskcards body .pfw.pfwide>.pfh{grid-column:1/-1!important;grid-row:7!important;margin-top:24px}
+ html.deskcards body .pfw.pfwide>.pfperf{grid-row:2/7!important}}
 
 /* home: less room between the sample market and the line above the numbers on phones (JD, Dec 15) */
 @media(max-width:760px){html body .w.hm .hmhero{padding-bottom:20px!important}html body .w.hm .hmstats{margin-top:0!important}}
+
+/* the desktop pull-up switch only matters on wider screens */
+@media(max-width:760px){html body .dki.dkdesk{display:none!important}}
 </style>
 </head>
 <body>
@@ -13613,7 +13616,7 @@ async function viewProfile(sec){
  app.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>toast(b.dataset.pa==='del'?'Deleting accounts comes with real sign-in':'This opens in the real app'));
  const on=app.querySelector('.pnav a.on');if(on&&innerWidth<=760)app.querySelector('.pnav').scrollLeft=on.offsetLeft-20;
  /* Blotter on phones (JD, Dec 15): profit and loss on top, your posts and deals in the pull-up sheet */
- if(sec==='posts'){const W0=app.querySelector('#app>.w'),pr=W0&&W0.querySelector(':scope>.prof'),pb=pr&&pr.querySelector(':scope>.pbody');
+ if(sec==='posts'&&sheetsOn()){const W0=app.querySelector('#app>.w'),pr=W0&&W0.querySelector(':scope>.prof'),pb=pr&&pr.querySelector(':scope>.pbody');
   if(W0&&pb){const P=await blotterPL();const h2=pb.querySelector(':scope>h2');if(h2)h2.remove();
    const sg=v=>(v>=0?'+':'−')+money(Math.abs(v));
    const sum=`<div class="pusum puplw">${P.n?puTile('Profit and loss',`<span class="${P.pl>=0?'up':'dn'}">${sg(P.pl)}</span>`,`against fair value today, ${P.n} deal${P.n===1?'':'s'}`,'pubig'):puTile('Profit and loss','–','shows here once you finish a deal','pubig')}${puTile('Sold',money(P.sold),`${P.ns} deal${P.ns===1?'':'s'}`)}${puTile('Bought',money(P.bought),`${P.nb} deal${P.nb===1?'':'s'}`)}${puTile('Open now',String(P.nw+P.nl),`${P.nw} want${P.nw===1?'':'s'} · ${P.nl} listing${P.nl===1?'':'s'}${P.ov?' · '+money(P.ov):''}`)}</div>`;
@@ -13800,8 +13803,10 @@ function drawerHTML(){
  ${row('#start',/^start/,'<path d="M5 20.5 V4 M5 4.5 H17 L14.5 8.5 L17 12.5 H5"/>','Getting started','')}
  ${row('#me',/^me$|^me-profile$/,'<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>','Profile and settings','')}
  <button type="button" class="dki mtheme" role="switch" aria-checked="${isLight()}" data-theme-sw="1">${ic('<path d="M12 3.5 A8.5 8.5 0 1 0 20.5 12 A6.5 6.5 0 0 1 12 3.5 Z"/>')}<b>Light mode</b><span class="thsw" aria-hidden="true"><i></i></span></button>
+ <button type="button" class="dki mtheme dkdesk" role="switch" aria-checked="${deskCards()}" data-deskcards-sw="1">${ic('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 11 H20.5 M10 8 H14"/>')}<b>Pull-up cards on desktop</b><span class="thsw" aria-hidden="true"><i></i></span></button>
  </div>`}
-async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();{const tb=d.querySelector('[data-theme-sw]');if(tb)tb.onclick=e=>{e.stopPropagation();setTheme(isLight()?'dark':'light');tb.setAttribute('aria-checked',isLight())}}try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
+async function fillDrawer(){const [d]=drawerEls();d.innerHTML=drawerHTML();{const tb=d.querySelector('[data-theme-sw]');if(tb)tb.onclick=e=>{e.stopPropagation();setTheme(isLight()?'dark':'light');tb.setAttribute('aria-checked',isLight())}}{const db=d.querySelector('[data-deskcards-sw]');if(db)db.onclick=e=>{e.stopPropagation();const on=!deskCards();try{localStorage.setItem('ck-deskcards',on?'1':'0')}catch(x){}
+  document.documentElement.classList.toggle('deskcards',on);db.setAttribute('aria-checked',on);toast(on?'Pull-up cards on for desktop':'Pull-up cards off for desktop');try{route()}catch(x){}}}try{const F=await favList();const box=d.querySelector('.dkmine');if(box&&F.length)box.innerHTML=`<button type="button" class="dki dkmt" data-dkmine="1" aria-expanded="${dkMineOpen}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/></svg><span>My markets</span><i class="mb">${F.length}</i><svg class="dkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="dkmlist"${dkMineOpen?'':' hidden'}>`+F.map(x=>`<a class="dki" href="${x.href}"><span>${esc(x.n)}</span>${x.live?'<i class="ld" aria-label="Open now"></i>':''}</a>`).join('')+`<a class="dki dkmed" href="#me-favorites"><span>Edit my markets</span></a></div>`}catch(e){}}
 function drawerPos(p){const W=DW(),[d,sc]=drawerEls();setPull(p);sc.style.opacity=Math.max(0,Math.min(1,p/W))}
 function prepDrawer(){const [d]=drawerEls();document.body.style.setProperty('--dw',DW()+'px');if(d.hidden){fillDrawer();d.hidden=false}freeze('ckdraw')}
 const drawerTo=(to,done)=>tween(curP,to,tms(to-curP,DW(),260,700),EIO,drawerPos,done);
@@ -14337,7 +14342,7 @@ async function bkExplore(el){const S=st.bkex||(st.bkex={k:'all'});
 /* PULL-UP SHEETS ON THE MAIN TABS (JD, Dec 15): phones only. A page's summary stays on top and its list moves into the same
    sheet the basket's holdings use (.pfw>.pfh), so it docks under the header, scrolls on its own and pulls back down the same way.
    Done after the page draws, by moving the page's own elements (their handlers come with them). Wider screens are untouched */
-function puSheet(o){if(!o||!o.parent||!o.body||!o.body.length)return null;
+function puSheet(o){if(!sheetsOn()||!o||!o.parent||!o.body||!o.body.length)return null;
  const w=document.createElement('div');w.className='pfw pugw '+(o.cls||'');const sec=document.createElement('section');sec.className='pfh pug';
  sec.innerHTML=`<button type="button" class="pfpull" aria-label="Pull ${esc(o.title)} up"><i></i></button><div class="pfhh"><h2 class="pfgrab">${o.icon?`<span class="puic" aria-hidden="true">${o.icon}</span>`:''}${esc(o.title)}${o.count!=null?` <span>${o.count}</span>`:''}</h2>${o.right||''}</div><div class="pfscroll"></div>`;
  const sc=sec.querySelector('.pfscroll');const first=(o.top&&o.top[0])||o.body[0];o.parent.insertBefore(w,first);
@@ -14384,7 +14389,7 @@ async function viewCollections(){
  app.querySelectorAll('[data-lotsgo]').forEach(a=>a.onclick=()=>{const S=mpSt(a.dataset.lotsgo);S.t='lots';S.ls='sale';S.lg=''});
  {const ex=$('#bkex');if(ex)bkExplore(ex)}
  /* phones: Baskets' summary on top, the baskets and Explore in the pull-up sheet */
- {const W0=app.querySelector('.w.bkw2');if(W0){const sum=L=>L.reduce((t,c)=>t+((CC.get(c.id)||{}).fairLive||0),0);
+ {const W0=app.querySelector('.w.bkw2');if(W0&&(!wide||deskCards())){const sum=L=>L.reduce((t,c)=>t+((CC.get(c.id)||{}).fairLive||0),0);
   puSheet({parent:W0,cls:'pubk',top:[W0.querySelector('.clhead')],icon:ckMarkSm(),title:'Your baskets',count:(A?1:0)+SL.length+WL.length,
    summary:`<div class="pusum">${puTile('All my stuff',money(ac.fairLive),sp?`<span class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</span> this month`:'add what you own','',`#basket-${esc(A?A.id:'mystuff')}`)}${puTile('Selling',String(SL.length),SL.length?`${money(sum(SL))} · ${nLive(SL)} live`:'none yet')}${puTile('Want lists',String(WL.length),WL.length?`${money(sum(WL))} · ${nLive(WL)} posted`:'none yet')}</div>`,
    body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))})}}
@@ -14754,7 +14759,7 @@ async function viewColl(id){
  bindBoard(c,re);bindSetChecklist(SET,SM,mineC,re);
  /* someone else's basket or collection on a phone (JD, Dec 15): In this basket is a pull-up sheet like your Holdings.
     Posted by, sold items and past deals stay on the page above it; the board rides along at the bottom of the sheet */
- if(!mineC){const sx=app.querySelector('.bxsec.bxsplit'),sp=sx&&sx.querySelector('.bxsp');if(sx&&sp){const P=sx.parentElement;
+ if(!mineC&&sheetsOn()){const sx=app.querySelector('.bxsec.bxsplit'),sp=sx&&sx.querySelector('.bxsp');if(sx&&sp){const P=sx.parentElement;
   [':scope>.ppwho',':scope>.bkxsold',':scope>.bkhist'].forEach(q=>{const e=P.querySelector(q);if(e)P.insertBefore(e,sx)});
   const mk=document.createElement('div');mk.className='pumk';P.insertBefore(mk,sx);
   const brd=P.querySelector(':scope>.cboard'),note=P.querySelector(':scope>p.note');
@@ -15452,7 +15457,12 @@ function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(L
    (never a gap, never more than 1px under). Layout positions have fractions, so this checks the result and nudges the cut */
 function pinCut(bk,hb){for(let i=0;i<4;i++){const tD=bk.getBoundingClientRect().top+scrollY,mx=document.documentElement.scrollHeight-innerHeight,t=tD-mx;
  if(t>=hb&&t<hb+1)return;const d=t<hb?Math.ceil(hb-t):-Math.floor(t-hb);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
+/* pull-up cards on wider screens are a switch (JD, Dec 15): off by default, phones always have them */
+function deskCards(){try{return localStorage.getItem('ck-deskcards')==='1'}catch(e){return false}}
+function sheetsOn(){return innerWidth<=760||deskCards()}
+document.documentElement.classList.toggle('deskcards',deskCards());
 function lfMeasure(){
+ if(!sheetsOn()){if(LF.on||LF.els.length)lfOff();{const h=app.querySelector('.pfw>.pfh.mppin,#band.mpband .hotb.mpb.mppin');if(h)h.classList.remove('mppin','attop')}return}
  /* basket settings open (JD, Dec 14): the page scrolls plainly so the whole settings card can be read; the holdings sheet
     neither pins nor slides over it until the card is closed */
  {const ps=app.querySelector('.pfw>#pfset');if(ps&&!ps.hidden){if(LF.on||LF.els.length)lfOff();const h=app.querySelector('.pfw>.pfh');if(h)h.classList.remove('mppin');return}}
@@ -15515,7 +15525,7 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  addEventListener('resize',()=>{if(innerWidth!==LF.w||LF.clamp){LF.w=innerWidth;lfRe()}});
  addEventListener('visibilitychange',()=>{if(document.hidden){stopMom();cancelAnimationFrame(LF.anim);LF.anim=0;LF.touch=0}});
  /* a re-render (condition, storage, tab, board sheet) swaps the boxes: measure again. Rows loading in the columns don't count */
- new MutationObserver(M=>{if(!LF.on){if(M.some(m=>m.addedNodes.length))lfRe();return}
+ new MutationObserver(M=>{if(!LF.on){if(sheetsOn()&&M.some(m=>m.addedNodes.length))lfRe();return}
   if(!LF.bk.isConnected||LF.bk.closest('#l2m')||LF.els.some(x=>!x.el.isConnected)){lfRe();return}
   const P=LF.bk.parentElement;if(M.some(m=>m.target===P||(m.target.classList&&m.target.classList.contains('ghead'))))lfRe()}).observe(app,{childList:true,subtree:true});
  /* settle open or docked once scrolling stops part-way, the way you were going: up docks past 20%, down opens past 20% */
@@ -15561,7 +15571,7 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  /* desktop (JD, Dec 15): the mouse wheel or trackpad lifts the sheet the same way. Until it docks the page moves first, whatever
     is under the pointer; docked, the sheet's own lists scroll; scrolling up at the top of a list lowers the sheet again */
  const wh={t:0};
- document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;const g=e.target;if(!g||!g.closest||!app.contains(g)||g.closest('#l2m,input,textarea,select,[contenteditable]'))return;
+ document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||!sheetsOn())return;const g=e.target;if(!g||!g.closest||!app.contains(g)||g.closest('#l2m,input,textarea,select,[contenteditable]'))return;
   /* the sheet, also when the recede effect is off (a card that starts far down the page): a pinned sheet still ends the page at its dock */
   const bk=LF.on&&LF.bk?LF.bk:app.querySelector('.pfw>.pfh.mppin,#band.mpband .hotb.mpb.mppin');if(!bk)return;
   const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
@@ -16025,7 +16035,7 @@ function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
 /* the holdings panel squares off only when it has reached the top bar (JD, Dec 14); on its way up it keeps its rounded, bordered top */
 {let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
- const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=true/* sheets on every width (JD, Dec 15) */;
+ const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=sheetsOn()/* phones, or wider screens with the switch on (JD, Dec 15) */;
   /* corners square off smoothly over the last 28px of the way up, not in one flip */
   const k=1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
   {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+1.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}

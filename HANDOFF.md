@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797378771-b21a** (Dec 15: pull-up sheets on desktop; Sellers on item boards; home gap)
+  - Latest version: **1797380476-40d4** (Dec 15: desktop pull-up cards off by default, switch in ☰ menu)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2784,3 +2784,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Item board header and home sample: "Offers" is now "Sellers" (.lvl>.r.kb label, aria-label, .hmhd .b).
 - Home on phones: hero padding-bottom 20px, stats margin-top 0 (was 48px to the line).
 - Tests: dec15u.py (desktop wheel on 6 pages, both themes). dec15n/t now expect the sheet on desktop.
+
+
+## Dec 15 (1797380476-40d4): desktop pull-up cards reverted to a switch, off
+- JD: revert the desktop cards but leave a switch; off, phones only. deskCards() reads localStorage ck-deskcards==='1'. sheetsOn() = innerWidth<=760 || deskCards(). html.deskcards is set at start and toggled by the switch.
+- Gated by sheetsOn(): lfMeasure (also drops mppin/attop when off), puSheet, the Blotter and visitor wraps, the LF MutationObserver, the attop watcher (ph) and the wheel handler. Desktop Baskets wraps only with !wide||deskCards().
+- The desktop sheet CSS block and the Holdings full-width rule are scoped to html.deskcards.
+- ☰ menu (drawer): a "Pull-up cards on desktop" switch (.dkdesk, data-deskcards-sw) under Light mode. It is hidden on phones. Toggling sets the class and calls route(). Kept from the desktop work: the bxfit measuring fix.
+- Tests: dec15v.py (switch). dec15u.py sets ck-deskcards=1. dec15n/t expect no desktop sheet by default.

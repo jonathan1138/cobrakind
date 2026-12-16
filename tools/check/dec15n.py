@@ -48,6 +48,6 @@ with sync_playwright() as pw:
         print('  errs',[e for e in errs if 'ERR_FAILED' not in e]);ctx.close()
     ctx,pg,errs=page(b,False,False,INIT);pg.goto(BASE);pg.wait_for_timeout(1200)
     for h in ['me-posts','watchlist','baskets']:
-        go(pg,h,3000);chk(pg.evaluate("!!document.querySelector('.pugw>.pfh.pug')"),f'desktop {h}: the same pull-up sheet on desktop (JD, Dec 15)')
+        go(pg,h,3000);chk(pg.evaluate("!document.querySelector('.pugw')"),f'desktop {h}: no sheet by default (the desktop switch is off)')
     print('  errs',[e for e in errs if 'ERR_FAILED' not in e]);b.close()
 print('ALL PASS' if ok else 'SOME FAIL')

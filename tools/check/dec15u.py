@@ -1,4 +1,4 @@
-# JD Dec 15: pull-up sheets on desktop too. The wheel lifts the sheet first (even over its lists), docks it under the header,
+# JD Dec 15: pull-up sheets on desktop, with the menu switch on (it is off by default). The wheel lifts the sheet first (even over its lists), docks it under the header,
 # then its lists scroll; wheel up at a list's top lowers it again.
 import sys,json,time;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
@@ -10,7 +10,7 @@ colls=[{'id':'mystuff','name':'All my stuff','desc':'','side':'have','vis':'priv
  {'id':'ww','name':'Rocky collection','desc':'','side':'want','vis':'private','created':4,'items':[I('pm:829')]}]
 now=int(time.time()*1000)
 watch=[{'ref':r,'c':1,'e':0,'at':now-k*1000,'t':''} for k,r in enumerate(['pm:1062','pm:829','pm:852','g:snes:1674','g:nes:334','g:snes:1671','g:snes:340','g:nes:2093','g:snes:1887','pm:4683','g:genesis:901','g:nes:265'])]
-INIT="try{localStorage.setItem('ck-colls',%s);localStorage.setItem('ck-watch',%s)}catch(e){}"%(json.dumps(json.dumps(colls)),json.dumps(json.dumps(watch)))
+INIT="try{localStorage.setItem('ck-deskcards','1');localStorage.setItem('ck-colls',%s);localStorage.setItem('ck-watch',%s)}catch(e){}"%(json.dumps(json.dumps(colls)),json.dumps(json.dumps(watch)))
 SH='--shots' in sys.argv
 ok=True
 def chk(c,m):
