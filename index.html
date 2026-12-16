@@ -5440,11 +5440,15 @@ html body .celbtns a{flex:1 1 130px!important;max-width:150px!important;height:3
 html body .celstay{margin-top:6px!important;padding:4px 10px!important;font-size:12.5px!important}
 html body .celmx{margin:14px -18px 0!important;padding:12px 14px 2px!important}
 html body .joinsheet .goopt.ja{--tn:var(--buy)}html body .joinsheet .goopt.jb{--tn:var(--sell)}
+html body .joinsheet.jrt .goopt.ja{--tn:var(--up)}
+html body .joinsheet.jrt .goopt.jb{--tn:var(--dn)}
 html body .gosheet .gohd span .gosd{font-weight:700;color:var(--tn)}
 /* buy and sell actions stay green and red everywhere (Dec 9), while the market colours (boards, L2) are marigold and cyan
    again and reviews are green (good) and red (bad). The action buttons re-point the side colours to --buy/--sell, so
    they stay green/red on review boards too. The wordmark matches the logo's green and red bars. */
-:root{--buy:#4ADE80;--sell:#FB7185}html[data-theme=light]{--buy:#55BD7C;--sell:#FF92A9}
+/* want / sell colours are the board's (JD, Dec 16): marigold wants, cyan sellers, everywhere a want or a sell is posted or shown.
+   Green and rose stay for good / bad: Good Stuff vs Ugh, up vs down, trades you get vs give (--up / --dn) */
+:root{--buy:#F5B82E;--sell:#67E8F9;--up:#4ADE80;--dn:#FB7185}html[data-theme=light]{--buy:#F5B82E;--sell:#67E8F9;--up:#55BD7C;--dn:#FF92A9}
 html body :is(.deal button,.bdock button,.bkd,.bkb,.dock .btn,.pa.a,.pa.b,.pside button,.sheet.isbid,.sheet.issell,#zzbuy){--cobra:var(--buy)!important;--kind:var(--sell)!important;--a:var(--buy)!important;--b:var(--sell)!important;--mka:var(--buy)!important;--mkb:var(--sell)!important;--like:var(--buy)!important;--dislike:var(--sell)!important}
 
 /* cobra logo mark (Dec 9; bars marigold/cyan like the wordmark): licensed VectorStock 56905917 head (Pro), coil behind a 4 deg market block, tail over the 3rd buy bar.
@@ -6115,8 +6119,8 @@ html body .ppg .ppacts .pa:is(.a,.b){border-color:transparent!important}
 /* the builder */
 .trsheet .trlead{margin:0 0 12px}
 .trside{border:1px solid var(--gline);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
-.trside.get{border-color:color-mix(in srgb,var(--sell) 40%,var(--gline))}
-.trside.give{border-color:color-mix(in srgb,var(--buy) 40%,var(--gline))}
+.trside.get{border-color:color-mix(in srgb,var(--dn) 40%,var(--gline))}
+.trside.give{border-color:color-mix(in srgb,var(--up) 40%,var(--gline))}
 .trsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
 .trsh b{font:700 14px Inter,sans-serif}
 .trsh span{font-size:12.5px;color:var(--mist)}
@@ -6150,8 +6154,8 @@ html[data-theme=light] .trseg button:not(.on){background-color:#000}
 .trtot2 small,.trtot small{display:block;font-size:11.5px;color:var(--mist)}
 .trtot2 b{font:700 17px Inter,sans-serif}
 .trx .tri{width:20px;height:20px;color:var(--smoke)}
-.trbm{height:6px;border-radius:3px;margin:8px 0 6px;background:var(--sell);overflow:hidden}
-.trbm i{display:block;height:100%;background:var(--buy)}
+.trbm{height:6px;border-radius:3px;margin:8px 0 6px;background:var(--dn);overflow:hidden}
+.trbm i{display:block;height:100%;background:var(--up)}
 .trbm.big{height:8px;border-radius:4px}
 .trbt{margin:0}
 .treven{margin-top:6px;font-size:13px;color:var(--bone)}
@@ -6178,7 +6182,7 @@ html body :is(#intm,#app) .pgo.trgo:disabled{opacity:.45}
 .trhd .lede{margin:0}
 .trst{flex:none;padding:5px 11px;border-radius:14px;font:600 12.5px Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--bone);white-space:nowrap}
 .trst.now{background:var(--cobra);color:#0B0A08}
-.trst.done{background:color-mix(in srgb,var(--buy) 25%,transparent);color:var(--bone)}
+.trst.done{background:color-mix(in srgb,var(--up) 25%,transparent);color:var(--bone)}
 .trst.x{color:var(--mist)}
 .trtot{padding:12px 14px;border:1px solid var(--gline);border-radius:14px}
 .trtot b{font:700 22px Inter,sans-serif}
@@ -6191,8 +6195,8 @@ html body :is(#intm,#app) .pgo.trgo:disabled{opacity:.45}
 .trcars{display:grid;gap:14px}
 @media(min-width:761px){.trcars{grid-template-columns:1fr 1fr}.tracts .pgo{min-width:180px}}
 .trcar{border:1px solid var(--gline);border-radius:14px;padding:12px}
-.trcar.get{border-color:color-mix(in srgb,var(--sell) 40%,var(--gline))}
-.trcar.give{border-color:color-mix(in srgb,var(--buy) 40%,var(--gline))}
+.trcar.get{border-color:color-mix(in srgb,var(--dn) 40%,var(--gline))}
+.trcar.give{border-color:color-mix(in srgb,var(--up) 40%,var(--gline))}
 .trwin{position:relative}
 .trtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:10px}
 .trtrack::-webkit-scrollbar{display:none}
@@ -6432,7 +6436,8 @@ html body #intm .kindsw.wside button[data-kind=trade],html body #intm .kindsw.ws
 html body #intm .kindsw[data-on=trade] button[data-kind=trade],html body #intm .kindsw[data-on=trade] button[data-kind=trade] svg{color:#0B0A08!important}
 
 /* muted deal colours (JD, Dec 12): the darker, quieter fill he liked on the trade button, for buy, sell and trade alike */
-html{--mbuy:color-mix(in srgb,var(--upc) 55%,var(--pg));--msell:color-mix(in srgb,var(--dnc) 55%,var(--pg));--mtrd:color-mix(in srgb,var(--ckm) 55%,var(--pg));--mwant:color-mix(in srgb,var(--kind) 55%,var(--pg))}
+/* deal colours follow the board (JD, Dec 16): wanting / buying marigold, selling cyan; trades a quiet slate so they stay apart */
+html{--mbuy:color-mix(in srgb,#F5B82E 55%,var(--pg));--msell:color-mix(in srgb,#67E8F9 55%,var(--pg));--mtrd:color-mix(in srgb,#A5B4C8 55%,var(--pg));--mwant:color-mix(in srgb,#A5B4C8 55%,var(--pg))}
 html body #intm .kindsw::before{background:var(--mbuy)!important}
 html body #intm .kindsw.wside::before{background:var(--msell)!important}
 html body #intm .kindsw[data-on=trade]::before{background:var(--mtrd)!important}
@@ -6459,7 +6464,7 @@ html body :is(.mkpm .mkpft a,#zzstd#zzstd#zzstd){font:400 12.5px Inter,sans-seri
 html body :is(.mkpm .mkpe,#zzstd#zzstd#zzstd){font-size:12.5px!important}
 
 /* light mode is the dark page turned over, so its muted fills mix toward white before the flip: they come out a deeper, quieter tone that keeps the text readable */
-html[data-theme=light]{--mbuy:color-mix(in srgb,var(--upc) 62%,#fff);--msell:color-mix(in srgb,var(--dnc) 62%,#fff);--mtrd:color-mix(in srgb,var(--ckm) 62%,#fff);--mwant:color-mix(in srgb,var(--kind) 62%,#fff)}
+html[data-theme=light]{--mbuy:color-mix(in srgb,#F5B82E 62%,#fff);--msell:color-mix(in srgb,#67E8F9 62%,#fff);--mtrd:color-mix(in srgb,#A5B4C8 62%,#fff);--mwant:color-mix(in srgb,#A5B4C8 62%,#fff)}
 
 /* market hero on phones: the title sits down on the Join button, with the same gap as the button to the line below (JD, Dec 12) */
 @media(max-width:760px){html body :is(.w.hero:has(>.heroart) h1,#zzmw#zzmw#zzmw){align-self:end!important}
@@ -8123,6 +8128,10 @@ html body .rvsheet.isdis .rvcount b{color:#FB7185}
 html body #app .ppcar .cvbox{background:#18223a!important}
 html[data-theme=light] body #app .ppcar .cvbox{background:#000!important}
 html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!important;font:500 12px/1.3 Inter,sans-serif!important;padding:4px 10px!important;border-radius:999px!important;left:12px!important;bottom:12px!important;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* Blotter rows on white (JD, Dec 16): each want / listing / deal row is white (light) / the risen navy (dark); the card and the item
+   headings between rows keep their own background */
+html body .pbody a.mypost,html body .pbody .mypost{background:#18223a!important}
+html[data-theme=light] body .pbody a.mypost,html[data-theme=light] body .pbody .mypost{background:#000!important}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
@@ -8551,7 +8560,7 @@ function setTbh(){const t=document.querySelector('.tabbar');if(t&&t.offsetHeight
 addEventListener('resize',()=>requestAnimationFrame(setTbh));addEventListener('hashchange',()=>setTimeout(setTbh,60));setTimeout(setTbh,300);
 function openJoin(o){const box=$('#intm');if(!box)return;const lab=(b,d)=>b?(b.querySelector('b')||b).textContent.trim():d;
  const A=lab(o.a,o.rt?'Good Stuff':'Post a want'),Bl=lab(o.b,o.rt?'Not for me':'Place a sell');
- box.innerHTML=`<div class="sheet post dtsheet gosheet joinsheet" role="dialog" aria-modal="true" aria-labelledby="jn-h" aria-describedby="jn-d">
+ box.innerHTML=`<div class="sheet post dtsheet gosheet joinsheet${o.rt?' jrt':''}" role="dialog" aria-modal="true" aria-labelledby="jn-h" aria-describedby="jn-d">
   <div class="gohd"><div><h2 id="jn-h">${esc(o.title)}</h2></div><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <p class="golead" id="jn-d">${esc(o.lead)}</p>
   <div class="goopts"><button type="button" class="goopt pri ja" data-j="a"><b>${esc(o.rt?A:'Post a want')}</b><span>${o.rt?'Say what you like':'I want one. Say what you will pay'}</span></button><button type="button" class="goopt pri jb" data-j="b"><b>${esc(o.rt?Bl:'Place a sell')}</b><span>${o.rt?'Say what bugs you':'I have one. Set your price'}</span></button></div>

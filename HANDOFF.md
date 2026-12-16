@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797425581-de02 (Dec 16: swipe back keeps the Join bar at the bottom)
+  - Latest version: 1797435698-bb33 (Dec 16: want/sell marigold/cyan everywhere)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2853,3 +2853,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   underlay has its own #app copy).
 - (live 1797397977-ad14) Listing carousel `.ppcar .cvbox` white (light) / #18223a (dark); `.ppcap` caption is a small dark pill.
 - (live 1797425581-de02) Swipe back / drawer: `freeze()` now pins `.joinrow` (the fixed Join this market / Add your review bar) with the docks; it landed mid-page when the board was docked. dec16/swipeback.py checks the bar's bottom stays put.
+- (live 1797435698-bb33) WANT/SELL COLOURS = THE BOARD'S everywhere: `--buy:#F5B82E` (marigold), `--sell:#67E8F9` (cyan) in both themes
+  (was green/rose); new `--up/--dn` keep green/rose for trades (give/get, done). Deal-fill tokens: `--mbuy` marigold mix, `--msell` cyan
+  mix, `--mtrd`/`--mwant` (trade buttons) a quiet slate #A5B4C8 so trades stay apart. Join sheet keeps green/rose in review mode (`.jrt`).
+  Reviews (Good Stuff / Ugh) untouched. Blotter rows `.pbody .mypost` white (light) / #18223a (dark). Test: dec16/colors.py.
