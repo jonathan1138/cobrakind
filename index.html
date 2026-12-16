@@ -3053,6 +3053,8 @@ html body #app .deal button b,html body #app .dock .btn b{font-size:15px!importa
 /* post pages: smaller title and price, photo inset to the text edges */
 html body #app .pphead h1{font-size:32px!important;line-height:1.1!important}
 html body #app .ppprice b{font-size:40px!important}
+html body #app .ppprice b.open{font-size:28px!important}
+html body .ppwant.nophoto{color:var(--smoke);gap:8px}html body .ppwant.nophoto span{color:var(--mist)}html body .cv .ppwant.nophoto svg{width:96px;height:96px}
 @media(max-width:760px){
 html body #app .hero h1,html body #app .phead h1,html body #app .clhead h1,html body #app .brhd h1,html body #app .bhtop h1{font-size:26px!important}
 html body #app .mkhero h1{font-size:30px!important}
@@ -3064,6 +3066,7 @@ html body #app .book .spine b{font-size:17px!important}
 html body #app .era span{font-size:17px!important}
 html body #app .pphead h1{font-size:23px!important}
 html body #app .ppprice b{font-size:30px!important}
+html body #app .ppprice b.open{font-size:22px!important}
 html body #app .ppcarw{margin:0!important}
 html body #app .ghead .gi h1{font-size:19px!important}
 html body #app .ppcar{border-radius:12px!important}
@@ -12043,7 +12046,9 @@ async function viewPost(key){
  const N_SH=want?1:BK?Math.max(1,(x.phs||[]).length||1):me?Math.max(1,Math.min(5,(myPost&&myPost.photos)||1)):1+hash(key+'ph')%5;
  const PHX=()=>`<div class="ppph"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${TAB_ICON[tab]}</svg><span>${esc(x.t)}</span></div>`;
  const main=x.photo?`<img class="ppuph" src="${x.photo}" alt="">`:x.art?`<div class="ppart">${x.art}</div>`:'';
- const SL=want?[{bg:tint,html:x.art?`<div class="ppart">${x.art}</div>`:`<div class="ppwant"><span>${esc(x.label)}</span><b class="${x.open?'open':''}">${esc(priceTxt)}</b><small>${x.open?'No price yet':'Will pay up to'}</small></div>`,cap:x.art?'Catalog picture':'',over:x.art?`<span class="ppwtag"><b>${esc(priceTxt)}</b><small>${x.open?'No price yet':'Will pay up to'}</small></span>`:''}]
+ /* a want with no photo shows the catalogue picture of the item it is for, not a price card (JD, Dec 16); the price already sits under the title */
+ const CAT=want&&!x.art&&!x.photo&&itemLink?await (async()=>{try{const r=hrefRef(itemLink);if(!r)return '';const C=await collInfo([r]);return (C[r]&&C[r].art)||''}catch(e){return ''}})():'';
+ const SL=want&&CAT?[{bg:tint,html:`<div class="ppart">${CAT}</div>`,cap:'Catalog picture',over:''}]:want?[{bg:tint,html:x.art?`<div class="ppart">${x.art}</div>`:`<div class="ppwant nophoto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>No photo yet</span>${x.mine?'<small>Edit the post to add one</small>':''}</div>`,cap:x.art?'Catalog picture':'',over:x.art?`<span class="ppwtag"><b>${esc(priceTxt)}</b><small>${x.open?'No price yet':'Will pay up to'}</small></span>`:''}]
   :[...Array(N_SH).keys()].map(k=>({bg:k?GTINT[(hash(cat||tab)+k)%GTINT.length]:tint,html:k===0?(main||PHX()):main?main.replace(/^<(img|div) class="/,m=>m+'v'+k+' '):PHX(),cap:BK&&!x.photo?'Catalog drawing. No seller photo yet':`Seller photo ${k+1} of ${N_SH}`}));
  const NS=SL.length;
  const cvb=(i,cls)=>`<div class="cvbox ${cls||''}" style="--gt:${SL[i].bg}"><div class="cv">${SL[i].html}</div></div>`;
