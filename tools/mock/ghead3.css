@@ -3,13 +3,14 @@
    S2 Tuck: the header's white runs on under the board, which overlaps it a little, like a sheet laid on a page.
    S3 Wash: no white block; the header sits on a soft marigold-to-cyan wash (the home card's colours), fading down into the board.
    Dark-mode values; light inverts. Nothing here ships */
-html:is(.hs1,.hs2) body #app .w .ghead{background:#111a2b;padding:22px 24px 18px!important;margin:4px 0 0;border:0;border-radius:0;box-shadow:none}
+html:is(.hs1,.hs2) body #app .w .ghead{background:#111a2b;padding:22px 24px 18px!important;margin:4px 0 0;border:0;border-radius:22px 22px 0 0;box-shadow:none}
 html[data-theme=light]:is(.hs1,.hs2) body #app .w .ghead{background:#000}
 html.hs2 body #app .w .ghead{padding-bottom:46px!important;margin-bottom:-26px}
-html.hs3 body #app .w .ghead{position:relative;padding:22px 24px 30px!important;margin:4px 0 0;border:0;border-radius:0}
-html.hs3 body #app .w .ghead::before{content:'';position:absolute;inset:0 -24px -40px;z-index:-1;pointer-events:none;
+html.hs3 body #app .w .ghead{position:relative;padding:22px 24px 30px!important;margin:4px 0 0;border:0;border-radius:22px 22px 0 0;overflow:hidden}
+html.hs3 body #app .w .ghead::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
  background:radial-gradient(120% 90% at 10% 0%,rgba(245,184,46,.13),transparent 60%),radial-gradient(110% 90% at 95% 10%,rgba(103,232,249,.12),transparent 62%),linear-gradient(to bottom,rgba(255,255,255,.03),transparent)}
 html.hs3 body #app .w .ghead{isolation:isolate}
+/* round top corners on all three (JD, Dec 15); the wash stays inside the card's edges */
 /* the board's top edge casts a soft shadow up onto the header: the seam */
 html:is(.hs1,.hs2,.hs3) body #app .book.gbk.dpon{position:relative;z-index:4}
 html:is(.hs1,.hs2,.hs3) body #app .book.gbk.dpon>.dpb{box-shadow:0 -14px 30px -18px rgba(0,0,0,.75),0 30px 80px -30px rgba(0,0,0,.75)!important}
