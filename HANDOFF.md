@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797450615-eade
+  - Latest version: 1797451279-f57d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2884,3 +2884,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797450478-b217): built header 4 + 5 in light mode: .ghead gets two radial washes (amber top-left, cyan top-right, 7%) over #000; .ghead>.figs sits on a marigold→cyan band (8%/3%), radius 14, no top line. Board strip stays (glow toning from the mock — thinner 3px strip, 6% wash, softer Map halo — NOT applied yet). Test: dec16/headtint.py.
 
 - Dec 16 (1797450615-eade): light-mode glow toned down as mocked: board strip 3px at 75% with a 6% wash over 56px; Map button halo softer (35%, -7px spread).
+
+- Dec 16 (1797451279-f57d): light figures band — height:auto + 10px padding so the ▲/▼ change sits inside (the .figs.f4 rule fixes 52/56px height); band colours 5.5%/2%; board's upward shadow .08 (0 -6px 16px -12px).
