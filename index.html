@@ -40,8 +40,8 @@ header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blu
 @media(prefers-reduced-motion:reduce){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:ckfadein .2s ease}}
 html body .ckpushl>#app.ulapp{position:absolute!important;margin:0!important;min-height:0!important;z-index:auto!important;box-shadow:none!important;opacity:1!important;transform:none!important}
 .ckpushl{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:var(--pg);will-change:transform}
-#ckpushn{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
-html[data-theme=light] #ckpushn{box-shadow:-10px 0 24px rgba(255,255,255,.18)}
+#ckpushn:not(.ckunderp),#ckpushu.ckpop{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
+html[data-theme=light] #ckpushn:not(.ckunderp),html[data-theme=light] #ckpushu.ckpop{box-shadow:-10px 0 24px rgba(255,255,255,.18)}
 body.ckpushing>#app{opacity:0}
 body.ckpushing{overflow-x:hidden}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
@@ -16972,8 +16972,13 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(t.closest('.dpb [data-dpk]')&&!t.closest('a,button')){pushNext=Date.now();return}
  const a=t.closest('#app a[href^="#"]');if(!a)return;
  const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);
- if(to&&to!==cur&&(PUSH_TO.test(to)||/^(home|welcome|markets)$/.test(cur))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now()},true);
-async function routePush(){const B=document.body;pushing=1;
+ if(to&&to!==cur&&(PUSH_TO.test(to)||/^(home|welcome|markets)$/.test(cur))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now();
+ /* a conversation opened from the Messages list */
+ else if(/^messages-/.test(to)&&!/^messages-/.test(cur))pushNext=Date.now()},true);
+/* the page's back arrow slides the other way: this page goes off to the right, the one before comes back from the left */
+let popNext=0;
+document.addEventListener('click',e=>{const t=e.target;if(t.closest&&t.closest('#app .crumb .back'))popNext=Date.now()},true);
+async function routePush(back){const B=document.body;pushing=1;
  /* a picture of a page: a copy of #app pinned where #app sits, inside a viewport-sized layer (fixed bars in the copy stay put) */
  const pic=(id,z)=>{const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
   const C=app.cloneNode(true);C.classList.add('ulapp');C.inert=true;/* keeps every id (#app, #band ...) so their styles still apply, like the back-swipe picture; the real page comes first in the document, so lookups by id still find it */
@@ -16984,20 +16989,22 @@ async function routePush(){const B=document.body;pushing=1;
   U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
   const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom>b)U.style.clipPath=`inset(${t}px 0 ${Math.round(innerHeight-q.bottom)}px 0)`}
   return U};
- const O=pic('ckpushu',4);B.classList.add('ckpushing');
+ const O=pic('ckpushu',back?10:4);B.classList.add('ckpushing');
  try{await route()}catch(e){}
  /* the new page settles (docked bars, pull-up layout) while hidden, then its picture slides in; the real page shows when it lands */
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
- const N=pic('ckpushn',10);
+ const N=pic('ckpushn',back?4:10);if(back){O.classList.add('ckpop');N.classList.add('ckunderp')}
  const ease='cubic-bezier(.25,.8,.25,1)',D=360;let fin=0;
  const done=()=>{if(fin)return;fin=1;B.classList.remove('ckpushing');O.remove();requestAnimationFrame(()=>N.remove());pushing=0;try{lfMeasure()}catch(e){}};
- try{O.animate([{transform:'none',filter:'none'},{transform:'translateX(-26%)',filter:'brightness(.82)'}],{duration:D,easing:ease,fill:'forwards'});
-  const an=N.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:D,easing:ease,fill:'forwards'});
+ try{const UNDER=[{transform:'translateX(-26%)',filter:'brightness(.82)'},{transform:'none',filter:'none'}],TOP=[{transform:'translateX(100%)'},{transform:'none'}];
+  /* forward: the old page drifts under, the new one comes in on top. Back: the reverse */
+  O.animate(back?[...TOP].reverse():[...UNDER].reverse(),{duration:D,easing:ease,fill:'forwards'});
+  const an=N.animate(back?UNDER:TOP,{duration:D,easing:ease,fill:'forwards'});
   an.onfinish=done;an.oncancel=done;setTimeout(done,D+500)}catch(e){done()}}
-window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500;pushNext=0;
+window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500,q=popNext&&Date.now()-popNext<1500;pushNext=0;popNext=0;
  const B=document.body.classList;
- if(!p||pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
- routePush()});
+ if((!p&&!q)||pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
+ routePush(!p&&q)});
 /* a filter that is set (not "all") is lit; the sort menu never is */
 /* filter menus that are lists of names run A to Z (JD, Dec 15). The first option ("All ...", "Not exclusive", "Regular only") stays
    on top and "<unknown>" goes last; menus with a natural order (eras, decades, sizes, rarity, card colours) are left alone */
