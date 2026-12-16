@@ -5442,6 +5442,23 @@ html body .celmx{margin:14px -18px 0!important;padding:12px 14px 2px!important}
 html body .joinsheet .goopt.ja{--tn:var(--buy)}html body .joinsheet .goopt.jb{--tn:var(--sell)}
 html body .joinsheet.jrt .goopt.ja{--tn:var(--up)}
 html body .joinsheet.jrt .goopt.jb{--tn:var(--dn)}
+/* join choices pop: a tinted card, a coloured edge and a bold side bar in the side's colour (JD, Dec 16).
+   --tv is the vivid shade; light mode's invert turns marigold and cyan dark, so it gets its own sources there */
+html body .joinsheet .goopt{--tv:var(--tn)}
+/* your own post: edit, cancel and see all on one row; cancel shaded red (JD, Dec 16) */
+html body .ppacts:has(>.pacan){display:flex!important;flex-wrap:nowrap;gap:6px;max-width:560px}
+html body .ppacts:has(>.pacan)>.pa{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 10px!important;margin:0!important;font:600 14px/1.2 Inter,sans-serif!important;flex:1 1 auto;min-width:0;white-space:nowrap;width:auto!important}
+html body .ppacts:has(>.pacan)>.pa[data-pa=edit]{background:#18223a!important}html[data-theme=light] body .ppacts:has(>.pacan)>.pa[data-pa=edit]{background:#000!important}
+html body .ppacts>.pa.pacan{background:color-mix(in srgb,var(--dn) 22%,#131F2F)!important;border-color:color-mix(in srgb,var(--dn) 55%,transparent)!important;color:var(--dn)!important}
+html[data-theme=light] body .ppacts>.pa.pacan{background:color-mix(in srgb,#E0607C 16%,#000)!important;border-color:color-mix(in srgb,#E0607C 55%,transparent)!important;color:var(--dn)!important}
+@media(max-width:420px){html body .ppacts:has(>.pacan)>.pa{font-size:13px!important;padding:0 8px!important}}
+html[data-theme=light] body .joinsheet .goopt.ja{--tv:#B36900}html[data-theme=light] body .joinsheet .goopt.jb{--tv:#1BA4C5}
+html[data-theme=light] body .joinsheet.jrt .goopt.ja{--tv:#2E9A57}html[data-theme=light] body .joinsheet.jrt .goopt.jb{--tv:#E0607C}
+html body :is(.joinsheet .goopt,#zz#zz#zz){background:color-mix(in srgb,var(--tv) 15%,#131F2F)!important;box-shadow:inset 6px 0 0 var(--tv),inset 0 0 0 1.5px color-mix(in srgb,var(--tv) 75%,transparent)!important;padding-left:20px!important}
+html[data-theme=light] body :is(.joinsheet .goopt,#zz#zz#zz){background:color-mix(in srgb,var(--tv) 13%,#000)!important}
+html body :is(.joinsheet .goopt:hover,#zz#zz#zz){background:color-mix(in srgb,var(--tv) 24%,#131F2F)!important}
+html[data-theme=light] body :is(.joinsheet .goopt:hover,#zz#zz#zz){background:color-mix(in srgb,var(--tv) 20%,#000)!important}
+html body :is(.joinsheet .goopt b,#zz#zz#zz){font-weight:700!important;font-size:16px!important}
 html body .gosheet .gohd span .gosd{font-weight:700;color:var(--tn)}
 /* buy and sell actions stay green and red everywhere (Dec 9), while the market colours (boards, L2) are marigold and cyan
    again and reviews are green (good) and red (bad). The action buttons re-point the side colours to --buy/--sell, so
@@ -8109,12 +8126,12 @@ html:root body :is(.book.gbk .dpb,#band .mprvb2) .dpob{border-top:1px solid rgba
 html:root body .book.gbk .dpb .dpob::-webkit-scrollbar{display:none}
 /* profile lists on white (JD, Dec 15): Following rows and the Done Deals table sit on white (light) / the risen navy (dark); the
    table's column header strip is grey (light) / the darker page navy (dark), like the market cards */
-html body .pbody .rlist{background:#18223a!important}
-html[data-theme=light] body .pbody .rlist{background:#000!important}
-html body .pbody .arct{background:#18223a!important;overflow:hidden}
-html body .pbody .arct>.arch{background:#0e1524!important}
-html[data-theme=light] body .pbody .arct{background:#000!important}
-html[data-theme=light] body .pbody .arct>.arch{background:#16171b!important}
+html body :is(.pbody,.pug) .rlist{background:#18223a!important}
+html[data-theme=light] body :is(.pbody,.pug) .rlist{background:#000!important}
+html body :is(.pbody,.pug) .arct{background:#18223a!important;overflow:hidden}
+html body :is(.pbody,.pug) .arct>.arch{background:#0e1524!important}
+html[data-theme=light] body :is(.pbody,.pug) .arct{background:#000!important}
+html[data-theme=light] body :is(.pbody,.pug) .arct>.arch{background:#16171b!important}
 /* trade rows: the side you are on, and the price in the other side's colour */
 html body .trrowd .trside{font-weight:600}
 html body .trrowd .mpt small .trside{color:var(--bone);background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;display:inline!important;font-weight:600}
@@ -8132,8 +8149,9 @@ html[data-theme=light] body #app .ppcar .cvbox{background:#000!important}
 html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!important;font:500 12px/1.3 Inter,sans-serif!important;padding:4px 10px!important;border-radius:999px!important;left:12px!important;bottom:12px!important;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* Blotter rows on white (JD, Dec 16): each want / listing / deal row is white (light) / the risen navy (dark); the card and the item
    headings between rows keep their own background */
-html body .pbody a.mypost,html body .pbody .mypost{background:#18223a!important}
-html[data-theme=light] body .pbody a.mypost,html[data-theme=light] body .pbody .mypost{background:#000!important}
+/* the same white rows in the phone pull-up sheet (.pug), not just the full page (JD, Dec 16) */
+html body :is(.pbody,.pug) a.mypost,html body :is(.pbody,.pug) .mypost{background:#18223a!important}
+html[data-theme=light] body :is(.pbody,.pug) a.mypost,html[data-theme=light] body :is(.pbody,.pug) .mypost{background:#000!important}
 /* trade page: the totals box, both item cards and the note sit on white (risen navy in dark) (JD, Dec 16) */
 html body .trpage :is(.trtot,.trcar,.trmsg,.trhist){background:#18223a!important}
 html[data-theme=light] body .trpage :is(.trtot,.trcar,.trmsg,.trhist){background:#000!important}
@@ -12016,7 +12034,7 @@ async function viewPost(key){
  const rsP=(()=>{const t=findThread(who,{t:x.t,side:x.side});return t?reqState(t):''})();
  const primary=me&&BK?`${BK.staged?`<button type="button" class="pa ${BK.priv?'pub':'ghost'}" data-pubkey="${esc(key)}">${BK.priv?'Make it public':'Make it private again'}</button>`:''}<a class="pa ghost" href="#basket-${esc(BK.id)}">Manage it in your basket</a>${BK.staged?'':'<a class="pa ghost" href="#me-posts">See all my posts</a>'}`
   :BKW?`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button><a class="pa ${want?'b':'a'}" href="#basket-${esc(BK.id)}">${want?'Offer the whole lot':'Buy the whole basket'}${BK.total==null?'':', '+money(BK.total)}</a>`
-  :me?`<button type="button" class="pa ghost" data-pa="edit">Edit this post</button><button type="button" class="pa ghost" data-pa="cancel">Cancel this post</button><a class="pa ghost" href="#me-posts">See all my posts</a>`
+  :me?`<button type="button" class="pa ghost" data-pa="edit">Edit this post</button><button type="button" class="pa ghost pacan" data-pa="cancel">Cancel this post</button><a class="pa ghost" href="#me-posts">See all my posts</a>`
   :`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button>${want?`<button type="button" class="pa b" data-pa="sell">I have one, offer to sell to ${esc(who.n.split(' ')[0])}</button>`:`<button type="button" class="pa a" data-pa="buy">${x.open?'Request to buy':'Request to buy at '+esc(priceTxt)}</button>`}`;
  const N_SH=want?1:BK?Math.max(1,(x.phs||[]).length||1):me?Math.max(1,Math.min(5,(myPost&&myPost.photos)||1)):1+hash(key+'ph')%5;
  const PHX=()=>`<div class="ppph"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${TAB_ICON[tab]}</svg><span>${esc(x.t)}</span></div>`;
