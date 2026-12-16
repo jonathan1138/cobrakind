@@ -28,14 +28,11 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .d{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
 .w{max-width:1240px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
-/* page push (see the hashchange listener): new page slides in from the right, old one drifts left and dims; header and tab bar hold still */
-html.ckpush header{view-transition-name:ckhdr}html.ckpush body:not(.hasdock) #tabbar{view-transition-name:cktab}
-html.ckpush::view-transition-group(ckhdr),html.ckpush::view-transition-group(cktab),html.ckpush::view-transition-old(ckhdr),html.ckpush::view-transition-new(ckhdr),html.ckpush::view-transition-old(cktab),html.ckpush::view-transition-new(cktab){animation:none}
-html.ckpush::view-transition-old(ckhdr){display:none}
-html.ckpush::view-transition-old(root){animation:ckpushOut .36s cubic-bezier(.25,.8,.25,1) both;z-index:0}
-html.ckpush::view-transition-new(root){animation:ckpushIn .36s cubic-bezier(.25,.8,.25,1) both;z-index:1;box-shadow:-10px 0 24px rgba(0,0,0,.18)}
-@keyframes ckpushIn{from{transform:translateX(100%)}to{transform:none}}
-@keyframes ckpushOut{from{transform:none;filter:none}to{transform:translateX(-26%);filter:brightness(.82)}}
+/* page push (see routePush): the old page's copy sits pinned under the new one while the new one slides in */
+#ckpushu{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;background:var(--pg)}
+body.ckpushing #app{position:relative;z-index:5;background:var(--pg);box-shadow:-10px 0 24px rgba(0,0,0,.35);will-change:transform}
+html[data-theme=light] body.ckpushing #app{box-shadow:-10px 0 24px rgba(255,255,255,.18)}
+body.ckpushing{overflow-x:hidden}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
 .back{flex:none;border:1px solid var(--hair);background:transparent;display:inline-grid;place-items:center;cursor:pointer;padding:0;margin-right:10px;vertical-align:middle;margin-top:-3px}.back:hover{background:var(--s2)}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.03em;flex:none}
@@ -4977,8 +4974,8 @@ html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) paddin
 /* light mode: option 4 "light strip" (JD, Dec 16) — a thin marigold→cyan bar along the card's top edge with a faint wash under it,
    a plain hairline edge, no corner glows. Sources are invert-safe: #7E4100 shows as marigold, #007390 as cyan, #B36900/#1BA4C5 as soft amber/cyan */
 html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;height:56px;border-radius:22px 22px 0 0;
- background:linear-gradient(90deg,color-mix(in srgb,#B36900 55%,transparent),color-mix(in srgb,#1BA4C5 55%,transparent)) top/100% 3px no-repeat,linear-gradient(90deg,color-mix(in srgb,#B36900 4%,transparent),color-mix(in srgb,#1BA4C5 4%,transparent)) top/100% 56px no-repeat;
- -webkit-mask-image:linear-gradient(#000 3px,rgba(0,0,0,.85) 4px,transparent);mask-image:linear-gradient(#000 3px,rgba(0,0,0,.85) 4px,transparent)}
+ background:linear-gradient(90deg,color-mix(in srgb,#B36900 28%,transparent),color-mix(in srgb,#1BA4C5 28%,transparent)) top/100% 2px no-repeat,linear-gradient(90deg,color-mix(in srgb,#B36900 3%,transparent),color-mix(in srgb,#1BA4C5 3%,transparent)) top/100% 56px no-repeat;
+ -webkit-mask-image:linear-gradient(#000 2px,rgba(0,0,0,.85) 3px,transparent);mask-image:linear-gradient(#000 2px,rgba(0,0,0,.85) 3px,transparent)}
 /* light mode: softer coloured halo around the Map button (JD, Dec 16: tone the glow down all around) */
 html[data-theme=light] body .dpb .mapcta.mapcta{box-shadow:-5px 0 12px -7px color-mix(in srgb,#B36900 35%,transparent),5px 0 12px -7px color-mix(in srgb,#1BA4C5 35%,transparent)!important}
 html[data-theme=light] body :is(.hmbook,#zzsh#zzsh){background:linear-gradient(#000,#000) padding-box,linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) border-box!important}
@@ -15947,7 +15944,7 @@ function deskCards(){try{return localStorage.getItem('ck-deskcards')==='1'}catch
 function sheetsOn(){return innerWidth<=760||deskCards()}
 document.documentElement.classList.toggle('deskcards',deskCards());
 function lfMeasure(){
- if(document.body.classList.contains('ckback')||document.body.classList.contains('ckdraw'))return;/* frozen for a swipe back or the drawer: rebuilt after (see freeze) */
+ if(document.body.classList.contains('ckback')||document.body.classList.contains('ckdraw')||document.body.classList.contains('ckpushing'))return;/* frozen for a swipe back or the drawer: rebuilt after (see freeze) */
  if(!sheetsOn()){if(LF.on||LF.els.length)lfOff();{const h=app.querySelector('.pfw>.pfh.mppin,#band.mpband .hotb.mpb.mppin');if(h)h.classList.remove('mppin','attop')}return}
  /* basket settings open (JD, Dec 14): the page scrolls plainly so the whole settings card can be read; the holdings sheet
     neither pins nor slides over it until the card is closed */
@@ -16922,19 +16919,29 @@ function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidd
  document.addEventListener('click',e=>{if(!e.target.closest('#mkpw'))mkpClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mkpm').hidden){mkpClose();b.focus()}});
  addEventListener('ck:routed',()=>{mkpClose();mkpUpdate()});addEventListener('resize',()=>{clearTimeout(mkpCentre.t);mkpCentre.t=setTimeout(mkpCentre,100)});try{document.fonts&&document.fonts.ready.then(mkpCentre)}catch(e){}mkpUpdate()}}
 /* page push (JD, Dec 16): opening a market from the main page, or a post from Level 2, slides the new page in from the right
-   over the old one (which drifts left and dims). The header and the tab bar stay put. Uses the View Transitions API where the
-   browser has it (iOS 18+, Chrome); elsewhere the page just opens as before. The back swipe keeps its own animation. */
-let pushNext=0;
+   over the old one, which drifts left and dims. Hand-made (no View Transitions, which the phone did not run): a copy of the old
+   page is pinned in place, the new page renders, then both animate. Header and tab bar sit outside #app, so they hold still.
+   Skipped with reduced motion and during a back swipe or the drawer; the back swipe keeps its own animation. */
+let pushNext=0,pushing=0;
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const h=(location.hash||'#home').slice(1);
  if(t.closest('.dpb [data-dpk]')&&!t.closest('a,button')){pushNext=Date.now();return}
  const a=t.closest('#app a[href^="#"]');if(a&&/^(home|welcome|markets)?$/.test(h)&&a.getAttribute('href').length>1)pushNext=Date.now()},true);
+async function routePush(){const B=document.body,r=app.getBoundingClientRect();pushing=1;
+ const U=document.createElement('div');U.id='ckpushu';U.setAttribute('aria-hidden','true');
+ const C=app.cloneNode(true);C.removeAttribute('id');C.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+ C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);document.body.appendChild(U);
+ B.classList.add('ckpushing');
+ try{await route()}catch(e){}
+ const ease='cubic-bezier(.25,.8,.25,1)',D=360;
+ const done=()=>{U.remove();B.classList.remove('ckpushing');app.style.transform='';pushing=0;try{lfMeasure()}catch(e){}};
+ try{U.animate([{transform:'none',filter:'none'},{transform:'translateX(-26%)',filter:'brightness(.82)'}],{duration:D,easing:ease,fill:'forwards'});
+  const an=app.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:D,easing:ease});
+  an.onfinish=done;an.oncancel=done;setTimeout(()=>{if(pushing)done()},D+400)}catch(e){done()}}
 window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500;pushNext=0;
- const B=document.body.classList,ok=p&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!B.contains('ckback')&&!B.contains('ckdraw');
- if(!ok){route();return}
- const R=document.documentElement;R.classList.add('ckpush');
- let vt;try{vt=document.startViewTransition(()=>route())}catch(e){R.classList.remove('ckpush');route();return}
- vt.finished.finally(()=>R.classList.remove('ckpush'))});
+ const B=document.body.classList;
+ if(!p||pushing||matchMedia('(prefers-reduced-motion: reduce)').matches||B.contains('ckback')||B.contains('ckdraw')){route();return}
+ routePush()});
 /* a filter that is set (not "all") is lit; the sort menu never is */
 /* filter menus that are lists of names run A to Z (JD, Dec 15). The first option ("All ...", "Not exclusive", "Regular only") stays
    on top and "<unknown>" goes last; menus with a natural order (eras, decades, sizes, rarity, card colours) are left alone */
