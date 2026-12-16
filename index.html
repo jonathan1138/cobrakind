@@ -33,6 +33,14 @@ header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blu
 /* pop-up cards rise from the bottom on phones (fade and lift on desktop); the backdrop fades in. #intm gets .ckopen for the
    moment it opens (see the observer by the keyboard Done button), so a card that redraws while open does not slide again (JD, Dec 16) */
 @keyframes ckshup{from{transform:translateY(100%)}to{transform:none}}
+/* quantity (JD, Dec 16): a stepper in the post form, a small ×N tag on your rows */
+.pqty .qstep{display:inline-flex;align-items:center;border:1px solid var(--gline);border-radius:999px;overflow:hidden;background:#18223a}
+html[data-theme=light] .pqty .qstep{background:#000}
+.pqty .qstep button{width:42px;height:38px;border:0;background:none;color:var(--bone);font:600 20px/1 Inter,sans-serif;cursor:pointer}
+.pqty .qstep button:disabled{opacity:.35;cursor:default}
+.pqty .qstep output{min-width:34px;text-align:center;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.pqty .qhint{margin:6px 0 0}
+.qtyb{display:inline-block;margin:0 2px 0 0;padding:1px 7px;border-radius:999px;font:600 11.5px/1.5 Inter,sans-serif;background:rgba(255,255,255,.1);color:var(--bone);vertical-align:2px}
 @media(min-width:761px){html.ckpanefade .inbox>.thpane{animation:ckfadein .28s ease}}
 @keyframes cklift{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes ckfadein{from{opacity:0}to{opacity:1}}
@@ -9125,7 +9133,7 @@ function itemPage(o){
   const t=x.self?esc((mp&&mp.ltitle)||rk):esc(postDesc(rk,want,cond,`${x.n}|${rk}|${want?'w':'o'}|${x.open?0:Math.round(x.p)}`));
   const me={ini:myIni(),ac:'#9C7A2E'};
   const sub=x.self?(want?'Your want':'Your listing')+(cond?' · '+esc(cond):''):`<span class="l2c">${esc(cond)}${cond&&want?' or better':''}${cond?' · ':''}</span><span class="txd">${x.d} mi</span>`;
-  const by=x.self?`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(me)}<b>You</b>`:`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(x)}<b>${esc(x.n)}</b><span class="l2st">★${x.st||3}</span>`;
+  const by=x.self?`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(me)}<b>You${(String(x.n||'').match(/ ×\d+/)||[''])[0]}</b>`:`<span class="l2bl">${want?'Wanted by':'Posted by'}</span>${av(x)}<b>${esc(x.n)}</b><span class="l2st">★${x.st||3}</span>`;
   const r4=x.bk?bkTag(x.bk,1):x.self?'Posted just now':`Posted ${ago(1+(hash(o.id+(want?'l':'r')+k)%60))}<span class="l2dl"> · ${x.dl?'Can deliver':'Pickup only'}</span>`;
   const px=x.open?`<span class="px open">${want?OPEN_TXT:OPEN_SELL}</span>`:`<span class="px" style="${pxSt(x,want?RA:RB,want?'a':'b')}">${money(x.p)}</span>`;
   return `<span class="fill" style="${fillSt(x,want?RA:RB,want?'a':'b')}"></span>${l2ph(x,side,k)}<b class="l2t">${x.self?'<span class="metag">You</span> ':''}${t}</b><span class="l2s">${sub}</span><span class="l2by">${by}</span><span class="l2r4">${r4}</span>${px}`};
@@ -11752,7 +11760,7 @@ function bkListings(ref,want){if(!ref)return [];
 function bkTag(b,sm){return `<a class="bktag${sm?' sm':''}" href="#basket-${esc(b.id)}" aria-label="Part of basket: ${esc(b.name)}${b.whole?(b.want?', wanted as a whole':', sold as a whole'):''}. See the basket">${BKICO(sm?12:14)}<span class="bkl">Part of basket: <b>${esc(b.name)}</b>${b.whole?(b.want?' (wanted as a whole)':' (sold as a whole)'):''}</span>${sm?'<span class="bks">Part of a basket</span>':''}</a>`}
 function mergeMine2(o){
  const M=o.M,mine=st.posts.filter(x=>x.item===o.id&&(x.cond===st.cond||x.cond===-1)&&(!o.eds||o.eds.length<2||x.ed===st.ed));
- const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),year:x.year,miles:x.miles,p:x.open?null:x.price,open:x.open?1:0,side:s,dl:x.deliver&&/deliver|ship/i.test(x.deliver)?1:0}));
+ const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),...(x.qty>1?{n:'You ×'+x.qty}:{}),year:x.year,miles:x.miles,p:x.open?null:x.price,open:x.open?1:0,side:s,dl:x.deliver&&/deliver|ship/i.test(x.deliver)?1:0}));
  const ord=(L,dir)=>[...L.filter(x=>!x.open).sort((a,b)=>dir*(a.p-b.p)),...L.filter(x=>x.open)];
  let offers=[...M.offers,...r('sell')];
  const B=bkListings(hrefRef(o.href||location.hash));
@@ -11793,9 +11801,9 @@ const TOUCH=matchMedia('(pointer:coarse)').matches;
 async function openPost(ctx){
  const I=await aggIndex();await catsFlat();const box=$('#intm');
  const CARCATS=['cars-and-trucks','classic-and-collector-cars'];const isCar=()=>!!ctx.years||(!ctx.item&&CARCATS.includes(f.cat));
- const f={year:'',miles:'',side:ctx.side||'bid',cat:ctx.cat||'',title:ctx.title||'',cond:ctx.cond??(ctx.item&&!ctx.finder?st.cond:Math.min(1,(ctx.conds||GEN_CONDS).length-1)),ed:ctx.ed??st.ed,price:'',note:'',deliver:'Any',days:'30 days',photos:[],inc:0,open:false,ptitle:'',ptEdited:false};
+ const f={year:'',miles:'',side:ctx.side||'bid',cat:ctx.cat||'',title:ctx.title||'',cond:ctx.cond??(ctx.item&&!ctx.finder?st.cond:Math.min(1,(ctx.conds||GEN_CONDS).length-1)),ed:ctx.ed??st.ed,price:'',note:'',deliver:'Any',days:'30 days',photos:[],inc:0,open:false,ptitle:'',ptEdited:false,qty:1};
  const E=ctx.edit||(st.editPost&&st.posts.find(p=>p.id===st.editPost&&(!ctx.item||p.item===ctx.item)))||null;st.editPost=null;
- if(E)Object.assign(f,{side:E.side,cond:E.cond,ed:E.ed??f.ed,price:E.open?'':String(E.price||''),note:E.note||'',deliver:E.deliver||'Any',days:E.days||'30 days',open:!!E.open,ptitle:E.ltitle||'',ptEdited:!!ctx.item&&!!E.ltitle,title:ctx.item?f.title:(E.title||''),cat:E.cat||f.cat,year:E.year?String(E.year):'',miles:E.miles?String(E.miles):''});
+ if(E)Object.assign(f,{side:E.side,cond:E.cond,ed:E.ed??f.ed,price:E.open?'':String(E.price||''),note:E.note||'',deliver:E.deliver||'Any',days:E.days||'30 days',open:!!E.open,ptitle:E.ltitle||'',ptEdited:!!ctx.item&&!!E.ltitle,title:ctx.item?f.title:(E.title||''),cat:E.cat||f.cat,year:E.year?String(E.year):'',miles:E.miles?String(E.miles):'',qty:E.qty||1});
  if(ctx.carry&&!E)Object.assign(f,ctx.carry);
  /* live catalog matches for the free-text title, so a general post can land in an item's own market */
  const psug=()=>{const k=catFinder(f.cat),v=f.title.trim().toLowerCase();if(ctx.item||!k||v.length<2||(k!=='games'&&k!=='pinball'))return '';
@@ -11854,6 +11862,7 @@ async function openPost(ctx){
   ${ctx.eds&&ctx.eds.length>1&&!ctx.years?`<div class="pblk"><p class="plab">${esc(ctx.edName||'Edition')}</p><div class="pchips">${ctx.eds.map((e,k)=>`<button type="button" class="pill${k===f.ed?' on':''}" data-ed="${k}" aria-pressed="${k===f.ed}">${esc(e)}</button>`).join('')}</div></div>`:''}
   ${conds.length&&!(carMode&&!bid&&milesBand)?`<div class="pblk"><p class="plab">${carMode&&milesBand?'Mileage you will accept':'Condition'}${bid&&!(carMode&&milesBand)?' you will accept':''}</p><div class="pchips">${bid&&anyOK?`<button type="button" class="pill${f.cond===-1?' on':''}" data-cond="-1" aria-pressed="${f.cond===-1}">Any</button><span class="psep" aria-hidden="true"></span>`:''}${conds.map((c,k)=>`<button type="button" class="pill${k===f.cond?' on':''}" data-cond="${k}" aria-pressed="${k===f.cond}">${esc(c)}</button>`).join('')}</div></div>`:''}
   <div class="pgrid pstack"><div class="pblk"><p class="plab">${bid?'Pickup or delivery':'Delivery'}</p><div class="pchips">${DLS(bid).map(d=>`<button type="button" class="pill${f.deliver===d?' on':''}" data-dl="${d}" aria-pressed="${f.deliver===d}">${d}</button>`).join('')}</div></div>
+  <div class="pblk pqty"><p class="plab">Quantity</p><div class="qstep" role="group" aria-label="Quantity"><button type="button" data-qty="-1" aria-label="One fewer"${f.qty<=1?' disabled':''}>&minus;</button><output aria-live="polite">${f.qty}</output><button type="button" data-qty="1" aria-label="One more"${f.qty>=99?' disabled':''}>+</button></div><p class="small qhint">${f.side==='bid'?'How many you want at this price':'How many you have at this price'}</p></div>
   <div class="pblk"><p class="plab">Keep it up for</p><div class="pchips">${['7 days','30 days','Until I cancel'].map(d=>`<button type="button" class="pill${f.days===d?' on':''}" data-days="${d}" aria-pressed="${f.days===d}">${d}</button>`).join('')}</div></div></div>
   ${bid?PH():''}
   <div class="ppre"><p class="plab">On the board it shows as</p><div class="prow ${bid?'a':'b'}"><span><b>${esc(ctx.item?(f.ptitle||ctx.title):(f.title||(bid?'What you want':'What you are selling')))}</b><small>${bid?'Your want':'Your listing'}, ${esc(f.cond<0?'Any condition':conds[f.cond]||'')}${ctx.item?'':f.cat?', '+esc(I.names[f.cat]):''}, ${esc(st.prof.zip?homeName()+' area':'near you')}</small></span><b class="pv">${f.open?OT(!bid):p?money(p):'$0'}</b></div></div>
@@ -11869,6 +11878,7 @@ async function openPost(ctx){
   box.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{f.ed=+b.dataset.ed;keep()});
   box.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{f.deliver=b.dataset.dl;keep()});
   box.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{f.days=b.dataset.days;keep()});
+  box.querySelectorAll('[data-qty]').forEach(b=>b.onclick=()=>{f.qty=Math.max(1,Math.min(99,(f.qty||1)+(+b.dataset.qty)));keep()});
   box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{f.price=String(b.dataset.q);keep('[data-q="'+b.dataset.q+'"]')});
   const step=d=>{f.price=String(Math.max(0,(Number(f.price)||0)+d*INCS[f.inc]));};
   const ib=box.querySelector('[data-inc]');if(ib)ib.onclick=()=>{f.inc=(f.inc+1)%INCS.length;keep('[data-inc]')};
@@ -11890,7 +11900,14 @@ async function openPost(ctx){
    let cross=[];{const M=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
     if(M&&!f.open&&!E){const bid=f.side==='bid';cross=(bid?M.offers:M.wants).filter(o=>!o.self&&!o.open&&(bid?p>=o.p:p<=o.p)).sort((a,b)=>bid?a.p-b.p:b.p-a.p).slice(0,3)}}
    const href=ctx.href||(ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):'');
-   const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ctx.item?(f.ptitle.trim()||autoTitle()):f.title.trim(),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:f.note.trim(),deliver:f.deliver,days:f.days,photos:f.photos.length,year:f.year?+f.year:null,miles:f.miles?+f.miles:null,ts:E?E.ts:Date.now()};
+   const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ctx.item?(f.ptitle.trim()||autoTitle()):f.title.trim(),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:f.note.trim(),deliver:f.deliver,days:f.days,photos:f.photos.length,year:f.year?+f.year:null,miles:f.miles?+f.miles:null,qty:Math.max(1,f.qty||1),ts:E?E.ts:Date.now()};
+   /* (JD, Dec 16) one post per price: a second want or sell of yours for the same thing, condition and price is not a new
+      post; it adds to the quantity of the one you have */
+   const same=p=>p.id!==NP.id&&p.side===NP.side&&(p.href||'')===(NP.href||'')&&(NP.href||p.title===NP.title)&&p.cond===NP.cond&&(p.ed??null)===(NP.ed??null)&&(!!p.open===!!NP.open)&&(NP.open||+p.price===+NP.price);
+   const dup=st.posts.find(same);
+   if(dup){dup.qty=(dup.qty||1)+NP.qty;if(E){const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0)st.posts.splice(ix,1)}
+    savePosts();if(BAND){BAND.mcache=null}box.hidden=true;
+    toast(`You already ${NP.side==='bid'?'want':'have'} this at ${NP.open?'an open price':money(NP.price)}. Quantity is now ${dup.qty}`);const y0=scrollY;route().then(()=>scrollTo(0,y0));return}
    if(E){const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0)st.posts[ix]=NP;else st.posts.unshift(NP)}else st.posts.unshift(NP);
    savePosts();if(BAND){BAND.mcache=null}
    if(ctx.item&&!ctx.finder&&f.cond>=0&&f.cond!==st.cond)st.cond=f.cond;if(ctx.item&&!ctx.finder&&ctx.eds)st.ed=f.ed;
@@ -12101,7 +12118,7 @@ async function viewPost(key){
  const desc=myPost?(myPost.note||''):x.note?x.note:generalTab?(want?`Looking for ${x.t.toLowerCase()}. Send me a message with details and when you are free.`:`${x.t}. Message me with any questions and a good time to talk.`)
   :postNotes(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const ltitle=myPost&&myPost.ltitle?myPost.ltitle:x.ltitle?x.ltitle:generalTab?x.t:postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
- const facts=[['Category',cat?I.names[cat]:T[1]],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
+ const facts=[['Category',cat?I.names[cat]:T[1]],myPost&&myPost.qty>1&&['Quantity',myPost.qty+(want?' wanted at this price':' for sale at this price')],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',want?cond+' or better':cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
  const saved=st.saved.has(key);
  const tint=GTINT[hash(cat||tab)%GTINT.length];
  const shots=want?[]:[0,1,2,3];
@@ -13686,7 +13703,7 @@ async function profSection(sec){
   <div class="gpanel" style="--gt:${GTINT[5]}"><h3 class="gname">Pinball makers</h3><div class="cats">${meta.makers.filter(m=>m.n!=='Unknown').slice(0,18).map(m=>chip(m.n,m.n)).join('')}</div></div></div>`);
  }
  if(sec==='posts'){
-  const I=await aggIndex();const row=x=>{const pk=regPost(x.side==='bid'?'wants':'offers',postRow(x,I));const meta=[x.edName,x.condName,x.days==='Until I cancel'?'until you cancel':x.days].filter(Boolean).join(', ');return `<div class="mypost one ${x.side==='bid'?'a':'b'}"><span class="mpk">${x.side==='bid'?'Bid':'Sell'}</span><a class="mpt" href="#post-${pk}" title="Open your listing"><b>${esc(x.ltitle||x.title)}</b><small>${esc(meta)}</small></a><b class="mpp${x.open?' open':''}">${x.open?(x.side!=='bid'?'Open':'Open'):money(x.price)}</b><button type="button" class="mpi" data-editpost="${x.id}" aria-label="Edit ${esc(x.ltitle||x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-cancel="${x.id}" aria-label="Cancel ${esc(x.ltitle||x.title)}">×</button></div>`};
+  const I=await aggIndex();const row=x=>{const pk=regPost(x.side==='bid'?'wants':'offers',postRow(x,I));const meta=[x.edName,x.condName,x.days==='Until I cancel'?'until you cancel':x.days].filter(Boolean).join(', ');return `<div class="mypost one ${x.side==='bid'?'a':'b'}"><span class="mpk">${x.side==='bid'?'Bid':'Sell'}</span><a class="mpt" href="#post-${pk}" title="Open your listing"><b>${x.qty>1?`<span class="qtyb">×${x.qty}</span> `:''}${esc(x.ltitle||x.title)}</b><small>${esc(meta)}</small></a><b class="mpp${x.open?' open':''}">${x.open?(x.side!=='bid'?'Open':'Open'):money(x.price)}</b><button type="button" class="mpi" data-editpost="${x.id}" aria-label="Edit ${esc(x.ltitle||x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-cancel="${x.id}" aria-label="Cancel ${esc(x.ltitle||x.title)}">×</button></div>`};
   const XA=st.postsArc||[],sw=arcSw('posts',st.posts.length,XA.length);
   if(arcMode('posts')==='arc')return sw+arcTable(XA.map(x=>({href:x.href||'',kind:x.side==='bid'?'Bid':'Sell',kc:x.side==='bid'?'a':'b',t:x.ltitle||x.title,sub:[x.edName,x.condName].filter(Boolean).join(', '),why:x.endWhy||'Canceled',price:x.open?'Open':x.price,created:x.ts||x.id,ended:x.endTs})),'Nothing archived yet. Posts you cancel, and posts that run out (7 or 30 days), move here on their own.');
   const B=st.posts.filter(x=>x.side==='bid'),S=st.posts.filter(x=>x.side==='sell');
@@ -16436,7 +16453,7 @@ function l2Depth(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||st
  const W=(X,k,want)=>Math.round(14+86*cum(X,k,want)/deep);
  const pic=(x,s)=>s==='b'?`<span class="dpart" aria-hidden="true">${x.art}</span>`:`<i class="hmav${x.shop?' shop':''}" style="--ac:${x.ac}" aria-hidden="true">${esc(x.ini)}</i>`;
  const px=x=>`<b class="dppx${has(x.px)?'':' open'}">${has(x.px)?esc(x.px):'Open'}</b>`;
- const nm=x=>x.me?'You':esc(x.name);
+ const nm=x=>x.me?'You'+((String(x.name||'').match(/ ×\d+/)||[''])[0]):esc(x.name);
  const who=(x,s)=>`<span class="dpwho">${pic(x,s)}<span class="dpn"><b>${nm(x)}</b><small>${esc([x.dist,x.cond,x.st?'★'+x.st:''].filter(Boolean).join(' · '))}</small></span></span>`;
  const stack=x=>`<span class="dpst">${px(x)}<small><b>${nm(x)}</b>${x.dist?' · '+esc(x.dist):''}</small></span>`;
  const lab=(x,want)=>`${want?'Want':'For sale'} at ${has(x.px)?x.px:'an open price'}, ${x.me?'yours':'from '+x.name}${x.dist?', '+x.dist:''}`;
