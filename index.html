@@ -8056,6 +8056,18 @@ html body #app .w:has(>.book.gbk) .ghead>.figs>div+div{box-shadow:inset 1px 0 0 
 html body #app .w:has(>.book.gbk) .ghead>.ctlrow{background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.09)!important;border-radius:0!important;padding:14px 0 2px!important;margin-top:2px;width:100%!important;max-width:none!important;justify-content:center}
 html body #app .w:has(>.book.gbk) .ghead>.ctlrow>*{background:transparent!important;box-shadow:none!important}
 html body #app .w:has(>.book.gbk) .ghead>.gsegrow{border-top:1px solid rgba(255,255,255,.09);padding-top:12px;margin-top:4px}
+/* DARK MODE RISE, everywhere (JD, Dec 15): whatever sits on white in light mode sits on #18223a in dark, a few shades lighter than
+   the page (#0e1524): the same fields and lists as light mode's white list, the map's buyer and seller rows, the Level 2 and market
+   cards, the item header, lot and listing cards, basket filters and price boxes */
+html:not([data-theme=light]) body :is(a.cat,.brquick a,a.setcard,a.btmk,a.cowc,a.pbtn,a.pa.ghost,.bkbtn,.joinrow,.mkp,a.hmcard,a.brbrowse:not(.on),.prints>div,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,.bkrv,.btn.ghost,.addph,a.hmbtn,label.favsrch,a.wlsearch,.clcard,.clit,.srres,.inbox,.aglist,.wlrow,.pbody .pcard,a.admtool,.admrow,#zz#zz){background-color:#18223a!important}
+html:not([data-theme=light]) body #app .w:has(>.book.gbk) .ghead{background:#18223a}
+html:not([data-theme=light]) body .dpb.hmbook,html:not([data-theme=light]) body #band.mpband .hotb.mpb{background:linear-gradient(#18223a,#18223a) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box!important}
+html:not([data-theme=light]) body a.lotc,html:not([data-theme=light]) body :is(.lpsx,.ppc.ppdesc,.ppc.ppwho){background:#18223a!important}
+html:not([data-theme=light]) body .bkexh .pill:not(.on),html:not([data-theme=light]) body .glpin{background:#18223a!important}
+/* map: each buyer and seller row is its own white (light) / risen (dark) row */
+html body .maprows .maprow{background:#18223a;margin:0 0 6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+html[data-theme=light] body .maprows .maprow{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+html body .maprows .maprow:hover,html body .maprows .maprow.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}

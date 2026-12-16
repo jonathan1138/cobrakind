@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797390280-257c (Dec 16: item header tucked under the board)
+  - Latest version: 1797391210-0c47 (Dec 16: dark-mode rise everywhere, map rows)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2824,3 +2824,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - (live 1797390280-257c) Item header "tuck" (JD picked option 2): `.w:has(>.book.gbk) .ghead` white/navy, radius 22px top, no border,
   padding-bottom 46px with margin-bottom -26px so the board overlaps ~16-18px; board card casts an upward shadow. Figures under one
   hairline; switch + conditions boxless at the foot. Mocks: tools/mock/ghead*.css. Test: tools/check/dec16/tuck.py.
+- (live 1797391210-0c47) DARK MODE RISE: whatever is white in light mode is #18223a in dark (page #0e1524). Mirrors the big light-mode
+  `:is(a.cat,...)` white list, plus item header, `.dpb.hmbook` and market panel (gradient edge kept), lot/listing cards, basket filters,
+  price boxes. Map list `.maprows .maprow` rows are white/risen cards. The home page's sample card keeps its own navy. Test: dec16/rise.py.
