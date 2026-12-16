@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797455749-2028
+  - Latest version: 1797455949-0526
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2894,3 +2894,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797455508-2ace): push now fires for any #app link to a detail page (PUSH_TO: g|p|pm|pmk|arc|phone|car|fk|pkmn|mtgc|hw|post|set|u|deal|trade|job|fs|c|bk|basket|coll), not to the same item's own tabs, plus any link from home/welcome/markets, plus Level 2 rows. No longer skipped for Reduce Motion (the likely reason it never showed on JD's phone, with the narrow trigger). Light board ::before is 120px tall and adds two 7% radial corner tints (amber top-left, cyan top-right) under the 2px strip. Note phones use TOUCHNAV (location.replace) for links.
 
 - Dec 16 (1797455749-2028): light L2 corner tints 7% -> 5%.
+
+- Dec 16 (1797455949-0526): light depth bars softer: a 15%/2.5%, b 13.5%/2.5% (dark keeps 26/24).
