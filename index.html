@@ -7825,6 +7825,14 @@ html body .dpb .dpart{flex:none;width:32px;height:32px;border-radius:8px;overflo
 html body .dpb .dpart>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important}
 html body .dpb .dpart .l2pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 html body .dpb .dpart .l2pi>*{width:100%!important;height:100%!important;max-width:none!important}
+/* Level 2 type (JD, Dec 15): the page's own Inter, medium weight and a size nearer the rest of the page, not the display face */
+html:root body .dpb .dppx{font:600 16px/1.2 Inter,sans-serif!important;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+html:root body .dpb .hmr.top .dppx{font-size:17px!important}
+html:root body .dpb .dpst>small,html:root body .dpb .dpn small{font-size:12px}
+html:root body .dpb .dpst>small>b,html:root body .dpb .dpn b{font-family:Inter,sans-serif!important;font-weight:500!important;letter-spacing:0}
+html:root body .dpb .dpst>small>b{font-size:12.5px!important}
+html:root body .dpb .rvn{font:600 14px Inter,sans-serif!important}
+@media(min-width:761px){html:root body .dpb .dppx{font-size:17px!important}html:root body .dpb .hmr.top .dppx{font-size:18px!important}html:root body .dpb .dpn b{font-size:13.5px}}
 html body .dpb .dpkey{margin:10px 2px 0;text-align:center;font:500 12px/1.4 Inter,sans-serif;color:var(--mist)}
 html body .dpb .dpft{margin-top:12px}
 html body .dpb .dpmore{margin:12px 0 0;text-align:center;font:600 13px Inter,sans-serif;color:var(--dpb)}
@@ -7982,6 +7990,9 @@ html body .rvb button.rvn.on{text-decoration:underline;text-underline-offset:3px
 html body #app .book.dpon .rvb .dpact>.bkd.a{color:var(--dpa)!important;background:color-mix(in srgb,var(--dpa) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 55%,transparent)!important}
 html body #app .book.dpon .rvb .dpact>.bkd.b{color:var(--dpb)!important;background:color-mix(in srgb,var(--dpb) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 55%,transparent)!important}
 html body .rvb .dpact{grid-template-columns:1fr 1fr}
+html body .rvb .rvit{font:600 12.5px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .mprvb2{margin-top:12px}
+html body .mprvb2 .dpob{gap:4px}
 /* deal steps: the action buttons sit centred under the step (JD, Dec 15) */
 html body #app .admact,html body #app .admact:has(>[data-ds]:not([data-ds=cancel])){justify-content:center}
 /* lot cards are raised cards (JD, Dec 15): white in light mode, the home card's navy in dark, a soft shadow and hairline edge */
@@ -7991,10 +8002,45 @@ html[data-theme=light] body a.lotc{background:#000!important;box-shadow:0 0 0 1p
 @media(prefers-reduced-motion:reduce){html body a.lotc{transition:none}html body a.lotc:hover{transform:none}}
 /* listing page cards on white (JD, Dec 15): the info box, where-this-price-sits strip, listing title, about this item and sold by
    are white raised cards in light mode, the home card's navy in dark */
-html body :is(.ppfacts,.lpsx,.ppc.ppdesc,.ppc.ppwho){background:linear-gradient(#111a2b,#0d1524)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -24px rgba(0,0,0,.85)!important;border-color:transparent!important}
-html[data-theme=light] body :is(.ppfacts,.lpsx,.ppc.ppdesc,.ppc.ppwho){background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 28px -16px rgba(255,255,255,.3)!important}
+html body :is(.lpsx,.ppc.ppdesc,.ppc.ppwho){background:linear-gradient(#111a2b,#0d1524)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -24px rgba(0,0,0,.85)!important;border-color:transparent!important}
+html[data-theme=light] body :is(.lpsx,.ppc.ppdesc,.ppc.ppwho){background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 28px -16px rgba(255,255,255,.3)!important}
 html body .lpsx.under{max-width:none;margin:12px 0 0;padding:12px 16px;border-radius:16px}
 html body .lpsx.under{order:5}
+/* MARKET PANEL IN THE LEVEL 2 STYLE (JD, Dec 15, picked "B, tinted"): the market page's pull-up panel (Activity / Top 100 /
+   Trends / Lots / Reviews) is a white card (navy in dark) with the home card's gradient edge; each stat tile is tinted in its own
+   colour with its number in that colour; chart and list cards are soft. Tab and time-range selection colours are unchanged */
+html body #band.mpband .hotb.mpb{border:1px solid transparent!important;border-radius:calc(22px * var(--sq,1)) calc(22px * var(--sq,1)) 22px 22px!important;
+ background:linear-gradient(#111a2b,#0d1524) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box!important;
+ box-shadow:0 30px 80px -30px rgba(0,0,0,.75),0 0 60px -20px rgba(103,232,249,.18)!important;padding:10px 12px 16px!important}
+html[data-theme=light] body #band.mpband .hotb.mpb{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box!important;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)!important}
+html:root body #band.mpband .mptabs{background:none!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)!important;border:0!important;padding-bottom:10px!important}
+html:root body #band.mpband .mptabs .pill:not(.on),html:root body #band.mpband .mptf .pill:not(.on){background:transparent!important}
+html:root body #band.mpband .mpst{--tc:#FB7185;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 13%,transparent),color-mix(in srgb,var(--tc) 3%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 28%,transparent)!important;border-radius:14px!important}
+html:root body #band.mpband .mpst:nth-child(2),html:root body #band.mpband .mpst:nth-child(6){--tc:#F5B82E}
+html:root body #band.mpband .mpst:nth-child(3){--tc:#67E8F9}
+html:root body #band.mpband .mpst:nth-child(5){--tc:#4ADE80}
+html:root body #band.mpband .mpst:nth-child(1){--tc:#A5B4C8}
+html:root body #band.mpband .mpst>b{color:color-mix(in srgb,var(--tc) 80%,var(--bone))!important}
+html:root body #band.mpband .mpst:nth-child(1)>b{color:var(--bone)!important}
+html:root body #band.mpband .mpcard{background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;border-radius:14px!important}
+html[data-theme=light]:root body #band.mpband .mpcard{background:#0c0c0e!important}
+html:root body #band.mpband .mpcard .mph2{background:none!important}
+/* DARK MODE LIFT (JD, Dec 15): light mode puts fields and lists on white, lighter than the page; dark mode now does the same with a
+   navy a few shades lighter than the page (#0e1524). Search first: the search box and the results list */
+html:not([data-theme=light]) body .srpage :is(label.favsrch,.srres,.aglist){background-color:#18223a!important}
+html:not([data-theme=light]) body .srpage label.favsrch{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
+html:not([data-theme=light]) body .srpage .srres{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+/* TOP 100 AS BARS (JD, Dec 15): each row carries a bar the length of its score out of 100, in the reviews' green, like the Level 2
+   depth bars; the top three get an outline. Game titles bold, the facts under them regular */
+html:root body #band .mptr.mptrb{position:relative;isolation:isolate;border-radius:12px;overflow:hidden}
+html:root body #band .mptr.mptrb::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:var(--sc);z-index:-1;border-radius:10px;
+ background:linear-gradient(to right,rgba(74,222,128,.03),rgba(74,222,128,.17));transform-origin:left;animation:hmgrow .9s cubic-bezier(.2,.7,.2,1) both}
+html:root body #band .mptr.mptrb.top::after{content:'';position:absolute;inset:3px 0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(74,222,128,.45);pointer-events:none}
+html:root body #band .mptr.mptrb .hrk{font:600 13px Inter,sans-serif;color:#4ADE80}
+html:root body #band .mptr.mptrb .mpsc b{color:#4ADE80}
+@media(prefers-reduced-motion:reduce){html:root body #band .mptr.mptrb::before{animation:none}}
+html:root body #band .mpli>span>b,html:root body #band .mptr .hti>b{font-weight:600!important}
+html:root body #band .mpli>span>small{font-weight:400!important}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
@@ -16042,7 +16088,7 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
  if(filt&&N)h+=`<p class="mptt">Top ${fmt(Math.min(100,N))} ${esc(what)}</p>`;
  const row=(x,i)=>{const M=emptyM(x.M(),'#'+x.k),o=M.offers,w=M.wants,lo=o.length?Math.min(...o.map(y=>y.p)):0,hi=w.length?Math.max(...w.map(y=>y.p)):0;
   const px=o.length?`<a class="hsd b" ${mpGo(x,'market')}><small>${fmt(o.length)} for sale</small><b>${money(lo)}</b></a>`:w.length?`<a class="hsd b mpw" ${mpGo(x,'market')}><small>${fmt(w.length)} want</small><b>${money(hi)}</b></a>`:`<a class="hsd b hfirst" ${mpGo(x,'market')}><small>No posts yet</small><b><i aria-hidden="true">＋</i> Post</b></a>`;
-  return `<div class="hrow mptr"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small><small class="mpx">${esc([...(x.ex||[]),`${fmt(w.length)} want`,`${fmt(o.length)} for sale`].join(' · '))}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
+  return `<div class="hrow mptr mptrb${i<3?' top':''}" style="--sc:${(()=>{const V=L.map(y=>+y.sc||0),lo=Math.min(...V),hi=Math.max(...V);return hi>lo?Math.round(22+78*((+x.sc||0)-lo)/(hi-lo)):100})()}%"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small><small class="mpx">${esc([...(x.ex||[]),`${fmt(w.length)} want`,`${fmt(o.length)} for sale`].join(' · '))}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
  h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${L.length>S.shown?`<button type="button" class="btn ghost more" data-mpmore="shown">Show ${fmt(Math.min(25,L.length-S.shown))} more</button>`:''}<p class="small mphint">Score opens the reviews, price opens the market. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
@@ -16067,7 +16113,13 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
  const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
   return `<div class="lvl"><div class="${s} rvopen" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}">${like?w+ag:ag+w}</div></div>`};
  const G=F.g.slice(0,S.rshown),U=F.u.slice(0,S.rshown);
- h+=`<div class="book bkdon mprvb" style="--mka:var(--like,#4ADE80);--mkb:var(--dislike,#FB7185)"><div class="mprvhd"><span class="ka">Good Stuff<small>${fmt(F.g.length)} reviews</small></span><span class="kb">${esc(neg)}<small>${fmt(F.u.length)} reviews</small></span></div><div class="lvls two"><div class="lvcol ca">${G.map((r,j)=>card('l',r,j)).join('')}</div><div class="lvcol cb">${U.map((r,j)=>card('r',r,j)).join('')}</div></div></div>`;
+ /* the same ladder as an item's reviews (JD, Dec 15): green recommends on the left, rose on the right, each bar how many agree */
+ if(L2DEPTH){const mx=Math.max(1,...G.map(r=>r.e.p||0),...U.map(r=>r.e.p||0)),N=Math.max(G.length,U.length),pc=Math.round(100*F.g.length/Math.max(1,F.g.length+F.u.length));
+  const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`;
+  const cell=(s,r,j)=>{if(!r)return `<div class="hmc ${s==='l'?'a':'b'} e"></div>`;const {x,e,age}=r,n=e.p||0,A=s==='l';
+   return `<div class="hmc ${A?'a':'b'} dpc rvc" style="--w:${Math.round(12+88*n/mx)}%" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(n)} agree"><span class="rvw"><span class="rvtop">${A?`<small>${avm(e)}${esc(e.n)} · ${ago(age)}</small><b class="rvn">▲ ${fmt(n)}</b>`:`<b class="rvn">▲ ${fmt(n)}</b><small>${esc(e.n)} · ${ago(age)}${avm(e)}</small>`}</span><span class="rvit">${esc(x.t)}</span><span class="rvq">${esc(revText(e,A))}</span></span></div>`};
+  h+=`<div class="hmbook dpb rvb mprvb2"><div class="hmobh dph"><span class="a">Good Stuff <small>${fmt(F.g.length)}</small></span><span class="hmsp">Recommend <b>${pc}%</b></span><span class="b"><small>${fmt(F.u.length)}</small> ${esc(neg)}</span></div><div class="hmob dpob">${[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}" style="--d:${Math.min(k,8)}">${cell('l',G[k],k)}${cell('r',U[k],k)}</div>`).join('')}</div><p class="dpkey">Bars show how many people agree with each review. Newest first.</p></div>`}
+ else h+=`<div class="book bkdon mprvb" style="--mka:var(--like,#4ADE80);--mkb:var(--dislike,#FB7185)"><div class="mprvhd"><span class="ka">Good Stuff<small>${fmt(F.g.length)} reviews</small></span><span class="kb">${esc(neg)}<small>${fmt(F.u.length)} reviews</small></span></div><div class="lvls two"><div class="lvcol ca">${G.map((r,j)=>card('l',r,j)).join('')}</div><div class="lvcol cb">${U.map((r,j)=>card('r',r,j)).join('')}</div></div></div>`;
  if(F.g.length>S.rshown||F.u.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
  return h}
 async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=MPCFG[key],S=mpSt(key),E=!!st.mpEmpty;

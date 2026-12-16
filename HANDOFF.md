@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797387139-a10a (Dec 16: white raised cards)
+  - Latest version: 1797388734-f426 (Dec 16: market panel tinted, Top 100 bars)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2816,3 +2816,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - (live 1797387139-a10a) Lot cards `a.lotc` and listing cards (`.ppfacts`, `.lpsx`, `.ppc.ppdesc`, `.ppc.ppwho`) are white raised cards in
   light, navy in dark. Listing strip now sits under the info box (`.lpsx.under`, order:5 for the phone's display:contents layout).
 - Mock (not shipped): tools/mock/mpband.css/.py — market panel as a white card; A soft tiles, B tinted tiles, C open hairlines.
+- (live 1797388009-1f19) Market panel `#band .hotb.mpb` = white/navy card with gradient edge; `.mpst` tiles tinted by own colour (B).
+  Dark-mode lift: `.srpage :is(label.favsrch,.srres,.aglist)` #18223a (page #0e1524), dark only.
+- (live 1797388734-f426) Level 2 type now Inter (`.dppx` 600 16/17px, names 500). Market Reviews tab (`mpRev`) renders the ladder
+  (`.mprvb2`, rows keep `[data-mprv]`). Top 100 rows `.mptrb` carry a green bar (`--sc` scaled to the list's own score range), top 3
+  outlined. `.mpli`/`.hti` titles bold, facts regular. `.ppfacts` back to plain (no white card).
