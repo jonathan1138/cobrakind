@@ -16,7 +16,7 @@ with sync_playwright() as pw:
             if ph:pg.evaluate("scrollTo(0,0)");
             pg.evaluate("document.querySelector('.book').scrollIntoView({block:'start'});scrollBy(0,-%d)"%(70 if ph else 90));pg.wait_for_timeout(900)
             pg.screenshot(path=f'/tmp/ks/l2mock_now_{t}.png')
-            pg.add_style_tag(content=CSS);pg.evaluate(JS);ok=pg.evaluate("ckMockL2()");pg.wait_for_timeout(1800)
+            pg.add_style_tag(content=CSS);pg.evaluate(JS);ok=pg.evaluate("window.ckMockL2&&ckMockL2()");pg.wait_for_timeout(2600)
             pg.evaluate("document.querySelector('.dpb').scrollIntoView({block:'start'});scrollBy(0,-%d)"%(62 if ph else 80));pg.wait_for_timeout(900)
             pg.screenshot(path=f'/tmp/ks/l2mock_{t}.png')
             print(t,ok,[e for e in errs if 'ERR_FAILED' not in e])

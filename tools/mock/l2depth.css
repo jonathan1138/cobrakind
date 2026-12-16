@@ -1,74 +1,75 @@
-/* MOCK (JD, Dec 15): item board (Level 2) in the home sample card's style. Light mode comes for free: the app renders light
-   through invert + hue-rotate, and the home card's light rule (.hmbook) applies to this card too. */
+/* MOCK v2 (JD, Dec 15): item board (Level 2) in the home sample card's style, as simple as that card. Colours are written as
+   their dark-mode values; light mode comes from the app's invert + hue-rotate, like the home card. */
 html body .book.dpmock{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
-html body .book.dpmock>.bkh,html body .book.dpmock>.lvls,html body .book.dpmock>.lvmore{display:none!important}
+html body .book.dpmock>.bkh,html body .book.dpmock>.lvls,html body .book.dpmock>.lvmore,html body .book.dpmock .lvgrab{display:none!important}
+html body .book.dpmock::before,html body .book.dpmock::after{display:none!important}
 html body .book.dpmock>.bkgrip{z-index:6}
-html body .dpb{padding:16px 14px 14px!important}
-html body .dpb .dph{margin-bottom:10px}
-html body .dpb .dph>span:not(.hmsp){display:flex;flex-direction:column;line-height:1.2}
-html body .dpb .dph>.b{text-align:right;align-items:flex-end;color:var(--kind)}
-html body .dpb .dph i{font:500 11px Inter,sans-serif;font-style:normal;color:var(--smoke);letter-spacing:0;margin-top:2px}
-/* the board's own buttons, slimmed to pills that sit under the header */
+html body .dpb{--dpa:#F5B82E;--dpb:#67E8F9;padding:16px 14px 14px!important}
+/* header: exactly the home card's */
+html body .dpb .dph{margin-bottom:12px}
+html body .dpb .dph>.a{color:var(--dpa)}
+html body .dpb .dph>.b{color:var(--dpb);text-align:right}
+/* the board's own buttons, as two outline pills in the side colours and the Map pill between them; 44px to tap */
 html body .dpb .dpact{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:0 0 12px}
-html body #app .book.dpmock .dpb .dpact>.bkd{box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:38px!important;min-height:0!important;padding:0 14px!important;margin:0!important;border:0!important;border-radius:999px!important;cursor:pointer;font:600 14px Inter,sans-serif!important;white-space:nowrap;width:auto!important;max-width:none!important;flex:none!important}
+html body #app .book.dpmock .dpb .dpact>.bkd{box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:44px!important;min-height:0!important;padding:0 16px!important;margin:0!important;border:0!important;border-radius:999px!important;cursor:pointer;font:600 14px Inter,sans-serif!important;white-space:nowrap;width:auto!important;max-width:none!important;flex:none!important;background-image:none!important}
 html body #app .book.dpmock .dpb .dpact>.bkd>b{font:inherit!important;color:inherit!important}
-html body #app .book.dpmock .dpb .dpact>.bkd>span{display:none}
-html body #app .book.dpmock .dpb .dpact>.bkd.a{color:var(--cobra)!important;background:color-mix(in srgb,var(--cobra) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cobra) 55%,transparent)!important;justify-self:start}
-html body #app .book.dpmock .dpb .dpact>.bkd.b{color:var(--kind)!important;background:color-mix(in srgb,var(--kind) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kind) 55%,transparent)!important;justify-self:end}
-html body #app .book.dpmock .dpb .dpact>.bkd.a::before{content:'＋';font-weight:500}
-html body #app .book.dpmock .dpb .dpact>.bkd.b::after{content:'＋';font-weight:500}
-html body .dpb .dpact>.spine{position:static!important;transform:none!important;display:flex;justify-content:center}
-html body .dpb .dpact>.spine .mapcta{position:static!important;transform:none!important}
-/* the ladder: every row a want against a seller, depth bars growing out from the middle */
-html body .dpb .dpob{gap:5px;max-height:min(62vh,640px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -2px;padding:0 2px}
+html body #app .book.dpmock .dpb .dpact>.bkd>span{display:none!important}
+html body #app .book.dpmock .dpb .dpact>.bkd.a{color:var(--dpa)!important;background:color-mix(in srgb,var(--dpa) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 55%,transparent)!important;justify-self:start}
+html body #app .book.dpmock .dpb .dpact>.bkd.b{color:var(--dpb)!important;background:color-mix(in srgb,var(--dpb) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 55%,transparent)!important;justify-self:end}
+html body #app .book.dpmock .dpb .dpact>.bkd.a:hover{background:color-mix(in srgb,var(--dpa) 18%,transparent)!important}
+html body #app .book.dpmock .dpb .dpact>.bkd.b:hover{background:color-mix(in srgb,var(--dpb) 18%,transparent)!important}
+html body #app .book.dpmock .dpb .dpact>.bkd.a::before,html body #app .book.dpmock .dpb .dpact>.bkd.b::after{content:'＋';font-weight:500}
+html body .book.dpmock .dpb .dpact>.spine{position:static!important;transform:none!important;display:flex;justify-content:center;background:none!important;border:0!important;width:auto!important;height:auto!important}
+html body .book.dpmock .dpb .dpact>.spine::before,html body .book.dpmock .dpb .dpact>.spine::after{display:none!important;content:none!important}
+html body .book.dpmock .dpb .dpact>.spine .mapcta{position:static!important;transform:none!important;height:44px}
+/* the ladder: a want against a seller per row; each bar is real depth, how many are at that price or better */
+html body .dpb .dpob{gap:4px;max-height:min(60vh,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
 html body .dpb .dpob::-webkit-scrollbar{display:none}
-html body .dpb .dpc{height:auto;min-height:54px;padding:7px 10px;align-items:center}
+html body .dpb .dpc{height:auto;min-height:48px;padding:6px 12px;align-items:center;gap:8px}
 html body .dpb .dpc>*{position:relative;z-index:1}
+html body .dpb .hmc.a::before{background:linear-gradient(to left,color-mix(in srgb,var(--dpa) 26%,transparent),color-mix(in srgb,var(--dpa) 5%,transparent))!important}
+html body .dpb .hmc.b::before{background:linear-gradient(to right,color-mix(in srgb,var(--dpb) 24%,transparent),color-mix(in srgb,var(--dpb) 4%,transparent))!important}
+html body .dpb .hmr.top .hmc.a{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 50%,transparent)!important}
+html body .dpb .hmr.top .hmc.b{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 50%,transparent)!important}
 html body .dpb .dpwho{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 html body .dpb .hmc.b .dpwho{flex-direction:row-reverse;text-align:right}
-html body .dpb .hmav{width:22px;height:22px;font-size:9px}
+html body .dpb .hmav{width:24px;height:24px;font-size:9.5px;flex:none}
 html body .dpb .hmav.shop{border-radius:6px}
 html body .dpb .dpn{display:flex;flex-direction:column;min-width:0;gap:1px}
 html body .dpb .hmc.b .dpn{align-items:flex-end}
-html body .dpb .dpnm{display:flex;align-items:baseline;gap:5px;min-width:0;max-width:100%}
-html body .dpb .hmc.b .dpnm{flex-direction:row-reverse}
-html body .dpb .dpnm b{font:600 13px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body .dpb .dpnm em{font:600 11px Inter,sans-serif;font-style:normal;color:var(--cobra);flex:none}
-html body .dpb .dpn small{font-size:11.5px;color:var(--smoke);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-html body .dpb .dpn small.dpnote{color:var(--mist);font-style:italic}
-html body .dpb .dppx{font:500 19px 'Space Grotesk',sans-serif!important;flex:none;letter-spacing:-.01em}
-html body .dpb .hmr.top .dppx{font-size:21px!important}
-html body .dpb .dpart{flex:none;width:40px;height:40px;border-radius:9px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html body .dpb .dpn b{font:600 13.5px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .dpb .dpn small{font:500 12px Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .dpb .dppx{font:500 18px 'Space Grotesk',sans-serif!important;flex:none;letter-spacing:-.01em;color:var(--bone)!important}
+html body .dpb .hmr.top .dppx{font-size:20px!important}
+html body .dpb .dppx.open{font:600 13px Inter,sans-serif!important;color:var(--mist)!important}
+/* the seller's photo, small, at the outside edge */
+html body .dpb .dpart{flex:none;width:32px;height:32px;border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 html body .dpb .dpart>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important}
 html body .dpb .dpart .l2pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 html body .dpb .dpart .l2pi>*{width:100%!important;height:100%!important;max-width:none!important}
+html body .dpb .dpkey{margin:10px 2px 0;text-align:center;font:500 12px/1.4 Inter,sans-serif;color:var(--mist)}
 html body .dpb .dpft{margin-top:12px}
-html body .dpb .dpmore{margin:10px 0 0;text-align:center;font:500 12.5px Inter,sans-serif;color:var(--smoke)}
+html body .dpb .dpmore{margin:12px 0 0;text-align:center;font:600 13px Inter,sans-serif;color:var(--dpb)}
+/* the grow-in plays once (first visit), never for reduced motion */
+html body .dpb.still .hmr,html body .dpb.still .hmc::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){html body .dpb .hmr,html body .dpb .hmc::before{animation:none!important}}
 @media(min-width:761px){html body .dpb{padding:20px 22px 18px!important}
- html body .dpb .dpc{min-height:62px;padding:8px 14px}
+ html body .dpb .dpc{min-height:56px;padding:8px 14px}
  html body .dpb .dpob{max-height:none;overflow:visible}
- html body .dpb .dpnm b{font-size:14px}
- html body .dpb .dppx{font-size:22px!important}
- html body .dpb .hmr.top .dppx{font-size:24px!important}
- html body .dpb .hmav{width:24px;height:24px}}
-@media(max-width:760px){html body .dpb .dpc{padding:7px 9px;gap:6px}
+ html body .dpb .dpn b{font-size:14px}
+ html body .dpb .dppx{font-size:21px!important}
+ html body .dpb .hmr.top .dppx{font-size:23px!important}
+ html body .dpb .dpart{width:38px;height:38px}}
+@media(max-width:760px){html body .dpb .dpc{padding:6px 9px;gap:6px}
  html body .dpb .dpact{gap:8px}
- html body #app .book.dpmock .dpb .dpact>.bkd{padding:0 12px;font-size:13.5px}}
-
-html body .book.dpmock::before,html body .book.dpmock::after{display:none!important}
-html body .dpb .dph>span:not(.hmsp)>span{white-space:nowrap}
-html body .dpb .dpn small em{font-style:normal;font-weight:600;color:var(--cobra)}
-html body .dpb .dppx.open{font:500 14px Inter,sans-serif!important;color:var(--mist)!important}
-@media(max-width:760px){html body .dpb .dpc{min-height:50px}
- html body .dpb .dppx{font-size:17px!important}
- html body .dpb .hmr.top .dppx{font-size:19px!important}
- html body .dpb .hmav{width:20px;height:20px;font-size:8.5px}
- html body .dpb .dpwho{gap:6px}
  html body #app .book.dpmock .dpb .dpact>.bkd{padding:0 14px!important;font-size:13.5px!important}}
 
-html body .book.dpmock .dpb .dpact>.spine::before,html body .book.dpmock .dpb .dpact>.spine::after{display:none!important;content:none!important}
-html body .book.dpmock .dpb .dpact>.spine{background:none!important;border:0!important;width:auto!important;height:auto!important}
-
-html body #app .book.dpmock .dpb .dpact>.bkd.a:hover{background:color-mix(in srgb,var(--cobra) 18%,transparent)!important}
-html body #app .book.dpmock .dpb .dpact>.bkd.b:hover{background:color-mix(in srgb,var(--kind) 18%,transparent)!important}
-html body .book.dpmock .lvgrab{display:none!important}
+/* phones: price over name and distance */
+html body .dpb .dpm{justify-content:space-between}
+html body .dpb .dpst{display:flex;flex-direction:column;min-width:0;flex:1;gap:0}
+html body .dpb .hmc.a .dpst{align-items:flex-end;text-align:right}
+html body .dpb .hmc.b .dpst{align-items:flex-start}
+html body .dpb .dpst>small{font:500 12px Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .dpb .dpst>small>b{font-weight:600;color:var(--bone)}
+html body .dpb .dpm .dppx{line-height:1.15}
+@media(max-width:760px){html body .dpb .dpm{min-height:52px}html body .dpb .dpm .dpart{width:30px;height:30px}html body .dpb .dpm .hmav{width:22px;height:22px}}
