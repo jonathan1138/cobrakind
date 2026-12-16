@@ -4970,6 +4970,12 @@ html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) paddin
    Sources are picked so they come out vivid through light mode's invert (#B36900 shows as amber, #1BA4C5 as cyan) */
 html[data-theme=light] body .hmbook::before{display:block;border-radius:inherit;background:radial-gradient(50% 40% at 0% 0%,color-mix(in srgb,#B36900 7%,transparent),transparent 70%),radial-gradient(50% 40% at 100% 100%,color-mix(in srgb,#1BA4C5 6%,transparent),transparent 70%)}
 html[data-theme=light] body :is(.hmbook,#zzsh#zzsh){background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,#B36900 50%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,#1BA4C5 50%,transparent)) border-box!important}
+/* phones, light mode: even less marigold on the Level 2 card (JD, Dec 16) */
+@media(max-width:760px){html[data-theme=light] body .hmbook::before{background:radial-gradient(45% 35% at 0% 0%,color-mix(in srgb,#B36900 3%,transparent),transparent 70%),radial-gradient(50% 40% at 100% 100%,color-mix(in srgb,#1BA4C5 6%,transparent),transparent 70%)}
+html[data-theme=light] body :is(.hmbook,#zzsh#zzsh){background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,#B36900 32%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,#1BA4C5 50%,transparent)) border-box!important}}
+/* member page: stat tiles, listings, transactions and reviews on white (risen navy in dark) (JD, Dec 16) */
+html body .mpage :is(.mstats>div,.mlist,.rlist){background:#18223a!important}
+html[data-theme=light] body .mpage :is(.mstats>div,.mlist,.rlist){background:#000!important}
 /* Dec 10 (JD): Aggregator and Start a market are quiet text actions now, not pills: icon + label, no box, one on each side */
 html body .hubbtns .aggbtn,html body .hubbtns .hubnew{width:auto!important;min-width:0!important;height:auto!important;padding:6px 2px!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;font:600 14px Inter,sans-serif!important;gap:8px!important}
 html body .hubbtns .aggbtn{color:var(--kind)!important}html body .hubbtns .hubnew{color:var(--cobra)!important}
@@ -17018,8 +17024,13 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  b.innerHTML='Done<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 8h.01M11 8h.01M15 8h.01M8 11.5h8M9 19l3 2.5 3-2.5"/></svg>';
  document.body.appendChild(b);
  const isT=e=>!!e&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type)));
- const place=()=>{const v=window.visualViewport,kb=v?Math.max(0,innerHeight-(v.height+v.offsetTop)):0;b.style.bottom=(kb+10)+'px'};
- document.addEventListener('focusin',e=>{if(isT(e.target)){place();b.hidden=false}});
+ /* sit just above the keyboard. iOS shrinks innerHeight with the keyboard, so measure from the visual viewport's own bottom edge
+    (top = its offset + height) instead of from the layout bottom, which is hidden under the keyboard (JD, Dec 16) */
+ const place=()=>{const v=window.visualViewport;const h=b.offsetHeight||40;
+  if(v){b.style.bottom='auto';b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px'}else{b.style.top='auto';b.style.bottom='10px'}};
+ const settle=()=>{place();[60,180,350,600].forEach(t=>setTimeout(place,t))};
+ document.addEventListener('focusin',e=>{if(isT(e.target)){b.hidden=false;settle()}});
+ addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true});
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isT(document.activeElement))b.hidden=true},80));
  if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
