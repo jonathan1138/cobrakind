@@ -18,13 +18,13 @@ with sync_playwright() as pw:
         pg.evaluate("h=>{const a=[...document.querySelectorAll('#app a')].find(x=>x.getAttribute('href')===h&&x.offsetParent);a.click()}",href)
         
         try:
-            pg.wait_for_selector('#ckpushu',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
+            pg.wait_for_selector('#ckpushn',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
         except Exception:seen=False
         pg.screenshot(path=f'/tmp/ks/push_{tag}_mk.png')
         had=seen;print('mid ckpush',had)
         if not had:F+=1
         cdp.send('Animation.setPlaybackRate',{'playbackRate':1});pg.wait_for_timeout(2500)
-        print('landed',pg.evaluate("location.hash"),pg.evaluate("!!document.getElementById('ckpushu')"))
+        print('landed',pg.evaluate("location.hash"),pg.evaluate("!!document.getElementById('ckpushn')"))
         # market list -> item
         pg.goto(BASE+'#games');pg.wait_for_timeout(3000)
         hh=pg.evaluate("(()=>{const a=[...document.querySelectorAll('#app a[href^=\"#g-\"]')].find(a=>a.offsetParent);a.scrollIntoView({block:'center'});return a.getAttribute('href')})()");print('item link',hh)
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
         pg.evaluate("h=>{[...document.querySelectorAll('#app a')].find(x=>x.getAttribute('href')===h&&x.offsetParent).click()}",hh)
         
         try:
-            pg.wait_for_selector('#ckpushu',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
+            pg.wait_for_selector('#ckpushn',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
         except Exception:seen=False
         pg.screenshot(path=f'/tmp/ks/push_{tag}_it.png')
         had=seen;print('mid item',had)
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         pg.evaluate("document.querySelectorAll('.dpb [data-dpk]')[2].click()")
         
         try:
-            pg.wait_for_selector('#ckpushu',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
+            pg.wait_for_selector('#ckpushn',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
         except Exception:seen=False
         pg.screenshot(path=f'/tmp/ks/push_{tag}_l2.png')
         had=seen;print('mid ckpush l2',had)
@@ -54,7 +54,7 @@ with sync_playwright() as pw:
         h=pg.evaluate("location.hash");print('landed',h)
         if not h.startswith('#post-'):F+=1
         # going back must not slide
-        pg.go_back();pg.wait_for_timeout(1500);print('back ckpush',pg.evaluate("!!document.getElementById('ckpushu')"))
+        pg.go_back();pg.wait_for_timeout(1500);print('back ckpush',pg.evaluate("!!document.getElementById('ckpushn')"))
         e=[x for x in errs if 'ERR_FAILED' not in x];F+=len(e);e and print(e);ctx.close()
     b.close()
 print('FAILS',F)

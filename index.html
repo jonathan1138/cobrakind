@@ -29,9 +29,15 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
 /* page push (see routePush): the old page's copy sits pinned under the new one while the new one slides in */
-#ckpushu{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;background:var(--pg)}
-body.ckpushing #app{position:relative;z-index:5;background:var(--pg);box-shadow:-10px 0 24px rgba(0,0,0,.35);will-change:transform}
-html[data-theme=light] body.ckpushing #app{box-shadow:-10px 0 24px rgba(255,255,255,.18)}
+/* back swipe landing: the join bar of the page you return to waits until the page is let go, then fades in where it belongs (it used to sit low for a moment and jump) */
+body.cklanding #app .joinrow{opacity:0!important;transition:none!important}
+#app .joinrow{transition:opacity .14s ease}
+/* page push (see routePush): two pictures, old and new, slide; the real page stays hidden underneath until the new one lands */
+html body .ckpushl>#app.ulapp{position:absolute!important;margin:0!important;min-height:0!important;z-index:auto!important;box-shadow:none!important;opacity:1!important;transform:none!important}
+.ckpushl{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:var(--pg);will-change:transform}
+#ckpushn{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
+html[data-theme=light] #ckpushn{box-shadow:-10px 0 24px rgba(255,255,255,.18)}
+body.ckpushing>#app{opacity:0}
 body.ckpushing{overflow-x:hidden}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
 .back{flex:none;border:1px solid var(--hair);background:transparent;display:inline-grid;place-items:center;cursor:pointer;padding:0;margin-right:10px;vertical-align:middle;margin-top:-3px}.back:hover{background:var(--s2)}
@@ -8170,7 +8176,8 @@ html body .rvsheet.isdis .rvcount b{color:#FB7185}
 /* listing photo carousel (JD, Dec 15): the frame around the pictures is white (light) / the risen navy (dark); the caption is a small
    pill so it reads over a picture ("Catalog drawing. No seller photo yet" sat on the art) */
 html body #app .ppcar .cvbox{background:#18223a!important}
-html[data-theme=light] body #app .ppcar .cvbox{background:#000!important}
+html[data-theme=light] body #app .ppcar .cvbox{background:radial-gradient(45% 160px at 0 0,color-mix(in srgb,#B36900 5%,transparent),transparent 70%),radial-gradient(45% 160px at 100% 0,color-mix(in srgb,#1BA4C5 5%,transparent),transparent 70%),#000!important}
+/* (JD, Dec 16) the post photo frame gets the same soft marigold / cyan in its top corners as the Level 2 card */
 html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!important;font:500 12px/1.3 Inter,sans-serif!important;padding:4px 10px!important;border-radius:999px!important;left:12px!important;bottom:12px!important;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* Blotter rows on white (JD, Dec 16): each want / listing / deal row is white (light) / the risen navy (dark); the card and the item
    headings between rows keep their own background */
@@ -14344,7 +14351,8 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
     if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
-    requestAnimationFrame(()=>{endPull(want);settleNow(sn,want);u.remove()})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()});
+    /* dock the join bar before the page is let go, and drop the picture underneath a frame later, so the bar never blinks (JD, Dec 16) */
+    document.body.classList.add('cklanding');try{dockDeal()}catch(e){}requestAnimationFrame(()=>{try{dockDeal()}catch(e){}endPull(want);settleNow(sn,want);requestAnimationFrame(()=>{u.remove();requestAnimationFrame(()=>document.body.classList.remove('cklanding'))})})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()});
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
@@ -16931,17 +16939,27 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  const a=t.closest('#app a[href^="#"]');if(!a)return;
  const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);
  if(to&&to!==cur&&(PUSH_TO.test(to)||/^(home|welcome|markets)$/.test(cur))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now()},true);
-async function routePush(){const B=document.body,r=app.getBoundingClientRect();pushing=1;
- const U=document.createElement('div');U.id='ckpushu';U.setAttribute('aria-hidden','true');
- const C=app.cloneNode(true);C.removeAttribute('id');C.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
- C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);document.body.appendChild(U);
- B.classList.add('ckpushing');
+async function routePush(){const B=document.body;pushing=1;
+ /* a picture of a page: a copy of #app pinned where #app sits, inside a viewport-sized layer (fixed bars in the copy stay put) */
+ const pic=(id,z)=>{const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
+  const C=app.cloneNode(true);C.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));C.classList.add('ulapp');C.inert=true;/* keeps id=app so the #app styles still apply, like the back-swipe picture */
+  C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
+  /* sit above the tab bar (a docked bar in the page rides over it), but clip to the space between the header and the tab icons */
+  const hd=document.querySelector('header'),ti=document.querySelector('#tabbar a');
+  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=ti&&ti.offsetParent?Math.max(0,innerHeight-ti.getBoundingClientRect().top):0;
+  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
+  const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom>b)U.style.clipPath=`inset(${t}px 0 ${Math.round(innerHeight-q.bottom)}px 0)`}
+  return U};
+ const O=pic('ckpushu',4);B.classList.add('ckpushing');
  try{await route()}catch(e){}
- const ease='cubic-bezier(.25,.8,.25,1)',D=360;
- const done=()=>{U.remove();B.classList.remove('ckpushing');app.style.transform='';pushing=0;try{lfMeasure()}catch(e){}};
- try{U.animate([{transform:'none',filter:'none'},{transform:'translateX(-26%)',filter:'brightness(.82)'}],{duration:D,easing:ease,fill:'forwards'});
-  const an=app.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:D,easing:ease});
-  an.onfinish=done;an.oncancel=done;setTimeout(()=>{if(pushing)done()},D+400)}catch(e){done()}}
+ /* the new page settles (docked bars, pull-up layout) while hidden, then its picture slides in; the real page shows when it lands */
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ const N=pic('ckpushn',10);
+ const ease='cubic-bezier(.25,.8,.25,1)',D=360;let fin=0;
+ const done=()=>{if(fin)return;fin=1;B.classList.remove('ckpushing');O.remove();requestAnimationFrame(()=>N.remove());pushing=0;try{lfMeasure()}catch(e){}};
+ try{O.animate([{transform:'none',filter:'none'},{transform:'translateX(-26%)',filter:'brightness(.82)'}],{duration:D,easing:ease,fill:'forwards'});
+  const an=N.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:D,easing:ease,fill:'forwards'});
+  an.onfinish=done;an.oncancel=done;setTimeout(done,D+500)}catch(e){done()}}
 window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500;pushNext=0;
  const B=document.body.classList;
  if(!p||pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
