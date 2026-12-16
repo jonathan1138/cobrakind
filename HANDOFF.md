@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797435776-522c (Dec 16: trade listing links to its post)
+  - Latest version: 1797436724-9e83
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2858,3 +2858,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   mix, `--mtrd`/`--mwant` (trade buttons) a quiet slate #A5B4C8 so trades stay apart. Join sheet keeps green/rose in review mode (`.jrt`).
   Reviews (Good Stuff / Ugh) untouched. Blotter rows `.pbody .mypost` white (light) / #18223a (dark). Test: dec16/colors.py.
 - (live 1797435776-522c) Trade page: the item the trade is about (`i.lock`) links "See the listing" to `t.post.href`. The other side's offered pieces (trTheirs: from their collection, never listed) still link to the item market; JD to decide what they should open.
+
+- Dec 16 (1797436724-9e83): trade page pieces that aren't listings open a Details card (openDetail: art zoom, condition, value, what happens in the trade, owner, Its market); the listing's own piece keeps See the listing. Trade page .trtot/.trcar/.trmsg/.trhist on white (risen #18223a in dark). Trade offer rows: first column is trStage(t) — Your turn/Waiting/Confirm/Declined/Withdrawn/Traded over who/what (Offer received, You countered, By Sam…); closed rows dimmed; .dlst dropped from trRow. Test: tools/check/dec16/trstage.py.

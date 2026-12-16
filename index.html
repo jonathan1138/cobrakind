@@ -6214,6 +6214,8 @@ html body :is(#intm,#app) .pgo.trgo:disabled{opacity:.45}
 .trval b{font:700 18px Inter,sans-serif}
 .trval small{font-size:12px;color:var(--mist)}
 .trsee{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:600 13px Inter,sans-serif;color:var(--bone)}
+html body button.trsee{all:unset;display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:600 13px Inter,sans-serif;color:var(--bone);cursor:pointer;justify-self:start;align-self:flex-start}
+html body button.trsee:focus-visible{outline:2px solid var(--kind);outline-offset:2px;border-radius:4px}
 .trwin .ppnav{position:absolute;top:110px;transform:translateY(-50%);z-index:2}
 .trwin .ppnav.prev{left:6px}.trwin .ppnav.next{right:6px}
 .trdots{position:static;display:flex;justify-content:center;gap:6px;margin-top:10px;transform:none}
@@ -8132,6 +8134,17 @@ html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!importa
    headings between rows keep their own background */
 html body .pbody a.mypost,html body .pbody .mypost{background:#18223a!important}
 html[data-theme=light] body .pbody a.mypost,html[data-theme=light] body .pbody .mypost{background:#000!important}
+/* trade page: the totals box, both item cards and the note sit on white (risen navy in dark) (JD, Dec 16) */
+html body .trpage :is(.trtot,.trcar,.trmsg,.trhist){background:#18223a!important}
+html[data-theme=light] body .trpage :is(.trtot,.trcar,.trmsg,.trhist){background:#000!important}
+html body .trpage :is(.trmsg,.trhist){border:1px solid var(--gline)}
+/* trade offer rows: the first column is where the offer stands, not just got or sent (JD, Dec 16) */
+.mypost.one .mpk.trk{display:grid;gap:1px;min-width:78px;padding:0 4px 0 0!important;line-height:1.15;color:var(--bone)!important}
+.mypost.one .mpk.trk b{font:700 12px Inter,sans-serif;color:var(--tk)}
+.mypost.one .mpk.trk i{font:500 10.5px Inter,sans-serif;font-style:normal;color:var(--mist)}
+.mpk.trk.now{--tk:var(--cobra)}.mpk.trk.wait{--tk:var(--bone)}.mpk.trk.ok{--tk:var(--up)}.mpk.trk.no{--tk:var(--dn)}.mpk.trk.off{--tk:var(--smoke)}
+.trrowd.closed .mpt b,.trrowd.closed .mpp{opacity:.6}
+html body .mypost.one.dl.trrowd{grid-template-columns:auto minmax(0,1fr) auto}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
@@ -12295,7 +12308,7 @@ function trBubble(m,i,th){const t=trFind(m.trade);if(!t)return '';const f=t.with
 async function viewTrade(id){const t=trFind(id);if(!t)return notFound();const f=t.with.n.split(' ')[0],out=t.dir==='out',V=trVals(t),[sc,stx]=trStatus(t);
  const I=await trInfo([...t.give,...t.get]);
  const car=(key,title,L,cash)=>`<section class="trcar ${key}"><div class="trsh"><b>${title}</b><span>${trN(L.length)}, ${money(trSum(L))}${cash?` + ${money(cash)} cash`:''}</span></div>
-  <div class="trwin"><div class="trtrack" data-trk="${key}">${L.map(i=>`<div class="trslide"><div class="trbig">${trArt(i,I)}</div><div class="trcap"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small>${i.note?`<small class="trnote">${esc(i.note)}</small>`:''}<span class="trval"><b>${money(i.v)}</b><small>${i.lock?(t.post.side==='want'?'what they will pay':'asking price'):'fair value'}</small></span>${i.lock&&t.post.href?`<a class="trsee" href="${t.post.href}">See the listing${CHEV}</a>`:i.href?`<a class="trsee" href="${i.href}">See the item${CHEV}</a>`:''}</div></div>`).join('')}</div>
+  <div class="trwin"><div class="trtrack" data-trk="${key}">${L.map((i,k)=>`<div class="trslide"><div class="trbig">${trArt(i,I)}</div><div class="trcap"><b>${esc(i.t)}</b><small>${esc([i.sub,i.cond].filter(Boolean).join(', '))}</small>${i.note?`<small class="trnote">${esc(i.note)}</small>`:''}<span class="trval"><b>${money(i.v)}</b><small>${i.lock?(t.post.side==='want'?'what they will pay':'asking price'):'fair value'}</small></span>${i.lock&&t.post.href?`<a class="trsee" href="${t.post.href}">See the listing${CHEV}</a>`:`<button type="button" class="trsee" data-trdt="${key}:${k}">Details${CHEV}</button>`}</div></div>`).join('')}</div>
   ${L.length>1?`<button type="button" class="ppnav prev" data-trn="${key}:-1" aria-label="Previous item">‹</button><button type="button" class="ppnav next" data-trn="${key}:1" aria-label="Next item">›</button>`:''}</div>
   ${L.length>1?`<div class="ppdots trdots" data-trd="${key}">${L.map((x,k)=>`<button type="button" class="${k?'':'on'}" data-trgo="${key}:${k}" aria-label="Item ${k+1} of ${L.length}"></button>`).join('')}</div>`:''}</section>`;
  const A=[];const go=(k,l)=>A.push(`<button type="button" class="pgo trgo" data-tra="${k}">${l}</button>`),gh=(k,l,d)=>A.push(`<button type="button" class="pbtn${d?' danger':''}" data-tra="${k}">${l}</button>`);
@@ -12317,6 +12330,14 @@ async function viewTrade(id){const t=trFind(id);if(!t)return notFound();const f=
  <section class="pcard trhist" style="--gt:#141312"><h3>History</h3><ol>${[...t.hist].reverse().map(h=>`<li><b>${h.by==='me'?'You':esc(f)}</b> ${esc(h.what.charAt(0).toLowerCase()+h.what.slice(1))}<small>${tAgo(h.ts)}</small></li>`).join('')}</ol></section>
  <p class="small ppsafe">Trade in person somewhere public, and check every item before you swap.</p></div>`;
  app.querySelectorAll('[data-tra]').forEach(b=>b.onclick=()=>trAct(t,b.dataset.tra));
+ /* a piece that is not a listing (what someone offers from their collection) opens its details here, in the deal (JD, Dec 16):
+    picture to zoom, condition, value, what happens to it in this trade, who owns it, and its market as a side link */
+ app.querySelectorAll('[data-trdt]').forEach(b=>b.onclick=()=>{const [k,j]=b.dataset.trdt.split(':'),i=(k==='get'?t.get:t.give)[+j];if(!i)return;
+  const theirs=k==='get',S=[{html:trArt(i,I)}];
+  openDetail({title:i.t,tag:theirs?f+'’s piece':'Your piece',sub:esc(i.sub||''),media:dtGal(S,i.t),quote:i.note||'',
+   rows:[['Condition',esc(i.cond||'Not given')],['Value',`<b>${money(i.v)}</b> fair value`],['In this trade',theirs?`${esc(f)} gives it to you`:`You give it to ${esc(f)}`]],
+   who:theirs?{avh:`<span class="av" style="--ac:${t.with.ac||'#888'}" aria-hidden="true">${esc(t.with.ini||'')}</span>`,name:t.with.n,meta:'Owns this piece. It is not listed on its own'}:{avh:'',name:'You',meta:'From your collection'},
+   actions:i.href?[{label:'Its market',href:i.href}]:[],bind:box=>dtGalBind(box,S,i.t)})});
  app.querySelectorAll('.trtrack').forEach(tr=>{const k=tr.dataset.trk,D=app.querySelector(`[data-trd="${k}"]`);const n=tr.children.length;
   const cur=()=>Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));
   const mark=()=>{if(D)[...D.children].forEach((b,j)=>b.classList.toggle('on',j===cur()))};
@@ -12327,7 +12348,17 @@ async function viewTrade(id){const t=trFind(id);if(!t)return notFound();const f=
 /* trade rows say which side you are on, and the price takes the other side's colour (JD, Dec 15): buying, the price is their sell
    (cyan); selling, it is their want (marigold). On your own post you are its side; on theirs, the opposite */
 function trBuying(t){const w=/want|bid/i.test(t.post&&t.post.side||'');return t.dir==='out'?!w:w}
-function trRow(t){const [sc]=trStatus(t),V=trVals(t),buy=trBuying(t);return `<a class="mypost one dl trrowd" href="#trade-${t.id}"><span class="mpk">${t.dir==='out'?'Sent':'Got'}</span><span class="mpt"><b>${esc(t.post.t)}</b><small><span class="trside ${buy?'b':'a'}">${buy?'You’re buying':'You’re selling'}</span> · ${t.dir==='out'?'To':'From'} ${esc(t.with.n)}<em class="dlm">, ${trN(t.give.length)} for ${trN(t.get.length)}</em></small></span><b class="mpp trpx ${buy?'b':'a'}" title="${buy?esc(t.with.n.split(' ')[0])+'’s side: selling':esc(t.with.n.split(' ')[0])+'’s side: buying'}">${money(V.get)}</b><span class="dlst ${sc==='now'?'now':sc==='done'?'done':sc==='x'?'x':''}">${trTurn(t)==='me'&&trOpen(t)?'Your turn':TRST[t.status]}</span></a>`}
+/* where an offer stands, for the first column of its row: [class, status, who or what] */
+function trStage(t){const f=t.with.n.split(' ')[0],i=t.dir==='in';
+ switch(t.status){
+  case 'pending':return i?['now','Your turn','Offer received']:['wait','Waiting','Offer sent'];
+  case 'counter':return i?['wait','Waiting','You countered']:['now','Your turn',`${f} countered`];
+  case 'accepted':return ['now','Confirm',`${f} agreed`];
+  case 'deal':return ['ok','Traded','Both agreed'];
+  case 'declined':return ['no','Declined',i?'By you':`By ${f}`];
+  case 'withdrawn':return ['off','Withdrawn',i?`By ${f}`:'By you'];}
+ return ['wait',TRST[t.status]||'Open',i?'Offer received':'Offer sent']}
+function trRow(t){const [sc]=trStatus(t),V=trVals(t),buy=trBuying(t),G=trStage(t);return `<a class="mypost one dl trrowd${trOpen(t)?'':' closed'}" href="#trade-${t.id}"><span class="mpk trk ${G[0]}"><b>${G[1]}</b><i>${esc(G[2])}</i></span><span class="mpt"><b>${esc(t.post.t)}</b><small><span class="trside ${buy?'b':'a'}">${buy?'You’re buying':'You’re selling'}</span> · ${t.dir==='out'?'To':'From'} ${esc(t.with.n)}<em class="dlm">, ${trN(t.give.length)} for ${trN(t.get.length)}</em></small></span><b class="mpp trpx ${buy?'b':'a'}" title="${buy?esc(t.with.n.split(' ')[0])+'’s side: selling':esc(t.with.n.split(' ')[0])+'’s side: buying'}">${money(V.get)}</b></a>`}
 
 /* request state for a conversation: an open or finished deal, a pending request of mine, or nothing */
 function reqState(th){if(!th)return '';if(st.deals.some(d=>d.thread===th.id&&!d.canceled))return 'deal';return th.msgs.some(m=>m.from==='me'&&m.offer&&!m.closed)?'pending':''}
