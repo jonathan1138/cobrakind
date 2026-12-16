@@ -61,3 +61,33 @@ window.ckMockListing = function (bestWant, nSell, rank) {
   s.innerHTML = `<span class="lpa"><small>Best want</small><b>$${bestWant}</b></span><span class="hmsp">Spread <b>$${sp}</b></span><span class="lpb"><small>${rank === 1 ? 'Lowest of ' + nSell : 'Seller ' + rank + ' of ' + nSell}</small><b>$${me}</b></span><i class="lpbar"><i style="--w:${Math.max(8, Math.min(100, Math.round(100 * bestWant / me)))}%"></i></i>`;
   pp.parentNode.insertBefore(s, pp.nextSibling); return true;
 };
+
+/* 3b. The same closing picture inside a real conversation (JD, Dec 15): a strip in the deal box under the chat shows where the
+   two prices stand now, and History opens the whole negotiation as the closing card. Reads the thread itself. */
+window.ckMockDealIn = function () {
+  const id = +(location.hash.match(/messages-(\d+)/) || [])[1]; let T = []; try { T = JSON.parse(localStorage.getItem('ck-threads') || '[]'); } catch (e) {}
+  const th = T.find(t => t.id === id); const fl = document.querySelector('section.flow'); if (!th || !fl || fl.__mock) return false; fl.__mock = 1;
+  const f = th.with.n.split(' ')[0], ago = ts => { const m = Math.max(1, Math.round((Date.now() - ts) / 6e4)); return m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd'; };
+  const steps = [['ask', th.about.price, `${f} listed it`, th.about.price ? ago(th.id - 864e5) : '']];
+  th.msgs.forEach(m => { if (m.from === 'me' && m.offer) steps.push(['bid', m.offer, steps.some(s => s[0] === 'bid') ? 'You countered' : 'You offered', ago(m.ts)]); else if (m.from === 'them' && m.counter) steps.push(['ask', m.counter, `${f} countered`, ago(m.ts)]); });
+  const V = steps.map(s => s[1]), lo = Math.min(...V) * .96, hi = Math.max(...V) * 1.02, pos = v => Math.round(100 * (v - lo) / (hi - lo));
+  let bid = null, ask = null, first = null;
+  const rows = steps.map((s, k) => { if (s[0] === 'ask') ask = s[1]; else bid = s[1]; const sp = bid != null && ask != null ? ask - bid : null; if (first == null && sp != null) first = sp;
+    return `<div class="ngr" style="--d:${k}"><div class="ngtrack"><i class="nga" style="--p:${bid == null ? 0 : pos(bid)}%"></i><i class="ngb" style="--p:${ask == null ? 100 : pos(ask)}%"></i>${bid != null ? `<b class="ngpa" style="--p:${pos(bid)}%">$${bid}</b>` : ''}${ask != null ? `<b class="ngpb" style="--p:${pos(ask)}%">$${ask}</b>` : ''}</div>
+      <div class="ngmeta"><span>${s[2]} <small>${s[3]}</small></span><span class="hmsp">${sp == null ? 'Asking' : 'Spread <b>$' + sp + '</b>'}</span></div></div>`; }).join('');
+  const sp = bid != null && ask != null ? ask - bid : null;
+  /* the strip in the deal box: you on the left, them on the right, the gap between */
+  const strip = document.createElement('div'); strip.className = 'ngstrip';
+  strip.innerHTML = `<span class="a"><small>You</small><b>$${bid}</b></span><span class="ngmid"><i class="ngl1"></i><span class="hmsp">Spread <b>$${sp}</b></span><i class="ngl2"></i></span><span class="b"><small>${f}</small><b>$${ask}</b></span>`;
+  const r1 = fl.querySelector('.flr1'); fl.insertBefore(strip, r1 ? r1.nextSibling : null);
+  const card = `<div class="hmbook dpb ngb2"><div class="hmobh dph"><span class="a">You <small>buying</small></span><span class="hmsp">Spread <b>$${first} → $${sp}</b></span><span class="b"><small>selling</small> ${f}</span></div><div class="ngl">${rows}</div>
+    <div class="hmft dpft"><div><small>You offered</small><b>$${bid}</b></div><div class="hmspw"><small>${sp} to go</small></div><div class="r"><small>${f} asks</small><b>$${ask}</b></div></div><section class="flow f-now ngactw"><div class="flb ngact"></div></section></div>`;
+  const hb = fl.querySelector('[data-flhist]');
+  if (hb) { hb.disabled = false; hb.onclick = e => { e.preventDefault(); e.stopImmediatePropagation();
+    let bg = document.getElementById('dsheet'); if (bg) bg.remove();
+    document.body.insertAdjacentHTML('beforeend', `<div class="dsbg" id="dsheet"><div class="dsheet ngsh thpane" role="dialog" aria-modal="true" aria-label="How the price moved"><button type="button" class="dsx" aria-label="Close">×</button><h2>How the price moved</h2>${card}</div></div>`);
+    bg = document.getElementById('dsheet'); const act = bg.querySelector('.ngact');
+    fl.querySelectorAll('.flb .fb').forEach(b => { const c = b.cloneNode(true); c.onclick = () => { bg.remove(); b.click(); }; act.appendChild(c); });
+    const close = () => bg.remove(); bg.onclick = e => { if (e.target === bg) close(); }; bg.querySelector('.dsx').onclick = close; }; }
+  return true;
+};
