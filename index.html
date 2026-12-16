@@ -14135,7 +14135,7 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
     after: on iPhones the held (animated, layered) header and crumb went blank inside the moving page (JD, Dec 15). Frozen, the page is a
     plain picture of where it was: at the top the header shows as it is; docked, it is scrolled away under the board anyway */
  try{if(typeof lfOff==='function'&&LF.on)lfOff()}catch(e){}
- const y=scrollY,r=app.getBoundingClientRect(),D=[...app.querySelectorAll('.dock')].filter(el=>getComputedStyle(el).position==='fixed').map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
+ const y=scrollY,r=app.getBoundingClientRect(),D=[...app.querySelectorAll('.dock,.joinrow')].filter(el=>getComputedStyle(el).position==='fixed')/* the market's Join / Add your review bar is fixed too: pinned like the docks, or it lands mid-page in a frozen swipe (JD, Dec 16) */.map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
  frozen={y,old:app.getAttribute('style')};document.body.classList.add(cls);
  const T=Math.max(0,r.top),S=Math.max(0,-r.top);
  /* it starts at the very top: the thin strip between the header and the page is filled in page colour (a top border, under the header),

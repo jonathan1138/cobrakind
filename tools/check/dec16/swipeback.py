@@ -5,7 +5,7 @@ from harness import *
 import gfonts
 from playwright.sync_api import sync_playwright
 F=0
-J="[document.querySelectorAll('body>#app .lfx').length,getComputedStyle(document.querySelector('body>#app .ghead')).opacity,Math.round(document.querySelector('body>#app .ghead').getBoundingClientRect().top),Math.round(document.querySelector('body>#app .book.gbk').getBoundingClientRect().top),Math.round(document.querySelector('body>#app .crumb').getBoundingClientRect().top)]"
+J="[(()=>{const j=document.querySelector('body>#app .joinrow');return j?Math.round(j.getBoundingClientRect().bottom):-1})(),document.querySelectorAll('body>#app .lfx').length,getComputedStyle(document.querySelector('body>#app .ghead')).opacity,Math.round(document.querySelector('body>#app .ghead').getBoundingClientRect().top),Math.round(document.querySelector('body>#app .book.gbk').getBoundingClientRect().top),Math.round(document.querySelector('body>#app .crumb').getBoundingClientRect().top)]"
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for dock in [False,True]:
@@ -24,10 +24,11 @@ with sync_playwright() as pw:
         T('touchEnd',[]);pg.wait_for_timeout(1500);e=pg.evaluate("location.hash")
         r=pg.evaluate(J) if e=='#g-snes-1887' else None
         print('dock' if dock else 'open','cancel' if cancel else 'go','before',a,'mid',m,'after',e,r)
-        if m[0]!=0:F+=1                       # no held layers while frozen
-        if abs(m[3]-a[3])>3:F+=1              # board did not move
-        if not dock and (m[1]!='1' or abs(m[2]-a[2])>3):F+=1
-        if cancel and (e!='#g-snes-1887' or not r or r[0]==0):F+=1
+        if m[1]!=0:F+=1                       # no held layers while frozen
+        if abs(m[4]-a[4])>3:F+=1
+        if abs(m[0]-a[0])>3:F+=1              # join bar stays at the bottom              # board did not move
+        if not dock and (m[2]!='1' or abs(m[3]-a[3])>3):F+=1
+        if cancel and (e!='#g-snes-1887' or not r or r[1]==0):F+=1
         if not cancel and e!='#games':F+=1
         F+=len([x for x in errs if 'ERR_FAILED' not in x]);ctx.close()
     b.close()
