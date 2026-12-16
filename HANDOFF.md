@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797435698-bb33 (Dec 16: want/sell marigold/cyan everywhere)
+  - Latest version: 1797435776-522c (Dec 16: trade listing links to its post)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2857,3 +2857,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   (was green/rose); new `--up/--dn` keep green/rose for trades (give/get, done). Deal-fill tokens: `--mbuy` marigold mix, `--msell` cyan
   mix, `--mtrd`/`--mwant` (trade buttons) a quiet slate #A5B4C8 so trades stay apart. Join sheet keeps green/rose in review mode (`.jrt`).
   Reviews (Good Stuff / Ugh) untouched. Blotter rows `.pbody .mypost` white (light) / #18223a (dark). Test: dec16/colors.py.
+- (live 1797435776-522c) Trade page: the item the trade is about (`i.lock`) links "See the listing" to `t.post.href`. The other side's offered pieces (trTheirs: from their collection, never listed) still link to the item market; JD to decide what they should open.
