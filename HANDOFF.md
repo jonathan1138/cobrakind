@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797391708-9238 (Dec 16: grey edge on Blotter cards)
+  - Latest version: 1797391756-e00b (Dec 16: home hero buttons centred)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2828,3 +2828,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   `:is(a.cat,...)` white list, plus item header, `.dpb.hmbook` and market panel (gradient edge kept), lot/listing cards, basket filters,
   price boxes. Map list `.maprows .maprow` rows are white/risen cards. The home page's sample card keeps its own navy. Test: dec16/rise.py.
 - (live 1797391708-9238) `.pbody .pcard` (My wants, My haves and other profile cards) get a visible grey 1px edge.
+- (live 1797391756-e00b) Home hero `.hmcta` buttons centred under the text.
