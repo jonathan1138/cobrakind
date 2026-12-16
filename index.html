@@ -8041,6 +8041,21 @@ html:root body #band .mptr.mptrb .mpsc b{color:#4ADE80}
 @media(prefers-reduced-motion:reduce){html:root body #band .mptr.mptrb::before{animation:none}}
 html:root body #band .mpli>span>b,html:root body #band .mptr .hti>b{font-weight:600!important}
 html:root body #band .mpli>span>small{font-weight:400!important}
+/* ITEM HEADER TUCKED UNDER THE BOARD (JD, Dec 15, "2 tuck"): the header sits on white (navy in dark) with rounded top corners, no
+   border or shadow; its white runs on under the Level 2 board, which overlaps it a little and casts a soft shadow up onto it, so the
+   two read as one piece and the board slides up over the header on phones. Figures under one hairline, the market / reviews switch
+   and conditions at the foot with no boxes */
+html body #app .w:has(>.book.gbk) .ghead{background:#111a2b;padding:22px 24px 46px!important;margin:4px 0 -26px;border:0;border-radius:22px 22px 0 0;box-shadow:none}
+html[data-theme=light] body #app .w:has(>.book.gbk) .ghead{background:#000}
+html body #app .w:has(>.book.gbk)>.book.gbk.dpon{position:relative;z-index:4}
+html body #app .w:has(>.book.gbk)>.book.gbk.dpon>.dpb{box-shadow:0 -14px 30px -18px rgba(0,0,0,.75),0 30px 80px -30px rgba(0,0,0,.75)!important}
+html[data-theme=light] body #app .w:has(>.book.gbk)>.book.gbk.dpon>.dpb{box-shadow:0 -12px 28px -16px rgba(255,255,255,.28)!important}
+html body #app .w:has(>.book.gbk) .ghead>.figs{border-top:1px solid rgba(255,255,255,.09)!important;border-bottom:0!important;margin:6px 0 0!important;padding-top:12px}
+html body #app .w:has(>.book.gbk) .ghead>.figs>div{border:0!important;text-align:center}
+html body #app .w:has(>.book.gbk) .ghead>.figs>div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)}
+html body #app .w:has(>.book.gbk) .ghead>.ctlrow{background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.09)!important;border-radius:0!important;padding:14px 0 2px!important;margin-top:2px;width:100%!important;max-width:none!important;justify-content:center}
+html body #app .w:has(>.book.gbk) .ghead>.ctlrow>*{background:transparent!important;box-shadow:none!important}
+html body #app .w:has(>.book.gbk) .ghead>.gsegrow{border-top:1px solid rgba(255,255,255,.09);padding-top:12px;margin-top:4px}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}

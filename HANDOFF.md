@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797388734-f426 (Dec 16: market panel tinted, Top 100 bars)
+  - Latest version: 1797390280-257c (Dec 16: item header tucked under the board)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2821,3 +2821,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - (live 1797388734-f426) Level 2 type now Inter (`.dppx` 600 16/17px, names 500). Market Reviews tab (`mpRev`) renders the ladder
   (`.mprvb2`, rows keep `[data-mprv]`). Top 100 rows `.mptrb` carry a green bar (`--sc` scaled to the list's own score range), top 3
   outlined. `.mpli`/`.hti` titles bold, facts regular. `.ppfacts` back to plain (no white card).
+- (live 1797390280-257c) Item header "tuck" (JD picked option 2): `.w:has(>.book.gbk) .ghead` white/navy, radius 22px top, no border,
+  padding-bottom 46px with margin-bottom -26px so the board overlaps ~16-18px; board card casts an upward shadow. Figures under one
+  hairline; switch + conditions boxless at the foot. Mocks: tools/mock/ghead*.css. Test: tools/check/dec16/tuck.py.
