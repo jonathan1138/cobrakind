@@ -7989,6 +7989,12 @@ html body a.lotc{background:linear-gradient(#111a2b,#0d1524)!important;box-shado
 html[data-theme=light] body a.lotc{background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 12px 28px -14px rgba(255,255,255,.32)!important}
 @media(hover:hover){html body a.lotc:hover{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){html body a.lotc{transition:none}html body a.lotc:hover{transform:none}}
+/* listing page cards on white (JD, Dec 15): the info box, where-this-price-sits strip, listing title, about this item and sold by
+   are white raised cards in light mode, the home card's navy in dark */
+html body :is(.ppfacts,.lpsx,.ppc.ppdesc,.ppc.ppwho){background:linear-gradient(#111a2b,#0d1524)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 40px -24px rgba(0,0,0,.85)!important;border-color:transparent!important}
+html[data-theme=light] body :is(.ppfacts,.lpsx,.ppc.ppdesc,.ppc.ppwho){background:#000!important;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 28px -16px rgba(255,255,255,.3)!important}
+html body .lpsx.under{max-width:none;margin:12px 0 0;padding:12px 16px;border-radius:16px}
+html body .lpsx.under{order:5}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
@@ -16251,7 +16257,8 @@ async function ppSpread(key){let x=POSTREG[key]||st.savedPosts[key];if(!x){try{c
  const b=want?`<span class="lpb${other==null?' none':''}"><small>Lowest ask</small><b>${other!=null?money(other):'None yet'}</b></span>`:`<span class="lpb"><small>${esc(place)}</small><b>${money(p)}</b></span>`;
  const s=document.createElement('a');s.className='lpsx';s.href=r.href;s.setAttribute('aria-label',`${want?'This want':'This price'} ${money(p)}. ${place}. ${other!=null?(want?'Lowest ask ':'Best want ')+money(other)+', spread '+money(Math.max(0,sp)):'Nobody on the other side yet'}. Open the item's market`);
  s.innerHTML=`${a}<span class="hmsp${sp!=null&&sp<=0?' ok':''}">${sp==null?'No spread yet':sp<=0?'Ready to deal':`Spread <b>${money(sp)}</b>`}</span>${b}`;
- pp.parentNode.insertBefore(s,pp.nextSibling)}
+ /* under the info box, where the facts are (JD, Dec 15); next to the price when there is no info box */
+ const fx=app.querySelector('.ppfacts');if(fx){s.classList.add('under');fx.parentNode.insertBefore(s,fx.nextSibling)}else pp.parentNode.insertBefore(s,pp.nextSibling)}
 {const base=viewPost;viewPost=async function(key){const r=await base(key);try{await ppSpread(key)}catch(e){}return r}}
 async function wlData(W0){
  const W=W0||st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];

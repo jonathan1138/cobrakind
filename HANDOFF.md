@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797386426-08d7 (Dec 16: card is the sheet, fixes)
+  - Latest version: 1797387139-a10a (Dec 16: white raised cards)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2813,3 +2813,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Listing strip class renamed `.lpx` → `.lpsx` (the info bar's Last price cell is `.lpx`; the clash broke it).
 - Reviews: Ugh pill right-aligned. White (light mode) basket filters `.bkexh .pill` and price boxes `.glpin`. Deal step `.admact` rows centred.
 - Tests: dec16/frame.py, dec16/dealbtn.py; go_live2 accepts the new board.
+- (live 1797387139-a10a) Lot cards `a.lotc` and listing cards (`.ppfacts`, `.lpsx`, `.ppc.ppdesc`, `.ppc.ppwho`) are white raised cards in
+  light, navy in dark. Listing strip now sits under the info box (`.lpsx.under`, order:5 for the phone's display:contents layout).
+- Mock (not shipped): tools/mock/mpband.css/.py — market panel as a white card; A soft tiles, B tinted tiles, C open hairlines.
