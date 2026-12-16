@@ -14,8 +14,8 @@ with sync_playwright() as pw:
         ctx,pg,errs=page(b,ph,light,INIT);gfonts.use(pg)
         if not ph:pg.set_viewport_size({'width':1280,'height':900})
         pg.goto(BASE+'#g-snes-1887');pg.wait_for_timeout(3000);pg.evaluate("document.querySelector('.dpb [data-dpk=r1]').click()");pg.wait_for_timeout(3500)
-        s=pg.evaluate("(()=>{const e=document.querySelector('.lpx');return e?e.innerText.replace(/\\s+/g,' '):null})()");print('  listing',s);F+=not s
-        if s:pg.evaluate("document.querySelector('.lpx').scrollIntoView({block:'center'})");pg.wait_for_timeout(500);pg.screenshot(path=f'/tmp/ks/lp_{T}.png')
+        s=pg.evaluate("(()=>{const e=document.querySelector('.lpsx');return e?e.innerText.replace(/\\s+/g,' '):null})()");print('  listing',s);F+=not s
+        if s:pg.evaluate("document.querySelector('.lpsx').scrollIntoView({block:'center'})");pg.wait_for_timeout(500);pg.screenshot(path=f'/tmp/ks/lp_{T}.png')
         pg.goto(BASE+'#g-snes-1887-reviews');pg.wait_for_timeout(3500)
         r=pg.evaluate("(()=>{const c=document.querySelector('.rvb');if(!c)return null;return {rows:[...c.querySelectorAll('.hmr')].filter(x=>x.offsetHeight).length,hd:c.querySelector('.dph').innerText.replace(/\\s+/g,' '),pills:c.querySelectorAll('.dpact>*').length}})()")
         print(T,'reviews',r);F+=not r

@@ -40,6 +40,6 @@ with sync_playwright() as pw:
     pg.screenshot(path='/tmp/ks/g2_%s_open.png'%tag)
     tap('[data-glgo]',1500);print('posted open',J(C+"('op')"),'| bar',J("document.querySelector('.pfb .pfk').innerText.replace(/\\s+/g,' ')"))
     go(pg,'#g-snes-1887',3000);pg.wait_for_timeout(800)
-    print('board shows',J("(()=>{const t=document.body.innerText;return [t.includes('Open to price or trade'),t.includes('Open one')]})()"))
+    print('board shows',J("(()=>{const t=document.body.innerText;return [t.includes('Open to price or trade')||!!document.querySelector('.dpb .dpc.me'),t.includes('Open one')]})()"))
     pg.screenshot(path='/tmp/ks/g2_%s_board.png'%tag)
     print([e for e in errs if 'ERR_FAILED' not in e][:3])

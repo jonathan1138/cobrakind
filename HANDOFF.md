@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797385335-7ba7 (Dec 16: home-card style across the app)
+  - Latest version: 1797386426-08d7 (Dec 16: card is the sheet, fixes)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2807,3 +2807,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - **Listing strip** (`ppSpread`, wraps viewPost): best price on the other side, spread, place in its side; uses `wlData([{ref,c,e}])`
   (wlData now takes a list; wlCalc returns `bids`/`asks`). Prices are rounded before ranking.
 - Tests: tools/check/dec16/{l2live,deal,more}.py. dec14_batch now clicks `[data-dpk]`.
+
+### Dec 16 follow-ups (live 1797386426-08d7)
+- The board card is the sheet: `.book.gbk.dpon` has no frame/glass/padding, radius 22 matches the card; `.bkgrip` sits inside the card's top.
+- Listing strip class renamed `.lpx` → `.lpsx` (the info bar's Last price cell is `.lpx`; the clash broke it).
+- Reviews: Ugh pill right-aligned. White (light mode) basket filters `.bkexh .pill` and price boxes `.glpin`. Deal step `.admact` rows centred.
+- Tests: dec16/frame.py, dec16/dealbtn.py; go_live2 accepts the new board.

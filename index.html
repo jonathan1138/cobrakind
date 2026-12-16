@@ -7869,6 +7869,11 @@ html body .dpb .dpmore a{color:var(--dpb);text-decoration:none}
 html body .dpb .dpnod{font:500 12px Inter,sans-serif;color:var(--mist)}
 html body .dpb .hmsp.ok{color:#4ADE80;border-color:color-mix(in srgb,#4ADE80 45%,transparent)}
 html body .book.dpon>.bkgrow{display:none!important}
+/* the card is the sheet (JD, Dec 15): the board's own frame, glass and padding go, so only the card's corners show, and the pull
+   bar sits inside the card's top edge instead of on a grey strip above it */
+html:root body #app .book.gbk.dpon,html:root body #app .w .book.gbk.dpon,html:root body #app .book.gbk.dpon.attop,html:root body #app .book.gbk.dpon.mppin{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:22px!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative}
+html:root body #app .book.gbk.dpon>.bkgrip{position:absolute!important;top:0!important;left:0!important;right:0!important;margin:0!important;z-index:6;background:none!important;box-shadow:none!important}
+html:root body #app .book.gbk.dpon:has(>.bkgrip) .dpb{padding-top:24px!important}
 /* WATCH THE SPREAD CLOSE (JD, Dec 15): see dealLadder(). Dark-mode values; light mode inverts */
 html body .ngb2{--dpa:#F5B82E;--dpb:#67E8F9}
 html body .ngb2 .dph>.a{color:var(--dpa)}
@@ -7939,18 +7944,18 @@ html body .wsx{display:none}
  html body .wsx .wsp2{font:600 12px Inter,sans-serif;color:var(--bone);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);white-space:nowrap;font-variant-numeric:tabular-nums}
  html body .wsx.met .wsp2{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}}
 /* WHERE THIS PRICE SITS (JD, Dec 15): see ppSpread() */
-html body .lpx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-html body .lpx>span:not(.hmsp){display:flex;flex-direction:column;line-height:1.15}
-html body .lpx .lpb{align-items:flex-end;text-align:right}
-html body .lpx small{white-space:nowrap;font:500 12px Inter,sans-serif;color:var(--mist)}
-html body .lpx b{font:500 19px 'Space Grotesk',sans-serif}
-html body .lpx .lpa b{color:#F5B82E}
-html body .lpx .lpb b{color:#67E8F9}
-html body .lpx{text-decoration:none;color:inherit;max-width:460px}
-html body .lpx:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-html body .lpx .none b{color:var(--smoke);font-size:15px}
-html body .lpx .hmsp{font-size:12px;padding:3px 10px;white-space:nowrap}
-html body .lpx .hmsp.ok{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+html body .lpsx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html body .lpsx>span:not(.hmsp){display:flex;flex-direction:column;line-height:1.15}
+html body .lpsx .lpb{align-items:flex-end;text-align:right}
+html body .lpsx small{white-space:nowrap;font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .lpsx b{font:500 19px 'Space Grotesk',sans-serif}
+html body .lpsx .lpa b{color:#F5B82E}
+html body .lpsx .lpb b{color:#67E8F9}
+html body .lpsx{text-decoration:none;color:inherit;max-width:460px}
+html body .lpsx:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body .lpsx .none b{color:var(--smoke);font-size:15px}
+html body .lpsx .hmsp{font-size:12px;padding:3px 10px;white-space:nowrap}
+html body .lpsx .hmsp.ok{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
 /* REVIEWS IN THE SAME STYLE (JD, Dec 15): see l2Reviews() */
 html body .rvb{--dpa:#4ADE80;--dpb:#FB7185}
 html body .rvb .rvc{min-height:64px;padding:8px 10px;align-items:center;gap:8px}
@@ -7976,7 +7981,15 @@ html body .rvb button.rvn:hover{background:rgba(255,255,255,.08)}
 html body .rvb button.rvn.on{text-decoration:underline;text-underline-offset:3px}
 html body #app .book.dpon .rvb .dpact>.bkd.a{color:var(--dpa)!important;background:color-mix(in srgb,var(--dpa) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 55%,transparent)!important}
 html body #app .book.dpon .rvb .dpact>.bkd.b{color:var(--dpb)!important;background:color-mix(in srgb,var(--dpb) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 55%,transparent)!important}
-html body .rvb .dpact{grid-template-columns:auto auto;justify-content:start}
+html body .rvb .dpact{grid-template-columns:1fr 1fr}
+/* deal steps: the action buttons sit centred under the step (JD, Dec 15) */
+html body #app .admact,html body #app .admact:has(>[data-ds]:not([data-ds=cancel])){justify-content:center}
+/* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
+   white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
+html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
+html[data-theme=light] body .glpin,html[data-theme=light] body #intm .glv .glpin{background:#000!important}
+html:not([data-theme=light]) body .bkexh .pill:not(.on){background:rgba(255,255,255,.05)!important}
+html:not([data-theme=light]) body .glpin{background:rgba(255,255,255,.06)!important}
 </style>
 </head>
 <body>
@@ -16225,13 +16238,13 @@ async function ppSpread(key){let x=POSTREG[key]||st.savedPosts[key];if(!x){try{c
  const ref=hrefRef(x.href||'');if(!ref)return;const h=location.hash,want=x.side==='want',p=+x.price;
  let r=null;for(let c=0;c<6&&!r;c++){const R=(await wlData([{ref,c,e:0}]))[0];if(!R)break;if(!x.cond||String(R.cl).startsWith(x.cond)||c===5)r=R;if(c===0&&!x.cond)break}
  if(!r)r=(await wlData([{ref,c:0,e:0}]))[0];if(!r||location.hash!==h)return;
- const pp=app.querySelector('.ppprice');if(!pp||app.querySelector('.lpx'))return;
+ const pp=app.querySelector('.ppprice');if(!pp||app.querySelector('.lpsx'))return;
  const mine=(want?r.bids:r.asks).map(Math.round),n=Math.max(mine.length,(want?r.nW:r.nO)||0),k=mine.filter(v=>want?v>p:v<p).length+1,o0=want?r.ask:r.bid,other=o0==null?null:Math.round(o0);
  const place=n<=1?(want?'The only want':'The only seller'):k===1?(want?`Top of ${n} wants`:`Lowest of ${n} sellers`):`${want?'Want':'Seller'} ${k} of ${n}`;
  const sp=other!=null?(want?other-p:p-other):null;
  const a=want?`<span class="lpa"><small>${esc(place)}</small><b>${money(p)}</b></span>`:`<span class="lpa${other==null?' none':''}"><small>Best want</small><b>${other!=null?money(other):'None yet'}</b></span>`;
  const b=want?`<span class="lpb${other==null?' none':''}"><small>Lowest ask</small><b>${other!=null?money(other):'None yet'}</b></span>`:`<span class="lpb"><small>${esc(place)}</small><b>${money(p)}</b></span>`;
- const s=document.createElement('a');s.className='lpx';s.href=r.href;s.setAttribute('aria-label',`${want?'This want':'This price'} ${money(p)}. ${place}. ${other!=null?(want?'Lowest ask ':'Best want ')+money(other)+', spread '+money(Math.max(0,sp)):'Nobody on the other side yet'}. Open the item's market`);
+ const s=document.createElement('a');s.className='lpsx';s.href=r.href;s.setAttribute('aria-label',`${want?'This want':'This price'} ${money(p)}. ${place}. ${other!=null?(want?'Lowest ask ':'Best want ')+money(other)+', spread '+money(Math.max(0,sp)):'Nobody on the other side yet'}. Open the item's market`);
  s.innerHTML=`${a}<span class="hmsp${sp!=null&&sp<=0?' ok':''}">${sp==null?'No spread yet':sp<=0?'Ready to deal':`Spread <b>${money(sp)}</b>`}</span>${b}`;
  pp.parentNode.insertBefore(s,pp.nextSibling)}
 {const base=viewPost;viewPost=async function(key){const r=await base(key);try{await ppSpread(key)}catch(e){}return r}}
