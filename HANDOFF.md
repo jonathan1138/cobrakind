@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797439731-782f
+  - Latest version: 1797441421-b36c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2866,3 +2866,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797438921-6057): Blotter/Deals section cards (details.pcard.pcol in .pbody and .pug) white / risen navy; rows inside get a thin grey ring. Own-post Cancel is now white like Edit/See all, red text only.
 
 - Dec 16 (1797439731-782f): a want with no photo now shows its item's catalogue picture (CAT via hrefRef+collInfo in viewPost, caption 'Catalog picture', no price tag on it); with no item it shows a quiet 'No photo yet' frame (.ppwant.nophoto; own posts add 'Edit the post to add one'). The old price card in the frame is gone. Open-price text under the title smaller: 22px phone, 28px desktop. Test: dec16/wantart.py.
+
+- Dec 16 (1797441421-b36c): light mode only — Level 2 prices (.dpb .dppx) regular weight 400; dark stays 600.
