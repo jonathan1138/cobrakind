@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797446433-bdb8
+  - Latest version: 1797446802-f080
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2874,3 +2874,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797443607-d360): light-mode board glow toned down — corner glows 7%/6% over a 50%x40% spread (was 16%/14%, 60%x50%), edge 50% (was 70%).
 
 - Dec 16 (1797446433-bdb8): #kbdone now placed by top = visualViewport.offsetTop+height-h-10 (iOS shrinks innerHeight with the keyboard, so the old bottom-based spot sat under the keyboard); re-placed at 60-600ms after focus and on scroll. Member page (.mpage) stat tiles, .mlist, .rlist white/risen. Phones, light mode: L2 marigold glow 3% and edge 32%. Tests: dec16/kbdone.py, dec16/member.py.
+
+- Dec 16 (1797446802-f080): phones, light mode L2 marigold glow 5% (48%x38%), edge 42%. Desktop light stays 7%/50%.
