@@ -4966,13 +4966,15 @@ html[data-theme=light] body .ckdrawer>.dkgrp{margin-top:12px;padding:10px 4px 6p
 html[data-theme=light] body .ckdrawer>.dkgrp>p{margin-top:2px}
 /* home sample market card, light mode: white card, same marigold-to-cyan edge, no tinted glow */
 html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--cobra) 55%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,var(--kind) 55%,transparent)) border-box!important;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)!important}
-/* light mode gets the same sheen as dark (JD, Dec 16): a marigold glow top left, a cyan one bottom right, and the marigold→cyan edge.
-   Sources are picked so they come out vivid through light mode's invert (#B36900 shows as amber, #1BA4C5 as cyan) */
-html[data-theme=light] body .hmbook::before{display:block;border-radius:inherit;background:radial-gradient(50% 40% at 0% 0%,color-mix(in srgb,#B36900 7%,transparent),transparent 70%),radial-gradient(50% 40% at 100% 100%,color-mix(in srgb,#1BA4C5 6%,transparent),transparent 70%)}
-html[data-theme=light] body :is(.hmbook,#zzsh#zzsh){background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,#B36900 50%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,#1BA4C5 50%,transparent)) border-box!important}
-/* phones, light mode: even less marigold on the Level 2 card (JD, Dec 16) */
-@media(max-width:760px){html[data-theme=light] body .hmbook::before{background:radial-gradient(48% 38% at 0% 0%,color-mix(in srgb,#B36900 5%,transparent),transparent 70%),radial-gradient(50% 40% at 100% 100%,color-mix(in srgb,#1BA4C5 6%,transparent),transparent 70%)}
-html[data-theme=light] body :is(.hmbook,#zzsh#zzsh){background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,#B36900 42%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,#1BA4C5 50%,transparent)) border-box!important}}
+/* light mode: option 4 "light strip" (JD, Dec 16) — a thin marigold→cyan bar along the card's top edge with a faint wash under it,
+   a plain hairline edge, no corner glows. Sources are invert-safe: #7E4100 shows as marigold, #007390 as cyan, #B36900/#1BA4C5 as soft amber/cyan */
+html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;height:64px;border-radius:22px 22px 0 0;
+ background:linear-gradient(90deg,#7E4100,#007390) top/100% 4px no-repeat,linear-gradient(90deg,color-mix(in srgb,#B36900 12%,transparent),color-mix(in srgb,#1BA4C5 12%,transparent)) top/100% 64px no-repeat;
+ -webkit-mask-image:linear-gradient(#000 4px,rgba(0,0,0,.9) 5px,transparent);mask-image:linear-gradient(#000 4px,rgba(0,0,0,.9) 5px,transparent)}
+html[data-theme=light] body :is(.hmbook,#zzsh#zzsh){background:linear-gradient(#000,#000) padding-box,linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) border-box!important}
+/* light mode: the depth bars behind the rows a little quieter (between the old strength and half) */
+html[data-theme=light] body .dpb.dpb .hmc.a::before{background:linear-gradient(to left,color-mix(in srgb,var(--dpa) 19%,transparent),color-mix(in srgb,var(--dpa) 3%,transparent))!important}
+html[data-theme=light] body .dpb.dpb .hmc.b::before{background:linear-gradient(to right,color-mix(in srgb,var(--dpb) 17%,transparent),color-mix(in srgb,var(--dpb) 3%,transparent))!important}
 /* member page: stat tiles, listings, transactions and reviews on white (risen navy in dark) (JD, Dec 16) */
 html body .mpage :is(.mstats>div,.mlist,.rlist){background:#18223a!important}
 html[data-theme=light] body .mpage :is(.mstats>div,.mlist,.rlist){background:#000!important}
