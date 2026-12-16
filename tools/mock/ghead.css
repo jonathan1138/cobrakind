@@ -1,0 +1,19 @@
+/* MOCK (JD, Dec 15): the item header as a card like the home page's sample market: white (navy in dark) with the gradient edge,
+   lined up with the Level 2 card under it. A: everything in one card (cover, title, buttons, the four figures, the market/reviews
+   switch and conditions). B: the header and figures in the card, the switch and conditions left on the page under it.
+   Dark-mode values; light mode inverts. Nothing here ships */
+html:is(.hdA,.hdB) body #app .w .ghead{border:1px solid transparent;border-radius:22px;padding:22px 24px 18px!important;margin:4px 0 14px;
+ background:linear-gradient(#111a2b,#0d1524) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box;
+ box-shadow:0 30px 80px -30px rgba(0,0,0,.75),0 0 60px -20px rgba(103,232,249,.18)}
+html[data-theme=light]:is(.hdA,.hdB) body #app .w .ghead{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,rgba(245,184,46,.55),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,rgba(103,232,249,.55)) border-box;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)}
+/* the four figures read like the home card's footer: a hairline above, no box lines, centred */
+html:is(.hdA,.hdB) body #app .w .ghead>.figs{border-top:1px solid rgba(255,255,255,.09)!important;border-bottom:0!important;margin:6px 0 0!important;padding-top:12px}
+html:is(.hdA,.hdB) body #app .w .ghead>.figs>div{border:0!important;text-align:center}
+html:is(.hdA,.hdB) body #app .w .ghead>.figs>div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)}
+html:is(.hdA,.hdB) body #app .w .ghead>.figs p{font-size:12px;color:var(--mist)}
+/* A: the switch and conditions sit in the card's foot, under a hairline */
+html.hdA body #app .w .ghead>.ctlrow{background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.09)!important;border-radius:0!important;padding:14px 0 2px!important;margin-top:2px;width:100%!important;max-width:none!important;justify-content:center}
+html.hdA body #app .w .ghead>.ctlrow>*{background:transparent!important;box-shadow:none!important;border-color:rgba(255,255,255,.12)!important}
+html.hdA body #app .w .ghead>.gsegrow{border-top:1px solid rgba(255,255,255,.09);padding-top:12px;margin-top:4px}
+/* B: the switch and conditions move out under the card (desktop: the row is already its own block) */
+html.hdB body #app .w .ghead>.ctlrow{position:relative}
