@@ -29,10 +29,15 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
 /* page push (see routePush): the old page's copy sits pinned under the new one while the new one slides in */
-/* back swipe landing: the join bar of the page you return to waits until the page is let go, then fades in where it belongs (it used to sit low for a moment and jump) */
-body.cklanding #app .joinrow{opacity:0!important;transition:none!important}
-#app .joinrow{transition:opacity .14s ease}
 /* page push (see routePush): two pictures, old and new, slide; the real page stays hidden underneath until the new one lands */
+/* pop-up cards rise from the bottom on phones (fade and lift on desktop); the backdrop fades in. #intm gets .ckopen for the
+   moment it opens (see the observer by the keyboard Done button), so a card that redraws while open does not slide again (JD, Dec 16) */
+@keyframes ckshup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cklift{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ckfadein{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:ckshup .34s cubic-bezier(.2,.8,.2,1)}}
+@media(min-width:761px){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:cklift .26s cubic-bezier(.2,.8,.2,1)}}
+@media(prefers-reduced-motion:reduce){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:ckfadein .2s ease}}
 html body .ckpushl>#app.ulapp{position:absolute!important;margin:0!important;min-height:0!important;z-index:auto!important;box-shadow:none!important;opacity:1!important;transform:none!important}
 .ckpushl{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:var(--pg);will-change:transform}
 #ckpushn{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
@@ -6069,6 +6074,8 @@ html body .mfind .sheetft{flex:none}
 html body #band .mppanel>.mpnotec{display:none}
 @media (max-width:760px){html body #app .mpnoteh{display:none!important}html body #band .mppanel>.mpnotec{display:block;margin:14px 4px 0!important;padding:0!important;max-width:none!important}
  html body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
+ /* (JD, Dec 16) the pinned market card reaches down to just above the tab bar */
+ html body #app:has(#band .hotb.mpb.mppin){padding-bottom:0!important;margin-bottom:-5px!important}
  html body #band.mpband .hotb.mpb.mppin>.mppanel{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}}
 @media (max-width:760px){html body :is(.hmhero .hmlede,#zzhm#zzhm#zzhm){font-size:14px!important;line-height:1.5!important;margin-top:20px!important}html body :is(.hmhero .hmcta,#zzhm#zzhm#zzhm){margin-top:20px!important}html body :is(.hmhero .hmtop,#zzhm#zzhm#zzhm){margin-bottom:0!important}}
 /* maker / brand / series cards on every market (JD, Dec 11): the name is the card's heading again (semibold), and the name and
@@ -14199,7 +14206,7 @@ const INNER='#band .mppanel,.book .lvcol';
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
  const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
- SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 /* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
    held for a short while, and let go the moment you touch or scroll */
 function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
@@ -14323,7 +14330,12 @@ function underlay(){const U=document.createElement('div');U.className='ckunder';
  let n=null;if(sn){n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
  {const mb=st.mapBack;if(mb&&mb.post&&mb.shot&&'#'+prevHash()===mb.h)U.appendChild(mb.shot.cloneNode(true))}
  const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);
- if(n&&sn.sc.length){const L=n.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}return U}
+ if(n&&sn.sc.length){const L=n.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
+ /* the page underneath shows its join bar where it sits on that page (as a fixed bar inside the picture it fell to the page's end) (JD, Dec 16) */
+ try{const j=n&&n.querySelector('.joinrow[data-join=item]');if(j){j.style.setProperty('position','absolute','important');j.style.setProperty('bottom','auto','important');
+  const op=j.offsetParent,oy=op?op.getBoundingClientRect().top:0,tb=sn.tbh||parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||55;
+  j.style.setProperty('top',Math.round(innerHeight-tb-j.offsetHeight-oy)+'px','important')}}catch(e){}
+ return U}
 /* after a pull back, all in the frame before the page shows: pin the market panel or board straight away (it normally waits 80ms
    for things to settle), then put the page, its sideways rows and the lists inside its panels where the picture had them. So the top
    of the page never flashes on the way back */
@@ -14358,7 +14370,13 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
     if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
     /* dock the join bar before the page is let go, and drop the picture underneath a frame later, so the bar never blinks (JD, Dec 16) */
-    document.body.classList.add('cklanding');try{dockDeal()}catch(e){}requestAnimationFrame(()=>{try{dockDeal()}catch(e){}endPull(want);settleNow(sn,want);requestAnimationFrame(()=>{u.remove();requestAnimationFrame(()=>document.body.classList.remove('cklanding'))})})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()});
+    /* the join bar of the page you return to is placed at the bottom straight away (the page is still pinned, which would
+       drop it low), then handed back once the page is let go (JD, Dec 16) */
+    try{dockDeal()}catch(e){}try{setTbh()}catch(e){}
+    const J=app.querySelector('.joinrow[data-join=item]'),pinJ=()=>{if(!J||!J.offsetHeight)return;const ar=app.getBoundingClientRect(),tb=document.querySelector('.tabbar'),th=tb&&tb.offsetParent?tb.offsetHeight:0;
+     J.style.setProperty('position','absolute','important');J.style.setProperty('bottom','auto','important');J.style.setProperty('top',Math.round(innerHeight-th-J.offsetHeight-ar.top)+'px','important')};
+    const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k))};pinJ();
+    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()});
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
@@ -17083,6 +17101,9 @@ st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=lo
 load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{await imgPrep()}catch(e){}route();imgPolicyWatch()}).catch(()=>{app.innerHTML='<div class="w"><p class="empty">The catalog did not load. Reload the page.</p></div>'});
 }
 
+/* pop-up cards: mark #intm for the moment it opens so its card rises in (CSS .ckopen) */
+(()=>{const m=document.getElementById('intm');if(!m)return;let was=m.hidden,t=0;
+ new MutationObserver(()=>{const h=m.hidden;if(was&&!h){m.classList.remove('ckopen');void m.offsetWidth;m.classList.add('ckopen');clearTimeout(t);t=setTimeout(()=>m.classList.remove('ckopen'),450)}was=h}).observe(m,{attributes:true,attributeFilter:['hidden']})})();
 /* Done button over the phone keyboard (JD, Dec 15): any text field shows it, a tap closes the keyboard */
 (()=>{if(!matchMedia('(pointer:coarse)').matches)return;
  const b=document.createElement('button');b.type='button';b.id='kbdone';b.hidden=true;b.setAttribute('aria-label','Close the keyboard');

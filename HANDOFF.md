@@ -2902,3 +2902,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797458538-d90d): light .hmbook strip is now the card's own top border (border 2px 1px 1px; border-box layers: a top-down fade to the #2a2b2e hairline over a marigold→cyan mix), so it bends round the corners; the ::before keeps only the corner tints and a 3% wash, faded by a mask over 120px (the old hard 56px wash edge is gone), radius 21px.
 
 - Dec 16 (1797458888-4a1f): market panel (#band .hotb.mpb.hasdock) join-dock ::before now matches the card: #000 light / #18223a dark (was var(--pg), a grey band at the rounded bottom).
+
+- Dec 16: slide pictures keep all ids (#band etc. styles apply). Swipe back: underlay() pins the picture's .joinrow[data-join=item] at the page's own --tbh (SNAP stores tbh), and clean() pins the real one while frozen then frees it; cklanding removed. Pop-up cards: #intm gets .ckopen when it opens (MutationObserver on hidden) -> .sheet rises (ckshup .34s) on phones, lifts on desktop; .dsbg>.dsheet same. Pinned market card: #app:has(#band .hotb.mpb.mppin) padding-bottom 0, margin-bottom -5px (4px above the tab bar). Tests: dec16/sheetup.py.
