@@ -1,0 +1,65 @@
+/* MOCKS (JD, Dec 15): Reviews ladder, Watchlist mini markets, a deal closing in Messages, the listing's place in its market.
+   Dark-mode values; light mode comes from the app's invert. Loaded after l2depth.css, which has the shared card rules. */
+/* 1. Reviews */
+html body .rvb{--dpa:#4ADE80;--dpb:#FB7185}
+html body .rvb .rvc{min-height:64px;padding:8px 10px;align-items:center;gap:8px}
+html body .rvb .rvw{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+html body .rvb .hmc.b .rvw{align-items:flex-end;text-align:right}
+html body .rvb .rvq{font:500 12.5px/1.35 Inter,sans-serif;color:var(--bone);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .rvb .rvw small{display:flex;align-items:center;gap:6px;font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .rvb .rvw .hmav{width:18px;height:18px;font-size:8px}
+html body .rvb .rvn{flex:none;font:500 16px 'Space Grotesk',sans-serif;color:var(--bone)}
+html body .rvb .hmc.a .rvn{color:var(--dpa)}
+html body .rvb .hmc.b .rvn{color:var(--dpb)}
+html body .rvb .dph>.a{color:var(--dpa)}
+html body .rvb .dph>.b{color:var(--dpb)}
+/* 2. Watchlist */
+html.wlmock body .wsx{display:flex;align-items:center;gap:6px;justify-self:end;align-self:center;flex:none}
+html.wlmock body .wsx>span:not(.wsp2){display:flex;flex-direction:column;line-height:1.1}
+html.wlmock body .wsx .wsa{align-items:flex-end;text-align:right}
+html.wlmock body .wsx b{font:500 18px 'Space Grotesk',sans-serif}
+html.wlmock body .wsx .wsa b{color:#F5B82E}
+html.wlmock body .wsx .wsb b{color:#67E8F9}
+html.wlmock body .wsx .none b{color:var(--smoke)}
+html.wlmock body .wsx small{font:500 11.5px Inter,sans-serif;color:var(--mist)}
+html.wlmock body .wsx .wsp2{font:600 12px Inter,sans-serif;color:var(--bone);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);white-space:nowrap}
+html.wlmock body .wsx.met .wsp2{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+html.wlmock body .wlrow{grid-template-columns:minmax(0,1fr) auto!important}
+/* 3. A deal closing */
+html body .ngb2{--dpa:#F5B82E;--dpb:#67E8F9}
+html body .ngb2 .dph>.a{color:var(--dpa)}
+html body .ngb2 .dph>.b{color:var(--dpb);text-align:right}
+html body .ngb2 .ngl{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+html body .ngb2 .ngr{animation:hmin .55s cubic-bezier(.2,.7,.2,1) calc(var(--d)*.12s + .1s) both}
+html body .ngb2 .ngtrack{position:relative;height:34px;border-radius:9px;background:rgba(255,255,255,.035)}
+html body .ngb2 .nga{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(to right,color-mix(in srgb,var(--dpa) 4%,transparent),color-mix(in srgb,var(--dpa) 28%,transparent));box-shadow:inset -2px 0 0 var(--dpa)}
+html body .ngb2 .ngb{position:absolute;right:0;top:0;bottom:0;left:var(--p);border-radius:9px;background:linear-gradient(to left,color-mix(in srgb,var(--dpb) 4%,transparent),color-mix(in srgb,var(--dpb) 26%,transparent));box-shadow:inset 2px 0 0 var(--dpb)}
+html body .ngb2 .ngpa,html body .ngb2 .ngpb{position:absolute;top:50%;transform:translateY(-50%);font:500 16px 'Space Grotesk',sans-serif;white-space:nowrap}
+html body .ngb2 .ngpa{right:calc(100% - var(--p) + 8px);color:var(--bone)}
+html body .ngb2 .ngpb{left:calc(var(--p) + 8px);color:var(--bone)}
+html body .ngb2 .ngmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font:500 12.5px Inter,sans-serif;color:var(--mist)}
+html body .ngb2 .ngmeta small{color:var(--smoke);margin-left:4px}
+html body .ngb2 .ngmeta .hmsp{font-size:12px;padding:3px 10px}
+html body .ngb2 .ngr.ngdone .ngtrack{background:none}
+html body .ngb2 .ngr.ngdone .nga{box-shadow:inset -2px 0 0 #4ADE80,0 0 18px -4px rgba(74,222,128,.6)}
+html body .ngb2 .ngr.ngdone .ngb{box-shadow:inset 2px 0 0 #4ADE80}
+html body .ngb2 .ngr.ngdone .ngpa{color:#4ADE80;font-size:18px}
+html body .ngb2 .hmsp.ok{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+html body .ngb2 .hmsp.ok b{color:#4ADE80}
+html body .ngb2 .hmspw small{text-align:center}
+/* 4. Listing: where this price sits */
+html body .lpx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html body .lpx>span:not(.hmsp){display:flex;flex-direction:column;line-height:1.15}
+html body .lpx .lpb{align-items:flex-end;text-align:right}
+html body .lpx small{white-space:nowrap;font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .lpx b{font:500 19px 'Space Grotesk',sans-serif}
+html body .lpx .lpa b{color:#F5B82E}
+html body .lpx .lpb b{color:#67E8F9}
+html body .lpx .lpbar{display:none}
+
+html body .rvb .rvtop{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+html body .rvb .rvtop small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .rvb .hmc.b .rvw{align-items:stretch;text-align:right}
+html body .rvb .rvq{-webkit-line-clamp:3}
+html body .rvb .rvc{align-items:flex-start;padding:9px 11px}
+html body .ngb2 .hmart img{width:100%;height:100%;object-fit:cover}
