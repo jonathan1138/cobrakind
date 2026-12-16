@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797391872-5c5b (Dec 16: market card headers)
+  - Latest version: 1797391937-42e6 (Dec 16: market Lots raised cards)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2830,3 +2830,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - (live 1797391708-9238) `.pbody .pcard` (My wants, My haves and other profile cards) get a visible grey 1px edge.
 - (live 1797391756-e00b) Home hero `.hmcta` buttons centred under the text.
 - (live 1797391872-5c5b) Market panel `.mpcard`: content white (light) / #18223a (dark); `.mph2` header strip grey (light) / #0e1524 (dark).
+- (live 1797391937-42e6) Market Lots tab: each `#band .lotr` is a slightly raised card (white light / #1c2742 dark, hairline + soft shadow, hover lift).
