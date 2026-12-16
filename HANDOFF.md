@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797458888-4a1f
+  - Latest version: 1797460355-2771
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2904,3 +2904,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797458888-4a1f): market panel (#band .hotb.mpb.hasdock) join-dock ::before now matches the card: #000 light / #18223a dark (was var(--pg), a grey band at the rounded bottom).
 
 - Dec 16: slide pictures keep all ids (#band etc. styles apply). Swipe back: underlay() pins the picture's .joinrow[data-join=item] at the page's own --tbh (SNAP stores tbh), and clean() pins the real one while frozen then frees it; cklanding removed. Pop-up cards: #intm gets .ckopen when it opens (MutationObserver on hidden) -> .sheet rises (ckshup .34s) on phones, lifts on desktop; .dsbg>.dsheet same. Pinned market card: #app:has(#band .hotb.mpb.mppin) padding-bottom 0, margin-bottom -5px (4px above the tab bar). Tests: dec16/sheetup.py.
+
+- Dec 16 (1797460355-2771): item pick rows in pop-up cards (.sheet .trpk: copy to a basket, trade picks) are white / risen rows with a ring. Holdings card mock in tools/mock/holdings.py (1 grey + lines to the edge, 2 white, 3 grey top + white list) — waiting on JD.
