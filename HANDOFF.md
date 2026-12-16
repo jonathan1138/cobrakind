@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797438108-043c
+  - Latest version: 1797438921-6057
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2862,3 +2862,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797436724-9e83): trade page pieces that aren't listings open a Details card (openDetail: art zoom, condition, value, what happens in the trade, owner, Its market); the listing's own piece keeps See the listing. Trade page .trtot/.trcar/.trmsg/.trhist on white (risen #18223a in dark). Trade offer rows: first column is trStage(t) — Your turn/Waiting/Confirm/Declined/Withdrawn/Traded over who/what (Offer received, You countered, By Sam…); closed rows dimmed; .dlst dropped from trRow. Test: tools/check/dec16/trstage.py.
 
 - Dec 16 (1797438108-043c): white rows now also in the phone pull-up sheet (.pug) — the .pbody rlist/arct/mypost rules became :is(.pbody,.pug). Join sheet choices pop: tinted fill, coloured edge, 6px side bar via --tv (light mode gets its own vivid sources #B36900/#1BA4C5, review #2E9A57/#E0607C). Own post: Edit / Cancel / See all on one nowrap row (fits at 360px), Cancel is .pacan shaded rose, Edit white like See all. Tests: dec16/joinpop.py, dec16/mybtns.py.
+
+- Dec 16 (1797438921-6057): Blotter/Deals section cards (details.pcard.pcol in .pbody and .pug) white / risen navy; rows inside get a thin grey ring. Own-post Cancel is now white like Edit/See all, red text only.

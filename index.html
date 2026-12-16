@@ -5445,12 +5445,11 @@ html body .joinsheet.jrt .goopt.jb{--tn:var(--dn)}
 /* join choices pop: a tinted card, a coloured edge and a bold side bar in the side's colour (JD, Dec 16).
    --tv is the vivid shade; light mode's invert turns marigold and cyan dark, so it gets its own sources there */
 html body .joinsheet .goopt{--tv:var(--tn)}
-/* your own post: edit, cancel and see all on one row; cancel shaded red (JD, Dec 16) */
+/* your own post: edit, cancel and see all on one row, all white; cancel just in red text (JD, Dec 16) */
 html body .ppacts:has(>.pacan){display:flex!important;flex-wrap:nowrap;gap:6px;max-width:560px}
 html body .ppacts:has(>.pacan)>.pa{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 10px!important;margin:0!important;font:600 14px/1.2 Inter,sans-serif!important;flex:1 1 auto;min-width:0;white-space:nowrap;width:auto!important}
-html body .ppacts:has(>.pacan)>.pa[data-pa=edit]{background:#18223a!important}html[data-theme=light] body .ppacts:has(>.pacan)>.pa[data-pa=edit]{background:#000!important}
-html body .ppacts>.pa.pacan{background:color-mix(in srgb,var(--dn) 22%,#131F2F)!important;border-color:color-mix(in srgb,var(--dn) 55%,transparent)!important;color:var(--dn)!important}
-html[data-theme=light] body .ppacts>.pa.pacan{background:color-mix(in srgb,#E0607C 16%,#000)!important;border-color:color-mix(in srgb,#E0607C 55%,transparent)!important;color:var(--dn)!important}
+html body .ppacts:has(>.pacan)>.pa:is([data-pa=edit],.pacan){background:#18223a!important}html[data-theme=light] body .ppacts:has(>.pacan)>.pa:is([data-pa=edit],.pacan){background:#000!important}
+html body .ppacts>.pa.pacan{color:var(--dn)!important}
 @media(max-width:420px){html body .ppacts:has(>.pacan)>.pa{font-size:13px!important;padding:0 8px!important}}
 html[data-theme=light] body .joinsheet .goopt.ja{--tv:#B36900}html[data-theme=light] body .joinsheet .goopt.jb{--tv:#1BA4C5}
 html[data-theme=light] body .joinsheet.jrt .goopt.ja{--tv:#2E9A57}html[data-theme=light] body .joinsheet.jrt .goopt.jb{--tv:#E0607C}
@@ -8150,6 +8149,11 @@ html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!importa
 /* Blotter rows on white (JD, Dec 16): each want / listing / deal row is white (light) / the risen navy (dark); the card and the item
    headings between rows keep their own background */
 /* the same white rows in the phone pull-up sheet (.pug), not just the full page (JD, Dec 16) */
+/* Blotter / Deals section cards: white in light, risen navy in dark; rows inside keep a thin grey ring so they still read as rows (JD, Dec 16) */
+html body :is(.pbody,.pug) details.pcard.pcol{background:#18223a!important}
+html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol{background:#000!important}
+html body :is(.pbody,.pug) details.pcard.pcol :is(a.mypost,.mypost){box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.25)!important}
+html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol :is(a.mypost,.mypost){box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.08)!important}
 html body :is(.pbody,.pug) a.mypost,html body :is(.pbody,.pug) .mypost{background:#18223a!important}
 html[data-theme=light] body :is(.pbody,.pug) a.mypost,html[data-theme=light] body :is(.pbody,.pug) .mypost{background:#000!important}
 /* trade page: the totals box, both item cards and the note sit on white (risen navy in dark) (JD, Dec 16) */
