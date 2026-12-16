@@ -7119,6 +7119,9 @@ html[data-theme=light] body section.bxsec.bxsplit{background:#000!important}
 html body section.bxsec.bxsplit>.bxsp{margin:0 -10px -10px!important;padding:0 10px!important;border-bottom:0!important}
 html body section.bxsec.bxsplit>.bxsp>.bxsvw{background:#0e1524!important;margin-right:-10px;padding-right:10px}
 html[data-theme=light] body section.bxsec.bxsplit>.bxsp>.bxsvw{background:#16171b!important}
+/* (JD, Dec 16) dark: the preview card itself is the lighter navy of the list beside it, its picture well a touch lighter */
+html:not([data-theme=light]) body .bxsvw .bxpv{background:#18223a!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important}
+html:not([data-theme=light]) body .bxsvw .bxpv .bxpva{background:#1f2b47!important}
 html[data-theme=light] body .pfw .pfr,html[data-theme=light] body .pfw .pfrf{background:#000}
 html[data-theme=light] body .pfw .pfr{box-shadow:0 1px 3px rgba(255,255,255,.12)}
 html[data-theme=light] body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.5)}
@@ -7905,6 +7908,10 @@ html body .dpb .hmav.shop{border-radius:6px}
 html body .dpb .dpn{display:flex;flex-direction:column;min-width:0;gap:1px}
 html body .dpb .hmc.b .dpn{align-items:flex-end}
 html body .dpb .dpn b{font:600 13.5px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* (JD, Dec 16) desktop: each listing's own title after the name, smaller, as far as it fits, ending in ... before the price */
+html body .dpb .dpn b .dpttl{font:400 12.5px Inter,sans-serif;color:var(--mist)}
+html body .dpb .hmc.a .dpwho{padding-right:18px}html body .dpb .hmc.b .dpwho{padding-left:18px}
+@media(max-width:760px){html body .dpb .dpn b .dpttl{display:none}}
 html body .dpb .dpn small{font:500 12px Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body .dpb .dppx{font:500 18px 'Space Grotesk',sans-serif!important;flex:none;letter-spacing:-.01em;color:var(--bone)!important}
 html body .dpb .hmr.top .dppx{font-size:20px!important}
@@ -8231,6 +8238,17 @@ html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol>summary{backgrou
 html body :is(.pbody,.pug) details.pcard.pcol:not([open]){padding-bottom:0!important}
 html body :is(.pbody,.pug) details.pcard.pcol:not([open])>summary{margin-bottom:0;border-bottom:0}
 html body :is(.pbody,.pug) details.pcard.pcol>summary h3{font-size:15px!important}
+/* the same grey header band on the other profile cards (My markets, Profile, Account ...) and on the panels inside them */
+html body .pbody section.pcard{overflow:hidden}
+/* (JD, Dec 16) the Add button when adding an item to a basket is a filled green button */
+html body #intm #asgo.pgo{background:var(--up)!important;border-color:transparent!important;color:#04110a!important;font-weight:700!important}
+html body #intm #asgo.pgo:hover{filter:brightness(1.08)}
+html[data-theme=light] body #intm #asgo.pgo{background:#2E9A57!important;color:#000!important}
+html body .pbody section.pcard>h3:first-child{margin:-14px -16px 12px;padding:13px 16px;background:#0e1524;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+html[data-theme=light] body .pbody section.pcard>h3:first-child{background:#16171b;border-bottom-color:rgba(255,255,255,.1)}
+html body .pbody .gpanel{overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html body .pbody .gpanel>h3.gname{margin:-10px -10px 10px!important;padding:11px 14px!important;background:#0e1524;border-bottom:1px solid rgba(255,255,255,.08)!important}
+html[data-theme=light] body .pbody .gpanel>h3.gname{background:#16171b;border-bottom-color:rgba(255,255,255,.1)!important}
 html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol{background:#000!important}
 html body :is(.pbody,.pug) details.pcard.pcol :is(a.mypost,.mypost){box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.25)!important}
 html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol :is(a.mypost,.mypost){box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.08)!important}
@@ -16446,7 +16464,7 @@ function l2Depth(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||st
  const wide=innerWidth>760,num=s=>+String(s).replace(/[^\d.]/g,'')||0,has=s=>/\d/.test(s);
  const P=(r,k,s)=>{const q=c=>{const e=r.querySelector(c);return e?e.textContent.trim():''},av=r.querySelector('.l2by .av');
   return {k:s+k,px:q('.px'),cond:q('.l2c').replace(/·\s*$/,'').replace(/ or better$/,'').trim(),dist:q('.txd'),ini:av?av.textContent.trim():'',ac:av?av.style.getPropertyValue('--ac'):'#888',shop:!!r.querySelector('.av.shop'),
-   name:q('.l2by b'),me:r.classList.contains('mine'),st:q('.l2st').replace('★',''),art:(r.querySelector('.l2ph .l2pi')||{}).innerHTML||''}};
+   name:q('.l2by b'),ttl:(()=>{const e=r.querySelector('.l2t');if(!e)return '';const c=e.cloneNode(true);c.querySelectorAll('.metag').forEach(n=>n.remove());return c.textContent.trim()})(),me:r.classList.contains('mine'),st:q('.l2st').replace('★',''),art:(r.querySelector('.l2ph .l2pi')||{}).innerHTML||''}};
  const L=[...bk.querySelectorAll('.lvl>.l.l2p')].map((r,k)=>P(r,k,'l')),R=[...bk.querySelectorAll('.lvl>.r.l2p')].map((r,k)=>P(r,k,'r'));
  if(!L.length&&!R.length)return;
  const deep=Math.max(L.length,R.length,1),cum=(X,k,want)=>{const p=num(X[k].px);if(!has(X[k].px))return k+1;return X.filter(x=>has(x.px)&&(want?num(x.px)>=p:num(x.px)<=p)).length};
@@ -16454,7 +16472,7 @@ function l2Depth(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||st
  const pic=(x,s)=>s==='b'?`<span class="dpart" aria-hidden="true">${x.art}</span>`:`<i class="hmav${x.shop?' shop':''}" style="--ac:${x.ac}" aria-hidden="true">${esc(x.ini)}</i>`;
  const px=x=>`<b class="dppx${has(x.px)?'':' open'}">${has(x.px)?esc(x.px):'Open'}</b>`;
  const nm=x=>x.me?'You'+((String(x.name||'').match(/ ×\d+/)||[''])[0]):esc(x.name);
- const who=(x,s)=>`<span class="dpwho">${pic(x,s)}<span class="dpn"><b>${nm(x)}</b><small>${esc([x.dist,x.cond,x.st?'★'+x.st:''].filter(Boolean).join(' · '))}</small></span></span>`;
+ const who=(x,s)=>`<span class="dpwho">${pic(x,s)}<span class="dpn"><b>${nm(x)}${wide&&x.ttl?`<span class="dpttl"> – ${esc(x.ttl)}</span>`:''}</b><small>${esc([x.dist,x.cond,x.st?'★'+x.st:''].filter(Boolean).join(' · '))}</small></span></span>`;
  const stack=x=>`<span class="dpst">${px(x)}<small><b>${nm(x)}</b>${x.dist?' · '+esc(x.dist):''}</small></span>`;
  const lab=(x,want)=>`${want?'Want':'For sale'} at ${has(x.px)?x.px:'an open price'}, ${x.me?'yours':'from '+x.name}${x.dist?', '+x.dist:''}`;
  const first=s=>{const b=bk.querySelector(`.bkfirst.${s}`);return b?`<button type="button" class="hmc ${s} dpc dpfirst" data-dpfirst="${s}"><i aria-hidden="true">＋</i> ${s==='a'?'Post the first want':'Be the first to sell'}</button>`:`<div class="hmc ${s} e"></div>`};
