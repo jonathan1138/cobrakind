@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797451279-f57d
+  - Latest version: 1797452995-504a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2886,3 +2886,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797450615-eade): light-mode glow toned down as mocked: board strip 3px at 75% with a 6% wash over 56px; Map button halo softer (35%, -7px spread).
 
 - Dec 16 (1797451279-f57d): light figures band — height:auto + 10px padding so the ▲/▼ change sits inside (the .figs.f4 rule fixes 52/56px height); band colours 5.5%/2%; board's upward shadow .08 (0 -6px 16px -12px).
+
+- Dec 16 (1797452995-504a): page push transitions (JD wants to work on page transitions next). A capture-phase click sets pushNext for (a) any #app hash link clicked on #home/#welcome/#markets, (b) a Level 2 row [data-dpk]. The hashchange listener then runs route() inside document.startViewTransition with html.ckpush: new root slides in from the right (.36s), old drifts -26% and dims; header named ckhdr (static); #tabbar named cktab only when body lacks .hasdock (a docked tab bar is taller and showed a black band), old cktab image stays visible. Falls back to a plain route() without the API, with reduced motion, or during ckback/ckdraw. Swipe back unchanged. Light board strip softer: bar #B36900/#1BA4C5 at 55%, wash 4%. Test: dec16/push.py (slows animations with CDP Animation.setPlaybackRate).

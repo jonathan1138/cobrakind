@@ -28,6 +28,14 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}
 .d{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
 .w{max-width:1240px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+/* page push (see the hashchange listener): new page slides in from the right, old one drifts left and dims; header and tab bar hold still */
+html.ckpush header{view-transition-name:ckhdr}html.ckpush body:not(.hasdock) #tabbar{view-transition-name:cktab}
+html.ckpush::view-transition-group(ckhdr),html.ckpush::view-transition-group(cktab),html.ckpush::view-transition-old(ckhdr),html.ckpush::view-transition-new(ckhdr),html.ckpush::view-transition-old(cktab),html.ckpush::view-transition-new(cktab){animation:none}
+html.ckpush::view-transition-old(ckhdr){display:none}
+html.ckpush::view-transition-old(root){animation:ckpushOut .36s cubic-bezier(.25,.8,.25,1) both;z-index:0}
+html.ckpush::view-transition-new(root){animation:ckpushIn .36s cubic-bezier(.25,.8,.25,1) both;z-index:1;box-shadow:-10px 0 24px rgba(0,0,0,.18)}
+@keyframes ckpushIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes ckpushOut{from{transform:none;filter:none}to{transform:translateX(-26%);filter:brightness(.82)}}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
 .back{flex:none;border:1px solid var(--hair);background:transparent;display:inline-grid;place-items:center;cursor:pointer;padding:0;margin-right:10px;vertical-align:middle;margin-top:-3px}.back:hover{background:var(--s2)}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.03em;flex:none}
@@ -4969,7 +4977,7 @@ html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) paddin
 /* light mode: option 4 "light strip" (JD, Dec 16) — a thin marigold→cyan bar along the card's top edge with a faint wash under it,
    a plain hairline edge, no corner glows. Sources are invert-safe: #7E4100 shows as marigold, #007390 as cyan, #B36900/#1BA4C5 as soft amber/cyan */
 html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;height:56px;border-radius:22px 22px 0 0;
- background:linear-gradient(90deg,color-mix(in srgb,#7E4100 75%,transparent),color-mix(in srgb,#007390 75%,transparent)) top/100% 3px no-repeat,linear-gradient(90deg,color-mix(in srgb,#B36900 6%,transparent),color-mix(in srgb,#1BA4C5 6%,transparent)) top/100% 56px no-repeat;
+ background:linear-gradient(90deg,color-mix(in srgb,#B36900 55%,transparent),color-mix(in srgb,#1BA4C5 55%,transparent)) top/100% 3px no-repeat,linear-gradient(90deg,color-mix(in srgb,#B36900 4%,transparent),color-mix(in srgb,#1BA4C5 4%,transparent)) top/100% 56px no-repeat;
  -webkit-mask-image:linear-gradient(#000 3px,rgba(0,0,0,.85) 4px,transparent);mask-image:linear-gradient(#000 3px,rgba(0,0,0,.85) 4px,transparent)}
 /* light mode: softer coloured halo around the Map button (JD, Dec 16: tone the glow down all around) */
 html[data-theme=light] body .dpb .mapcta.mapcta{box-shadow:-5px 0 12px -7px color-mix(in srgb,#B36900 35%,transparent),5px 0 12px -7px color-mix(in srgb,#1BA4C5 35%,transparent)!important}
@@ -16913,7 +16921,20 @@ function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidd
 {const b=$('#mkp');if(b){b.onclick=e=>{e.stopPropagation();if($('#mkpm').hidden)mkpOpen();else mkpClose()};
  document.addEventListener('click',e=>{if(!e.target.closest('#mkpw'))mkpClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mkpm').hidden){mkpClose();b.focus()}});
  addEventListener('ck:routed',()=>{mkpClose();mkpUpdate()});addEventListener('resize',()=>{clearTimeout(mkpCentre.t);mkpCentre.t=setTimeout(mkpCentre,100)});try{document.fonts&&document.fonts.ready.then(mkpCentre)}catch(e){}mkpUpdate()}}
-window.addEventListener('hashchange',route);
+/* page push (JD, Dec 16): opening a market from the main page, or a post from Level 2, slides the new page in from the right
+   over the old one (which drifts left and dims). The header and the tab bar stay put. Uses the View Transitions API where the
+   browser has it (iOS 18+, Chrome); elsewhere the page just opens as before. The back swipe keeps its own animation. */
+let pushNext=0;
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const h=(location.hash||'#home').slice(1);
+ if(t.closest('.dpb [data-dpk]')&&!t.closest('a,button')){pushNext=Date.now();return}
+ const a=t.closest('#app a[href^="#"]');if(a&&/^(home|welcome|markets)?$/.test(h)&&a.getAttribute('href').length>1)pushNext=Date.now()},true);
+window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500;pushNext=0;
+ const B=document.body.classList,ok=p&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!B.contains('ckback')&&!B.contains('ckdraw');
+ if(!ok){route();return}
+ const R=document.documentElement;R.classList.add('ckpush');
+ let vt;try{vt=document.startViewTransition(()=>route())}catch(e){R.classList.remove('ckpush');route();return}
+ vt.finished.finally(()=>R.classList.remove('ckpush'))});
 /* a filter that is set (not "all") is lit; the sort menu never is */
 /* filter menus that are lists of names run A to Z (JD, Dec 15). The first option ("All ...", "Not exclusive", "Regular only") stays
    on top and "<unknown>" goes last; menus with a natural order (eras, decades, sizes, rarity, card colours) are left alone */
