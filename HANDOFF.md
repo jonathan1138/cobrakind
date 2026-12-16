@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797458538-d90d
+  - Latest version: 1797458888-4a1f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2900,3 +2900,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797457005-c41d): routePush now slides two pictures: old (#ckpushu, z4) and new (#ckpushn, z10, taken two frames after route so docks are in), each a copy of #app (keeps id=app + .ulapp, inner ids stripped) in a viewport-sized .ckpushl layer, so fixed bars inside ride along correctly; the new one is clip-path'd between the header bottom and the tab icons / dock bottom. The real #app is opacity 0 (body.ckpushing>#app) until it lands. Swipe back landing: body.cklanding hides #app .joinrow until the page is let go, then it fades in (it sat ~60px low for ~300ms and jumped); dockDeal is called before endPull and the underlay is removed a frame later. Light post photo frame (.ppcar .cvbox) gets 5% amber/cyan top-corner tints.
 
 - Dec 16 (1797458538-d90d): light .hmbook strip is now the card's own top border (border 2px 1px 1px; border-box layers: a top-down fade to the #2a2b2e hairline over a marigold→cyan mix), so it bends round the corners; the ::before keeps only the corner tints and a 3% wash, faded by a mask over 120px (the old hard 56px wash edge is gone), radius 21px.
+
+- Dec 16 (1797458888-4a1f): market panel (#band .hotb.mpb.hasdock) join-dock ::before now matches the card: #000 light / #18223a dark (was var(--pg), a grey band at the rounded bottom).
