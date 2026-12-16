@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797395738-6abc (Dec 16: own-row fix, trade sides, review sheet wording)
+  - Latest version: 1797397977-ad14 (Dec 16: swipe-back pull-up off while frozen; listing photo frame)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2847,3 +2847,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   on theirs the opposite) and the price in the other side's colour (buying = cyan, selling = marigold). Following `.rlist` and Done Deals
   `.arct` on white/risen with grey/dark header strip. Review sheet: count under the review ("▲ 99 people agree"), button "Click to agree" /
   "Click to disagree". Review ladders (item + market) get the top/bottom/middle lines. Tests: dec16/mine.py, tradepx.py, rvsheet.py.
+- (live 1797397893-d453) SWIPE BACK: `freeze()` now calls `lfOff()` (pull-up effect fully off: no .lfx layers/animation while the page is a
+  frozen picture) and `lfMeasure()` returns early during body.ckback/ckdraw; `unfreeze()` rebuilds via lfMeasure on the next frame.
+  (The earlier --fzo/--fzt hold did not fix the blank header on iPhone and was removed.) Test: dec16/swipeback.py (queries body>#app; the
+  underlay has its own #app copy).
+- (live 1797397977-ad14) Listing carousel `.ppcar .cvbox` white (light) / #18223a (dark); `.ppcap` caption is a small dark pill.

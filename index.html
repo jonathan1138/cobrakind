@@ -8100,8 +8100,6 @@ html body a.lotc::after{content:'';position:absolute;inset:0;border-radius:inher
 html:root body :is(.book.gbk .dpb,#band .mprvb2) .dpob{border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);padding:6px 0;
  background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) 50% 0/1px 100% no-repeat local}
 html:root body .book.gbk .dpb .dpob::-webkit-scrollbar{display:none}
-/* swipe back / drawer: held elements keep the look captured when the page froze (see freeze()) */
-html body:is(.ckback,.ckdraw) #app .lfx.lfx{animation:none!important;opacity:var(--fzo,1)!important;transform:var(--fzt,none)!important;will-change:auto!important}
 /* profile lists on white (JD, Dec 15): Following rows and the Done Deals table sit on white (light) / the risen navy (dark); the
    table's column header strip is grey (light) / the darker page navy (dark), like the market cards */
 html body .pbody .rlist{background:#18223a!important}
@@ -8120,6 +8118,11 @@ html body .rvsheet .rvcount{margin:10px 2px 4px;font:500 13.5px Inter,sans-serif
 html body .rvsheet .rvcount b{font-weight:700;color:var(--bone);margin-right:2px}
 html body .rvsheet.islike .rvcount b{color:#4ADE80}
 html body .rvsheet.isdis .rvcount b{color:#FB7185}
+/* listing photo carousel (JD, Dec 15): the frame around the pictures is white (light) / the risen navy (dark); the caption is a small
+   pill so it reads over a picture ("Catalog drawing. No seller photo yet" sat on the art) */
+html body #app .ppcar .cvbox{background:#18223a!important}
+html[data-theme=light] body #app .ppcar .cvbox{background:#000!important}
+html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!important;font:500 12px/1.3 Inter,sans-serif!important;padding:4px 10px!important;border-radius:999px!important;left:12px!important;bottom:12px!important;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* WHITE CONTROLS (JD, Dec 15): the basket filters (Everything, For sale, Wanted, Collections) and the basket price boxes sit on
    white in light mode, like the Level 2 card; the chosen filter keeps its grey. Dark mode lifts them a touch */
 html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;border-color:rgba(255,255,255,.14)!important}
@@ -14128,9 +14131,10 @@ function tween(from,to,ms,ease,step,done){cancelAnimationFrame(anim);if(matchMed
    moves one screen-sized layer instead of the whole long page. Fixed bars inside it (the I want / I have dock) are
    measured first, then pinned in place so they ride along. */
 function freeze(cls){if(frozen){document.body.classList.add(cls);return}
- /* the pull-up's held elements (header, crumb) keep exactly the look they had: on iPhones their scroll-linked animation jumped to its
-    end once the page became a fixed window, and the header vanished during a swipe back (JD, Dec 15) */
- try{app.querySelectorAll('.lfx').forEach(el=>{const c=getComputedStyle(el);el.style.setProperty('--fzo',c.opacity);el.style.setProperty('--fzt',c.transform)})}catch(e){}
+ /* the pull-up's effect on the header and crumb is switched off while the page is frozen for a swipe back or the drawer, and rebuilt
+    after: on iPhones the held (animated, layered) header and crumb went blank inside the moving page (JD, Dec 15). Frozen, the page is a
+    plain picture of where it was: at the top the header shows as it is; docked, it is scrolled away under the board anyway */
+ try{if(typeof lfOff==='function'&&LF.on)lfOff()}catch(e){}
  const y=scrollY,r=app.getBoundingClientRect(),D=[...app.querySelectorAll('.dock')].filter(el=>getComputedStyle(el).position==='fixed').map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
  frozen={y,old:app.getAttribute('style')};document.body.classList.add(cls);
  const T=Math.max(0,r.top),S=Math.max(0,-r.top);
@@ -14141,7 +14145,7 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
  /* whatever moved when the page became a window (a margin that used to stick out, say) is scrolled back, so nothing drops */
  if(pr){const d=pr.getBoundingClientRect().top-p0;if(Math.abs(d)>=.5)app.scrollTop=S+d}
  pinned=D.map(([el,d,old])=>{Object.assign(el.style,{position:'absolute',top:(d.top-T+S)+'px',left:d.left+'px',width:d.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
-function unfreeze(y){try{app.querySelectorAll('.lfx').forEach(el=>{el.style.removeProperty('--fzo');el.style.removeProperty('--fzt')})}catch(e){}pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
+function unfreeze(y){requestAnimationFrame(()=>{try{if(!frozen)lfMeasure()}catch(e){}});pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
  const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
 function setPull(p){curP=p;const t=`translate3d(${p}px,0,0)`;app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
 function endPull(y){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unfreeze(y)}
@@ -15850,6 +15854,7 @@ function deskCards(){try{return localStorage.getItem('ck-deskcards')==='1'}catch
 function sheetsOn(){return innerWidth<=760||deskCards()}
 document.documentElement.classList.toggle('deskcards',deskCards());
 function lfMeasure(){
+ if(document.body.classList.contains('ckback')||document.body.classList.contains('ckdraw'))return;/* frozen for a swipe back or the drawer: rebuilt after (see freeze) */
  if(!sheetsOn()){if(LF.on||LF.els.length)lfOff();{const h=app.querySelector('.pfw>.pfh.mppin,#band.mpband .hotb.mpb.mppin');if(h)h.classList.remove('mppin','attop')}return}
  /* basket settings open (JD, Dec 14): the page scrolls plainly so the whole settings card can be read; the holdings sheet
     neither pins nor slides over it until the card is closed */
