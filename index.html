@@ -8207,6 +8207,14 @@ html body #app .ppcap{background:rgba(10,12,18,.62)!important;color:#fff!importa
 /* the same white rows in the phone pull-up sheet (.pug), not just the full page (JD, Dec 16) */
 /* Blotter / Deals section cards: white in light, risen navy in dark; rows inside keep a thin grey ring so they still read as rows (JD, Dec 16) */
 html body :is(.pbody,.pug) details.pcard.pcol{background:#18223a!important}
+/* (JD, Dec 16) section headers on a grey band, like the market cards (Most watched, Top 100): the band runs edge to edge,
+   a hairline under it, the rows below stay white (risen navy in dark) */
+html body :is(.pbody,.pug) details.pcard.pcol{overflow:hidden}
+html body :is(.pbody,.pug) details.pcard.pcol>summary{margin:-14px -16px 12px;padding:13px 16px;background:#0e1524;border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol>summary{background:#16171b;border-bottom-color:rgba(255,255,255,.1)}
+html body :is(.pbody,.pug) details.pcard.pcol:not([open]){padding-bottom:0!important}
+html body :is(.pbody,.pug) details.pcard.pcol:not([open])>summary{margin-bottom:0;border-bottom:0}
+html body :is(.pbody,.pug) details.pcard.pcol>summary h3{font-size:15px!important}
 html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol{background:#000!important}
 html body :is(.pbody,.pug) details.pcard.pcol :is(a.mypost,.mypost){box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.25)!important}
 html[data-theme=light] body :is(.pbody,.pug) details.pcard.pcol :is(a.mypost,.mypost){box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.08)!important}
@@ -12146,7 +12154,10 @@ async function viewPost(key){
   const lb=L.getBoundingClientRect(),rb=R.getBoundingClientRect();
   /* stacked (phones: the columns are display:contents with no box) means no side-by-side fit (fixes lost photos on phones, Dec 15) */
   if(getComputedStyle(R).display==='contents'||getComputedStyle(L).display==='contents'||rb.width<2||rb.left<lb.right-2){if(R.classList.contains('ppfit')){R.classList.remove('ppfit');R.style.marginTop='';R.style.height=''}fit();return}
-  const t=Math.round(h.getBoundingClientRect().top-lb.top),H=Math.max(240,Math.round(f.getBoundingClientRect().bottom-h.getBoundingClientRect().top));
+  /* (JD, Dec 16) flush with the whole left side: top with the For sale / Wanted label, bottom with the best want / lowest seller strip */
+  const vis=e=>e&&e.getBoundingClientRect().height>0;
+  const top0=[...L.children].find(vis)||h,low=app.querySelector('.ppL .lpsx.under');const bot=vis(low)?low:f;
+  const tt=top0.getBoundingClientRect().top,t=Math.round(tt-lb.top),H=Math.max(240,Math.round(bot.getBoundingClientRect().bottom-tt));
   R.classList.add('ppfit');R.style.marginTop=t+'px';R.style.height=H+'px';fit()};
  ppAl();requestAnimationFrame(ppAl);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ppAl);
  if(window.ResizeObserver){const ro=new ResizeObserver(fit);ro.observe(tr);const ro2=new ResizeObserver(()=>requestAnimationFrame(ppAl));ro2.observe(app.querySelector('.ppL')||tr)}
@@ -14373,10 +14384,8 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else if(mode==='menu'){p=Math.max(0,Math.min(DW(),dx));drawerPos(p)}
   else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}
   if(e.cancelable)e.preventDefault()},{passive:false});
- const finish=()=>{if(!mode||!lock){mode=null;dropPre();return}const v=vel(),m=mode;mode=null;lock=false;
-  if(m==='back'){const W=innerWidth,u=U;U=null;
-   /* past 30%: glide the rest of the way off (gentle in and out), then swap in the page before */
-   if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
+ /* the page before slides in: swap it in once the glide ends (shared by the swipe and the back arrow) */
+ const land=u=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
     if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
     /* dock the join bar before the page is let go, and drop the picture underneath a frame later, so the bar never blinks (JD, Dec 16) */
@@ -14386,7 +14395,14 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     const J=app.querySelector('.joinrow[data-join=item]'),pinJ=()=>{if(!J||!J.offsetHeight)return;const ar=app.getBoundingClientRect(),tb=document.querySelector('.tabbar'),th=tb&&tb.offsetParent?tb.offsetHeight:0;
      J.style.setProperty('position','absolute','important');J.style.setProperty('bottom','auto','important');J.style.setProperty('top',Math.round(innerHeight-th-J.offsetHeight-ar.top)+'px','important')};
     const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k))};pinJ();
-    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()});
+    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
+ /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
+ window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
+  freeze('ckback');const u=underlay();u.style.visibility='';const W=innerWidth;tween(0,W,420,EIO,x=>underPos(u,x),()=>land(u));return true};
+ const finish=()=>{if(!mode||!lock){mode=null;dropPre();return}const v=vel(),m=mode;mode=null;lock=false;
+  if(m==='back'){const W=innerWidth,u=U;U=null;
+   /* past 30%: glide the rest of the way off (gentle in and out), then swap in the page before */
+   if(p>W*.3)tween(p,W,tms(W-p,W,380,900),EIO,x=>underPos(u,x),()=>land(u));
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
@@ -16977,7 +16993,11 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  else if(/^messages-/.test(to)&&!/^messages-/.test(cur))pushNext=Date.now()},true);
 /* the page's back arrow slides the other way: this page goes off to the right, the one before comes back from the left */
 let popNext=0;
-document.addEventListener('click',e=>{const t=e.target;if(t.closest&&t.closest('#app .crumb .back'))popNext=Date.now()},true);
+document.addEventListener('click',e=>{const t=e.target,b=t.closest&&t.closest('#app .crumb .back');if(!b)return;
+ /* same glide as swiping back, when the page before is the one the arrow goes to (the inbox arrow can go elsewhere) */
+ const ok=!b.hasAttribute('data-toinbox')||prevHash()==='messages';
+ if(ok&&typeof ckBackGlide==='function'&&ckBackGlide()){e.preventDefault();e.stopPropagation();return}
+ popNext=Date.now()},true);
 async function routePush(back){const B=document.body;pushing=1;
  /* a picture of a page: a copy of #app pinned where #app sits, inside a viewport-sized layer (fixed bars in the copy stay put) */
  const pic=(id,z)=>{const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');

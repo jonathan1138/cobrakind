@@ -25,11 +25,10 @@ with sync_playwright() as pw:
         pg.screenshot(path=f'/tmp/ks/ms_{tag}_in.png');print('push',seen,pg.evaluate("location.hash"))
         if not seen:F+=1
         cdp.send('Animation.setPlaybackRate',{'playbackRate':1});pg.wait_for_timeout(2000)
-        cdp.send('Animation.setPlaybackRate',{'playbackRate':0.4})
         pg.evaluate("document.querySelector('#app .crumb .back').click()")
-        try:pg.wait_for_selector('#ckpushu.ckpop',state='attached',timeout=3000);seen=True;pg.wait_for_timeout(250)
+        try:pg.wait_for_selector('.ckunder',state='attached',timeout=3000);seen=True;pg.wait_for_timeout(250)
         except Exception:seen=False
-        pg.screenshot(path=f'/tmp/ks/ms_{tag}_out.png');cdp.send('Animation.setPlaybackRate',{'playbackRate':1});pg.wait_for_timeout(2000)
+        pg.wait_for_timeout(120);pg.screenshot(path=f'/tmp/ks/ms_{tag}_out.png');pg.wait_for_timeout(2000)
         h2=pg.evaluate("location.hash");print('pop',seen,h2,pg.evaluate("[!!document.getElementById('ckpushu'),!!document.getElementById('ckpushn'),getComputedStyle(document.querySelector('body>#app')).opacity]"))
         if not seen or h2!='#messages':F+=1
         e=[x for x in errs if 'ERR_FAILED' not in x];F+=len(e);e and print(e);ctx.close()

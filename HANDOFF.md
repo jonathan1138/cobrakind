@@ -2910,3 +2910,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (1797461753-c690): Holdings card (mock A) on every basket: .pfw>.pfh white (#000 light / #18223a dark); preview column .pfsplit>.bxsvw grey (#16171b light / #0e1524 dark) reaching the right edge; .pfsplit runs edge to edge (-14px margins). Test: dec16/holdA.py.
 
 - Dec 16: Messages list -> conversation pushes (to messages-* from a non-conversation page). Any page's back arrow (#app .crumb .back, incl. data-toinbox) sets popNext -> routePush(true): the old picture (z10, .ckpop) slides off to the right while the previous page's picture (.ckunderp) comes back from -26% and brightens. Test: dec16/msgslide.py (seeds ck-threads).
+
+- Dec 16: back arrow (#app .crumb .back) plays the swipe glide (window.ckBackGlide: freeze + underlay + tween 420ms + shared land(u)), falling back to the pop slide when there is no snapshot. Blotter/Deals section cards: summary is a grey band edge to edge (#16171b light / #0e1524 dark). Desktop post photo: top at the first child of .ppL (For sale label), bottom at .lpsx.under (best want strip). Tests: dec16/sechead.py.
