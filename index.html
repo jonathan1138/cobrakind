@@ -33,6 +33,7 @@ header{position:sticky;top:0;z-index:10;background:var(--pg);backdrop-filter:blu
 /* pop-up cards rise from the bottom on phones (fade and lift on desktop); the backdrop fades in. #intm gets .ckopen for the
    moment it opens (see the observer by the keyboard Done button), so a card that redraws while open does not slide again (JD, Dec 16) */
 @keyframes ckshup{from{transform:translateY(100%)}to{transform:none}}
+@media(min-width:761px){html.ckpanefade .inbox>.thpane{animation:ckfadein .28s ease}}
 @keyframes cklift{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes ckfadein{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:ckshup .34s cubic-bezier(.2,.8,.2,1)}}
@@ -7103,6 +7104,13 @@ html[data-theme=light] body .pfw>.pfh.pfh{background:#000!important}
 html body .pfh .pfscroll>.bxsp.pfsplit{margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important}
 html body .pfh .pfsplit>.bxsvw{background:#0e1524!important;margin:-1px -14px 0 0;padding-right:14px}
 html[data-theme=light] body .pfh .pfsplit>.bxsvw{background:#16171b!important}
+/* (JD, Dec 16) a basket you browse ("In this basket"): the same look as your Holdings card. White card and list, the
+   preview column grey down to the card's edges, the lines edge to edge */
+html body section.bxsec.bxsplit{background:#18223a!important;overflow:hidden}
+html[data-theme=light] body section.bxsec.bxsplit{background:#000!important}
+html body section.bxsec.bxsplit>.bxsp{margin:0 -10px -10px!important;padding:0 10px!important;border-bottom:0!important}
+html body section.bxsec.bxsplit>.bxsp>.bxsvw{background:#0e1524!important;margin-right:-10px;padding-right:10px}
+html[data-theme=light] body section.bxsec.bxsplit>.bxsp>.bxsvw{background:#16171b!important}
 html[data-theme=light] body .pfw .pfr,html[data-theme=light] body .pfw .pfrf{background:#000}
 html[data-theme=light] body .pfw .pfr{box-shadow:0 1px 3px rgba(255,255,255,.12)}
 html[data-theme=light] body .pfw .pfh>.pfpull i{background:rgba(255,255,255,.5)}
@@ -16984,17 +16992,28 @@ let pushNext=0,pushing=0;
 /* which taps push: a Level 2 row, or any link in the page that opens a market, an item, a post, a member, a deal and so on,
    from a different page (a link to the same item's reviews tab, say, is not a push) */
 const PUSH_TO=/^(g|p|pm|pmk|arc|phone|car|fk|pkmn|mtgc|hw|post|set|u|deal|trade|job|fs|c|bk|basket|coll)-/;
+const PHONE_L=()=>matchMedia('(max-width:760px)').matches;
+let fadeNext=0;
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ /* (JD, Dec 16) tool bar taps (bottom tab bar, desktop nav) and picking a market from the chooser fade the page out and in */
+ if(t.closest('#tabbar a,#dtabs a,header .mkpw,#mkpm')){fadeNext=Date.now();return}
+ const a0=t.closest('#app a[href^="#"]');
+ /* desktop Messages: a conversation fades into the middle pane, the list stays */
+ if(!PHONE_L()&&a0&&/^#messages-/.test(a0.getAttribute('href'))){document.documentElement.classList.add('ckpanefade');clearTimeout(window.__pf);window.__pf=setTimeout(()=>document.documentElement.classList.remove('ckpanefade'),800);return}
+ /* the page slide is for phones; on desktop pages just open */
+ if(!PHONE_L())return;
  if(t.closest('.dpb [data-dpk]')&&!t.closest('a,button')){pushNext=Date.now();return}
- const a=t.closest('#app a[href^="#"]');if(!a)return;
+ const a=a0;if(!a)return;
+ /* tabs switch in place, never slide */
+ if(a.closest('nav:not(.thl),.ptabs,.stabs,.bdtabs,.seg,[role=tablist]'))return;
  const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);
- if(to&&to!==cur&&(PUSH_TO.test(to)||/^(home|welcome|markets)$/.test(cur))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now();
- /* a conversation opened from the Messages list */
+ if(to&&to!==cur&&(PUSH_TO.test(to)||(/^(home|welcome|markets)$/.test(cur)&&!/^m-/.test(to)))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now();
  else if(/^messages-/.test(to)&&!/^messages-/.test(cur))pushNext=Date.now()},true);
 /* the page's back arrow slides the other way: this page goes off to the right, the one before comes back from the left */
 let popNext=0;
 document.addEventListener('click',e=>{const t=e.target,b=t.closest&&t.closest('#app .crumb .back');if(!b)return;
  /* same glide as swiping back, when the page before is the one the arrow goes to (the inbox arrow can go elsewhere) */
+ if(!PHONE_L())return;
  const ok=!b.hasAttribute('data-toinbox')||prevHash()==='messages';
  if(ok&&typeof ckBackGlide==='function'&&ckBackGlide()){e.preventDefault();e.stopPropagation();return}
  popNext=Date.now()},true);
@@ -17021,7 +17040,14 @@ async function routePush(back){const B=document.body;pushing=1;
   O.animate(back?[...TOP].reverse():[...UNDER].reverse(),{duration:D,easing:ease,fill:'forwards'});
   const an=N.animate(back?UNDER:TOP,{duration:D,easing:ease,fill:'forwards'});
   an.onfinish=done;an.oncancel=done;setTimeout(done,D+500)}catch(e){done()}}
-window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500,q=popNext&&Date.now()-popNext<1500;pushNext=0;popNext=0;
+/* fade out, swap the page, fade in (tool bar and market chooser) */
+async function routeFade(){pushing=1;const fin=()=>{pushing=0;app.style.opacity=''};
+ try{const o=app.animate([{opacity:1},{opacity:0}],{duration:120,easing:'ease-in',fill:'forwards'});await o.finished.catch(()=>{});
+  try{await route()}catch(e){}o.cancel();app.style.opacity='0';
+  await new Promise(r=>requestAnimationFrame(r));app.style.opacity='';
+  const n=app.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});n.onfinish=fin;n.oncancel=fin;setTimeout(fin,600)}catch(e){fin();route()}}
+window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500,q=popNext&&Date.now()-popNext<1500,fd=fadeNext&&Date.now()-fadeNext<1500;pushNext=0;popNext=0;fadeNext=0;
+ if(fd&&!p&&!q&&!pushing&&!document.body.classList.contains('ckback')&&!document.body.classList.contains('ckdraw')){routeFade();return}
  const B=document.body.classList;
  if((!p&&!q)||pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
  routePush(!p&&q)});

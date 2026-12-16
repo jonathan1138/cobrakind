@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         tag='l' if light else 'd'
         pg.goto(BASE+'#home');pg.wait_for_timeout(3000)
         
-        href=pg.evaluate("(()=>{const a=[...document.querySelectorAll('#app a[href^=\"#\"]')].find(a=>a.offsetParent&&/^#(m-|games|modern|pinball|c-|p-)/.test(a.getAttribute('href')));return a&&a.getAttribute('href')})()")
+        href=pg.evaluate("(()=>{const a=[...document.querySelectorAll('#app a[href^=\"#\"]')].find(a=>a.offsetParent&&/^#(games|modern|pinball|c-|p-)/.test(a.getAttribute('href')));return a&&a.getAttribute('href')})()")
         print('link',href)
         cdp.send('Animation.setPlaybackRate',{'playbackRate':0.5})
         pg.evaluate("h=>{const a=[...document.querySelectorAll('#app a')].find(x=>x.getAttribute('href')===h&&x.offsetParent);a.click()}",href)
