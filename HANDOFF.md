@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: **1797380476-40d4** (Dec 15: desktop pull-up cards off by default, switch in ☰ menu)
+  - Latest version: 1797385335-7ba7 (Dec 16: home-card style across the app)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2792,3 +2792,18 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - The desktop sheet CSS block and the Holdings full-width rule are scoped to html.deskcards.
 - ☰ menu (drawer): a "Pull-up cards on desktop" switch (.dkdesk, data-deskcards-sw) under Light mode. It is hidden on phones. Toggling sets the class and calls route(). Kept from the desktop work: the bxfit measuring fix.
 - Tests: dec15v.py (switch). dec15u.py sets ck-deskcards=1. dec15n/t expect no desktop sheet by default.
+
+
+## Dec 16 — the home card's style across the app (live 1797385335-7ba7)
+- **Level 2** (`l2Depth(o)`, run from the itemPage wrapper): the item board drawn like the home sample market. Old board stays in
+  the DOM hidden (`.book.dpon` hides `.bkh/.lvls/.lvmore/.lvgrab/.bkgrow`); new rows (`[data-dpk]`) click the old `[data-lk]` rows.
+  Real depth bars, ten rows then "Show all", footer = last deal + real recent-deals spark (dealPrints + M.prints) + fair value.
+  Grow-in once per item (`ck-l2seen`). `itemLots` writes "Also in N lots" into `.dpb .dpmore`. Off switch: `const L2DEPTH`.
+- **Reviews** (`l2Reviews(o)`): same ladder in green/rose; bars = agree counts; ▲ clicks the old `[data-ag]`; row opens review.
+- **Deals** (`dealLadder/dealStrip/dealCard`): strip You/Spread/Them in the deal box (`section.flow`); History opens
+  "How the price moved" with the real buttons cloned (`.thpane.ngbtnw` wrapper) and "Every step" list under it. Buyer always
+  marigold left. Deal rows only from a real deal record (st.deals). Trades/jobs keep the plain history. Sheet closes on hashchange.
+- **Watchlist** phones: `.wsx` mini market replaces `.wq` boxes (desktop keeps columns).
+- **Listing strip** (`ppSpread`, wraps viewPost): best price on the other side, spread, place in its side; uses `wlData([{ref,c,e}])`
+  (wlData now takes a list; wlCalc returns `bids`/`asks`). Prices are rounded before ranking.
+- Tests: tools/check/dec16/{l2live,deal,more}.py. dec14_batch now clicks `[data-dpk]`.

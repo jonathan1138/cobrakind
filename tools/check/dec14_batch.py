@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         # listing photo
         for w in [1440,1206,960]:
             pg.set_viewport_size({'width':w,'height':1000})
-            pg.goto(BASE+'#g-snes-1674');pg.wait_for_timeout(3000);pg.locator('[data-lk^="r"]').first.click();pg.wait_for_timeout(2500)
+            pg.goto(BASE+'#g-snes-1674');pg.wait_for_timeout(3000);pg.locator('[data-dpk^="r"]').first.click();pg.wait_for_timeout(2500)
             h1=rect(pg,'.ppL h1');f=rect(pg,'.ppfacts');R0=rect(pg,'.ppR');cv=rect(pg,'.ppslide .cv')
             chk(abs(R0['t']-h1['t'])<2 and abs(R0['b']-f['b'])<2,'photo %d: top %d/%d bottom %d/%d'%(w,R0['t'],h1['t'],R0['b'],f['b']))
             chk(cv['t']>=R0['t']-1 and cv['b']<=R0['b']+1 and cv['l']>=R0['l']-1 and cv['r']<=R0['r']+1,'picture fits inside %d'%w)

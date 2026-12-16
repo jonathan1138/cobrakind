@@ -7778,6 +7778,205 @@ html.deskcards body .pubx>.pfh.pug>.pfscroll>p.note{display:none}
 
 /* the desktop pull-up switch only matters on wider screens */
 @media(max-width:760px){html body .dki.dkdesk{display:none!important}}
+/* LEVEL 2 IN THE HOME CARD'S STYLE (JD, Dec 15): see l2Depth(). Colours are dark-mode values; light mode inverts, like the home card */
+html body .book.dpon{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+html body .book.dpon>.bkh,html body .book.dpon>.lvls,html body .book.dpon>.lvmore,html body .book.dpon .lvgrab{display:none!important}
+html body .book.dpon::before,html body .book.dpon::after{display:none!important}
+html body .book.dpon>.bkgrip{z-index:6}
+html body .dpb{--dpa:#F5B82E;--dpb:#67E8F9;padding:16px 14px 14px!important}
+/* header: exactly the home card's */
+html body .dpb .dph{margin-bottom:12px}
+html body .dpb .dph>.a{color:var(--dpa)}
+html body .dpb .dph>.b{color:var(--dpb);text-align:right}
+/* the board's own buttons, as two outline pills in the side colours and the Map pill between them; 44px to tap */
+html body .dpb .dpact{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:0 0 12px}
+html body #app .book.dpon .dpb .dpact>.bkd{box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;height:44px!important;min-height:0!important;padding:0 16px!important;margin:0!important;border:0!important;border-radius:999px!important;cursor:pointer;font:600 14px Inter,sans-serif!important;white-space:nowrap;width:auto!important;max-width:none!important;flex:none!important;background-image:none!important}
+html body #app .book.dpon .dpb .dpact>.bkd>b{font:inherit!important;color:inherit!important}
+html body #app .book.dpon .dpb .dpact>.bkd>span{display:none!important}
+html body #app .book.dpon .dpb .dpact>.bkd.a{color:var(--dpa)!important;background:color-mix(in srgb,var(--dpa) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 55%,transparent)!important;justify-self:start}
+html body #app .book.dpon .dpb .dpact>.bkd.b{color:var(--dpb)!important;background:color-mix(in srgb,var(--dpb) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 55%,transparent)!important;justify-self:end}
+html body #app .book.dpon .dpb .dpact>.bkd.a:hover{background:color-mix(in srgb,var(--dpa) 18%,transparent)!important}
+html body #app .book.dpon .dpb .dpact>.bkd.b:hover{background:color-mix(in srgb,var(--dpb) 18%,transparent)!important}
+html body #app .book.dpon .dpb .dpact>.bkd.a::before,html body #app .book.dpon .dpb .dpact>.bkd.b::after{content:'＋';font-weight:500}
+html body .book.dpon .dpb .dpact>.spine{position:static!important;transform:none!important;display:flex;justify-content:center;background:none!important;border:0!important;width:auto!important;height:auto!important}
+html body .book.dpon .dpb .dpact>.spine::before,html body .book.dpon .dpb .dpact>.spine::after{display:none!important;content:none!important}
+html body .book.dpon .dpb .dpact>.spine .mapcta{position:static!important;transform:none!important;height:44px}
+/* the ladder: a want against a seller per row; each bar is real depth, how many are at that price or better */
+html body .dpb .dpob{gap:4px}
+html body .dpb .dpc{height:auto;min-height:48px;padding:6px 12px;align-items:center;gap:8px}
+html body .dpb .dpc>*{position:relative;z-index:1}
+html body .dpb .hmc.a::before{background:linear-gradient(to left,color-mix(in srgb,var(--dpa) 26%,transparent),color-mix(in srgb,var(--dpa) 5%,transparent))!important}
+html body .dpb .hmc.b::before{background:linear-gradient(to right,color-mix(in srgb,var(--dpb) 24%,transparent),color-mix(in srgb,var(--dpb) 4%,transparent))!important}
+html body .dpb .hmr.top .hmc.a{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 50%,transparent)!important}
+html body .dpb .hmr.top .hmc.b{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 50%,transparent)!important}
+html body .dpb .dpwho{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+html body .dpb .hmc.b .dpwho{flex-direction:row-reverse;text-align:right}
+html body .dpb .hmav{width:24px;height:24px;font-size:9.5px;flex:none}
+html body .dpb .hmav.shop{border-radius:6px}
+html body .dpb .dpn{display:flex;flex-direction:column;min-width:0;gap:1px}
+html body .dpb .hmc.b .dpn{align-items:flex-end}
+html body .dpb .dpn b{font:600 13.5px Inter,sans-serif;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .dpb .dpn small{font:500 12px Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .dpb .dppx{font:500 18px 'Space Grotesk',sans-serif!important;flex:none;letter-spacing:-.01em;color:var(--bone)!important}
+html body .dpb .hmr.top .dppx{font-size:20px!important}
+html body .dpb .dppx.open{font:600 13px Inter,sans-serif!important;color:var(--mist)!important}
+/* the seller's photo, small, at the outside edge */
+html body .dpb .dpart{flex:none;width:32px;height:32px;border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html body .dpb .dpart>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important}
+html body .dpb .dpart .l2pi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+html body .dpb .dpart .l2pi>*{width:100%!important;height:100%!important;max-width:none!important}
+html body .dpb .dpkey{margin:10px 2px 0;text-align:center;font:500 12px/1.4 Inter,sans-serif;color:var(--mist)}
+html body .dpb .dpft{margin-top:12px}
+html body .dpb .dpmore{margin:12px 0 0;text-align:center;font:600 13px Inter,sans-serif;color:var(--dpb)}
+/* the grow-in plays once (first visit), never for reduced motion */
+html body .dpb.still .hmr,html body .dpb.still .hmc::before{animation:none!important}
+@media(prefers-reduced-motion:reduce){html body .dpb .hmr,html body .dpb .hmc::before{animation:none!important}}
+@media(min-width:761px){html body .dpb{padding:20px 22px 18px!important}
+ html body .dpb .dpc{min-height:56px;padding:8px 14px}
+ html body .dpb .dpn b{font-size:14px}
+ html body .dpb .dppx{font-size:21px!important}
+ html body .dpb .hmr.top .dppx{font-size:23px!important}
+ html body .dpb .dpart{width:38px;height:38px}}
+@media(max-width:760px){html body .dpb .dpc{padding:6px 9px;gap:6px}
+ html body .dpb .dpact{gap:8px}
+ html body #app .book.dpon .dpb .dpact>.bkd{padding:0 14px!important;font-size:13.5px!important}}
+
+/* phones: price over name and distance */
+html body .dpb .dpm{justify-content:space-between}
+html body .dpb .dpst{display:flex;flex-direction:column;min-width:0;flex:1;gap:0}
+html body .dpb .hmc.a .dpst{align-items:flex-end;text-align:right}
+html body .dpb .hmc.b .dpst{align-items:flex-start}
+html body .dpb .dpst>small{font:500 12px Inter,sans-serif;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .dpb .dpst>small>b{font-weight:600;color:var(--bone)}
+html body .dpb .dpm .dppx{line-height:1.15}
+@media(max-width:760px){html body .dpb .dpm{min-height:52px}html body .dpb .dpm .dpart{width:30px;height:30px}html body .dpb .dpm .hmav{width:22px;height:22px}}
+
+html body .dpb .dpx{display:none}
+html body .dpb.dpopen .dpx{display:grid}
+html body .dpb .dpc[data-dpk]{cursor:pointer}
+html body .dpb .dpc[data-dpk]:focus-visible{outline:2px solid var(--kind);outline-offset:2px}
+html body .dpb .dpc[data-dpk]:hover{filter:brightness(1.12)}
+html body .dpb .dpc.me .dpst>small>b,html body .dpb .dpc.me .dpn b{color:var(--ckm)}
+html body .dpb .dpfirst{justify-content:center;gap:6px;border:1px dashed color-mix(in srgb,var(--bone) 28%,transparent);background:none;font:600 13px Inter,sans-serif;color:var(--bone);cursor:pointer;min-height:48px;opacity:1!important}
+html body .dpb .dpfirst::before{display:none}
+html body .dpb .dpfirst.a{color:var(--dpa);border-color:color-mix(in srgb,var(--dpa) 50%,transparent)}
+html body .dpb .dpfirst.b{color:var(--dpb);border-color:color-mix(in srgb,var(--dpb) 50%,transparent)}
+html body .dpb .dpall{display:block;margin:10px auto 0;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:none;color:var(--bone);font:600 13.5px Inter,sans-serif;cursor:pointer}
+html body .dpb .dpall:hover{background:rgba(255,255,255,.05)}
+html body .dpb .dpmore:empty{display:none}
+html body .dpb .dpmore>span:first-child{display:none}
+html body .dpb .dpmore a{color:var(--dpb);text-decoration:none}
+html body .dpb .dpnod{font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .dpb .hmsp.ok{color:#4ADE80;border-color:color-mix(in srgb,#4ADE80 45%,transparent)}
+html body .book.dpon>.bkgrow{display:none!important}
+/* WATCH THE SPREAD CLOSE (JD, Dec 15): see dealLadder(). Dark-mode values; light mode inverts */
+html body .ngb2{--dpa:#F5B82E;--dpb:#67E8F9}
+html body .ngb2 .dph>.a{color:var(--dpa)}
+html body .ngb2 .dph>.b{color:var(--dpb);text-align:right}
+html body .ngb2 .ngl{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+html body .ngb2 .ngr{animation:hmin .55s cubic-bezier(.2,.7,.2,1) calc(var(--d)*.12s + .1s) both}
+html body .ngb2 .ngtrack{position:relative;height:34px;border-radius:9px;background:rgba(255,255,255,.035)}
+html body .ngb2 .nga{position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:linear-gradient(to right,color-mix(in srgb,var(--dpa) 4%,transparent),color-mix(in srgb,var(--dpa) 28%,transparent));box-shadow:inset -2px 0 0 var(--dpa)}
+html body .ngb2 .ngb{position:absolute;right:0;top:0;bottom:0;left:var(--p);border-radius:9px;background:linear-gradient(to left,color-mix(in srgb,var(--dpb) 4%,transparent),color-mix(in srgb,var(--dpb) 26%,transparent));box-shadow:inset 2px 0 0 var(--dpb)}
+html body .ngb2 .ngpa,html body .ngb2 .ngpb{position:absolute;top:50%;transform:translateY(-50%);font:500 16px 'Space Grotesk',sans-serif;white-space:nowrap}
+html body .ngb2 .ngpa{right:calc(100% - var(--p) + 8px);color:var(--bone)}
+html body .ngb2 .ngpb{left:calc(var(--p) + 8px);color:var(--bone)}
+html body .ngb2 .ngmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font:500 12.5px Inter,sans-serif;color:var(--mist)}
+html body .ngb2 .ngmeta small{color:var(--smoke);margin-left:4px}
+html body .ngb2 .ngmeta .hmsp{font-size:12px;padding:3px 10px}
+html body .ngb2 .ngr.ngdone .ngtrack{background:none}
+html body .ngb2 .ngr.ngdone .nga{box-shadow:inset -2px 0 0 #4ADE80,0 0 18px -4px rgba(74,222,128,.6)}
+html body .ngb2 .ngr.ngdone .ngb{box-shadow:inset 2px 0 0 #4ADE80}
+html body .ngb2 .ngr.ngdone .ngpa{color:#4ADE80;font-size:18px}
+html body .ngb2 .hmsp.ok{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+html body .ngb2 .hmsp.ok b{color:#4ADE80}
+html body .ngb2 .hmspw small{text-align:center}
+html body .ngstrip{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:8px 0 6px}
+html body .ngstrip>span:not(.ngmid){display:flex;flex-direction:column;line-height:1.1}
+html body .ngstrip .b{align-items:flex-end;text-align:right}
+html body .ngstrip small{font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .ngstrip b{font:500 20px 'Space Grotesk',sans-serif}
+html body .ngstrip .a b{color:#F5B82E}
+html body .ngstrip .b b{color:#67E8F9}
+html body .ngstrip .ngmid{display:flex;align-items:center;gap:6px}
+html body .ngstrip .ngmid i{flex:1;height:6px;border-radius:3px}
+html body .ngstrip .ngl1{background:linear-gradient(to right,rgba(245,184,46,.15),rgba(245,184,46,.7))}
+html body .ngstrip .ngl2{background:linear-gradient(to left,rgba(103,232,249,.15),rgba(103,232,249,.7))}
+html body .ngstrip .hmsp{flex:none;font-size:12px;padding:3px 10px}
+html body .dsheet.ngsh{max-width:560px;width:calc(100% - 24px);padding:16px 14px 14px}
+html body .dsheet.ngsh h2{margin:0 0 12px}
+html body .dsheet.ngsh .hmbook{box-shadow:none}
+html body .dsheet.ngsh .ngactw{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:14px 0 0!important;position:static!important}
+html body .dsheet.ngsh .ngactw::before,html body .dsheet.ngsh .ngactw::after{display:none!important}
+html body .dsheet.ngsh{overflow:auto;max-height:92vh}
+html body .dsheet.ngsh .ngbtnw.thpane{display:block!important;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;box-shadow:none!important;margin:0!important;padding:0!important;height:auto!important}
+html body .ngb2 .hmart img{width:100%;height:100%;object-fit:cover}
+html body .ngstrip.done .ngl1,html body .ngstrip.done .ngl2{background:linear-gradient(to right,rgba(74,222,128,.25),rgba(74,222,128,.7))}
+html body .ngstrip.done .ngl2{background:linear-gradient(to left,rgba(74,222,128,.25),rgba(74,222,128,.7))}
+html body .ngstrip.done>span>b{font:600 15px Inter,sans-serif;color:var(--bone)!important}
+html body .ngstrip.done .hmsp b{color:#4ADE80}
+html body .ngstrip .hmsp.ok{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+html body .ngstrip .hmsp.ok b{color:#4ADE80}
+html body .dsheet.ngsh .ngall{margin-top:14px;font:500 13px Inter,sans-serif;color:var(--mist)}
+html body .dsheet.ngsh .ngall>summary{cursor:pointer;padding:6px 2px;font-weight:600;color:var(--bone)}
+html body .dsheet.ngsh .ngall .flh{margin-top:6px}
+html body .dsheet.ngsh .dsbtns{margin-top:12px}
+@media(prefers-reduced-motion:reduce){html body .ngb2 .ngr{animation:none}}
+/* WATCHLIST ON PHONES (JD, Dec 15): each row is a small market like the home card: the top want in marigold, the spread between,
+   the lowest ask in cyan. Desktop keeps its columns */
+html body .wsx{display:none}
+@media(max-width:760px){
+ html body .wlr .wlrow .wq{display:none!important}
+ html body .wlr .wlrow{grid-template-columns:minmax(0,1fr) auto!important}
+ html body .wsx{display:flex;align-items:center;gap:6px;justify-self:end;align-self:center;flex:none}
+ html body .wsx>span:not(.wsp2){display:flex;flex-direction:column;line-height:1.1}
+ html body .wsx .wsa{align-items:flex-end;text-align:right}
+ html body .wsx b{font:500 18px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+ html body .wsx .wsa b{color:#F5B82E}
+ html body .wsx .wsb b{color:#67E8F9}
+ html body .wsx .none b{color:var(--smoke)}
+ html body .wsx small{font:500 11.5px Inter,sans-serif;color:var(--mist);white-space:nowrap}
+ html body .wsx .wsp2{font:600 12px Inter,sans-serif;color:var(--bone);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);white-space:nowrap;font-variant-numeric:tabular-nums}
+ html body .wsx.met .wsp2{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}}
+/* WHERE THIS PRICE SITS (JD, Dec 15): see ppSpread() */
+html body .lpx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html body .lpx>span:not(.hmsp){display:flex;flex-direction:column;line-height:1.15}
+html body .lpx .lpb{align-items:flex-end;text-align:right}
+html body .lpx small{white-space:nowrap;font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .lpx b{font:500 19px 'Space Grotesk',sans-serif}
+html body .lpx .lpa b{color:#F5B82E}
+html body .lpx .lpb b{color:#67E8F9}
+html body .lpx{text-decoration:none;color:inherit;max-width:460px}
+html body .lpx:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body .lpx .none b{color:var(--smoke);font-size:15px}
+html body .lpx .hmsp{font-size:12px;padding:3px 10px;white-space:nowrap}
+html body .lpx .hmsp.ok{color:#4ADE80;box-shadow:inset 0 0 0 1px rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+/* REVIEWS IN THE SAME STYLE (JD, Dec 15): see l2Reviews() */
+html body .rvb{--dpa:#4ADE80;--dpb:#FB7185}
+html body .rvb .rvc{min-height:64px;padding:8px 10px;align-items:center;gap:8px}
+html body .rvb .rvw{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+html body .rvb .hmc.b .rvw{align-items:flex-end;text-align:right}
+html body .rvb .rvq{font:500 12.5px/1.35 Inter,sans-serif;color:var(--bone);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .rvb .rvw small{display:flex;align-items:center;gap:6px;font:500 12px Inter,sans-serif;color:var(--mist)}
+html body .rvb .rvw .hmav{width:18px;height:18px;font-size:8px}
+html body .rvb .rvn{flex:none;font:500 16px 'Space Grotesk',sans-serif;color:var(--bone)}
+html body .rvb .hmc.a .rvn{color:var(--dpa)}
+html body .rvb .hmc.b .rvn{color:var(--dpb)}
+html body .rvb .dph>.a{color:var(--dpa)}
+html body .rvb .dph>.b{color:var(--dpb)}
+html body .rvb .rvtop{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+html body .rvb .rvtop small{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .rvb .hmc.b .rvw{align-items:stretch;text-align:right}
+html body .rvb .rvq{-webkit-line-clamp:3}
+html body .rvb .rvc{align-items:flex-start;padding:9px 11px}
+html body .rvb .rvc{cursor:pointer}
+html body .rvb .rvc:focus-visible{outline:2px solid var(--kind);outline-offset:2px}
+html body .rvb button.rvn{background:none;border:0;padding:2px 4px;margin:-2px -4px;border-radius:8px;cursor:pointer}
+html body .rvb button.rvn:hover{background:rgba(255,255,255,.08)}
+html body .rvb button.rvn.on{text-decoration:underline;text-underline-offset:3px}
+html body #app .book.dpon .rvb .dpact>.bkd.a{color:var(--dpa)!important;background:color-mix(in srgb,var(--dpa) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpa) 55%,transparent)!important}
+html body #app .book.dpon .rvb .dpact>.bkd.b{color:var(--dpb)!important;background:color-mix(in srgb,var(--dpb) 10%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dpb) 55%,transparent)!important}
+html body .rvb .dpact{grid-template-columns:auto auto;justify-content:start}
 </style>
 </head>
 <body>
@@ -12603,6 +12802,36 @@ function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')
  if(gone)return {k:'none',idx:0,eb:'Offer expired',t:gone.from==='me'?`Your offer of ${money(gone.offer)} expired`:`${f}’s offer of ${money(gone.counter||gone.price)} expired`,s:misS||`Offers last 48 hours. Make a new one if you’re still ${ing}.`,A:[misBtn||{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]};
  return {k:'none',idx:0,eb:'No offer yet',t:B?`You’re buying from ${f}`:`You’re selling to ${f}`,s:misS||(B?`Talk it over, then make an offer to buy, or offer a trade. If ${f} accepts, you both confirm.`:`Talk it over, then offer to sell, or offer a trade. If ${f} accepts, you both confirm.`),A:[misBtn||{l:B?'Make an offer to buy':'Offer to sell',c:'sec',d:'data-mo="1"'}]}}
 /* every step of the deal in this chat, with its time: offers, counters, trades, confirmations and the deal's steps */
+/* WATCH THE SPREAD CLOSE (JD, Dec 15): a price negotiation read as a ladder. The buyer's price is marigold on the left, the
+   seller's is cyan on the right, whoever you are. The deal box shows where the two stand now; History draws every step,
+   with the bars closing in until they meet. Trades and jobs keep the plain history */
+function dealLadder(th){if(!th||isJobTh(th))return null;const want=th.about.side==='want',B=th.about.mine?want:!want,f=th.with.n.split(' ')[0];
+ const D=st.deals.find(d=>d.thread===th.id&&!d.canceled);if(D&&D.role==='trade')return null;
+ const S=[],said={me:0,them:0};let bid=null,ask=null,deal=null;
+ const p0=+th.about.price;if(p0>0){const s=want?'bid':'ask';S.push({s,p:p0,t:`${th.about.mine?'You':f} ${want?'posted the want':'listed it'}`});if(s==='bid')bid=p0;else ask=p0;said[th.about.mine?'me':'them']=1}
+ (th.msgs||[]).forEach(m=>{if(m.from==='sys')return;const me=m.from==='me',p=+(m.counter||m.offer||0);
+  if(p>0&&!m.trade){const s=me===B?'bid':'ask';if(s==='bid')bid=p;else ask=p;const k=me?'me':'them',w=me?'You':f;
+   S.push({s,p,ts:m.ts,t:m.final?`${w} made a final offer`:said[k]++?`${w} countered`:`${w} offered`})}
+  if(m.deal&&D&&+m.price>0&&!deal){deal=+m.price;S.push({s:'deal',p:deal,ts:m.ts,t:`${me?'You':f} agreed`})}});
+ if(D&&!deal&&+D.price>0){deal=+D.price;S.push({s:'deal',p:deal,ts:D.ts,t:'Deal agreed'})}
+ if(D&&deal&&+D.price>0&&+D.price!==deal){deal=+D.price;S.push({s:'deal',p:deal,ts:D.ts,t:'Price changed'})}
+ if(!S.some(x=>x.s==='bid')||!S.some(x=>x.s==='ask'))return null;
+ return {S,bid,ask,deal,B,f,buyer:B?'You':f,seller:B?f:'You'}}
+function dealStrip(th){const G=dealLadder(th);if(!G)return '';
+ if(G.deal!=null)return `<div class="ngstrip done"><span class="a"><small>Buyer</small><b>${esc(G.buyer)}</b></span><span class="ngmid"><i class="ngl1"></i><span class="hmsp ok">Deal <b>${money(G.deal)}</b></span><i class="ngl2"></i></span><span class="b"><small>Seller</small><b>${esc(G.seller)}</b></span></div>`;
+ const sp=G.ask-G.bid;
+ return `<div class="ngstrip" role="img" aria-label="${esc(G.buyer)} at ${money(G.bid)}, ${esc(G.seller)} at ${money(G.ask)}, ${sp>0?money(sp)+' apart':'prices meet'}"><span class="a"><small>${esc(G.buyer)}</small><b>${money(G.bid)}</b></span><span class="ngmid"><i class="ngl1"></i><span class="hmsp${sp<=0?' ok':''}">${sp>0?`Spread <b>${money(sp)}</b>`:'Prices meet'}</span><i class="ngl2"></i></span><span class="b"><small>${esc(G.seller)}</small><b>${money(G.ask)}</b></span></div>`}
+function dealCard(th){const G=dealLadder(th);if(!G)return '';
+ const ago=ts=>{if(!ts)return '';const m=Math.max(1,Math.round((Date.now()-ts)/6e4));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
+ const V=G.S.map(s=>s.p),lo=Math.min(...V),hi=Math.max(...V),pos=v=>Math.round(hi>lo?18+64*(v-lo)/(hi-lo):50);
+ let bid=null,ask=null,first=null;
+ const rows=G.S.map((s,k)=>{const dl=s.s==='deal';if(s.s==='ask')ask=s.p;else if(s.s==='bid')bid=s.p;else{bid=ask=s.p}
+  const sp=bid!=null&&ask!=null?ask-bid:null;if(first==null&&sp!=null&&!dl)first=sp;
+  return `<div class="ngr${dl?' ngdone':''}" style="--d:${Math.min(k,8)}"><div class="ngtrack" aria-hidden="true"><i class="nga" style="--p:${bid==null?0:pos(bid)}%"></i><i class="ngb" style="--p:${ask==null?100:pos(ask)}%"></i>${bid!=null?`<b class="ngpa" style="--p:${pos(bid)}%">${money(bid)}</b>`:''}${ask!=null&&!dl?`<b class="ngpb" style="--p:${pos(ask)}%">${money(ask)}</b>`:''}</div>
+   <div class="ngmeta"><span>${esc(s.t)} ${s.s!=='deal'?`<span class="vh">at ${money(s.p)}</span>`:''}<small>${ago(s.ts)}</small></span><span class="hmsp${dl?' ok':''}">${dl?`Deal <b>${money(s.p)}</b>`:sp==null?(s.s==='ask'?'Asking':'Wanting'):`Spread <b>${money(sp)}</b>`}</span></div></div>`}).join('');
+ const now=G.deal!=null?0:G.ask-G.bid;
+ return `<div class="hmbook dpb ngb2"><div class="hmobh dph"><span class="a">${esc(G.buyer)} <small>buying</small></span><span class="hmsp${G.deal!=null?' ok':''}">${G.deal!=null?`Deal <b>${money(G.deal)}</b>`:`Spread <b>${money(first==null?now:first)}${first!=null&&first!==now?' → '+money(now):''}</b>`}</span><span class="b"><small>selling</small> ${esc(G.seller)}</span></div><div class="ngl">${rows}</div>
+  <div class="hmft dpft"><div><small>${esc(G.buyer)}</small><b>${money(G.deal!=null?G.deal:G.bid)}</b></div><div class="hmspw"><small>${G.deal!=null?'Deal agreed':now>0?money(now)+' to go':'Prices meet'}</small></div><div class="r"><small>${esc(G.seller)}</small><b>${money(G.deal!=null?G.deal:G.ask)}</b></div></div></div>`}
 function flowHist(th){const f=th.with.n.split(' ')[0],L=[],B=th.about.mine?th.about.side==='want':th.about.side!=='want';
  (th.msgs||[]).forEach(m=>{const who=m.from==='me'?'You':f;
   if(m.from==='sys'){if(m.text)L.push([m.ts,m.text]);return}
@@ -12623,10 +12852,13 @@ function flowHTML(F,th){if(!F)return '';const S=FLSTEPS(F.trade),k=Math.min(F.id
  return `<section class="flow f-${F.k}${F.trade?' trd':''}" aria-label="Where this deal stands">
   <span class="flpr" role="img" aria-label="${F.idx>=5?'All steps done':`Step ${k+1} of 5: ${S[k]}`}">${S.map((x,i)=>`<i class="${i<F.idx?'done':i===F.idx?'now':''}"></i>`).join('')}</span>
   <div class="flr1"><i class="fldot" aria-hidden="true"></i><b>${lead}</b><span class="flt2">${esc(F.t)}</span><button type="button" class="flhb" data-flhist="1"${flowHist(th).length?'':' disabled'}>History</button><button type="button" class="flq" data-flhow="1" aria-label="How this works">?</button></div>
-  ${F.s?`<p class="fls">${F.eb?`<em>${esc(F.eb)}.</em> `:''}${esc(F.s)}</p>`:''}${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}</section>`}
-function flowHistSheet(th){let bg=document.getElementById('dsheet');if(bg)bg.remove();const H=flowHist(th);
- document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">History with ${esc(th.with.n.split(' ')[0])}</h2><ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol><div class="dsbtns"><button type="button" class="dsok">Close</button></div></div></div>`);
- bg=document.getElementById('dsheet');const close=()=>{bg.remove();removeEventListener('keydown',k_)};const k_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k_);
+  ${F.trade?'':dealStrip(th)}${F.s?`<p class="fls">${F.eb?`<em>${esc(F.eb)}.</em> `:''}${esc(F.s)}</p>`:''}${F.A.length?`<div class="flb">${F.A.map(btn).join('')}</div>`:''}</section>`}
+function flowHistSheet(th){let bg=document.getElementById('dsheet');if(bg)bg.remove();const H=flowHist(th),C=dealCard(th),fl=app.querySelector('section.flow'),btns=C&&fl?[...fl.querySelectorAll('.flb .fb')]:[];
+ const list=`<ol class="flh">${H.map(([ts,tx])=>`<li><span>${esc(tx)}</span><time datetime="${new Date(ts).toISOString()}">${esc(fmtFull(ts))}</time></li>`).join('')}</ol>`;
+ document.body.insertAdjacentHTML('beforeend',`<div class="dsbg" id="dsheet"><div class="dsheet${C?' ngsh':''}" role="dialog" aria-modal="true" aria-labelledby="dsht"><button type="button" class="dsx" aria-label="Close">×</button><h2 id="dsht">${C?'How the price moved':'History with '+esc(th.with.n.split(' ')[0])}</h2>${C?`${C}${btns.length?'<div class="thpane ngbtnw"><section class="flow f-now ngactw"><div class="flb ngact"></div></section></div>':''}<details class="ngall"><summary>Every step with ${esc(th.with.n.split(' ')[0])}</summary>${list}</details>`:list}<div class="dsbtns"><button type="button" class="dsok">Close</button></div></div></div>`);
+ bg=document.getElementById('dsheet');const close=()=>{bg.remove();removeEventListener('keydown',k_)};
+ addEventListener('hashchange',()=>{if(bg.isConnected)close()},{once:true});
+ {const act=bg.querySelector('.ngact');if(act)btns.forEach(b=>{const c=b.cloneNode(true);c.removeAttribute('id');c.onclick=e=>{e.preventDefault();close();b.click()};act.appendChild(c)})}const k_=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k_);
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;bg.querySelector('.dsok').focus()}
 /* how it works, for the kind of conversation this is: a trade explains trades, a price explains prices, and the step you are on is marked */
 function flowSheet(th,F){let bg=document.getElementById('dsheet');if(bg)bg.remove();const f=esc(th.with.n.split(' ')[0]),want=th.about.side==='want';
@@ -15863,7 +16095,85 @@ function mpBindNote(key){app.querySelectorAll('[data-mpempty]').forEach(b=>b.onc
 {const base=itemPage;itemPage=function(o){const r=base(o),run=f=>{try{f()}catch(e){}};
  run(()=>{glassBook();placeGrab();requestAnimationFrame(()=>{glassBook();placeGrab()})});
  run(()=>{const g=app.querySelector('.ghead .gi .gsegrow');if(g){const H=g.closest('.ghead');H.insertBefore(g,H.querySelector(':scope>.gp'))}});
- run(()=>mpGrowL2(o));run(mpGrip);run(bkFirstEq);run(itemLots);return r}}
+ run(()=>mpGrowL2(o));run(mpGrip);run(bkFirstEq);run(()=>l2Depth(o));run(()=>l2Reviews(o));run(itemLots);return r}}
+/* LEVEL 2 IN THE HOME CARD'S STYLE (JD, Dec 15): the item board drawn like the home page's sample market, kept as simple.
+   One want against one seller per row; each bar is real depth (how many want it at that price or more, or sell at that price
+   or less, against the deeper side); price first, one detail per row; the seller's photo at the outer edge; marigold wants,
+   cyan sellers. The old board stays in the page, hidden: each new row taps its row, so every link and sheet works as before.
+   Ten rows, then "Show all". The grow-in plays the first time an item is opened, never with reduced motion */
+const L2DEPTH=true;
+function l2Depth(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||st.mode==='ratings'||bk.querySelector(':scope>.dpb'))return;
+ const wide=innerWidth>760,num=s=>+String(s).replace(/[^\d.]/g,'')||0,has=s=>/\d/.test(s);
+ const P=(r,k,s)=>{const q=c=>{const e=r.querySelector(c);return e?e.textContent.trim():''},av=r.querySelector('.l2by .av');
+  return {k:s+k,px:q('.px'),cond:q('.l2c').replace(/·\s*$/,'').replace(/ or better$/,'').trim(),dist:q('.txd'),ini:av?av.textContent.trim():'',ac:av?av.style.getPropertyValue('--ac'):'#888',shop:!!r.querySelector('.av.shop'),
+   name:q('.l2by b'),me:r.classList.contains('mine'),st:q('.l2st').replace('★',''),art:(r.querySelector('.l2ph .l2pi')||{}).innerHTML||''}};
+ const L=[...bk.querySelectorAll('.lvl>.l.l2p')].map((r,k)=>P(r,k,'l')),R=[...bk.querySelectorAll('.lvl>.r.l2p')].map((r,k)=>P(r,k,'r'));
+ if(!L.length&&!R.length)return;
+ const deep=Math.max(L.length,R.length,1),cum=(X,k,want)=>{const p=num(X[k].px);if(!has(X[k].px))return k+1;return X.filter(x=>has(x.px)&&(want?num(x.px)>=p:num(x.px)<=p)).length};
+ const W=(X,k,want)=>Math.round(14+86*cum(X,k,want)/deep);
+ const pic=(x,s)=>s==='b'?`<span class="dpart" aria-hidden="true">${x.art}</span>`:`<i class="hmav${x.shop?' shop':''}" style="--ac:${x.ac}" aria-hidden="true">${esc(x.ini)}</i>`;
+ const px=x=>`<b class="dppx${has(x.px)?'':' open'}">${has(x.px)?esc(x.px):'Open'}</b>`;
+ const nm=x=>x.me?'You':esc(x.name);
+ const who=(x,s)=>`<span class="dpwho">${pic(x,s)}<span class="dpn"><b>${nm(x)}</b><small>${esc([x.dist,x.cond,x.st?'★'+x.st:''].filter(Boolean).join(' · '))}</small></span></span>`;
+ const stack=x=>`<span class="dpst">${px(x)}<small><b>${nm(x)}</b>${x.dist?' · '+esc(x.dist):''}</small></span>`;
+ const lab=(x,want)=>`${want?'Want':'For sale'} at ${has(x.px)?x.px:'an open price'}, ${x.me?'yours':'from '+x.name}${x.dist?', '+x.dist:''}`;
+ const first=s=>{const b=bk.querySelector(`.bkfirst.${s}`);return b?`<button type="button" class="hmc ${s} dpc dpfirst" data-dpfirst="${s}"><i aria-hidden="true">＋</i> ${s==='a'?'Post the first want':'Be the first to sell'}</button>`:`<div class="hmc ${s} e"></div>`};
+ const cell=(X,k,s)=>{const x=X[k],want=s==='a';if(!x)return k===0&&!X.length?first(s):`<div class="hmc ${s} e"></div>`;
+  const a=` data-dpk="${x.k}" role="link" tabindex="0" aria-label="${esc(lab(x,want))}"`,w=W(X,k,want);
+  if(!wide)return want?`<div class="hmc a dpc dpm${x.me?' me':''}" style="--w:${w}%"${a}>${pic(x,'a')}${stack(x)}</div>`:`<div class="hmc b dpc dpm${x.me?' me':''}" style="--w:${w}%"${a}>${stack(x)}${pic(x,'b')}</div>`;
+  return want?`<div class="hmc a dpc${x.me?' me':''}" style="--w:${w}%"${a}>${who(x,'a')}${px(x)}</div>`:`<div class="hmc b dpc${x.me?' me':''}" style="--w:${w}%"${a}>${px(x)}${who(x,'b')}</div>`};
+ const N=Math.max(L.length,R.length,1),CAP=10;
+ const rows=[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}${k>=CAP?' dpx':''}" style="--d:${Math.min(k,8)}">${cell(L,k,'a')}${cell(R,k,'b')}</div>`).join('');
+ /* the footer: the last deal and the recent deals line are real prints, newest last; fair value is the market's */
+ let M={},PR=[];try{M=mergeMine(o)||{};PR=[...dealPrints(location.hash,o.condLabel),...(M.prints||[])].filter(x=>x&&x.p!=null)}catch(e){}
+ const fair=Math.round(M.fair||0),last=PR[0]?Math.round(PR[0].p):null,pts=PR.slice(0,12).map(x=>x.p).reverse();
+ let spark='<small class="dpnod">No deals yet</small>';
+ if(pts.length>=2){const ref=fair||pts[pts.length-1],mn=Math.min(...pts,ref)*.98,mx=Math.max(...pts,ref)*1.02,X=k=>4+k*(112/(pts.length-1)),Y=v=>30-((v-mn)/(mx-mn||1))*26;
+  const path=pts.map((v,k)=>`${k?'L':'M'}${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join(' '),g='dps'+(Date.now()%1e6);
+  spark=`<svg class="hmspark" width="120" height="34" viewBox="0 0 120 34" role="img" aria-label="The last ${pts.length} deals"><defs><linearGradient id="${g}g" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F5B82E"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#67E8F9" stop-opacity=".22"/><stop offset="1" stop-color="#67E8F9" stop-opacity="0"/></linearGradient></defs>${fair?`<line x1="0" x2="120" y1="${Y(fair).toFixed(1)}" y2="${Y(fair).toFixed(1)}" class="hmfair"/>`:''}<path d="${path} L${X(pts.length-1)} 34 L${X(0)} 34 Z" fill="url(#${g}a)"/><path d="${path}" stroke="url(#${g}g)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1]).toFixed(1)}" r="3.2" fill="#67E8F9"/></svg><small>Recent deals</small>`}
+ const spread=L[0]&&R[0]&&has(L[0].px)&&has(R[0].px)?num(R[0].px)-num(L[0].px):null;
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('ck-l2seen')||'[]')}catch(e){}const id=String(o.id||location.hash),still=seen.includes(id);
+ if(!still)try{localStorage.setItem('ck-l2seen',JSON.stringify([...seen,id].slice(-300)))}catch(e){}
+ const card=document.createElement('div');card.className='hmbook dpb'+(still?' still':'');
+ card.innerHTML=`<div class="hmobh dph"><span class="a">Wants <small>${L.length}</small></span><span class="hmsp${spread!=null&&spread<=0?' ok':''}">${spread==null?'No spread yet':spread<=0?'Ready to deal':`Spread <b>${money(spread)}</b>`}</span><span class="b"><small>${R.length}</small> Sellers</span></div>
+  <div class="dpact"></div><div class="hmob dpob">${rows}</div>
+  ${N>CAP?`<button type="button" class="dpall" data-dpall="1">Show all ${N} rows</button>`:''}
+  <p class="dpkey">Bars show how many want it at that price or more, and how many sell at that price or less.</p>
+  <div class="hmft dpft"><div><small>Last deal</small><b>${last!=null?money(last):'–'}</b></div><div class="hmspw">${spark}</div><div class="r"><small>Fair value</small><b>${fair?money(fair):'–'}</b></div></div>
+  <p class="dpmore"></p>`;
+ const act=card.querySelector('.dpact');['.bkd.a','.spine','.bkd.b'].forEach(s=>{const e=bk.querySelector(':scope>.bkh '+s)||bk.querySelector(s);if(e)act.appendChild(e)});
+ bk.classList.add('dpon');bk.appendChild(card);
+ const go=k=>{const r=bk.querySelector(`.lvl>[data-lk="${k}"]`);if(r)r.click()};
+ card.querySelectorAll('[data-dpk]').forEach(c=>{c.onclick=e=>{if(e.target.closest('a,button'))return;go(c.dataset.dpk)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(c.dataset.dpk)}}});
+ card.querySelectorAll('[data-dpfirst]').forEach(b=>b.onclick=()=>{const f=bk.querySelector(`.bkfirst.${b.dataset.dpfirst}`);if(f)f.click()});
+ const all=card.querySelector('[data-dpall]');if(all)all.onclick=()=>{card.classList.add('dpopen');all.remove()}}
+/* REVIEWS IN THE SAME STYLE (JD, Dec 15): the item's reviews as a two-sided ladder, recommends in green on the left and the rest
+   in rose on the right. Each bar is how many people agree with that review; the pill between says what share recommend it.
+   Tapping a review opens it, the ▲ agrees, both through the board's own rows, which stay in the page, hidden */
+function l2Reviews(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||st.mode!=='ratings'||bk.querySelector(':scope>.dpb'))return;
+ const num=s=>+String(s).replace(/[^\d.]/g,'')||0;
+ const P=r=>{const av=r.querySelector('.av'),ag=r.querySelector('.agree');return {k:r.dataset.rv,ini:av?av.textContent.trim():'',ac:av?av.style.getPropertyValue('--ac'):'#888',
+  txt:((r.querySelector('.txt')||{}).textContent||'').trim(),who:((r.querySelector('.tx small')||{}).textContent||'').replace(/ (owns|owned|played|plays|has|had) it.*$/,'').trim(),
+  n:num((r.querySelector('.agree b')||{}).textContent||'0'),on:!!(ag&&ag.classList.contains('on')),own:!!(ag&&ag.classList.contains('own'))}};
+ const L=[...bk.querySelectorAll('.lvl>.l.rvopen')].map(P),R=[...bk.querySelectorAll('.lvl>.r.rvopen')].map(P);if(!L.length&&!R.length)return;
+ const mx=Math.max(1,...L.map(x=>x.n),...R.map(x=>x.n)),N=Math.max(L.length,R.length),CAP=10;
+ const nm=x=>esc(x.who.split(' ').slice(0,2).join(' ')),av=x=>`<i class="hmav" style="--ac:${x.ac}" aria-hidden="true">${esc(x.ini)}</i>`;
+ const ag=x=>x.own?`<b class="rvn" title="Your review">▲ ${x.n}</b>`:`<button type="button" class="rvn${x.on?' on':''}" data-rvag="${x.k}" aria-pressed="${x.on}" aria-label="Agree, ${x.n} people agree">▲ ${x.n}</button>`;
+ const cell=(x,s,k)=>!x?`<div class="hmc ${s} e"></div>`:`<div class="hmc ${s} dpc rvc" style="--w:${Math.round(12+88*x.n/mx)}%" data-rvk="${x.k}" role="button" tabindex="0" aria-label="Read the review by ${nm(x)}"><span class="rvw"><span class="rvtop">${s==='a'?`<small>${av(x)}${nm(x)}</small>${ag(x)}`:`${ag(x)}<small>${nm(x)}${av(x)}</small>`}</span><span class="rvq">${esc(x.txt)}</span></span></div>`;
+ const rows=[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}${k>=CAP?' dpx':''}" style="--d:${Math.min(k,8)}">${cell(L[k],'a',k)}${cell(R[k],'b',k)}</div>`).join('');
+ const la=((bk.querySelector('.bkd.a b')||{}).textContent||'Good Stuff').trim(),lb=((bk.querySelector('.bkd.b b')||{}).textContent||'Ugh').trim();
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('ck-l2seen')||'[]')}catch(e){}const id=String(o.id||location.hash)+':rv',still=seen.includes(id);
+ if(!still)try{localStorage.setItem('ck-l2seen',JSON.stringify([...seen,id].slice(-300)))}catch(e){}
+ const card=document.createElement('div');card.className='hmbook dpb rvb'+(still?' still':'');
+ card.innerHTML=`<div class="hmobh dph"><span class="a">${esc(la)} <small>${L.length}</small></span><span class="hmsp">Recommend <b>${Math.round(100*L.length/Math.max(1,L.length+R.length))}%</b></span><span class="b"><small>${R.length}</small> ${esc(lb)}</span></div>
+  <div class="dpact"></div><div class="hmob dpob">${rows}</div>${N>CAP?`<button type="button" class="dpall" data-dpall="1">Show all ${L.length+R.length} reviews</button>`:''}
+  <p class="dpkey">Bars show how many people agree with each review. Most agreed first.</p>`;
+ const act=card.querySelector('.dpact');['.bkd.a','.bkd.b'].forEach(s=>{const e=bk.querySelector(':scope>.bkh '+s)||bk.querySelector(s);if(e)act.appendChild(e)});
+ bk.classList.add('dpon');bk.appendChild(card);
+ const row=k=>bk.querySelector(`.lvl>[data-rv="${k}"]`);
+ card.querySelectorAll('[data-rvk]').forEach(c=>{const go=()=>{const r=row(c.dataset.rvk);if(r)r.click()};c.onclick=e=>{if(e.target.closest('button,a'))return;go()};c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ card.querySelectorAll('[data-rvag]').forEach(b=>b.onclick=e=>{e.stopPropagation();const r=row(b.dataset.rvag),a=r&&r.querySelector('[data-ag]');if(a)a.click()});
+ const all=card.querySelector('[data-dpall]');if(all)all.onclick=()=>{card.classList.add('dpopen');all.remove()}}
 /* item pages say when the item is in a lot (JD, Dec 13): a line under the board and a strip of lot cards below it. Lot prices
    stay off the board itself, so a single item's price never sits beside the price of a bundle */
 async function itemLots(){const h=location.hash,ref=refFromHref(h);if(!ref||app.querySelector('.w.rt .book'))return;
@@ -15873,7 +16183,7 @@ async function itemLots(){const h=location.hash,ref=refFromHref(h);if(!ref||app.
  const bk=app.querySelector('.book.gbk');if(!L.length||!bk||bk.closest('#l2m')||app.querySelector('#ilots'))return;
  const SL=L.filter(o=>!bkWant(o.c)),min=SL.length?Math.min(...SL.map(o=>o.cc.ask)):null,key=Object.keys(MPLOT).find(k=>MPLOT[k](ref))||'',home=key?(MPCFG[key].home||key):'';
  const t=(L[0].cc.live.find(x=>x.r===ref)||{}).t||'This item';
- const lm=bk.querySelector('.lvmore');if(lm&&!lm.querySelector('.lvlots'))lm.insertAdjacentHTML('beforeend',`<span aria-hidden="true"> · </span><a class="lvlots" href="#ilots" data-ilgo="1">Also in ${trN(L.length,'lot')}${min!=null?`, from ${money(min)}`:''} ›</a>`);
+ const lm=bk.querySelector(':scope>.dpb .dpmore')||bk.querySelector('.lvmore');if(lm&&!lm.querySelector('.lvlots'))lm.insertAdjacentHTML('beforeend',`<span aria-hidden="true"> · </span><a class="lvlots" href="#ilots" data-ilgo="1">Also in ${trN(L.length,'lot')}${min!=null?`, from ${money(min)}`:''} ›</a>`);
  bk.insertAdjacentHTML('afterend',`<section class="ilots" id="ilots" aria-label="Lots with this item"><div class="lotsh"><h2>In ${trN(L.length,'lot')}</h2>${home?`<a class="lotsall" href="#${home}" data-illots="${key}">All lots in this market ›</a>`:''}</div><p class="small ilsub">${esc(t)} comes with other items in these. You buy or sell the whole lot.</p><div class="lotrow">${L.map(lotCard).join('')}</div></section>`);
  const a=app.querySelector('[data-ilgo]');if(a)a.onclick=e=>{e.preventDefault();const s=app.querySelector('#ilots');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
  const b=app.querySelector('[data-illots]');if(b)b.onclick=()=>{const S=mpSt(b.dataset.illots);S.t='lots';S.ls='sale';S.lg=''}}
@@ -15909,8 +16219,24 @@ const WLSORTS=[['mine','My order'],['added','Recently added'],['move','Biggest m
 const WLORDER=['video-games','modern-video-games','pinball-machines','arcade-machines','cell-phones','funko-pop','pokemon-tcg','magic-the-gathering','cars-and-trucks','classic-and-collector-cars'];
 const WLLINK={'funko-pop':['#funko','Pop'],'pokemon-tcg':['#pokemon','card'],'magic-the-gathering':['#mtg','card'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'arcade-machines':['#arcade','arcade game'],'cell-phones':['#phones','phone'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
 function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(market|ratings|reviews)$/,'')!==g.h)return;st.cond=g.c;st.ed=g.e;st.mode='market'}
-async function wlData(){
- const W=st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];
+/* WHERE THIS PRICE SITS (JD, Dec 15): on a listing or a want for a catalogued item, one strip under the price: the best price on
+   the other side, the spread, and this post's place in its own side. Same numbers as the Watchlist and the item board */
+async function ppSpread(key){let x=POSTREG[key]||st.savedPosts[key];if(!x){try{const c=JSON.parse(localStorage.getItem('ck-lastpost')||'null');if(c&&c.key===key)x=c}catch(e){}}if(!x||x.bk||x.open||!(+x.price>0))return;
+ const ref=hrefRef(x.href||'');if(!ref)return;const h=location.hash,want=x.side==='want',p=+x.price;
+ let r=null;for(let c=0;c<6&&!r;c++){const R=(await wlData([{ref,c,e:0}]))[0];if(!R)break;if(!x.cond||String(R.cl).startsWith(x.cond)||c===5)r=R;if(c===0&&!x.cond)break}
+ if(!r)r=(await wlData([{ref,c:0,e:0}]))[0];if(!r||location.hash!==h)return;
+ const pp=app.querySelector('.ppprice');if(!pp||app.querySelector('.lpx'))return;
+ const mine=(want?r.bids:r.asks).map(Math.round),n=Math.max(mine.length,(want?r.nW:r.nO)||0),k=mine.filter(v=>want?v>p:v<p).length+1,o0=want?r.ask:r.bid,other=o0==null?null:Math.round(o0);
+ const place=n<=1?(want?'The only want':'The only seller'):k===1?(want?`Top of ${n} wants`:`Lowest of ${n} sellers`):`${want?'Want':'Seller'} ${k} of ${n}`;
+ const sp=other!=null?(want?other-p:p-other):null;
+ const a=want?`<span class="lpa"><small>${esc(place)}</small><b>${money(p)}</b></span>`:`<span class="lpa${other==null?' none':''}"><small>Best want</small><b>${other!=null?money(other):'None yet'}</b></span>`;
+ const b=want?`<span class="lpb${other==null?' none':''}"><small>Lowest ask</small><b>${other!=null?money(other):'None yet'}</b></span>`:`<span class="lpb"><small>${esc(place)}</small><b>${money(p)}</b></span>`;
+ const s=document.createElement('a');s.className='lpx';s.href=r.href;s.setAttribute('aria-label',`${want?'This want':'This price'} ${money(p)}. ${place}. ${other!=null?(want?'Lowest ask ':'Best want ')+money(other)+', spread '+money(Math.max(0,sp)):'Nobody on the other side yet'}. Open the item's market`);
+ s.innerHTML=`${a}<span class="hmsp${sp!=null&&sp<=0?' ok':''}">${sp==null?'No spread yet':sp<=0?'Ready to deal':`Spread <b>${money(sp)}</b>`}</span>${b}`;
+ pp.parentNode.insertBefore(s,pp.nextSibling)}
+{const base=viewPost;viewPost=async function(key){const r=await base(key);try{await ppSpread(key)}catch(e){}return r}}
+async function wlData(W0){
+ const W=W0||st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];
  const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;const PKD=W.some(x=>x.ref.startsWith('pkmn:'))?await pkmnData():null;const MTD=await mtgCardsFor(W.map(x=>x.ref));const ARD=W.some(x=>x.ref.startsWith('arc:'))?await arcData():null;const PND=W.some(x=>x.ref.startsWith('phn:'))?await pnData():null;
  const [PB,CA,...GD]=await Promise.all([W.some(x=>x.ref.startsWith('pm:'))?load('data/pinball.json'):null,W.some(x=>x.ref.startsWith('car:'))?load('data/cars.json'):null,...gk.map(k=>load('data/p/'+k+'.json').catch(()=>null))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
@@ -15944,7 +16270,7 @@ function wlCalc(x,idx,D){
  const PRN=[...dealPrints(href,CL[c]),...M.prints];const last=PRN[0]?PRN[0].p:null,prev=PRN[1]?PRN[1].p:null,chg=last&&prev?(last-prev)/prev*100:0;
  const others=M.offers.filter(y=>!y.self&&y.d!=null);const near=others.length?Math.min(...others.map(y=>y.d)):null;
  const youBid=Wp.length&&Wp.find(y=>y.p===bid&&y.self),youAsk=Op.length&&Op.find(y=>y.p===ask&&y.self);
- return {x,idx,t,sub,cl:CL[c]+(edl?', '+edl:''),cat,href,h:href.slice(1),c,e,fair:M.fair,bid,ask,spread,spp:spread!=null?spread/mid*100:null,last,lastw:PRN[0]&&PRN[0].w,chg,near,nW:M.wants.length,nO:M.offers.length,youBid:!!youBid,youAsk:!!youAsk};
+ return {x,idx,t,sub,cl:CL[c]+(edl?', '+edl:''),cat,href,h:href.slice(1),c,e,fair:M.fair,bid,ask,spread,spp:spread!=null?spread/mid*100:null,last,lastw:PRN[0]&&PRN[0].w,chg,near,nW:M.wants.length,nO:M.offers.length,youBid:!!youBid,youAsk:!!youAsk,bids:Wp.map(y=>y.p),asks:Op.map(y=>y.p)};
 }
 const wlChg=v=>Math.abs(v)<.05?'<i class="wflat">0.0%</i>':`<i class="${v>0?'wup':'wdn'}">${v>0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</i>`;
 const WLUP='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15 L12 9 L18 15"/></svg>',WLDN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg>';
@@ -15969,6 +16295,7 @@ function wlRow(r,k,n){
  <button type="button" class="wlx" data-wlx="${r.idx}" aria-label="Remove ${esc(r.t)}, ${esc(r.cl)} from your watchlist">×</button></div></div>`;
  return `<div class="wlr"><a class="wlrow" href="${r.href}" data-wlgo="${r.idx}">
  <span class="wli"><b>${esc(r.t)}</b><small>${esc(r.sub)}, ${esc(r.cl)}</small><small class="wlm">${r.last!=null?`Last deal ${money(r.last)} ${wlChg(r.chg)}`:'No deals yet'}</small></span>
+ <span class="wsx${r.spread!=null&&r.spread<=0?' met':''}"><span class="wsa${r.bid==null?' none':''}"><b>${r.bid!=null?money(r.bid):'–'}</b><small>${r.youBid?'your want':'want'}</small></span><span class="wsp2">${r.spread==null?'No spread':r.spread<=0?'Ready to deal':money(r.spread)}</span><span class="wsb${r.ask==null?' none':''}"><b>${r.ask!=null?money(r.ask):'–'}</b><small>${r.youAsk?'your ask':'ask'}</small></span></span>
  <span class="wq a"><small>Top want</small><b>${r.bid!=null?money(r.bid):'None'}</b>${r.youBid?'<em>You</em>':''}</span>
  <span class="wq b"><small>Lowest ask</small><b>${r.ask!=null?money(r.ask):'None'}</b>${r.youAsk?'<em>You</em>':''}</span>
  <span class="wc wsp"><b>${sp}</b><small>${r.spp!=null&&r.spread>0?r.spp.toFixed(1)+'%':''}</small></span>
