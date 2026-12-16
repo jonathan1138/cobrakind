@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         T=('phone' if ph else 'desk')+('_light' if light else '_dark')+'_'+h
         ctx,pg,errs=page(b,ph,light,'');gfonts.use(pg)
         if not ph:pg.set_viewport_size({'width':1280,'height':1000})
-        pg.goto(BASE+'#'+h);pg.wait_for_timeout(3200)
+        pg.goto(BASE+'#'+h);pg.wait_for_timeout(3200);pg.evaluate('scrollTo(0,0)');pg.wait_for_timeout(700)
         r=pg.evaluate("(()=>{const g=document.querySelector('.ghead'),k=document.querySelector('.book.gbk');if(!g||!k)return null;const a=g.getBoundingClientRect(),c=k.getBoundingClientRect();return {over:Math.round(a.bottom-c.top),dl:Math.round(c.left-a.left),dr:Math.round(a.right-c.right),rad:getComputedStyle(g).borderTopLeftRadius,bg:getComputedStyle(g).backgroundColor}})()")
         print(T,r)
         if not r or r['over']<10 or abs(r['dl'])>1 or abs(r['dr'])>1:F+=1

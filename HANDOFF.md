@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797392735-2e1c (Dec 16: smaller L2 prices on phones)
+  - Latest version: 1797393890-0f0a (Dec 16: L2 inner scroll + lines; header holds still)
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2835,3 +2835,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - (live 1797392198-c969) Market `.mpcard` outlined 1.5px in its header colour (dark #0e1524, light grey).
 - (live 1797392419-0c95) `.bkexc` and `a.lotc`: picture block clip-path rounded to the card's top corners (Safari let hover-scaled tiles escape), and the edge line moved to an ::after drawn above the pictures.
 - (live 1797392735-2e1c) Phones: Level 2 prices 14.5px (top row 15.5px). Mock (not shipped): tools/mock/l2lines.css — middle line / middle + top/bottom.
+- (live 1797393890-0f0a) Level 2 + item Reviews ladders: all rows (CAP 1e9, no Show all) scrolling inside `.dpob` (phones min(62vh,560px),
+  desktop 640px), thin line top and bottom of the rows and one down the middle (background, attachment local). LF pull-up: a `.ghead`
+  with its own background is held/receded as one element (was: its children only, so the white card rode up). Tests: dec16/l2scroll.py,
+  dec16/tuckpull.py.
