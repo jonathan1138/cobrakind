@@ -16948,7 +16948,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 async function routePush(){const B=document.body;pushing=1;
  /* a picture of a page: a copy of #app pinned where #app sits, inside a viewport-sized layer (fixed bars in the copy stay put) */
  const pic=(id,z)=>{const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
-  const C=app.cloneNode(true);C.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));C.classList.add('ulapp');C.inert=true;/* keeps id=app so the #app styles still apply, like the back-swipe picture */
+  const C=app.cloneNode(true);C.classList.add('ulapp');C.inert=true;/* keeps every id (#app, #band ...) so their styles still apply, like the back-swipe picture; the real page comes first in the document, so lookups by id still find it */
   C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
   /* sit above the tab bar (a docked bar in the page rides over it), but clip to the space between the header and the tab icons */
   const hd=document.querySelector('header'),ti=document.querySelector('#tabbar a');
