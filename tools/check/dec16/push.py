@@ -16,18 +16,39 @@ with sync_playwright() as pw:
         print('link',href)
         cdp.send('Animation.setPlaybackRate',{'playbackRate':0.5})
         pg.evaluate("h=>{const a=[...document.querySelectorAll('#app a')].find(x=>x.getAttribute('href')===h&&x.offsetParent);a.click()}",href)
-        pg.wait_for_timeout(330);pg.screenshot(path=f'/tmp/ks/push_{tag}_mk.png')
-        had=pg.evaluate("!!document.getElementById('ckpushu')");print('mid ckpush',had)
+        
+        try:
+            pg.wait_for_selector('#ckpushu',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
+        except Exception:seen=False
+        pg.screenshot(path=f'/tmp/ks/push_{tag}_mk.png')
+        had=seen;print('mid ckpush',had)
         if not had:F+=1
         cdp.send('Animation.setPlaybackRate',{'playbackRate':1});pg.wait_for_timeout(2500)
         print('landed',pg.evaluate("location.hash"),pg.evaluate("!!document.getElementById('ckpushu')"))
+        # market list -> item
+        pg.goto(BASE+'#games');pg.wait_for_timeout(3000)
+        hh=pg.evaluate("(()=>{const a=[...document.querySelectorAll('#app a[href^=\"#g-\"]')].find(a=>a.offsetParent);a.scrollIntoView({block:'center'});return a.getAttribute('href')})()");print('item link',hh)
+        pg.wait_for_timeout(300);cdp.send('Animation.setPlaybackRate',{'playbackRate':0.5})
+        pg.evaluate("h=>{[...document.querySelectorAll('#app a')].find(x=>x.getAttribute('href')===h&&x.offsetParent).click()}",hh)
+        
+        try:
+            pg.wait_for_selector('#ckpushu',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
+        except Exception:seen=False
+        pg.screenshot(path=f'/tmp/ks/push_{tag}_it.png')
+        had=seen;print('mid item',had)
+        if not had:F+=1
+        cdp.send('Animation.setPlaybackRate',{'playbackRate':1});pg.wait_for_timeout(2500)
         # Level 2 row -> post
         pg.goto(BASE+'#g-snes-1887');pg.wait_for_timeout(3000)
         pg.evaluate("document.querySelector('.dpb').scrollIntoView({block:'start'})");pg.wait_for_timeout(500)
         cdp.send('Animation.setPlaybackRate',{'playbackRate':0.5})
         pg.evaluate("document.querySelectorAll('.dpb [data-dpk]')[2].click()")
-        pg.wait_for_timeout(330);pg.screenshot(path=f'/tmp/ks/push_{tag}_l2.png')
-        had=pg.evaluate("!!document.getElementById('ckpushu')");print('mid ckpush l2',had)
+        
+        try:
+            pg.wait_for_selector('#ckpushu',state='attached',timeout=2500);seen=True;pg.wait_for_timeout(150)
+        except Exception:seen=False
+        pg.screenshot(path=f'/tmp/ks/push_{tag}_l2.png')
+        had=seen;print('mid ckpush l2',had)
         if not had:F+=1
         cdp.send('Animation.setPlaybackRate',{'playbackRate':1});pg.wait_for_timeout(2500)
         h=pg.evaluate("location.hash");print('landed',h)

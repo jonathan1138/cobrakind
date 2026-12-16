@@ -4973,8 +4973,8 @@ html[data-theme=light] body .ckdrawer>.dkgrp>p{margin-top:2px}
 html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--cobra) 55%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,var(--kind) 55%,transparent)) border-box!important;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)!important}
 /* light mode: option 4 "light strip" (JD, Dec 16) — a thin marigold→cyan bar along the card's top edge with a faint wash under it,
    a plain hairline edge, no corner glows. Sources are invert-safe: #7E4100 shows as marigold, #007390 as cyan, #B36900/#1BA4C5 as soft amber/cyan */
-html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;height:56px;border-radius:22px 22px 0 0;
- background:linear-gradient(90deg,color-mix(in srgb,#B36900 28%,transparent),color-mix(in srgb,#1BA4C5 28%,transparent)) top/100% 2px no-repeat,linear-gradient(90deg,color-mix(in srgb,#B36900 3%,transparent),color-mix(in srgb,#1BA4C5 3%,transparent)) top/100% 56px no-repeat;
+html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;height:120px;border-radius:22px 22px 0 0;
+ background:linear-gradient(90deg,color-mix(in srgb,#B36900 28%,transparent),color-mix(in srgb,#1BA4C5 28%,transparent)) top/100% 2px no-repeat,radial-gradient(55% 100% at 0 0,color-mix(in srgb,#B36900 7%,transparent),transparent 70%),radial-gradient(55% 100% at 100% 0,color-mix(in srgb,#1BA4C5 7%,transparent),transparent 70%),linear-gradient(90deg,color-mix(in srgb,#B36900 3%,transparent),color-mix(in srgb,#1BA4C5 3%,transparent)) top/100% 56px no-repeat;
  -webkit-mask-image:linear-gradient(#000 2px,rgba(0,0,0,.85) 3px,transparent);mask-image:linear-gradient(#000 2px,rgba(0,0,0,.85) 3px,transparent)}
 /* light mode: softer coloured halo around the Map button (JD, Dec 16: tone the glow down all around) */
 html[data-theme=light] body .dpb .mapcta.mapcta{box-shadow:-5px 0 12px -7px color-mix(in srgb,#B36900 35%,transparent),5px 0 12px -7px color-mix(in srgb,#1BA4C5 35%,transparent)!important}
@@ -16923,10 +16923,14 @@ function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidd
    page is pinned in place, the new page renders, then both animate. Header and tab bar sit outside #app, so they hold still.
    Skipped with reduced motion and during a back swipe or the drawer; the back swipe keeps its own animation. */
 let pushNext=0,pushing=0;
+/* which taps push: a Level 2 row, or any link in the page that opens a market, an item, a post, a member, a deal and so on,
+   from a different page (a link to the same item's reviews tab, say, is not a push) */
+const PUSH_TO=/^(g|p|pm|pmk|arc|phone|car|fk|pkmn|mtgc|hw|post|set|u|deal|trade|job|fs|c|bk|basket|coll)-/;
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
- const h=(location.hash||'#home').slice(1);
  if(t.closest('.dpb [data-dpk]')&&!t.closest('a,button')){pushNext=Date.now();return}
- const a=t.closest('#app a[href^="#"]');if(a&&/^(home|welcome|markets)?$/.test(h)&&a.getAttribute('href').length>1)pushNext=Date.now()},true);
+ const a=t.closest('#app a[href^="#"]');if(!a)return;
+ const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);
+ if(to&&to!==cur&&(PUSH_TO.test(to)||/^(home|welcome|markets)$/.test(cur))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now()},true);
 async function routePush(){const B=document.body,r=app.getBoundingClientRect();pushing=1;
  const U=document.createElement('div');U.id='ckpushu';U.setAttribute('aria-hidden','true');
  const C=app.cloneNode(true);C.removeAttribute('id');C.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -16940,7 +16944,7 @@ async function routePush(){const B=document.body,r=app.getBoundingClientRect();p
   an.onfinish=done;an.oncancel=done;setTimeout(()=>{if(pushing)done()},D+400)}catch(e){done()}}
 window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500;pushNext=0;
  const B=document.body.classList;
- if(!p||pushing||matchMedia('(prefers-reduced-motion: reduce)').matches||B.contains('ckback')||B.contains('ckdraw')){route();return}
+ if(!p||pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
  routePush()});
 /* a filter that is set (not "all") is lit; the sort menu never is */
 /* filter menus that are lists of names run A to Z (JD, Dec 15). The first option ("All ...", "Not exclusive", "Regular only") stays

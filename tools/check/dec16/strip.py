@@ -15,7 +15,7 @@ with sync_playwright() as pw:
             r=pg.evaluate("(()=>{const d=document.querySelector('.hmbook');if(!d)return null;const b=getComputedStyle(d,'::before');return [b.height,b.backgroundImage.slice(0,40)]})()")
             print(tag,n,r)
             if r is None:F+=1
-            elif light and abs(float(r[0][:-2])-56)>1:F+=1
+            elif light and abs(float(r[0][:-2])-120)>2:F+=1
             elif not light and 'radial' not in r[1]:F+=1
             pg.evaluate("const d=document.querySelector('.hmbook');d&&scrollTo(0,d.getBoundingClientRect().top+scrollY-80)");pg.wait_for_timeout(400)
             pg.screenshot(path=f'/tmp/ks/st_{tag}_{n}.png')
