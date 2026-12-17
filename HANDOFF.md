@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797480929-62b3
+  - Latest version: 1797481248-5018
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2967,3 +2967,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   price block and Save/Share/More; Message <name> removed from the top (it stays in Posted by). Own baskets unchanged. Market stat
   tiles all on the Views background/edge (figure colours kept). Add to a basket: rows and item card white (dark #18223a), green Add
   (#acgo like #asgo). Snapshots also restore .pfh>.pfscroll, .bkexf, .bkexsc (Baskets sheet and card rows) (test bkback.py).
+
+- Dec 16 (late night): listings: Posted by/Sold by card moved above Listing title, tighter on phones (one-line details); the top
+  Message button reads "Message about this listing". Basket listings (visitors): Title and Description cards after Posted by (moved up
+  with it in the visitor layout), the hero no longer repeats the description; Save row spaced from the "how" line. Basket message
+  board opens on visit (st.cbShut remembers a close). PENDING: JD's pick of the listing hero mockups (tools/mock/lsthead.*:
+  1 photo then hero card, 2 photo inside the hero, 3 hero with fanned photos).
