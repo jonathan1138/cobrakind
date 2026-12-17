@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797481248-5018
+  - Latest version: 1797512804-a488
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2971,5 +2971,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (late night): listings: Posted by/Sold by card moved above Listing title, tighter on phones (one-line details); the top
   Message button reads "Message about this listing". Basket listings (visitors): Title and Description cards after Posted by (moved up
   with it in the visitor layout), the hero no longer repeats the description; Save row spaced from the "how" line. Basket message
-  board opens on visit (st.cbShut remembers a close). PENDING: JD's pick of the listing hero mockups (tools/mock/lsthead.*:
-  1 photo then hero card, 2 photo inside the hero, 3 hero with fanned photos).
+  board opens on visit (st.cbShut remembers a close). Listing hero mockups in tools/mock/lsthead.*; JD picked 1.
+
+- Dec 17: listing hero = mock option 1. .pphead.pphero is a tinted card (same look as the basket hero): seller row (.pphsel: avatar,
+  name, stars, deals/since, the For sale / Wanted label inline) then title, price, Message about this listing, Save/Share/Report.
+  The Sold by card stays below. Phone and desktop (desktop: the card is the left column beside the photo).

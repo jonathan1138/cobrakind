@@ -1327,6 +1327,16 @@ html.zopen,html.zopen body{overflow:hidden}
 .cv .ppart.v4>:not(.pm){transform:scale(1.4) translate(10%,8%)}
 .cv .ppuph.v4{object-fit:cover;padding:0;transform:scale(1.4);transform-origin:20% 70%}
 .pphead .ppside{margin-top:2px}
+/* listing hero (JD, Dec 17, mock option 1): seller, title, price and actions in one tinted card under the photo; written in the dark
+   theme's colours (light mode is the page inverted) */
+html body .ppw .pphead.pphero{padding:16px!important;border-radius:22px;background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,#B36900 14%,transparent),transparent 60%),radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,#1BA4C5 14%,transparent),transparent 60%),#18223a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 8px 24px -14px rgba(0,0,0,.6)}
+html body .ppw .pphero .pphsel{display:flex;gap:10px;align-items:center;min-width:0}
+html body .ppw .pphero .pphsel .av{width:40px;height:40px;font-size:14px;flex:none}
+html body .ppw .pphero .pphw{display:flex;flex-direction:column;min-width:0}
+html body .ppw .pphero .pphw b{font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}html body .ppw .pphero .pphw b .stars{font-size:11px}
+html body .ppw .pphero .pphw small{font-size:12.5px;color:var(--mist);line-height:1.35}
+html body .ppw .pphero .pphw small .ppside{display:inline!important;margin:0!important;padding:0!important;background:none!important;font-size:inherit!important;font-weight:600!important}
+html body .ppw .pphero h1{margin-top:10px!important}
 @media(max-width:760px){
 .ppcarw{order:1}.ppR .ppmkt{order:2}.pphead{order:3}.ppw .ppwho{order:4}.ppw .ppfacts{order:5}.ppdesc{order:6}
 .ppcar .ppwtag{top:10px}
@@ -12225,8 +12235,8 @@ async function viewPost(key){
  ${gs?`<p class="ppgone ${gs}" role="status">${gs==='sold'?'<b>Sold.</b> This item is off the market.':'<b>Sale pending.</b> A deal is in progress on this item, so it isn’t taking offers.'}</p>`:''}
  <div class="ppg ${want?'want':'offer'}${me?' minep':''}${gs?' gone':''}">
   <div class="ppL">
-   <div class="pphead">
-    <span class="ppside">${esc(x.label)}</span>
+   <div class="pphead pphero">
+    <div class="pphsel"><span class="av" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><span class="pphw"><b>${esc(who.n)}${me?' <span class="metag">You</span>':''} ${stars(who)}</b><small>${deals} deals, member since ${since} · <span class="ppside">${esc(x.label)}</span></small></span></div>
     <h1 class="clip" title="${esc(x.t)}">${esc(x.t)}</h1>
     ${BKW&&!(BK&&BK.priv)?`<p class="pplotp"><span>${want?'On a want list':'Part of a lot'}</span>No price on its own. ${want?'The bid covers':'The price covers'} all ${BK.n} together</p>`:`<div class="ppprice"><b class="${x.open&&!BKW?'open':''}">${esc(priceTxt)}</b><span>${BK&&BK.priv?'Your price when it goes public':BKW?(want?`Bid for the whole lot of ${BK.n}`:`The whole basket of ${BK.n}`):x.open?(want?'No price yet. Send them an offer':'Make them an offer'):want?'Will pay up to':generalTab?'':'Asking'}${!want&&x.vs&&!x.open?`, ${x.vs<0?Math.round(-x.vs*100)+'% under':Math.round(x.vs*100)+'% over'} fair value`:''}</span></div>`}
     ${BK?`<a class="ppbk2${want?' wb':''}" href="#basket-${esc(BK.id)}"><span class="bki">${BKICO(20)}</span><span class="bkt"><small>Part of basket</small><b>${esc(BK.name)}</b><em>${BK.staged?`${BK.n} item${BK.n===1?'':'s'} in your ${BK.vis==='show'?'showcase':'private basket'}. ${BK.priv?'Only you can see this listing.':'This one is public.'}`:`${BK.n} item${BK.n===1?'':'s'}, ${want?'bid':'whole basket'} ${BK.total==null?'open to price or trade':money(BK.total)}. ${BKW?(want?'Wanted only as a whole.':'Sold only as a whole.'):(want?'Single pieces welcome.':'Buy this piece, or the whole basket.')}`}</em></span><span class="bkgo">See the basket${CHEV}</span></a>`:''}
