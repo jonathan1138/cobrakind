@@ -6096,6 +6096,9 @@ html body #app#app .bxsh2.bxshowc .bxplac span{white-space:nowrap}
 html body #app#app .bxsh2.bxshowc .bxplac svg{flex:none;color:#B9A6FF}
 html body #app#app .bxsh2.bxshowc .bxplac b{font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B9A6FF}
 html body #app#app .bxsh2.bxshowc .bxplac span{font:400 12.5px Inter,sans-serif;color:var(--mist);margin-left:2px}
+/* (JD, Dec 17 pm) the Level 2 board card in light mode: one even grey border all the way round (sides joined to top and bottom), in
+   place of the marigold-to-cyan top strip that faded into an almost invisible side line. #33322f shows as light grey after the flip */
+html[data-theme=light] body #app#app#app#app .hmbook.dpb{border:1px solid transparent!important;border-width:1px!important;background:linear-gradient(#000,#000) padding-box,linear-gradient(#33322f,#33322f) border-box!important}
 /* (JD, Dec 17) market tabs (Activity / Top 100 / ...) as plain text tabs with a bar under the open one, and the time range (1D..1Y) in one
    grey track with a raised thumb; regular text, the open tab and range in bold. Dark-theme values (light mode is the inverted page) */
 html body :is(#app#app,#band#band) .mptabs{display:flex!important;gap:0!important;justify-content:space-between!important;padding:0 4px!important;margin:0 -6px 14px!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)!important;border:0!important;background:none!important}
@@ -10328,7 +10331,7 @@ function openBoardItem(b,done){
   const lo={verb:'send',over:mod?'Add item':'Send to moderators'};if(langBlock(box,[['[data-bi="t"]',f.t,1],['[data-bi="note"]',f.note],...[...box.querySelectorAll('[data-bf]')].map(i=>[i])],lo))return;
   b.items.push({id:Math.max(0,...b.items.map(x=>x.id))+1,t:f.t.trim(),f:f.f,fair:Number(String(f.fair).replace(/[^0-9.]/g,''))||0,note:f.note.trim(),lang:lo.held,status:mod?'live':'review',by:meName(),mine:1,ts:Date.now()});
   bSave();box.hidden=true;toast(mod?'Item added':'Sent to the moderators');done&&done()};
- box.hidden=false;box.querySelector('[data-bi="t"]').focus();
+ box.hidden=false;if(!matchMedia('(max-width:760px)').matches)box.querySelector('[data-bi="t"]').focus({preventScroll:true});
 }
 async function viewBoardItem(h,iid){
  boardsInit();const b=bFind(h);const it=b&&b.items.find(x=>x.id===iid);if(!b||!it||(it.status!=='live'&&!it.mine))return notFound();
@@ -12821,7 +12824,7 @@ function openAddCatalog(kind,title,onSent){
  };
  const keep=()=>{const sh=box.querySelector('.sheet'),y=sh?sh.scrollTop:0;draw();box.querySelector('.sheet').scrollTop=y};
  box.onclick=e=>{if(e.target===box)box.hidden=true};
- draw();box.hidden=false;(box.querySelector('[data-cf="title"]')).focus();
+ draw();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)(box.querySelector('[data-cf="title"]')).focus({preventScroll:true});
 }
 function openAddPhoto(it){
  const box=$('#intm');let photo='',label=it.kind==='pokemon'||it.kind==='mtg'?'Card front':it.kind==='pinball'?'Whole machine':it.kind==='arcade'?'Whole cabinet':it.kind==='phones'?'Front':'Box front',own=false;
@@ -15877,7 +15880,7 @@ function openNewColl(done,preset,opts){
  <div class="pblk"><p class="plab">How it is used</p><div class="bkvis sm" role="radiogroup" aria-label="How it is used" id="ncvis"></div><p class="small" id="ncvn"></p></div>
  <div class="pblk" id="ncphb"><p class="plab">Photos (optional)</p><div class="pphotos p5" id="ncph"></div><p class="small">Up to 5. The first one is the cover.</p></div>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="ncgo" disabled>Create basket</button></div></div>`;
- box.hidden=false;const n=$('#ncn');n.focus();const ph=[];
+ box.hidden=false;const n=$('#ncn');/* (JD, Dec 17) phones open at the top with no keyboard; tap the name to type */if(!matchMedia('(max-width:760px)').matches)n.focus({preventScroll:true});const ph=[];
  /* Go to market (JD, Dec 14): a third choice that posts it as soon as it can. An empty basket has no price, so it opens Add first;
     once something is in it the Go live sheet opens by itself with the price added up, and Post puts it on the market */
  const nIt=((opts&&opts.items)||[]).length;if(f.vis==='sale'||f.vis==='want')f.vis='mkt';
@@ -16634,7 +16637,10 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  const body=S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
  el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
  try{mpGrip()}catch(e){}
- const re=()=>{const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))};
+ /* (JD, Dec 17) changing tab keeps the board where it is: before the redraw the panel is held just tall enough that the page can stay
+    at the same scroll position (a shorter tab otherwise shrank the page under a docked board and it jumped) */
+ const re=()=>{const y=scrollY,dh=document.documentElement.scrollHeight,need=Math.ceil(y+innerHeight-(dh-el.offsetHeight));el.style.minHeight=need>0?need+'px':'';
+  mpMount(key).then(()=>{scrollTo(0,y);try{if(LF.on)lfApply()}catch(e){}})};
  const go=(t,k)=>{if(k){const p={t:S.t,v:S.v,vshown:S.vshown};ckStop({run:()=>{Object.assign(S,p);return mpMount(key)},after:()=>mpTileOpen(key,S,k,go)})}
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
