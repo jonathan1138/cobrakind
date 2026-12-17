@@ -14649,7 +14649,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     const FX=[];try{if(sn&&sn.fx){const F=app.querySelectorAll(FXB);sn.fx.forEach(([i,t,l,w])=>{const el=F[i];if(!el||el===J)return;FX.push([el,t,l,w,el.getAttribute('style')])})}}catch(e){}
     const pinF=()=>FX.forEach(([el,t,l,w])=>{el.style.setProperty('left',l+'px','important');el.style.setProperty('width',w+'px','important');el.style.setProperty('right','auto','important');pinAt(el,t)});
     const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k));FX.forEach(([el,,,,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)})};pinJ();pinF();
-    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();pinF();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
+    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
  window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
   freeze('ckback');const u=underlay();u.style.visibility='';const W=innerWidth;tween(0,W,420,EIO,x=>underPos(u,x),()=>land(u));return true};
@@ -17376,6 +17376,11 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
    if(k<1){requestAnimationFrame(step);return}if(go&&tgt){tgt.click()}clean()};
   requestAnimationFrame(step)};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{clean()},{passive:true})})();
+/* (JD, Dec 17 pm) the Join bar and bottom docks are only ever pinned (absolute, so they ride with the page) during a swipe back. If a pin
+   is ever left behind, the bar scrolls up the page and floats above the tab bar: free it as soon as no page move is running */
+(()=>{let t=0;const busy=()=>{const B=document.body.classList;return pushing||B.contains('ckback')||B.contains('cklanding')||B.contains('ckpushing')||B.contains('ckdraw')};
+ const free=()=>{if(busy())return;document.querySelectorAll('body>#app .joinrow[data-join=item],body>#app .dock').forEach(el=>{if(el.style.getPropertyValue('position')==='absolute'){['position','bottom','top','left','width','right'].forEach(k=>el.style.removeProperty(k))}})};
+ addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(free,120)},{passive:true});addEventListener('ck:routed',()=>setTimeout(free,2000));document.addEventListener('touchend',()=>setTimeout(free,400),{passive:true})})();
 /* (JD, Dec 17) safety net: a slide still marked as running 3.6s after it began (2.5s page + frames + 420ms slide, with room) is cleared (pictures removed, real page shown), checked
    when the page settles, comes back to view, or is touched */
 function ckUnstick(){const B=document.body;if(!B.classList.contains('ckpushing')||performance.now()-pushT<3600)return;
