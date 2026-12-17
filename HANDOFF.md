@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797475019-3469
+  - Latest version: 1797476777-2a89
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2936,3 +2936,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   re-opens the page if let go early. The touch's element leaves the page when the page is redrawn, so the finger is also heard on
   that element (window stops hearing it). Back slide (routePush back) 480ms with a gentle ease; back arrow glide 480ms; swipe glide
   420-900ms. Test: dec16/liveback.py.
+
+- Dec 16 (late evening): JD's iPhone has Reduce Motion ON. Page/card movement must IGNORE it (decided Dec 15, commit 1e9c87d).
+  The new transition code had brought the checks back (phone slides became plain swaps; tween() made swipe glides 1ms). Now:
+  RMO()=>false in the transition block, tween() has no reduce check, pop-up open/close/drawer ignore it. Decorative pulses still
+  respect it. NEVER add a prefers-reduced-motion check to page movement again. Test: dec16/rmo.py (emulates reduce).
+  Also: stuck-transition guard (pushing resets after 8s, pushT); no scroll bars anywhere (html,html *{scrollbar-width:none} +
+  ::-webkit-scrollbar none; test dec16/noscroll.py); every .bxsvw (basket flip control preview side) grey, edge to edge in pull-ups.

@@ -45,7 +45,7 @@ html[data-theme=light] .pqty .qstep{background:#000}
 @keyframes ckfadein{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){html body #intm.ckopen>.sheet,html body .dsbg:not(.ckclosing)>.dsheet{animation:ckshup .34s cubic-bezier(.2,.8,.2,1)}}
 @media(min-width:761px){html body #intm.ckopen>.sheet,html body .dsbg:not(.ckclosing)>.dsheet{animation:cklift .26s cubic-bezier(.2,.8,.2,1)}}
-@media(prefers-reduced-motion:reduce){html body #intm.ckopen>.sheet,html body .dsbg:not(.ckclosing)>.dsheet{animation:ckfadein .2s ease}}
+/* page and card movement ignores the phone's Reduce Motion setting (JD has it on and wants the motion; Dec 15 decision, commit 1e9c87d) */
 html body .ckpushl>#app.ulapp{position:absolute!important;margin:0!important;min-height:0!important;z-index:auto!important;box-shadow:none!important;opacity:1!important;transform:none!important}
 .ckpushl{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:var(--pg);will-change:transform}
 #ckpushn:not(.ckunderp),#ckpushu.ckpop{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
@@ -989,6 +989,8 @@ html,body{touch-action:pan-y pinch-zoom;position:relative;width:100%}
 .lvls,.hlist,.half .list,.msgs,nav.thl,.sheet,.cdl{scrollbar-width:none}
 .lvls::-webkit-scrollbar,.hlist::-webkit-scrollbar,.half .list::-webkit-scrollbar,.msgs::-webkit-scrollbar,nav.thl::-webkit-scrollbar,.sheet::-webkit-scrollbar,.cdl::-webkit-scrollbar{display:none;width:0;height:0}
 @media(max-width:760px){html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}html{scrollbar-width:none}}
+/* (JD, Dec 16) no scroll bars anywhere, on any screen: every list, panel, sheet and page scrolls without a visible bar */
+html,html *{scrollbar-width:none!important}html::-webkit-scrollbar,html *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
 
 /* header search */
 .srch input{color:var(--bone);font-family:Inter,sans-serif;transition:border-color .15s,box-shadow .15s,background .15s}
@@ -5077,7 +5079,7 @@ html body .ckdrawer.pop{z-index:70;width:min(340px,88vw);transform:translateX(-1
 html body .ckdrawer.pop.in{transform:none}
 html body .ckscrim.popsc{z-index:69;transition:opacity .26s;opacity:0}
 html body .ckscrim.popsc.in{opacity:1;pointer-events:auto}
-@media(prefers-reduced-motion:reduce){html body .ckdrawer.pop,html body .ckscrim.popsc{transition:none}}
+
 
 /* desktop pop-out sits below the header, so ☰ stays in reach to close it again */
 @media(min-width:761px){html body .ckdrawer.pop{top:var(--hdh,65px);padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}html body .ckscrim.popsc{top:var(--hdh,65px)}}
@@ -7117,6 +7119,9 @@ html[data-theme=light] body .pfw>.pfh.pfh{background:#000!important}
 html body .pfh .pfscroll>.bxsp.pfsplit{margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important}
 html body .pfh .pfsplit>.bxsvw{background:#0e1524!important;margin:-1px -14px 0 0;padding-right:14px}
 html[data-theme=light] body .pfh .pfsplit>.bxsvw{background:#16171b!important}
+/* (JD, Dec 16) every basket flip control: the preview side (right) is grey, out to the card's right edge */
+html body .bxsvw{background:#0e1524!important}html[data-theme=light] body .bxsvw{background:#16171b!important}
+html body .pfh .pfscroll>.bxsp:not(.pfsplit)>.bxsvw{margin-right:-14px;padding-right:14px}
 /* (JD, Dec 16) a basket you browse ("In this basket"): the same look as your Holdings card. White card and list, the
    preview column grey down to the card's edges, the lines edge to edge */
 html body section.bxsec.bxsplit{background:#18223a!important;overflow:hidden}
@@ -7343,7 +7348,7 @@ html body .bkall2 .bka2b .bka2s{flex:1;min-width:0}
 html body #intm:has(>.sheet.pfpsh){-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;background:rgba(14,21,36,.34)!important;align-items:flex-end!important}
 html body #intm>.sheet.pfpsh{height:90vh;height:90dvh;max-height:none!important;margin:auto auto 0!important;border-radius:22px 22px 0 0!important;overflow:auto;animation:pfpup .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes pfpup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){html body #intm>.sheet.pfpsh{animation:none}}
+
 @media(min-width:761px){
  html body #intm>.sheet.pfpsh{width:min(1100px,calc(100% - 48px))}
  .pfpsh .pfpw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
@@ -14317,7 +14322,8 @@ let drawerOn=false,navFromDrawer=false,dkMineOpen=false;
 let pulling=false,anim=0,curP=0,pinned=[],frozen=null;
 const EIO=k=>-(Math.cos(Math.PI*k)-1)/2,EOUT=k=>1-Math.pow(1-k,3);
 const tms=(dist,full,lo,hi)=>Math.round(lo+(hi-lo)*Math.min(1,Math.abs(dist)/full));
-function tween(from,to,ms,ease,step,done){cancelAnimationFrame(anim);if(matchMedia('(prefers-reduced-motion: reduce)').matches)ms=1;pulling=true;const t0=performance.now();const f=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/ms));step(from+(to-from)*ease(k));if(k<1)anim=requestAnimationFrame(f);else{pulling=false;done&&done()}};anim=requestAnimationFrame(f)}
+/* page movement ignores Reduce Motion (JD, Dec 15/16): a 1ms glide made swipe back jump */
+function tween(from,to,ms,ease,step,done){cancelAnimationFrame(anim);pulling=true;const t0=performance.now();const f=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/ms));step(from+(to-from)*ease(k));if(k<1)anim=requestAnimationFrame(f);else{pulling=false;done&&done()}};anim=requestAnimationFrame(f)}
 /* While pulled, the page is frozen into a screen-sized window (position:fixed, its own scroll offset), so the phone
    moves one screen-sized layer instead of the whole long page. Fixed bars inside it (the I want / I have dock) are
    measured first, then pinned in place so they ride along. */
@@ -17075,8 +17081,10 @@ function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidd
             beside the list, cross-fade in place so the parts that stay the same do not blink.
    Reduce Motion: everything becomes a short cross-fade. Pop-up cards rise from the bottom on phones and drop away when they close
    (fade and lift on desktop). The back swipe and the drawer keep their own gesture-driven motion. */
-let pushing=0,navNext=null;
-const PHONE_L=()=>matchMedia('(max-width:760px)').matches,RMO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pushing=0,navNext=null,pushT=0;
+/* RMO: page and card movement deliberately ignores the phone's Reduce Motion setting. JD keeps it on and wants the slides
+   (Dec 15, commit 1e9c87d; reintroduced by mistake and removed again Dec 16 evening). Decorative pulses still respect it. */
+const PHONE_L=()=>matchMedia('(max-width:760px)').matches,RMO=()=>false;
 const TABSEL='[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfview,.lmtabs,.modesw,.kindsw,.pside';
 /* a picture of the page: a copy of #app pinned where #app sits (ids kept so its styles apply; the real page comes first in the
    document, so lookups by id still find it), with every scrolled box scrolled the same, clipped between the header and the tab icons */
@@ -17092,15 +17100,15 @@ const twoFrames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFra
 /* cross-fade: the picture of the old page sits on top and dissolves into the new one */
 function xfadeOut(P,ms){if(!P||!P.isConnected)return;let gone=0;const rm=()=>{if(gone)return;gone=1;P.remove()};
  try{const a=P.animate([{opacity:1},{opacity:0}],{duration:ms||160,easing:'ease-out',fill:'forwards'});a.onfinish=rm;a.oncancel=rm}catch(e){rm()}setTimeout(rm,(ms||160)+400)}
-async function routeXfade(){pushing=1;const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;xfadeOut(P,180)}
+async function routeXfade(){pushing=1;pushT=performance.now();const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;xfadeOut(P,180)}
 /* phones, a new section (bottom bar, market chooser) or a page change with no tap behind it: the page you were on stays in view until
    the new one is drawn, then swaps in one frame. No fade: a fade out left the screen empty while a page loaded (JD, Dec 16) */
-async function routeHold(){pushing=1;const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;P.remove()}
+async function routeHold(){pushing=1;pushT=performance.now();const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;P.remove()}
 window.ckNavNext=k=>{navNext={k,ts:Date.now()}};
 /* for the swipe back when there is no picture of the page before: hold page changes to a plain swap, and take a picture */
-window.ckHold=v=>{pushing=v?1:0};window.ckPicW=(id,z)=>ckPic(id,z);
+window.ckHold=v=>{pushing=v?1:0;pushT=performance.now()};window.ckPicW=(id,z)=>ckPic(id,z);
 /* slide: forward (back=false) the new page comes in from the right over the old one; back, the old page goes off to the right */
-async function routePush(back){const B=document.body;pushing=1;
+async function routePush(back){const B=document.body;pushing=1;pushT=performance.now();
  const O=ckPic('ckpushu',back?10:4);B.classList.add('ckpushing');
  try{await route()}catch(e){}
  await twoFrames();
@@ -17115,7 +17123,7 @@ async function routePush(back){const B=document.body;pushing=1;
   const an=N.animate(back?UNDER:TOP,{duration:D,easing:ease,fill:'forwards'});
   an.onfinish=done;an.oncancel=done;setTimeout(done,D+500)}catch(e){done()}}
 /* fade through: out quickly, swap, in (with a small lift on desktop) */
-async function routeFade(lift){pushing=1;const fin=()=>{pushing=0;app.style.opacity='';app.style.transform=''};
+async function routeFade(lift){pushing=1;pushT=performance.now();const fin=()=>{pushing=0;app.style.opacity='';app.style.transform=''};
  try{const o=app.animate([{opacity:1},{opacity:0}],{duration:90,easing:'ease-in',fill:'forwards'});await o.finished.catch(()=>{});
   try{await route()}catch(e){}o.cancel();app.style.opacity='0';
   await new Promise(r=>requestAnimationFrame(r));app.style.opacity='';
@@ -17138,6 +17146,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(ctl&&t.closest('#app,#intm,.dsbg'))navNext={k:'fwd',ts:now}},true);
 window.addEventListener('hashchange',()=>{const n=navNext&&Date.now()-navNext.ts<1500?navNext:null;navNext=null;
  const B=document.body.classList;
+ /* a transition that never finished (8s) must not switch every later one off */
+ if(pushing&&performance.now()-pushT>8000)pushing=0;
  if(pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
  const k=n?n.k:'auto';
  if(k==='tab'){route();return}
@@ -17260,7 +17270,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
 /* pop-up cards: mark #intm for the moment it opens so its card rises in (CSS .ckopen) */
 (()=>{const m=document.getElementById('intm');if(!m)return;let was=m.hidden,t=0;
  /* closing: a copy of the card stays for a moment and drops away (phones) or fades and sinks a little (desktop) */
- let shut=null;const drop=(node,sheet)=>{const ph=matchMedia('(max-width:760px)').matches,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let gone=0;const end=()=>{if(gone)return;gone=1;node.remove();if(shut===node)shut=null};
+ let shut=null;const drop=(node,sheet)=>{const ph=matchMedia('(max-width:760px)').matches,rm=false;let gone=0;const end=()=>{if(gone)return;gone=1;node.remove();if(shut===node)shut=null};
   try{if(ph&&!rm&&sheet){node.style.background='transparent';node.style.backdropFilter='none';node.style.webkitBackdropFilter='none';
     const a=sheet.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});a.onfinish=end}
    else{const a=node.animate([{opacity:1},{opacity:0}],{duration:rm?120:160,easing:'ease-in',fill:'forwards'});if(sheet&&!rm)sheet.animate([{transform:'none'},{transform:'translateY(12px)'}],{duration:160,easing:'ease-in',fill:'forwards'});a.onfinish=end}}catch(e){end()}
