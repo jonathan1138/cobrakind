@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797477241-847c
+  - Latest version: 1797477646-97d5
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2947,3 +2947,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (late): swipe-back shadow was a wide white glow in light mode (black shadow inverted). Now a small plain shadow
   -4px 0 12px (dark rgba(0,0,0,.28); light written in white .14) on the swiped page and #cklive. Swipe finish after letting go:
   200-380ms ease-out (a flick > .5px/ms also completes); back arrow glide 380ms; back slide 400ms.
+
+- Dec 16 (late): one pace, 420ms: page slides forward and back (routePush D=420), back arrow glide 420, phone side menu
+  (drawerTo tms 240-420, was up to 700). Menu dim (.ckscrim) in light mode is written in white (.22) so it shows as a dark dim,
+  not a white glow. Swipe finish after letting go stays 200-380ms (JD asked for it quicker).
