@@ -41,12 +41,11 @@ html[data-theme=light] .pqty .qstep{background:#000}
 .pqty .qstep output{min-width:34px;text-align:center;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pqty .qhint{margin:6px 0 0}
 .qtyb{display:inline-block;margin:0 2px 0 0;padding:1px 7px;border-radius:999px;font:600 11.5px/1.5 Inter,sans-serif;background:rgba(255,255,255,.1);color:var(--bone);vertical-align:2px}
-@media(min-width:761px){html.ckpanefade .inbox>.thpane{animation:ckfadein .28s ease}}
 @keyframes cklift{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes ckfadein{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:ckshup .34s cubic-bezier(.2,.8,.2,1)}}
-@media(min-width:761px){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:cklift .26s cubic-bezier(.2,.8,.2,1)}}
-@media(prefers-reduced-motion:reduce){html body #intm.ckopen>.sheet,html body .dsbg>.dsheet{animation:ckfadein .2s ease}}
+@media(max-width:760px){html body #intm.ckopen>.sheet,html body .dsbg:not(.ckclosing)>.dsheet{animation:ckshup .34s cubic-bezier(.2,.8,.2,1)}}
+@media(min-width:761px){html body #intm.ckopen>.sheet,html body .dsbg:not(.ckclosing)>.dsheet{animation:cklift .26s cubic-bezier(.2,.8,.2,1)}}
+@media(prefers-reduced-motion:reduce){html body #intm.ckopen>.sheet,html body .dsbg:not(.ckclosing)>.dsheet{animation:ckfadein .2s ease}}
 html body .ckpushl>#app.ulapp{position:absolute!important;margin:0!important;min-height:0!important;z-index:auto!important;box-shadow:none!important;opacity:1!important;transform:none!important}
 .ckpushl{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:var(--pg);will-change:transform}
 #ckpushn:not(.ckunderp),#ckpushu.ckpop{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
@@ -956,6 +955,11 @@ body.ckdraw header{background:var(--pg)!important}
 .ckunder>.ulapp{position:absolute;left:0;right:0}
 html body .ckunder>#app.ulapp{position:absolute!important;left:0!important;right:0;z-index:auto!important;box-shadow:none!important;min-height:0!important}
 .ckshade{position:absolute;inset:0;background:#04070D;opacity:.55;z-index:3}
+/* light mode is the dark page inverted: a white shade shows as a dark dim (a dark one would wash the page white) (JD, Dec 16) */
+html[data-theme=light] .ckshade{background:#fff}
+/* (JD, Dec 16) no long-press previews, callouts or image drags on links, pictures or buttons */
+html,html body,html body *{-webkit-touch-callout:none}
+html body img,html body a{-webkit-user-drag:none}
 .ckdrawer{position:fixed;left:0;top:0;bottom:0;z-index:1;width:var(--dw,80vw);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#131C30,#0A101D);padding:calc(16px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)) 14px;scrollbar-width:none}
 .ckdrawer::-webkit-scrollbar{display:none}
 .ckscrim{position:fixed;top:0;bottom:0;right:0;left:0;z-index:60;background:rgba(5,8,15,.55);opacity:0;pointer-events:none;touch-action:none}
@@ -5444,7 +5448,7 @@ html body .joinrow{display:none}
  html body #app .joinrow[data-join=item] .jt b{font-size:15px!important;flex:none}
  html body #app .joinrow[data-join=item] .jt small{font-size:13px;overflow:hidden;text-overflow:ellipsis}
  html body #app .joinrow[data-join=item]>i{width:26px;height:26px;font-size:16px}
- html body:has(#app .joinrow[data-join=item]){padding-bottom:calc(var(--tbh,calc(55px + env(safe-area-inset-bottom))) + 52px)}
+ html body:has(>#app .joinrow[data-join=item]){padding-bottom:calc(var(--tbh,calc(55px + env(safe-area-inset-bottom))) + 52px)}
 }
 /* the bar is a solid colour, not a gradient (JD): the grey of the selected This market / Reviews tab, a little darker
    (#262C3A is that tab: white 10% on the page). The join sheet is almost the page colour (a touch of the tab grey). Light values are pre-flip. */
@@ -6616,7 +6620,7 @@ html body .thpane .flow .fb{height:30px!important;min-height:30px!important;padd
 html body .thpane .flow .fb:is(.txt,.no){padding:0 6px!important}
 #dsheet .flh{max-height:50vh;margin:4px 0 12px;padding:0;border:0}
 
-@media(max-width:760px){html body:has(#app>.w.inroom){padding-bottom:0!important}html body #app:has(>.w.inroom){padding-bottom:0!important}}
+@media(max-width:760px){html body:has(>#app>.w.inroom){padding-bottom:0!important}html body #app:has(>.w.inroom){padding-bottom:0!important}}
 /* the guidance box's buttons in the same muted deal colours as the rest */
 html body .thpane .flow .fb.ok{background:var(--mbuy)!important;border-color:transparent!important;color:#0B0A08!important}
 html body .thpane .flow .fb.trd{background:var(--mtrd)!important;border-color:transparent!important;color:#0B0A08!important}
@@ -7145,7 +7149,7 @@ html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html
  html[data-theme=light] body .pfw>.pfh,html[data-theme=light] body .book.gbk,html[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(255,255,255,.09)!important}
  html body .attop>.lfsh{display:none!important}
  /* a pinned sheet ends the page: no rubber-band bounce past the dock, which slid it under the header for a moment */
- html:has(.pfw>.pfh.mppin),html:has(#band.mpband .hotb.mpb.mppin),html:has(.pfw>.pfh.mppin) body,html:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}}
+ html:has(body>#app .pfw>.pfh.mppin),html:has(body>#app #band.mpband .hotb.mpb.mppin),html:has(body>#app .pfw>.pfh.mppin) body,html:has(body>#app #band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}}
 /* holdings item cards: white on the white sheet, each with its own thin grey ring */
 html body .pfw .pfr{position:relative}
 html body .pfw .pfr::after{display:none}
@@ -7164,7 +7168,7 @@ html body #band.mpband .hotb.mpb.mppin>.mppanel{border-bottom-left-radius:12px;b
    top bar's colour just above its top edge, and the receding page is hidden once the sheet is up. The docked list fades out at the bottom
    instead of cutting a card in half */
 @media(max-width:760px){
- html:has(.pfw>.pfh.attop) .lfx,html:has(.book.gbk.attop) .lfx,html:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
+ html:has(body>#app .pfw>.pfh.attop) body>#app .lfx,html:has(body>#app .book.gbk.attop) body>#app .lfx,html:has(body>#app #band.mpband .hotb.mpb.attop) body>#app .lfx{opacity:0!important}
  html body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
  html body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}}
 /* BASKETS ON DESKTOP (JD, Dec 14): full width, header summary, three kinds side by side, workbench. Phones keep the single column */
@@ -7848,8 +7852,8 @@ html.deskcards body .pfw>.pfh,html.deskcards body .book.gbk,html.deskcards body 
   box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(0,0,0,.35)!important}
 html.deskcards[data-theme=light] body .pfw>.pfh,html.deskcards[data-theme=light] body .book.gbk,html.deskcards[data-theme=light] body #band.mpband .hotb.mpb{box-shadow:inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,calc(.18 * var(--sq,1))),0 6px 18px rgba(255,255,255,.09)!important}
 html.deskcards body .attop>.lfsh{display:none!important}
-html.deskcards:has(.pfw>.pfh.mppin),html.deskcards:has(#band.mpband .hotb.mpb.mppin),html.deskcards:has(.pfw>.pfh.mppin) body,html.deskcards:has(#band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}
-html.deskcards:has(.pfw>.pfh.attop) .lfx,html.deskcards:has(.book.gbk.attop) .lfx,html.deskcards:has(#band.mpband .hotb.mpb.attop) .lfx{opacity:0!important}
+html.deskcards:has(body>#app .pfw>.pfh.mppin),html.deskcards:has(body>#app #band.mpband .hotb.mpb.mppin),html.deskcards:has(body>#app .pfw>.pfh.mppin) body,html.deskcards:has(body>#app #band.mpband .hotb.mpb.mppin) body{overscroll-behavior-y:none}
+html.deskcards:has(body>#app .pfw>.pfh.attop) body>#app .lfx,html.deskcards:has(body>#app .book.gbk.attop) body>#app .lfx,html.deskcards:has(body>#app #band.mpband .hotb.mpb.attop) body>#app .lfx{opacity:0!important}
 html.deskcards body .pfw>.pfh.mppin>.pfscroll{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)}
 html.deskcards body .pfw>.pfh.mppin>.pfscroll.scd{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 30px),transparent)}
 html.deskcards body .pfw .pfh .pfscroll.pfspv{padding-bottom:4px}
@@ -8289,7 +8293,10 @@ html:not([data-theme=light]) body .glpin{background:rgba(255,255,255,.06)!import
 <div class="modal ckask" id="ckask" hidden></div>
 <script>
 {
-const $=s=>document.querySelector(s);
+/* pictures of pages (the page underneath a swipe, a page mid-slide) are copies that keep their ids for styling; lookups skip them */
+const CKCOPY='.ulapp,.ulmodal,.ckunder,.ckpushl';
+const $=s=>{const e=document.querySelector(s);if(!e||!e.closest||!e.closest(CKCOPY))return e;for(const x of document.querySelectorAll(s))if(!x.closest(CKCOPY))return x;return null};
+const $real=s=>[...document.querySelectorAll(s)].filter(x=>!x.closest(CKCOPY));
 const app=$('#app');
 /* initials (JD, Dec 14): first letters of the first and last word, so "Jonathan Dee" is JD, not JO */
 const iniOf=n=>{const w=String(n||'').replace(/[^\p{L}\p{N}\s]/gu,'').trim().split(/\s+/).filter(Boolean);return (w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||'JD').slice(0,2)).toUpperCase()};
@@ -8691,6 +8698,8 @@ function postChipWrap(root){(root||document).querySelectorAll('.sheet.post .pchi
 addEventListener('resize',()=>{try{postChipWrap()}catch(e){}});
 function setTbh(){const t=document.querySelector('.tabbar');if(t&&t.offsetHeight){document.documentElement.style.setProperty('--tbh',t.offsetHeight+'px');const L=[...t.querySelectorAll('a')].filter(a=>a.offsetWidth).pop();if(L){const r=L.getBoundingClientRect();document.documentElement.style.setProperty('--jpx',Math.round(innerWidth-(r.left+r.width/2))+'px')}}}
 addEventListener('resize',()=>requestAnimationFrame(setTbh));addEventListener('hashchange',()=>setTimeout(setTbh,60));setTimeout(setTbh,300);
+/* (JD, Dec 16) the bottom bar can change height with no resize (the browser's own bars, the home-bar area): the join bar follows it */
+try{const t=document.querySelector('.tabbar');if(t&&window.ResizeObserver)new ResizeObserver(()=>setTbh()).observe(t);if(window.visualViewport)visualViewport.addEventListener('resize',()=>requestAnimationFrame(setTbh))}catch(e){}
 function openJoin(o){const box=$('#intm');if(!box)return;const lab=(b,d)=>b?(b.querySelector('b')||b).textContent.trim():d;
  const A=lab(o.a,o.rt?'Good Stuff':'Post a want'),Bl=lab(o.b,o.rt?'Not for me':'Place a sell');
  box.innerHTML=`<div class="sheet post dtsheet gosheet joinsheet${o.rt?' jrt':''}" role="dialog" aria-modal="true" aria-labelledby="jn-h" aria-describedby="jn-d">
@@ -8803,7 +8812,7 @@ async function renderBand0(){
 /* the market board's posts as a map: same rows, same post keys, nearest first, at most 150 a side */
 /* the board's Map pill: level with the two headings and always on the board's centre line (JD, Dec 7); it only gets
    tighter when a heading would run into it. The divider starts below the headings */
-function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');if(!sp)return;try{glassHeads()}catch(e){}   /* measure the headings as they will be drawn, so the pill does not hop when their glass is applied */
+function placeBandMap(){const sp=$('#band .split.hasmap');if(!sp)return;try{glassHeads()}catch(e){}   /* measure the headings as they will be drawn, so the pill does not hop when their glass is applied */
  const m=sp.querySelector('.bmapc'),ha=sp.querySelector('.half.a>h3'),hb=sp.querySelector('.half.b>h3');if(!m||!ha||!hb)return;
  const tr=h=>{const n=[...h.childNodes].find(c=>c.nodeType===3&&c.textContent.trim());if(!n)return null;const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect()};
  const A=tr(ha),B=tr(hb);if(!A||!B||!A.width)return;const s=sp.getBoundingClientRect();
@@ -8817,7 +8826,7 @@ function placeBandMap(){const sp=document.querySelector('#band .split.hasmap');i
 addEventListener('resize',()=>{if(placeBandMap.f)return;placeBandMap.f=requestAnimationFrame(()=>{placeBandMap.f=0;placeBandMap()})});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeBandMap);
 /* the item board's Map pill: on the board's centre line (JD, Dec 7), level with "Wants Highest first" / "Offers Lowest first" */
-function placeL2Map(){const h=document.querySelector('#app .book>.bkh'),m=h&&h.querySelector('.smap .mapcta');if(!m)return;const ka=h.querySelector('.ka'),kb=h.querySelector('.kb');if(!ka||!kb)return;
+function placeL2Map(){const h=$('#app .book>.bkh'),m=h&&h.querySelector('.smap .mapcta');if(!m)return;const ka=h.querySelector('.ka'),kb=h.querySelector('.kb');if(!ka||!kb)return;
  m.style.transform='';const ext=el=>{const r=document.createRange();r.selectNodeContents(el);const R=[...r.getClientRects()].filter(x=>x.width>0);return R.length?{l:Math.min(...R.map(x=>x.left)),r:Math.max(...R.map(x=>x.right)),t:Math.min(...R.map(x=>x.top)),b:Math.max(...R.map(x=>x.bottom))}:null};
  const A=ext(ka),B=ext(kb);if(!A||!B)return;const M=m.getBoundingClientRect(),H=h.getBoundingClientRect();if(B.l-A.r<M.width+8)return;
  const dx=(H.left+H.right)/2-(M.left+M.right)/2,dy=((A.t+A.b)/2+(B.t+B.b)/2)/2-(M.top+M.bottom)/2;m.style.transform=`translate(${Math.round(dx*2)/2}px,${Math.round(dy*2)/2}px)`}
@@ -8826,7 +8835,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeL2Map);
 function bandMapCtx(K,d){const jobs=K[0]==='jwants';const lab=t=>{t=(t||'').replace(/ near you$/,'');return t==='Offered'?'Sellers':t==='Wanted'?'Wants':t};
  const mk=(kind,x)=>{const pk=regPost(kind,x);const w=byOf(x,pk);return {p:x.price,pt:x.open?(x.pt||OT(kind!==K[0])):(x.pt||money(x.price)),who:w.n,d:x.mine?.6:x.d,k:pk,t:x.t,remote:x.d==null||x.where==='Remote',sel:`#band a[href="#post-${pk}"]`}};
  const side=(L,kind)=>[...L].filter(x=>x.d!=null).sort((a,b)=>(a.d||0)-(b.d||0)).slice(0,150).map(x=>mk(kind,x)).filter(r=>goneOf(r.k)!=='sold');
- const cr=document.querySelector('#app .crumb'),h1=document.querySelector('#app h1');const nm=(cr&&cr.innerText.split('/').pop().trim())||(h1?h1.innerText.replace(/\s+/g,' ').trim():'');return {title:nm||'Near you',sub:jobs?'People looking for work and employers hiring near you.':`${lab(BAND.titles[0])} and ${lab(BAND.titles[1]).toLowerCase()}, near you.`,
+ const cr=$('#app .crumb'),h1=$('#app h1');const nm=(cr&&cr.innerText.split('/').pop().trim())||(h1?h1.innerText.replace(/\s+/g,' ').trim():'');return {title:nm||'Near you',sub:jobs?'People looking for work and employers hiring near you.':`${lab(BAND.titles[0])} and ${lab(BAND.titles[1]).toLowerCase()}, near you.`,
   seed:'band'+location.hash+(BAND.scope?BAND.scope():''),itemFirst:true,labA:lab(BAND.titles[0]),labB:lab(BAND.titles[1]),wants:side(d.a,K[0]),offers:side(d.b,K[1])}}
 function closeMenus(){document.querySelectorAll('.menu').forEach(m=>{m.hidden=true;const b=m.previousElementSibling;b&&b.setAttribute('aria-expanded','false')})}
 document.addEventListener('click',e=>{if(!e.target.closest('.sortw'))closeMenus()});
@@ -9121,7 +9130,7 @@ async function vwOn(id){const base=(location.hash||'#home').replace(/-(market|ra
   const ref=db.doc('views/'+k);const sn=await ref.get();const fresh=!(sn.metadata&&sn.metadata.fromCache);let n=sn.exists?(+((sn.data()||{}).n)||0):0;
   if(inc&&(sn.exists||fresh)){try{await ref.set({n:n+1});n++;vwStamp(k);if(mine)mine.set({t:now}).catch(()=>{})}catch(e){}}
   VW.n[id]={n:Math.max(n,1)};vwShow(id)}catch(e){}}
-addEventListener('ck:routed',()=>{if(!document.querySelector('#app .vwc'))VW.base=''});
+addEventListener('ck:routed',()=>{if(!$('#app .vwc'))VW.base=''});
 function itemPage(o){
  const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;vwOn(id);
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
@@ -11492,13 +11501,13 @@ function aggChips(I){
  return out;
 }
 /* Markets hero logo: centred over the Start a market button when there is room for it beside the words; otherwise it follows the words */
-function placeHubMark(){const m=document.querySelector('#app .hubhd.hasmark .hubmark');if(!m)return;m.style.transform='';const b=document.querySelector('#app .hubbtns .hubnew'),w=document.querySelector('#app .hubhd.hasmark>div:first-child'),g=m.firstElementChild;if(!b||!w||!g||innerWidth<=760)return;
+function placeHubMark(){const m=$('#app .hubhd.hasmark .hubmark');if(!m)return;m.style.transform='';const b=$('#app .hubbtns .hubnew'),w=$('#app .hubhd.hasmark>div:first-child'),g=m.firstElementChild;if(!b||!w||!g||innerWidth<=760)return;
  const r=b.getBoundingClientRect(),s=g.getBoundingClientRect(),want=r.left+r.width/2-s.width/2;if(want-w.getBoundingClientRect().right>=40)m.style.transform=`translateX(${Math.round(want-s.left)}px)`}
 addEventListener('resize',()=>{if(placeHubMark.f)return;placeHubMark.f=requestAnimationFrame(()=>{placeHubMark.f=0;placeHubMark()})});
-new MutationObserver(()=>{if(document.querySelector('#app .hubmark'))requestAnimationFrame(placeHubMark)}).observe(document.getElementById('app'),{childList:true});
+new MutationObserver(()=>{if($('#app .hubmark'))requestAnimationFrame(placeHubMark)}).observe(document.getElementById('app'),{childList:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placeHubMark());
 /* the tip under the Aggregator bar: description + open links; drop the description, then the whole row, when it no longer fits on one line */
-function fitAggTip(){const fb=document.querySelector('#app .aggtip');if(!fb)return;fb.classList.remove('nodesc','gone');const over=()=>fb.scrollWidth>fb.clientWidth+1;if(over())fb.classList.add('nodesc');if(over()){fb.classList.add('gone')}}
+function fitAggTip(){const fb=$('#app .aggtip');if(!fb)return;fb.classList.remove('nodesc','gone');const over=()=>fb.scrollWidth>fb.clientWidth+1;if(over())fb.classList.add('nodesc');if(over()){fb.classList.add('gone')}}
 addEventListener('resize',()=>{clearTimeout(fitAggTip.t);fitAggTip.t=setTimeout(fitAggTip,120)});
 async function viewAggregator(){
  const I=await aggIndex(),sel=st.aggSel;
@@ -14267,10 +14276,17 @@ document.addEventListener('click',e=>{if(TOUCHNAV||e.defaultPrevented||e.button|
 const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs,#band .mppanel,.book .lvcol';
 /* lists that scroll inside a panel (a market's pinned panel, a board's columns): where you were in them comes back with you on Back */
 const INNER='#band .mppanel,.book .lvcol';
-function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=app.cloneNode(true);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
+/* (JD, Dec 16) a copy of the page must look like the page does now, wherever it is put: the parts the pull-up moves (crumb, hero,
+   figures) are fixed where they are, as plain styles, since an effect tied to the page's scroll would redraw them at the top (or
+   hide them) inside a copy; and the page's own passing styles (half way through a fade, frozen for a swipe) are not copied */
+function ckBake(src,C){try{const S=src.querySelectorAll('.lfx,.lfel'),D=C.querySelectorAll('.lfx,.lfel');
+  for(let k=0;k<S.length&&k<D.length;k++){const cs=getComputedStyle(S[k]),d=D[k].style;d.animation='none';d.transform=cs.transform;d.opacity=cs.opacity;D[k].classList.remove('lfx','lfel')}}catch(e){}
+ const st=C.style;try{if(frozen&&src===app){if(frozen.old==null)C.removeAttribute('style');else C.setAttribute('style',frozen.old)}}catch(e){}
+ ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
+function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=ckBake(app,app.cloneNode(true));n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
  const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
- SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 /* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
    held for a short while, and let go the moment you touch or scroll */
 function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
@@ -14389,6 +14405,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerOn){closeDrawer();cons
 addEventListener('resize',()=>{const pd=document.getElementById('ckdrawer');if(pd&&pd.classList.contains('pop')){if(innerWidth<=760&&drawerOn)closePop(true);return}if(innerWidth>760&&drawerOn)closeDrawer(true);else if(drawerOn){document.body.style.setProperty('--dw',DW()+'px');drawerPos(DW())}});
 {const b=document.getElementById('hamb');if(b)b.onclick=e=>{e.stopPropagation();if(drawerOn)closeDrawer();else openDrawer()}}
 function updHamb(){const b=document.getElementById('hamb');if(!b)return;const i=b.querySelector('.hbadge'),a=actionCount(),u=unread(),n=a||u;i.hidden=!n;i.textContent=n>9?'9+':n||'';i.classList.toggle('act',!!a);b.setAttribute('aria-label',a?`Menu, ${a} conversation${a>1?'s':''} need${a>1?'':'s'} you`:u?`Menu, ${u} unread message${u>1?'s':''}`:'Menu');if(drawerOn)fillDrawer()}
+/* (JD, Dec 16) put a bar so its top is at y on the screen, wherever it sits (a frozen page, a picture underneath): place it, measure
+   where it landed, correct once. The bottom bar's own top edge is the line the join bar sits on */
+function pinAt(el,y){el.style.setProperty('position','absolute','important');el.style.setProperty('bottom','auto','important');el.style.setProperty('top','0px','important');
+ const d=el.getBoundingClientRect().top;el.style.setProperty('top',Math.round(y-d)+'px','important')}
+function tabTop(){const tb=document.getElementById('tabbar');if(tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'){const r=tb.getBoundingClientRect();if(r.height)return r.top}return innerHeight}
 /* the page before, laid under the one you are pulling */
 function underlay(){const U=document.createElement('div');U.className='ckunder';U.setAttribute('aria-hidden','true');const sn=SNAP.get(prevHash());
  let n=null;if(sn){n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
@@ -14397,8 +14418,8 @@ function underlay(){const U=document.createElement('div');U.className='ckunder';
  if(n&&sn.sc.length){const L=n.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
  /* the page underneath shows its join bar where it sits on that page (as a fixed bar inside the picture it fell to the page's end) (JD, Dec 16) */
  try{const j=n&&n.querySelector('.joinrow[data-join=item]');if(j){j.style.setProperty('position','absolute','important');j.style.setProperty('bottom','auto','important');
-  const op=j.offsetParent,oy=op?op.getBoundingClientRect().top:0,tb=sn.tbh||parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||55;
-  j.style.setProperty('top',Math.round(innerHeight-tb-j.offsetHeight-oy)+'px','important')}}catch(e){}
+  /* where the bottom bar's top edge was on that page (it is taller on a page with a deal dock, like the one being pulled away) */
+  pinAt(j,(sn.tbt||tabTop())-j.offsetHeight)}}catch(e){}
  return U}
 /* after a pull back, all in the frame before the page shows: pin the market panel or board straight away (it normally waits 80ms
    for things to settle), then put the page, its sideways rows and the lists inside its panels where the picture had them. So the top
@@ -14421,6 +14442,9 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   if(mode!=='close'&&t.clientX<22&&e.cancelable&&!(e.target.closest&&e.target.closest('a,button,input,select,textarea,label,[role=button]')))e.preventDefault()},{passive:false});
  addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<8&&Math.abs(dy)<8){if(e.cancelable&&Math.abs(dx)>=Math.abs(dy))e.preventDefault();return}if(Math.abs(dy)>Math.abs(dx)||(mode!=='close'&&dx<0)){mode=null;dropPre();return}lock=true;
+   /* no picture of the page before (the app was opened on this page, say): rather than slide over an empty page, go back with
+      the standard slide, which draws the real page underneath (JD, Dec 16) */
+   if(mode==='back'&&!SNAP.get(prevHash())){mode=null;lock=false;dropPre();try{ckNavNext('back')}catch(x){}goBack();return}
    if(mode==='back'){clearTimeout(preT);freeze('ckback');U=pre||underlay();pre=null;U.style.visibility=''}else if(mode==='menu')prepDrawer()}
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
   if(mode==='back'){p=Math.max(0,Math.min(innerWidth,dx));underPos(U,p)}
@@ -14435,8 +14459,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     /* the join bar of the page you return to is placed at the bottom straight away (the page is still pinned, which would
        drop it low), then handed back once the page is let go (JD, Dec 16) */
     try{dockDeal()}catch(e){}try{setTbh()}catch(e){}
-    const J=app.querySelector('.joinrow[data-join=item]'),pinJ=()=>{if(!J||!J.offsetHeight)return;const ar=app.getBoundingClientRect(),tb=document.querySelector('.tabbar'),th=tb&&tb.offsetParent?tb.offsetHeight:0;
-     J.style.setProperty('position','absolute','important');J.style.setProperty('bottom','auto','important');J.style.setProperty('top',Math.round(innerHeight-th-J.offsetHeight-ar.top)+'px','important')};
+    const J=app.querySelector('.joinrow[data-join=item]'),pinJ=()=>{if(!J||!J.offsetHeight)return;pinAt(J,tabTop()-J.offsetHeight)};
     const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k))};pinJ();
     requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
@@ -14449,7 +14472,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
- addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else mode=null},{passive:true});
+ addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else{mode=null;dropPre()}},{passive:true});
 })();
 /* phones: drag a sheet down to close it. Start anywhere but the map, a text box or a sideways row; if what is under the
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
@@ -14500,7 +14523,7 @@ sheetDrag(document.getElementById('intm'));
 })();
 /* desktop market heroes: if the browse panel would cover more than 30% of the picture's width, the picture
    panel starts just below the browse panel instead (same width, same bottom edge), so nothing overlaps */
-function fitHeroArt(){document.querySelectorAll('#app .w.hero:not(.hubhd)').forEach(h=>{const a=h.querySelector(':scope>.heroart'),b=h.querySelector(':scope>div>.brbar.brtop');if(!a||!b)return;
+function fitHeroArt(){$real('#app .w.hero:not(.hubhd)').forEach(h=>{const a=h.querySelector(':scope>.heroart'),b=h.querySelector(':scope>div>.brbar.brtop');if(!a||!b)return;
  a.style.removeProperty('margin-top');a.style.removeProperty('min-height');if(innerWidth<761)return;const A=a.getBoundingClientRect(),B=b.getBoundingClientRect();if(A.width<=0||B.bottom<=A.top)return;
  if(B.right-A.left<=.3*A.width)return;const mt=Math.round(B.bottom-A.top+14);a.style.setProperty('margin-top',mt+'px','important');a.style.setProperty('min-height',Math.max(200,Math.round(A.height-mt))+'px','important')})}
 addEventListener('ck:routed',()=>{fitHeroArt();requestAnimationFrame(fitHeroArt)});
@@ -15962,7 +15985,7 @@ function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.query
   bk.classList.add('gbk');bk.dataset.w=String(innerWidth);bk.dataset.gh=String(hh);H.style.setProperty('padding-top',(pt+EX)+'px','important');
   C.forEach((c,i)=>{c.style.paddingTop=hh+'px';c.style.scrollPaddingTop=hh+'px';if(M[i]!=null)c.style.maxHeight=(M[i]+hh)+'px'})})}
 addEventListener('resize',()=>{clearTimeout(glassBook.t);glassBook.t=setTimeout(()=>{app.querySelectorAll('.book.gbk').forEach(b=>b.dataset.w='');try{glassBook();placeGrab()}catch(e){}},150)});
-function placeGrab(){document.querySelectorAll('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),H=bk.classList.contains('gbk')&&bk.querySelector(':scope>.bkh'),o=H?Math.max(0,H.getBoundingClientRect().bottom-r.top):bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;/* starts right at the header's bottom line (JD, Dec 11) */G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
+function placeGrab(){$real('#app .book').forEach(bk=>{const L=bk.querySelector('.lvls'),G=bk.querySelector('.lvgrab');if(!L||!G)return;const r=L.getBoundingClientRect(),b=bk.getBoundingClientRect(),H=bk.classList.contains('gbk')&&bk.querySelector(':scope>.bkh'),o=H?Math.max(0,H.getBoundingClientRect().bottom-r.top):bk.classList.contains('gbk')?(+bk.dataset.gh||0):0;/* starts right at the header's bottom line (JD, Dec 11) */G.style.top=(r.top-b.top+o)+'px';G.style.height=(r.height-o)+'px';G.style.left=(r.left-b.left+r.width/2)+'px'})}
 addEventListener('resize',()=>{try{placeGrab()}catch(e){}});
 /* PHONES: PULL A BOARD UP (JD, Dec 8). A thin blue grab bar sits in the board's own header, under the Map button: on the
    item page's Wants / Offers book and on a market's board. Drag it up and the board rises with your finger into a tall sheet,
@@ -16721,7 +16744,7 @@ function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
 /* the holdings panel squares off only when it has reached the top bar (JD, Dec 14); on its way up it keeps its rounded, bordered top */
 {let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
- const chk=()=>{q=0;const p=document.querySelector('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=sheetsOn()/* phones, or wider screens with the switch on (JD, Dec 15) */;
+ const chk=()=>{q=0;const p=$('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=sheetsOn()/* phones, or wider screens with the switch on (JD, Dec 15) */;
   /* corners square off smoothly over the last 28px of the way up, not in one flip */
   const k=1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
   {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+1.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
@@ -16969,11 +16992,11 @@ $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matc
 /* back to top: shows when the page is well down, or a market list is deep and on screen; sits above the tab bar and the join bar */
 (()=>{const b=document.getElementById('totop');if(!b)return;let tk=0,on=false,deep=false,pt=0;
  /* cheap on scroll: only scrollY and a cached "a market list is deep" flag; layout is read at most every 150 ms while it shows */
- const lists=()=>document.querySelectorAll('#band .hlist, #band .half .list, #app .book .lvcol');
+ const lists=()=>$real('#band .hlist, #band .half .list, #app .book .lvcol');
  const deepNow=()=>[...lists()].some(l=>{if(l.scrollTop<=600)return false;const r=l.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight});
  const place=()=>{pt=0;let top=innerHeight;['#tabbar','#app .joinrow[data-join=item]'].forEach(q=>{const el=document.querySelector(q);if(el&&el.getClientRects().length&&getComputedStyle(el).position==='fixed'&&getComputedStyle(el).visibility!=='hidden'){const r=el.getBoundingClientRect();if(r.height&&r.top<top)top=r.top}});
   /* the market list's own Join row (not fixed) can sit right where the button would be: rise above it while it does */
-  const dk=document.querySelector('#band .bdock');if(dk){const r=dk.getBoundingClientRect();if(r.height&&r.top<top&&r.bottom>top-70)top=r.top}
+  const dk=$('#band .bdock');if(dk){const r=dk.getBoundingClientRect();if(r.height&&r.top<top&&r.bottom>top-70)top=r.top}
   document.documentElement.style.setProperty('--ttb',Math.round(innerHeight-top+(top<innerHeight?12:24))+'px')};
  const upd=()=>{tk=0;const n=scrollY>innerHeight*1.2||deep;if(n!==on){on=n;b.classList.toggle('on',on);b.tabIndex=on?0:-1;if(on)place()}if(on&&!pt)pt=setTimeout(place,150)};
  const q=()=>{if(!tk)tk=requestAnimationFrame(upd)};
@@ -16990,7 +17013,7 @@ const mkpHref=s=>'#'+(LIVE[s]||'cat-'+s);
 const MKP_SEC=[[/^(games|p-|g-|hw-|maker|makers|fr-|franchises|consoles|all-games|years)/,'games'],[/^(modern|mall-games|mgenres|mpublishers|myears|mconsoles|mfranchises|mfr-)/,'modern'],[/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/,'pinball'],[/^(arcade|arc-|armk-|armakers|argenres|areras|arseries)/,'arcade'],[/^(phones|phone-)/,'phones'],[/^(funko|fk-|fs-|fseries)/,'funko'],[/^(cars|car-|cmk-|cmakes|cdecades)/,'cars'],[/^(pokemon|pkmn-)/,'pokemon'],[/^mtg/,'mtg']];
 async function mkpCurrent(){const I=await aggIndex();const by={};Object.keys(I.catTab).forEach(s=>{const k=mkpHref(s);if(!by[k])by[k]=s;if(!by['#cat-'+s])by['#cat-'+s]=s});
  const h=location.hash||'#home';if(by[h])return by[h];
- try{if(BAND&&BAND.mk&&I.names[BAND.mk]&&document.querySelector('#band')&&document.querySelector('#band').children.length)return BAND.mk}catch(e){}
+ try{if(BAND&&BAND.mk&&I.names[BAND.mk]&&$('#band')&&$('#band').children.length)return BAND.mk}catch(e){}
  const cr=[...app.querySelectorAll('.crumb a')].reverse();for(const a of cr){const s=by[a.getAttribute('href')];if(s)return s}
  const hh=h.slice(1);for(const [re,r] of MKP_SEC)if(re.test(hh)){const s=Object.keys(I.catTab).find(x=>LIVE[x]===r);if(s)return s}
  const m=hh.match(/^jobs-([a-z-]+)/);if(m&&I.names[m[1]])return m[1];
@@ -17019,73 +17042,85 @@ function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidd
 {const b=$('#mkp');if(b){b.onclick=e=>{e.stopPropagation();if($('#mkpm').hidden)mkpOpen();else mkpClose()};
  document.addEventListener('click',e=>{if(!e.target.closest('#mkpw'))mkpClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mkpm').hidden){mkpClose();b.focus()}});
  addEventListener('ck:routed',()=>{mkpClose();mkpUpdate()});addEventListener('resize',()=>{clearTimeout(mkpCentre.t);mkpCentre.t=setTimeout(mkpCentre,100)});try{document.fonts&&document.fonts.ready.then(mkpCentre)}catch(e){}mkpUpdate()}}
-/* page push (JD, Dec 16): opening a market from the main page, or a post from Level 2, slides the new page in from the right
-   over the old one, which drifts left and dims. Hand-made (no View Transitions, which the phone did not run): a copy of the old
-   page is pinned in place, the new page renders, then both animate. Header and tab bar sit outside #app, so they hold still.
-   Skipped with reduced motion and during a back swipe or the drawer; the back swipe keeps its own animation. */
-let pushNext=0,pushing=0;
-/* which taps push: a Level 2 row, or any link in the page that opens a market, an item, a post, a member, a deal and so on,
-   from a different page (a link to the same item's reviews tab, say, is not a push) */
-const PUSH_TO=/^(g|p|pm|pmk|arc|phone|car|fk|pkmn|mtgc|hw|post|set|u|deal|trade|job|fs|c|bk|basket|coll)-/;
-const PHONE_L=()=>matchMedia('(max-width:760px)').matches;
-let fadeNext=0;
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
- /* (JD, Dec 16) tool bar taps (bottom tab bar, desktop nav) and picking a market from the chooser fade the page out and in */
- if(t.closest('#tabbar a,#dtabs a,header .mkpw,#mkpm')){fadeNext=Date.now();return}
- const a0=t.closest('#app a[href^="#"]');
- /* desktop Messages: a conversation fades into the middle pane, the list stays */
- if(!PHONE_L()&&a0&&/^#messages-/.test(a0.getAttribute('href'))){document.documentElement.classList.add('ckpanefade');clearTimeout(window.__pf);window.__pf=setTimeout(()=>document.documentElement.classList.remove('ckpanefade'),800);return}
- /* the page slide is for phones; on desktop pages just open */
- if(!PHONE_L())return;
- if(t.closest('.dpb [data-dpk]')&&!t.closest('a,button')){pushNext=Date.now();return}
- const a=a0;if(!a)return;
- /* tabs switch in place, never slide */
- if(a.closest('nav:not(.thl),.ptabs,.stabs,.bdtabs,.seg,[role=tablist]'))return;
- const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);
- if(to&&to!==cur&&(PUSH_TO.test(to)||(/^(home|welcome|markets)$/.test(cur)&&!/^m-/.test(to)))&&!to.startsWith(cur+'-')&&!cur.startsWith(to+'-'))pushNext=Date.now();
- else if(/^messages-/.test(to)&&!/^messages-/.test(cur))pushNext=Date.now()},true);
-/* the page's back arrow slides the other way: this page goes off to the right, the one before comes back from the left */
-let popNext=0;
-document.addEventListener('click',e=>{const t=e.target,b=t.closest&&t.closest('#app .crumb .back');if(!b)return;
- /* same glide as swiping back, when the page before is the one the arrow goes to (the inbox arrow can go elsewhere) */
- if(!PHONE_L())return;
- const ok=!b.hasAttribute('data-toinbox')||prevHash()==='messages';
- if(ok&&typeof ckBackGlide==='function'&&ckBackGlide()){e.preventDefault();e.stopPropagation();return}
- popNext=Date.now()},true);
+/* PAGE TRANSITIONS (JD, Dec 16). One rule set for the whole app, so nothing needs a one-off later.
+   What a tap means decides the motion:
+     fwd     a link or button in the page or a pop-up that opens another page (market, item, post, member, chat ...)
+     back    the page's back arrow;  up = a breadcrumb link to a page above
+     section the tool bar (bottom tab bar, desktop nav) or the market chooser
+     tab     a tab, segment or filter inside a page (it may or may not change the address)
+     auto    anything else (code that moves you on, the browser's own back and forward)
+   Phones:  fwd slides in from the right (the old page drifts left), back and up slide the other way (the back arrow plays the
+            same glide as a swipe when it can), section fades out and in, tab and auto cross-fade in place.
+   Desktop: no sideways motion. Every page change is "fade through" (out 90ms, in 200ms with a 6px lift); tabs, and a chat opening
+            beside the list, cross-fade in place so the parts that stay the same do not blink.
+   Reduce Motion: everything becomes a short cross-fade. Pop-up cards rise from the bottom on phones and drop away when they close
+   (fade and lift on desktop). The back swipe and the drawer keep their own gesture-driven motion. */
+let pushing=0,navNext=null;
+const PHONE_L=()=>matchMedia('(max-width:760px)').matches,RMO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TABSEL='[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfview,.lmtabs,.modesw,.kindsw,.pside';
+/* a picture of the page: a copy of #app pinned where #app sits (ids kept so its styles apply; the real page comes first in the
+   document, so lookups by id still find it), with every scrolled box scrolled the same, clipped between the header and the tab icons */
+function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
+ const C=ckBake(app,app.cloneNode(true));C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
+ const hd=document.querySelector('header'),tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
+ const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
+ U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
+ try{const S=app.querySelectorAll('*'),D=C.querySelectorAll('*');for(let k=0;k<S.length&&k<D.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft){D[k].scrollTop=a.scrollTop;D[k].scrollLeft=a.scrollLeft}}}catch(e){}
+ const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom>b)U.style.clipPath=`inset(${t}px 0 ${Math.round(innerHeight-q.bottom)}px 0)`}
+ return U}
+const twoFrames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+/* cross-fade: the picture of the old page sits on top and dissolves into the new one */
+function xfadeOut(P,ms){if(!P||!P.isConnected)return;let gone=0;const rm=()=>{if(gone)return;gone=1;P.remove()};
+ try{const a=P.animate([{opacity:1},{opacity:0}],{duration:ms||160,easing:'ease-out',fill:'forwards'});a.onfinish=rm;a.oncancel=rm}catch(e){rm()}setTimeout(rm,(ms||160)+400)}
+async function routeXfade(){pushing=1;const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;xfadeOut(P,180)}
+/* phones, a new section (bottom bar, market chooser) or a page change with no tap behind it: the page you were on stays in view until
+   the new one is drawn, then swaps in one frame. No fade: a fade out left the screen empty while a page loaded (JD, Dec 16) */
+async function routeHold(){pushing=1;const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;P.remove()}
+window.ckNavNext=k=>{navNext={k,ts:Date.now()}};
+/* slide: forward (back=false) the new page comes in from the right over the old one; back, the old page goes off to the right */
 async function routePush(back){const B=document.body;pushing=1;
- /* a picture of a page: a copy of #app pinned where #app sits, inside a viewport-sized layer (fixed bars in the copy stay put) */
- const pic=(id,z)=>{const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
-  const C=app.cloneNode(true);C.classList.add('ulapp');C.inert=true;/* keeps every id (#app, #band ...) so their styles still apply, like the back-swipe picture; the real page comes first in the document, so lookups by id still find it */
-  C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
-  /* sit above the tab bar (a docked bar in the page rides over it), but clip to the space between the header and the tab icons */
-  const hd=document.querySelector('header'),ti=document.querySelector('#tabbar a');
-  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=ti&&ti.offsetParent?Math.max(0,innerHeight-ti.getBoundingClientRect().top):0;
-  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
-  const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom>b)U.style.clipPath=`inset(${t}px 0 ${Math.round(innerHeight-q.bottom)}px 0)`}
-  return U};
- const O=pic('ckpushu',back?10:4);B.classList.add('ckpushing');
+ const O=ckPic('ckpushu',back?10:4);B.classList.add('ckpushing');
  try{await route()}catch(e){}
- /* the new page settles (docked bars, pull-up layout) while hidden, then its picture slides in; the real page shows when it lands */
- await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
- const N=pic('ckpushn',back?4:10);if(back){O.classList.add('ckpop');N.classList.add('ckunderp')}
+ await twoFrames();
+ const N=ckPic('ckpushn',back?4:10);if(back){O.classList.add('ckpop');N.classList.add('ckunderp')}
  const ease='cubic-bezier(.25,.8,.25,1)',D=360;let fin=0;
  const done=()=>{if(fin)return;fin=1;B.classList.remove('ckpushing');O.remove();requestAnimationFrame(()=>N.remove());pushing=0;try{lfMeasure()}catch(e){}};
- try{const UNDER=[{transform:'translateX(-26%)',filter:'brightness(.82)'},{transform:'none',filter:'none'}],TOP=[{transform:'translateX(100%)'},{transform:'none'}];
-  /* forward: the old page drifts under, the new one comes in on top. Back: the reverse */
+ try{const UNDER=[{transform:'translateX(-26%)'},{transform:'none'}],TOP=[{transform:'translateX(100%)'},{transform:'none'}];
+  const un=back?N:O,sh=document.createElement('div');sh.className='ckshade';un.appendChild(sh);const SH=document.documentElement.dataset.theme==='light'?.16:.3;
+  sh.animate(back?[{opacity:SH},{opacity:0}]:[{opacity:0},{opacity:SH}],{duration:D,easing:ease,fill:'forwards'});
   O.animate(back?[...TOP].reverse():[...UNDER].reverse(),{duration:D,easing:ease,fill:'forwards'});
   const an=N.animate(back?UNDER:TOP,{duration:D,easing:ease,fill:'forwards'});
   an.onfinish=done;an.oncancel=done;setTimeout(done,D+500)}catch(e){done()}}
-/* fade out, swap the page, fade in (tool bar and market chooser) */
-async function routeFade(){pushing=1;const fin=()=>{pushing=0;app.style.opacity=''};
- try{const o=app.animate([{opacity:1},{opacity:0}],{duration:120,easing:'ease-in',fill:'forwards'});await o.finished.catch(()=>{});
+/* fade through: out quickly, swap, in (with a small lift on desktop) */
+async function routeFade(lift){pushing=1;const fin=()=>{pushing=0;app.style.opacity='';app.style.transform=''};
+ try{const o=app.animate([{opacity:1},{opacity:0}],{duration:90,easing:'ease-in',fill:'forwards'});await o.finished.catch(()=>{});
   try{await route()}catch(e){}o.cancel();app.style.opacity='0';
   await new Promise(r=>requestAnimationFrame(r));app.style.opacity='';
-  const n=app.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});n.onfinish=fin;n.oncancel=fin;setTimeout(fin,600)}catch(e){fin();route()}}
-window.addEventListener('hashchange',()=>{const p=pushNext&&Date.now()-pushNext<1500,q=popNext&&Date.now()-popNext<1500,fd=fadeNext&&Date.now()-fadeNext<1500;pushNext=0;popNext=0;fadeNext=0;
- if(fd&&!p&&!q&&!pushing&&!document.body.classList.contains('ckback')&&!document.body.classList.contains('ckdraw')){routeFade();return}
+  const n=app.animate(lift?[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}]:[{opacity:0},{opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'});n.onfinish=fin;n.oncancel=fin;setTimeout(fin,600)}catch(e){fin();route()}}
+/* a tab that redraws the page without changing the address: cross-fade once the page has changed (or soon after, if it does not) */
+function tabXfade(){const P=ckPic('ckxf',10);let fired=0;
+ const go=()=>{if(fired)return;fired=1;mo.disconnect();twoFrames().then(()=>xfadeOut(P,160))};
+ const mo=new MutationObserver(go);mo.observe(app,{childList:true,subtree:true});setTimeout(go,650);return P}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ const B=document.body.classList;if(pushing||B.contains('ckback')||B.contains('ckdraw'))return;const now=Date.now();
+ const bk=t.closest('#app .crumb .back');
+ if(bk){if(PHONE_L()&&!RMO()){const ok=!bk.hasAttribute('data-toinbox')||prevHash()==='messages';
+   if(ok&&typeof ckBackGlide==='function'&&ckBackGlide()){e.preventDefault();e.stopPropagation();return}}
+  navNext={k:'back',ts:now};return}
+ if(t.closest('#tabbar,#dtabs,header .mkpw,#mkpm')){navNext={k:'section',ts:now};return}
+ if(t.closest('#app .crumb a[href^="#"]')){navNext={k:'up',ts:now};return}
+ const ctl=t.closest('a,button,[role=link],[role=tab],[data-dpk],label,input');
+ /* tabs inside a page: phones swap at once (like a native segmented control); desktop cross-fades */
+ if(ctl&&t.closest('#app')&&t.closest(TABSEL)){if(!PHONE_L())tabXfade();navNext={k:'tab',ts:now};return}
+ if(ctl&&t.closest('#app,#intm,.dsbg'))navNext={k:'fwd',ts:now}},true);
+window.addEventListener('hashchange',()=>{const n=navNext&&Date.now()-navNext.ts<1500?navNext:null;navNext=null;
  const B=document.body.classList;
- if((!p&&!q)||pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
- routePush(!p&&q)});
+ if(pushing||B.contains('ckback')||B.contains('ckdraw')){route();return}
+ const k=n?n.k:'auto';
+ if(k==='tab'){route();return}
+ if(PHONE_L()){if(RMO()){routeHold();return}if(k==='fwd'){routePush(false);return}if(k==='back'||k==='up'){routePush(true);return}routeHold();return}
+ /* desktop: every page change cross-fades from the page you were on (it stays until the new one is drawn, so never a blank screen) */
+ routeXfade()});
 /* a filter that is set (not "all") is lit; the sort menu never is */
 /* filter menus that are lists of names run A to Z (JD, Dec 15). The first option ("All ...", "Not exclusive", "Regular only") stays
    on top and "<unknown>" goes last; menus with a natural order (eras, decades, sizes, rarity, card colours) are left alone */
@@ -17099,7 +17134,7 @@ document.addEventListener('change',e=>{const x=e.target;if(x&&x.matches&&x.match
 new MutationObserver(()=>litSel(app)).observe(app,{childList:true});
 new MutationObserver(()=>{try{addBack()}catch(e){}try{fitChips()}catch(e){}}).observe(app,{childList:true});
 /* hub board: Markets mode takes the same height as Listings, so switching does not jump */
-function syncBandH(){const f=document.querySelector('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
+function syncBandH(){const f=$('#band .bframe:not(.rated)');if(!f)return;const h=Math.round(f.getBoundingClientRect().height);if(h>200)document.documentElement.style.setProperty('--bandh',h+'px')}
 new MutationObserver(()=>requestAnimationFrame(syncBandH)).observe(app,{childList:true,subtree:true});addEventListener('resize',()=>{document.documentElement.style.removeProperty('--bandh');requestAnimationFrame(syncBandH)});
 /* desktop: a chip row still too long after tightening (a machine with many editions) becomes one glass dropdown in the same spot */
 function deskDD(g){
@@ -17156,7 +17191,7 @@ function wrapChips(){app.querySelectorAll('.ghead .chipdds').forEach(x=>x.remove
  b.addEventListener('click',clear);b.addEventListener('touchend',e=>{e.preventDefault();clear()});})();
 
 /* market home boards: the column header (title + sort menu) floats over its list on light glass, so cards scroll up under it */
-function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=>{const h3=h.querySelector(':scope>h3'),l=h.querySelector(':scope>.list');if(!h3||!l)return;
+function glassHeads(){$real('#band .split .half').forEach(h=>{const h3=h.querySelector(':scope>h3'),l=h.querySelector(':scope>.list');if(!h3||!l)return;
   if(h.classList.contains('ghd')&&h.dataset.w==String(innerWidth))return;
   h.classList.remove('ghd');['padding-top','margin-top','max-height','height'].forEach(k=>l.style.removeProperty(k));
   const mb=parseFloat(getComputedStyle(h3).marginBottom)||0,hh=Math.round(h3.offsetHeight+mb),lh=l.clientHeight;if(!lh)return;
@@ -17164,13 +17199,13 @@ function glassHeads(){document.querySelectorAll('#band .split .half').forEach(h=
      list starts below it, so no card can ever show through there */
   const sw=h3.querySelector('.sortw'),t=sw&&sw.offsetTop>4?sw.offsetTop:0;h.style.setProperty('--ttl',t+'px');
   h.classList.add('ghd');h.dataset.w=String(innerWidth);h.style.setProperty('--hh',hh+'px');l.style.marginTop=t+'px';l.style.paddingTop=(hh-t)+'px';l.style.maxHeight=(lh+hh-t)+'px';l.style.height=(lh+hh-t)+'px'})}
-new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe(document.getElementById('band')||document.body,{childList:true,subtree:true});
-addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{document.querySelectorAll('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
+new MutationObserver(()=>requestAnimationFrame(()=>{try{glassHeads()}catch(e){}})).observe($('#band')||document.body,{childList:true,subtree:true});
+addEventListener('resize',()=>{clearTimeout(glassHeads.t);glassHeads.t=setTimeout(()=>{$real('#band .half.ghd').forEach(h=>h.dataset.w='');try{glassHeads()}catch(e){}},150)});
 
 
 /* market home boards: Post a want / Place a sell (or Post a like / dislike) sit locked at the bottom of the bordered board on glass.
    The real buttons stay where the page drew them (hidden); the docked copies click them. */
-function dockDeal(){const band=document.getElementById('band');if(!band)return;const f=band.querySelector(':scope .bframe, :scope .hotb');
+function dockDeal(){const band=$('#band');if(!band)return;const f=band.querySelector(':scope .bframe, :scope .hotb');
  let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');
  /* the board is still loading: hide the bar's block now, as it will be once the bar docks, so nothing flashes below the empty board (JD, Dec 8) */
  if(!f&&src){const w=src.closest('.w'),h=w&&w!==app?w:src;if(!band.children.length){h.classList.add('dealdocked');return}h.classList.remove('dealdocked')}
@@ -17191,7 +17226,7 @@ function dockDeal(){const band=document.getElementById('band');if(!band)return;c
  f.appendChild(d);f.classList.add('hasdock');{const mo=f.querySelector(':scope>.more'),hl=f.querySelector(':scope>.hlist');if(mo&&hl){hl.appendChild(mo);mo.classList.add('inlist')}}const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');
  f.style.setProperty('--dk',Math.round(d.offsetHeight)+'px')}
 /* the pre-hide runs straight away (before the page paints); the docking itself waits a frame */
-function preDock(){const band=document.getElementById('band');if(!band||band.children.length)return;let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');if(!src)return;const w=src.closest('.w');(w&&w!==app?w:src).classList.add('dealdocked')}
+function preDock(){const band=$('#band');if(!band||band.children.length)return;let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');if(!src)return;const w=src.closest('.w');(w&&w!==app?w:src).classList.add('dealdocked')}
 new MutationObserver(()=>{try{preDock()}catch(e){}requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})}).observe(app,{childList:true,subtree:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}try{dockDeal()}catch(e){}},120)});
@@ -17201,7 +17236,20 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
 
 /* pop-up cards: mark #intm for the moment it opens so its card rises in (CSS .ckopen) */
 (()=>{const m=document.getElementById('intm');if(!m)return;let was=m.hidden,t=0;
- new MutationObserver(()=>{const h=m.hidden;if(was&&!h){m.classList.remove('ckopen');void m.offsetWidth;m.classList.add('ckopen');clearTimeout(t);t=setTimeout(()=>m.classList.remove('ckopen'),450)}was=h}).observe(m,{attributes:true,attributeFilter:['hidden']})})();
+ /* closing: a copy of the card stays for a moment and drops away (phones) or fades and sinks a little (desktop) */
+ let shut=null;const drop=(node,sheet)=>{const ph=matchMedia('(max-width:760px)').matches,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let gone=0;const end=()=>{if(gone)return;gone=1;node.remove();if(shut===node)shut=null};
+  try{if(ph&&!rm&&sheet){node.style.background='transparent';node.style.backdropFilter='none';node.style.webkitBackdropFilter='none';
+    const a=sheet.animate([{transform:'none'},{transform:'translateY(100%)'}],{duration:240,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});a.onfinish=end}
+   else{const a=node.animate([{opacity:1},{opacity:0}],{duration:rm?120:160,easing:'ease-in',fill:'forwards'});if(sheet&&!rm)sheet.animate([{transform:'none'},{transform:'translateY(12px)'}],{duration:160,easing:'ease-in',fill:'forwards'});a.onfinish=end}}catch(e){end()}
+  setTimeout(end,700)};
+ new MutationObserver(()=>{const h=m.hidden;
+  if(was&&!h){if(shut){shut.remove();shut=null}m.classList.remove('ckopen');void m.offsetWidth;m.classList.add('ckopen');clearTimeout(t);t=setTimeout(()=>m.classList.remove('ckopen'),450)}
+  else if(!was&&h&&m.firstElementChild){try{const sh0=m.querySelector('.sheet');const c=m.cloneNode(true);c.removeAttribute('hidden');c.classList.remove('ckopen');c.classList.add('ckclosing');c.inert=true;c.setAttribute('aria-hidden','true');
+   document.body.appendChild(c);const sh=c.querySelector('.sheet');if(sh&&sh0)sh.scrollTop=sh0.scrollTop;if(shut)shut.remove();shut=c;drop(c,sh)}catch(e){}}
+  was=h}).observe(m,{attributes:true,attributeFilter:['hidden']});
+ /* the bottom sheets added straight to the page (deal history, and the like) close the same way */
+ new MutationObserver(R=>R.forEach(r=>r.removedNodes.forEach(n=>{if(n.nodeType!==1||!n.classList.contains('dsbg')||n.classList.contains('ckclosing'))return;
+  n.classList.add('ckclosing');n.removeAttribute('id');n.inert=true;n.style.pointerEvents='none';document.body.appendChild(n);drop(n,n.querySelector('.dsheet'))}))).observe(document.body,{childList:true})})();
 /* Done button over the phone keyboard (JD, Dec 15): any text field shows it, a tap closes the keyboard */
 (()=>{if(!matchMedia('(pointer:coarse)').matches)return;
  const b=document.createElement('button');b.type='button';b.id='kbdone';b.hidden=true;b.setAttribute('aria-label','Close the keyboard');

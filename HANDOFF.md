@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797464841-1d72
+  - Latest version: 1797468305-011a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2918,3 +2918,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16: QUANTITY. Post form has a Quantity stepper (f.qty, 1-99; .pqty .qstep). On save, a post of yours with the same side, item/title, condition, edition and price (or both open) is not created again: the existing post's qty grows by the new qty (editing into a duplicate merges too), with a toast. qty shows as 'You ×N' on Level 2 (meRow n -> book row by -> l2Depth nm), a ×N tag first in the Blotter row (.qtyb), and a Quantity fact on your post page. Test: dec16/qty.py.
 
 - Dec 16 (1797464841-1d72): desktop Level 2 rows show each listing's title after the name (.dpttl, read from the book row .l2t minus the You tag; hidden on phones). Profile cards (.pbody section.pcard>h3, .gpanel>h3.gname) get the grey header band. Add-to-basket #asgo is filled green. Dark: the basket preview card (.bxsvw .bxpv) is #18223a, picture well #1f2b47.
+
+- Dec 16 (late): transition standard, second pass. Phones: forward taps slide in, Back/crumb slide out, everything else (bottom bar,
+  market chooser, in-page tabs, programmatic changes, reduced motion) swaps at once with the old page held until the new one is drawn
+  (routeHold, no fade: the fade left a blank screen while pages loaded). Desktop: every page change cross-fades (routeXfade) and
+  in-page tabs cross-fade (tabXfade). Hold-at-edge blank-top bug: page-level :has() rules (.lfx opacity 0 when a panel is attop,
+  overscroll, join-row padding) matched the hidden copy of the previous page; all now scoped to body>#app. Copies are baked (ckBake:
+  pull-up parts drawn where they are, passing styles dropped). $ skips copies (CKCOPY), $real for lists. Swipe with no picture of the
+  page before goes back with the standard slide. Join bar pinned by measure-and-correct (pinAt) on the tab bar's top edge; snapshots
+  store tbt. Slide pictures clip at #tabbar's top edge. Shade layers (not brightness) dim the page underneath; white shade in light
+  mode. -webkit-touch-callout:none everywhere but text boxes (no long-press link previews). Tab bar ResizeObserver keeps --tbh fresh.
+  Tests: dec16/holdedge.py (new), fades.py updated to the new standard.
