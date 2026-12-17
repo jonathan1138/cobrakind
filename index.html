@@ -7675,12 +7675,21 @@ html body .pfh .pfview>button.on{background:var(--bone);color:var(--pg)}
 html body .pfscroll.pfspv>.bxsp{height:min(70vh,600px)}
 html body .pfw>.pfh.mppin>.pfscroll.pfspv{overflow:hidden!important;display:flex;flex-direction:column;-webkit-mask-image:none!important;mask-image:none!important}
 html body .pfw>.pfh.mppin>.pfscroll.pfspv>.bxsp{flex:1 1 auto;height:auto;min-height:0}
+/* (JD, Dec 17) with the message board open under it, the list keeps its height (it was squeezed to nothing); the sheet scrolls down to the board */
+html body .pfw>.pfh.mppin>.pfscroll.pfspv:has(#cboard:not(.fold))>.bxsp{flex:0 0 auto;height:min(64vh,560px);min-height:0}
 html body .pfsplit .bxpvv>i{font-style:normal;font-weight:600;margin-left:4px;color:var(--mist)}
 html body .pfsplit .bxpvv>i.up{color:var(--upc)}html body .pfsplit .bxpvv>i.dn{color:var(--dnc)}
 html body .pfsplit .pfmx{font-size:11.5px;color:var(--mist);margin-top:2px}
 html body .pfsplit .pfpvact{display:flex;gap:6px;align-items:center;margin-top:8px}
 html body .pfsplit .pfpvact>.bxpvgo{flex:1 1 auto;margin-top:0}
 html body .pfsplit .pfpvact>.pfm{flex:none;position:relative}
+/* (JD, Dec 17) the preview card's button never wraps its words: one line with even padding; if the card is too narrow for it and the
+   menu side by side, the button takes the whole row and the menu sits under it on the right */
+html body .bxpvgo{white-space:nowrap;padding:0 14px;min-width:0}
+html body .pfsplit .pfpvact{flex-wrap:wrap}html body .pfsplit .pfpvact>.bxpvgo{flex:1 0 auto}html body .pfsplit .pfpvact>.pfm{margin-left:auto}
+/* recent deals: each deal a padded rounded row */
+html body details.rdeals .prints{display:flex!important;flex-direction:column;gap:6px!important}
+html body #app details.rdeals .prints>div{padding:10px 14px!important;border-radius:12px!important;align-items:center;margin:0!important;border:0!important;box-shadow:inset 0 0 0 1px var(--hair)!important}
 html body .pfsplit .pfpvact>.pfm>summary{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair);list-style:none;cursor:pointer;color:var(--bone)}
 html body .pfsplit .pfpvact>.pfm>summary::-webkit-details-marker{display:none}
 html body .pfw .pfsplit .bxli.on{background:color-mix(in srgb,var(--pfac,var(--kind)) 16%,transparent);border-color:color-mix(in srgb,var(--pfac,var(--kind)) 50%,transparent)}

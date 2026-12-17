@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797514485-f5e3
+  - Latest version: 1797517427-192f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2985,3 +2985,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 - Dec 17: JD found the 8px shadow gap too much: the docked L2 board now sits flush, top edge 1px under the header line (shGap=1).
   dockback.py expects 0.5-2.5px.
+
+- Dec 17: docked L2 board 2px under the header (DOCKGAP=2), measured from the real header bottom on any screen; the rest guard
+  measures the board's real top and corrects LF.S (dockback.py runs 5 sizes). Touch screens (hover:none) strip every :hover
+  selector from the style sheets at start and for later sheets, so tapped rows never stay highlighted (nohover.py). Preview card
+  button (.bxpvgo) one line, the ... menu wraps under it if narrow. Recent deals rows padded and rounded (#app-level rule). Basket
+  list keeps min(64vh,560px) height when the message board is open (it collapsed to 2px).
