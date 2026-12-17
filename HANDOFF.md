@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797541045-de3f
+  - Latest version: 1797541751-8ffe
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3011,3 +3011,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797540282-3f5e): listing hero now 'top fade' for both sides and both themes (side colour .34→.12→.04 over #19191c, 2px top line in the side colour at .45). Replaces the dark pill / light wash split.
 - Dec 17 (1797540487-5f11): listing hero = even side tint color-mix(side 16%, #16181d), no top line, neutral .05 hairline, plus a soft radial sheen of the opposite side colour (.10) from the top-right. Both themes.
 - Dec 17 (1797541045-de3f): listing hero tint per theme: light 12.5% side colour (lighter), dark 15% over #111318 (darker); same colours and sheen.
+- Dec 17 (1797541751-8ffe): dark mode, listing hero Message button softer: text color-mix(side colour 74%, #16181d), border alpha .55→.32 (cyan on wants, marigold on sells).
