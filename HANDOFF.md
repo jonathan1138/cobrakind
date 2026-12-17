@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797538478-400b
+  - Latest version: 1797539501-70fc
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3007,3 +3007,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797538131-1b5a): L2 row lines lighter (rgba(255,255,255,.04) pre-flip).
 - Dec 17 (1797538284-e4ec): light-mode L2 depth bars a touch softer: want 15%→12.5%, sell 13.5%→11.5%, faded ends 2.5%→2%.
 - Dec 17 (1797538478-400b): L2 row prices (.dpob>.hmr .dppx) one step smaller: phone 14.5 (best row)/13.5px, desktop 17/16px. Light depth bar colours restored to 15%/13.5% (JD: maybe not the colour).
+- Dec 17 (1797539501-70fc): listing hero (.ppw .ppg .pphead.pphero) in its side's colour. Dark: pill tint color-mix(#B36900 / #1BA4C5 16%, #16181d), edge = same colour (no ring). Light: wash, want #2c2214→#211d19→#1c1b1c / sell #12262c→#181f22→#1c1b1c pre-flip with a .16 marigold/cyan hairline. Mocks: tools/mock/wanthero.*, sellhero.*.
