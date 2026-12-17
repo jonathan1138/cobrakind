@@ -111,7 +111,8 @@ def fix_selector(sel):
     if ':hover' in L:return [sel]  # touch screens drop whole selectors that mention :hover; splitting would keep parts of them
     args=[x.strip() for x in split_top(L)];real=[x for x in args if not ZZ.match(x)]
     S=spec_list(L) if kind=='is' else (0,0,0)
-    Z=('#zz'*S[0]+'.zz'*S[1]+'zz'*S[2]) if kind=='is' else ''
+    # Z never matches but weighs exactly S: type parts as separate ancestor compounds (a compound holds one type), then ids/classes
+    Z=' '.join(['zz']*S[2]+(['#zz'*S[0]+'.zz'*S[1]] if S[0] or S[1] else [])) if kind=='is' else ''
     keyed={};fb=False
     for a in real:
         k=key_of(a)
