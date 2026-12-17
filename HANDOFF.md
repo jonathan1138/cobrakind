@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797517427-192f
+  - Latest version: 1797518354-e2a8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2991,3 +2991,5 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   selector from the style sheets at start and for later sheets, so tapped rows never stay highlighted (nohover.py). Preview card
   button (.bxpvgo) one line, the ... menu wraps under it if narrow. Recent deals rows padded and rounded (#app-level rule). Basket
   list keeps min(64vh,560px) height when the message board is open (it collapsed to 2px).
+
+- Dec 17: every pop-up opens at its top (MutationObserver on #intm resets #intm/.sheet scrollTop on open or content swap); phone search sheets no longer auto-focus (the keyboard pushed lists to the end), desktop focuses with preventScroll. Fixed Join / Add your review bar (.w>.joinrow) has a faint top shadow (light written in white).

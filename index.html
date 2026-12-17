@@ -6060,6 +6060,10 @@ html body :is(.joinrow.rt .jt>b,#zzjr#zzjr#zzjr){color:var(--cobra)!important;fo
 html body :is(.joinrow.rt>i,#zzjr#zzjr#zzjr){background:var(--cobra)!important;color:#0B0A08!important}
 /* light mode: white on white left only the text to carry it, so the bar gets a warm marigold tint and a gold hairline on top (pre-flip values) */
 html[data-theme=light] body :is(#app .joinrow.rt,#zzjr#zzjr#zzjr#zzjr){background:#3D2D08!important;box-shadow:inset 0 1px 0 #8A5F0E!important}
+/* (JD, Dec 17) the fixed Join / Add your review bar casts a faint shadow up onto the page above it (light mode written in white: it is inverted) */
+html body :is(#app .w>.joinrow,#zzjr#zzjr#zzjr#zzjr#zzjr){box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -5px 12px -3px rgba(0,0,0,.5)!important}
+html[data-theme=light] body :is(#app .w>.joinrow,#zzjr#zzjr#zzjr#zzjr#zzjr){box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 -4px 10px -3px rgba(255,255,255,.16)!important}
+html[data-theme=light] body :is(#app .w>.joinrow.rt,#zzjr#zzjr#zzjr#zzjr#zzjr#zzjr){box-shadow:inset 0 1px 0 #8A5F0E,0 -4px 10px -3px rgba(255,255,255,.16)!important}
 /* item page Condition / Edition dropdowns (JD, Dec 11): the row moves with the board (a transform), which shut its menu into a layer
    under the board, so it opened out of sight. While a menu is open the row sits above the board */
 html body #app :is(.gp,.ctlrow):has(.chipddb[aria-expanded="true"]){position:relative;z-index:60}
@@ -10091,7 +10095,7 @@ async function openFunkoFinder(side,then,opts){
   const C=st.catalog.filter(c=>c.kind==='funko'&&(!W.length||W.every(w=>(c.title+' '+(c.number||'')+' '+(c.license||'')).toLowerCase().includes(w)))).slice(0,4);
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length||C.length?C.map(c=>`<button type="button" role="listitem" data-cx="${c.id}"><b>${esc(c.title)}</b><span>New in the catalog, ${esc(cxSub(c))}</span>${CHEV}</button>`).join('')+L.map(m=>`<button type="button" role="listitem" data-fi="${m.i}"><b>${esc(m.t)}</b><span>${esc(fkSub(m))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words, or add it below.</p>');
   res.querySelectorAll('[data-fi]').forEach(b=>b.onclick=()=>then(fkCtx(F.find(m=>m.i===+b.dataset.fi))));res.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>then(customCtx(st.catalog.find(c=>String(c.id)===b.dataset.cx))))};
- q.oninput=show;show();box.hidden=false;q.focus();
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'funko-pop'});else openPost({side:side==='want'?'bid':'sell',cat:'funko-pop'})};
 }
@@ -10590,7 +10594,7 @@ async function openArcFinder(side,then,opts){
   L=L.slice(0,30);
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-ark="${esc(m.k)}"><b>${esc(m.t)}</b><span>${esc(arcSub(m))}, ${esc(m.g.toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>then(arcCtx(D.byK.get(b.dataset.ark))))};
- q.oninput=show;show();box.hidden=false;q.focus();
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'arcade-machines'});else openPost({side:side==='want'?'bid':'sell',cat:'arcade-machines'})};
 }
@@ -10811,7 +10815,7 @@ async function openPhnFinder(side,then,opts){
   L=L.slice(0,30);
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-pnk="${esc(m.id)}"><b>${esc(m.n)}</b><span>${esc(pnSub(m))}, ${esc(PNFORM[m.f].toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-pnk]').forEach(b=>b.onclick=()=>then(pnCtx(D.byId.get(b.dataset.pnk))))};
- q.oninput=show;show();box.hidden=false;q.focus();
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'cell-phones'});else openPost({side:side==='want'?'bid':'sell',cat:'cell-phones'})};
 }
@@ -10984,7 +10988,7 @@ async function openPkmnFinder(side,then,opts){
   L=L.slice(0,30);
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(c=>`<button type="button" role="listitem" data-pki="${esc(c.id)}"><b>${esc(c.t)}</b><span>${esc(pkmnSub(c))}, ${esc(c.r||'no rarity')}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-pki]').forEach(b=>b.onclick=()=>then(pkmnCtx(D.byId.get(b.dataset.pki))))};
- q.oninput=show;show();box.hidden=false;q.focus();
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'pokemon-tcg'});else openPost({side:side==='want'?'bid':'sell',cat:'pokemon-tcg'})};
 }
@@ -11180,7 +11184,7 @@ async function openMtgFinder(side,then,opts){
    const q0=DA(q.value.trim());L.sort((a,b)=>(b.e._s===q0)-(a.e._s===q0)||(b.e._s.startsWith(W[0]))-(a.e._s.startsWith(W[0]))||b.u-a.u);L=L.slice(0,30)}
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Most valuable</p>')+(L.length?L.map(p=>`<button type="button" role="listitem" data-mtk="${esc(p.s.code+':'+p.key)}"><b>${esc(p.t)}</b><span>${esc(p.s.n)} #${esc(p.key.replace(/_/g,'★'))}, ${esc(MTGRN[p.r]||'')}${p.u?', '+money(p.u):''}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-mtk]').forEach(b=>b.onclick=async()=>{const [cd,k]=b.dataset.mtk.split(':');const c=await mtgCard(cd,k);if(c)then(mtgCtx(c))})};
- await mtgTop(10);q.oninput=show;show();box.hidden=false;q.focus();
+ await mtgTop(10);q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'magic-the-gathering'});else openPost({side:side==='want'?'bid':'sell',cat:'magic-the-gathering'})};
 }
@@ -11200,7 +11204,7 @@ async function openFxFinder(k,side,then,opts){
   L=L.sort((a,b)=>(b.t.toLowerCase().startsWith(v)-a.t.toLowerCase().startsWith(v))||a.t.localeCompare(b.t)).slice(0,14);
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-xi="${m.i}"><b>${esc(m.t)}</b><span>${esc(fxSub(m))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-xi]').forEach(b=>b.onclick=()=>then(fxCtx(F.find(m=>m.i===+b.dataset.xi))))};
- q.oninput=show;show();box.hidden=false;q.focus();
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:T.s});else openPost({side:side==='want'?'bid':'sell',cat:T.s})};
 }
@@ -12710,7 +12714,8 @@ async function openFinder(kind,side,then,opts){
  box.querySelector('[data-gen]').hidden=!!(opts&&opts.noGen);box.querySelector('[data-gen]').onclick=()=>{const cat=games?'video-games':'pinball-machines';if(side==='like'||side==='dislike')openRate({side,cat});else openPost({side:side==='want'?'bid':'sell',cat})};
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
  box.onclick=e=>{if(e.target===box)box.hidden=true};
- box.hidden=false;q.focus();
+ /* (JD, Dec 17) phones open the search at its top without raising the keyboard (it pushed the list to its end); tap the box to type */
+ box.hidden=false;const sh0=box.querySelector('.sheet');if(sh0)sh0.scrollTop=0;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
 }
 function dealBar(){const r=st.lmode==='rated';return `<div class="deal aggdeal${r?' rt':''}"><button class="a" data-deal="a"><b>${r?'Good Stuff':'Post a want'}</b></button><button class="b" data-deal="b"><b>${r?negWord():'Place a sell'}</b></button></div>`}
 function bindDeal(kind){app.querySelectorAll('[data-deal]').forEach(b=>b.onclick=()=>{const a=b.dataset.deal==='a',r=st.lmode==='rated';
@@ -13702,7 +13707,7 @@ async function openCarFinder(side,then,opts){
   L=L.sort((a,b)=>(b.md.toLowerCase().startsWith(v)-a.md.toLowerCase().startsWith(v))||((b.col||0)-(a.col||0))||a.mk.localeCompare(b.mk)).slice(0,14);
   if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(e=>`<button type="button" role="listitem" data-cs="${e.s}"><b>${esc(e.mk+' '+e.md)}</b><span>${esc(carYears(e))}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
   res.querySelectorAll('[data-cs]').forEach(b=>b.onclick=()=>then(carCtx(CA.find(e=>e.s===b.dataset.cs))))};
- q.oninput=show;show();box.hidden=false;q.focus();
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'cars-and-trucks'});else openPost({side:side==='want'?'bid':'sell',cat:'cars-and-trucks'})};
 }
@@ -17232,6 +17237,10 @@ async function routeXfade(){pushing=1;pushT=performance.now();const P=ckPic('ckx
    the new one is drawn, then swaps in one frame. No fade: a fade out left the screen empty while a page loaded (JD, Dec 16) */
 async function routeHold(){pushing=1;pushT=performance.now();const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;P.remove()}
 window.ckNavNext=k=>{navNext={k,ts:Date.now()}};
+/* (JD, Dec 17) every pop-up starts at its top: when one opens, or its content is swapped for the next step (Join -> Post a want ->
+   find the item), it and its sheet are scrolled back to the top */
+(()=>{const m=document.getElementById('intm');if(!m)return;const top=()=>requestAnimationFrame(()=>{m.scrollTop=0;const s=m.querySelector(':scope>.sheet');if(s)s.scrollTop=0});
+ new MutationObserver(R=>{if(R.some(r=>r.type==='childList'&&r.target===m)||R.some(r=>r.type==='attributes'&&!m.hidden))top()}).observe(m,{childList:true,attributes:true,attributeFilter:['hidden']})})();
 /* (JD, Dec 17) on touch screens nothing stays highlighted after the finger lifts. Phones keep the last tapped spot "hovered", so a row
    tapped once looked selected until you touched somewhere else. On screens with no hover, every :hover style is taken out of the
    style sheets (the selectors that only apply on hover are dropped; mixed lists keep their other selectors); pressing (:active) and
