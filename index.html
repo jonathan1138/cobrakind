@@ -6746,7 +6746,20 @@ html body .srbk svg{width:17px;height:17px}html body .srbk:hover{color:var(--bon
 .bxv{flex:none;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--bone);text-align:right;display:flex;flex-direction:column;align-items:flex-end}.bxv small{font-size:11px;color:var(--mist)}
 .bxr.sold{opacity:.6}
 .bkxsold{margin:18px 0 0}.bkxsold>summary{cursor:pointer;font-size:13px;font-weight:600;padding:6px 0;color:var(--mist)}.bkxsold>summary span{font-weight:400}
-.bxsh2{margin:6px 0 0}.bxown{display:flex;align-items:center;gap:10px;margin:0 0 12px}.bxown .av{width:36px;height:36px;font-size:13px}
+.bxsh2{margin:6px 0 0}
+/* basket listing hero (JD, Dec 16, option 2): seller, title, description and price in one tinted card with a fanned stack of the items */
+html body .bxsh2.bxhero{margin:6px 0 4px;padding:16px;border-radius:22px;background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,#B36900 14%,transparent),transparent 60%),radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,#1BA4C5 14%,transparent),transparent 60%),#18223a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 8px 24px -14px rgba(0,0,0,.6)}
+html body .bxhero .bxhtop{display:flex;gap:12px;align-items:flex-start}html body .bxhero .bxhl{flex:1;min-width:0}
+html body .bxhero .bxown{margin:0 0 6px}html body .bxhero .bxown .av{width:40px;height:40px;font-size:14px}
+html body .bxhero .bxown small{display:flex;align-items:center;gap:6px;flex-wrap:wrap}html body .bxhero .bxown .bxchip{font-size:11px;padding:2px 8px;line-height:1.4}
+html body .bxhero h1{margin:6px 0 2px}html body .bxhero .bxhdesc{margin:2px 0 4px;color:var(--mist);font-size:15px}
+html body .bxhero .bxfan{position:relative;width:96px;height:124px;flex:none;margin:2px 2px 0 0}
+html body .bxhero .bxfan>span{position:absolute;width:74px;height:100px;top:8px;left:11px;overflow:hidden;border-radius:10px;background:#16171b;box-shadow:0 6px 16px -6px rgba(0,0,0,.6),0 0 0 2px #18223a;transform:rotate(calc((var(--i) - 1)*9deg)) translateX(calc((var(--i) - 1)*10px));transform-origin:50% 100%}
+html body .bxhero .bxfan>span[style*="--i:1"]{z-index:2}
+html body .bxhero .bxfan>span>*{width:100%!important;height:100%!important;margin:0!important}
+html body .bxhero .bxprice{margin:12px -4px 10px!important;background:rgba(0,0,0,.28)!important}
+html body .bxhero .bxbar{margin:0}
+@media(min-width:761px){html body .bxhero .bxfan{width:120px;height:150px}html body .bxhero .bxfan>span{width:92px;height:124px}}.bxown{display:flex;align-items:center;gap:10px;margin:0 0 12px}.bxown .av{width:36px;height:36px;font-size:13px}
 .bxown>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.bxown b{font-size:13.5px;font-weight:600}.bxown small{font-size:12px;color:var(--mist)}
 .bxchip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--bone);white-space:nowrap}
 .bxchip.show{border-color:var(--ckm);color:var(--ckm)}.bxchip.sale{background:var(--msell);border-color:var(--msell);color:#0B0A08}.bxchip.want{background:var(--mbuy);border-color:var(--mbuy);color:#0B0A08}
@@ -8145,6 +8158,8 @@ html:root body #band.mpband .mpst:nth-child(5){--tc:#4ADE80}
 html:root body #band.mpband .mpst:nth-child(1){--tc:#A5B4C8}
 html:root body #band.mpband .mpst>b{color:color-mix(in srgb,var(--tc) 80%,var(--bone))!important}
 html:root body #band.mpband .mpst:nth-child(1)>b{color:var(--bone)!important}
+/* (JD, Dec 16) every stat card sits on the Views card's background and edge; each keeps its own colour for the figure and line */
+html:root body #band.mpband .mpst{background:linear-gradient(160deg,color-mix(in srgb,#A5B4C8 13%,transparent),color-mix(in srgb,#A5B4C8 3%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,#A5B4C8 28%,transparent)!important}
 html:root body #band.mpband .mpcard{background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;border-radius:14px!important}
 html[data-theme=light]:root body #band.mpband .mpcard{background:#0c0c0e!important}
 html:root body #band.mpband .mpcard .mph2{background:none!important}
@@ -8269,7 +8284,11 @@ html body .pbody section.pcard{overflow:hidden}
 /* (JD, Dec 16) the Add button when adding an item to a basket is a filled green button */
 html body #intm #asgo.pgo{background:var(--up)!important;border-color:transparent!important;color:#04110a!important;font-weight:700!important}
 html body #intm #asgo.pgo:hover{filter:brightness(1.08)}
-html[data-theme=light] body #intm #asgo.pgo{background:#2E9A57!important;color:#000!important}
+html[data-theme=light] body #intm :is(#asgo,#acgo).pgo{background:#2E9A57!important;color:#000!important}
+/* (JD, Dec 16) Add to a basket: the same filled green Add button, and the item and basket rows as white cards on the grey sheet */
+html body #intm #acgo.pgo{background:var(--up)!important;border-color:transparent!important;color:#04110a!important;font-weight:700!important}
+html[data-theme=light] body #intm :is(.clpick button,.pitem.ptop){background:#000!important}
+html:not([data-theme=light]) body #intm :is(.clpick button,.pitem.ptop){background:#18223a!important}
 html body .pbody section.pcard>h3:first-child{margin:-14px -16px 12px;padding:13px 16px;background:#0e1524;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
 html[data-theme=light] body .pbody section.pcard>h3:first-child{background:#16171b;border-bottom-color:rgba(255,255,255,.1)}
 html body .pbody .gpanel{overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
@@ -14304,9 +14323,10 @@ const isProf=h=>h==='me'||/^me-[a-z]+$/.test(h);
 document.addEventListener('click',e=>{if(TOUCHNAV||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('.pnav a[href^="#me"]');if(!a)return;
  const to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);if(!isProf(to)||!isProf(cur)||to===cur)return;e.preventDefault();location.replace('#'+to)},true);
 /* a copy does not keep the sideways scroll of tab rows and lists, so it is noted and put back when shown */
-const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs,#band .mppanel,.book .lvcol';
+/* (JD, Dec 16) + the pulled-up sheets' own lists and the sideways card rows on Baskets: coming back puts them where you left them */
+const SCRL='.ptabs,.mtabs,.stabs,.brnav,.pnav,.brquick,.ghead .gp,.bkdims,.agdec,.aggchips,.srcats,.eras,.hlist,.half .list,.lvls,.cdl,.qrs,#band .mppanel,.book .lvcol,.pfh>.pfscroll,.bkexf,.bkexsc';
 /* lists that scroll inside a panel (a market's pinned panel, a board's columns): where you were in them comes back with you on Back */
-const INNER='#band .mppanel,.book .lvcol';
+const INNER='#band .mppanel,.book .lvcol,.pfh>.pfscroll';
 /* (JD, Dec 16) a copy of the page must look like the page does now, wherever it is put: the parts the pull-up moves (crumb, hero,
    figures) are fixed where they are, as plain styles, since an effect tied to the page's scroll would redraw them at the top (or
    hide them) inside a copy; and the page's own passing styles (half way through a fade, frozen for a swipe) are not copied */
@@ -15331,10 +15351,16 @@ async function viewColl(id){
  const kindsL=bkKinds(cc.its);
  const meta=`${cc.live.length} ${W?'wanted':cc.live.length===1?'item':'items'}${cc.fairLive?` · about ${money(cc.fairLive)}`:''}${kindsL.length>1?` · ${kindsL.length} markets`:''}${cc.sold.length?` · ${cc.sold.length} ${W?'found':'sold'}`:''}`;
  const moreBk=`<details class="bxm bxhm"><summary aria-label="More for this basket"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${mineC?`${mineC.all?'':'<button type="button" class="pbtn sm" data-rename="1">Rename</button>'}${mineC.all?'':'<button type="button" class="pbtn danger sm" data-delcoll="1">Delete basket</button>'}${mineC.all?'<span class="small bxmnote">All my stuff always holds everything you own. It can\'t be renamed or deleted.</span>':''}`:`<button type="button" class="pbtn sm" data-bkrep="1">Report</button>`}</div></details>`;
- const bar=`<div class="bxbar">${mineC?`<button type="button" class="bxb pri" data-additem="1">＋ ${W?'Add something':'Add'}</button>${W?'':`<button type="button" class="bxb" data-bkcm="1">${mineC.all?'Copy to a basket':'Copy or move'}</button>`}`:`<button type="button" class="bxb" data-bkmsg="1" data-pa="msg">Message ${esc(first)}</button>${`<button type="button" class="bxb${svd?' on':''}" data-bksave="1" aria-pressed="${!!svd}">${svd?'Saved':'Save'}</button>`}`}<button type="button" class="bxb ic" data-bkshare="1" aria-label="Share">${ICON_SHARE}</button>${moreBk}</div>`;
+ const bar=`<div class="bxbar">${mineC?`<button type="button" class="bxb pri" data-additem="1">＋ ${W?'Add something':'Add'}</button>${W?'':`<button type="button" class="bxb" data-bkcm="1">${mineC.all?'Copy to a basket':'Copy or move'}</button>`}`:`${`<button type="button" class="bxb${svd?' on':''}" data-bksave="1" aria-pressed="${!!svd}">${svd?'Saved':'Save'}</button>`}`}<button type="button" class="bxb ic" data-bkshare="1" aria-label="Share">${ICON_SHARE}</button>${moreBk}</div>`;
  const VL={private:'Private',show:'Showcase',sale:'For sale',want:'Wanted, on the market'}[bkVis(c)]||sl;
  const HEAD=MODE==='binder'?`<header class="bxhd">${collage}<div class="bxhx"><span class="bxk">${mineC&&mineC.all?'Everything you own':W?'Wishlist':'Basket'} · ${LOCK_I}${esc(VL)}</span><h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p></div></header>
   ${c.desc?`<p class="bxdesc">${esc(c.desc)}</p>`:''}${bar}`
+  :!mineC?`<section class="bxsh2 bxhero" aria-label="About this basket">
+   <div class="bxhtop"><div class="bxhl"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${esc(o.n)}</b><small>${memberStats(o.n).deals} deals · <span class="bxchip ${bkVis(c)}">${esc(VL)}</span></small></span></div>
+    <h1>${esc(c.name)}</h1>${c.desc?`<p class="bxhdesc">${esc(c.desc)}</p>`:''}<p class="bxmeta">${meta}</p></div>
+    ${coll4.length?`<div class="bxfan" aria-hidden="true">${coll4.slice(0,3).map((x,k)=>`<span style="--i:${k}">${x.art}</span>`).join('')}</div>`:''}</div>
+   ${open?`<div class="bxprice ${W?'isbid':'issell'}"><span><small>${W?'Bid for the lot':'Basket price'}</small><b>${askT(cc)}</b><i>${cc.save>0?`${cc.save}% under fair value · `:''}${cc.pieces?(W?'lot or single pieces':'whole or by the piece'):(W?'whole lot':'whole basket')}</i></span>${mineC?'':`<button type="button" class="bxb pri" data-offerbk="1">${W?'I have these items':'Make an offer'}</button>`}</div>${howTxt?`<p class="bxhow">${howTxt}</p>`:''}`:cc.done?`<p class="bxdone">${W?'Got it all':'Sold'}</p>`:''}
+   ${bar}</section>`
   :`<section class="bxsh2" aria-label="About this basket"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${mineC?'Your basket':esc(o.n)+'’s basket'}</b><small>${mineC?esc(st.prof.home||''):memberStats(o.n).deals+' deals'}</small></span><span class="bxchip ${bkVis(c)}">${esc(VL)}</span></div>
    <h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p>
    ${open?`<div class="bxprice ${W?'isbid':'issell'}"><span><small>${W?'Bid for the lot':'Basket price'}</small><b>${askT(cc)}</b><i>${cc.save>0?`${cc.save}% under fair value · `:''}${cc.pieces?(W?'lot or single pieces':'whole or by the piece'):(W?'whole lot':'whole basket')}</i></span>${mineC?'':`<button type="button" class="bxb pri" data-offerbk="1">${W?'I have these items':'Make an offer'}</button>`}</div>${howTxt?`<p class="bxhow">${howTxt}</p>`:''}`:cc.done?`<p class="bxdone">${W?'Got it all':'Sold'}</p>`:''}

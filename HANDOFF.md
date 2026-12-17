@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797479570-04d7
+  - Latest version: 1797480054-8a8b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2961,3 +2961,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   copy doesn't replay the drop (stutter). Game/pinball tiles show the title (.it>.t). Markets without a want/sell bar (Pinball) get
   Post a want / Place a sell beside Join (openPost/openRate with cat). No price tag over post pictures (.ppwtag hidden). Dark side menu
   uses the same cards as light (#18223a on #0e1524).
+
+- Dec 16 (night 2): basket listing hero = mock option 2 (tools/mock/bxhead.*) for visitors: .bxsh2.bxhero holds seller (avatar,
+  name, deals, chip), title, description (the separate About card is gone for visitors), meta, a fan of 3 item pictures (.bxfan),
+  price block and Save/Share/More; Message <name> removed from the top (it stays in Posted by). Own baskets unchanged. Market stat
+  tiles all on the Views background/edge (figure colours kept). Add to a basket: rows and item card white (dark #18223a), green Add
+  (#acgo like #asgo). Snapshots also restore .pfh>.pfscroll, .bkexf, .bkexsc (Baskets sheet and card rows) (test bkback.py).
