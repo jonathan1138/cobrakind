@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797468305-011a
+  - Latest version: 1797475019-3469
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2929,3 +2929,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   store tbt. Slide pictures clip at #tabbar's top edge. Shade layers (not brightness) dim the page underneath; white shade in light
   mode. -webkit-touch-callout:none everywhere but text boxes (no long-press link previews). Tab bar ResizeObserver keeps --tbh fresh.
   Tests: dec16/holdedge.py (new), fades.py updated to the new standard.
+
+- Dec 16 (evening): swipe back with no saved picture of the page before (app reloaded by the phone, or opened on that page) jumped
+  back at once. Now it follows the finger: a picture of this page (#cklive, with .cklivesh shade) rides on top while goBack() draws
+  the real page underneath (body.ckpushing hides it until ck:routed), then glides off at swipe pace (420-900ms) or slides back and
+  re-opens the page if let go early. The touch's element leaves the page when the page is redrawn, so the finger is also heard on
+  that element (window stops hearing it). Back slide (routePush back) 480ms with a gentle ease; back arrow glide 480ms; swipe glide
+  420-900ms. Test: dec16/liveback.py.

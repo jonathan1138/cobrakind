@@ -1,6 +1,6 @@
 # Dec 16 (JD): holding a finger at the left edge of an item page reached from a market whose panel was pinned blanked the item's
 # top (the hidden copy of the market page made a page-wide rule hide it). Also: a swipe with no picture of the page before falls back
-# to the standard slide; the join bar lands on the tab bar's top edge after a swipe back; a sliding picture never covers the tab bar
+# to a finger-following slide over the real page (Dec 16 evening); the join bar lands on the tab bar's top edge after a swipe back; a sliding picture never covers the tab bar
 import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
 import gfonts
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     ctx,pg,errs=page(b,True,True,'');gfonts.use(pg);cdp=ctx.new_cdp_session(pg)
     T=lambda t,pts:cdp.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':pts})
     pg.goto(BASE+'#g-snes-1887');pg.wait_for_timeout(3000)
-    pg.evaluate("window.__P=0;new MutationObserver(()=>{if(document.getElementById('ckpushn'))__P=1}).observe(document.body,{childList:true})")
+    pg.evaluate("window.__P=0;new MutationObserver(()=>{if(document.getElementById('cklive'))__P=1}).observe(document.body,{childList:true})")
     T('touchStart',[{'x':8,'y':420}])
     for i in range(1,8):T('touchMove',[{'x':8+i*24,'y':420}]);pg.wait_for_timeout(16)
     T('touchEnd',[]);pg.wait_for_timeout(1600)
