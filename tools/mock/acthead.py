@@ -5,9 +5,7 @@ import gfonts
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageDraw,ImageFont
 CSS=open('/home/claude/cobrakind/tools/mock/acthead.css').read()
-V=[('Now','Today, for comparison',None),('1  Underline tabs','Text tabs with a bar under the open one; range in one track','v1'),
-   ('2  One framed bar','Tabs in a single bar with a crisp edge; range as plain text','v2'),('3  Squared, bold edges','Square chips with firm borders; open one filled','v3'),
-   ('4  Headline tabs','Open tab reads as a heading; small range switch at right','v4')]
+V=[('Now','Today, for comparison',None),('1  As sent','Underline tabs, semibold text','v1'),('1  Regular text','Same, without bold: open tab slightly heavier','v5')]
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',30);small=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
 for light in [True,False]:
     shots=[]
@@ -22,9 +20,9 @@ for light in [True,False]:
             p=f'/tmp/ks/ah_{light}_{i}.png';pg.screenshot(path=p,clip={'x':0,'y':280,'width':390,'height':560});shots.append((n,d,p))
         print([e for e in errs if 'ERR_FAILED' not in e]);ctx.close();b.close()
     W,H=780,1120;pad=24;top=90
-    G=Image.new('RGB',(5*W+6*pad,H+top+2*pad),(214,217,224) if light else (40,44,54));dr=ImageDraw.Draw(G)
+    G=Image.new('RGB',(len(shots)*W+(len(shots)+1)*pad,H+top+2*pad),(214,217,224) if light else (40,44,54));dr=ImageDraw.Draw(G)
     for i,(n,d,p) in enumerate(shots):
         x=pad+i*(W+pad);y=pad
         dr.text((x,y),n,font=font,fill=(20,20,20) if light else (240,240,240));dr.text((x,y+42),d,font=small,fill=(60,60,60) if light else (200,200,200))
         G.paste(Image.open(p).convert('RGB'),(x,y+top))
-    G.save(f'/tmp/ks/acthead_{"light" if light else "dark"}.png')
+    G.save(f'/tmp/ks/acthead1_{"light" if light else "dark"}.png')

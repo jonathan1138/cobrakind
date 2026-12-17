@@ -6062,6 +6062,16 @@ html body :is(.joinrow.rt .jt>b,#zzjr#zzjr#zzjr){color:var(--cobra)!important;fo
 html body :is(.joinrow.rt>i,#zzjr#zzjr#zzjr){background:var(--cobra)!important;color:#0B0A08!important}
 /* light mode: white on white left only the text to carry it, so the bar gets a warm marigold tint and a gold hairline on top (pre-flip values) */
 html[data-theme=light] body :is(#app .joinrow.rt,#zzjr#zzjr#zzjr#zzjr){background:#3D2D08!important;box-shadow:inset 0 1px 0 #8A5F0E!important}
+/* (JD, Dec 17) market tabs (Activity / Top 100 / ...) as plain text tabs with a bar under the open one, and the time range (1D..1Y) in one
+   grey track with a raised thumb; regular text, the open tab and range in bold. Dark-theme values (light mode is the inverted page) */
+html body :is(#app#app,#band#band) .mptabs{display:flex!important;gap:0!important;justify-content:space-between!important;padding:0 4px!important;margin:0 -6px 14px!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)!important;border:0!important;background:none!important}
+html body :is(#app#app,#band#band) .mptabs .pill{flex:0 0 auto!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;padding:10px 6px 12px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mist)!important;font:400 15px Inter,sans-serif!important}
+html body :is(#app#app,#band#band) .mptabs .pill.on{color:var(--bone)!important;font-weight:700!important;box-shadow:inset 0 -2.5px 0 var(--bone)!important}
+html body :is(#app#app,#band#band) .mptf{display:flex!important;width:max-content;margin:0 auto 12px!important;gap:0!important;padding:3px!important;border-radius:11px;background:rgba(255,255,255,.08)}
+html body :is(#app#app,#band#band) .mptf .pill{border:0!important;border-radius:8px!important;min-width:56px!important;min-height:0!important;padding:6px 0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mist)!important;font:400 13px Inter,sans-serif!important}
+html body :is(#app#app,#band#band) .mptf .pill.on{background:rgba(255,255,255,.16)!important;color:var(--bone)!important;font-weight:700!important;box-shadow:0 1px 2px rgba(0,0,0,.4)!important}
+html[data-theme=light] body :is(#app#app,#band#band) .mptf .pill.on{background:#000!important;box-shadow:0 1px 3px rgba(255,255,255,.22),0 0 0 .5px rgba(255,255,255,.1)!important}
+@media(min-width:761px){html body :is(#app#app,#band#band) .mptabs{justify-content:center!important;gap:28px!important}html body :is(#app#app,#band#band) .mptf .pill{min-width:64px!important}}
 /* (JD, Dec 17) the fixed Join / Add your review bar casts a faint shadow up onto the page above it (light mode written in white: it is inverted) */
 html body :is(#app .w>.joinrow,#zzjr#zzjr#zzjr#zzjr#zzjr){box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -5px 12px -3px rgba(0,0,0,.5)!important}
 html[data-theme=light] body :is(#app .w>.joinrow,#zzjr#zzjr#zzjr#zzjr#zzjr){box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 -4px 10px -3px rgba(255,255,255,.16)!important}
