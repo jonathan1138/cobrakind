@@ -107,6 +107,7 @@ def fix_selector(sel):
     if not m:return [sel]
     kind=m.group(1);j=scan_close(comp,len(m.group(0))-1);L=comp[len(m.group(0)):j];suf=comp[j+1:]
     if has_key(suf):return [sel]
+    if kind=='where' and suf.startswith(':is('):return [sel]  # already split
     if ':hover' in L:return [sel]  # touch screens drop whole selectors that mention :hover; splitting would keep parts of them
     args=[x.strip() for x in split_top(L)];real=[x for x in args if not ZZ.match(x)]
     S=spec_list(L) if kind=='is' else (0,0,0)
