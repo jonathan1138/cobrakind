@@ -16221,9 +16221,10 @@ function lfMeasure(){
  if(!L.length){lfOff();return}
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
  /* docks exactly at the header's bottom edge (JD, Dec 14: precise, flush). Rounded up, so a fraction of a pixel tucks under the header and no sliver of the page shows */
- /* (JD, Dec 17) the docked board sits flush under the header: its top edge 1px below the header's line, never under it (an 8px
-    gap for the shadow read as a gap) */
- const shGap=bk.classList.contains('gbk')?1:0;
+ /* (JD, Dec 17) the docked board sits flush under the header: its top edge 2px below the header's line (1px still read as tucked
+    under on the phone), never under it; an 8px gap for the shadow read as a gap. Measured from the header's real bottom on every
+    screen, so it holds on any phone size or header height */
+ const DOCKGAP=2;const shGap=bk.classList.contains('gbk')?DOCKGAP:0;
  const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.floor(top-hb-shGap),max);if(S<40){lfOff();return}
  const css=LFCSS&&!(()=>{try{return localStorage.getItem('ck-lfjs')}catch(e){return null}})();
  const keep=new Set(L.map(x=>x.el));LF.els.forEach(x=>{if(!keep.has(x.el))lfUnstyle(x.el)});
@@ -16268,8 +16269,12 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  {let rt=0;addEventListener('scroll',()=>{clearTimeout(rt);rt=setTimeout(()=>{try{
    if(!LF.on||LF.touch||LF.anim||LF.mom||!LF.bk||!LF.bk.classList.contains('gbk')||!LF.bk.isConnected)return;
    const B=document.body.classList;if(B.contains('ckback')||B.contains('ckdraw')||B.contains('ckpushing'))return;
-   const d=scrollY-LF.S;if(!(d>0.5&&d<48))return;const y0=scrollY,t0=performance.now(),D=200;
-   const f=()=>{if(LF.touch)return;const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,y0+(LF.S-y0)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){}},160)},{passive:true})}
+   /* measured where it actually is (Dec 17, JD: dark mode rested under the header): what sits above the board can change height
+      after the dock point was worked out, so the board's real top against the header's real bottom decides, and the dock point is
+      corrected to match */
+   const hd=document.querySelector('body>header,header'),hb=hd?hd.getBoundingClientRect().bottom:0,d=(hb+2)-LF.bk.getBoundingClientRect().top;
+   if(!(d>0.5&&d<48))return;const y0=scrollY,to=Math.max(0,Math.round(y0-d));LF.S=to;const t0=performance.now(),D=200;
+   const f=()=>{if(LF.touch)return;const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,y0+(to-y0)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){}},160)},{passive:true})}
  /* a re-render (condition, storage, tab, board sheet) swaps the boxes: measure again. Rows loading in the columns don't count */
  new MutationObserver(M=>{if(!LF.on){if(sheetsOn()&&M.some(m=>m.addedNodes.length))lfRe();return}
   if(!LF.bk.isConnected||LF.bk.closest('#l2m')||LF.els.some(x=>!x.el.isConnected)){lfRe();return}
@@ -17218,6 +17223,19 @@ async function routeXfade(){pushing=1;pushT=performance.now();const P=ckPic('ckx
    the new one is drawn, then swaps in one frame. No fade: a fade out left the screen empty while a page loaded (JD, Dec 16) */
 async function routeHold(){pushing=1;pushT=performance.now();const P=ckPic('ckxf',10);try{await route()}catch(e){}await twoFrames();pushing=0;P.remove()}
 window.ckNavNext=k=>{navNext={k,ts:Date.now()}};
+/* (JD, Dec 17) on touch screens nothing stays highlighted after the finger lifts. Phones keep the last tapped spot "hovered", so a row
+   tapped once looked selected until you touched somewhere else. On screens with no hover, every :hover style is taken out of the
+   style sheets (the selectors that only apply on hover are dropped; mixed lists keep their other selectors); pressing (:active) and
+   keyboard focus still show. Done once at start and again for style sheets added later */
+(()=>{try{if(!matchMedia('(hover:none)').matches)return;
+ const split=t=>{const o=[];let d=0,c='';for(const ch of t){if(ch==='('||ch==='[')d++;else if(ch===')'||ch===']')d--;if(ch===','&&d===0){o.push(c);c=''}else c+=ch}if(c.trim())o.push(c);return o};
+ const fix=g=>{let R;try{R=g.cssRules}catch(e){return}if(!R)return;for(let i=R.length-1;i>=0;i--){const r=R[i];
+   if(r.selectorText==null){if(r.cssRules)fix(r);continue}
+   if(r.selectorText.indexOf(':hover')<0)continue;const keep=split(r.selectorText).filter(x=>x.indexOf(':hover')<0);
+   try{if(keep.length)r.selectorText=keep.join(',');else g.deleteRule(i)}catch(e){}}};
+ const seen=new WeakSet(),all=()=>{for(const sh of document.styleSheets){if(seen.has(sh))continue;seen.add(sh);fix(sh)}};
+ all();addEventListener('load',all);setTimeout(all,1500);
+ new MutationObserver(()=>setTimeout(all,0)).observe(document.head,{childList:true})}catch(e){}})();
 /* for the swipe back when there is no picture of the page before: hold page changes to a plain swap, and take a picture */
 window.ckHold=v=>{pushing=v?1:0;pushT=performance.now()};window.ckPicW=(id,z)=>ckPic(id,z);
 /* slide: forward (back=false) the new page comes in from the right over the old one; back, the old page goes off to the right */
