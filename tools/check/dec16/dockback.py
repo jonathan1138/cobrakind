@@ -1,4 +1,5 @@
-# Dec 16 (JD): the docked Level 2 board went under the header. Dock the board, open a row, come back (swipe, back arrow, and the
+# Dec 16 (JD): the docked Level 2 board went under the header. Dec 17: it docks just under the header with room for its upward
+# shadow (4-8px). Dock the board, open a row, come back (swipe, back arrow, and the
 # no-picture swipe) and check the board's top sits in [header bottom, +1). Also checks the dock right after docking by touch.
 import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
@@ -22,18 +23,18 @@ with sync_playwright() as pw:
         tag='light' if light else 'dark'
         pg.goto(BASE+'#home');pg.wait_for_timeout(1500);go(pg,'#games',2500);go(pg,'#g-snes-1674',3000)
         drag(200,600,150);pg.wait_for_timeout(1500);d0=pg.evaluate(TOPQ);print(tag,'docked',d0)
-        if d0[0] is None or not (-1<d0[0]<1):F+=1
+        if d0[0] is None or not (3<d0[0]<9):F+=1
         pg.evaluate("scrollBy(0,14)");pg.wait_for_timeout(900);r=pg.evaluate(TOPQ);print(tag,'ran on 14px then rest',r)
-        if r[0] is None or not (-1<r[0]<1):F+=1
+        if r[0] is None or not (3<r[0]<9):F+=1
         pg.evaluate("scrollBy(0,200)");pg.wait_for_timeout(900);r=pg.evaluate(TOPQ);print(tag,'scrolled on 200px (left alone)',r)
-        if r[0] is None or r[0]>-150:F+=1
+        if r[0] is None or r[0]>-140:F+=1
         pg.evaluate("scrollBy(0,-200)");pg.wait_for_timeout(900)
         for how in ['swipe','arrow']:
             pg.evaluate("document.querySelectorAll('body>#app .dpb [data-dpk]')[1].click()");pg.wait_for_timeout(2500)
             if how=='swipe':swipe()
             else:pg.evaluate("document.querySelector('body>#app .crumb .back').click()")
             pg.wait_for_timeout(2500);r=pg.evaluate(TOPQ);print(tag,how,'back',r)
-            if r[0] is None or not (-1<r[0]<1):F+=1
+            if r[0] is None or not (3<r[0]<9):F+=1
         F+=len([x for x in errs if 'ERR_FAILED' not in x]);ctx.close()
     b.close()
 print('FAILS',F)

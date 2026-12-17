@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797512804-a488
+  - Latest version: 1797513896-7ba3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2976,3 +2976,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17: listing hero = mock option 1. .pphead.pphero is a tinted card (same look as the basket hero): seller row (.pphsel: avatar,
   name, stars, deals/since, the For sale / Wanted label inline) then title, price, Message about this listing, Save/Share/Report.
   The Sold by card stays below. Phone and desktop (desktop: the card is the left column beside the photo).
+
+- Dec 17 (morning): docked L2 board stops shGap px below the header (its upward shadow's reach, 4-8px; light ~6, dark ~8); tests
+  dockback.py expect 3-9. Photo viewer: swipe up/down closes from any photo (follows the finger, fades); right from the edge / first
+  photo still slides it away. Top 100 rows: score bar and top-3 ring fill the row exactly (no inset). Copy to a basket: Sell button
+  inside the row (right 12px, centred); + New basket goes straight to making the basket. Basket pull-up cards (.pfw>.pfh) rest 12px
+  below the header card. Pop-ups being dragged/dropped lose the backdrop blur (plain dim) and move as one layer (map drag smoother).
