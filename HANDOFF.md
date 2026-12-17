@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797477646-97d5
+  - Latest version: 1797479570-04d7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2951,3 +2951,13 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 16 (late): one pace, 420ms: page slides forward and back (routePush D=420), back arrow glide 420, phone side menu
   (drawerTo tms 240-420, was up to 700). Menu dim (.ckscrim) in light mode is written in white (.22) so it shows as a dark dim,
   not a white glow. Swipe finish after letting go stays 200-380ms (JD asked for it quicker).
+
+- Dec 16 (night) batch: freeze() adds a spacer (.ckfrzsp) when the frozen window can't scroll as far as the page (body bottom
+  padding), so a pinned market panel stays put during a swipe (test pinswipe.py). Snapshots record every fixed bottom bar (FXB
+  '.dock,.joinrow': top/left/width as sn.fx); the picture underneath and the landing page pin them there (a listing's price bar no
+  longer pops in). Docked L2 board: if the page rests 0.5-48px past LF.S it eases back to the dock (dockback.py). A locked swipe's
+  touchend is preventDefault'd (no emulated press / stuck :hover on the row under the finger). Picture viewer (openZoom): swipe
+  right from the left edge, or anywhere on the first photo, slides it away. Drag-to-close sheets set box.ckDragShut so the closing
+  copy doesn't replay the drop (stutter). Game/pinball tiles show the title (.it>.t). Markets without a want/sell bar (Pinball) get
+  Post a want / Place a sell beside Join (openPost/openRate with cat). No price tag over post pictures (.ppwtag hidden). Dark side menu
+  uses the same cards as light (#18223a on #0e1524).
