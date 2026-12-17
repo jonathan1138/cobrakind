@@ -14347,9 +14347,13 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
  Object.assign(app.style,{position:'fixed',top:'0',left:'0',right:'0',boxSizing:'content-box',borderTop:T+'px solid var(--pg)',height:(innerHeight-T)+'px',overflow:'hidden'});app.scrollTop=S;
  /* whatever moved when the page became a window (a margin that used to stick out, say) is scrolled back, so nothing drops */
  if(pr){const d=pr.getBoundingClientRect().top-p0;if(Math.abs(d)>=.5)app.scrollTop=S+d}
+ /* (JD, Dec 16) a page scrolled to its very end (a market with its panel pulled up) has less room inside the window than it had in
+    the page, so the window stops short and everything drops. Give it the missing room at the bottom, then scroll to the same place */
+ /* (the room the body's own bottom padding gave, under the tab bar): a spacer at the end of the page, removed when it is let go */
+ if(pr){const d=pr.getBoundingClientRect().top-p0;if(d>=.5){const sp=document.createElement('div');sp.className='ckfrzsp';sp.setAttribute('aria-hidden','true');sp.style.cssText='height:'+Math.ceil(d)+'px;flex:none;pointer-events:none';app.appendChild(sp);frozen.sp=sp;app.scrollTop=app.scrollTop+d}}
  pinned=D.map(([el,d,old])=>{Object.assign(el.style,{position:'absolute',top:(d.top-T+S)+'px',left:d.left+'px',width:d.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
 function unfreeze(y){requestAnimationFrame(()=>{try{if(!frozen)lfMeasure()}catch(e){}});pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
- const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
+ const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.sp&&f.sp.isConnected)f.sp.remove();if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
 function setPull(p){curP=p;const t=`translate3d(${p}px,0,0)`;app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
 function endPull(y){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unfreeze(y)}
 /* safety net (JD, Dec 15: "cannot scroll", "lost bottom toolbar"): a back swipe or menu drag turns the page into a still window
