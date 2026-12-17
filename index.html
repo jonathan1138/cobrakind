@@ -5039,6 +5039,9 @@ html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;heigh
 /* (JD, Dec 16) the coloured strip is now the card's own top edge, so it bends round the rounded corners and fades into the
    plain side lines; it used to be a straight bar laid over the corners. #2a2b2e shows as the light grey hairline */
 html[data-theme=light] body :where(.hmbook):is(.hmbook, #zz#zz#zz){border-width:2px 1px 1px!important;background:linear-gradient(#000,#000) padding-box,linear-gradient(to bottom,transparent 0,#2a2b2e 26px) border-box,linear-gradient(90deg,color-mix(in srgb,#B36900 34%,#2a2b2e),color-mix(in srgb,#1BA4C5 34%,#2a2b2e)) border-box!important}
+/* (JD, Dec 17 pm) Level 2 board, light: the side lines read as clearly as the top strip and run straight down into the bottom edge
+   (#45464b shows as a mid-light grey after the flip; the old #2a2b2e was too pale to see on the page grey). Top strip unchanged */
+html[data-theme=light] body #app#app#app .hmbook.dpb{background:linear-gradient(#000,#000) padding-box,linear-gradient(to bottom,transparent 0,#45464b 26px) border-box,linear-gradient(90deg,color-mix(in srgb,#B36900 34%,#45464b),color-mix(in srgb,#1BA4C5 34%,#45464b)) border-box!important}
 /* light mode: softer coloured halo around the Map button (JD, Dec 16: tone the glow down all around) */
 html[data-theme=light] body .dpb .mapcta.mapcta{box-shadow:-5px 0 12px -7px color-mix(in srgb,#B36900 35%,transparent),5px 0 12px -7px color-mix(in srgb,#1BA4C5 35%,transparent)!important}
 html[data-theme=light] body :where(.hmbook):is(.hmbook, #zz#zz){background:linear-gradient(#000,#000) padding-box,linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) border-box!important}
@@ -6096,9 +6099,6 @@ html body #app#app .bxsh2.bxshowc .bxplac span{white-space:nowrap}
 html body #app#app .bxsh2.bxshowc .bxplac svg{flex:none;color:#B9A6FF}
 html body #app#app .bxsh2.bxshowc .bxplac b{font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B9A6FF}
 html body #app#app .bxsh2.bxshowc .bxplac span{font:400 12.5px Inter,sans-serif;color:var(--mist);margin-left:2px}
-/* (JD, Dec 17 pm) the Level 2 board card in light mode: one even grey border all the way round (sides joined to top and bottom), in
-   place of the marigold-to-cyan top strip that faded into an almost invisible side line. #33322f shows as light grey after the flip */
-html[data-theme=light] body #app#app#app#app .hmbook.dpb{border:1px solid transparent!important;border-width:1px!important;background:linear-gradient(#000,#000) padding-box,linear-gradient(#33322f,#33322f) border-box!important}
 /* (JD, Dec 17) market tabs (Activity / Top 100 / ...) as plain text tabs with a bar under the open one, and the time range (1D..1Y) in one
    grey track with a raised thumb; regular text, the open tab and range in bold. Dark-theme values (light mode is the inverted page) */
 html body :is(#app#app,#band#band) .mptabs{display:flex!important;gap:0!important;justify-content:space-between!important;padding:0 4px!important;margin:0 -6px 14px!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)!important;border:0!important;background:none!important}
