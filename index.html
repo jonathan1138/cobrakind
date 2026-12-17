@@ -5065,7 +5065,9 @@ html[data-theme=light] .mapcta{background:linear-gradient(#141e30,#141e30) paddi
 html[data-theme=light] .mapft .mapclose{background:linear-gradient(#141e30,#141e30) padding-box,linear-gradient(90deg,var(--cobra),var(--kind)) border-box!important}
 /* (JD, Dec 17) light mode gets dark mode's spectrum edge and glow on the Map pill: the pill is flipped back to its dark look, so it
    takes dark mode's own bright marigold and cyan (light mode's --cobra/--kind are the deeper shades and read dull here) */
-html[data-theme=light] body :is(#app,#band,#intm) .mapcta,html[data-theme=light] body .mapft .mapclose{background:linear-gradient(#141e30,#141e30) padding-box,linear-gradient(90deg,#F5B82E,#67E8F9) border-box!important;border:2px solid transparent!important;box-shadow:-6px 0 16px -5px rgba(245,184,46,.6),6px 0 16px -5px rgba(103,232,249,.6)!important}
+html[data-theme=light] body :is(#app,#band,#intm) .mapcta,html[data-theme=light] body .mapft .mapclose{background:linear-gradient(#C4C6CA,#C4C6CA) padding-box,linear-gradient(90deg,#E8A22F,#3BB4CC) border-box!important;border:1.5px solid transparent!important;color:#141A26!important;box-shadow:-4px 0 10px -6px rgba(232,162,47,.28),4px 0 10px -6px rgba(59,180,204,.28)!important}
+/* (JD, Dec 17 pm) light Map pill: the selected switcher's grey, a step darker (not black), dark text, the spectrum edge kept, glow toned down.
+   The pill is flipped back by its own invert, so these are the colours you see */
 
 html[data-theme=light] body #app .book .lvl>div.l2p{background:rgb(calc(27 - 7*var(--tier,1)) calc(44 - 11*var(--tier,1)) calc(66 - 15*var(--tier,1)))!important}
 html[data-theme=light] body #app .book .lvl>div.l2p, html[data-theme=light] body #band .list>:where(.tickw):is(.tickw, zz .zz), html[data-theme=light] body #band .list>:where(.tick):is(a.tick), html[data-theme=light] body #band .list>:where(.hrow):is(.hrow, zz .zz){box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 1px 2px rgba(255,255,255,.08),0 6px 16px -8px rgba(255,255,255,.22)!important}
@@ -6083,6 +6085,17 @@ html body :is(#app#app,#band#band) .mplots .mplmenus .mpsel{position:relative!im
 html body :is(#app#app,#band#band) .mplots .mplmenus .mplv{display:block;padding:6px 20px 6px 2px;color:var(--bone);font:600 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239AA3B5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 2px center/12px}
 html body :is(#app#app,#band#band) .mplots .mplmenus select{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;opacity:0!important;margin:0!important;padding:0!important;border:0!important;cursor:pointer;font-size:16px!important;-webkit-appearance:none;appearance:none}
 @media(min-width:761px){html body :is(#app#app,#band#band) .mplots .mplbar{display:flex!important;align-items:center;gap:20px}html body :is(#app#app,#band#band) .mplots .mplseg{width:340px!important;flex:none}html body :is(#app#app,#band#band) .mplots .mplmenus{flex:1;margin:0}}
+/* (JD, Dec 17) showcase basket = on display, not for sale: the hero is framed (a fine violet inner frame, like a framed print) and a
+   museum-style placard sits under the title in place of the Showcase chip. Dark values; light mode is the inverted page */
+html body #app#app .bxsh2.bxshowc{background:#141c2e!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 7px #141c2e,inset 0 0 0 8px rgba(185,166,255,.45)!important}
+html body #app#app .bxsh2.bxshowc .bxchip.show{display:none!important}
+html body #app#app .bxsh2.bxshowc .bxplac{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;margin:10px 0 2px;padding:7px 12px 7px 10px;border-radius:8px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(185,166,255,.4);max-width:100%}
+html body #app#app .bxsh2.bxshowc .bxhl{min-width:0}
+html body #app#app .bxsh2.bxshowc .bxplac b{white-space:normal;line-height:1.3}
+html body #app#app .bxsh2.bxshowc .bxplac span{white-space:nowrap}
+html body #app#app .bxsh2.bxshowc .bxplac svg{flex:none;color:#B9A6FF}
+html body #app#app .bxsh2.bxshowc .bxplac b{font:700 11.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B9A6FF}
+html body #app#app .bxsh2.bxshowc .bxplac span{font:400 12.5px Inter,sans-serif;color:var(--mist);margin-left:2px}
 /* (JD, Dec 17) market tabs (Activity / Top 100 / ...) as plain text tabs with a bar under the open one, and the time range (1D..1Y) in one
    grey track with a raised thumb; regular text, the open tab and range in bold. Dark-theme values (light mode is the inverted page) */
 html body :is(#app#app,#band#band) .mptabs{display:flex!important;gap:0!important;justify-content:space-between!important;padding:0 4px!important;margin:0 -6px 14px!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)!important;border:0!important;background:none!important}
@@ -6092,6 +6105,9 @@ html body :is(#app#app,#band#band) .mptf{display:flex!important;width:max-conten
 html body :is(#app#app,#band#band) .mptf .pill{border:0!important;border-radius:8px!important;min-width:56px!important;min-height:0!important;padding:6px 0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mist)!important;font:400 13px Inter,sans-serif!important}
 html body :is(#app#app,#band#band) .mptf .pill.on{background:rgba(255,255,255,.16)!important;color:var(--bone)!important;font-weight:700!important;box-shadow:0 1px 2px rgba(0,0,0,.4)!important}
 html[data-theme=light] body :is(#app#app,#band#band) .mptf .pill.on{background:#000!important;box-shadow:0 1px 3px rgba(255,255,255,.22),0 0 0 .5px rgba(255,255,255,.1)!important}
+html body :is(#app#app,#band#band) .mptabs{position:relative!important}
+html body :is(#app#app,#band#band) .mptabs.mptdrag .pill.on{box-shadow:none!important}
+html body :is(#app#app,#band#band) .mptabs>.mptind{position:absolute;left:0;bottom:0;height:2.5px;background:var(--bone);border-radius:2px;pointer-events:none;will-change:transform,width}
 @media(min-width:761px){html body :is(#app#app,#band#band) .mptabs{justify-content:center!important;gap:28px!important}html body :is(#app#app,#band#band) .mptf .pill{min-width:64px!important}}
 /* (JD, Dec 17) the fixed Join / Add your review bar casts a faint shadow up onto the page above it (light mode written in white: it is inverted) */
 html body :where(.joinrow):is(#app .w>.joinrow, #zz#zz#zz#zz#zz){box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 -5px 12px -3px rgba(0,0,0,.5)!important}
@@ -15410,24 +15426,26 @@ async function viewColl(id){
   <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(cond(x))}${x.sub?` · ${esc(x.sub)}`:''}</small><span class="bxpvv">Worth about <b>${money(x.fair)}</b></span>
   <a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'See the details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>${A?`<div class="bxcta">${A}</div>`:''}</div></article></div>`};
  const bxLi=(x,i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${x.art}</span><span class="bxln"><b>${esc(x.t)}</b><small>${esc(cond(x))}</small></span></button>`;
- const LIST=MODE==='binder'?`<div class="bxitems">${LISTB}</div>`:`${REST.length?`<section class="ppc ppwide bxsec bxsplit"><h3>${W?'On the list':'In this basket'} <small>${REST.length}</small></h3><div class="bxsp"><div class="bxsl" role="list">${REST.map(bxLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><div class="bxsv" tabindex="0" aria-label="Item previews">${REST.map(bxPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${REST.length>1?'':' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div></section>`:''}`;
+ /* (JD, Dec 17) a showcase reads as on display, not for sale: framed hero, a museum-style placard, "valued at", "On display" */
+ const SHOWC=!W&&bkVis(c)==='show',PLAC=SHOWC?`<p class="bxplac"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Showcase · view only</b><span>not for sale</span></p>`:'';
+ const LIST=MODE==='binder'?`<div class="bxitems">${LISTB}</div>`:`${REST.length?`<section class="ppc ppwide bxsec bxsplit"><h3>${W?'On the list':SHOWC?'On display':'In this basket'} <small>${REST.length}</small></h3><div class="bxsp"><div class="bxsl" role="list">${REST.map(bxLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><div class="bxsv" tabindex="0" aria-label="Item previews">${REST.map(bxPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${REST.length>1?'':' hidden'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div></section>`:''}`;
  const coll4=cc.live.slice(0,4);
  const collage=coll4.length?`<div class="bxcol n${coll4.length}" aria-hidden="true">${coll4.map(x=>`<span>${x.art}</span>`).join('')}</div>`:`<div class="bxcol n1 bkcob" aria-hidden="true"><span>${ckMarkSm()}</span></div>`;
  const kindsL=bkKinds(cc.its);
- const meta=`${cc.live.length} ${W?'wanted':cc.live.length===1?'item':'items'}${cc.fairLive?` · about ${money(cc.fairLive)}`:''}${kindsL.length>1?` · ${kindsL.length} markets`:''}${cc.sold.length?` · ${cc.sold.length} ${W?'found':'sold'}`:''}`;
+ const meta=`${cc.live.length} ${W?'wanted':cc.live.length===1?'item':'items'}${cc.fairLive?` · ${SHOWC?'valued at about':'about'} ${money(cc.fairLive)}`:''}${kindsL.length>1?` · ${kindsL.length} markets`:''}${cc.sold.length?` · ${cc.sold.length} ${W?'found':'sold'}`:''}`;
  const moreBk=`<details class="bxm bxhm"><summary aria-label="More for this basket"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${mineC?`${mineC.all?'':'<button type="button" class="pbtn sm" data-rename="1">Rename</button>'}${mineC.all?'':'<button type="button" class="pbtn danger sm" data-delcoll="1">Delete basket</button>'}${mineC.all?'<span class="small bxmnote">All my stuff always holds everything you own. It can\'t be renamed or deleted.</span>':''}`:`<button type="button" class="pbtn sm" data-bkrep="1">Report</button>`}</div></details>`;
  const bar=`<div class="bxbar">${mineC?`<button type="button" class="bxb pri" data-additem="1">＋ ${W?'Add something':'Add'}</button>${W?'':`<button type="button" class="bxb" data-bkcm="1">${mineC.all?'Copy to a basket':'Copy or move'}</button>`}`:`${`<button type="button" class="bxb${svd?' on':''}" data-bksave="1" aria-pressed="${!!svd}">${svd?'Saved':'Save'}</button>`}`}<button type="button" class="bxb ic" data-bkshare="1" aria-label="Share">${ICON_SHARE}</button>${moreBk}</div>`;
  const VL={private:'Private',show:'Showcase',sale:'For sale',want:'Wanted, on the market'}[bkVis(c)]||sl;
  const HEAD=MODE==='binder'?`<header class="bxhd">${collage}<div class="bxhx"><span class="bxk">${mineC&&mineC.all?'Everything you own':W?'Wishlist':'Basket'} · ${LOCK_I}${esc(VL)}</span><h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p></div></header>
   ${c.desc?`<p class="bxdesc">${esc(c.desc)}</p>`:''}${bar}`
-  :!mineC?`<section class="bxsh2 bxhero" aria-label="About this basket">
-   <div class="bxhtop"><div class="bxhl"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${esc(o.n)}</b><small>${memberStats(o.n).deals} deals · <span class="bxchip ${bkVis(c)}">${esc(VL)}</span></small></span></div>
-    <h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p></div>
+  :!mineC?`<section class="bxsh2 bxhero${SHOWC?' bxshowc':''}" aria-label="About this basket">
+   <div class="bxhtop"><div class="bxhl"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${esc(o.n)}</b><small>${memberStats(o.n).deals} deals${SHOWC?'':` · <span class="bxchip ${bkVis(c)}">${esc(VL)}</span>`}</small></span></div>
+    <h1>${esc(c.name)}</h1>${PLAC}<p class="bxmeta">${meta}</p></div>
     ${coll4.length?`<div class="bxfan" aria-hidden="true">${coll4.slice(0,3).map((x,k)=>`<span style="--i:${k}">${x.art}</span>`).join('')}</div>`:''}</div>
    ${open?`<div class="bxprice ${W?'isbid':'issell'}"><span><small>${W?'Bid for the lot':'Basket price'}</small><b>${askT(cc)}</b><i>${cc.save>0?`${cc.save}% under fair value · `:''}${cc.pieces?(W?'lot or single pieces':'whole or by the piece'):(W?'whole lot':'whole basket')}</i></span>${mineC?'':`<button type="button" class="bxb pri" data-offerbk="1">${W?'I have these items':'Make an offer'}</button>`}</div>${howTxt?`<p class="bxhow">${howTxt}</p>`:''}`:cc.done?`<p class="bxdone">${W?'Got it all':'Sold'}</p>`:''}
    ${bar}</section>`
-  :`<section class="bxsh2" aria-label="About this basket"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${mineC?'Your basket':esc(o.n)+'’s basket'}</b><small>${mineC?esc(st.prof.home||''):memberStats(o.n).deals+' deals'}</small></span><span class="bxchip ${bkVis(c)}">${esc(VL)}</span></div>
-   <h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p>
+  :`<section class="bxsh2${SHOWC?' bxshowc':''}" aria-label="About this basket"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${mineC?'Your basket':esc(o.n)+'’s basket'}</b><small>${mineC?esc(st.prof.home||''):memberStats(o.n).deals+' deals'}</small></span><span class="bxchip ${bkVis(c)}">${esc(VL)}</span></div>
+   <h1>${esc(c.name)}</h1>${PLAC}<p class="bxmeta">${meta}</p>
    ${open?`<div class="bxprice ${W?'isbid':'issell'}"><span><small>${W?'Bid for the lot':'Basket price'}</small><b>${askT(cc)}</b><i>${cc.save>0?`${cc.save}% under fair value · `:''}${cc.pieces?(W?'lot or single pieces':'whole or by the piece'):(W?'whole lot':'whole basket')}</i></span>${mineC?'':`<button type="button" class="bxb pri" data-offerbk="1">${W?'I have these items':'Make an offer'}</button>`}</div>${howTxt?`<p class="bxhow">${howTxt}</p>`:''}`:cc.done?`<p class="bxdone">${W?'Got it all':'Sold'}</p>`:''}
    ${bar}</section>
   ${c.desc?`<section class="ppc ppdesc ppwide bxabout"><h3>${W?'What they are looking for':'About this basket'}</h3><p>${esc(c.desc)}</p></section>`:''}`;
@@ -15526,7 +15544,7 @@ async function viewColl(id){
   [':scope>.ppwho',':scope>.bxtitle',':scope>.bxdescc',':scope>.bkxsold',':scope>.bkhist'].forEach(q=>{const e=P.querySelector(q);if(e)P.insertBefore(e,sx)});
   const mk=document.createElement('div');mk.className='pumk';P.insertBefore(mk,sx);
   const brd=P.querySelector(':scope>.cboard'),note=P.querySelector(':scope>p.note');
-  const sec=puSheet({parent:P,cls:'pubx',top:[mk],title:W?'On the list':'In this basket',count:sp.querySelectorAll('.bxli').length,body:[sp,brd,note]});
+  const sec=puSheet({parent:P,cls:'pubx',top:[mk],title:W?'On the list':SHOWC?'On display':'In this basket',count:sp.querySelectorAll('.bxli').length,body:[sp,brd,note]});
   if(sec){const sc=sec.querySelector('.pfscroll');if(sc)sc.classList.add('pfspv');sx.remove()}}}
  bxSplitBind();
  bindStage(app.querySelector('.bkstage'),bkSlides(c,PH,[]));bindIcars(cc.its);
@@ -17255,7 +17273,9 @@ function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElemen
  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
  try{const S=app.querySelectorAll('*'),D=C.querySelectorAll('*');for(let k=0;k<S.length&&k<D.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft){D[k].scrollTop=a.scrollTop;D[k].scrollLeft=a.scrollLeft}}}catch(e){}
- const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom>b)U.style.clipPath=`inset(${t}px 0 ${Math.round(innerHeight-q.bottom)}px 0)`}
+ /* a bottom dock (a listing's price bar) sits over the tab bar's raised top: keep it in the picture by clipping at the dock's bottom
+    instead (JD, Dec 17: this test was the wrong way round, so the price bar was cut out of the slide and popped in on landing) */
+ const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom<b)U.style.clipPath=`inset(${t}px 0 ${Math.max(0,Math.round(innerHeight-q.bottom))}px 0)`}
  return U}
 const twoFrames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 /* cross-fade: the picture of the old page sits on top and dissolves into the new one */
@@ -17305,20 +17325,34 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
   const an=N.animate(back?UNDER:TOP,{duration:D,easing:ease,fill:'forwards'});
   an.onfinish=done;an.oncancel=done;setTimeout(done,D+500)}catch(e){done()}}
 
-/* (JD, Dec 17) phones: swipe left or right on a market's panel to move to the next or previous tab (Activity, Top 100, Trends, Lots,
-   Reviews). Starts past the 44px back-swipe edge; a mostly sideways flick of 60px or more; not from anything that scrolls sideways
-   or takes input (charts' range track and menus stay put) */
-(()=>{let sx=0,sy=0,t0=0,on=false;
+/* (JD, Dec 17) phones: drag left or right on a market's panel to move between its tabs (Activity, Top 100, Trends, Lots, Reviews).
+   The underline follows the finger toward the next tab; drag it all the way under that tab (or flick) and the view changes when you let
+   go, otherwise it springs back. Starts past the 44px back-swipe edge; not from the range track, menus, inputs or sideways scrollers */
+(()=>{let sx=0,sy=0,on=false,lock=null,T=null,C=null,N=null,ind=null,f=0,pts=[];
  const sideScroll=(el,stop)=>{for(let e=el;e&&e!==stop;e=e.parentElement){if(e.scrollWidth>e.clientWidth+16){const c=getComputedStyle(e),x=c.overflowX,y=c.overflowY;if((x==='auto'||x==='scroll')&&y!=='auto'&&y!=='scroll')return true}}return false};
- addEventListener('touchstart',e=>{on=false;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;
+ const place=(k)=>{if(!ind||!C)return;const to=N||C,l=C.offsetLeft+(to.offsetLeft-C.offsetLeft)*k,w=C.offsetWidth+(to.offsetWidth-C.offsetWidth)*k;ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px'};
+ const clean=()=>{if(ind)ind.remove();ind=null;if(T)T.classList.remove('mptdrag');T=C=N=null;lock=null;on=false};
+ addEventListener('touchstart',e=>{on=false;lock=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;
   if(t.clientX<=48||!g.closest)return;const pn=g.closest('body>#app .hotb.mpb');if(!pn||!pn.querySelector('.mptabs'))return;
   if(g.closest('input,select,textarea,.mptf,.mplmenus,.mplseg,.mpvt,[contenteditable]')||sideScroll(g,pn))return;
-  sx=t.clientX;sy=t.clientY;t0=e.timeStamp;on=true},{passive:true});
- addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||e.timeStamp-t0>900)return;
-  const T=[...document.querySelectorAll('body>#app .mptabs [data-mpt]')],i=T.findIndex(b=>b.classList.contains('on')),j=i+(dx<0?1:-1);
-  if(i<0||j<0||j>=T.length)return;T[j].click()},{passive:true});
- addEventListener('touchcancel',()=>{on=false},{passive:true})})();
+  sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true},{passive:true});
+ addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){on=false;return}
+   lock='x';T=document.querySelector('body>#app .mptabs');const B=T?[...T.querySelectorAll('[data-mpt]')]:[];C=B.find(b=>b.classList.contains('on'));if(!C){clean();return}
+   ind=document.createElement('i');ind.className='mptind';ind.setAttribute('aria-hidden','true');T.appendChild(ind);T.classList.add('mptdrag')}
+  if(e.cancelable)e.preventDefault();
+  const B=[...T.querySelectorAll('[data-mpt]')],i=B.indexOf(C);N=B[i+(dx<0?1:-1)]||null;
+  pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
+  const dist=N?Math.max(70,Math.abs((N.offsetLeft+N.offsetWidth/2)-(C.offsetLeft+C.offsetWidth/2))):1;
+  f=N?Math.min(1,Math.abs(dx)/dist):0;
+  if(N)place(f);else{const r=Math.min(14,Math.abs(dx)*.12)*(dx<0?1:-1);ind.style.transform=`translateX(${C.offsetLeft+r}px)`;ind.style.width=C.offsetWidth+'px'}},{passive:false});
+ const end=()=>{if(!on)return;on=false;if(lock!=='x'||!ind){clean();return}
+  const a=pts[0],z=pts[pts.length-1],v=pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0;
+  const go=N&&(f>=.9||(v>.45&&f>.25));const from=f,to=go?1:0,el=ind,tgt=N,t0=performance.now(),D=go?140:180;
+  const step=now=>{const k=Math.min(1,(now-t0)/D),q=1-Math.pow(1-k,3);f=from+(to-from)*q;if(N)place(f);else if(el)el.style.transform=`translateX(${C.offsetLeft}px)`;
+   if(k<1){requestAnimationFrame(step);return}if(go&&tgt){tgt.click()}clean()};
+  requestAnimationFrame(step)};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{clean()},{passive:true})})();
 /* (JD, Dec 17) safety net: a slide still marked as running 3.6s after it began (2.5s page + frames + 420ms slide, with room) is cleared (pictures removed, real page shown), checked
    when the page settles, comes back to view, or is touched */
 function ckUnstick(){const B=document.body;if(!B.classList.contains('ckpushing')||performance.now()-pushT<3600)return;
