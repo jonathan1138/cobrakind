@@ -50,6 +50,10 @@ html body .ckpushl>#app.ulapp{position:absolute!important;margin:0!important;min
 .ckpushl{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:var(--pg);will-change:transform}
 #ckpushn:not(.ckunderp),#ckpushu.ckpop{box-shadow:-10px 0 24px rgba(0,0,0,.35)}
 html[data-theme=light] #ckpushn:not(.ckunderp),html[data-theme=light] #ckpushu.ckpop{box-shadow:-10px 0 24px rgba(255,255,255,.18)}
+/* (JD, Dec 16) the page you swipe away casts a small, plain shadow on its left edge, never a glow. Light mode is the dark page
+   inverted, so its shadow is written in white (a black one showed as a wide white glow) */
+html[data-theme=light] body.ckback #app,html[data-theme=light] body.ckdraw #app{box-shadow:-4px 0 12px rgba(255,255,255,.14)!important}
+#cklive{box-shadow:-4px 0 12px rgba(0,0,0,.28)}html[data-theme=light] #cklive{box-shadow:-4px 0 12px rgba(255,255,255,.14)}
 body.ckpushing>#app{opacity:0}
 body.ckpushing{overflow-x:hidden}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
@@ -948,7 +952,7 @@ details.rdeals .prints{margin-top:16px}
 .hamb .hbadge{position:absolute;top:0;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--kind);color:#062028;font:700 10px/16px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--pg)}
 .hamb .hbadge.act{background:var(--cobra);color:#1A1204}
 @media(max-width:760px){.hamb{display:grid}}
-body.ckback #app,body.ckdraw #app{z-index:2;background:var(--pg);box-shadow:-12px 0 24px rgba(0,0,0,.5);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+body.ckback #app,body.ckdraw #app{z-index:2;background:var(--pg);box-shadow:-4px 0 12px rgba(0,0,0,.28);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 body.ckdraw header,body.ckdraw .tabbar{will-change:transform}
 body.ckdraw header{background:var(--pg)!important}
 .ckunder{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--pg);pointer-events:none}
@@ -14474,7 +14478,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
  window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
-  freeze('ckback');const u=underlay();u.style.visibility='';const W=innerWidth;tween(0,W,480,EIO,x=>underPos(u,x),()=>land(u));return true};
+  freeze('ckback');const u=underlay();u.style.visibility='';const W=innerWidth;tween(0,W,380,EIO,x=>underPos(u,x),()=>land(u));return true};
  /* the swipe with no picture of the page before: L = {O: picture of this page, S: shade, from: this page's address} */
  let L=null;const SHL=()=>document.documentElement.dataset.theme==='light'?.16:.3;
  const liveStart=()=>{try{const O=ckPicW('cklive',10),S=document.createElement('div');S.className='cklivesh';S.style.clipPath=O.style.clipPath;S.style.opacity=SHL();document.body.insertBefore(S,O);
@@ -14485,7 +14489,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    goBack();return true}catch(e){L=null;try{ckHold(0)}catch(x){}document.body.classList.remove('ckpushing');return false}};
  const livePos=x=>{if(!L)return;L.O.style.transform=`translate3d(${x}px,0,0)`;L.S.style.opacity=SHL()*(1-x/innerWidth)};
  const liveEnd=(go)=>{const l=L;if(!l)return;try{l.off&&l.off()}catch(e){}const W=innerWidth,x0=p;
-   if(go)tween(x0,W,tms(W-x0,W,420,900),EIO,livePos,()=>{const fin=()=>{l.O.remove();l.S.remove();L=null;ckHold(0);document.body.classList.remove('ckpushing');try{lfMeasure()}catch(e){}};
+   if(go)tween(x0,W,tms(W-x0,W,200,380),EOUT,livePos,()=>{const fin=()=>{l.O.remove();l.S.remove();L=null;ckHold(0);document.body.classList.remove('ckpushing');try{lfMeasure()}catch(e){}};
      if(l.ready)fin();else{addEventListener('ck:routed',fin,{once:true});setTimeout(fin,2500)}});
    else tween(x0,0,tms(x0,W,220,520),EOUT,livePos,()=>{/* changed your mind: put this page back under its picture, then let the picture go */
      const fin=()=>{l.O.remove();l.S.remove();L=null;ckHold(0);document.body.classList.remove('ckpushing');try{lfMeasure()}catch(e){}};
@@ -14494,7 +14498,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   if(m==='live'){liveEnd(p>innerWidth*.3||v>.5);return}
   if(m==='back'){const W=innerWidth,u=U;U=null;
    /* past 30%: glide the rest of the way off (gentle in and out), then swap in the page before */
-   if(p>W*.3)tween(p,W,tms(W-p,W,420,900),EIO,x=>underPos(u,x),()=>land(u));
+   if(p>W*.3||v>.5)tween(p,W,tms(W-p,W,200,380),EOUT,x=>underPos(u,x),()=>land(u));
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
@@ -17114,7 +17118,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
  await twoFrames();
  const N=ckPic('ckpushn',back?4:10);if(back){O.classList.add('ckpop');N.classList.add('ckunderp')}
  /* going back leaves a little slower than coming in, with a gentle start and end (JD, Dec 16 evening) */
- const ease=back?'cubic-bezier(.4,0,.2,1)':'cubic-bezier(.25,.8,.25,1)',D=back?480:360;let fin=0;
+ const ease=back?'cubic-bezier(.4,0,.2,1)':'cubic-bezier(.25,.8,.25,1)',D=back?400:360;let fin=0;
  const done=()=>{if(fin)return;fin=1;B.classList.remove('ckpushing');O.remove();requestAnimationFrame(()=>N.remove());pushing=0;try{lfMeasure()}catch(e){}};
  try{const UNDER=[{transform:'translateX(-26%)'},{transform:'none'}],TOP=[{transform:'translateX(100%)'},{transform:'none'}];
   const un=back?N:O,sh=document.createElement('div');sh.className='ckshade';un.appendChild(sh);const SH=document.documentElement.dataset.theme==='light'?.16:.3;

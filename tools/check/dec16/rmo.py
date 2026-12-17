@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         t_rel=pg.evaluate("performance.now()");T('touchEnd',[]);pg.wait_for_timeout(3200)
         G=pg.evaluate("__G");on=[g[0] for g in G if g[1]];span=(max(on)-min(on)) if on else 0
         print(' swipe back on screen',span,'ms ->',pg.evaluate("location.hash"))
-        if span<500 or pg.evaluate("location.hash")!='#games':F+=1
+        if span<250 or pg.evaluate("location.hash")!='#games':F+=1
         # grey preview side on a browsed basket
         go(pg,'#basket-l4',3000)
         g=pg.evaluate("[...document.querySelectorAll('body>#app .bxsvw')].map(e=>getComputedStyle(e).backgroundColor)");print(' preview bg',g)

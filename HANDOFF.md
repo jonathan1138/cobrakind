@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797476777-2a89
+  - Latest version: 1797477241-847c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -2943,3 +2943,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   respect it. NEVER add a prefers-reduced-motion check to page movement again. Test: dec16/rmo.py (emulates reduce).
   Also: stuck-transition guard (pushing resets after 8s, pushT); no scroll bars anywhere (html,html *{scrollbar-width:none} +
   ::-webkit-scrollbar none; test dec16/noscroll.py); every .bxsvw (basket flip control preview side) grey, edge to edge in pull-ups.
+
+- Dec 16 (late): swipe-back shadow was a wide white glow in light mode (black shadow inverted). Now a small plain shadow
+  -4px 0 12px (dark rgba(0,0,0,.28); light written in white .14) on the swiped page and #cklive. Swipe finish after letting go:
+  200-380ms ease-out (a flick > .5px/ms also completes); back arrow glide 380ms; back slide 400ms.
