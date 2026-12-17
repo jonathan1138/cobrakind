@@ -97,6 +97,8 @@ h2{margin:0;font:700 clamp(24px,2.6vw,32px)/1.1 'Space Grotesk',sans-serif;lette
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .it{text-decoration:none;display:flex;flex-direction:column;gap:10px}
 .it .m{font-size:13px;color:var(--smoke);display:flex;gap:10px}
+/* (JD, Dec 16) each tile names its item under the picture */
+.it>.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 14px/1.3 Inter,sans-serif;color:var(--bone);margin:0 0 -6px}
 .it:hover .obj{transform:translateY(-3px)}
 .obj{--mc:#777;--pw:6px;--pin:#5A554C;transition:transform .18s ease;position:relative;aspect-ratio:10/11;padding:0 var(--pw);display:flex;flex-direction:column}
 .obj .pins{position:absolute;top:13%;bottom:24%;width:var(--pw);background:repeating-linear-gradient(180deg,var(--pin) 0 4px,transparent 4px 10px)}
@@ -1255,6 +1257,8 @@ i.qf,i.qk{font-style:normal}i.qk{display:none}
 .cv .ppwant span{font-size:24px}.cv .ppwant b{font-size:120px}.cv .ppwant small{font-size:20px}
 .ppcap{position:absolute;left:10px;bottom:10px;font-size:12px;color:var(--bone);background:transparent;padding:3px 8px;border-radius:5px;pointer-events:none}
 .ppwtag{pointer-events:none}
+/* (JD, Dec 16) no price or 'Open to price or trade' text over pictures; the price reads under the picture */
+html body .ppwtag{display:none!important}
 .ppnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:400 26px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .ppnav.prev{left:10px}.ppnav.next{right:10px}
 .ppnav:disabled{opacity:0;pointer-events:none}
@@ -5005,6 +5009,12 @@ html[data-theme=light] body :is(.ckdrawer>.dkh,.ckdrawer>.dkgrp,#zz#zz){backgrou
 html[data-theme=light] body .ckdrawer>.dkh{padding:12px 12px}
 html[data-theme=light] body .ckdrawer>.dkgrp{margin-top:12px;padding:10px 4px 6px}
 html[data-theme=light] body .ckdrawer>.dkgrp>p{margin-top:2px}
+/* side menu, dark mode (JD, Dec 16): the same cards as light mode: page navy around, the profile block and each group a risen card */
+html:not([data-theme=light]) body .ckdrawer{background:#0e1524!important}
+html:not([data-theme=light]) body :is(.ckdrawer>.dkh,.ckdrawer>.dkgrp,#zz#zz){background:#18223a;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.3)}
+html:not([data-theme=light]) body .ckdrawer>.dkh{padding:12px 12px}
+html:not([data-theme=light]) body .ckdrawer>.dkgrp{margin-top:12px;padding:10px 4px 6px}
+html:not([data-theme=light]) body .ckdrawer>.dkgrp>p{margin-top:2px}
 /* home sample market card, light mode: white card, same marigold-to-cyan edge, no tinted glow */
 html[data-theme=light] body .hmbook{background:linear-gradient(#000,#000) padding-box,linear-gradient(140deg,color-mix(in srgb,var(--cobra) 55%,transparent),rgba(255,255,255,.08) 40%,rgba(255,255,255,.06) 60%,color-mix(in srgb,var(--kind) 55%,transparent)) border-box!important;box-shadow:0 10px 30px -18px rgba(255,255,255,.35)!important}
 /* light mode: option 4 "light strip" (JD, Dec 16) — a thin marigold→cyan bar along the card's top edge with a faint wash under it,
@@ -8470,7 +8480,7 @@ function objD(g,p,big,i){
 }
 function item(g,p,i,extra){
  const r=[...new Set(g.rel.map(x=>x.rc))].filter(x=>x!=='OTHER'&&x!=='ASIA');
- return `<a class="it" href="#g-${p.key}-${i}">${obj(g,p,false,i)}<span class="m">${extra?`<span>${esc(extra)}</span>`:''}${g.y?`<span>${g.y}</span>`:''}<span>${r.join(', ')}</span></span></a>`;
+ return `<a class="it" href="#g-${p.key}-${i}">${obj(g,p,false,i)}<span class="t">${esc(g.t)}</span><span class="m">${extra?`<span>${esc(extra)}</span>`:''}${g.y?`<span>${g.y}</span>`:''}<span>${r.join(', ')}</span></span></a>`;
 }
 
 /* sample market and ratings, seeded by game id so they stay put */
@@ -9821,7 +9831,7 @@ function pinObjD(m,big,pal){
  return `<div class="pm${big?' big':''}" style="--mc:${pal?pal[1]:pinColor(m)}${pal?`;--gl:linear-gradient(160deg,${pal[2]},${pal[3]} 62%,${pal[4]});--gt:${gbInk(pal[2])}`:''}" role="img" aria-label="${esc(m.t)}, ${esc(m.mf)} pinball machine"><div class="ph"><div class="glass"><small>${esc(m.mf)}${m.y?' '+m.y:''}</small><b>${esc(m.t)}</b></div></div><div class="pn"></div><div class="pc"><span class="door"><i></i><i></i></span>${m.src?'':`<small>IPDB ${m.i}</small>`}</div><div class="legs"><i></i><i></i></div></div>`;
 }
 const PHOTOS={2684:'img/twilight-zone.jpg'};
-function pinItem(m){return `<a class="it" href="#pm-${m.i}">${PHOTOS[m.i]?`<div class="pphoto pframe"><img src="${PHOTOS[m.i]}" alt="${esc(m.t)} pinball machine" loading="lazy"></div>`:pinObj(m)}<span class="m">${PHOTOS[m.i]?`<span style="color:var(--bone);font-weight:600">${esc(m.t)}</span>`:''}<span>${esc(m.mf)}</span>${m.y?`<span>${m.y}</span>`:''}</span></a>`}
+function pinItem(m){return `<a class="it" href="#pm-${m.i}">${PHOTOS[m.i]?`<div class="pphoto pframe"><img src="${PHOTOS[m.i]}" alt="${esc(m.t)} pinball machine" loading="lazy"></div>`:pinObj(m)}<span class="t">${esc(m.t)}</span><span class="m"><span>${esc(m.mf)}</span>${m.y?`<span>${m.y}</span>`:''}</span></a>`}
 const PFAME={'The Addams Family|Bally':9000,'Twilight Zone|Bally':9500,'Attack from Mars|Bally':11000,'Medieval Madness|Williams':14000,'Monster Bash|Williams':13000,
 'Theatre of Magic|Bally':6500,'Cirqus Voltaire|Bally':11000,'Godzilla|Stern':8500,'Eight Ball Deluxe|Bally':3500,'Black Knight|Williams':3000,'Fireball|Bally':2500,
 'Humpty Dumpty|Gottlieb':2500,'Scared Stiff|Bally':9000,'Indiana Jones: The Pinball Adventure|Williams':7500,'Star Trek: The Next Generation|Williams':7000,
@@ -12078,17 +12088,23 @@ function openZoom(SL,start,onClose){
  el.querySelectorAll('[data-zn]').forEach(b=>b.onclick=()=>nav(+b.dataset.zn));
  el.querySelectorAll('[data-zz]').forEach(b=>b.onclick=()=>setZ(+b.dataset.zz>0?z*1.5:z/1.5));
  stg.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZ(z*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)}},{passive:false});
- const P=new Map();let pinch=null,drag=null,sw=null,lastTap=0;
+ /* (JD, Dec 16) swipe to go back: from the left edge (or anywhere on the first photo) a swipe right slides the viewer away like a page */
+ const P=new Map();let pinch=null,drag=null,sw=null,lastTap=0,bk=null;
  let downT=null;stg.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});downT=e.target;if(e.pointerType!=='mouse')try{stg.setPointerCapture(e.pointerId)}catch(_){}
   if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z0:z};drag=sw=null}
-  else if(P.size===1){if(z>1)drag={x:e.clientX,y:e.clientY,l:stg.scrollLeft,t:stg.scrollTop};else sw={x:e.clientX,y:e.clientY};
+  else if(P.size===1){if(z>1)drag={x:e.clientX,y:e.clientY,l:stg.scrollLeft,t:stg.scrollTop};else{sw={x:e.clientX,y:e.clientY};bk=(e.clientX<44||i===0)?{x:e.clientX,y:e.clientY,lock:false,dx:0}:null}
    const now=Date.now();if(now-lastTap<320){setZ(z>1?1:2.5,e.clientX,e.clientY);sw=null;drag=null;lastTap=0}else lastTap=now}});
  stg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&P.size===2){const [a,b]=[...P.values()];setZ(pinch.z0*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2)}
-  else if(drag){stg.scrollLeft=drag.l-(e.clientX-drag.x);stg.scrollTop=drag.t-(e.clientY-drag.y)}});
- const up=e=>{if(sw&&P.size===1&&z===1){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))nav(dx<0?1:-1);else if(Math.abs(dx)<6&&Math.abs(dy)<6&&downT===stg)setTimeout(()=>{if(lastTap&&Date.now()-lastTap>=300)close()},330)}
+  else if(drag){stg.scrollLeft=drag.l-(e.clientX-drag.x);stg.scrollTop=drag.t-(e.clientY-drag.y)}
+  else if(bk&&P.size===1&&z===1){const dx=e.clientX-bk.x,dy=e.clientY-bk.y;if(!bk.lock){if(Math.abs(dx)>8&&dx>Math.abs(dy))bk.lock=true;else if(Math.abs(dy)>8||dx<-8){bk=null;return}}
+   if(bk.lock){bk.dx=Math.max(0,dx);el.style.transform=`translate3d(${bk.dx}px,0,0)`}}});
+ const up=e=>{if(bk&&bk.lock){const W=innerWidth,dx=bk.dx;bk=null;sw=null;P.delete(e.pointerId);
+   if(dx>W*.25){const a=el.animate([{transform:`translate3d(${dx}px,0,0)`},{transform:`translate3d(${W}px,0,0)`}],{duration:Math.round(160+200*(1-dx/W)),easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});a.onfinish=()=>close()}
+   else{const a=el.animate([{transform:`translate3d(${dx}px,0,0)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'});el.style.transform='';}return}
+  bk=null;if(sw&&P.size===1&&z===1){const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))nav(dx<0?1:-1);else if(Math.abs(dx)<6&&Math.abs(dy)<6&&downT===stg)setTimeout(()=>{if(lastTap&&Date.now()-lastTap>=300)close()},330)}
   P.delete(e.pointerId);if(P.size<2)pinch=null;if(!P.size){drag=null;sw=null}};
- stg.addEventListener('pointerup',up);stg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){P.delete(e.pointerId);drag=null;sw=null}});stg.addEventListener('pointercancel',e=>{P.delete(e.pointerId);pinch=drag=sw=null});
+ stg.addEventListener('pointerup',up);stg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){P.delete(e.pointerId);drag=null;sw=null}});stg.addEventListener('pointercancel',e=>{P.delete(e.pointerId);pinch=drag=sw=null;if(bk&&bk.lock)el.style.transform='';bk=null});
  paint();el.querySelector('.zx').focus();
 }
 /* a post's own short description: the same text on the board row and on the post page */
@@ -12173,7 +12189,7 @@ async function viewPost(key){
  const main=x.photo?`<img class="ppuph" src="${x.photo}" alt="">`:x.art?`<div class="ppart">${x.art}</div>`:'';
  /* a want with no photo shows the catalogue picture of the item it is for, not a price card (JD, Dec 16); the price already sits under the title */
  const CAT=want&&!x.art&&!x.photo&&itemLink?await (async()=>{try{const r=hrefRef(itemLink);if(!r)return '';const C=await collInfo([r]);return (C[r]&&C[r].art)||''}catch(e){return ''}})():'';
- const SL=want&&CAT?[{bg:tint,html:`<div class="ppart">${CAT}</div>`,cap:'Catalog picture',over:''}]:want?[{bg:tint,html:x.art?`<div class="ppart">${x.art}</div>`:`<div class="ppwant nophoto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>No photo yet</span>${x.mine?'<small>Edit the post to add one</small>':''}</div>`,cap:x.art?'Catalog picture':'',over:x.art?`<span class="ppwtag"><b>${esc(priceTxt)}</b><small>${x.open?'No price yet':'Will pay up to'}</small></span>`:''}]
+ const SL=want&&CAT?[{bg:tint,html:`<div class="ppart">${CAT}</div>`,cap:'Catalog picture',over:''}]:want?[{bg:tint,html:x.art?`<div class="ppart">${x.art}</div>`:`<div class="ppwant nophoto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>No photo yet</span>${x.mine?'<small>Edit the post to add one</small>':''}</div>`,cap:x.art?'Catalog picture':'',over:''}]
   :[...Array(N_SH).keys()].map(k=>({bg:k?GTINT[(hash(cat||tab)+k)%GTINT.length]:tint,html:k===0?(main||PHX()):main?main.replace(/^<(img|div) class="/,m=>m+'v'+k+' '):PHX(),cap:BK&&!x.photo?'Catalog drawing. No seller photo yet':`Seller photo ${k+1} of ${N_SH}`}));
  const NS=SL.length;
  const cvb=(i,cls)=>`<div class="cvbox ${cls||''}" style="--gt:${SL[i].bg}"><div class="cv">${SL[i].html}</div></div>`;
@@ -13696,6 +13712,9 @@ async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf
  paint();const w=document.createElement('div');w.className='mjrow';
  /* Post a want / Place a sell sit just left of Join (JD, Dec 14): they press the page's own buttons, so they do exactly what those do */
  const dl=app.querySelector('.deal.aggdeal');if(dl)[['a',dl.querySelector('button.a')],['b',dl.querySelector('button.b')]].forEach(([k,o])=>{if(!o)return;const pb=document.createElement('button');pb.type='button';pb.className='mjpost '+k+(dl.classList.contains('rt')?' rt':'');pb.textContent=(o.querySelector('b')||o).textContent.trim();pb.onclick=()=>o.click();w.appendChild(pb)});
+ /* (JD, Dec 16) every market has them: a market page without its own want / sell bar (Pinball) opens the same post forms for its category */
+ else{const rt=st.lmode==='rated';[['a',rt?'Good Stuff':'Post a want'],['b',rt?negWord():'Place a sell']].forEach(([k,t])=>{const pb=document.createElement('button');pb.type='button';pb.className='mjpost '+k+(rt?' rt':'');pb.textContent=t;
+   pb.onclick=()=>{if(rt)openRate({side:k==='a'?'like':'dislike',cat:s});else openPost({side:k==='a'?'bid':'sell',cat:s})};w.appendChild(pb)})}
  w.appendChild(b);const ld=h1.parentElement.querySelector(':scope>.lede');(ld||h1).after(w);heroJoin()}
 /* market hero (JD, Dec 13): title, then the intro line, then Join, its right edge lined up with the end of the title's text
    (the right of its longest line). Measured, so it holds at every width and when the title wraps; the page may be part
@@ -14295,10 +14314,14 @@ function ckBake(src,C){try{const S=src.querySelectorAll('.lfx,.lfel'),D=C.queryS
   for(let k=0;k<S.length&&k<D.length;k++){const cs=getComputedStyle(S[k]),d=D[k].style;d.animation='none';d.transform=cs.transform;d.opacity=cs.opacity;D[k].classList.remove('lfx','lfel')}}catch(e){}
  const st=C.style;try{if(frozen&&src===app){if(frozen.old==null)C.removeAttribute('style');else C.setAttribute('style',frozen.old)}}catch(e){}
  ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
+const FXB='.dock,.joinrow';
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=ckBake(app,app.cloneNode(true));n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
  const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
- SNAP.delete(h);SNAP.set(h,{n,sc,iv,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+ /* (JD, Dec 16) where each bar fixed to the bottom (a listing's price bar, an item's join bar, deal docks) sat on screen, so the
+    picture of the page and the page itself, when you come back, show them in place from the first frame */
+ const fx=[];app.querySelectorAll(FXB).forEach((el,i)=>{if(getComputedStyle(el).position!=='fixed'||!el.offsetHeight)return;const r=el.getBoundingClientRect();fx.push([i,r.top,r.left,r.width])});
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,fx,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 /* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
    held for a short while, and let go the moment you touch or scroll */
 function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
@@ -14438,6 +14461,8 @@ function underlay(){const U=document.createElement('div');U.className='ckunder';
  try{const j=n&&n.querySelector('.joinrow[data-join=item]');if(j){j.style.setProperty('position','absolute','important');j.style.setProperty('bottom','auto','important');
   /* where the bottom bar's top edge was on that page (it is taller on a page with a deal dock, like the one being pulled away) */
   pinAt(j,(sn.tbt||tabTop())-j.offsetHeight)}}catch(e){}
+ /* every other bottom bar of that page (a listing's price bar, deal docks): exactly where it sat */
+ try{if(n&&sn.fx&&sn.fx.length){const F=n.querySelectorAll(FXB);sn.fx.forEach(([i,t,l,w])=>{const el=F[i];if(!el||el.matches('.joinrow[data-join=item]'))return;el.style.setProperty('left',l+'px','important');el.style.setProperty('width',w+'px','important');el.style.setProperty('right','auto','important');pinAt(el,t)})}}catch(e){}
  return U}
 /* after a pull back, all in the frame before the page shows: pin the market panel or board straight away (it normally waits 80ms
    for things to settle), then put the page, its sideways rows and the lists inside its panels where the picture had them. So the top
@@ -14481,8 +14506,10 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
        drop it low), then handed back once the page is let go (JD, Dec 16) */
     try{dockDeal()}catch(e){}try{setTbh()}catch(e){}
     const J=app.querySelector('.joinrow[data-join=item]'),pinJ=()=>{if(!J||!J.offsetHeight)return;pinAt(J,tabTop()-J.offsetHeight)};
-    const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k))};pinJ();
-    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
+    const FX=[];try{if(sn&&sn.fx){const F=app.querySelectorAll(FXB);sn.fx.forEach(([i,t,l,w])=>{const el=F[i];if(!el||el===J)return;FX.push([el,t,l,w,el.getAttribute('style')])})}}catch(e){}
+    const pinF=()=>FX.forEach(([el,t,l,w])=>{el.style.setProperty('left',l+'px','important');el.style.setProperty('width',w+'px','important');el.style.setProperty('right','auto','important');pinAt(el,t)});
+    const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k));FX.forEach(([el,,,,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)})};pinJ();pinF();
+    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}pinJ();pinF();endPull(want);settleNow(sn,want);freeJ();try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
  window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
   freeze('ckback');const u=underlay();u.style.visibility='';const W=innerWidth;tween(0,W,420,EIO,x=>underPos(u,x),()=>land(u));return true};
@@ -14491,7 +14518,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
  const liveStart=()=>{try{const O=ckPicW('cklive',10),S=document.createElement('div');S.className='cklivesh';S.style.clipPath=O.style.clipPath;S.style.opacity=SHL();document.body.insertBefore(S,O);
    const B=document.body,from=location.hash||'#home';B.classList.add('ckpushing');ckHold(1);
    L={O,S,from,ready:false};const me=L,ok=()=>{if(L===me&&!me.ready){me.ready=true;B.classList.remove('ckpushing')}};addEventListener('ck:routed',ok,{once:true});addEventListener('ck:local',ok,{once:true});setTimeout(ok,2500);
-   const t0=tg;if(t0&&t0.addEventListener){const gone=f=>e=>{if(!t0.isConnected)f(e)},mv=gone(onMove),en=gone(()=>finish()),off=()=>{t0.removeEventListener('touchmove',mv);t0.removeEventListener('touchend',en);t0.removeEventListener('touchcancel',en)};
+   const t0=tg;if(t0&&t0.addEventListener){const gone=f=>e=>{if(!t0.isConnected)f(e)},mv=gone(onMove),en=gone(e=>lift(e)),off=()=>{t0.removeEventListener('touchmove',mv);t0.removeEventListener('touchend',en);t0.removeEventListener('touchcancel',en)};
     t0.addEventListener('touchmove',mv,{passive:false});t0.addEventListener('touchend',en,{passive:true});t0.addEventListener('touchcancel',en,{passive:true});me.off=off}
    goBack();return true}catch(e){L=null;try{ckHold(0)}catch(x){}document.body.classList.remove('ckpushing');return false}};
  const livePos=x=>{if(!L)return;L.O.style.transform=`translate3d(${x}px,0,0)`;L.S.style.opacity=SHL()*(1-x/innerWidth)};
@@ -14509,7 +14536,10 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    else tween(p,0,tms(p,W,220,520),EOUT,x=>underPos(u,x),()=>{endPull();u.remove()})}
   else if(m==='menu'){const W=DW();if(p>W*.3){drawerTo(W);dockDrawer(true)}else closeDrawer()}
   else{const W=DW();if(p<W*.7||v<-.5)closeDrawer();else drawerTo(W)}};
- addEventListener('touchend',finish,{passive:true});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else{mode=null;dropPre()}},{passive:true});
+ /* (JD, Dec 16) a swipe ends with no tap: the phone otherwise treats the lift as a press there, and the row under the finger on the
+    page you land on is left looking selected */
+ const lift=e=>{if(mode&&lock&&e&&e.cancelable)e.preventDefault();finish()};
+ addEventListener('touchend',lift,{passive:false});addEventListener('touchcancel',()=>{if(mode&&lock){p=0;finish()}else{mode=null;dropPre()}},{passive:true});
 })();
 /* phones: drag a sheet down to close it. Start anywhere but the map, a text box or a sideways row; if what is under the
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
@@ -14534,7 +14564,7 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
  const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
  const end=()=>{if(rf){cancelAnimationFrame(rf);rf=0}if(!S)return;const sh=S;S=null;if(!lock)return;eat();const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
   sh.classList.remove('ckdrag');sh.classList.add('ckdrop');
-  if(dy>sh.offsetHeight*.3||(v>.4&&dy>40)){sh.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
+  if(dy>sh.offsetHeight*.3||(v>.4&&dy>40)){sh.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{/* already off the screen: the closing copy must not play the drop again (JD, Dec 16: it jumped back and stuttered) */box.ckDragShut=performance.now();const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
   else{sh.style.transform='';setTimeout(()=>reset(sh),240)}};
  box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;pts=[{y:0,t:0}];end()}},{passive:true});
 }
@@ -16168,6 +16198,14 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  /* iPhone Safari resizes the height as its toolbars slide: only a width change (or a clamped dock) needs measuring */
  addEventListener('resize',()=>{if(innerWidth!==LF.w||LF.clamp){LF.w=innerWidth;lfRe()}});
  addEventListener('visibilitychange',()=>{if(document.hidden){stopMom();cancelAnimationFrame(LF.anim);LF.anim=0;LF.touch=0}});
+ /* (JD, Dec 16) a docked board never rests a little under the header: if the page comes to rest just past the dock (a fling that ran
+    on, a page put back after going away), it eases back to the dock. Scrolling on deliberately (more than 48px) to read what is
+    below the board is left alone */
+ {let rt=0;addEventListener('scroll',()=>{clearTimeout(rt);rt=setTimeout(()=>{try{
+   if(!LF.on||LF.touch||LF.anim||LF.mom||!LF.bk||!LF.bk.classList.contains('gbk')||!LF.bk.isConnected)return;
+   const B=document.body.classList;if(B.contains('ckback')||B.contains('ckdraw')||B.contains('ckpushing'))return;
+   const d=scrollY-LF.S;if(!(d>0.5&&d<48))return;const y0=scrollY,t0=performance.now(),D=200;
+   const f=()=>{if(LF.touch)return;const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,y0+(LF.S-y0)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){}},160)},{passive:true})}
  /* a re-render (condition, storage, tab, board sheet) swaps the boxes: measure again. Rows loading in the columns don't count */
  new MutationObserver(M=>{if(!LF.on){if(sheetsOn()&&M.some(m=>m.addedNodes.length))lfRe();return}
   if(!LF.bk.isConnected||LF.bk.closest('#l2m')||LF.els.some(x=>!x.el.isConnected)){lfRe();return}
@@ -17289,7 +17327,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
   setTimeout(end,700)};
  new MutationObserver(()=>{const h=m.hidden;
   if(was&&!h){if(shut){shut.remove();shut=null}m.classList.remove('ckopen');void m.offsetWidth;m.classList.add('ckopen');clearTimeout(t);t=setTimeout(()=>m.classList.remove('ckopen'),450)}
-  else if(!was&&h&&m.firstElementChild){try{const sh0=m.querySelector('.sheet');const c=m.cloneNode(true);c.removeAttribute('hidden');c.classList.remove('ckopen');c.classList.add('ckclosing');c.inert=true;c.setAttribute('aria-hidden','true');
+  else if(!was&&h&&m.firstElementChild&&!(m.ckDragShut&&performance.now()-m.ckDragShut<800)){try{const sh0=m.querySelector('.sheet');const c=m.cloneNode(true);c.removeAttribute('hidden');c.classList.remove('ckopen');c.classList.add('ckclosing');c.inert=true;c.setAttribute('aria-hidden','true');
    document.body.appendChild(c);const sh=c.querySelector('.sheet');if(sh&&sh0)sh.scrollTop=sh0.scrollTop;if(shut)shut.remove();shut=c;drop(c,sh)}catch(e){}}
   was=h}).observe(m,{attributes:true,attributeFilter:['hidden']});
  /* the bottom sheets added straight to the page (deal history, and the like) close the same way */

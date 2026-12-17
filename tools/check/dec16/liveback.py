@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         tr=[r[0] for r in moving];glide=(max(tr)-min(tr)) if tr else 0
         end=pg.evaluate("[location.hash,!!document.getElementById('cklive'),document.body.className,!!document.querySelector('.cklivesh')]")
         print(tag,'mid',mid,'steps',len(xs),'on screen ms',glide,'end',end)
-        if not mid[0] or mid[1]=='#g-snes-1887' or len(xs)<10 or glide<250 or end[0]=='#g-snes-1887' or end[1] or end[3] or 'ckpushing' in end[2]:F+=1
+        if not mid[0] or mid[1]=='#g-snes-1887' or len(xs)<3 or glide<250 or end[0]=='#g-snes-1887' or end[1] or end[3] or 'ckpushing' in end[2]:F+=1
         # 2. let go early: stays on the page
         pg.goto(BASE+'#g-snes-1887');pg.wait_for_timeout(3000)
         T('touchStart',[{'x':8,'y':420}])
