@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797535825-5d26
+  - Latest version: 1797536075-90a9
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3002,3 +3002,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797535237-9126): New basket sheet (openNewColl), and the [data-bi=t] / [data-cf=title] sheets no longer focus a text box on phones (keyboard scrolled the sheet to its end); desktop focuses with preventScroll. Market panel tab change (re in mpMount): before redraw the panel gets min-height so the page can stay at the same scrollY (a shorter tab under a docked board made it jump; e.g. Arcade Lots). Light L2 board card (.hmbook.dpb): even 1px grey border all round (#33322f pre-flip), replacing the marigold→cyan top strip fading into near-invisible sides.
 - Dec 17 (1797535596-e7fb): reverted the all-grey L2 board border (JD: not what he meant). Light L2 board (.hmbook.dpb) keeps its marigold→cyan top strip; the side/bottom hairline is now #45464b pre-flip (was #2a2b2e, too pale on the page grey) so straight side lines join the top strip to the bottom edge.
 - Dec 17 (1797535825-5d26): what JD meant: the L2 price lists (.dpob, item boards and #band .mprvb2) had grey lines only top and bottom; now also left and right in the same rgba(255,255,255,.16), with 6px inner padding, so the lists sit in a closed box. The darker board-edge hairline is reverted (board .hmbook edge back to original).
+- Dec 17 (1797536075-90a9): JD asked to revert the L2 price-list box too. The L2 board and its lists are back exactly as before the border work.
