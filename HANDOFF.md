@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797540282-3f5e
+  - Latest version: 1797540487-5f11
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3009,3 +3009,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797538478-400b): L2 row prices (.dpob>.hmr .dppx) one step smaller: phone 14.5 (best row)/13.5px, desktop 17/16px. Light depth bar colours restored to 15%/13.5% (JD: maybe not the colour).
 - Dec 17 (1797539501-70fc): listing hero (.ppw .ppg .pphead.pphero) in its side's colour. Dark: pill tint color-mix(#B36900 / #1BA4C5 16%, #16181d), edge = same colour (no ring). Light: wash, want #2c2214→#211d19→#1c1b1c / sell #12262c→#181f22→#1c1b1c pre-flip with a .16 marigold/cyan hairline. Mocks: tools/mock/wanthero.*, sellhero.*.
 - Dec 17 (1797540282-3f5e): listing hero now 'top fade' for both sides and both themes (side colour .34→.12→.04 over #19191c, 2px top line in the side colour at .45). Replaces the dark pill / light wash split.
+- Dec 17 (1797540487-5f11): listing hero = even side tint color-mix(side 16%, #16181d), no top line, neutral .05 hairline, plus a soft radial sheen of the opposite side colour (.10) from the top-right. Both themes.
