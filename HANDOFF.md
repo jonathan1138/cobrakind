@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797545748-8615
+  - Latest version: 1797546679-08a8
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3014,3 +3014,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797541751-8ffe): dark mode, listing hero Message button softer: text color-mix(side colour 74%, #16181d), border alpha .55→.32 (cyan on wants, marigold on sells).
 - Dec 17 (1797542541-8662): Join bar floating up the page at the bottom of L2 (iPhone): the swipe-back landing pins .joinrow/.dock with position:absolute and freeJ() ran after endPull/settleNow, so a throw left it pinned (rides with the page). Now try/finally always frees; plus a safety net frees any absolute-pinned joinrow/dock on scroll (120ms), touchend and ck:routed whenever no page move (pushing/ckback/cklanding/ckpushing/ckdraw) is running.
 - Dec 17 (1797545748-8615): dark Map pill glow toned down to a faint halo (.22 alpha, 10px blur, -7px spread).
+- Dec 17 (1797546679-08a8): #intm observer now tells a new pop-up (top) from the same pop-up redrawn (key = sheet aria-labelledby + h2 text): a redraw restores the #intm and .sheet scroll it had (tracked by a capturing scroll listener, snapshot at mutation time). Fixes post ticket chips (condition, delivery, keep-it-up) jumping to the top.

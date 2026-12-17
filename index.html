@@ -17313,8 +17313,13 @@ async function routeHold(){pushing=1;pushT=performance.now();const P=ckPic('ckxf
 window.ckNavNext=k=>{navNext={k,ts:Date.now()}};
 /* (JD, Dec 17) every pop-up starts at its top: when one opens, or its content is swapped for the next step (Join -> Post a want ->
    find the item), it and its sheet are scrolled back to the top */
-(()=>{const m=document.getElementById('intm');if(!m)return;const top=()=>requestAnimationFrame(()=>{m.scrollTop=0;const s=m.querySelector(':scope>.sheet');if(s)s.scrollTop=0});
- new MutationObserver(R=>{if(R.some(r=>r.type==='childList'&&r.target===m)||R.some(r=>r.type==='attributes'&&!m.hidden))top()}).observe(m,{childList:true,attributes:true,attributeFilter:['hidden']})})();
+/* ...but the same pop-up redrawn in place (a chip flipped, a step changed on the post ticket) keeps exactly where you were (JD, Dec 17 pm) */
+(()=>{const m=document.getElementById('intm');if(!m)return;let key=null,sy=0,my=0;
+ const keyOf=()=>{const s=m.querySelector(':scope>.sheet');if(!s)return null;const h=s.querySelector('h2');return (s.getAttribute('aria-labelledby')||'')+'|'+(h?h.textContent.trim():'')};
+ m.addEventListener('scroll',e=>{const t=e.target;if(t===m)my=m.scrollTop;else if(t.classList&&t.classList.contains('sheet'))sy=t.scrollTop},true);
+ const apply=same=>{const Y=[my,sy];const go=()=>{const s=m.querySelector(':scope>.sheet');if(same){m.scrollTop=Y[0];if(s)s.scrollTop=Y[1];my=Y[0];sy=Y[1]}else{m.scrollTop=0;my=0;sy=0;if(s)s.scrollTop=0}};go();requestAnimationFrame(go)};
+ new MutationObserver(R=>{if(R.some(r=>r.type==='attributes')){if(m.hidden){key=null;return}key=keyOf();apply(false);return}
+  if(R.some(r=>r.type==='childList'&&r.target===m)){const k=keyOf(),same=k!=null&&k===key;key=k;apply(same)}}).observe(m,{childList:true,attributes:true,attributeFilter:['hidden']})})();
 /* (JD, Dec 17) on touch screens nothing stays highlighted after the finger lifts. Phones keep the last tapped spot "hovered", so a row
    tapped once looked selected until you touched somewhere else. On screens with no hover, every :hover style is taken out of the
    style sheets (the selectors that only apply on hover are dropped; mixed lists keep their other selectors); pressing (:active) and
