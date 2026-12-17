@@ -5039,9 +5039,6 @@ html[data-theme=light] body .hmbook::before{display:block;inset:0 0 auto 0;heigh
 /* (JD, Dec 16) the coloured strip is now the card's own top edge, so it bends round the rounded corners and fades into the
    plain side lines; it used to be a straight bar laid over the corners. #2a2b2e shows as the light grey hairline */
 html[data-theme=light] body :where(.hmbook):is(.hmbook, #zz#zz#zz){border-width:2px 1px 1px!important;background:linear-gradient(#000,#000) padding-box,linear-gradient(to bottom,transparent 0,#2a2b2e 26px) border-box,linear-gradient(90deg,color-mix(in srgb,#B36900 34%,#2a2b2e),color-mix(in srgb,#1BA4C5 34%,#2a2b2e)) border-box!important}
-/* (JD, Dec 17 pm) Level 2 board, light: the side lines read as clearly as the top strip and run straight down into the bottom edge
-   (#45464b shows as a mid-light grey after the flip; the old #2a2b2e was too pale to see on the page grey). Top strip unchanged */
-html[data-theme=light] body #app#app#app .hmbook.dpb{background:linear-gradient(#000,#000) padding-box,linear-gradient(to bottom,transparent 0,#45464b 26px) border-box,linear-gradient(90deg,color-mix(in srgb,#B36900 34%,#45464b),color-mix(in srgb,#1BA4C5 34%,#45464b)) border-box!important}
 /* light mode: softer coloured halo around the Map button (JD, Dec 16: tone the glow down all around) */
 html[data-theme=light] body .dpb .mapcta.mapcta{box-shadow:-5px 0 12px -7px color-mix(in srgb,#B36900 35%,transparent),5px 0 12px -7px color-mix(in srgb,#1BA4C5 35%,transparent)!important}
 html[data-theme=light] body :where(.hmbook):is(.hmbook, #zz#zz){background:linear-gradient(#000,#000) padding-box,linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) border-box!important}
@@ -8331,7 +8328,7 @@ html body a.lotc>.lotart{clip-path:inset(0 round 16px 16px 0 0);-webkit-clip-pat
 html body a.lotc::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;z-index:3}
 /* Level 2 ladder (JD, Dec 15): every row (no scrolling inside the card, JD Dec 15 late), between a thin line at the top and the bottom, with one thin line
    down the middle between wants and sellers (not between rows). The middle line is a background that scrolls with the rows */
-html:root body :is(.book.gbk .dpb,#band .mprvb2) .dpob{border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);padding:6px 0;
+html:root body :is(.book.gbk .dpb,#band .mprvb2) .dpob{border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);/* (JD, Dec 17 pm) sides too, so the price lists sit in a closed box */border-left:1px solid rgba(255,255,255,.16);border-right:1px solid rgba(255,255,255,.16);padding-left:6px!important;padding-right:6px!important;padding:6px 0;
  background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)) 50% 0/1px 100% no-repeat local}
 html:root body .book.gbk .dpb .dpob::-webkit-scrollbar{display:none}
 /* profile lists on white (JD, Dec 15): Following rows and the Done Deals table sit on white (light) / the risen navy (dark); the
