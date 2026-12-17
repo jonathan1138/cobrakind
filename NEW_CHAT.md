@@ -28,7 +28,7 @@ JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, 
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
-| Latest version | **1797513896-7ba3**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797514485-f5e3**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json` (markets.json with price ticks `tk`, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, mtg, search), `data/geo/` map regions |
 | Tests | `tools/check/` (err.py, err_light.py, jump.py, plus folders: `baskets/`, `chat/`, `trade/`, `l2sheet/`, `onboarding/`, `housekeeping/`). Test helper: `tools/check/l2sheet/harness.py` |

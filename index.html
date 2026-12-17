@@ -16221,11 +16221,9 @@ function lfMeasure(){
  if(!L.length){lfOff();return}
  const hd=document.querySelector('body>header,header');const hb=hd&&getComputedStyle(hd).position!=='static'?Math.max(0,hd.getBoundingClientRect().bottom):0;
  /* docks exactly at the header's bottom edge (JD, Dec 14: precise, flush). Rounded up, so a fraction of a pixel tucks under the header and no sliver of the page shows */
- /* (JD, Dec 17) the docked board stops just under the header with room for its own upward shadow, so its top edge, corners and the
-    light strip read in full instead of tucking under the header's line: the gap is the shadow's reach above the card, 4 to 8px */
- const shGap=(()=>{if(!bk.classList.contains('gbk'))return 0;try{const c=bk.querySelector(':scope>.dpb')||bk,v=getComputedStyle(c).boxShadow;let g=0;
-   (v&&v!=='none'?v.split(/,(?![^(]*\))/):[]).forEach(p=>{if(/inset/.test(p))return;const n=(p.replace(/rgba?\([^)]*\)|#[0-9a-f]+/gi,'').match(/-?[\d.]+px/g)||[]).map(parseFloat);if(n.length<3)return;const y=n[1],bl=n[2],sp=n[3]||0;g=Math.max(g,-y+bl*.75+sp)});
-   return Math.max(4,Math.min(8,Math.round(g)))}catch(e){return 6}})();
+ /* (JD, Dec 17) the docked board sits flush under the header: its top edge 1px below the header's line, never under it (an 8px
+    gap for the shadow read as a gap) */
+ const shGap=bk.classList.contains('gbk')?1:0;
  const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.floor(top-hb-shGap),max);if(S<40){lfOff();return}
  const css=LFCSS&&!(()=>{try{return localStorage.getItem('ck-lfjs')}catch(e){return null}})();
  const keep=new Set(L.map(x=>x.el));LF.els.forEach(x=>{if(!keep.has(x.el))lfUnstyle(x.el)});
