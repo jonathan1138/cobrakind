@@ -4477,6 +4477,8 @@ html body .bkrv.dk.on{color:var(--dislike);background:color-mix(in srgb,var(--di
 html body .bkrvs.sm .bkrv{min-height:26px;padding:0 9px;font-size:12px;gap:5px}
 html body .bkrvs.xs .bkrv{min-height:24px;padding:0 8px;font-size:11.5px;gap:4px}
 html body .pphead .ppmini{flex-wrap:wrap;align-items:center}
+/* (JD, Dec 17) Save / Share / Report sit centred in the listing hero */
+html body #app .pphead .ppmini{justify-content:center!important;gap:8px!important}
 html body .pphead .ppmini .bkrvs{margin-right:4px}
 html body .pphead .ppmini .bkrv{min-height:30px}
 html body .pphead .ppmini button.dz{color:var(--dislike)}
@@ -12259,7 +12261,7 @@ async function viewPost(key){
  const NS=SL.length;
  const cvb=(i,cls)=>`<div class="cvbox ${cls||''}" style="--gt:${SL[i].bg}"><div class="cv">${SL[i].html}</div></div>`;
  const ZI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21 M10.5 7.5 V13.5 M7.5 10.5 H13.5"/></svg>';
- const whoCard=`<section class="ppc ppwho ppwide"><h3>${want?'Posted by':'Sold by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><div><b>${esc(who.n)}${me?' <span class="metag">You</span>':''}</b>${stars(who)}<span class="small">${deals} deals, member since ${since}${me?'':`. Usually replies ${reply}`}</span></div><div class="ppwhob">${me?'<a class="pbtn" href="#me-profile">Edit profile</a>':`<button type="button" class="pbtn" data-pa="msg">Message ${esc(who.n.split(' ')[0])}</button><a class="pbtn" href="#u-${uslug(who.n)}">View profile</a>`}</div></div></section>`;
+ const whoCard=`<section class="ppc ppwho ppwide"><h3>${want?'Posted by':'Sold by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><div><b>${esc(who.n)}${me?' <span class="metag">You</span>':''}</b>${stars(who)}<span class="small">${deals} deals, member since ${since}${me?'':`. Usually replies ${reply}`}</span></div><div class="ppwhob">${me?'<a class="pbtn" href="#me-profile">Edit profile</a>':`<button type="button" class="pbtn" data-pa="dm">Message ${esc(who.n.split(' ')[0])}</button><a class="pbtn" href="#u-${uslug(who.n)}">View profile</a>`}</div></div></section>`;
  const mkt=itemLink||cat?`<a class="ppc ppmkt" href="${itemLink||'#'+(LIVE[cat]||'cat-'+cat)}"><span><b>${itemLink?`Go to the ${esc(x.t)} market`:`Go to the ${esc(I.names[cat])} market`}</b><span class="small">${itemLink?'Every want and offer for this item, fair value and recent deals':'Every want and offer in this category'}</span></span>${CHEV}</a>`:'';
  app.innerHTML=`<div class="w ppw"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-aggregator">Aggregator</a> / ${cat?`<a href="#${LIVE[cat]||'cat-'+cat}">${esc(I.names[cat])}</a>`:esc(T[1])}${itemLink?` / <a href="${itemLink}">${esc(x.t)}</a>`:''}</p>
  ${gs?`<p class="ppgone ${gs}" role="status">${gs==='sold'?'<b>Sold.</b> This item is off the market.':'<b>Sale pending.</b> A deal is in progress on this item, so it isn’t taking offers.'}</p>`:''}
@@ -12317,6 +12319,7 @@ async function viewPost(key){
   if(a==='save'){if(st.saved.has(key)){st.saved.delete(key);delete st.savedPosts[key]}else{st.saved.add(key);st.savedPosts[key]={...x,savedAt:Date.now()}}saveSaved();saveDeals();toast(st.saved.has(key)?'Saved':'Removed from saved');viewPost(key);return}
   if(a==='share'){openShare({title:x.t||'Listing',text:`${x.t||'A listing'} on Cobra Kind`,url:location.href});return}
   if(a==='report'){toast('Thanks. Our team will take a look');return}
+  if(a==='dm'){openDM(who);return}
   if(a==='edit'){if(myPost)editPost(myPost.id);return}
   if(a==='cancel'){if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Done Deals');NAV.h='me-posts';return}
   if(a==='trade'){openTrade({post:x,key,who});return}
@@ -12599,6 +12602,10 @@ function trRow(t){const [sc]=trStatus(t),V=trVals(t),buy=trBuying(t),G=trStage(t
 /* request state for a conversation: an open or finished deal, a pending request of mine, or nothing */
 function reqState(th){if(!th)return '';if(st.deals.some(d=>d.thread===th.id&&!d.canceled))return 'deal';return th.msgs.some(m=>m.from==='me'&&m.offer&&!m.closed)?'pending':''}
 function closeReqs(th){(th.msgs||[]).forEach(m=>{if(m.from==='me'&&m.offer)m.closed=1})}
+/* (JD, Dec 17) a general chat with a member, not about any listing: one per member, opened from their card or profile with no words filled in */
+const GENX=()=>({t:'General chat',label:'General chat',pt:'Not about a listing',price:0,d:0,side:'offer',open:1,gen:1});
+const isGenTh=t=>!!(t&&t.about&&t.about.gen);
+function openDM(who){return openContact(GENX(),who,'msg')}
 function openContactNew(x,who,mode){return openContact(x,who,mode,1)}
 function openContact(x,who,mode,fromChat){
  if(!fromChat){const t0=findThread(who,{t:x.t,side:x.side});if(t0){const s=reqState(t0),f0=who.n.split(' ')[0];
@@ -12610,7 +12617,7 @@ function openContact(x,who,mode,fromChat){
  const tk0=tickOf(x),incL=TICKS.filter(v=>v>=Math.max(1,tk0/10)&&v<=tk0*10);
  /* a counter starts two ticks toward you from their price: lower when you buy, higher when you sell */
  const cnt=x.cnt?+x.cnt:0,cntP=cnt?(mode==='sell'?cnt+2*tk0:Math.max(tk0,cnt-2*tk0)):0;
- const f={inc:Math.max(0,incL.indexOf(tk0)),price:cnt?String(cntP):x.open?'':String(Math.round(x.price)||''),msg:cnt?(mode==='sell'?`Thanks. Could you go to ${money(cntP)}?`:`Thanks. Could you do ${money(cntP)}?`):mode==='msg'?`Hi ${first}, is this still ${want?'wanted':'available'}?`:mode==='sell'?`Hi ${first}, I have one. Happy to send photos.`:mode==='buy'?(x.open?`Hi ${first}, I'd like to buy it. Would you take this?`:`Hi ${first}, I'd like to buy it at your price. When could we meet?`):`Hi ${first}, would you take this?`};
+ const f={inc:Math.max(0,incL.indexOf(tk0)),price:cnt?String(cntP):x.open?'':String(Math.round(x.price)||''),msg:cnt?(mode==='sell'?`Thanks. Could you go to ${money(cntP)}?`:`Thanks. Could you do ${money(cntP)}?`):mode==='msg'?(x.gen?'':`Hi ${first}, is this still ${want?'wanted':'available'}?`):mode==='sell'?`Hi ${first}, I have one. Happy to send photos.`:mode==='buy'?(x.open?`Hi ${first}, I'd like to buy it. Would you take this?`:`Hi ${first}, I'd like to buy it at your price. When could we meet?`):`Hi ${first}, would you take this?`};
  const title=cnt?`Counter ${first}’s ${money(cnt)}`:{msg:`Message ${first}`,sell:`Offer to sell to ${first}`,buy:`Request to buy from ${first}`,offer:`Make an offer to ${first}`}[mode];const ask=x.open?0:Math.round(x.price)||0;
  /* one short line under the price, always there so the sheet never changes height while you type */
  const noteTxt=q=>cnt&&q?(q===cnt?`Same as ${first}’s counter. Accept it instead.`:`${money(Math.abs(cnt-q))} ${q<cnt?'under':'over'} ${first}’s ${money(cnt)}. ${first} can accept or counter.`):(mode==='offer'||mode==='buy')&&q&&ask&&ask-q>=1?`${money(ask-q)} under asking. ${first} can accept or counter.`:mode==='buy'&&q>ask&&ask?`${money(q-ask)} over asking.`:mode==='buy'&&!ask?(q?`${first} can accept or counter.`:'No price set. Name what you would pay.'):mode==='buy'&&q===ask&&ask?'The asking price.':'\u00a0';
@@ -12620,9 +12627,9 @@ function openContact(x,who,mode,fromChat){
  const canTr=priced&&x.key&&POSTREG[x.key]&&!/^#?(jb|job)/.test(x.href||'');
  const draw=()=>{const p=Number(f.price)||0;
   box.innerHTML=`<div class="sheet post ${want?'issell':'isbid'}" role="dialog" aria-modal="true" aria-labelledby="ct-h"><div class="sheethd"><h2 id="ct-h">${esc(title)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>${canTr?kindSw('price',want):''}
-  <div class="pitem"><div><b>${esc(x.t)}</b><span class="small">${esc(x.label)}, ${esc(x.pt||money(x.price))}${x.d?`, ${x.d} miles away`:''}</span></div></div>
+  ${x.gen?`<p class="small" style="margin:0 0 4px">A general chat with ${esc(first)}, not about any one listing.</p>`:`<div class="pitem"><div><b>${esc(x.t)}</b><span class="small">${esc(x.label)}, ${esc(x.pt||money(x.price))}${x.d?`, ${x.d} miles away`:''}</span></div></div>`}
   ${priced?`<div class="pblk"><label class="plab" for="ctp">${mode==='buy'?'Your price':mode==='sell'?'Your price':'Your offer'}</label><div class="pprow"><button type="button" class="pstep" data-st="-1" aria-label="Lower by ${money(incL[f.inc])}">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="ctp" type="text" inputmode="numeric" value="${esc(f.price)}" placeholder="0"></div><button type="button" class="pstep" data-st="1" aria-label="Raise by ${money(incL[f.inc])}">+</button><button type="button" class="pinc ctinc" data-cinc="1" aria-label="Step ${money(incL[f.inc])}. Tap for another step"><i class="qf">Step</i><i class="qk">Step</i><b>${money(incL[f.inc])}</b></button></div><p class="small ctpn" id="ctpn">${esc(noteTxt(p))}</p></div>`:''}
-  <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="ctm" rows="3" maxlength="500">${esc(f.msg)}</textarea></label>
+  <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="ctm" rows="3" maxlength="500"${x.gen?` placeholder="Write to ${esc(first)}"`:''}>${esc(f.msg)}</textarea></label>
   ${mode==='sell'||mode==='msg'?`<div class="pblk"><p class="plab">Photos ${mode==='sell'?'of yours':'(optional)'}</p><div class="pphotos p5">${ph.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}"><button type="button" data-ctrm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')}${Array.from({length:5-ph.length},(_,j)=>`<label class="pph add"><input type="file" accept="image/*" multiple class="ctfile"><span aria-hidden="true">+</span><small>${ph.length+j===0?'Add photos':'Photo '+(ph.length+j+1)}</small></label>`).join('')}</div>${mode==='sell'?`<p class="small">Show ${esc(first)} the one you have. Offers with photos get answered faster.</p>`:''}</div>`:''}
   ${priced?`<p class="reqnote">This is a request, not a purchase. Nothing is final until you and ${esc(first)} both confirm the deal.</p>`:''}<p class="small" style="margin-top:10px">Your exact address is never shared. ${esc(first)} sees your name, rating and distance.</p>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${want?'b':'a'}" data-send="1">${esc(sendTxt(p))}</button></div></div>`;
@@ -12638,7 +12645,7 @@ function openContact(x,who,mode,fromChat){
   box.querySelectorAll('[data-ctrm]').forEach(b=>b.onclick=()=>{ph.splice(+b.dataset.ctrm,1);draw()});
   box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const v=incL[f.inc],q=Number(f.price)||0,d=+b.dataset.st;f.price=String(Math.max(0,d>0?Math.floor(q/v)*v+v:Math.ceil(q/v)*v-v));if(pi)pi.value=f.price;upd()});
   {const ib=box.querySelector('[data-cinc]');if(ib)ib.onclick=()=>{f.inc=(f.inc+1)%incL.length;const v=incL[f.inc];ib.querySelector('b').textContent=money(v);ib.setAttribute('aria-label',`Step ${money(v)}. Tap for another step`);box.querySelectorAll('[data-st]').forEach(s=>s.setAttribute('aria-label',`${+s.dataset.st>0?'Raise':'Lower'} by ${money(v)}`))}}
-  box.querySelector('[data-send]').onclick=e=>{if(e.currentTarget.disabled)return;if(langBlock(box,[['#ctm',f.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;box.hidden=true;const p1=Number(f.price)||0;if(priced&&!p1){toast('Enter a price first');e.currentTarget.disabled=false;box.hidden=false;return}const th=startContact(x,who,mode==='buy'&&p1!==ask?'offer':mode,f.msg,f.price,ph);toast(`Sent to ${first}. Replies show in Messages`);if(/^#messages/.test(location.hash))viewMessages(th.id)};
+  box.querySelector('[data-send]').onclick=e=>{if(e.currentTarget.disabled)return;if(x.gen&&!(f.msg||'').trim()&&!ph.length){toast('Write a message first');return}if(langBlock(box,[['#ctm',f.msg]],{verb:'send',allow:(x.t||'')+' '+who.n}))return;e.currentTarget.disabled=true;box.hidden=true;const p1=Number(f.price)||0;if(priced&&!p1){toast('Enter a price first');e.currentTarget.disabled=false;box.hidden=false;return}const th=startContact(x,who,mode==='buy'&&p1!==ask?'offer':mode,f.msg,f.price,ph);toast(`Sent to ${first}. Replies show in Messages`);if(/^#messages/.test(location.hash))viewMessages(th.id)};
  };
  box.onclick=e=>{if(e.target===box)box.hidden=true};
  draw();box.hidden=false;(TOUCH?box.querySelector('.x'):(box.querySelector('#ctp:not([readonly])')||box.querySelector('#ctm'))).focus({preventScroll:true});
@@ -13103,12 +13110,13 @@ function sendInThread(th,msg){th.msgs.push({from:'me',ts:nowTs(),...msg});th.ts=
 function theyReply(th,msg,delay=1600){setTimeout(()=>{th.msgs.push({from:'them',ts:nowTs(),...msg});th.ts=nowTs();const here=location.hash==='#messages-'+th.id;if(!here)th.unread=(th.unread||0)+1;saveDeals();updMsg();
  if(here){const y=scrollY;viewMessages(th.id,true);scrollTo(0,y)}else if(/^#messages/.test(location.hash))viewMessages();else toast(`${th.with.n.split(' ')[0]} replied. See Messages`)},delay)}
 function startContact(x,who,mode,text,price,photos){
- const about={t:x.t,d:x.d||null,href:x.key?'#post-'+x.key:x.href,side:x.side,label:x.label,price:x.open?null:Math.round(x.price),open:!!x.open,itemHref:x.href,cond:x.cond||''};
+ const about=x.gen?{t:'General chat',label:'General chat',gen:1,side:'offer',open:true,price:null,d:null,href:'#u-'+uslug(who.n),itemHref:'#u-'+uslug(who.n),cond:''}:{t:x.t,d:x.d||null,href:x.key?'#post-'+x.key:x.href,side:x.side,label:x.label,price:x.open?null:Math.round(x.price),open:!!x.open,itemHref:x.href,cond:x.cond||''};
  let th=findThread(who,about);if(!th){th={id:nowTs(),with:whoMini(who),about,msgs:[],unread:0,ts:nowTs()};st.threads.unshift(th)}
  const p=Number(price)||0;sendInThread(th,{text,offer:mode==='msg'?null:p||null,kind:mode,photos:photos&&photos.length?photos:undefined});
  const first=who.n.split(' ')[0];const theirs=about.price;const want=x.side==='want';
  if(mode==='japply'){theyReply(th,{text:`Thanks for applying. Could you tell me a little about your last job, and when you could start? We can set up a time to talk.`});return th}
  if(mode==='jreach'){theyReply(th,{text:`Thanks for reaching out! I'm interested. What are the hours, and is the pay firm? Happy to talk this week.`});return th}
+ if(about.gen){theyReply(th,{text:th.msgs.filter(m=>m.from==='me').length>1?sampleReply(text||'',th):`Hi! Good to hear from you. What's up?`});return th}
  if(mode==='msg')theyReply(th,{text:want?`Yes, still looking. What condition is yours, and can you send a photo?`:`Yes, it's still available. When works for you to come see it?`});
  else simReply(th,mode,p);
  return th;
@@ -13192,7 +13200,7 @@ const thBuy=th=>th.about.mine?th.about.side==='want':th.about.side!=='want';
 function chatPrice(M,since){for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.ts<since)break;if(m.from==='sys'||!m.text||m.offer||m.counter||m.deal||m.dealId||m.chg||m.chgReq||m.decl)continue;
  const x=String(m.text).match(/\$\s?(\d{1,3}(?:,\d{3})+|\d{1,7})(?!\d)|\b(?:do|take|for|at|about|pay|offer|make it|meet at|settle on)\s+\$?(\d{1,3}(?:,\d{3})+|\d{1,7})\b/i);
  if(x){const p=+String(x[1]||x[2]).replace(/,/g,'');if(p>0)return {p,from:m.from,i}}}return null}
-function flowOf(th){if(!th||isJobTh(th))return null;const f=th.with.n.split(' ')[0],M=th.msgs||[],want=th.about.side==='want';
+function flowOf(th){if(!th||isJobTh(th)||isGenTh(th))return null;const f=th.with.n.split(' ')[0],M=th.msgs||[],want=th.about.side==='want';
  /* who buys and who sells, said in every line (JD, Dec 13): on their for-sale post you are buying; on their wanted post you are selling */
  const B=th.about.mine?want:!want,ing=B?'buying':'selling',verb=B?'Buy':'Sell';
  const D=st.deals.find(d=>d.thread===th.id&&!d.canceled);
@@ -13310,7 +13318,7 @@ function viewMessages(sel,soft){
  const TX=T.filter(t=>threadEnd(t)),TA=T.filter(t=>!threadEnd(t));if(th){st.arcv=st.arcv||{};st.arcv.msgs=threadEnd(th)?'arc':'act'}
  const amode=arcMode('msgs'),TL=amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length);
  const last=t=>t.msgs[t.msgs.length-1]||{};
- const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
+ const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
  const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
@@ -13325,11 +13333,14 @@ function viewMessages(sel,soft){
  const sep=(m,i)=>{const p=TXT[i-1];return !p||m.ts-p.ts>36e5?`<p class="tsep">${fmtDay(m.ts)}</p>`:''};
  const bubble=(m,i)=>sep(m,i)+txtRow(m);
  const FL=th?flowOf(th):null,dealOn=false;
- const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${esc(th.about.label||'')}: ${esc(th.about.t)}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
+ const pane=th?`<div class="thpane"><div class="thhd"><span class="av" style="--ac:${th.with.ac}" aria-hidden="true">${esc(th.with.ini)}</span><div><b>${esc(th.with.n)}</b><a class="small" href="${th.about.href}">${isGenTh(th)?'General chat':`${esc(th.about.label||'')}: ${esc(th.about.t)}`}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></div>${deal?`<a class="seedeal${needsAction(th)==='deal'?' alert':''}" href="#deal-${deal.id}">${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>See the deal</a>`:''}</div>
   <div class="msgs" id="msgs">${TXT.length?TXT.map(bubble).join(''):'<p class="tsep">No messages yet</p>'}</div>
   <form class="compose cbar" id="compose">${dealOn?`<button type="button" class="cmo${needsAction(th)==='deal'?' alert':''}" data-dealbtn="1"${needsAction(th)==='deal'?` aria-label="Deal. ${ACTXT.deal}"`:''}>${needsAction(th)==='deal'?`<span class="abell onbtn">${BELL}</span>`:''}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l4-4 4 3 3-3 7 7-3 3"/><path d="M8 14l3 3 2-2"/><path d="M3 12l5 5"/></svg>Deal</button>`:''}<label class="sr" for="cmsg">Message</label><textarea id="cmsg" rows="1" placeholder="Message"></textarea><button type="submit" class="csend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></form>${flowHTML(FL,th)}${(()=>{const S=smartQR(th);return S.length?`<details class="qrd"${st.qrOpen?' open':''}><summary>Quick replies<span>${S.length}</span></summary><div class="qrrow">${S.map(q=>`<button type="button" class="pill" data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>`:''})()}</div>`
   :`<div class="thpane empty"><p class="lede">Pick a conversation.</p><p class="small">Offers, counters and deals all show up here.</p></div>`;
- const room=th?(()=>{const m=mktOf(th.about.itemHref||th.about.href),dd=th.about.d||(3+hash(th.with.n+'|'+th.about.t)%58),w=th.with;
+ const room=th&&isGenTh(th)?(()=>{const w=th.with,dd=3+hash(w.n)%58;return `<div class="roomhd"><div class="rmtx"><p class="rmpath"><a href="#messages">Messages</a><i aria-hidden="true">›</i><span>General chat</span></p>
+  <h1 class="clip"><a href="#u-${uslug(w.n)}">${esc(w.n)}</a></h1>
+  <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>View profile</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div></div>`})()
+ :th?(()=>{const m=mktOf(th.about.itemHref||th.about.href),dd=th.about.d||(3+hash(th.with.n+'|'+th.about.t)%58),w=th.with;
   return `<div class="roomhd"><div class="rmtx"><p class="rmpath"><a href="${m.href}">${esc(m.n)}</a><i aria-hidden="true">›</i><a href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></p>
   <h1 class="clip" title="${esc(th.about.t)}"><a href="${th.about.itemHref||th.about.href}">${esc(th.about.t)}</a></h1>
   <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
@@ -15370,7 +15381,7 @@ async function viewColl(id){
  const svd=st.bkSaved&&st.bkSaved.has(id);
  const facts=[[W?'Wanted':'Items',`${cc.live.length}${cc.sold.length?`, ${cc.sold.length} ${W?'found':'sold'}`:''}`],['Fair value',money(cc.fairLive||cc.fairAll)],...(open?[[W?'Takes':'Sells as',cc.pieces?(W?'The lot or single pieces':'Whole or by the piece'):(W?'The whole lot':'Whole basket')]]:[]),['Markets',bkKinds(cc.its).join(', ')||'None yet'],...(SET?[['Set',SET.n]]:[]),...(mineC?[]:[['Posted',bkAge(c).replace(/^Posted /,'')]])];
  const howTxt=open?(W?(cc.pieces?`Each piece's bid is its share of the bid for the lot. When one is found, the bid drops by that share.`:`${esc(first)} wants everything together.`):(cc.pieces?'Pieces are priced at fair value. When one sells, the basket price drops by its share.':'The seller wants to sell everything together.'))+' Nothing is final until you both agree.':'';
- const whoCard=mineC?'':`<section class="ppc ppwho ppwide"><h3>${W?'Wanted by':'Posted by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><div><b>${esc(o.n)}</b>${stars({st:memberStats(o.n).st})}<span class="small">${memberStats(o.n).deals} deals, ${COMMC.filter(x=>x.owner===o.n).length} basket${COMMC.filter(x=>x.owner===o.n).length===1?'':'s'}</span></div><div class="ppwhob"><button type="button" class="pbtn" data-bkmsg="1">Message ${esc(first)}</button><a class="pbtn" href="#u-${uslug(o.n)}">View profile</a></div></div></section>`+`<section class="ppc ppdesc ppltitle ppwide bxtitle"><h3>Title</h3><p>${esc(c.name)}</p></section>${c.desc?`<section class="ppc ppdesc ppwide bxdescc"><h3>${W?'What they are looking for':'Description'}</h3><p>${esc(c.desc)}</p></section>`:''}`;
+ const whoCard=mineC?'':`<section class="ppc ppwho ppwide"><h3>${W?'Wanted by':'Posted by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><div><b>${esc(o.n)}</b>${stars({st:memberStats(o.n).st})}<span class="small">${memberStats(o.n).deals} deals, ${COMMC.filter(x=>x.owner===o.n).length} basket${COMMC.filter(x=>x.owner===o.n).length===1?'':'s'}</span></div><div class="ppwhob"><button type="button" class="pbtn" data-bkdm="1">Message ${esc(first)}</button><a class="pbtn" href="#u-${uslug(o.n)}">View profile</a></div></div></section>`+`<section class="ppc ppdesc ppltitle ppwide bxtitle"><h3>Title</h3><p>${esc(c.name)}</p></section>${c.desc?`<section class="ppc ppdesc ppwide bxdescc"><h3>${W?'What they are looking for':'Description'}</h3><p>${esc(c.desc)}</p></section>`:''}`;
  /* ---- the basket's own look (JD, Dec 13): not a listing, not a market ----
     binder: a private basket (All my stuff included) or a wishlist kept to yourself: a collage, one summary line, a tidy list by market.
     shelf: a basket that's shown or sold: who it belongs to, its status, a few highlights, then the rest as a wall of tiles */
@@ -15516,7 +15527,7 @@ async function viewColl(id){
  bindStage(app.querySelector('.bkstage'),bkSlides(c,PH,[]));bindIcars(cc.its);
  const who={n:c.owner,ini:o.ini,ac:o.ac,st:4};
  app.querySelectorAll('[data-offerbk]').forEach(ob=>ob.onclick=()=>openBkOffer(c,cc,who));
- app.querySelectorAll('[data-bkmsg]').forEach(b=>b.onclick=()=>{const th=startContact({t:c.name,href:'#basket-'+id,side:W?'want':'sell',price:open?cc.ask:null,label:'Basket'},who,'msg',`Hi, about your basket "${c.name}".`);NAV.h='messages-'+th.id});
+ app.querySelectorAll('[data-bkdm]').forEach(b=>b.onclick=()=>openDM(who));app.querySelectorAll('[data-bkmsg]').forEach(b=>b.onclick=()=>{const th=startContact({t:c.name,href:'#basket-'+id,side:W?'want':'sell',price:open?cc.ask:null,label:'Basket'},who,'msg',`Hi, about your basket "${c.name}".`);NAV.h='messages-'+th.id});
  {const sv=app.querySelector('[data-bksave]');if(sv)sv.onclick=()=>{if(!st.bkSaved)st.bkSaved=new Set();st.bkSaved.has(id)?st.bkSaved.delete(id):st.bkSaved.add(id);saveColls();toast(st.bkSaved.has(id)?'Saved':'Removed from saved');re()}}
  {const sh=app.querySelector('[data-bkshare]');if(sh)sh.onclick=()=>openShare({title:c.name,text:`${c.name}, a basket on Cobra Kind`,url:location.href})}
  {const rp=app.querySelector('[data-bkrep]');if(rp)rp.onclick=()=>toast('Thanks. Our team will take a look')}
@@ -16063,7 +16074,7 @@ async function viewMember(slug,tab){
  <div class="mbody">${body}</div>
  <p class="note">Sample member. Their listings, deals, collections and reviews are sample data. Exact location is never shown.</p></div>`;
  app.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{const y=scrollY;viewMember(slug,b.dataset.mt).then(()=>scrollTo(0,y))});
- app.querySelector('[data-mmsg]').onclick=()=>openContact({t:'A message to '+n,label:'From their profile',pt:'General message',price:0,d:0,side:'offer',open:1},{n,ini:o.ini,ac:o.ac,st:S.st},'msg');
+ app.querySelector('[data-mmsg]').onclick=()=>openDM({n,ini:o.ini,ac:o.ac,st:S.st});
  app.querySelector('[data-mfol]').onclick=()=>{toggleFollow(n);viewMember(slug,tab)};
  app.querySelector('[data-mrep]').onclick=()=>toast('Thanks. Our team will take a look');
  app.querySelectorAll('[data-mrv]').forEach(li=>{const f=()=>{const r=revs[+li.dataset.mrv];if(!r)return;const ro=collOwner(r.who),d=new Date();d.setDate(d.getDate()-r.days);const R=rng('mrv'+n+r.who+r.days);const role=R()<.6?'Bought from':'Sold to';const tx=txs&&txs.length?txs[Math.floor(R()*txs.length)]:null;
@@ -16969,6 +16980,7 @@ function smartQR(th){
  const avail=said(them,/still available|is available|it'?s (still )?available|have it/i);
  const meetAsk=said(them,/when works|come see|pick (it )?up|meet/i);
  const Q=[];const add=(t,ok)=>{if(ok&&Q.length<3&&!mine.some(m=>(m.text||'').trim().toLowerCase()===t.toLowerCase()))Q.push(t)};
+ if(isGenTh(th)){add('What are you collecting these days?',!said(mine,/collecting|looking for/i));add('Anything you are selling soon?',!said(mine,/selling/i));add('Thanks!',them.length>0);return Q}
  if(deal){add('What time works for you?',!said(mine,/what time|when/i));add('Where should we meet?',!said(mine,/where|meet/i));add('Thanks, see you then!',true);return Q}
  if(th.about.side==='want'){
   add('I have one in great shape',!said(mine,/have one|have it|i've got/i));
