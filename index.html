@@ -6104,12 +6104,10 @@ html[data-theme=light] body :is(.book.gbk .dpb,#band .mprvb2) .dpob>.hmr:not(:la
 html body #app#app .dpob>.hmr .dppx{font-size:13.5px!important}
 html body #app#app .dpob>.hmr.top .dppx{font-size:14.5px!important}
 @media(min-width:761px){html body #app#app .dpob>.hmr .dppx{font-size:16px!important}html body #app#app .dpob>.hmr.top .dppx{font-size:17px!important}}
-/* (JD, Dec 17 pm) a listing's hero card carries its side's colour. Dark mode: the want / sell pill tint (marigold / cyan), its edge the
-   same colour as the card so no ring. Light mode: the soft wash (warm cream for wants, cool ice-blue for sells; dark values, flipped) */
-html:not([data-theme=light]) body .ppw .ppg.want .pphead.pphero{background:color-mix(in srgb,#B36900 16%,#16181d)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#B36900 16%,#16181d),0 8px 24px -14px rgba(0,0,0,.6)!important}
-html:not([data-theme=light]) body .ppw .ppg:not(.want) .pphead.pphero{background:color-mix(in srgb,#1BA4C5 16%,#16181d)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#1BA4C5 16%,#16181d),0 8px 24px -14px rgba(0,0,0,.6)!important}
-html[data-theme=light] body .ppw .ppg.want .pphead.pphero{background:linear-gradient(160deg,#2c2214 0%,#211d19 70%,#1c1b1c 100%)!important;box-shadow:inset 0 0 0 1px rgba(245,184,46,.16),0 8px 24px -14px rgba(0,0,0,.6)!important}
-html[data-theme=light] body .ppw .ppg:not(.want) .pphead.pphero{background:linear-gradient(160deg,#12262c 0%,#181f22 70%,#1c1b1c 100%)!important;box-shadow:inset 0 0 0 1px rgba(103,232,249,.16),0 8px 24px -14px rgba(0,0,0,.6)!important}
+/* (JD, Dec 17 pm) a listing's hero card carries its side's colour: "top fade" for both themes, the side colour (marigold for wants,
+   cyan for sells) at the top fading to neutral, with a thin line of that colour along the top edge. Dark values; light mode is flipped */
+html body .ppw .ppg.want .pphead.pphero{background:linear-gradient(180deg,rgba(179,105,0,.34) 0%,rgba(179,105,0,.12) 45%,rgba(179,105,0,.04) 100%),#19191c!important;box-shadow:inset 0 2px 0 rgba(245,184,46,.45),inset 0 0 0 1px rgba(255,255,255,.06),0 8px 24px -14px rgba(0,0,0,.6)!important}
+html body .ppw .ppg:not(.want) .pphead.pphero{background:linear-gradient(180deg,rgba(27,164,197,.34) 0%,rgba(27,164,197,.12) 45%,rgba(27,164,197,.04) 100%),#19191c!important;box-shadow:inset 0 2px 0 rgba(103,232,249,.45),inset 0 0 0 1px rgba(255,255,255,.06),0 8px 24px -14px rgba(0,0,0,.6)!important}
 /* (JD, Dec 17) market tabs (Activity / Top 100 / ...) as plain text tabs with a bar under the open one, and the time range (1D..1Y) in one
    grey track with a raised thumb; regular text, the open tab and range in bold. Dark-theme values (light mode is the inverted page) */
 html body :is(#app#app,#band#band) .mptabs{display:flex!important;gap:0!important;justify-content:space-between!important;padding:0 4px!important;margin:0 -6px 14px!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)!important;border:0!important;background:none!important}
