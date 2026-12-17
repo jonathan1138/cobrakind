@@ -1627,6 +1627,12 @@ details.pcol>summary:focus-visible{outline:2px solid var(--bone);outline-offset:
 .ppw .ppwho .ppwhor>div.ppwhob{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;width:auto;margin:0}
 .ppw .ppwho .ppwhob .pbtn{width:100%;box-sizing:border-box;text-align:center;justify-content:center;white-space:nowrap;padding:9px 8px}
 .ppw .ppwho .av.big{width:48px;height:48px;font-size:16px}
+/* (JD, Dec 16) Posted by sits above the listing title on every listing, as a tighter card */
+@media(max-width:760px){html body .ppw .ppwho{padding:10px 14px 12px!important;gap:0!important}html body .ppw .ppwho>h3{margin:0 0 6px!important;font-size:12.5px!important}
+ html body .ppw .ppwho .ppwhor{gap:6px 10px!important}html body .ppw .ppwho .ppwhor>div:not(.ppwhob){gap:0!important}html body .ppw .ppwho .ppwhor>div:not(.ppwhob) .small{font-size:12px!important;line-height:1.35}
+ html body .ppw .ppwho .ppwhor>div:not(.ppwhob)>.stars{font-size:11px;line-height:1.2}html body .ppw .ppwho .ppwhob{margin-top:4px!important}html body .ppw .ppwho .ppwhob .pbtn{padding:5px 8px!important;min-height:34px!important;height:34px;font-size:14px!important}
+ html body :is(.ppw .ppwho .ppwhor>div:not(.ppwhob),#zzw#zzw){display:grid!important;grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px}
+ html body .ppw .ppwho .ppwhor>div:not(.ppwhob)>.small{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 }
 .azseg{margin:12px 0 10px}
 .azbar{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 10px;position:sticky;top:64px;z-index:5;background:var(--pg);padding:6px 0}
@@ -6758,7 +6764,7 @@ html body .bxhero .bxfan>span{position:absolute;width:74px;height:100px;top:8px;
 html body .bxhero .bxfan>span[style*="--i:1"]{z-index:2}
 html body .bxhero .bxfan>span>*{width:100%!important;height:100%!important;margin:0!important}
 html body .bxhero .bxprice{margin:12px -4px 10px!important;background:rgba(0,0,0,.28)!important}
-html body .bxhero .bxbar{margin:0}
+html body .bxhero .bxhow{margin:0 0 12px}html body .bxhero .bxbar{margin:12px 0 0}
 @media(min-width:761px){html body .bxhero .bxfan{width:120px;height:150px}html body .bxhero .bxfan>span{width:92px;height:124px}}.bxown{display:flex;align-items:center;gap:10px;margin:0 0 12px}.bxown .av{width:36px;height:36px;font-size:13px}
 .bxown>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}.bxown b{font-size:13.5px;font-weight:600}.bxown small{font-size:12px;color:var(--mist)}
 .bxchip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--bone);white-space:nowrap}
@@ -12200,9 +12206,9 @@ async function viewPost(key){
  const simRow=([k,r])=>{const kk=regPost(k,r);const p=POSTREG[kk];return `<a class="simr ${p.side==='want'?'a':'b'}" href="#post-${kk}"><span class="mpk">${esc(p.side==='want'?'Want':'Sale')}</span><span><b>${esc(r.t)}</b><small>${esc(r.plat)}, ${r.d} mi</small></span><b class="simp">${esc(r.pt||money(r.price))}</b></a>`};
  const rsP=(()=>{const t=findThread(who,{t:x.t,side:x.side});return t?reqState(t):''})();
  const primary=me&&BK?`${BK.staged?`<button type="button" class="pa ${BK.priv?'pub':'ghost'}" data-pubkey="${esc(key)}">${BK.priv?'Make it public':'Make it private again'}</button>`:''}<a class="pa ghost" href="#basket-${esc(BK.id)}">Manage it in your basket</a>${BK.staged?'':'<a class="pa ghost" href="#me-posts">See all my posts</a>'}`
-  :BKW?`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button><a class="pa ${want?'b':'a'}" href="#basket-${esc(BK.id)}">${want?'Offer the whole lot':'Buy the whole basket'}${BK.total==null?'':', '+money(BK.total)}</a>`
+  :BKW?`<button type="button" class="pa ghost" data-pa="msg">Message about this listing</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button><a class="pa ${want?'b':'a'}" href="#basket-${esc(BK.id)}">${want?'Offer the whole lot':'Buy the whole basket'}${BK.total==null?'':', '+money(BK.total)}</a>`
   :me?`<button type="button" class="pa ghost" data-pa="edit">Edit this post</button><button type="button" class="pa ghost pacan" data-pa="cancel">Cancel this post</button><a class="pa ghost" href="#me-posts">See all my posts</a>`
-  :`<button type="button" class="pa ghost" data-pa="msg">Message</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button>${want?`<button type="button" class="pa b" data-pa="sell">I have one, offer to sell to ${esc(who.n.split(' ')[0])}</button>`:`<button type="button" class="pa a" data-pa="buy">${x.open?'Request to buy':'Request to buy at '+esc(priceTxt)}</button>`}`;
+  :`<button type="button" class="pa ghost" data-pa="msg">Message about this listing</button><button type="button" class="pa tr" data-pa="trade">${TRADE_I}Offer a trade</button>${want?`<button type="button" class="pa b" data-pa="sell">I have one, offer to sell to ${esc(who.n.split(' ')[0])}</button>`:`<button type="button" class="pa a" data-pa="buy">${x.open?'Request to buy':'Request to buy at '+esc(priceTxt)}</button>`}`;
  const N_SH=want?1:BK?Math.max(1,(x.phs||[]).length||1):me?Math.max(1,Math.min(5,(myPost&&myPost.photos)||1)):1+hash(key+'ph')%5;
  const PHX=()=>`<div class="ppph"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${TAB_ICON[tab]}</svg><span>${esc(x.t)}</span></div>`;
  const main=x.photo?`<img class="ppuph" src="${x.photo}" alt="">`:x.art?`<div class="ppart">${x.art}</div>`:'';
@@ -12239,9 +12245,9 @@ async function viewPost(key){
    </div>
   </div>
  </div>
+   ${whoCard}
    <section class="ppc ppdesc ppltitle ppwide"><h3>Listing title</h3><p>${esc(ltitle)}</p></section>
    ${desc?`<section class="ppc ppdesc ppwide"><h3>${me?(want?'Your note to sellers':'Your description'):want?'What they are looking for':'About this item'}</h3><p>${esc(desc)}</p></section>`:''}
-   ${whoCard}
  ${mkt}
  ${sim.length?`<section class="ppsim"><h3>More like this nearby</h3><div class="simgrid">${sim.map(simRow).join('')}</div></section>`:''}
  <p class="small ppsafe">Meet somewhere public, check it before you pay, and never pay by gift card or wire.</p>
@@ -15322,7 +15328,7 @@ async function viewColl(id){
  const svd=st.bkSaved&&st.bkSaved.has(id);
  const facts=[[W?'Wanted':'Items',`${cc.live.length}${cc.sold.length?`, ${cc.sold.length} ${W?'found':'sold'}`:''}`],['Fair value',money(cc.fairLive||cc.fairAll)],...(open?[[W?'Takes':'Sells as',cc.pieces?(W?'The lot or single pieces':'Whole or by the piece'):(W?'The whole lot':'Whole basket')]]:[]),['Markets',bkKinds(cc.its).join(', ')||'None yet'],...(SET?[['Set',SET.n]]:[]),...(mineC?[]:[['Posted',bkAge(c).replace(/^Posted /,'')]])];
  const howTxt=open?(W?(cc.pieces?`Each piece's bid is its share of the bid for the lot. When one is found, the bid drops by that share.`:`${esc(first)} wants everything together.`):(cc.pieces?'Pieces are priced at fair value. When one sells, the basket price drops by its share.':'The seller wants to sell everything together.'))+' Nothing is final until you both agree.':'';
- const whoCard=mineC?'':`<section class="ppc ppwho ppwide"><h3>${W?'Wanted by':'Posted by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><div><b>${esc(o.n)}</b>${stars({st:memberStats(o.n).st})}<span class="small">${memberStats(o.n).deals} deals, ${COMMC.filter(x=>x.owner===o.n).length} basket${COMMC.filter(x=>x.owner===o.n).length===1?'':'s'}</span></div><div class="ppwhob"><button type="button" class="pbtn" data-bkmsg="1">Message ${esc(first)}</button><a class="pbtn" href="#u-${uslug(o.n)}">View profile</a></div></div></section>`;
+ const whoCard=mineC?'':`<section class="ppc ppwho ppwide"><h3>${W?'Wanted by':'Posted by'}</h3><div class="ppwhor"><span class="av big" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><div><b>${esc(o.n)}</b>${stars({st:memberStats(o.n).st})}<span class="small">${memberStats(o.n).deals} deals, ${COMMC.filter(x=>x.owner===o.n).length} basket${COMMC.filter(x=>x.owner===o.n).length===1?'':'s'}</span></div><div class="ppwhob"><button type="button" class="pbtn" data-bkmsg="1">Message ${esc(first)}</button><a class="pbtn" href="#u-${uslug(o.n)}">View profile</a></div></div></section>`+`<section class="ppc ppdesc ppltitle ppwide bxtitle"><h3>Title</h3><p>${esc(c.name)}</p></section>${c.desc?`<section class="ppc ppdesc ppwide bxdescc"><h3>${W?'What they are looking for':'Description'}</h3><p>${esc(c.desc)}</p></section>`:''}`;
  /* ---- the basket's own look (JD, Dec 13): not a listing, not a market ----
     binder: a private basket (All my stuff included) or a wishlist kept to yourself: a collage, one summary line, a tidy list by market.
     shelf: a basket that's shown or sold: who it belongs to, its status, a few highlights, then the rest as a wall of tiles */
@@ -15357,7 +15363,7 @@ async function viewColl(id){
   ${c.desc?`<p class="bxdesc">${esc(c.desc)}</p>`:''}${bar}`
   :!mineC?`<section class="bxsh2 bxhero" aria-label="About this basket">
    <div class="bxhtop"><div class="bxhl"><div class="bxown"><span class="av" style="--ac:${o.ac}" aria-hidden="true">${esc(o.ini)}</span><span><b>${esc(o.n)}</b><small>${memberStats(o.n).deals} deals · <span class="bxchip ${bkVis(c)}">${esc(VL)}</span></small></span></div>
-    <h1>${esc(c.name)}</h1>${c.desc?`<p class="bxhdesc">${esc(c.desc)}</p>`:''}<p class="bxmeta">${meta}</p></div>
+    <h1>${esc(c.name)}</h1><p class="bxmeta">${meta}</p></div>
     ${coll4.length?`<div class="bxfan" aria-hidden="true">${coll4.slice(0,3).map((x,k)=>`<span style="--i:${k}">${x.art}</span>`).join('')}</div>`:''}</div>
    ${open?`<div class="bxprice ${W?'isbid':'issell'}"><span><small>${W?'Bid for the lot':'Basket price'}</small><b>${askT(cc)}</b><i>${cc.save>0?`${cc.save}% under fair value · `:''}${cc.pieces?(W?'lot or single pieces':'whole or by the piece'):(W?'whole lot':'whole basket')}</i></span>${mineC?'':`<button type="button" class="bxb pri" data-offerbk="1">${W?'I have these items':'Make an offer'}</button>`}</div>${howTxt?`<p class="bxhow">${howTxt}</p>`:''}`:cc.done?`<p class="bxdone">${W?'Got it all':'Sold'}</p>`:''}
    ${bar}</section>`
@@ -15459,7 +15465,7 @@ async function viewColl(id){
  /* someone else's basket or collection on a phone (JD, Dec 15): In this basket is a pull-up sheet like your Holdings.
     Posted by, sold items and past deals stay on the page above it; the board rides along at the bottom of the sheet */
  if(!mineC&&sheetsOn()){const sx=app.querySelector('.bxsec.bxsplit'),sp=sx&&sx.querySelector('.bxsp');if(sx&&sp){const P=sx.parentElement;
-  [':scope>.ppwho',':scope>.bkxsold',':scope>.bkhist'].forEach(q=>{const e=P.querySelector(q);if(e)P.insertBefore(e,sx)});
+  [':scope>.ppwho',':scope>.bxtitle',':scope>.bxdescc',':scope>.bkxsold',':scope>.bkhist'].forEach(q=>{const e=P.querySelector(q);if(e)P.insertBefore(e,sx)});
   const mk=document.createElement('div');mk.className='pumk';P.insertBefore(mk,sx);
   const brd=P.querySelector(':scope>.cboard'),note=P.querySelector(':scope>p.note');
   const sec=puSheet({parent:P,cls:'pubx',top:[mk],title:W?'On the list':'In this basket',count:sp.querySelectorAll('.bxli').length,body:[sp,brd,note]});
