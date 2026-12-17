@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797538058-50e4
+  - Latest version: 1797538131-1b5a
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3004,3 +3004,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797535825-5d26): what JD meant: the L2 price lists (.dpob, item boards and #band .mprvb2) had grey lines only top and bottom; now also left and right in the same rgba(255,255,255,.16), with 6px inner padding, so the lists sit in a closed box. The darker board-edge hairline is reverted (board .hmbook edge back to original).
 - Dec 17 (1797536075-90a9): JD asked to revert the L2 price-list box too. The L2 board and its lists are back exactly as before the border work.
 - Dec 17 (1797538058-50e4): light mode only, a very faint 1px line between L2 rows (.dpob>.hmr:not(:last-child)::after, rgba(255,255,255,.07) pre-flip, centred in the 4px row gap, full width across both columns).
+- Dec 17 (1797538131-1b5a): L2 row lines lighter (rgba(255,255,255,.04) pre-flip).
