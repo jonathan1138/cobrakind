@@ -5856,7 +5856,7 @@ html body :where(b):is(#band .hlist .hrow.mptr .hsd.mpsc>b, #zz#zz#zz){color:var
 html body :where(b):is(#band .hlist .hrow.mptr .hsd.mpw>b, #zz#zz#zz){color:var(--cobra)!important}
 html body #band.mpband .hrow.mptr .hsd.b.mpw{background:color-mix(in srgb,var(--cobra) 13%,transparent)!important}
 html body #band.mpband .hrow.mptr .hsd small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:761px){html body #band.mpband .hrow.mptr{grid-template-columns:28px 46px minmax(0,1fr) 120px 140px!important}}
+@media(min-width:761px){html body #band.mpband .hrow.mptr{grid-template-columns:28px 46px minmax(0,1fr) 120px!important}}
 .mphint{text-align:center;margin:10px 0 0}
 /* Reviews: the item board's review cards, both columns at once, full height */
 html body #band .book.mprvb{margin:0;padding:0 0 6px;height:auto!important}
@@ -8416,6 +8416,9 @@ html[data-theme=light] body .bkexh .pill:not(.on){background:#000!important;bord
 html[data-theme=light] body .glpin,html[data-theme=light] body #intm .glv .glpin{background:#000!important}
 html:not([data-theme=light]) body .bkexh .pill:not(.on){background:rgba(255,255,255,.05)!important}
 html:not([data-theme=light]) body .glpin{background:rgba(255,255,255,.06)!important}
+
+/* (JD, Dec 17) Top 100 rows carry no price column: the score sits at the right edge */
+@media(max-width:760px){html body #band.mpband .hlist>.hrow.mptr.mptr{grid-template-columns:20px minmax(0,1fr) 84px!important;grid-template-areas:"rk . a" "rk ti a" "rk wk a" "rk . a"!important}}
 </style>
 </head>
 <body>
@@ -16612,7 +16615,7 @@ function mpRecent(key,D,S,A,E){const B=(!E&&S._rb)||{a:[],b:[]},hrs=A.tf[2]*24,p
  const LTS=(S._lt||[]).filter(o=>!o.c.mine&&(o.c.days||0)*24<=hrs).sort((p,q)=>(p.c.days||0)-(q.c.days||0));
  SH.push({t:'New lots and want lists',sub:'Baskets posted as one deal',w:'lots or want lists',L:LTS.map(({c,cc,g})=>{const Wt=bkWant(c),n=cc.live.length,mi=2+Math.floor(rng('lotd'+c.id)()*22);
   return `<div class="bkexc mprc ${Wt?'a':'b'} lot"><a class="bkexa n${Math.min(4,n)}" href="#basket-${esc(c.id)}" aria-label="${esc(lotName(c,cc))}">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}<em class="bkexk">${Wt?'Want list':'Lot'}</em></a>
-   <span class="bkexb"><a class="bkext" href="#basket-${esc(c.id)}">${esc(lotName(c,cc))}</a><small class="mprcs">${trN(n,'piece')}${g?' · '+esc(g):''}</small><span class="bkexp"><b>${askT(cc)}</b><i>${Wt?'for all':cc.save>0?cc.save+'% under fair value':'for all'}</i></span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(ini(c.owner))}</i>${esc(c.owner)} · ${mi} mi · ${lotAge(c.days||0)}</span>
+   <span class="bkexb"><a class="bkext" href="#basket-${esc(c.id)}">${esc(lotName(c,cc))}</a><small class="mprcs">${trN(n,'piece')}${g?' · '+esc(g):''}</small><span class="bkexp"><b>${askT(cc)}</b><i>${Wt?'for all':cc.save>0?cc.save+'% under fair value':'for all'}</i></span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(String(c.owner||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</i>${esc(c.owner||'')} · ${mi} mi · ${lotAge(c.days||0)}</span>
    <span class="mprcb"><a class="mprcl" href="#basket-${esc(c.id)}" aria-label="Go to this ${Wt?'want list':'lot'}">${Wt?'Want list':'Lot'}</a></span></span></div>`})});
  SH.push({t:'Recently sold',sub:'Deals done here',w:'sales',L:[...SOLD].map(x=>[x,P.b.includes(x)?'b':'a']).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd,{sold:1,tag:'Sold',cls:sd+' sold',price:money(r5(x.price*(sd==='b'?.97:1.02))),note:'sold for'}))});
  SH.push({t:'Open to offers',sub:'Name your price or offer a trade',w:'open listings',L:[...OPEN].map(x=>[x,P.b.includes(x)?'b':'a']).filter(([x,sd])=>live(x,sd)).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd,{tag:'Open',cls:sd+' open',price:'Open',note:sd==='a'?'to price or trade':'to offers or trade'}))});
@@ -16640,13 +16643,13 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
  const fv=C.fil.map(([k])=>S.f[k]).filter(Boolean),filt=fv.length>0,ALL=D.I.filter(x=>C.fil.every(([k])=>!S.f[k]||x.f[k]===S.f[k])),N=ALL.length,L=ALL.slice(0,100);
  const what=`${fv.join(' ')} ${C.n2}`.trim();
  if(filt&&N)h+=`<p class="mptt">Top ${fmt(Math.min(100,N))} ${esc(what)}</p>`;
- const row=(x,i)=>{const M=emptyM(x.M(),'#'+x.k),o=M.offers,w=M.wants,lo=o.length?Math.min(...o.map(y=>y.p)):0,hi=w.length?Math.max(...w.map(y=>y.p)):0;
-  const px=o.length?`<a class="hsd b" ${mpGo(x,'market')}><small>${fmt(o.length)} for sale</small><b>${money(lo)}</b></a>`:w.length?`<a class="hsd b mpw" ${mpGo(x,'market')}><small>${fmt(w.length)} want</small><b>${money(hi)}</b></a>`:`<a class="hsd b hfirst" ${mpGo(x,'market')}><small>No posts yet</small><b><i aria-hidden="true">＋</i> Post</b></a>`;
-  return `<div class="hrow mptr mptrb${i<3?' top':''}" style="--sc:${(()=>{const V=L.map(y=>+y.sc||0),lo=Math.min(...V),hi=Math.max(...V);return hi>lo?Math.round(22+78*((+x.sc||0)-lo)/(hi-lo)):100})()}%"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'market')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small><small class="mpx">${esc([...(x.ex||[]),`${fmt(w.length)} want`,`${fmt(o.length)} for sale`].join(' · '))}</small></a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a>${px}</div>`};
+ /* (JD, Dec 17) Top 100 is about ratings only: no prices or post counts, and every row opens the item's reviews */
+ const row=(x,i)=>{
+  return `<div class="hrow mptr mptrb${i<3?' top':''}" style="--sc:${(()=>{const V=L.map(y=>+y.sc||0),lo=Math.min(...V),hi=Math.max(...V);return hi>lo?Math.round(22+78*((+x.sc||0)-lo)/(hi-lo)):100})()}%"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'ratings')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small>${(x.ex||[]).length?`<small class="mpx">${esc(x.ex.join(' · '))}</small>`:''}</a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a></div>`};
  /* (JD, Dec 17) the whole Top 100 with no button: the first rows draw at once (a full 100 at once made the tab ~3x slower to open),
     the rest are made now and added 25 at a time as you near the end of the list */
  MPTOPREST=L.slice(S.shown).map((x,i)=>row(x,i+S.shown));
- h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${MPTOPREST.length?'<div class="mpsent" aria-hidden="true"></div>':''}<p class="small mphint">Score opens the reviews, price opens the market. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
+ h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${MPTOPREST.length?'<div class="mpsent" aria-hidden="true"></div>':''}<p class="small mphint">Tap a ${esc(C.n1||'title')} to see its reviews. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
 function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];

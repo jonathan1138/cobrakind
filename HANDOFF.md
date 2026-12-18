@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797570507-189b
+  - Latest version: 1797571732-e871
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3021,3 +3021,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - 2026-12-17: red diagonal corner ribbon on the listing hero card (.pprib): "I want this!" on wants, "I’m selling this" on sells; hidden on sold/pending; light mode turns it back with invert+hue-rotate so it stays red/white. Seller row gets padding-right:34px. Live 1797553530-a931.
 - 2026-12-17: Activity tab gets a centred Recent | Statistics switch (.mpav, S.av, default Statistics) under the 1D–1Y track. Recent (mpRecent) = Explore-baskets-style shelves of seller and want listings posted in the time frame (band rows, x.age in hours), newest 24, cards with Listing / Market buttons; mpMount fetches C.band() into S._rb. Tab swipe ignores .mpav and .mprec .bkexr. Ribbon phrases vary per listing (RIBW/RIBS, {i} = poster initials, hash of key), .lg/.xl smaller type for 16/17 chars. Live 1797554912-d7d7.
 - 2026-12-17: market tabs now Recent | Stats | Top 100 | Trends | Lots | Reviews (S.t rec/act; default still act=Stats), 14px tab type (13px under 380px); the Recent/Statistics switch is gone. mpRecent(key,D,S,A,E): ten shelves (seller, want, price drops, best deals, closest to a deal, near you <=40mi, watchlist, new lots, recently sold, open to offers); drops/sold/open are seeded samples (rng) and sold/open come off the live shelves; empty shelves hidden except seller/want/watchlist hint. Cards bordered, faint line between sections; Market links carry data-mpmode=market. Open question to JD: Top 100 tap goes to reviews (not reproduced); Top 100 row counts use x.M() while the item page uses mergeMine (deepen+openSamples), so counts differ. Live 1797570507-189b.
+- 2026-12-17: Recent tab crashed in markets with lots (ini() is local to Explore baskets) - initials now worked out inline; tested all 7 markets. Top 100 is ratings only (JD): no price/post column, title and score both open reviews (data-mpmode=ratings), grid now 28/46/1fr/120 desktop and 20/1fr/84 phone; hint "Tap a {n1} to see its reviews". Live 1797571732-e871.
