@@ -9227,7 +9227,7 @@ async function viewGames(gm='retro'){st.gm=gm;const PL=PM(gm),X=GMK[gm];
  const data=await Promise.all(rows.map(r=>load('data/p/'+r[1]+'.json')));
  const M=rows.map((r,k)=>{const p=PK[r[1]],g=data[k].games[r[2]];return {p,g,i:r[2],m:market(p,r[2],g,1)}});
  const tk=(x,side)=>{const o=side==='a'?x.m.wants[0]:x.m.offers[0];return `<a class="tick" href="#g-${x.p.key}-${x.i}-market"><b>${esc(x.g.t)}</b><span class="px">${money(o.p)}</span><small>${esc(x.p.short)}, ${o.d} mi away</small></a>`};
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div>${xsBar(gm)}</div><h1>${gm==='modern'?'Every current game, <br>3DS to Switch 2.':'Every retro game, <br>1972 to the Wii.'}</h1>
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / ${X.n}</p></div><div class="w hero" style="padding-top:14px"><div>${xsBar(gm)}<h1>${gm==='modern'?'Every current game, <br>3DS to Switch 2.':'Every retro game, <br>1972 to the Wii.'}</h1>
  <p class="lede">${fmt(tot)} games on ${PL.length} consoles and handhelds<span class="ldx">, ${fmt(rel)} regional releases and ${fmt(hw)} pieces of hardware. Post what you want, post what you have, and meet in the middle</span>.</p></div><div class="heroart">${tvScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
@@ -10248,7 +10248,7 @@ async function viewFunko(){
  const grails=['Freddy Funko (Boba Fett) (Green Hair)','Clockwork Orange (Glow in the Dark)','Ned Stark (Headless)','Spider-Man (Metallic)','Freddy Funko (Clone Trooper) (Blue Hair)','Shadow Trooper','Boba Fett (Gold Chrome)'].map(t=>F.find(m=>m.t===t)).filter(Boolean);
  const ex=F.filter(m=>/SDCC|Galactic Convention|NYCC/.test(m.x||'')).slice(0,8);
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Funko Pop</p></div>
- <div class="w hero" style="padding-top:14px"><div>${xsBar('funko')}</div><h1>Funko Pop, every line.</h1><p class="lede">${fmt(F.length)} Pops across ${ser.length} lines<span class="ldx">, from Marvel and Disney to Star Wars and the con exclusives. Each Pop has its own market, with box condition as the filter</span>.</p>
+ <div class="w hero" style="padding-top:14px"><div>${xsBar('funko')}<h1>Funko Pop, every line.</h1><p class="lede">${fmt(F.length)} Pops across ${ser.length} lines<span class="ldx">, from Marvel and Disney to Star Wars and the con exclusives. Each Pop has its own market, with box condition as the filter</span>.</p>
  </div><div class="heroart">${figScene()}</div></div>
  <div id="band"></div>
  <div class="w">${dealBar()}
