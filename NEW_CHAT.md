@@ -2,6 +2,8 @@
 
 Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
+`IMAGES.md` in the repo lists every picture we have: sources, licences, counts, where the files are and how to host them.
+
 `HANDOFF.md` in the repo is the full history: about 3,100 lines, one note per published version, newest at the bottom. Look there for *why* something is the way it is. Where it conflicts with this file, this file wins.
 
 ---

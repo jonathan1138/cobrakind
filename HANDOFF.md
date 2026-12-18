@@ -3099,3 +3099,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Desktop Top 100 (JD picked mock 1+2): mpTop renders, when !SHMQ.matches, a podium of the top three (.mkpc p1/p2/p3: gold/silver/bronze, score ring, recommend bar from x.r.like, review count, first like/dislike from x.r.likes/x.r.dis) and rows .mkr in .hlist.mkls (recommend bar in the middle). From 1200px the rows go two columns (bar under the title). Phone unchanged (.mptrb). Lazy loading of rows 26-100 still uses MPTOPREST into .hlist.
 - The board's #band .rth rule names grid-area th, so every child of .mkpc/.mkr is placed with explicit grid-area.
 - Checks: mptabs.py now counts .mkpc/.mkr on desktop (FAILS 0); tools/check/sealed/top100_func.py (filter re-renders podium, podium opens the item) FAILS 0; top100_shots.py; err/errL, l2live, swipeback clean.
+
+### 2026-12-18 (evening): handoff
+- NEW_CHAT.md rewritten in full (current to 1797634427-a343). New IMAGES.md: every picture we have by market (counts from data/art), sources and licences, zips sent to JD (the only copy now), upload paths under CK_IMG.base, repo images (img/, brand/), rebuild scripts and open picture items. tools/tcg/mtg_tcgcsv_map.json saved (Magic group → set map).
