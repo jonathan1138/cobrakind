@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797619732-3db3
+  - Latest version: 1797620774-63d3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3041,3 +3041,6 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Deal box (messages): last row always two halves — "View <first name>'s profile" (left, .flpf) and "Go to this market" (right, .flmk).
 - Swipe-back/tap-back/live underlay dim lowered: ckSH() = .2 dark / .1 light (was .55 swipe, .3/.16 tap).
 - Request to buy (.pa.a) brighter in dark mode; "They Want This" ribbon (.pprib.a) now blue #2E8BF2→#1563CC, true colours both modes.
+
+### Dec 18 (d)
+- Chat profile/market links moved out of the deal box (thLinks(th)). Desktop: in the first time row of #msgs (.tstop grid: profile left, time centred, market right). Phone: .thout row of two 44px buttons under the .inbox card (flex:none in .w.inroom, 12px gap).
