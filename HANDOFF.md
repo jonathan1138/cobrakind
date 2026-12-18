@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797632353-f9b2
+  - Latest version: 1797633276-d113
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3088,3 +3088,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - JD said add them. build.py no longer drops catver "* Mature *" games in the kept genres; write_data.py sets flag 16. +194 games, 4,985 in all.
 - App: arcData reads mat; the item page facts show "Content: Mature, adults only". New games have no pictures yet (drawn fallback), like the Wikipedia extras.
 - Checks: tools/arcade/tests/func.py 33/33, err/errL clean.
+
+### 2026-12-18 (later): Magic "What's inside", glass stripes (1797633276-d113)
+- Magic products keep contents in OracleText, not CardText: build_pk_sealed.py now reads either. 2,415 of 3,858 Magic products have contents. Magic-only clean-up: brand/set names removed mid-line, ranges kept (1–4), "Includes 5 …" counted. Lines with ';' no longer break the n|thing|detail;… format (Pokémon too). Sentences without a count show as lighter notes (.pkinnote), cut at a word with "…".
+- Safari stripes on the desktop Market button: glassKick(bar) drops backdrop-filter for two frames after the Explore switch changes the row count and 350ms after each route.
+- Open: JD asked for ideas on the desktop Top 100 rows (lots of empty space).

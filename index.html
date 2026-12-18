@@ -8559,6 +8559,9 @@ html[data-theme=light] body .xsw button.on{background:#C62828;color:#fff;box-sha
 
 /* (JD, Dec 18) an Explore row with more than six ways in wraps to a second row on wide screens instead of squeezing the names */
 @media (min-width:761px){html body .brgrp>.brquick.bw{grid-auto-flow:row!important;grid-template-columns:repeat(var(--bwn,4),minmax(0,1fr))!important}}
+
+/* (JD, Dec 18) a sentence from the maker's text (no count) reads as a note, not an item */
+html body .pkinl li.pkinnote span{font-weight:400;color:var(--mist);font-size:.92em}
 </style>
 </head>
 <body>
@@ -11263,7 +11266,7 @@ function tcseCtx(x){const CL=x.cs?PKCSCL:PKSCL;return {finder:x.m.key==='mtg'?'m
 function tcseInside(x){const box=$('#intm');const L=x.inside;
  box.innerHTML=`<div class="sheet post pkinsh" role="dialog" aria-modal="true" aria-labelledby="pkin-h"><div class="sheethd"><h2 id="pkin-h">What's inside</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <p class="small pkinsub">${esc(tcseTitle(x))}${x.s&&!x.cs?' · '+esc(x.s.n):''}</p>
- ${L.length?`<ul class="pkinl">${L.map(([n,t,d])=>`<li><b>${esc(n)}</b><span>${esc(t)}${d?`<small>${esc(d)}</small>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">The maker hasn\'t listed the contents for this one yet.</p>'}
+ ${L.length?`<ul class="pkinl">${L.map(([n,t,d])=>`<li${n?'':' class="pkinnote"'}><b>${esc(n)}</b><span>${esc(t)}${d?`<small>${esc(d)}</small>`:''}</span></li>`).join('')}</ul>`:'<p class="empty">The maker hasn\'t listed the contents for this one yet.</p>'}
  <p class="small pkinsrc">${x.cs?'Worked out from the set\'s card list.':'From the product description in TCGplayer\'s catalog.'}</p>
  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-left:auto">Close</button></div></div>`;
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.hidden=false}
@@ -11333,11 +11336,14 @@ function xsQuick(key){const cur=location.hash.replace(/^#/,'');
  return xsLinks(key).map(l=>`<a href="#${l[0]}" style="--mc:${l[3]}"${l[4]?` data-xpre="${esc(l[4])}"`:''} class="${onOf(l)?'on':''}"${onOf(l)?' aria-current="page"':''}><b>${esc(l[1])}</b><small>${esc(l[2])}</small></a>`).join('')}
 const xsPreOn=p=>{const [s,f,v]=p.split(':');const o=st[s]||{};return (o[f]||(f==='kind'&&(s==='ag'||s==='agm')?'games':'all'))===v};
 const xsSw=key=>{const S=XSCOPE[key];if(!S)return '';const v=(st.xs||{})[key]||'all';return `<span class="xsw" role="tablist" aria-label="Explore what">${[['item',S.item],['box',S.box],['all','All']].map(([k,l])=>`<button type="button" role="tab" data-xs="${key}:${k}" class="${v===k?'on':''}" aria-selected="${v===k}">${esc(l)}</button>`).join('')}</span>`};
+/* (JD, Dec 18) Safari keeps the old blurred backdrop of a glass box (Market button, Explore panel) when the box changes height,
+   leaving stripes; dropping the blur for two frames makes it draw the backdrop again at the new size */
+function glassKick(bar){if(!bar)return;bar.querySelectorAll('.brbrowse,.brgrp').forEach(x=>{x.style.backdropFilter=x.style.webkitBackdropFilter='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.backdropFilter=x.style.webkitBackdropFilter=''}))})}
 const xsCls=n=>n===3?' b3':n===5?' b5':n===6?' b6':n>6?' bw':'';
 /* the whole Explore bar for a market with a switch: Market button, the switch, the links for the chosen kind */
 function xsBar(key,sub){const S=XSCOPE[key],q=xsQuick(key),n=(q.match(/<a /g)||[]).length,on=location.hash===S.home;
  return `<div class="brbar ${sub?'brsub':'brtop'}"><a class="brbrowse${on?' on':''}" href="${S.home}"${on?' aria-current="page"':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore${xsSw(key)}</p><nav class="brquick${xsCls(n)}" style="--bwn:${Math.ceil(n/2)}" aria-label="${esc(S.label)}">${q}</nav></div></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-xs]');if(b){const [k,v]=b.dataset.xs.split(':');st.xs=st.xs||{};st.xs[k]=v;const g=b.closest('.brgrp');if(g){g.querySelectorAll('[data-xs]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});const q=g.querySelector('.brquick');if(q){q.innerHTML=xsQuick(k);q.className='brquick'+xsCls(q.children.length);q.style.setProperty('--bwn',Math.ceil(q.children.length/2));q.scrollLeft=0}}return}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-xs]');if(b){const [k,v]=b.dataset.xs.split(':');st.xs=st.xs||{};st.xs[k]=v;const g=b.closest('.brgrp');if(g){g.querySelectorAll('[data-xs]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});const q=g.querySelector('.brquick');if(q){q.innerHTML=xsQuick(k);q.className='brquick'+xsCls(q.children.length);q.style.setProperty('--bwn',Math.ceil(q.children.length/2));glassKick(g.closest('.brbar'));q.scrollLeft=0}}return}
  const a=e.target.closest&&e.target.closest('[data-xpre]');if(a){const [s,f,v]=a.dataset.xpre.split(':'),G=s==='ag'||s==='agm';st[s]=Object.assign(G?{con:'all',dec:'all',sort:'az',gen:'all',pub:'all',plat:'all',reg:'all'}:{kind:'all'},st[s]||{},{[f]:v,q:'',shown:G?100:12});if(location.hash===a.getAttribute('href')){e.preventDefault();route()}}},true);
 async function openPkmnFinder(side,then,opts){
  const box=$('#intm');const D=await pkmnData();const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
@@ -17627,7 +17633,7 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
   else await viewHub(st.hubTab||'items');
  }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
  addBack(h);
- try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock:not(.jdock)'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd)}catch(e){}
+ try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock:not(.jdock)'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd);setTimeout(()=>app.querySelectorAll('.brbar').forEach(glassKick),350)}catch(e){}
  /* the Join button is part of the page before anything measures or scrolls it (added after, it pushed the page down 54px) */
  try{await addJoinBtn()}catch(e){}
  if(D2WAIT&&D2WAIT.size){const W=[...D2WAIT];D2WAIT=null;await Promise.race([Promise.all(W),new Promise(r=>setTimeout(r,600))])}D2WAIT=null;

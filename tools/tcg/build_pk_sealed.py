@@ -54,22 +54,36 @@ def short(n,g):
     return n.strip(' -:')
 def inside(t,setn=''):
     t=html.unescape(t or '');t=re.sub(r'<br\s*/?>|</?p>|</li>|<li>','\n',t);t=re.sub(r'<[^>]+>','',t)
+    SN=sorted({setn,re.sub(r'^[A-Za-z0-9.]+: ','',setn),re.sub(r'^(SM|XY|SWSH|SV) - ','',setn),re.sub(r'^Universes Beyond: ','',setn)}-{''},key=len,reverse=True)
     L=[]
     for line in t.split('\n'):
         line=line.strip()
         if not re.match(r'^[•\-\*·]\s*',line):continue
         line=re.sub(r'^[•\-\*·]\s*','',line).strip()
-        if not line:continue
-        m=re.match(r'^(\d+)\s*(?:x\s*)?(.*)$',line,re.I)
-        n,thing=(m.group(1),m.group(2)) if m else ('1',line)
-        thing=re.sub(r'\s+',' ',thing).strip().rstrip('.')
+        if not line or line.endswith(':'):continue
+        # (Dec 18) Magic's text: brand and set names in the middle, "Includes 5 ...", ranges like 1–4
+        MT=GAME=='mtg'
+        if MT:
+            line=re.sub(r'Magic: The Gathering\s*(?:—|-|–|:)?\s*','',line).replace('™','').replace('®','')
+            for k in SN:line=re.sub(re.escape(k)+r'(\s*-\s*)?\s*','',line,flags=re.I)
+        else:
+            for k in SN:
+                if line.lower().startswith(k.lower()+' '):line=line[len(k)+1:];break
+        if MT:line=re.sub(r'^(?:Includes|Contains|Each \w+ (?:contains|includes))\s+(?=\d)','',line,flags=re.I)
+        m=re.match((r'^(\d+(?:\s*[-–]\s*\d+)?)' if MT else r'^(\d+)')+r'\s*(?:x\s+|x(?=[A-Z])|\s)\s*(.*)$',line,re.I)
+        n,thing=(re.sub(r'\s*[-–]\s*','–',m.group(1)),m.group(2)) if m else ('',line)
+        thing=re.sub(r'\s+',' ',thing).strip().lstrip('-– ').rstrip('.')
         thing=re.sub(r'^-?\s*(ct|count)\.?\s+','',thing,flags=re.I);thing=re.sub(r'^(Pok[eé]mon TCG:?\s*)','',thing,flags=re.I)
-        for k in sorted({setn,re.sub(r'^[A-Za-z0-9.]+: ','',setn),re.sub(r'^(SM|XY|SWSH|SV) - ','',setn)},key=len,reverse=True):
-            if k and thing.lower().startswith(k.lower()+' '):thing=thing[len(k)+1:];break
         thing=thing[0].upper()+thing[1:] if thing else thing
+        if not thing:continue
         det='';m2=re.search(r'\(([^()]*)\)\s*$',thing)
         if m2:det=m2.group(1);thing=thing[:m2.start()].strip()
-        L.append(f"{n}|{thing[:70]}|{det[:60]}")
+        if not n and (not MT or len(thing)<=70 and not re.match(r'(Each|Every|Very)\b',thing)):n='1'
+        thing=re.sub(r'\s*[;|]\s*',', ',thing);det=re.sub(r'\s*[;|]\s*',', ',det)
+        if MT:thing=re.sub(r'^Very booster','Every booster',thing)
+        lim=110 if n else 200
+        if len(thing)>lim:thing=thing[:lim].rsplit(' ',1)[0].rstrip(',;:')+'…'
+        L.append(f"{n}|{thing}|{det[:60]}")
     return ';'.join(L[:14])
 P=[];lines=[]
 for gid,g in G.items():
@@ -93,7 +107,7 @@ for gid,g in G.items():
             if ln not in lines:lines.append(ln)
             li=lines.index(ln)
         d=((p.get('presaleInfo') or {}).get('releasedOn') or g.get('publishedOn') or '')[:10]
-        P.append([p['productId'],sid,li,short(p['name'],g),kind(p['name']),price,d,inside(ex.get('CardText',''),g['name'])])
+        P.append([p['productId'],sid,li,short(p['name'],g),kind(p['name']),price,d,inside(ex.get('CardText') or ex.get('OracleText',''),g['name'])])
 P.sort(key=lambda r:(r[6],r[0]),reverse=True)
 D={'v':'TCGplayer catalog via tcgcsv.com','game':GAME,'src':'TCGplayer product catalog (names, kinds, contents, market prices), mirrored daily by tcgcsv.com','k':KM if GAME=='mtg' else K,'g':lines,'P':P}
 s=json.dumps(D,separators=(',',':'),ensure_ascii=False);open(OUT,'w').write(s)
