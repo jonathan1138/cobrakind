@@ -1,186 +1,273 @@
-# Cobrakind Classifieds: start here (new chat handoff, updated Dec 13 2026, night)
+# Cobrakind Classifieds: start here (new chat handoff, updated Dec 18 2026, evening)
 
-Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on and what is still open.
+Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
-`HANDOFF.md` in the repo is the full history: about 2,200 lines, one note per published version, newest at the bottom. Look there for why something is the way it is. Where its opening summary conflicts with this file, this file wins (for example the background is navy, not black; Collections is now Baskets; Sets are parked).
+`HANDOFF.md` in the repo is the full history: about 3,100 lines, one note per published version, newest at the bottom. Look there for *why* something is the way it is. Where it conflicts with this file, this file wins.
 
 ---
 
 ## 1. What it is
 
-Cobrakind Classifieds (the app is still "Cobra Kind" / `cobrakind` in code and the repo) is JD's two-sided marketplace prototype, "Reddit for markets". Every item has its own market:
-- **Wants (bids)** on the **left** in **marigold** (`--cobra #F5B82E`).
-- **Haves (offers)** on the **right** in **cyan** (`--kind #67E8F9`).
-- A Reviews mode, sides **Good Stuff** / **Not Great** (green / red).
-- Members post wants and haves, message each other, make offers, counter, trade, agree a deal, meet up, pay, rate. **Cobrakind never takes or holds money.**
+Cobrakind Classifieds (still "Cobra Kind" / `cobrakind` in code and the repo) is JD's two-sided marketplace prototype, "Reddit for markets". Every item has its own market:
+- **Wants (bids)** on the **left** in **marigold** (`--buy #F5B82E`).
+- **Sellers (offers)** on the **right** in **cyan** (`--sell #67E8F9`). These are the board's colours everywhere since Dec 16.
+- **Reviews** mode: buttons Good Stuff / Ugh, board headings "Positive N" / "N Negative" (green / rose).
+- Members post wants and sells, message each other, make offers, counter, trade, agree a deal, meet up, pay, rate. **Cobrakind never takes or holds money.**
 
-Live markets: retro and modern video games (about 64k games + 421 hardware markets), pinball (about 6,300), arcade machines (4,739, from MAME), cars and trucks, phones (9,808), Funko Pop + 14 other Funko lines, Pokémon cards (20,776), Magic (111,114 printings), Jobs, member-made markets (m/handle), and **Baskets**.
+**Live markets**
+- Retro and modern video games: about 64k games, plus hardware markets.
+- Pinball: about 6,300 machines.
+- Arcade machines: **4,985**. These come from MAME, plus 45 games from Wikipedia's list that aren't in MAME, plus 194 adult ("Mature") games.
+- Cars and trucks; phones (9,808).
+- Funko Pop, plus 14 other Funko lines.
+- **Pokémon**: 20,776 cards in 177 sets, plus **2,992 sealed products** and a complete-set market for every set.
+- **Magic**: 1,008 sets, plus **3,858 sealed products**.
+- Jobs, member-made markets (m/handle) and **Baskets**.
 
-Everything is static with **no backend**. Prices, people, distances and history are sample data. Member data (posts, deals, trades, messages, baskets, watchlist) lives in the browser's localStorage.
+**How it's built**
+- Everything is static with **no backend**. Prices, people, distances and history are sample data. The exceptions are names, contents and market prices of sealed products, which come from TCGplayer's catalog via tcgcsv.com.
+- Member data (posts, deals, trades, messages, baskets, watchlist) lives in localStorage.
 
-JD (Milwaukee) works **phone-first**, mostly from his phone, sends screenshots, and expects every change **tested before it's published**.
+**How JD works**
+- **Phone-first.** iPhone Air, inside the Claude app's artifact viewer, mostly light mode, with **Reduce Motion ON**.
+- He sends screenshots and screen recordings, and expects every change tested before it goes live.
 
 ## 2. Where things live
 
 | What | Where |
 |---|---|
-| The app | `index.html`: one file of about 2 MB, all CSS (one `<style>`) and JS (one big `<script>`) inline, hash routing via `route()`. Phone breakpoint ≤760px |
-| GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
+| The app | `index.html`, one file of about 2.4 MB. All CSS is inline in one `<style>` and all JS in one big `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ=matchMedia('(max-width:760px)')`, `sheetsOn()`) |
+| GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
-| Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (owner-only, read mode `owner`) |
+| Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`) |
 | Latest version | **1797634427-a343**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
-| Data | `data/*.json` (markets.json with price ticks `tk`, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, mtg, search), `data/geo/` map regions |
-| Tests | `tools/check/` (err.py, err_light.py, jump.py, plus folders: `baskets/`, `chat/`, `trade/`, `l2sheet/`, `onboarding/`, `housekeeping/`). Test helper: `tools/check/l2sheet/harness.py` |
+| Data | `data/*.json`: markets (price ticks `tk`), platforms + `data/p/<console>.json`, pinball, `arcade.json`, cars, phones, funko, `pokemon.json`, `pokemon_sealed.json`, `mtg/` (sets, names, chunks), `mtg_sealed.json`, search. Map regions in `data/geo/` |
+| Build scripts | `tools/arcade/` (MAME → arcade.json; see its README), `tools/tcg/` (Pokémon, Magic, sealed products), `tools/mock/` (all mockups), `tools/perf/` (cssbucket, deadcss, deadjs, bench), `tools/bench/` (Dec 18 speed pass) |
+| Tests | `tools/check/` (section 9). Helper: `tools/check/l2sheet/harness.py` |
 
 ## 3. How to work: the procedure every change follows
 
-1. **Start the server** each turn (it dies between turns):
-   `(curl -s -o /dev/null localhost:8765 || (python3 -m http.server 8765 >/dev/null 2>&1 &))` from the repo, and `export CKROOT=/home/claude/cobrakind`.
-2. **Edit** with small Python scripts that replace an exact anchor and **assert the count** (usually 1). Watch indentation in anchors. New CSS goes just before the only `</style>`, in a named, commented block (`/* … (JD, Dec 13): why */`).
+1. **Start the server** each turn (it dies between turns), from the repo:
+   `export CKROOT=/home/claude/cobrakind; (curl -s -o /dev/null localhost:8765 || (python3 -m http.server 8765 >/dev/null 2>&1 &))`
+   - err.py and err_light.py need it; the harness checks don't.
+   - If a check prints `ERR_CONNECTION_REFUSED`, restart the server and run it again.
+2. **Edit** with small Python scripts that replace an exact anchor and **assert the count** (usually 1).
+   - New CSS goes just before the last `</style>`, in a commented block (`/* (JD, Dec 18) why */`).
+   - Write new rules with an id, class or tag on the rightmost part (see section 7, speed).
 3. **Syntax check:**
    `python3 -c "import re;s=open('index.html').read();open('/tmp/big.js','w').write(max(re.findall(r'<script>(.*?)</script>',s,re.S),key=len))"; node --check /tmp/big.js`
-4. **Error sweeps**, both must print `ERR []` (slow; give the shell call a 600000 ms timeout):
-   `timeout 590 python3 tools/check/err.py` and `timeout 590 python3 tools/check/err_light.py`
-5. **No-jump check**, must print **48**: `timeout 580 python3 tools/check/jump.py | grep -ci "diffs: none"`
-6. **Run the tests for what you touched** (list in section 9) and **look at it**: Playwright, Chrome at `/usr/bin/google-chrome`, through the harness:
-   `from harness import *` → `ctx,pg,errs=page(browser, phone, light, extra_init)`; then `pg.goto(BASE+'#route')`. BASE is `http://ck.test/index.html`, served from CKROOT by the harness (no server needed). Phone = 390×844 with touch. The harness sets `ck-onb='skip'` (skips the Getting started wizard) unless extra_init mentions `ck-onb`.
-   - Measure with `getBoundingClientRect`; don't eyeball.
-   - App functions aren't global: drive it with `location.hash`, clicks and localStorage (`ck-colls`, `ck-posts`, …).
-   - Real touch drags: CDP `Input.dispatchTouchEvent` with 16ms steps. Don't start a synthetic swipe within 44px of the left edge (that's swipe-back).
-7. **Publish** with `publish_files`: slug above, `base_version` = live version, files `[{"as":"index.html","path":"/home/claude/cobrakind/index.html"}]`, short label.
+4. **Checks, limited to what you touched.** JD's rule: "have checks and limit checks so return isn't long"; small CSS changes get only the related checks.
+   - Always run `err.py` and `err_light.py`; each must print `ERR []`.
+   - Then the checks for the area (section 9).
+   - For long runs, put a list in a shell script, run it with nohup in the background and poll for DONE.
+   - **Never break swiping.** Run `dec16/swipeback.py` and `push.py` after anything that touches page structure or routing.
+5. **Look at it.** Use Playwright with Chrome at `/usr/bin/google-chrome`, through the harness:
+   - `from harness import *` → `ctx,pg,errs=page(browser, phone, light, extra_init)`, then `pg.goto(BASE+'#route')`.
+   - Phone is 390×844 with touch; desktop is usually `set_viewport_size({'width':1280,'height':900})`.
+   - Screenshot both themes, and phone plus desktop where it matters.
+   - App functions and `st` are **not** reachable from `pg.evaluate`. Drive the app with `location.hash`, clicks and localStorage.
+   - `.brquick a` matching: compare the `<b>` text, not `textContent.includes` (small lines like "Consoles since 1972" match too).
+6. **Mock first when asked.** Inject CSS/JS into the real page (pattern: `tools/mock/top100.py`), send screenshots, and wait for the greenlight.
+7. **Publish** with `publish_files`:
+   - slug as above, `base_version` = the live version;
+   - files `[{"as":"index.html","path":"/home/claude/cobrakind/index.html"}]`, plus any data file (`"as":"data/xxx.json"`);
+   - a short label.
+   - Tell JD you "updated the artifact", never "published".
 8. **Record it:**
-   - `sed -i 's/^  - Latest version:.*/  - Latest version: <v>/' HANDOFF.md`, append a `## <what> (<v>)` note to HANDOFF.md, and update the version in this file.
-   - `git add -A && git commit` with the session's attribution line, then `git -c push.negotiate=true push -q origin HEAD`.
-9. **Reply to JD briefly**, in plain words: what changed, what to try.
+   - `sed -i -E 's/^  - Latest version:.*/  - Latest version: <v>/' HANDOFF.md`, and append a dated `### …` note to HANDOFF.md.
+   - `sed -i -E 's/\*\*1797[0-9]+-[0-9a-f]+\*\*/**<v>**/' NEW_CHAT.md`.
+   - `git add -A && git commit -qm "…" && git -c push.negotiate=true push -q origin HEAD`. GitHub sometimes returns 503; wait and push again.
+9. **Reply to JD briefly**, in plain words: what changed and what to try. Offer one next step.
+
+**Network.** Allowed: GitHub, raw.githubusercontent, en.wikipedia.org (raw wiki pages) and tcgcsv.com (JD allowed it Dec 18). Blocked: fonts.googleapis and accounts.google (proxy messages in test output are expected), and the Playwright CDN (no WebKit, so Safari bugs can't be reproduced here).
 
 ## 4. Design rules (settled; don't undo them without asking)
 
 **Look**
 - Sleek glass, **minimal first**. Solve with styling and placement before adding elements.
-- Small fonts, app-standard colours, **no standout borders**, **no layout jumps** (nothing moves when switching tabs, opening, loading).
-- **No bold in lists** (rows of games, makers, holdings…); section and group headers stay bold.
+- Small fonts, app-standard colours, **no standout borders**, **no layout jumps**.
+- **No scroll bars anywhere. No price text over pictures. Never violet.**
+- **No bold in lists**; section and group headers stay bold.
 
-**Colours**
-- Navy ink `--pg #0E1524` is the base. **Never violet.**
-- Markets: marigold / cyan. Reviews: green / red. Stars yellow. Prices plain.
-- **Deal actions use the muted colours**: `--mbuy` (green), `--msell` (red), `--mtrd` (trade), with dark text `#0B0A08`. Fixed marigold accent is `--ckm` (#F5B82E dark, #EF9753 light).
-- **Light mode** is a page-level `filter:invert(1) hue-rotate(180deg)`. So colours are written **pre-flip**, and light-only tweaks go under `html[data-theme=light]`. Photos, art and maps are flipped back. Light page is grey `#EBECEF` with white tappables (after Reddit).
+**Colours and themes**
+- Navy page `--pg #0E1524`; risen cards are `#18223a` in dark and white in light.
+- **Light mode is the dark theme inverted** (`filter:invert(1) hue-rotate(180deg)` on the page), so **CSS is written in dark values**.
+  - To keep an element's true colours in light mode (ribbons, the Explore switch, sealed box drawings), re-invert it with `filter:invert(1) hue-rotate(180deg)`.
+  - Light-only tweaks go under `html[data-theme=light]`.
+- Deal action fills: `--mbuy` / `--msell` (marigold / cyan mixes) and `--mtrd` (slate) for trades. Green / rose (`--up/--dn`) for trades given/got and for reviews.
 
 **Type and sizes**
-- Inter and Space Grotesk; type tokens `--t-xs … --t-h1`.
-- **Buttons are 38px** (STANDARD SIZES block, `:is(…,#zzstd×3)` selectors), 13px/600, pill ends.
+- Inter and Space Grotesk. Buttons 38px, 13px/600, pill ends.
+
+**Motion: page transitions (Dec 16–18)**
+- Phone: forward taps slide in, and Back / crumb / swipe slide out, at 420ms.
+- Explore-row taps (TABSEL, which starts with `.brbar`) and in-page tabs swap in place.
+- Desktop cross-fades.
+- **Page and card movement ignores Reduce Motion.** JD's phone has it on. Never add a prefers-reduced-motion check to page movement.
+- The back-swipe dim is `ckSH()` (.16 light / .32 dark).
 
 **Platform limits**
-- Native `confirm()` / `prompt()` are blocked in the artifact. Use **`ckAsk({title, body, list, ok, no, input, danger})`** (returns a promise).
-- No outside hosts from inside the artifact (fonts.googleapis etc. fail in tests; that's expected).
+- Native `confirm()` / `prompt()` are blocked; use **`ckAsk({...})`**.
+- No outside hosts from inside the artifact.
 
-**Deals and chat (JD rules)**
+**Deals and chat**
 - Nothing is bought in one tap: Request to buy / Offer to sell / Offer a trade.
-- A deal exists only when both sides confirm. No suggested meeting places or times.
-- **The message list shows only what the two people wrote.** Everything workflow (offers, counters, trades, deal steps) lives in the **guidance box** (`flowOf` / `flowHTML`).
-- Every line says who buys and who sells ("you buy at $27", "Selling to Ana for $150").
-- Three counters each, then yes or no; offers lapse after 48h.
-- Deal step 1 text: "Agree in chat with the seller / buyer / <name> on where to meet up to trade, then mark it arranged."
+- A deal exists only when both sides confirm.
+- The message list shows only what people wrote; all workflow lives in the guidance box (`flowOf` / `flowHTML`).
+- Every line says who buys and who sells.
+- Three counters each; offers lapse after 48h.
+- "I have it" is now **Sell Mine**.
+
+**Top 100 is about ratings only** (JD, Dec 17): no prices or post counts. Tapping opens the item's reviews (`data-mpmode=ratings`).
+
+**Sets vs baskets (JD, Dec 18)**
+- A complete set or a sealed box is an **item with its own market**, not a basket.
+- In card markets, "Sets" means boxed / complete-set products. In video games the matching idea is hardware.
+- The older "Sets" collecting feature (tick what you own in a set, `SETS_ON=false`) is still parked; set routes redirect to #baskets.
 
 **Licensing and pictures**
 - No real box art or logos except in the "real picture" modes (admin images page).
-- Keep the VectorStock logo source out of the repo.
+- Sealed products use drawn stand-ins (`tcBox`: pack, box, ETB, tin, deck, case shapes; set code on them, no logos).
 
-## 5. Baskets (the area worked on most recently)
+## 5. What was built Dec 14–18 (newest first). Details in HANDOFF.md
 
-**Model (Dec 13)**
-- **All my stuff** (`id 'mystuff'`, `all:1`): every member has it by default and it always holds everything they own. The wizard fills it, buying adds to it, selling or trading takes out of it, deleting removes it. Functions: `myStuff()`, `stuffLive()`, `stuffAdd(ref,o)`, `stuffSync()` (on load), `stuffRemove(ref)`, `takeOutEverywhere(ref,how,skip)`. Items: `{ref,cond,note,photos,added,sold?,paid?,from?,ask?,pub?}`.
-- Other baskets: `st.colls` (localStorage `ck-colls`), `side` 'have' or 'want' (a want basket is a **wish list**). Copy or move between baskets: `bkCopyMove(src,done,pre)`.
-- **Staged or Live**: every basket is Staged (private, the workbench; optionally "Show on my profile" in settings = `vis 'show'`) or Live (`vis 'sale'` / `'want'`). One tap each way.
-  - `openGoLive(mc,c,cc,done)`: the review sheet. How it goes out: **Each piece** (its own listing in its own market) or **One lot** (only when everything is in one market, `bkMkts`; defaults to lot at 5+ pieces). Price chips (My prices / Fair value / 5% / 10% under; wants 10% / 20%). Lists every item, market and price, the total; the button says what happens ("Post 6 listings", "Post the lot, $720").
-  - **An item can be live in one place at a time**: `bkLiveElsewhere` warns and offers "Pull back <other basket>"; Post is disabled until then.
-  - `bkPullBack` → `bkPull`: back to staged (`sale.prev`), prices and photos kept, deals under way carry on.
-  - Data: `sale.mode` 'pieces' | 'lot' (`bkMode`, legacy = lot), `sale.pieces`, `sale.ask` (lot price), `sale.lotName` (`lotAuto`: "Lot of Atari 2600 games"), `sale.off`, `sale.prev`.
-- **Lots in markets**: a lot = a live basket sold or wanted as one, all in one market (`bkIsLot`). `marketLots(mkt,refOk)` + `lotCard`. Console pages (`viewPlatform`) have a **Featured lots** horizontal scroll and a **Lots** tab (`#p-<key>-lots`). Sample lots `l1`–`l4` in `COMMC` (three Atari 2600, one NES).
-- **Basket pieces are listings**: `bkPKey(c,k)` = `bk<id>x<k>`, `bkBuildIdx` / `bkIdxP()` (cleared by `saveColls`), `bkPostEntry`, `POSTREG`. Private (staged) pieces are private listings; `bkPubSheet` makes one piece public on its own.
+**Dec 18 (today)**
+- **Desktop Top 100** (`mpTop`, when `!SHMQ.matches`):
+  - Podium for the top 3 (`.mkpc p1/p2/p3`, gold/silver/bronze): score ring, % recommend bar from `x.r.like`, review count, and the first like/dislike from `x.r.likes/x.r.dis`.
+  - Rows `.mkr` inside `.hlist.mkls`, with the recommend bar in the middle. **Two columns from 1200px.** Phone keeps `.mptrb` rows.
+  - Every child of `.mkpc/.mkr` is placed with an explicit `grid-area`, because the board's `#band .rth` rule names a grid area `th`.
+- **Explore switch on every market with two kinds of things** (`XSCOPE`, `xsBar(key, sub)`, `xsQuick`, `xsLinks`, `xsSw`):
+  - Pokémon and Magic: **Cards | Sets | All**.
+  - Retro and modern games: **Games | Hardware | All**.
+  - Funko: **Pops | Other lines | All** (six biggest lines).
+  - **All = every link of both, and is the default.**
+  - Links may carry a preset (`data-xpre="state:field:value"`, e.g. `pks:kind:Booster box`, `ag:kind:consoles`).
+  - More than six links → class `bw`, two rows on desktop (`--bwn` columns); phone scrolls.
+  - Switch colours: bold #F5B82E in dark (chosen one filled), red #C62828 in light (re-inverted).
+  - `glassKick(bar)` redraws the blurred backdrop after the row resizes (Safari stripes).
+  - **Lesson from a bug today:** the old brbar markup ends with three `</div>` (brquick, brgrp, brbar). Leaving one behind broke the games/Funko heroes on phone.
+- **Sealed products engine** (`TCGS` config for pokemon and mtg; `tcSealed`, `viewTcse`, `viewTcSealedAll`, `tcSealedTab`, `tcBox`, `tcseMarket`, `tcseInside`; the old `pk*` names are aliases):
+  - Routes: `#pokemon-sealed`, `#mtg-sealed`, `#pkse-<id>`, `#mtse-<id>`, and `#pkse-set-<setid>` (Pokémon complete set).
+  - Refs `pkse:<id>` / `mtse:<id>` are wired into hrefRef, collInfo, wlCalc, mpCtx, HREFCAT, the market-of-hash map and search (facet "Cards or sealed": Cards / Sealed / Sets).
+  - Set pages: Pokémon has **Cards | Sealed | Complete set** tabs, Magic has **Cards | Sealed**, both with a stats row.
+  - Sealed conditions: Factory sealed / Damaged box / Opened, complete / Opened, incomplete.
+  - A "What's inside" button opens a sheet with the contents from TCGplayer's product text (Magic reads OracleText, Pokémon CardText). Sentences without a count show as lighter notes.
+- **Arcade**:
+  - Backfill against Wikipedia's list, plus a whole-word fix to the bootleg/hack filter (Chack'n Pop, Pirate Ship Higemaru were missing).
+  - Maker pages that are small lists show "All N games, oldest first".
+  - 194 Mature games are now in, labelled "Content: Mature, adults only" (flag 16).
+- **Speed pass** (`tools/bench`):
+  - Cause found: `pinCut` looped on every open and idle check. Fixed.
+  - Recent shelves are lazy.
+  - Opening a market at 4× CPU went from 3.2–4.5s to 1.4–1.8s.
+- **Pictures**:
+  - `svgU` makes SVG defs ids unique in the text (Safari blank pictures).
+  - ckBake keeps shelf heights (`containIntrinsicSize`), fixing the picture shift in slides and swipe-back.
+- **Smaller changes**:
+  - "Stay in this market" in the posted pop-up.
+  - "Go to this market's review board".
+  - The keyboard Done button sits above the field.
+  - Chat has profile and market buttons.
+  - Request to buy is brighter; the "They Want This" ribbon is blue.
 
-**Pages**
-- **Baskets tab** (`viewCollections`, Dec 13 night): only your own things. Collection header (＋ Add to collection) over the All my stuff card (value, month change, sparkline, Sell some), Selling (＋ New For Sale Lot), Wishlists (＋ New Wishlist; one word everywhere), rows `bkRow2` with a Staged / Live chip (empty ones say Add items), lines to From people you follow (`#baskets-following`) and Basket done deals (`#baskets-done`), and a "Shopping for a lot?" card. Browsing other people's baskets moved out: lots to each market's **Lots tab**, showcases to member pages.
-- **Lots in markets**: every market page has a Lots tab (`mpLots`, `mpLotsTab`, `lotRow`); item pages show "Also in N lots" under the board and an In N lots strip (`itemLots`); member pages have a Lots tab (live lots + showcases).
-- **Basket page, yours** (`viewColl`, `PFPAGE`): a portfolio. Crumb "Baskets / name"; band `.pfb` with total, change, sparkline (`pfSpark`, ranges `PFR`, simulated history `pfWalk`/`pfAt`/`pfChg`), what you paid / gain, the **Staged/Live bar** (`.pflive`), lot price panel when live as a lot (`.pfsale`), action icons (Add, Copy or move, Photos, Board, Share), gear → settings card `#pfset` (× close, rename, Show on my profile, stock photos, photos, delete). Holdings `.pfh` on the same L2 pull-up sheet as item boards (`lfMeasure` picks `.pfw>.pfh`), Sort by, Gaining / Falling chips, rows `.pfr` with swipe actions (`pfSwipe`) and a ⋯ menu (phone action sheet `pfMenu`).
-- **Basket page, someone else's**: the `.bkx-shelf` page, laid out like a listing (`.ppw`): photos, header, About this basket, In this basket (item cards), Posted by, Board. No ratings on baskets or board posts.
-- Archived is called **Done Deals** on Blotter, Deals, Listings and Baskets (Messages keeps Archived).
-- **Getting started wizard** (`viewStart`): Account → Interests (every market, in the Markets page's tabs) → All my stuff → Done. `onbDone`.
-- **Sets are parked** (`SETS_ON=false`): routes redirect to #baskets. JD's thinking: a set is just a filter over a market (a year of Topps, a Funko series); later maybe "make a basket from this filter, tick what I have, show what I need".
+**Dec 17**
+- Market tabs: **Recent | Stats | Trends | Lots | Reviews | Top 100**; markets open on Recent.
+  - Recent = shelves of listings: seller, want, price drops, best deals, closest to a deal, near you, watchlist, new lots, recently sold, open to offers.
+- Listing hero tinted in its side's colour, with corner ribbons ("For Sale" / "They Want This").
+- General chats (`openDM`); the crossed-price pop-up; showcase baskets; the Lots tab controls.
+- CSS speed rule (`cssbucket.py`).
 
-## 6. Map of the rest of the code
+**Dec 16**
+- Level 2 board (`l2Depth`) and review ladders drawn like the home card; the deal strip.
+- The page transition standard (`routePush`, `ckBake`, `snapPut`, `freeze`/`underlay`, `#cklive` live swipe-back).
+- Quantity on posts; dark "rise" cards.
 
-- **Routing**: `route()` fires `ck:routed`; `NAV.h`; `stack`, `prevHash()`, `goBack()`, `backTo(h)`; edge-swipe back (`freeze`, `underlay`, `SNAP` keeps 8 pages, `INNER` lists restored by `restoreInner`); in-page stops `ckStop`.
-- **Item pages**: `itemPage(o)`; each market supplies `fooMarket` / `fooRatings` / `fooBand`; L2 board `.book`, `l2card()`; mode switch `.modesw`.
-- **L2 sheet / LF** (pull-up card used by item boards, market page panels and basket holdings): `lfMeasure`, `lfApply`, `LF.S`, `.mppin` + `--mpcut`; pulling down at the top lowers it (`lfScroller`). Map list card moves by transform (`cardTo`); `sheetDrag` is rAF.
-- **Market pages** (every market): "MARKET PAGE" block (`MPCFG`, `mpMount`, `mpData`): tabs Activity / Top 100 / Trends / Reviews; hero with Market / Explore row, title, picture (`tvScene`, `pinSvg`, `arcScene`, `phoneScene`, `figScene`, `cardScene`) and Join market (`addJoinBtn`). Hero = two halves at every width (`heroFix`, block "MARKET HERO, one layout"): 60% title, intro, Join (30px) on the half's right edge; 40% the picture, scaled down to phones. Check with `tools/check/hero_sweep.py [light]`.
-- **Header**: ☰ (marigold / cyan lines), wordmark, **market picker** (`#mkpw/#mkp/#mkpm`, `mkpCurrent`, recently visited `ck.rmk`).
-- **Messages and the guidance box**: `viewMessages(id,soft)`; `flowOf(th)` decides the step (Offer · Agree · Handoff · Paid/Swapped · Done), `flowHTML`, History (`flowHist`), `?` (`flowSheet`); `chatPrice` catches prices named in chat; `simReply` simulates the other side; phone room layout `--roomh`.
-- **Tickets**: request sheet `openContact` with the cash / trade switch `kindSw` / `kindSwap`; price ticks `tickOf` (from `markets.json` `tk`). Post sheet `openPost`; `mpPostHere(h,side,fallback)` opens it from anywhere.
-- **Trades**: `st.trades` (`ck-trades`), `openTrade` / `trBuilder`, `trAnswer`, `trSeed`, `viewTrade`.
-- **Deals**: `createDeal`, `dealSettle` (pending → sold, listings leave the market), `cancelDeal`, deal page `#deal-<id>`.
-- **Search filters**: `openFacet` with Select all / Unselect all; `setLists` opens A–Z groups on desktop; `scrollHints()` adds ‹ › to tab rows.
-- **Maps**: Leaflet (`lib/`), `openMap`, provider-ready via `window.CK_MAP`.
-- **Images**: admin `#admin-images`, Generic / Drawn / Real per market; real pictures load from `window.CK_IMG.base` (hosting not set up yet).
+**Dec 14–15**
+- Baskets revamp: Holdings Preview | List, pull-up sheets on Blotter/Watchlist/Baskets, "What I paid".
+- A–Z everywhere; risers/fallers.
+- The CK basket mark.
+
+## 6. Map of the code (main pieces)
+
+- **Routing:** `route()` fires `ck:routed`; `NAV.h`, `stack`, `goBack()`; slides `routePush`; swipe back `freeze`/`underlay`/`SNAP`; `TABSEL` decides what swaps in place.
+- **Market pages:** `MPCFG`, `mpMount`, `mpData`, `mpSt`.
+  - Tabs: `mpRecent` (warm loader `mpRecWarm`), `mpStats`, `mpTop` (`MPTOPREST` lazy rows), `mpLotsTab`, `mpRev`.
+  - Hero: `heroFix`. Explore bar: `xsBar`, or `brPanel` for markets without a switch (pinball, arcade, phones, cars).
+- **Item pages:** `itemPage(o)`, each market's `fooMarket` / `fooRatings`, the L2 board `l2Depth`, the pull-up sheet `lfMeasure`/`pinCut`/`--mpcut`.
+- **Pokémon:** `pkmnData`, `viewPokemon`, `viewPkmnSet`, `PKQUICK` (= `xsBar('pokemon')`).
+- **Magic:** `mtgSets`, `mtgNames`, `viewMtg`, `viewMtgSet`, `MTGQUICK` (= `xsBar('mtg')`).
+- **Games:** `GMK`, `PM(gm)`, `viewGames`, `viewAllGames` (`st.ag` / `st.agm`, kind games/consoles/acc), `gameLinks` (= `xsBar(gm,1)`).
+- **Funko:** `FXT`/`FXK`, `viewFunko`.
+- **Arcade:** `arcData` (flags: 1 prototype, 2 not working, 4 discrete logic, 8 not in MAME, 16 mature), `viewArcMaker`, `ARSRCH`.
+- **Search:** `srIndex`, `SRF` facets.
+- **Baskets:** `myStuff`, `st.colls`, `openGoLive`, `bkPull`, `viewColl`, `marketLots`; Staged/Live, lots and pieces as listings.
+- **Messages and deals:** `viewMessages`, `flowOf`, `openContact`, `openTrade`, `createDeal`.
 
 ## 7. Gotchas
 
-- Never put `</script>` in a JS comment. Many short names are taken (`card`, `home`, `PH`, `lk`…): grep before declaring.
-- `.w` is the page-wrapper class (and `.s`-like one-letter classes are risky): don't use them as modifier classes.
-- CSS is layered with high-specificity overrides (`html body #app …!important`, `:is(…,#zzmw#zzmw#zzmw)`). Check the computed style, and beat it with one more id in `:is()` if needed.
-- Always `export CKROOT=/home/claude/cobrakind` (the harness default is now that path too), or an old build is served.
-- The local server and long Playwright runs die; restart the server, and give long checks a big timeout or run them in the background and wait.
-- Masks on scrolling rows break taps in iPhone Safari; use overlay fades. `content-visibility:auto` left holdings rows blank in iPhone Safari (Dec 14): don't use it. Message box must be 16px on phones (iOS zoom).
+- Never put `</script>` in a JS comment. Many short names are taken (`card`, `home`, `PH`, `lk`, `.me`, `.w`, `.lpx`…): grep before declaring.
+- CSS is layered with high-specificity overrides. Check the computed style, and beat it with an id in `:is()` if needed.
+- **CSS speed:** rules written `html body :is(A,B,#zz#zz)` with nothing on the rightmost part made style work slow. Write rules with an id, class or tag on the rightmost part, or run `python3 tools/perf/cssbucket.py` (it can run more than once safely) before publishing.
+- iPhone Safari:
+  - Masks on scrolling rows break taps (use overlay fades).
+  - `content-visibility:auto` blanked rows.
+  - Duplicate SVG ids blank drawings (use `svgU`).
+  - backdrop-filter keeps stale backdrops after a resize (`glassKick`).
+  - The message box must be 16px on phones.
+- The Claude iPhone viewer: use `--ckvh` (measured), not `100dvh`.
 - Edit anchors drift: if a replace finds 0 matches, re-grep and re-anchor; never loosen the assertion.
+- `| head` on a long build script can kill it with a broken pipe before it writes its output. Write logs to a file instead.
 
-## 8. Open items
+## 8. Outstanding items
 
-**Baskets / lots (next steps JD asked about)**
-1. Done Dec 13 night: Lots tab on every market page, In N lots on item pages. Still open: Featured lots strip on the Activity tab?
-3. Blotter vs Baskets: proposed rule "Baskets manages groups, the Blotter shows every single order", with a small "from <basket>" tag on Blotter rows. Not built.
-4. Live health on a basket (views, watchers, offers), automatic upkeep (piece sells → lot price drops), wish-list matches in Needs you; later scheduled go-live. Proposed, not built.
-5. JD said the portfolio page "needs testing more"; he hasn't come back on the Staged/Live build yet.
+**Waiting on JD to confirm on his iPhone** (none of these reproduce in Chrome here)
+1. Blank pictures on iPhone (Lots, VB/NES): fixed with `svgU` everywhere.
+2. Picture shift in slides and swipe-back: fixed with `containIntrinsicSize` in ckBake.
+3. Stripes on the desktop Market button after the Explore row resizes: `glassKick` is a best guess.
+4. General speed after the Dec 18 pass.
 
-**Waiting on JD**
-6. Top 100 weekly moves are simulated (seeded random). Offered to make them real (store weekly ranks, or recompute from dated reviews); no answer yet.
-7. Older: light-mode grey #D9DAE0 idea, share sheet icons, Top 100 famous-title weighting, hiding the top app bar in phone chats.
-8. ACCOUNT_FOR_LATER.md: sources blocked on licences / keys (OPDB token, IGDB/Twitch keys, Funko permission).
+**Offered or partly done**
+5. Sealed products don't yet appear in the markets' Recent shelves.
+6. Item page speed: about 1.3s at 4× CPU even from #home (`itemPage`, `glassBook`, `l2Depth`). Offered, not started.
+7. Magic: about 1,400 sealed products have no contents in TCGplayer's catalog; 33 are kind "Other". There's no Magic complete-set market (Pokémon only), and Magic set pages have no Explore bar.
+8. Funko "Other lines" in the switch shows six of the 14 lines; the rest are under "More Funko markets".
+9. Arcade pictures: the 194 Mature games, 45 Wikipedia games and 7 backfilled games use the drawn stand-in. To add pictures, rerun `tools/arcade/match.py` + `process.py` (libretro-thumbnails clone).
+10. JD mentioned **baseball cards** will have sets too. The `TCGS` engine and the `XSCOPE` switch are generic, so add a config entry per new card market.
+11. Sealed data is a Dec 18 snapshot. To refresh:
+    - Pokémon: `python3 tools/tcg/fetch_tcgcsv.py 3 <W>`, copy `pk_tcgcsv_map.json` to `<W>/map.json`, then `build_pk_sealed.py <W>/ data/pokemon_sealed.json pokemon`.
+    - Magic: `fetch_tcgcsv.py 1 <W>`, copy `mtg_tcgcsv_map.json` to `<W>/map.json`, then `build_pk_sealed.py <W>/ data/mtg_sealed.json mtg`.
 
-**Infrastructure**
-9. **Stage 2 backend (parked)**: Supabase recommended; JD leans to his own DigitalOcean droplet (FastAPI + Postgres at api.cobrakind.com), kept off the trading relay VPS. Sign-in email first, then Google / Apple. Public: posts, ratings, markets. Private: messages, deals. The bad-language check must also run on the server.
-10. **Image hosting**: the image zips were sent to JD (Dec 9, plus arcade Dec 10). Upload to a DigitalOcean Spaces bucket + CDN, then set `CK_IMG.base`.
-11. **Maps on the real domain**: pick a provider (MapTiler / Mapbox / Stadia), add `CK_MAP` with a key.
-12. Data licence checks before launch: Funko data (hobbyDB), phones (GSMArena-derived GPL repo).
-13. Member-market items aren't in the main Search yet.
+**Older open questions**
+12. Top 100 weekly ▲/▼ moves are simulated (seeded random). Offered to make them real; no answer yet.
+13. Top 100 row counts use `x.M()` while the item page uses mergeMine, so counts can differ (noted Dec 17).
+14. Trade page: what should the other side's offered pieces open? (Currently a Details card.)
+15. Baskets: "Blotter vs Baskets" rule (a "from <basket>" tag on Blotter rows); live health on a basket (views, watchers, offers); automatic lot price upkeep; wish-list matches. All proposed, not built.
+16. ACCOUNT_FOR_LATER.md: sources blocked on licences or keys (OPDB token, IGDB/Twitch keys, Funko permission).
 
-## 9. Tests worth knowing (all under `tools/check/`)
+**Infrastructure (parked)**
+17. Backend. JD leans toward his own DigitalOcean droplet (FastAPI + Postgres at api.cobrakind.com), kept off the trading relay VPS; Supabase was recommended. Sign-in by email first.
+18. Image hosting: DigitalOcean Spaces + CDN, then set `CK_IMG.base`.
+19. Map provider key (`CK_MAP`).
+20. Data licence checks: Funko (hobbyDB), phones (GPL repo), and TCGplayer catalog use for sealed products.
+21. Member-market items aren't in the main Search.
 
-- Core: `err.py`, `err_light.py`, `jump.py` (48). Market heroes: `hero_sweep.py [light]` (0 fails).
-- Baskets: `baskets/settings_scroll.py` (settings card scrolls, docks after), `baskets/stage_live.py` (Staged/Live, review sheet, one place at a time, lots, Baskets tab), `portfolio.py`, `portfolio_sheet.py` (real CDP touches), `all_my_stuff.py`, `private.py`, `pieces.py`, `new_look.py`. Args: `[light] [desktop]`; screenshots go to `/tmp/ks/` (create it).
-- Chat / deals: `chat/flow_shots.py`, `flow_actions.py`, `counter_cap.py`, `offer_expiry.py`, `tick_counter.py`, `listing_gone.py`, `deal_done.py`, `room_layout.py`, `keyboard.py`.
-- Trades: `trade/trade_flow.py`, `trade_more.py`, `ticket_switch.py`, `muted_colours.py`, `trade_takes_out.py`.
-- Sheets and back: `l2sheet/pull_down.py`, `swipe_test.py`, `back_frames.py`, `back_stop.py`, `scroll_perf.py`; `map_card.py`, `sheet_drag.py`, `facet_selectall.py`, `search_basket.py`, `onboarding/wizard.py`, `hero_gap.py`.
+## 9. Checks worth knowing (all under `tools/check/`)
 
-## 10. Recent run of work (newest first)
-
-**Dec 14**
-- Initials from first and last word (`iniOf`, `myIni`); Collection header; Wishlist one word; basket board folds; add sheet suggestions folded at the bottom. JD: a major basket revamp is next.
-
-**Dec 13**
-- Night: Baskets tab is yours only; Lots tab on every market page; In N lots on item pages; member Lots tab; Done Deals; market hero Join under the intro, right-aligned to the title.
-- Market hero title and picture centred at every width; tab title "Cobrakind Classifieds"; meet-up wording on deals.
-- Staged / Live baskets, Go live review sheet, Pull back, Selling and Wish lists sections, Featured lots and Lots tab on console markets.
-- Sets parked; basket crumb "Baskets / name".
-- Explore strip fits on desktop; A–Z lists open on desktop; Select all / Unselect all in search filter sheets.
-- Basket portfolio page (band, sparkline, holdings sheet, swipe, ⋯ sheet, settings card); drag cards sweep (map card by transform, rAF sheet drag).
-- All my stuff, Getting started wizard, basket button beside watchlist stars, Copy or move.
-- Deals: who buys / who sells in every line, finished deals say so, counter cap and expiry, chat price mismatch, price ticks per market, items leave the market when sold.
-
-**Dec 12**
-- Basket pieces are listings; private (staged) listings; the guidance box owns the chat workflow; one ticket for cash or trade; muted deal colours; phone chat layout; keyboard fix.
-
-**Dec 11**
-- Market page on every market; drawn hero scenes; standard 38px buttons; Join market everywhere; back keeps your place inside lists; trades.
-
-- JD's iPhone has Reduce Motion on: page and card movement ignores it (never gate slides/glides on prefers-reduced-motion).
+- **Core:**
+  - `err.py`, `err_light.py` (`ERR []`)
+  - `jump.py` (48 "diffs: none"; slow)
+  - `hero_sweep.py [light]`
+- **Transitions and sheets** (`dec16/`, each prints `FAILS 0`):
+  - Slides and back: `swipeback`, `push`, `liveback`, `rmo`, `fades`, `holdedge`, `pinswipe`
+  - Docking and sheets: `dockback`, `tuck`, `sheetup`
+  - Market panel and boards: `mptabs` (counts `.mkpc/.mkr` on desktop), `l2live`, `panel_dark`
+  - Posts, reviews, deals: `wantart`, `rvsheet`, `deal`
+- **Sealed, switch, Top 100** (`sealed/`):
+  - `func.py` (Pokémon sealed)
+  - `func2.py`: switch on five markets, presets, Magic sealed, watchlist, search
+  - `top100_func.py`, `top100_shots.py`
+  - `shots.py`
+- **Arcade:** `tools/arcade/tests/func.py` (33/33)
+- **Baskets, chat, trades:** `baskets/*`, `chat/*`, `trade/*` (list in HANDOFF.md).
+- **Speed:** `tools/bench/bench.py` (old vs new at 4× CPU; `/tmp/oldsite` holds an older index.html for comparisons) and `tools/perf/bench.py <tag>`.
