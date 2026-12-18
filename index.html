@@ -6206,7 +6206,7 @@ html body .mfind .sheetft{flex:none}
 
 html body #band .mppanel>.mpnotec{display:none}
 @media (max-width:760px){html body #app .mpnoteh{display:none!important}html body #band .mppanel>.mpnotec{display:block;margin:14px 4px 0!important;padding:0!important;max-width:none!important}
- html body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(100dvh - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
+ html body #band.mpband .hotb.mpb.mppin{display:flex!important;flex-direction:column;height:calc(var(--ckvh,100dvh) - var(--mpcut,120px))!important;max-height:none!important;overflow:hidden!important}
  /* (JD, Dec 16) the pinned market card reaches down to just above the tab bar */
  html body #app:has(#band .hotb.mpb.mppin){padding-bottom:0!important;margin-bottom:-5px!important}
  html body #band.mpband .hotb.mpb.mppin>.mppanel{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}}
@@ -6962,7 +6962,7 @@ html[data-theme=light] .pfart{background:#151515}
  .pfgrab{flex:1}
  .pfhh{gap:10px}
  html body #app:has(>.pfw>.pfh.mppin){padding-bottom:14px!important}
- html body .pfw>.pfh.mppin{display:flex;flex-direction:column;height:calc(100dvh - var(--mpcut,120px));overflow:hidden;margin-bottom:0}
+ html body .pfw>.pfh.mppin{display:flex;flex-direction:column;height:calc(var(--ckvh,100dvh) - var(--mpcut,120px));overflow:hidden;margin-bottom:0}
  html body .pfw>.pfh.mppin>.pfscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
  html body .pfw>.pfh.mppin .pflist{max-height:none;overflow:visible;margin:0;padding:0}
  .pfw{padding-bottom:0}
@@ -8567,6 +8567,8 @@ const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
    which falls back to the drawing when it's missing, taken down or fails to load. The stand-in stays underneath as the layout frame. */
 function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!draw)return gen;
  let d='';try{d=draw()}catch(e){return gen}
+ /* (JD, Dec 18) the drawing over the stand-in names its own shading and clip shapes, so neither borrows the other's (it flickered) */
+ d=d.replace(/\bid="([^"]+)"/g,'id="o_$1"').replace(/url\(#([^)"']+)\)/g,'url(#o_$1)').replace(/(href=")#([^"]+)"/g,'$1#o_$2"');
  let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
  if(m==='real'&&url&&!(src&&imgOff(mk,src))){const sf=url.startsWith('sf:')?url.slice(3).split('|'):null;
   h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async"${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onerror="this.remove()"></div>`)}
@@ -14494,7 +14496,23 @@ const INNER='#band .mppanel,.book .lvcol,.pfh>.pfscroll';
 /* (JD, Dec 16) a copy of the page must look like the page does now, wherever it is put: the parts the pull-up moves (crumb, hero,
    figures) are fixed where they are, as plain styles, since an effect tied to the page's scroll would redraw them at the top (or
    hide them) inside a copy; and the page's own passing styles (half way through a fade, frozen for a swipe) are not copied */
-function ckBake(src,C){try{const S=src.querySelectorAll('.lfx,.lfel'),D=C.querySelectorAll('.lfx,.lfel');
+/* (JD, Dec 18) the window's real height for pinned cards: inside the Claude app's viewer on iPhone the dvh unit came out at about
+   half the screen, so a market card stopped half way down */
+(()=>{const set=()=>{const h=Math.round((window.visualViewport&&visualViewport.height)||innerHeight);if(h>200)document.documentElement.style.setProperty('--ckvh',h+'px')};set();addEventListener('resize',set);if(window.visualViewport)visualViewport.addEventListener('resize',set);addEventListener('pageshow',set);setTimeout(set,400)})();
+/* (JD, Dec 18: covers flickered on a page change) a picture of the page is a copy of it, and the cover drawings inside name their
+   own shading and clip shapes; two copies with the same names borrow each other's parts until one goes. Each picture gets its own names */
+let ckPicN=0;
+const SVGDEF='svg :is(linearGradient,radialGradient,clipPath,pattern,mask,filter,symbol,marker)[id]';
+function ckUniq(C){try{const D=C.querySelectorAll(SVGDEF);if(!D.length)return;const p='p'+(++ckPicN)+'_',M=new Map();D.forEach(e=>{const o=e.id;M.set(o,p+o);e.id=p+o});
+ const fix=v=>v.replace(/url\(#([^)]+)\)/g,(m,k)=>M.has(k)?'url(#'+M.get(k)+')':m);
+ C.querySelectorAll('svg [fill^="url"],svg [stroke^="url"],svg [clip-path],svg [mask],svg [filter],svg [style*="url("]').forEach(e=>{for(const a of ['fill','stroke','clip-path','mask','filter','style']){const v=e.getAttribute(a);if(v&&v.indexOf('url(#')>=0)e.setAttribute(a,fix(v))}});
+ C.querySelectorAll('svg use,svg [href],svg linearGradient,svg radialGradient,svg pattern').forEach(e=>{for(const a of ['href','xlink:href']){const v=e.getAttribute(a);if(v&&v[0]==='#'&&M.has(v.slice(1)))e.setAttribute(a,'#'+M.get(v.slice(1)))}})}catch(e){}}
+/* the same drawing is often put in more than one place (a cover and its thumbnails): each drawing added to the page gets its own
+   names before it is painted, so no drawing borrows another's shading or clip shapes */
+(()=>{const mo=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.querySelectorAll)continue;if(n.closest&&n.closest('.ckpushl,.ckunder,.ulapp,.ckclosing'))continue;
+  if(n.tagName==='svg'){if(n.querySelector(SVGDEF.slice(4)))ckUniq(n.parentNode||n)}else if(n.querySelector(SVGDEF))ckUniq(n)}});
+ try{mo.observe(document.body,{childList:true,subtree:true})}catch(e){}})();
+function ckBake(src,C){ckUniq(C);try{const S=src.querySelectorAll('.lfx,.lfel'),D=C.querySelectorAll('.lfx,.lfel');
   for(let k=0;k<S.length&&k<D.length;k++){const cs=getComputedStyle(S[k]),d=D[k].style;d.animation='none';d.transform=cs.transform;d.opacity=cs.opacity;D[k].classList.remove('lfx','lfel')}}catch(e){}
  const st=C.style;try{if(frozen&&src===app){if(frozen.old==null)C.removeAttribute('style');else C.setAttribute('style',frozen.old)}}catch(e){}
  ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
