@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797615260-70af
+  - Latest version: 1797616308-8e5d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3027,3 +3027,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - 2026-12-18 late morning: board side headings flush left/right (dphFit now a no-op), .rvb header auto/1fr/auto so the pill never overlaps; Spread<b class="sp0"> (no space); phone switch midway (gsegrow pad 2, margin 0); pinned market card panel fades its last 26px (mask) with 26px bottom padding. Map list card: rubber band past half-way (max 14px), drag-close from it marks box.ckDragShut and closes on WAAPI finish; both drag-closes start their WAAPI clock on a drawn frame (pause + 2 rAF + play). Recent: a tab or time-frame tap loads first then swaps (S._now), warm loader starts at 0.9s. Live 1797612516-f9c5.
 - 2026-12-18: Recent cards draw art for the first 5 a shelf (later ones fade in, IO margin 640px); card-level content-visibility removed (shelves keep it). Review board headings read "Positive N" / "N Negative" on every review board (buttons stay Good Stuff / Ugh). Live 1797613120-d02b.
 - 2026-12-18: cover flicker: SVG defs ids were duplicated (page pictures via ckPic/snapPut, imgShow overlay, cached drawings reused as thumbnails). ckUniq() renames defs ids (SVGDEF: gradients/clip/pattern/mask/filter/symbol/marker) in each picture (called in ckBake), imgShow overlay ids get o_ prefix, and a body MutationObserver uniquifies every added drawing (skips .ckpushl/.ckunder/.ulapp/.ckclosing). Duplicates now 0 at rest and during slides. Pinned market/basket cards use --ckvh (measured innerHeight/visualViewport) instead of 100dvh, which came out ~half height in the Claude iPhone viewer. Live 1797615260-70af.
+- 2026-12-18: covers no longer change after a page shows: d2get registers its layout-group load in D2WAIT, route() awaits those (max 600ms) before dispatching ck:routed, so the first drawing is the real layout (was synth then d2redraw). "I have it" buttons now "Sell Mine" (board, deal, dock). Live 1797616308-8e5d.
