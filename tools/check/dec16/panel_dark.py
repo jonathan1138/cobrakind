@@ -11,6 +11,8 @@ with sync_playwright() as pw:
         ctx,pg,errs=page(b,ph,light,'');gfonts.use(pg)
         if not ph:pg.set_viewport_size({'width':1280,'height':900})
         pg.goto(BASE+'#games');pg.wait_for_timeout(3500)
+        # (Dec 18) markets open on Recent now; this check is about the Stats tiles
+        pg.evaluate("(()=>{const t=document.querySelector('#band [data-mpt=act]');if(t)t.click()})()");pg.wait_for_timeout(1500)
         r=pg.evaluate("(()=>{const p=document.querySelector('#band .hotb.mpb'),t=document.querySelectorAll('#band .mpst');return {rad:getComputedStyle(p).borderTopLeftRadius,tiles:t.length,tint:t[1]?getComputedStyle(t[1]).backgroundImage.slice(0,40):''}})()");print(T,'panel',r)
         if not r['tiles'] or 'gradient' not in r['tint']:F+=1
         pg.evaluate("document.querySelector('#band').scrollIntoView({block:'start'});scrollBy(0,-%d)"%(110 if ph else 120));pg.wait_for_timeout(700);pg.screenshot(path=f'/tmp/ks/pnl_{T}.png')

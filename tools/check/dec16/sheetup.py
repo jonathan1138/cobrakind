@@ -11,6 +11,8 @@ with sync_playwright() as pw:
         pg.goto(BASE+'#modern');pg.wait_for_timeout(3500)
         t=pg.evaluate("(()=>{const e=[...document.querySelectorAll('#band .mpst')].find(x=>x.offsetParent);if(!e)return null;e.scrollIntoView({block:'center'});return e.className})()");print('tile',t)
         pg.wait_for_timeout(400);cdp.send('Animation.setPlaybackRate',{'playbackRate':0.25})
+        # (Dec 18) markets open on Recent now: the tiles are on Stats
+        pg.evaluate("(()=>{if(!document.querySelector('#band .mpst')){const t=document.querySelector('#band [data-mpt=act]');if(t)t.click()}})()");pg.wait_for_timeout(1500)
         pg.evaluate("[...document.querySelectorAll('#band .mpst')].find(x=>x.offsetParent).click()");pg.wait_for_timeout(250)
         r=pg.evaluate("(()=>{const m=document.getElementById('intm'),s=m.querySelector('.sheet');return [m.hidden,m.classList.contains('ckopen'),s&&getComputedStyle(s).animationName,s&&Math.round(s.getBoundingClientRect().top)]})()");print(light,'mid',r)
         if r[0] or not r[1] or r[2]!='ckshup':F+=1

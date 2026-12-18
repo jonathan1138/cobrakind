@@ -1333,12 +1333,10 @@ html body .ppw .pphead.pphero{padding:16px!important;border-radius:22px;backgrou
 html body .ppw .pphero .pphsel{display:flex;gap:10px;align-items:center;min-width:0}
 /* corner ribbon on a listing (JD, Dec 17): a red diagonal stripe, white text; light mode turns it back so it stays red and white */
 html body .ppw .pphead.pphero{position:relative;overflow:hidden}
-html body .ppw .pphero>.pprib{position:absolute;top:24px;right:-46px;width:184px;transform:rotate(45deg);transform-origin:50% 50%;z-index:2;pointer-events:none;text-align:center;padding:5px 0 5px;background:linear-gradient(#E0303F,#C21F2E);color:#fff;font:700 11.5px/1.15 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.15)}
-html body .ppw .pphero>.pprib.lg{font-size:10.5px;letter-spacing:0}
-html body .ppw .pphero>.pprib.xl{font-size:9.75px;letter-spacing:-.01em}
+html body .ppw .pphero>.pprib{position:absolute;top:30px;right:-50px;width:184px;transform:rotate(45deg);transform-origin:50% 50%;z-index:2;pointer-events:none;text-align:center;padding:5px 0 5px;background:linear-gradient(#E0303F,#C21F2E);color:#fff;font:700 11.5px/1.15 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.15)}
 html[data-theme=light] body .ppw .pphero>.pprib{filter:invert(1) hue-rotate(180deg)}
 html body .ppw .pphero>.pprib~.pphsel{padding-right:34px}
-@media(min-width:761px){html body .ppw .pphero>.pprib{top:28px;right:-44px;width:196px;font-size:12.5px;padding:6px 0}html body .ppw .pphero>.pprib.lg{font-size:11.5px;letter-spacing:0}html body .ppw .pphero>.pprib.xl{font-size:11px}}
+@media(min-width:761px){html body .ppw .pphero>.pprib{top:33px;right:-52px;width:196px;font-size:12.5px;padding:6px 0}}
 html body .ppw .pphero .pphsel .av{width:40px;height:40px;font-size:14px;flex:none}
 html body .ppw .pphero .pphw{display:flex;flex-direction:column;min-width:0}
 html body .ppw .pphero .pphw b{font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}html body .ppw .pphero .pphw b .stars{font-size:11px}
@@ -7513,6 +7511,7 @@ html body .mprc.sold{--kc:var(--mist)}html body .mprc.sold .bkexp b{color:var(--
 html body .mprc.lot .bkexa{display:grid}
 html body .mprc.b{--kc:var(--kind)}html body .mprc.a{--kc:var(--cobra)}
 html body .mprc>.bkexa{display:block;text-decoration:none}
+html body .mprec .mprc{cursor:pointer}
 html body .mprc>.bkexa>span{display:grid!important;place-items:center;width:100%;height:100%}
 html body .mprc .bkext{color:var(--bone);text-decoration:none;min-height:0}
 html body .mprc .mprcs{font-size:11.5px;color:var(--mist);margin-top:-3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8433,6 +8432,28 @@ html body .dpb>.dph>.a,html body .dpb>.dph>.b{justify-self:center;text-align:cen
  html body #app .w:has(>.book.gbk) .ghead.ghead{padding-bottom:32px!important}
 }
 @media(min-width:761px){html body .w .figs.f4{height:58px!important}}
+
+/* (JD, Dec 18, later) both boards: buttons first, side headings centred; reviews buttons placed like the market's and
+   the same width; on phones the board buttons and Map are shorter; no line between the info bar and the switch */
+html body .rvb .dpact{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin:0 0 12px!important}
+html body #app .book.dpon .rvb .dpact>.bkd.a{justify-self:start;width:136px!important}
+html body #app .book.dpon .rvb .dpact>.bkd.b{justify-self:end;width:136px!important}
+html body .rvb>.dph{margin-bottom:10px!important}
+html body .rvb>.dph>.a,html body .rvb>.dph>.b{justify-self:center;text-align:center!important}
+html body .w .ghead .gsegrow{border-top:0!important}
+/* Recent stays light (a swipe back lays out a picture of the whole page): shelves and cards off the screen are not drawn until near */
+html body .mprec .bkexm.mprecm{content-visibility:auto;contain-intrinsic-size:auto 417px}
+html body .mprec .bkexsc>.mprc{content-visibility:auto;contain-intrinsic-size:auto 200px auto 330px}
+html body .mprc .mpartl{display:block;width:100%;height:100%;background:rgba(255,255,255,.04)}
+.mprsk{display:flex;gap:12px;overflow:hidden}
+.mprsk>i{flex:none;width:200px;height:330px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+@media(max-width:760px){
+ html body #app .book.dpon :is(.dpb,.rvb) .dpact>.bkd{height:38px!important}
+ html body .book.dpon .dpb .dpact>.spine .mapcta{height:38px!important}
+ html body #app .w:has(>.book.gbk) .ghead.ghead{padding-top:16px!important;margin-top:0!important}
+ html body .w>p.crumb.crumb{padding-top:9px!important;padding-bottom:7px!important}
+ html body .w .ghead .gsegrow{padding-top:6px!important}
+}
 </style>
 </head>
 <body>
@@ -11983,10 +12004,7 @@ const RATE_TAGS={
  _:{like:['Well made','Great value','Reliable','Good service','Would buy again'],dis:['Poorly made','Overpriced','Breaks easily','Poor service','Would not buy again'],pl:['Built to last','Fell apart in a month']}};
 function KM(v){v=Math.round(v);if(v<1000)return '$'+v;const k=v/1000;return '$'+(k>=100?Math.round(k):k.toFixed(1).replace(/\.0$/,''))+'k'}
 const TOUCH=matchMedia('(pointer:coarse)').matches;
-/* listing ribbon wording (JD, Dec 17): one phrase per listing, picked by its key so it stays put */
-/* (JD, Dec 17) said by the poster in the third person, with their initials: {i} */
-const RIBW=['{i} wants this!','{i} is looking!','{i} would like one','Help {i} get one','{i} is hunting!','Got one? Tell {i}','{i} needs this!','On {i}’s list!','{i} is searching','{i} wants one'],
- RIBS=['{i} is selling!','{i} has one!','Make {i} an offer','{i} will deal!','Up for grabs!','{i} wants it gone','Get it from {i}','{i} is selling it','Could be yours!','Priced to sell!'];
+
 async function openPost(ctx){
  const I=await aggIndex();await catsFlat();const box=$('#intm');
  const CARCATS=['cars-and-trucks','classic-and-collector-cars'];const isCar=()=>!!ctx.years||(!ctx.item&&CARCATS.includes(f.cat));
@@ -12348,7 +12366,7 @@ async function viewPost(key){
  ${gs?`<p class="ppgone ${gs}" role="status">${gs==='sold'?'<b>Sold.</b> This item is off the market.':'<b>Sale pending.</b> A deal is in progress on this item, so it isn’t taking offers.'}</p>`:''}
  <div class="ppg ${want?'want':'offer'}${me?' minep':''}${gs?' gone':''}">
   <div class="ppL">
-   <div class="pphead pphero">${gs?'':(()=>{const L=want?RIBW:RIBS,t=L[hash('rib'+key)%L.length].replace('{i}',(who.ini||'They').toUpperCase());return `<span class="pprib ${want?'a':'b'}${t.length>16?' lg xl':t.length>15?' lg':''}" aria-hidden="true">${esc(t)}</span>`})()}
+   <div class="pphead pphero">${gs?'':`<span class="pprib ${want?'a':'b'}" aria-hidden="true">${want?'They Want This':'For Sale'}</span>`}
     <div class="pphsel"><span class="av" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><span class="pphw"><b>${esc(who.n)}${me?' <span class="metag">You</span>':''} ${stars(who)}</b><small>${deals} deals, member since ${since} · <span class="ppside">${esc(x.label)}</span></small></span></div>
     <h1 class="clip" title="${esc(x.t)}">${esc(x.t)}</h1>
     ${BKW&&!(BK&&BK.priv)?`<p class="pplotp"><span>${want?'On a want list':'Part of a lot'}</span>No price on its own. ${want?'The bid covers':'The price covers'} all ${BK.n} together</p>`:`<div class="ppprice"><b class="${x.open&&!BKW?'open':''}">${esc(priceTxt)}</b><span>${BK&&BK.priv?'Your price when it goes public':BKW?(want?`Bid for the whole lot of ${BK.n}`:`The whole basket of ${BK.n}`):x.open?(want?'No price yet. Send them an offer':'Make them an offer'):want?'Will pay up to':generalTab?'':'Asking'}${!want&&x.vs&&!x.open?`, ${x.vs<0?Math.round(-x.vs*100)+'% under':Math.round(x.vs*100)+'% over'} fair value`:''}</span></div>`}
@@ -14698,7 +14716,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
    way its own × does; otherwise it springs back. A drag never counts as a tap */
 const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull';
-function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[];
+function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[],H=0;
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
  box.addEventListener('touchstart',e=>{S=null;if(innerWidth>760||e.touches.length!==1)return;const sh=e.target.closest&&e.target.closest('.sheet');if(!sh||!box.contains(sh))return;
@@ -14707,7 +14725,7 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
      elsewhere it only does once whatever is under the finger is scrolled to its top */
   const hz=e.target.closest(SHEET_HANDLES)||e.touches[0].clientY-sh.getBoundingClientRect().top<30;
   if(!hz){const sc=scroller(e.target,sh);if(sc.scrollTop>0||sh.scrollTop>0)return}
-  const t=e.touches[0];S=sh;y0=t.clientY;x0=t.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}]},{passive:true});
+  const t=e.touches[0];S=sh;y0=t.clientY;x0=t.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}];H=sh.offsetHeight},{passive:true});
  let rf=0;const paint=()=>{rf=0;if(S&&lock)S.style.transform=`translate3d(0,${dy}px,0)`};
  box.addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],y=t.clientY;dy=Math.max(0,y-y0);
   if(!lock){if(y-y0<-4||Math.abs(t.clientX-x0)>Math.abs(y-y0)+4){S=null;return}
@@ -14716,9 +14734,13 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
   pts.push({y,t:e.timeStamp});if(pts.length>5)pts.shift();if(!rf)rf=requestAnimationFrame(paint);if(e.cancelable)e.preventDefault()},{passive:false});
  const eat=()=>{const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400)};
  const end=()=>{if(rf){cancelAnimationFrame(rf);rf=0}if(!S)return;const sh=S;S=null;if(!lock)return;eat();const a=pts[0],b=pts[pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
-  sh.classList.remove('ckdrag');sh.classList.add('ckdrop');
-  if(dy>sh.offsetHeight*.3||(v>.4&&dy>40)){sh.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{/* already off the screen: the closing copy must not play the drop again (JD, Dec 16: it jumped back and stuttered) */box.ckDragShut=performance.now();const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;reset(sh)},200)}
-  else{sh.style.transform='';setTimeout(()=>reset(sh),240)}};
+  /* (JD, Dec 18: the map jumped twice) the drop goes on from exactly where the finger let go, and the sheet only closes once
+     it has finished going off the screen: a fixed timer could close it half way down if the first frame came late */
+  if(dy>(H||sh.offsetHeight)*.3||(v>.4&&dy>40)){const to=innerHeight+20,ms=Math.round(Math.max(170,Math.min(320,(to-dy)/Math.max(v,1.6))));let dn=0,an=null;
+   const done=()=>{if(dn)return;dn=1;/* already off the screen: the closing copy must not play the drop again (JD, Dec 16: it jumped back and stuttered) */box.ckDragShut=performance.now();const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;try{an&&an.cancel()}catch(e){}reset(sh)};
+   try{an=sh.animate([{transform:`translate3d(0,${dy}px,0)`},{transform:`translate3d(0,${to}px,0)`}],{duration:ms,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});an.onfinish=done}catch(e){sh.classList.remove('ckdrag');sh.classList.add('ckdrop');sh.style.transform=`translateY(${to}px)`;setTimeout(done,240)}
+   setTimeout(done,ms+700)}
+  else{sh.classList.remove('ckdrag');sh.classList.add('ckdrop');sh.style.transform='';setTimeout(()=>reset(sh),240)}};
  box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;pts=[{y:0,t:0}];end()}},{passive:true});
 }
 sheetDrag(document.getElementById('intm'));
@@ -16534,7 +16556,7 @@ async function mpData(key){if(MPD[key])return MPD[key];const C=MPCFG[key],W=mpWe
  const tot={buy:G.reduce((s,g)=>s+g.w,0),sell:G.reduce((s,g)=>s+g.o,0)};tot.deals=Math.max(7,Math.round(G.reduce((s,g)=>s+g.wk,0)*.16));tot.rev=Math.round(I.reduce((s,x)=>s+x.r.n,0)*.011);
  return MPD[key]={W,G,I,opts,tot}}
 let MPTOPREST=[];
-function mpSt(key){const S=st.mp||(st.mp={}),s=S[key]||(S[key]={t:'act',tf:'7d',v:'want',f:{},shown:25,vshown:25,rshown:12});if(s.t==='wk')s.t='act';if(!s.tf)s.tf='7d';return s}
+function mpSt(key){const S=st.mp||(st.mp={}),s=S[key]||(S[key]={t:'rec',tf:'7d',v:'want',f:{},shown:25,vshown:25,rshown:12});if(s.t==='wk')s.t='act';if(!s.tf)s.tf='7d';return s}
 const mpPct=v=>v?`<i class="${v>0?'up':'dn'}">${v>0?'▲':'▼'} ${Math.abs(v)<10?Math.abs(v).toFixed(1):Math.round(Math.abs(v))}%</i>`:'<i>no change</i>';
 const mpMv=x=>x.nw?'<i class="mpnew">New</i>':x.mv?`<i class="${x.mv>0?'up':'dn'}">${x.mv>0?'▲':'▼'} ${Math.abs(x.mv)}</i>`:'';
 const mpGo=(x,mode)=>`href="#${x.k}" data-mpmode="${mode}"`;
@@ -16600,7 +16622,8 @@ function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
  A.pk=pk;A.rv=rv;S._A=A;return h}
 /* RECENT (JD, Dec 17): the Activity tab's other view. Shelves of the listings posted in the time frame, newest first, swiped
    sideways like Explore baskets; each card goes to the listing or the item's market */
-function mpRecent(key,D,S,A,E){const B=(!E&&S._rb)||{a:[],b:[]},hrs=A.tf[2]*24,per=A.tf[1],MAX=24;
+function mpRecent(key,D,S,A,E){if(!E&&!S._rbAt)return `<div class="mprec mpwait" aria-busy="true">${['Recent seller listings','Recent want listings'].map(t=>`<section class="bkexm mprecm"><div class="bkexmh"><span class="bkexmt"><b>${t}</b><small>Loading…</small></span></div><div class="mprsk">${'<i></i>'.repeat(4)}</div></section>`).join('')}</div>`;
+ const B=(!E&&S._rb)||{a:[],b:[]},hrs=A.tf[2]*24,per=A.tf[1],MAX=12;
  const inP=x=>x.href&&x.age!=null&&x.age<=hrs,P={a:(B.a||[]).filter(inP),b:(B.b||[]).filter(inP)},PK=new Map(),pk=(x,sd)=>{if(!PK.has(x))PK.set(x,regPost(sd==='a'?'wants':'offers',x));return PK.get(x)};
  const live=(x,sd)=>goneOf(pk(x,sd))!=='sold',PX=x=>x.pt||money(x.price),r5=v=>Math.round(v/5)*5;
  /* sample "sold" picks come off the live shelves so an item never shows as both sold and for sale */
@@ -16609,33 +16632,45 @@ function mpRecent(key,D,S,A,E){const B=(!E&&S._rb)||{a:[],b:[]},hrs=A.tf[2]*24,p
  const ok=sd=>x=>live(x,sd)&&!SOLD.has(x)&&!OPEN.has(x);
  const bid={},ask={};(B.a||[]).forEach(x=>{if(!x.np&&(bid[x.href]==null||x.price>bid[x.href]))bid[x.href]=x.price});(B.b||[]).forEach(x=>{if(!x.np&&(ask[x.href]==null||x.price<ask[x.href]))ask[x.href]=x.price});
  const W=new Set((st.watch||[]).map(w=>w.ref));
+ const LZ=S._art=new Map();let lz=0;
  const art=x=>{let a='';try{a=x.th?x.th():''}catch(e){}return a||`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`};
  const card=(x,sd,o={})=>{const k=pk(x,sd),w=byOf(x,k),Wt=sd==='a',lst=o.sold?'':`#post-${k}`,tag=o.tag||(Wt?'Wanted':'For sale');
   const note=o.note!=null?o.note:Wt?'will pay':x.vs!=null&&x.vs<-.005?Math.round(-x.vs*100)+'% under fair value':'asking';
-  const A_=lst?`<a class="bkexa n1" href="${lst}" data-from="${k}" aria-label="${esc(x.t)}, ${esc(tag.toLowerCase())}, ${esc(o.price||PX(x))}">`:`<a class="bkexa n1" href="${x.href}" data-mpmode="market" aria-label="${esc(x.t)} market">`;
-  return `<div class="bkexc mprc ${o.cls||sd}">${A_}<span>${art(x)}</span><em class="bkexk">${esc(tag)}</em></a>
-   <span class="bkexb">${lst?`<a class="bkext" href="${lst}">${esc(x.t)}</a>`:`<a class="bkext" href="${x.href}" data-mpmode="market">${esc(x.t)}</a>`}<small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(o.price||PX(x))}</b><i>${note}</i></span><span class="bkexo">${o.sold?`Sold ${ago(x.age)}${x.d!=null?` · ${x.d} mi`:''}`:`<i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}`}</span>
+  const A_=`<a class="bkexa n1" href="${x.href}" data-mpmode="market" aria-label="${esc(x.t)} market, ${esc(tag.toLowerCase())}, ${esc(o.price||PX(x))}">`;
+  const AR=(o.i||0)<3?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
+  return `<div class="bkexc mprc ${o.cls||sd}">${A_}<span>${AR}</span><em class="bkexk">${esc(tag)}</em></a>
+   <span class="bkexb"><a class="bkext" href="${x.href}" data-mpmode="market">${esc(x.t)}</a><small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(o.price||PX(x))}</b><i>${note}</i></span><span class="bkexo">${o.sold?`Sold ${ago(x.age)}${x.d!=null?` · ${x.d} mi`:''}`:`<i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}`}</span>
    <span class="mprcb">${lst?`<a class="mprcl" href="${lst}" aria-label="Go to this listing">Listing</a>`:''}<a class="mprcm" href="${x.href}" data-mpmode="market" aria-label="Go to the ${esc(x.t)} market">Market</a></span></span></div>`};
  const both=f=>[...P.b.filter(ok('b')).filter(f).map(x=>[x,'b']),...P.a.filter(ok('a')).filter(f).map(x=>[x,'a'])];
  const newest=(p,q)=>p.age-q.age;
  const SH=[];
- SH.push({t:'Recent seller listings',w:'for sale',keep:1,L:P.b.filter(ok('b')).sort(newest).map(x=>card(x,'b'))});
- SH.push({t:'Recent want listings',w:'wanted',keep:1,L:P.a.filter(ok('a')).sort(newest).map(x=>card(x,'a'))});
- SH.push({t:'Price drops',sub:'Sellers who lowered their price',w:'price drops',L:P.b.filter(ok('b')).filter(x=>!x.np&&rng('pdrop'+x.href+x.age+x.price)()<.2).sort(newest).map(x=>{const was=r5(x.price*(1.06+rng('pdw'+x.href+x.age)()*.14));return card(x,'b',{tag:'Price drop',cls:'b drop',note:`<s>${money(was)}</s> ${Math.round((1-x.price/was)*100)}% off`})})});
- SH.push({t:'Best deals',sub:'Furthest under fair value',w:'deals under fair value',L:P.b.filter(ok('b')).filter(x=>!x.np&&x.vs!=null&&x.vs<=-.03).sort((p,q)=>p.vs-q.vs).map(x=>card(x,'b',{tag:'Deal'}))});
- SH.push({t:'Closest to a deal',sub:'Prices within reach of the other side',w:'near-deals',L:both(x=>!x.np).map(([x,sd])=>{const o=sd==='b'?bid[x.href]:ask[x.href];if(o==null)return null;const g=sd==='b'?x.price-o:o-x.price;return g<0||g/x.price>.15?null:{x,sd,g,r:g/x.price}}).filter(Boolean).sort((p,q)=>p.r-q.r).map(({x,sd,g})=>card(x,sd,{note:g<=0?(sd==='b'?'matches a buyer':'matches a seller'):`${money(g)} from a ${sd==='b'?'buyer':'seller'}`}))});
- SH.push({t:'Near you',sub:'Within 40 miles',w:'listings within 40 miles',L:both(x=>x.d!=null&&x.d<=40).sort((p,q)=>p[0].d-q[0].d).map(([x,sd])=>card(x,sd))});
- SH.push({t:'On your watchlist',sub:'New posts for items you watch',w:'posts for items you watch',hint:'Watch items in this market and their new listings show up here.',L:both(x=>W.has(hrefRef(x.href))).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd))});
+ SH.push({t:'Recent seller listings',w:'for sale',keep:1,L:P.b.filter(ok('b')).sort(newest).map((x,i)=>card(x,'b',{i}))});
+ SH.push({t:'Recent want listings',w:'wanted',keep:1,L:P.a.filter(ok('a')).sort(newest).map((x,i)=>card(x,'a',{i}))});
+ SH.push({t:'Price drops',sub:'Sellers who lowered their price',w:'price drops',L:P.b.filter(ok('b')).filter(x=>!x.np&&rng('pdrop'+x.href+x.age+x.price)()<.2).sort(newest).map((x,i)=>{const was=r5(x.price*(1.06+rng('pdw'+x.href+x.age)()*.14));return card(x,'b',{i,tag:'Price drop',cls:'b drop',note:`<s>${money(was)}</s> ${Math.round((1-x.price/was)*100)}% off`})})});
+ SH.push({t:'Best deals',sub:'Furthest under fair value',w:'deals under fair value',L:P.b.filter(ok('b')).filter(x=>!x.np&&x.vs!=null&&x.vs<=-.03).sort((p,q)=>p.vs-q.vs).map((x,i)=>card(x,'b',{i,tag:'Deal'}))});
+ SH.push({t:'Closest to a deal',sub:'Prices within reach of the other side',w:'near-deals',L:both(x=>!x.np).map(([x,sd])=>{const o=sd==='b'?bid[x.href]:ask[x.href];if(o==null)return null;const g=sd==='b'?x.price-o:o-x.price;return g<0||g/x.price>.15?null:{x,sd,g,r:g/x.price}}).filter(Boolean).sort((p,q)=>p.r-q.r).map(({x,sd,g},i)=>card(x,sd,{i,note:g<=0?(sd==='b'?'matches a buyer':'matches a seller'):`${money(g)} from a ${sd==='b'?'buyer':'seller'}`}))});
+ SH.push({t:'Near you',sub:'Within 40 miles',w:'listings within 40 miles',L:both(x=>x.d!=null&&x.d<=40).sort((p,q)=>p[0].d-q[0].d).map(([x,sd],i)=>card(x,sd,{i}))});
+ SH.push({t:'On your watchlist',sub:'New posts for items you watch',w:'posts for items you watch',hint:'Watch items in this market and their new listings show up here.',L:both(x=>W.has(hrefRef(x.href))).sort((p,q)=>newest(p[0],q[0])).map(([x,sd],i)=>card(x,sd,{i}))});
  const LTS=(S._lt||[]).filter(o=>!o.c.mine&&(o.c.days||0)*24<=hrs).sort((p,q)=>(p.c.days||0)-(q.c.days||0));
  SH.push({t:'New lots and want lists',sub:'Baskets posted as one deal',w:'lots or want lists',L:LTS.map(({c,cc,g})=>{const Wt=bkWant(c),n=cc.live.length,mi=2+Math.floor(rng('lotd'+c.id)()*22);
   return `<div class="bkexc mprc ${Wt?'a':'b'} lot"><a class="bkexa n${Math.min(4,n)}" href="#basket-${esc(c.id)}" aria-label="${esc(lotName(c,cc))}">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}<em class="bkexk">${Wt?'Want list':'Lot'}</em></a>
    <span class="bkexb"><a class="bkext" href="#basket-${esc(c.id)}">${esc(lotName(c,cc))}</a><small class="mprcs">${trN(n,'piece')}${g?' · '+esc(g):''}</small><span class="bkexp"><b>${askT(cc)}</b><i>${Wt?'for all':cc.save>0?cc.save+'% under fair value':'for all'}</i></span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(String(c.owner||'?').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</i>${esc(c.owner||'')} · ${mi} mi · ${lotAge(c.days||0)}</span>
    <span class="mprcb"><a class="mprcl" href="#basket-${esc(c.id)}" aria-label="Go to this ${Wt?'want list':'lot'}">${Wt?'Want list':'Lot'}</a></span></span></div>`})});
- SH.push({t:'Recently sold',sub:'Deals done here',w:'sales',L:[...SOLD].map(x=>[x,P.b.includes(x)?'b':'a']).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd,{sold:1,tag:'Sold',cls:sd+' sold',price:money(r5(x.price*(sd==='b'?.97:1.02))),note:'sold for'}))});
- SH.push({t:'Open to offers',sub:'Name your price or offer a trade',w:'open listings',L:[...OPEN].map(x=>[x,P.b.includes(x)?'b':'a']).filter(([x,sd])=>live(x,sd)).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd,{tag:'Open',cls:sd+' open',price:'Open',note:sd==='a'?'to price or trade':'to offers or trade'}))});
+ SH.push({t:'Recently sold',sub:'Deals done here',w:'sales',L:[...SOLD].map(x=>[x,P.b.includes(x)?'b':'a']).sort((p,q)=>newest(p[0],q[0])).map(([x,sd],i)=>card(x,sd,{i,sold:1,tag:'Sold',cls:sd+' sold',price:money(r5(x.price*(sd==='b'?.97:1.02))),note:'sold for'}))});
+ SH.push({t:'Open to offers',sub:'Name your price or offer a trade',w:'open listings',L:[...OPEN].map(x=>[x,P.b.includes(x)?'b':'a']).filter(([x,sd])=>live(x,sd)).sort((p,q)=>newest(p[0],q[0])).map(([x,sd],i)=>card(x,sd,{i,tag:'Open',cls:sd+' open',price:'Open',note:sd==='a'?'to price or trade':'to offers or trade'}))});
  return `<div class="mprec">${SH.map(({t,sub,w,L,hint,keep})=>{const V=L.filter(Boolean),n=V.length;if(!n&&!keep&&!hint)return '';
   return `<section class="bkexm mprecm" aria-label="${t}"><div class="bkexmh"><span class="bkexmt"><b>${t}</b><small>${n?`${sub?sub+' · ':''}${fmt(n)} in the last ${per}${n>MAX?`, newest ${MAX} here`:''}`:hint||`No ${w} in the last ${per}`}</small></span></div>
    ${n?`<div class="bkexr"><button type="button" class="bkexar l" data-exs="-1" aria-label="Back">‹</button><div class="bkexsc">${V.slice(0,MAX).join('')}</div><button type="button" class="bkexar r" data-exs="1" aria-label="More">›</button></div>`:(hint?'':`<p class="mprecq">${A.tf[0]==='1y'?'Nothing here yet.':'Try a longer time frame above.'}</p>`)}</section>`}).join('')}</div>`}
+/* RECENT DATA (JD, Dec 18): each market's board rows and lots are loaded in idle moments, never while a page moves, a finger is
+   down or the page scrolls; the last market visited first, then the rest. A load is reused for five minutes */
+let mpTouchT=0,mpScrollT=0;addEventListener('touchstart',()=>{mpTouchT=performance.now()},{passive:true,capture:true});addEventListener('touchend',()=>{mpTouchT=performance.now()},{passive:true,capture:true});addEventListener('scroll',()=>{mpScrollT=performance.now()},{passive:true,capture:true});
+function mpIdle(){return new Promise(r=>{const B=document.body.classList,ok=()=>!B.contains('ckpushing')&&!B.contains('ckback')&&!B.contains('ckdraw')&&!B.contains('ckdrag')&&!document.querySelector('.ckclosing')&&performance.now()-mpTouchT>600&&performance.now()-mpScrollT>500;
+ const t=()=>{if(!ok()){setTimeout(t,300);return}const go=()=>ok()?r():setTimeout(t,300);if(window.requestIdleCallback)requestIdleCallback(go,{timeout:900});else setTimeout(go,60)};setTimeout(t,120)})}
+async function mpRecLoad(key){const C=MPCFG[key],S=mpSt(key);if(!C||!C.band||S._rbBusy)return;S._rbBusy=1;try{const [rb,lt]=await Promise.all([C.band(),mpLots(key)]);S._rb=rb;S._lt=lt;S._rbAt=Date.now()}catch(e){}S._rbBusy=0}
+(async function mpRecWarm(){const nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(2500);
+ for(;;){const keys=[st.mpLast,'retro','arcade','pinball','modern','phones','funko','pokemon','mtg','cars'].filter((k,i,a)=>k&&a.indexOf(k)===i&&MPCFG[k]);let did=0;
+  for(const k of keys){const S=mpSt(k);if(S._rbAt&&Date.now()-S._rbAt<300000)continue;await mpIdle();await mpRecLoad(k);did=1;await nap(500)}
+  await nap(did?3000:30000)}})();
 /* (JD, Dec 18) Wants and Sellers sit centred over their own column of the board. The Spread pill sits between them,
    so each is moved out to its column's middle, but never closer than 8px to the pill */
 function dphFit(h){if(!h)return;const fit=()=>{const W=h.clientWidth,sp=h.querySelector('.hmsp'),P=sp?sp.offsetWidth:0;if(!W)return;
@@ -16707,11 +16742,15 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  if(!el.isConnected)return;
  if(!app.querySelector('[data-mpempty]')){const nt=[...app.querySelectorAll('p.note')].pop();if(nt){nt.insertAdjacentHTML('beforeend',' '+mpNote(key));mpBindNote(key)}}
  try{mpExamples(key,D)}catch(e){}
- const T=[['rec','Recent'],['act','Stats'],['top','Top 100'],['st','Trends'],['lots','Lots'],['rv','Reviews']];
- const LT=S.t==='lots'||S.t==='rec'?await mpLots(key):null;if(!el.isConnected)return;
- if(S.t==='rec'&&!E){try{S._rb=await C.band()}catch(e){S._rb=null}S._lt=LT;if(!el.isConnected)return}
+ const T=[['rec','Recent'],['act','Stats'],['st','Trends'],['lots','Lots'],['rv','Reviews'],['top','Top 100']];
+ const LT=S.t==='lots'?await mpLots(key):null;if(!el.isConnected)return;
+ /* (JD, Dec 18) Recent opens first and must never hold up a page move: it draws from data loaded in idle moments
+    (mpRecWarm). Only on a very first visit is there nothing yet: then a quiet placeholder, filled once nothing is moving */
+ st.mpLast=key;
+ if(S.t==='rec'&&!E){if(!S._rbAt){mpIdle().then(()=>mpRecLoad(key)).then(()=>mpIdle()).then(()=>{const b=$('#band');if(b&&b.isConnected&&b.dataset.mpk===key&&b.querySelector('.mpwait')&&mpSt(key).t==='rec'){const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))}})}
+  else if(Date.now()-S._rbAt>300000)mpIdle().then(()=>mpRecLoad(key))}
  const body=S.t==='rec'?mpAct(key,D,E,S):S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
- el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
+ el.dataset.mpk=key;el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
  try{mpGrip()}catch(e){}
  /* (JD, Dec 17) changing tab keeps the board where it is: before the redraw the panel is held just tall enough that the page can stay
     at the same scroll position (a shorter tab otherwise shrank the page under a docked board and it jumped) */
@@ -16721,6 +16760,9 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
  el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;re()});
+ if(S._art&&S._art.size&&'IntersectionObserver' in window)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?x.th():''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;t.outerHTML=a}),{root:sc,rootMargin:'0px 420px 0px 420px'});sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))});
+ /* (JD, Dec 18) a tap anywhere on a Recent card (not on its own buttons) opens the item's market, the same way its picture does */
+ el.querySelectorAll('.mprec .mprc').forEach(c=>{c.onclick=e=>{if(e.target.closest('a,button'))return;const a=c.querySelector('.bkexa');if(a){e.preventDefault();a.click()}}});
  el.querySelectorAll('.mprec .bkexr').forEach(r=>{const sc=r.querySelector('.bkexsc'),L=r.querySelector('.l'),Rt=r.querySelector('.r');
   const upd=()=>{const m=sc.scrollWidth-sc.clientWidth;r.classList.toggle('can',m>4);L.disabled=sc.scrollLeft<4;Rt.disabled=sc.scrollLeft>m-4;r.classList.toggle('atl',sc.scrollLeft<4);r.classList.toggle('atr',sc.scrollLeft>m-4)};
   r.querySelectorAll('[data-exs]').forEach(b=>b.onclick=()=>sc.scrollBy({left:+b.dataset.exs*Math.max(240,sc.clientWidth*.8),behavior:'smooth'}));
@@ -16836,10 +16878,11 @@ function l2Reviews(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||
  let seen=[];try{seen=JSON.parse(localStorage.getItem('ck-l2seen')||'[]')}catch(e){}const id=String(o.id||location.hash)+':rv',still=seen.includes(id);
  if(!still)try{localStorage.setItem('ck-l2seen',JSON.stringify([...seen,id].slice(-300)))}catch(e){}
  const card=document.createElement('div');card.className='hmbook dpb rvb'+(still?' still':'');
- card.innerHTML=`<div class="hmobh dph"><span class="a">${esc(la)} <small>${L.length}</small></span><span class="hmsp">Recommend <b>${Math.round(100*L.length/Math.max(1,L.length+R.length))}%</b></span><span class="b"><small>${R.length}</small> ${esc(lb)}</span></div>
-  <div class="dpact"></div><div class="hmob dpob">${rows}</div>${N>CAP?`<button type="button" class="dpall" data-dpall="1">Show all ${L.length+R.length} reviews</button>`:''}
+ card.innerHTML=`<div class="dpact"></div><div class="hmobh dph"><span class="a">${esc(la)} <small>${L.length}</small></span><span class="hmsp">Recommend <b>${Math.round(100*L.length/Math.max(1,L.length+R.length))}%</b></span><span class="b"><small>${R.length}</small> ${esc(lb)}</span></div>
+  <div class="hmob dpob">${rows}</div>${N>CAP?`<button type="button" class="dpall" data-dpall="1">Show all ${L.length+R.length} reviews</button>`:''}
   <p class="dpkey">Bars show how many people agree with each review. Most agreed first.</p>`;
  const act=card.querySelector('.dpact');['.bkd.a','.bkd.b'].forEach(s=>{const e=bk.querySelector(':scope>.bkh '+s)||bk.querySelector(s);if(e)act.appendChild(e)});
+ queueMicrotask(()=>dphFit(card.querySelector('.dph')));
  bk.classList.add('dpon');bk.appendChild(card);
  const row=k=>bk.querySelector(`.lvl>[data-rv="${k}"]`);
  card.querySelectorAll('[data-rvk]').forEach(c=>{const go=()=>{const r=row(c.dataset.rvk);if(r)r.click()};c.onclick=e=>{if(e.target.closest('button,a'))return;go()};c.onkeydown=e=>{if(e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});

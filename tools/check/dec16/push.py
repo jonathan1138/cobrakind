@@ -27,6 +27,8 @@ with sync_playwright() as pw:
         print('landed',pg.evaluate("location.hash"),pg.evaluate("!!document.getElementById('ckpushn')"))
         # market list -> item
         pg.goto(BASE+'#games');pg.wait_for_timeout(3000)
+        # (Dec 18) markets open on Recent now; this step is about a list row, so use Stats as before
+        pg.evaluate("(()=>{const t=document.querySelector('#band [data-mpt=act]');if(t)t.click()})()");pg.wait_for_timeout(1500)
         hh=pg.evaluate("(()=>{const a=[...document.querySelectorAll('#app a[href^=\"#g-\"]')].find(a=>a.offsetParent);a.scrollIntoView({block:'center'});return a.getAttribute('href')})()");print('item link',hh)
         pg.wait_for_timeout(300);cdp.send('Animation.setPlaybackRate',{'playbackRate':0.5})
         pg.evaluate("h=>{[...document.querySelectorAll('#app a')].find(x=>x.getAttribute('href')===h&&x.offsetParent).click()}",hh)

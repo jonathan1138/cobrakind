@@ -43,6 +43,8 @@ with sync_playwright() as pw:
             if not any(A):F+=1
         # a pop-up closes with a drop / fade
         pg.goto(BASE+'#modern');pg.wait_for_timeout(3000)
+        # (Dec 18) markets open on Recent now: the tiles are on Stats
+        pg.evaluate("(()=>{if(!document.querySelector('#band .mpst')){const t=document.querySelector('#band [data-mpt=act]');if(t)t.click()}})()");pg.wait_for_timeout(1500)
         pg.evaluate("[...document.querySelectorAll('#band .mpst')].find(x=>x.offsetParent).click()");pg.wait_for_timeout(800)
         pg.evaluate("window.__C=0;new MutationObserver(()=>{if(document.querySelector('.ckclosing'))__C=1}).observe(document.body,{childList:true})")
         pg.evaluate("document.querySelector('#intm [data-close]').click()");pg.wait_for_timeout(900)
