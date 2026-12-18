@@ -41,7 +41,8 @@ def topcat(k):
     t=a[0].strip()
     if t.startswith('TTL * '):return t[6:],(a[1].strip() if len(a)>1 else ''),True
     return t,(a[1].strip() if len(a)>1 else ''),False
-BAD=re.compile(r'bootleg|hack|\bpirate\b|homebrew|\bdemo\b|\btest\b|prototype',re.I)
+# (Dec 18) whole words only: 'hack' inside Chack'n Pop / Shackled and 'pirate' in Pirate Ship Higemaru dropped real games
+BAD=re.compile(r'bootleg|\bhack(?:ed|s)?\b|\(pirate\)|\bpirate\)|homebrew|\bdemo\b|\btest\b|prototype',re.I)
 def base(t):
     t=t.split(' / ')[0]
     t=re.sub(r'\s*\([^()]*\)','',t);t=re.sub(r'\s*\([^()]*\)','',t)

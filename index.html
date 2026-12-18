@@ -8494,6 +8494,10 @@ html body .thout{display:none}
  html body #app .w.inroom>.thout{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none;margin:4px 0 8px}
  html body #app .w.inroom>.thout>.thlk{height:44px;border-radius:22px;font-size:15px;padding:0 10px}
 }
+
+/* (JD, Dec 18) maker page cards: the game's name over its year and value */
+html body .armkc>small>b{display:block;font-weight:600;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .armkgrid{flex-wrap:wrap;overflow:visible}
 </style>
 </head>
 <body>
@@ -10568,7 +10572,7 @@ function arcRatings(m){const R=rng('arr'+m.k),fm=!!AFAME[m.k]||(m.b||0)>=90,like
  return {like,n,likes:pickMore(ALIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(ADISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
 const arcSub=m=>[m.mf,m.y?String(m.ys||m.y):''].filter(Boolean).join(' ');
 async function arcData(){if(arcData.c)return arcData.c;const D=await load('data/arcade.json');
- const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',v:r[5],g:D.g[r[6]],sg:r[7],pl:r[8],se:r[9]>=0?D.s[r[9]]:'',b:r[10],pr:r[11]&1,nw:r[11]&2?1:0,ttl:r[11]&4?1:0,co:r[12],full:r[13],brd:r[14],par:r[15]}));
+ const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',v:r[5],g:D.g[r[6]],sg:r[7],pl:r[8],se:r[9]>=0?D.s[r[9]]:'',b:r[10],pr:r[11]&1,nw:r[11]&2?1:0,ttl:r[11]&4?1:0,nm:r[11]&8?1:0,co:r[12],full:r[13],brd:r[14],par:r[15]}));
  const MK=new Map();R.forEach(m=>{let x=MK.get(m.mf);if(!x)MK.set(m.mf,x={n:m.mf,c:0,y0:9999,y1:0,L:[]});x.c++;x.L.push(m);if(m.y){x.y0=Math.min(x.y0,m.y);x.y1=Math.max(x.y1,m.y)}});
  const makers=[...MK.values()].sort((a,b)=>b.c-a.c);makers.forEach(x=>{if(x.y0===9999)x.y0=0});
  const SE=new Map();R.forEach(m=>{if(!m.se)return;let x=SE.get(m.se);if(!x)SE.set(m.se,x={n:m.se,L:[]});x.L.push(m)});
@@ -10632,7 +10636,8 @@ function arcRows(m){const k=arcMarket(m,ACW,0),R=rng('banda'+m.k),w=k.wants[0],o
 async function arcBand(){const D=await arcData();const top=D.R.filter(m=>AFAME[m.k]);const spread=D.R.filter((m,k)=>(m.b||0)>=80&&k%17===0).slice(0,50);
  const A=[],B=[];[...new Set([...top,...spread])].forEach(m=>{const x=arcRows(m),e=emptySide('arc-'+m.k);if(!e.includes('a'))A.push(x.a);if(!e.includes('b'))B.push(x.b)});return {a:A,b:B}}
 async function arcRated(){const D=await arcData();const C=D.R.filter((m,k)=>AFAME[m.k]||(m.b||0)>=90&&k%3===0||k%41===0).map(m=>ratedRow('ar'+m.k,'#arc-'+m.k+'-reviews',m.t,arcSub(m),arcRatings(m),[m.mf,m.g],()=>arcObj(m))).filter(x=>x.n>=40).sort((a,b)=>b.n-a.n).slice(0,300);return {a:C,b:C}}
-const ARSRCH=(m,DA)=>m._s||(m._s=DA(m.t+' '+m.mf+' '+(m.co||'')+' '+(m.full||'')+' '+m.k+' '+m.g+' '+(m.sg||'')+' '+(m.se||'')+' '+(m.brd||'')+' '+(m.y||'')));
+/* (JD, Dec 18) titles are also searchable run together, so "frontline" finds Front Line and "chacknpop" finds Chack'n Pop */
+const ARSRCH=(m,DA)=>m._s||(m._s=(x=>x+' '+DA(m.t).replace(/[^a-z0-9]+/g,'')+' '+DA(m.full||'').replace(/[^a-z0-9]+/g,''))(DA(m.t+' '+m.mf+' '+(m.co||'')+' '+(m.full||'')+' '+m.k+' '+m.g+' '+(m.sg||'')+' '+(m.se||'')+' '+(m.brd||'')+' '+(m.y||''))));
 const arcLinks=cur=>brPanel('Browse arcade games',cur,[['arcade-all','All games',BRC.arc?'Search '+fmt(BRC.arc):'Search them all','#9BB4E0'],['armakers','By maker',BRC.amk?fmt(BRC.amk)+' companies':'Every company','#C9A64C'],['argenres','By genre','Shooters, fighters, drivers','#8FBF93'],['areras','By era','Pong to today','#E07F5A'],['arseries','By series','Pac-Man, Street Fighter and more','#88A8D2']]);
 const ARQUICK=D=>`<div class="brbar brtop"><a class="brbrowse" href="#arcade"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick b5"><a href="#arcade-all" style="--mc:#9BB4E0"><b>All games</b><small>Search ${fmt(D.R.length)}</small></a><a href="#armakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(D.makers.length)} companies</small></a><a href="#argenres" style="--mc:#8FBF93"><b>By genre</b><small>Shooters, fighters, drivers</small></a><a href="#areras" style="--mc:#E07F5A"><b>By era</b><small>Pong to today</small></a><a href="#arseries" style="--mc:#88A8D2"><b>By series</b><small>Pac-Man, Street Fighter and more</small></a></div></div></div>`;
 const ARGRAILS=['starwars','pacman','dkong','tron','mspacman','galaga','dlair','outrun','robotron','tmnt','simpsons','pong'];
@@ -10683,10 +10688,16 @@ async function viewArcMakers(){
 async function viewArcMaker(s){
  const D=await arcData();const mk=D.makers.find(x=>slug(x.n)===s);if(!mk)return notFound();
  const L=[...mk.L].sort((a,b)=>(a.y||9999)-(b.y||9999)||a.t.localeCompare(b.t));
- const top=[...mk.L].sort((a,b)=>(AFAME[b.k]||0)-(AFAME[a.k]||0)||(b.b||0)-(a.b||0)).slice(0,8);
- app.innerHTML=`<div class="w"><p class="crumb"><a href="#arcade">Arcade machines</a> / <a href="#armakers">Makers</a> / ${esc(mk.n)}</p>${arcLinks('armakers')}${BHEAD('armakers',esc(mk.n),`${fmt(mk.c)} game${mk.c>1?'s':''}${mk.y1?`, made from ${mk.y0} to ${mk.y1}`:''}. Oldest first.`,'')}
- <section class="sec"><div class="sechd"><h2>Best known</h2></div><div class="fkshelf arshelf">${top.map(arcCard).join('')}</div></section>
- <div class="aglist arl">${L.map(m=>`<a href="#arc-${m.k}" style="--mc:${arcColor(m)}"><b>${esc(m.t)}</b><span class="agc">${m.y?(m.ys||m.y)+', ':''}${esc(m.g.toLowerCase())}</span><span class="agy">${money(arcMarket(m,ACW,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></div>`;
+ /* (JD, Dec 18) a maker's games: each card names the game (the maker is the page), and a small maker shows all its games as
+    cards once, not a "Best known" row repeated in a list below it */
+ const card=m=>`<a class="fkcard arcardl armkc" href="#arc-${m.k}" aria-label="${esc(m.t)}${m.y?', '+(m.ys||m.y):''}">${arcObj(m)}<small><b>${esc(m.t)}</b>${m.y?(m.ys||m.y)+', ':''}${money(arcMarket(m,ACW,0).fair)}</small></a>`;
+ const few=L.length<=8,top=[...mk.L].sort((a,b)=>(AFAME[b.k]||0)-(AFAME[a.k]||0)||(b.b||0)-(a.b||0)).slice(0,8);
+ const n=`${fmt(mk.c)} game${mk.c>1?'s':''}`;
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#arcade">Arcade machines</a> / <a href="#armakers">Makers</a> / ${esc(mk.n)}</p>${arcLinks('armakers')}${BHEAD('armakers',esc(mk.n),`${n}${mk.y1?`, made ${mk.y0===mk.y1?'in '+mk.y0:`from ${mk.y0} to ${mk.y1}`}`:''}.`,'')}
+ ${few?`<section class="sec"><div class="sechd"><h2>${mk.c>1?`All ${n}, oldest first`:'Its one game'}</h2></div><div class="fkshelf arshelf armkgrid">${L.map(card).join('')}</div></section>`
+ :`<section class="sec"><div class="sechd"><h2>Best known</h2></div><div class="fkshelf arshelf">${top.map(card).join('')}</div></section>
+ <section class="sec"><div class="sechd"><h2>All ${n}, oldest first</h2></div>
+ <div class="aglist arl">${L.map(m=>`<a href="#arc-${m.k}" style="--mc:${arcColor(m)}"><b>${esc(m.t)}</b><span class="agc">${m.y?(m.ys||m.y)+', ':''}${esc(m.g.toLowerCase())}</span><span class="agy">${money(arcMarket(m,ACW,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></section>`}</div>`;
 }
 async function viewArcGenres(){
  const D=await arcData();const by={};D.R.forEach(m=>(by[m.g]=by[m.g]||[]).push(m));const G=Object.keys(by).sort((a,b)=>azKey(a).localeCompare(azKey(b),undefined,{numeric:true}));
@@ -10723,7 +10734,7 @@ async function viewArc(k){
  const facts=[['Maker',m.co||m.mf],['Year',m.ys||(m.y?String(m.y):'')],['Genre',m.g+(m.sg?', '+m.sg:'')],['Players',m.pl?String(m.pl):''],['Screen',m.v?'Vertical':'Horizontal'],['Board',m.brd],['Series',m.se],['Era',aEra(m)],['Note',m.pr?'Prototype':m.ttl?'Discrete logic, no CPU':'']].filter(x=>x[1]);
  itemPage({cat:'arcade-machines',sub:arcSub(m),id:'arc'+k,crumb:`<a href="#arcade">Arcade machines</a> / <a href="#armk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):arcObj(m,true),th:()=>arcObj(m),title:m.t,
   lede:`${esc(m.co||m.mf)}${m.y?', '+esc(m.ys||m.y):''}. ${esc(m.g)}${m.pl?`, ${m.pl} player${m.pl>1?'s':''}`:''}, ${m.v?'vertical':'horizontal'} screen.`,
-  facts,rels:`<div class="rels"><span><b>MAME</b> ${esc(m.k)}${m.full?' ('+esc(m.full)+')':''}</span>${uph?'':photoChip({id:'arc'+k,title:m.t,sub:arcSub(m),kind:'arcade',href:'#arc-'+k})}</div>`,
+  facts,rels:`<div class="rels"><span>${m.nm?'<b>Not in MAME</b> from Wikipedia’s list of arcade games':`<b>MAME</b> ${esc(m.k)}${m.full?' ('+esc(m.full)+')':''}`}</span>${uph?'':photoChip({id:'arc'+k,title:m.t,sub:arcSub(m),kind:'arcade',href:'#arc-'+k})}</div>`,
   CL,condLabel:(eds.length>1?eds[st.ed]+', ':'')+CL[st.cond],eds,edName:'Format',M,Rr:arcRatings(m),tc:arcColor(m),thumbKind:'arc',kindLabel:'Arcade machines',aboutLabel:'game',
   note:'Title, maker, year, genre and players come from MAME’s driver list and the progetto-SNAPS support files. Prices, people, distances and comments are sample data.',rerender:()=>viewArc(k)});bindPhotoChip();
 }

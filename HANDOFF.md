@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797622804-d775
+  - Latest version: 1797624624-fe76
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3052,3 +3052,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - sheetsOn() uses matchMedia (innerWidth read in the MutationObserver forced layouts). glassBook checks "already done" before offsetHeight.
 - Results (4x CPU, 420px phone): open market routed 3.2–4.5s → 1.4–1.8s, longest freeze 1.3–1.7s → 0.7–1.0s, pinCut during scroll 907ms → 0. Tap Market → item ~1.9s → ~1.85s: the item page itself costs ~1.3s even from #home (itemPage, glassBook, l2Depth, layout) — next target if wanted.
 - Back-swipe dim: ckSH .32 dark / .16 light.
+
+### Dec 18 (f) — arcade backfill against Wikipedia's "List of arcade video games" (0–9, A–Z; tools/arcade/wiki/*)
+- Front Line (frontlin, Taito 1982) was always there; search missed "frontline". ARSRCH now also holds the title run together, so run-together queries match (arcade-all, finder, site search).
+- build.py's BAD regex matched inside words ("hack" in Chack'n Pop / Shackled, "pirate" in Pirate Ship Higemaru): now whole words / "(pirate)". +7 MAME games: chaknpop, shackled, breywood, higemaru, piratetr, piratpet, nunchaku.
+- +45 games not in MAME (2000–2022: Tekken 6/7, SSFIV AE, Castlevania The Arcade, maimai, Sega Rally 3, Luigi's Mansion Arcade, DJMax Technika 1–3, …) from tools/arcade/extra_wikipedia.json, set ids `x_<slug>`, flag 8 (`m.nm`), item page shows "Not in MAME, from Wikipedia's list" instead of the MAME set. write_data.py reads the extra file and writes to data/arcade.json (ARC_OUT to override). Total 4,791 (was 4,739).
+- Wikipedia vs ours: 4,614 wiki rows; 1,157 unmatched by title → 57 ours under another name, 588 in MAME but excluded (284 catver "Mature", 170 gambling/mahjong/tabletop, 53 non-arcade, 38 MultiGame, 15 mechanical, 8 bootleg, 3 pinball, rest fixed above), 512 not in MAME (most are alternate names of games we have; pre-2000 ones NOT auto-added — too many false "new"). Details: tools/arcade/wiki/mame_not_ours_by_reason.json.
+- Open decision for JD: catver "Mature" games (Gals Panic, Gun Dealer, Canvas Croquis, Goori Goori, Gumbo, Glass …) are excluded by the original "no adult titles" rule.
+- Maker pages (viewArcMaker): cards name the game (title over "year, value"); ≤8 games → one "All N games, oldest first" grid; bigger makers → Best known + "All N games, oldest first" list (was an unlabelled list repeating the shelf).
