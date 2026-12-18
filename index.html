@@ -8443,8 +8443,9 @@ html body .rvb>.dph{margin-bottom:10px!important}
 html body .w .ghead .gsegrow{border-top:0!important}
 /* Recent stays light (a swipe back lays out a picture of the whole page): shelves and cards off the screen are not drawn until near */
 html body .mprec .bkexm.mprecm{content-visibility:auto;contain-intrinsic-size:auto 417px}
-html body .mprec .bkexsc>.mprc{content-visibility:auto;contain-intrinsic-size:auto 200px auto 330px}
-html body .mprc .mpartl{display:block;width:100%;height:100%;background:rgba(255,255,255,.04)}
+html body .mprc .mpartl{display:block;width:100%;height:100%;background:transparent}
+html body .mprc .mpartf{display:grid;place-items:center;width:100%;height:100%;animation:mpartIn .22s ease-out both}
+@keyframes mpartIn{from{opacity:0}to{opacity:1}}
 .mprsk{display:flex;gap:12px;overflow:hidden}
 .mprsk>i{flex:none;width:200px;height:330px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 @media(max-width:760px){
@@ -16654,7 +16655,7 @@ function mpRecent(key,D,S,A,E){if(!E&&!S._rbAt)return `<div class="mprec mpwait"
  const card=(x,sd,o={})=>{const k=pk(x,sd),w=byOf(x,k),Wt=sd==='a',lst=o.sold?'':`#post-${k}`,tag=o.tag||(Wt?'Wanted':'For sale');
   const note=o.note!=null?o.note:Wt?'will pay':x.vs!=null&&x.vs<-.005?Math.round(-x.vs*100)+'% under fair value':'asking';
   const A_=`<a class="bkexa n1" href="${x.href}" data-mpmode="market" aria-label="${esc(x.t)} market, ${esc(tag.toLowerCase())}, ${esc(o.price||PX(x))}">`;
-  const AR=(o.i||0)<3?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
+  const AR=(o.i||0)<5?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
   return `<div class="bkexc mprc ${o.cls||sd}">${A_}<span>${AR}</span><em class="bkexk">${esc(tag)}</em></a>
    <span class="bkexb"><a class="bkext" href="${x.href}" data-mpmode="market">${esc(x.t)}</a><small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(o.price||PX(x))}</b><i>${note}</i></span><span class="bkexo">${o.sold?`Sold ${ago(x.age)}${x.d!=null?` · ${x.d} mi`:''}`:`<i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}`}</span>
    <span class="mprcb">${lst?`<a class="mprcl" href="${lst}" aria-label="Go to this listing">Listing</a>`:''}<a class="mprcm" href="${x.href}" data-mpmode="market" aria-label="Go to the ${esc(x.t)} market">Market</a></span></span></div>`};
@@ -16777,7 +16778,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;S._now=1;re()});
  el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;S._now=1;re()});
- if(S._art&&S._art.size&&'IntersectionObserver' in window)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?x.th():''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;t.outerHTML=a}),{root:sc,rootMargin:'0px 420px 0px 420px'});sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))});
+ if(S._art&&S._art.size&&'IntersectionObserver' in window)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?x.th():''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w)}),{root:sc,rootMargin:'0px 640px 0px 640px'});sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))});
  /* (JD, Dec 18) a tap anywhere on a Recent card (not on its own buttons) opens the item's market, the same way its picture does */
  el.querySelectorAll('.mprec .mprc').forEach(c=>{c.onclick=e=>{if(e.target.closest('a,button'))return;const a=c.querySelector('.bkexa');if(a){e.preventDefault();a.click()}}});
  el.querySelectorAll('.mprec .bkexr').forEach(r=>{const sc=r.querySelector('.bkexsc'),L=r.querySelector('.l'),Rt=r.querySelector('.r');
