@@ -68,7 +68,8 @@ items=[];seen=set()
 for root in sorted(par-mech):
     if root not in G:continue
     t,sub,ttl=topcat(root)
-    if (t not in KEEP and cat.get(root,'')!='MultiGame / Mini-Games') or 'Mature' in cat.get(root,''):continue
+    # (JD, Dec 18) adult-tagged games (catver '* Mature *') are kept now, marked mat so the app can label them
+    if t not in KEEP and cat.get(root,'')!='MultiGame / Mini-Games':continue
     if G[root]['src'].split('/')[-1] in CARTSYS:continue
     if root in boot or BAD.search(G[root]['t']+' '+G[root]['co']):continue
     fl=G[root]['fl']
@@ -85,7 +86,7 @@ for root in sorted(par-mech):
         it={'k':c,'t':b,'full':g['t'],'mf':company(g['co']),'co':g['co'],'y':y,'ys':ys,'v':vert,'g':t,'sg':sub,'ttl':1 if ttl else 0,
             'pl':pl.get(c) if isinstance(pl.get(c),int) else (pl.get(root) if isinstance(pl.get(root),int) else 0),
             'se':ser.get(c) or ser.get(root) or '','b':best.get(c) or best.get(root) or 0,'pr':1 if (c in proto or root in proto or 'prototype' in g['t'].lower()) else 0,
-            'par':'' if c==root else root,'nw':1 if 'MACHINE_NOT_WORKING' in g['fl'] else 0,'drv':g['src'].split('/')[0],'src':g['src']}
+            'par':'' if c==root else root,'mat':1 if ('Mature' in cat.get(c,'') or 'Mature' in cat.get(root,'')) else 0,'nw':1 if 'MACHINE_NOT_WORKING' in g['fl'] else 0,'drv':g['src'].split('/')[0],'src':g['src']}
         items.append(it)
 print(len(items))
 c=collections.Counter(i['g'] for i in items);print(c.most_common())

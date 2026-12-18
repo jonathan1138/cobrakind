@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797631634-79b0
+  - Latest version: 1797632353-f9b2
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3083,3 +3083,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
   Pokémon/Magic: Cards | Sets | All. Retro/modern games: Games | Hardware | All (Consoles, Accessories open All games with that kind). Funko: Pops | Other lines | All (six biggest lines).
 - More than six links: class bw, wraps to two rows on desktop (--bwn columns); phone still scrolls.
 - Checks: tools/check/sealed/func2.py (switch on 5 markets, presets, MTG sealed, watchlist, search) FAILS 0; err/errL clean; sealed func, swipeback, push, mptabs, l2live, sheetup, liveback FAILS 0.
+
+### 2026-12-18 (later): arcade Mature games added (1797632353-f9b2)
+- JD said add them. build.py no longer drops catver "* Mature *" games in the kept genres; write_data.py sets flag 16. +194 games, 4,985 in all.
+- App: arcData reads mat; the item page facts show "Content: Mature, adults only". New games have no pictures yet (drawn fallback), like the Wikipedia extras.
+- Checks: tools/arcade/tests/func.py 33/33, err/errL clean.

@@ -10633,7 +10633,7 @@ function arcRatings(m){const R=rng('arr'+m.k),fm=!!AFAME[m.k]||(m.b||0)>=90,like
  return {like,n,likes:pickMore(ALIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(ADISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
 const arcSub=m=>[m.mf,m.y?String(m.ys||m.y):''].filter(Boolean).join(' ');
 async function arcData(){if(arcData.c)return arcData.c;const D=await load('data/arcade.json');
- const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',v:r[5],g:D.g[r[6]],sg:r[7],pl:r[8],se:r[9]>=0?D.s[r[9]]:'',b:r[10],pr:r[11]&1,nw:r[11]&2?1:0,ttl:r[11]&4?1:0,nm:r[11]&8?1:0,co:r[12],full:r[13],brd:r[14],par:r[15]}));
+ const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',v:r[5],g:D.g[r[6]],sg:r[7],pl:r[8],se:r[9]>=0?D.s[r[9]]:'',b:r[10],pr:r[11]&1,nw:r[11]&2?1:0,ttl:r[11]&4?1:0,nm:r[11]&8?1:0,mat:r[11]&16?1:0,co:r[12],full:r[13],brd:r[14],par:r[15]}));
  const MK=new Map();R.forEach(m=>{let x=MK.get(m.mf);if(!x)MK.set(m.mf,x={n:m.mf,c:0,y0:9999,y1:0,L:[]});x.c++;x.L.push(m);if(m.y){x.y0=Math.min(x.y0,m.y);x.y1=Math.max(x.y1,m.y)}});
  const makers=[...MK.values()].sort((a,b)=>b.c-a.c);makers.forEach(x=>{if(x.y0===9999)x.y0=0});
  const SE=new Map();R.forEach(m=>{if(!m.se)return;let x=SE.get(m.se);if(!x)SE.set(m.se,x={n:m.se,L:[]});x.L.push(m)});
@@ -10792,7 +10792,7 @@ async function viewArcSeries(){
 async function viewArc(k){
  const D=await arcData();const m=D.byK.get(k);if(!m)return notFound();const CL=ACL;if(st.cond>=CL.length)st.cond=ACW;const eds=arcEds(m);if(st.ed>=eds.length)st.ed=0;
  const M=arcMarket(m,st.cond,st.ed),uph=userPhoto('arc'+k);
- const facts=[['Maker',m.co||m.mf],['Year',m.ys||(m.y?String(m.y):'')],['Genre',m.g+(m.sg?', '+m.sg:'')],['Players',m.pl?String(m.pl):''],['Screen',m.v?'Vertical':'Horizontal'],['Board',m.brd],['Series',m.se],['Era',aEra(m)],['Note',m.pr?'Prototype':m.ttl?'Discrete logic, no CPU':'']].filter(x=>x[1]);
+ const facts=[['Maker',m.co||m.mf],['Year',m.ys||(m.y?String(m.y):'')],['Genre',m.g+(m.sg?', '+m.sg:'')],['Players',m.pl?String(m.pl):''],['Screen',m.v?'Vertical':'Horizontal'],['Board',m.brd],['Series',m.se],['Era',aEra(m)],['Content',m.mat?'Mature, adults only':''],['Note',m.pr?'Prototype':m.ttl?'Discrete logic, no CPU':'']].filter(x=>x[1]);
  itemPage({cat:'arcade-machines',sub:arcSub(m),id:'arc'+k,crumb:`<a href="#arcade">Arcade machines</a> / <a href="#armk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):arcObj(m,true),th:()=>arcObj(m),title:m.t,
   lede:`${esc(m.co||m.mf)}${m.y?', '+esc(m.ys||m.y):''}. ${esc(m.g)}${m.pl?`, ${m.pl} player${m.pl>1?'s':''}`:''}, ${m.v?'vertical':'horizontal'} screen.`,
   facts,rels:`<div class="rels"><span>${m.nm?'<b>Not in MAME</b> from Wikipedia’s list of arcade games':`<b>MAME</b> ${esc(m.k)}${m.full?' ('+esc(m.full)+')':''}`}</span>${uph?'':photoChip({id:'arc'+k,title:m.t,sub:arcSub(m),kind:'arcade',href:'#arc-'+k})}</div>`,

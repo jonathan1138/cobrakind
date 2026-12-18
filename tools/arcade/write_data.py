@@ -1,6 +1,6 @@
 # data/arcade.json  {v, src, g:[genres], m:[makers], s:[series], r:[rows]}
 # row: [set, title, maker#, year, yearText, vertical, genre#, subgenre, players, series#|-1, best(0-100), flags, credit, fullTitle, board, parentSet]
-# flags: 1 prototype, 2 not yet working in MAME, 4 discrete logic (TTL, no CPU), 8 not in MAME (added from Wikipedia's arcade list, extra_wikipedia.json)
+# flags: 1 prototype, 2 not yet working in MAME, 4 discrete logic (TTL, no CPU), 8 not in MAME (added from Wikipedia's arcade list, extra_wikipedia.json), 16 adult (catver.ini * Mature *)
 import json,collections
 I=json.load(open('items_stage.json'))
 import os
@@ -16,7 +16,7 @@ G=sorted({i['g'] for i in I});M=sorted({i['mf'] or 'Unknown' for i in I});S=sort
 gi={g:k for k,g in enumerate(G)};mi={m:k for k,m in enumerate(M)};si={s:k for k,s in enumerate(S)}
 R=[]
 for i in sorted(I,key=lambda x:x['t'].lower()):
-    mf=i['mf'] or 'Unknown';fl=(1 if i['pr'] else 0)|(2 if i['nw'] else 0)|(4 if i['ttl'] else 0)|(8 if i.get('nm') else 0)
+    mf=i['mf'] or 'Unknown';fl=(1 if i['pr'] else 0)|(2 if i['nw'] else 0)|(4 if i['ttl'] else 0)|(8 if i.get('nm') else 0)|(16 if i.get('mat') else 0)
     R.append([i['k'],i['t'],mi[mf],i['y'],i['ys'] if i['ys']!=str(i['y']) else '',i['v'],gi[i['g']],i['sg'],i['pl'] or 0,si.get(i['se'],-1),i['b'],fl,
               i['co'] if i['co']!=mf else '',i['full'] if i['full']!=i['t'] else '',BRD.get((i.get('src') or '').split('/')[-1],''),i['par']])
 D={'v':'MAME 0.289','src':'MAME driver source (mamedev/mame) and progetto-SNAPS support files (catver.ini, players.ini, series.ini, bestgames.ini), plus games not in MAME from Wikipedia\'s List of arcade video games','g':G,'m':M,'s':S,'r':R}
