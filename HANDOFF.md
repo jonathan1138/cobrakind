@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797620774-63d3
+  - Latest version: 1797622804-d775
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3044,3 +3044,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ### Dec 18 (d)
 - Chat profile/market links moved out of the deal box (thLinks(th)). Desktop: in the first time row of #msgs (.tstop grid: profile left, time centred, market right). Phone: .thout row of two 44px buttons under the .inbox card (flex:none in .w.inroom, 12px gap).
+
+### Dec 18 (e) — speed pass (tools/bench/*: bench.py old-vs-new at 4x CPU, agg.py cpuprofile summary, count.py per-function counts via an instrumented copy)
+- ROOT CAUSE of most lag: pinCut never converged after the pinned-card height floor (max(...)) was added — --mpcut stopped changing anything, so it laid the page out 4x (~150–390ms each) on every market open and every 1.5s idle check at the bottom. Now: ±0.5px tolerance, stops when a cut changes nothing, chk skips repeat values.
+- ckPic: scroll offsets read before the picture joins the page (one clean pass); ckBake empties Recent shelves well off screen in pictures (exact height kept) and gives every copied shelf its exact containIntrinsicSize (the ~37px "picture shift" on slides/swipe-back on iPhone: copied shelves took the 417px stand-in).
+- Recent: inline art for first 3 cards per shelf (was 5); the rest only when the shelf is within 500px of the panel's view (IO root .mppanel, started after 450ms) and the card within 360px horizontally (was: every shelf filled at mount, root:sc counted everything as visible). Scroll-arrow upd batched (one read pass, writes on change).
+- sheetsOn() uses matchMedia (innerWidth read in the MutationObserver forced layouts). glassBook checks "already done" before offsetHeight.
+- Results (4x CPU, 420px phone): open market routed 3.2–4.5s → 1.4–1.8s, longest freeze 1.3–1.7s → 0.7–1.0s, pinCut during scroll 907ms → 0. Tap Market → item ~1.9s → ~1.85s: the item page itself costs ~1.3s even from #home (itemPage, glassBook, l2Depth, layout) — next target if wanted.
+- Back-swipe dim: ckSH .32 dark / .16 light.

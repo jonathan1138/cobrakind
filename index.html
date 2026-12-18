@@ -960,7 +960,7 @@ body.ckdraw header{background:var(--pg)!important}
 .ckunder{position:fixed;inset:0;z-index:1;overflow:hidden;background:var(--pg);pointer-events:none}
 .ckunder>.ulapp{position:absolute;left:0;right:0}
 html body .ckunder>#app.ulapp{position:absolute!important;left:0!important;right:0;z-index:auto!important;box-shadow:none!important;min-height:0!important}
-.ckshade{position:absolute;inset:0;background:#04070D;opacity:.2;z-index:3}
+.ckshade{position:absolute;inset:0;background:#04070D;opacity:.32;z-index:3}
 .cklivesh{position:fixed;inset:0;background:#04070D;z-index:9;pointer-events:none}html[data-theme=light] .cklivesh{background:#fff}
 /* light mode is the dark page inverted: a white shade shows as a dark dim (a dark one would wash the page white) (JD, Dec 16) */
 html[data-theme=light] .ckshade{background:#fff}
@@ -14554,7 +14554,15 @@ function ckUniq(C){try{const D=C.querySelectorAll(SVGDEF);if(!D.length)return;co
  const fix=v=>v.replace(/url\(#([^)]+)\)/g,(m,k)=>M.has(k)?'url(#'+M.get(k)+')':m);
  C.querySelectorAll('svg [fill^="url"],svg [stroke^="url"],svg [clip-path],svg [mask],svg [filter],svg [style*="url("]').forEach(e=>{for(const a of ['fill','stroke','clip-path','mask','filter','style']){const v=e.getAttribute(a);if(v&&v.indexOf('url(#')>=0)e.setAttribute(a,fix(v))}});
  C.querySelectorAll('svg use,svg [href],svg linearGradient,svg radialGradient,svg pattern').forEach(e=>{for(const a of ['href','xlink:href']){const v=e.getAttribute(a);if(v&&v[0]==='#'&&M.has(v.slice(1)))e.setAttribute(a,'#'+M.get(v.slice(1)))}})}catch(e){}}
-function ckBake(src,C){ckUniq(C);try{const S=src.querySelectorAll('.lfx,.lfel'),D=C.querySelectorAll('.lfx,.lfel');
+function ckBake(src,C){
+ /* (JD, Dec 18 speed) in a picture of the page, Recent shelves well off the screen are left empty at their exact height: nobody
+    sees them during a slide, and drawing them made every slide lay out thousands of hidden drawings */
+ try{const S=src.querySelectorAll('.mprecm'),D=C.querySelectorAll('.mprecm'),H=innerHeight;for(let k=0;k<S.length&&k<D.length;k++){const q=S[k].getBoundingClientRect();if(q.height&&(q.bottom<-120||q.top>H+120)){D[k].style.height=q.height+'px';D[k].style.contentVisibility='visible';D[k].replaceChildren()}}}catch(e){}
+ ckUniq(C);
+ /* (JD, Dec 18 video: the Recent cards jumped ~37px as a page slid in, and came back shifted on swipe back) a shelf that skips
+    drawing while off screen stands in at 417px; in the picture every shelf is new, so each one above the screen took 417px instead of
+    its real height. Each copy now gets the exact height of the shelf it copies */
+ try{const S=src.querySelectorAll('.mprecm'),D=C.querySelectorAll('.mprecm');for(let k=0;k<S.length&&k<D.length;k++){const h=S[k].offsetHeight;if(h)D[k].style.containIntrinsicSize=h+'px'}}catch(e){}try{const S=src.querySelectorAll('.lfx,.lfel'),D=C.querySelectorAll('.lfx,.lfel');
   for(let k=0;k<S.length&&k<D.length;k++){const cs=getComputedStyle(S[k]),d=D[k].style;d.animation='none';d.transform=cs.transform;d.opacity=cs.opacity;D[k].classList.remove('lfx','lfel')}}catch(e){}
  const st=C.style;try{if(frozen&&src===app){if(frozen.old==null)C.removeAttribute('style');else C.setAttribute('style',frozen.old)}}catch(e){}
  ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
@@ -14721,7 +14729,7 @@ function settleNow(sn,want){try{clearTimeout(lfT);if(!LF.touch&&!LF.mom&&!LF.ani
  if(sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
  const iv=sn.iv||[];app.querySelectorAll(INNER).forEach((el,i)=>{if(iv[i])el.scrollTop=iv[i]})}
 /* (JD, Dec 18) the page underneath is only lightly dimmed going back: a deep dim fading to full colour read as a flash */
-const ckSH=()=>document.documentElement.dataset.theme==='light'?.1:.2;
+const ckSH=()=>document.documentElement.dataset.theme==='light'?.16:.32;
 function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);U.querySelector('.ckshade').style.opacity=ckSH()*(1-f)}
 (()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[],pre=null,preT=0,tg=null;const EDGE=44;
  const dropPre=()=>{clearTimeout(preT);if(pre){pre.remove();pre=null}};
@@ -16288,8 +16296,9 @@ function pfMenu(d){const m=d.querySelector('.bxmenu'),box=$('#intm');if(!m||!box
  m.addEventListener('click',function f(e){if(!e.target.closest('button,a'))return;m.removeEventListener('click',f,true);back();box.hidden=true},true)}
 document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.pfm>summary');if(!sm||innerWidth>760)return;e.preventDefault();e.stopPropagation();pfMenu(sm.parentElement)},true);
 /* item page board: the Wants / Offers (Likes / Dislikes) header floats over both columns on light glass, so cards scroll up under it */
-function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.querySelector(':scope>.bkh'),L=bk.querySelector(':scope>.lvls.two');if(!H||!L||!bk.offsetHeight)return;
-  if(bk.classList.contains('gbk')&&bk.dataset.w==String(innerWidth))return;
+function glassBook(){app.querySelectorAll('.book').forEach(bk=>{const H=bk.querySelector(':scope>.bkh'),L=bk.querySelector(':scope>.lvls.two');if(!H||!L)return;
+  /* (JD, Dec 18 speed) the already-done check comes before any measuring, so the second pass costs no layout */
+  if(bk.classList.contains('gbk')&&bk.dataset.w==String(innerWidth))return;if(!bk.offsetHeight)return;
   bk.classList.remove('gbk');H.style.removeProperty('padding-top');const C=[...L.querySelectorAll(':scope>.lvcol')];C.forEach(c=>{c.style.removeProperty('padding-top');c.style.removeProperty('max-height');c.style.removeProperty('scroll-padding-top')});
   const pt=parseFloat(getComputedStyle(bk).paddingTop)||0,mb=parseFloat(getComputedStyle(H).marginBottom)||0,EX=2,hh=Math.round(H.offsetHeight+mb)+EX;/* EX: a little breathing room above the header text */
   const M=C.map(c=>{const m=getComputedStyle(c).maxHeight;return m==='none'?null:parseFloat(m)});
@@ -16372,13 +16381,17 @@ function lfUnstyle(el){const s=el.style;s.transform=s.opacity=s.transformOrigin=
 function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(LF.ro)LF.ro.disconnect();LF.obs=[];LF.els=[];LF.on=false;LF.f=-1;LF.bk=null;LF.sh=null;LF.pe=false}
 /* a pinned sheet's height is set so the page ends exactly where it docks: its top then lands within the header's last pixel
    (never a gap, never more than 1px under). Layout positions have fractions, so this checks the result and nudges the cut */
-function pinCut(bk,hb){for(let i=0;i<4;i++){const tD=bk.getBoundingClientRect().top+scrollY,mx=document.documentElement.scrollHeight-innerHeight,t=tD-mx;
- if(t>=hb&&t<hb+1)return;const d=t<hb?Math.ceil(hb-t):-Math.floor(t-hb);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
+/* (JD, Dec 18 "the app is slow") within half a pixel is docked; and when a cut changes nothing (the card's minimum height to
+   reach the tab bar wins) it stops, instead of laying the whole page out four times on every open and every still moment */
+function pinCut(bk,hb){let last=null;for(let i=0;i<3;i++){const tD=bk.getBoundingClientRect().top+scrollY,mx=document.documentElement.scrollHeight-innerHeight,t=tD-mx;
+ if(t>=hb-.5&&t<hb+1)return;if(last!==null&&Math.abs(t-last)<.01)return;last=t;const d=t<hb?Math.ceil(hb-t):-Math.floor(t-hb);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
 /* pull-up cards on wider screens are a switch (JD, Dec 15): off by default, phones always have them */
 /* (JD, Dec 17 pm) the desktop pull-up cards option is gone: desktop always uses its own layout, phones keep the pull-up sheets */
 function deskCards(){return false}
 try{localStorage.removeItem('ck-deskcards')}catch(e){}
-function sheetsOn(){return innerWidth<=760||deskCards()}
+/* (JD, Dec 18 speed) asked of a media query: reading innerWidth right after the page changed laid the whole page out each time */
+const SHMQ=matchMedia('(max-width:760px)');
+function sheetsOn(){return SHMQ.matches||deskCards()}
 function lfMeasure(){
  if(document.body.classList.contains('ckback')||document.body.classList.contains('ckdraw')||document.body.classList.contains('ckpushing'))return;/* frozen for a swipe back or the drawer: rebuilt after (see freeze) */
  if(!sheetsOn()){if(LF.on||LF.els.length)lfOff();{const h=app.querySelector('.pfw>.pfh.mppin,#band.mpband .hotb.mpb.mppin');if(h)h.classList.remove('mppin','attop')}return}
@@ -16717,7 +16730,7 @@ function mpRecent(key,D,S,A,E){if(!E&&!S._rbAt)return `<div class="mprec mpwait"
  const card=(x,sd,o={})=>{const k=pk(x,sd),w=byOf(x,k),Wt=sd==='a',lst=o.sold?'':`#post-${k}`,tag=o.tag||(Wt?'Wanted':'For sale');
   const note=o.note!=null?o.note:Wt?'will pay':x.vs!=null&&x.vs<-.005?Math.round(-x.vs*100)+'% under fair value':'asking';
   const A_=`<a class="bkexa n1" href="${x.href}" data-mpmode="market" aria-label="${esc(x.t)} market, ${esc(tag.toLowerCase())}, ${esc(o.price||PX(x))}">`;
-  const AR=(o.i||0)<5?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
+  const AR=(o.i||0)<3?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
   return `<div class="bkexc mprc ${o.cls||sd}">${A_}<span>${AR}</span><em class="bkexk">${esc(tag)}</em></a>
    <span class="bkexb"><a class="bkext" href="${x.href}" data-mpmode="market">${esc(x.t)}</a><small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(o.price||PX(x))}</b><i>${note}</i></span><span class="bkexo">${o.sold?`Sold ${ago(x.age)}${x.d!=null?` · ${x.d} mi`:''}`:`<i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}`}</span>
    <span class="mprcb">${lst?`<a class="mprcl" href="${lst}" aria-label="Go to this listing">Listing</a>`:''}<a class="mprcm" href="${x.href}" data-mpmode="market" aria-label="Go to the ${esc(x.t)} market">Market</a></span></span></div>`};
@@ -16840,13 +16853,24 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;S._now=1;re()});
  el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;S._now=1;re()});
- if(S._art&&S._art.size&&'IntersectionObserver' in window)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?x.th():''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w)}),{root:sc,rootMargin:'0px 640px 0px 640px'});sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))});
+ /* (JD, Dec 18 speed) pictures past the first three of a shelf are drawn only when their shelf comes near the screen, and then
+    only the cards near the shelf's visible part: before, every shelf drew its next cards straight away (each shelf scroller
+    counted as on screen), which tripled the drawings on the page and made every layout slow */
+ if(S._art&&S._art.size&&'IntersectionObserver' in window){const pn=el.querySelector('.mppanel');
+  const near=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const sc=en.target;near.unobserve(sc);
+   const io=new IntersectionObserver(es2=>es2.forEach(e2=>{if(!e2.isIntersecting)return;const t=e2.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?svgU(x.th()):''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w)}),{root:sc,rootMargin:'0px 360px 0px 360px'});
+   sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))}),{root:pn||null,rootMargin:'500px 0px 500px 0px'});
+  /* started once the panel has pinned (phones), so it measures against the panel's own scrolling area */
+  setTimeout(()=>{if(el.isConnected)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>near.observe(sc))},450)}
  /* (JD, Dec 18) a tap anywhere on a Recent card (not on its own buttons) opens the item's market, the same way its picture does */
  el.querySelectorAll('.mprec .mprc').forEach(c=>{c.onclick=e=>{if(e.target.closest('a,button'))return;const a=c.querySelector('.bkexa');if(a){e.preventDefault();a.click()}}});
  el.querySelectorAll('.mprec .bkexr').forEach(r=>{const sc=r.querySelector('.bkexsc'),L=r.querySelector('.l'),Rt=r.querySelector('.r');
-  const upd=()=>{const m=sc.scrollWidth-sc.clientWidth;r.classList.toggle('can',m>4);L.disabled=sc.scrollLeft<4;Rt.disabled=sc.scrollLeft>m-4;r.classList.toggle('atl',sc.scrollLeft<4);r.classList.toggle('atr',sc.scrollLeft>m-4)};
+  /* (JD, Dec 18 speed) the room to scroll is measured once for all shelves, in one pass, not read and written shelf by shelf */
+  const upd=()=>{const m=r._m||0,x=sc.scrollLeft,a=m>4,b=x<4,c=x>m-4;if(r._s===''+a+b+c)return;r._s=''+a+b+c;r.classList.toggle('can',a);L.disabled=b;Rt.disabled=c;r.classList.toggle('atl',b);r.classList.toggle('atr',c)};r._upd=upd;
   r.querySelectorAll('[data-exs]').forEach(b=>b.onclick=()=>sc.scrollBy({left:+b.dataset.exs*Math.max(240,sc.clientWidth*.8),behavior:'smooth'}));
-  sc.addEventListener('scroll',upd,{passive:true});upd();setTimeout(upd,400)});
+  sc.addEventListener('scroll',upd,{passive:true})});
+ {const RR=[...el.querySelectorAll('.mprec .bkexr')];const all=()=>{const M=RR.map(r=>{const sc=r.querySelector('.bkexsc');return sc?sc.scrollWidth-sc.clientWidth:0});RR.forEach((r,i)=>{r._m=M[i];r._upd&&r._upd()})};
+  if(RR.length){requestAnimationFrame(all);setTimeout(()=>requestAnimationFrame(all),400)}}
  el.querySelectorAll('[data-mpst]').forEach(x=>x.onclick=()=>mpTileOpen(key,S,x.dataset.mpst,go));
  el.querySelectorAll('[data-mpv]').forEach(x=>x.onclick=()=>{S.v=x.dataset.mpv;S.vshown=25;re()});
  {const o=el.querySelector('.mpvt .on');if(o){const v=o.parentElement;v.scrollLeft=Math.max(0,o.offsetLeft-v.clientWidth/2+o.offsetWidth/2)}}
@@ -17165,7 +17189,7 @@ function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el
   /* a pinned sheet docks at the end of the page: its top must end within the header's last pixel (never a gap, never more than 1px under); if a size change left it off, correct the cut once */
   /* never while a finger is down or the page or a list is still moving (JD, Dec 15): re-cutting resizes the docked list, and on
      iPhone a list resized mid-scroll drops the gesture, so it looked stuck. Wait for a still moment, and at most every 1.5s */
-  if(ph&&p.classList.contains('mppin')&&!LF.touch&&performance.now()-lastMove>450&&performance.now()-(p._pcT||0)>1500){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t<h||t>=h+1)&&Math.abs(t-h)<8){p._pcT=performance.now();pinCut(p,h)}}};
+  if(ph&&p.classList.contains('mppin')&&!LF.touch&&performance.now()-lastMove>450&&performance.now()-(p._pcT||0)>1500){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t<h-.5||t>=h+1)&&Math.abs(t-h)<8&&p._pcN!==Math.round(t*100)){p._pcT=performance.now();pinCut(p,h);p._pcN=Math.round(p.getBoundingClientRect().top*100)}}};
  let lastMove=0;const mark=()=>{lastMove=performance.now()};addEventListener('scroll',mark,{passive:true,capture:true});addEventListener('touchmove',mark,{passive:true,capture:true});
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
@@ -17479,11 +17503,14 @@ const TABSEL='[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfv
 /* a picture of the page: a copy of #app pinned where #app sits (ids kept so its styles apply; the real page comes first in the
    document, so lookups by id still find it), with every scrolled box scrolled the same, clipped between the header and the tab icons */
 function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
+ /* (JD, Dec 18 speed) scroll offsets are read before the picture joins the page, while layout is clean: reading them after,
+    for every element, laid out the whole page and its picture again */
+ const SO=[];try{const S=app.querySelectorAll('*');for(let k=0;k<S.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft)SO.push([k,a.scrollTop,a.scrollLeft])}}catch(e){}
  const C=ckBake(app,app.cloneNode(true));C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
  const hd=document.querySelector('header'),tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
- try{const S=app.querySelectorAll('*'),D=C.querySelectorAll('*');for(let k=0;k<S.length&&k<D.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft){D[k].scrollTop=a.scrollTop;D[k].scrollLeft=a.scrollLeft}}}catch(e){}
+ try{if(SO.length){const D=C.querySelectorAll('*');SO.forEach(([k,t,l])=>{const d=D[k];if(d){d.scrollTop=t;d.scrollLeft=l}})}}catch(e){}
  /* a bottom dock (a listing's price bar) sits over the tab bar's raised top: keep it in the picture by clipping at the dock's bottom
     instead (JD, Dec 17: this test was the wrong way round, so the price bar was cut out of the slide and popped in on landing) */
  const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom<b)U.style.clipPath=`inset(${t}px 0 ${Math.max(0,Math.round(innerHeight-q.bottom))}px 0)`}
