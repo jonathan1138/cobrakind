@@ -1,4 +1,5 @@
 # Dec 16: market Reviews tab ladder + Top 100 bars + bold titles; desk light/dark, phone light
+# (Dec 18) desktop Top 100 is now a podium (.mkpc) and rows (.mkr); phone keeps .mptrb
 import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
 import gfonts
@@ -13,7 +14,7 @@ with sync_playwright() as pw:
         pg.goto(BASE+'#games');pg.wait_for_timeout(3500)
         for tab in ['Top 100','Reviews']:
             pg.evaluate("(t)=>[...document.querySelectorAll('#band .mptabs .pill')].find(b=>b.textContent.trim()===t).click()",tab);pg.wait_for_timeout(1800)
-            r=pg.evaluate("(()=>({bars:document.querySelectorAll('#band .mptrb').length,rv:document.querySelectorAll('#band .mprvb2 [data-mprv]').length}))()");print(T,tab,r)
+            r=pg.evaluate("(()=>({bars:document.querySelectorAll('#band .mptrb').length+document.querySelectorAll('#band .mkpc,#band .mkr').length,rv:document.querySelectorAll('#band .mprvb2 [data-mprv]').length}))()");print(T,tab,r)
             if tab=='Top 100' and not r['bars']:F+=1
             if tab=='Reviews' and not r['rv']:F+=1
             pg.evaluate("document.querySelector('#band').scrollIntoView({block:'start'});scrollBy(0,-%d)"%(110 if ph else 120));pg.wait_for_timeout(1500)

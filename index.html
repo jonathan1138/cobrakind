@@ -8562,6 +8562,52 @@ html[data-theme=light] body .xsw button.on{background:#C62828;color:#fff;box-sha
 
 /* (JD, Dec 18) a sentence from the maker's text (no count) reads as a note, not an item */
 html body .pkinl li.pkinnote span{font-weight:400;color:var(--mist);font-size:.92em}
+
+/* (JD, Dec 18) desktop Top 100: podium for the top three, recommend bars, two columns from 1200px. Dark values (light inverts) */
+.mkpod{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.mkpc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;padding:18px 18px 16px;border-radius:18px;text-decoration:none;color:var(--bone);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,transparent),rgba(255,255,255,.03) 60%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mc) 55%,transparent),0 10px 24px -14px rgba(0,0,0,.9)}
+.mkpc.p1{--mc:#F5B82E}.mkpc.p2{--mc:#C9CED6}.mkpc.p3{--mc:#D08A4E}
+.mkpc>.mkbig{position:absolute;right:16px;top:8px;font:800 54px/1 'Space Grotesk',sans-serif;color:var(--mc);opacity:.22}
+html body #band .mkpc>.rth{display:grid;width:84px;height:92px;border-radius:10px;overflow:hidden;place-items:center;background:rgba(0,0,0,.22)}
+html body #band .mkpc .rthi{zoom:.42}
+/* the board's own thumbnail rule names a grid area these cards don't have, so every part is placed by hand */
+html body #band .mkpc>.rth{grid-area:1/1/2/2!important}html body #band .mkpc>.mktx{grid-area:1/2/2/3;padding-right:44px}html body #band .mkpc>.mkfoot{grid-area:2/1/3/3}html body #band .mkpc>.mkq{grid-area:3/1/4/3}
+.mkpc .mktx{min-width:0}
+.mkpc .mktx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 19px/1.2 'Space Grotesk',sans-serif}
+.mkpc .mktx small{display:block;color:var(--mist);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkpc .mkfoot{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.mkring{--p:90;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;
+ background:radial-gradient(closest-side,#141a28 79%,transparent 80% 100%),conic-gradient(#4ADE80 calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+.mkring b{font:800 20px 'Space Grotesk',sans-serif;color:#4ADE80}
+.mkrec{flex:1;min-width:0}
+.mkrec small{display:flex;justify-content:space-between;gap:10px;white-space:nowrap;font-size:12.5px;color:var(--mist);margin-bottom:5px}
+.mkrec small em{font-style:normal;color:var(--bone);font-weight:600}
+.mkbar{height:7px;border-radius:4px;background:#E0685A;overflow:hidden;display:flex}
+.mkbar i{display:block;background:#4ADE80;border-radius:4px 0 0 4px}
+.mkq{display:block;grid-column:1/-1;font-size:13px;color:var(--mist);margin:0}
+.mkq b{color:#4ADE80;font-weight:600}.mkq s{text-decoration:none;color:#E0685A;font-weight:600}
+/* rows */
+html body #band .hlist.mkls{display:grid!important;gap:8px!important;grid-template-columns:minmax(0,1fr)}
+.mkr{display:grid;grid-template-columns:34px 56px minmax(0,1.3fr) minmax(0,1fr) 64px;align-items:center;gap:14px;padding:8px 14px 8px 10px;border-radius:12px;text-decoration:none;color:var(--bone);
+ background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.mkr:hover{background:rgba(255,255,255,.07)}
+.mkr .hrk{font:700 15px 'Space Grotesk',sans-serif;color:#4ADE80;text-align:center}
+html body #band .mkr>.rth{display:grid;width:52px;height:58px;border-radius:7px;overflow:hidden;place-items:center;background:rgba(0,0,0,.22)}
+html body #band .mkr .rthi{zoom:.26}
+html body #band .mkr>.hrk{grid-area:1/1/2/2}html body #band .mkr>.rth{grid-area:1/2/2/3!important}html body #band .mkr>.mktx{grid-area:1/3/2/4}html body #band .mkr>.mkrec{grid-area:1/4/2/5}html body #band .mkr>.mksc{grid-area:1/5/2/6}
+.mkr .mktx b{display:block;font:600 16px/1.2 'Space Grotesk',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkr .mktx small{display:block;color:var(--mist);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkr .mksc{text-align:right}.mkr .mksc b{display:block;font:800 22px/1 'Space Grotesk',sans-serif;color:#4ADE80}.mkr .mksc small{font-size:11.5px;color:var(--mist)}
+.mktx small i{font-style:normal;font-size:11.5px;font-weight:700;margin-left:4px}.mktx small i.up{color:#4ADE80}.mktx small i.dn{color:#E0685A}.mktx small i.mpnew{color:#F5B82E}
+
+@media (min-width:1200px){
+html body #band .hlist.mkls{grid-template-columns:1fr 1fr;column-gap:14px}
+html body #band .mkls .mkr{grid-template-columns:30px 52px minmax(0,1fr) 58px}
+html body #band .mkls .mkr>.hrk{grid-area:1/1/3/2}html body #band .mkls .mkr>.rth{grid-area:1/2/3/3!important}html body #band .mkls .mkr>.mktx{grid-area:1/3/2/4}
+html body #band .mkls .mkr>.mkrec{grid-area:2/3/3/4;margin-top:-4px}html body #band .mkls .mkr>.mksc{grid-area:1/4/3/5}
+}
+
 </style>
 </head>
 <body>
@@ -17029,6 +17075,18 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
   return `<div class="hrow mptr mptrb${i<3?' top':''}" style="--sc:${(()=>{const V=L.map(y=>+y.sc||0),lo=Math.min(...V),hi=Math.max(...V);return hi>lo?Math.round(22+78*((+x.sc||0)-lo)/(hi-lo)):100})()}%"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<a class="hti" ${mpGo(x,'ratings')}><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small>${(x.ex||[]).length?`<small class="mpx">${esc(x.ex.join(' · '))}</small>`:''}</a><a class="hsd a mpsc" ${mpGo(x,'ratings')} aria-label="Score ${x.sc}, ${fmt(x.r.n)} reviews"><small>${x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n)} reviews</small><b>${x.sc}</b></a></div>`};
  /* (JD, Dec 17) the whole Top 100 with no button: the first rows draw at once (a full 100 at once made the tab ~3x slower to open),
     the rest are made now and added 25 at a time as you near the end of the list */
+ /* (JD, Dec 18) DESKTOP TOP 100: the first three on a podium (gold, silver, bronze) with a score ring, the recommend bar and what
+    reviewers praised and liked least; from #4 rows with the recommend bar in the middle, two columns on wide screens (CSS).
+    Phones keep the rows above */
+ if(!SHMQ.matches&&L.length){const nrv=x=>x.r.n>=1000?(x.r.n/1000).toFixed(1)+'k':fmt(x.r.n),lk=Math.round;
+  const bar=x=>`<span class="mkrec"><small><span><em>${lk(x.r.like)}%</em> recommend</span><span>${nrv(x)} reviews</span></small><span class="mkbar"><i style="width:${lk(x.r.like)}%"></i></span></span>`;
+  const ex=x=>(x.ex||[]).length?`<small>${esc(x.ex.join(' · '))}</small>`:'';
+  const said=x=>{const a=(x.r.likes||[])[0],b=(x.r.dis||[])[0];return a||b?`<span class="mkq">${a?`Most said <b>“${esc(a.t)}”</b>`:''}${a&&b?' · ':''}${b?`least liked <s>“${esc(b.t)}”</s>`:''}</span>`:''};
+  const pod=(x,i)=>`<a class="mkpc p${i+1}" ${mpGo(x,'ratings')} aria-label="Number ${i+1}: ${esc(x.t)}, score ${x.sc}, ${lk(x.r.like)}% recommend"><span class="mkbig" aria-hidden="true">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<span class="mktx"><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small>${ex(x)}</span><span class="mkfoot"><span class="mkring" style="--p:${x.sc}"><b>${x.sc}</b></span>${bar(x)}</span>${said(x)}</a>`;
+  const rowD=(x,i)=>`<a class="mkr" ${mpGo(x,'ratings')} aria-label="${i+1}: ${esc(x.t)}, score ${x.sc}"><span class="hrk">${i+1}</span>${rowThumb({t:x.t,th:x.th})}<span class="mktx"><b>${esc(x.t)}</b><small>${esc(x.sub)} ${filt?'':mpMv(x)}</small>${ex(x)}</span>${bar(x)}<span class="mksc"><b>${x.sc}</b><small>score</small></span></a>`;
+  const sh=Math.max(S.shown,3);MPTOPREST=L.slice(sh).map((x,i)=>rowD(x,i+sh));
+  h+=`<div class="mkpod">${L.slice(0,3).map(pod).join('')}</div><div class="hlist mkls">${L.slice(3,sh).map((x,i)=>rowD(x,i+3)).join('')}</div>${MPTOPREST.length?'<div class="mpsent" aria-hidden="true"></div>':''}<p class="small mphint">Tap a ${esc(C.n1||'title')} to see its reviews. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`;
+  return h}
  MPTOPREST=L.slice(S.shown).map((x,i)=>row(x,i+S.shown));
  h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${MPTOPREST.length?'<div class="mpsent" aria-hidden="true"></div>':''}<p class="small mphint">Tap a ${esc(C.n1||'title')} to see its reviews. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
