@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797552743-ddd9
+  - Latest version: 1797553530-a931
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3018,3 +3018,4 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Dec 17 (1797548328-b464): side menu: Account group now first (under the profile card), then Yours, Explore. "Pull-up cards on desktop" switch and mode REMOVED: deskCards() returns false, ck-deskcards cleared from storage, 33 html.deskcards CSS rules and the .dkdesk rule deleted (old tests dec15u/v reference it). Light Map count badge dark (#141A26 on rgba(20,26,38,.12)). Desktop header always solid rgb(18,19,22) pre-flip, no glass blur when scrolled. Wishlist step 1: "Search what you're after in bulk".
 
 - 2026-12-17: crossed-price pop-up title ("Your price to sell is lower than N existing buyers" / buy side mirrored, "at or below" when a match is equal); "Go to this market" link at the right of the deal box button row (.flmk); price tiles say "Top want price" and "Lowest seller price". Live 1797552743-ddd9.
+- 2026-12-17: red diagonal corner ribbon on the listing hero card (.pprib): "I want this!" on wants, "I’m selling this" on sells; hidden on sold/pending; light mode turns it back with invert+hue-rotate so it stays red/white. Seller row gets padding-right:34px. Live 1797553530-a931.

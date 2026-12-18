@@ -1331,6 +1331,12 @@ html.zopen,html.zopen body{overflow:hidden}
    theme's colours (light mode is the page inverted) */
 html body .ppw .pphead.pphero{padding:16px!important;border-radius:22px;background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,#B36900 14%,transparent),transparent 60%),radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,#1BA4C5 14%,transparent),transparent 60%),#18223a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 8px 24px -14px rgba(0,0,0,.6)}
 html body .ppw .pphero .pphsel{display:flex;gap:10px;align-items:center;min-width:0}
+/* corner ribbon on a listing (JD, Dec 17): a red diagonal stripe, white text; light mode turns it back so it stays red and white */
+html body .ppw .pphead.pphero{position:relative;overflow:hidden}
+html body .ppw .pphero>.pprib{position:absolute;top:24px;right:-46px;width:184px;transform:rotate(45deg);transform-origin:50% 50%;z-index:2;pointer-events:none;text-align:center;padding:5px 0 5px;background:linear-gradient(#E0303F,#C21F2E);color:#fff;font:700 11.5px/1.15 Inter,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.15)}
+html[data-theme=light] body .ppw .pphero>.pprib{filter:invert(1) hue-rotate(180deg)}
+html body .ppw .pphero>.pprib~.pphsel{padding-right:34px}
+@media(min-width:761px){html body .ppw .pphero>.pprib{top:28px;right:-44px;width:196px;font-size:12.5px;padding:6px 0}}
 html body .ppw .pphero .pphsel .av{width:40px;height:40px;font-size:14px;flex:none}
 html body .ppw .pphero .pphw{display:flex;flex-direction:column;min-width:0}
 html body .ppw .pphero .pphw b{font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}html body .ppw .pphero .pphw b .stars{font-size:11px}
@@ -12300,7 +12306,7 @@ async function viewPost(key){
  ${gs?`<p class="ppgone ${gs}" role="status">${gs==='sold'?'<b>Sold.</b> This item is off the market.':'<b>Sale pending.</b> A deal is in progress on this item, so it isn’t taking offers.'}</p>`:''}
  <div class="ppg ${want?'want':'offer'}${me?' minep':''}${gs?' gone':''}">
   <div class="ppL">
-   <div class="pphead pphero">
+   <div class="pphead pphero">${gs?'':`<span class="pprib ${want?'a':'b'}" aria-hidden="true">${want?'I want this!':'I’m selling this'}</span>`}
     <div class="pphsel"><span class="av" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><span class="pphw"><b>${esc(who.n)}${me?' <span class="metag">You</span>':''} ${stars(who)}</b><small>${deals} deals, member since ${since} · <span class="ppside">${esc(x.label)}</span></small></span></div>
     <h1 class="clip" title="${esc(x.t)}">${esc(x.t)}</h1>
     ${BKW&&!(BK&&BK.priv)?`<p class="pplotp"><span>${want?'On a want list':'Part of a lot'}</span>No price on its own. ${want?'The bid covers':'The price covers'} all ${BK.n} together</p>`:`<div class="ppprice"><b class="${x.open&&!BKW?'open':''}">${esc(priceTxt)}</b><span>${BK&&BK.priv?'Your price when it goes public':BKW?(want?`Bid for the whole lot of ${BK.n}`:`The whole basket of ${BK.n}`):x.open?(want?'No price yet. Send them an offer':'Make them an offer'):want?'Will pay up to':generalTab?'':'Asking'}${!want&&x.vs&&!x.open?`, ${x.vs<0?Math.round(-x.vs*100)+'% under':Math.round(x.vs*100)+'% over'} fair value`:''}</span></div>`}
