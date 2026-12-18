@@ -42,7 +42,7 @@ Cobrakind Classifieds (still "Cobra Kind" / `cobrakind` in code and the repo) is
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`) |
-| Latest version | **1797634427-a343**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797637056-914f**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json`: markets (price ticks `tk`), platforms + `data/p/<console>.json`, pinball, `arcade.json`, cars, phones, funko, `pokemon.json`, `pokemon_sealed.json`, `mtg/` (sets, names, chunks), `mtg_sealed.json`, search. Map regions in `data/geo/` |
 | Build scripts | `tools/arcade/` (MAME → arcade.json; see its README), `tools/tcg/` (Pokémon, Magic, sealed products), `tools/mock/` (all mockups), `tools/perf/` (cssbucket, deadcss, deadjs, bench), `tools/bench/` (Dec 18 speed pass) |
@@ -137,7 +137,8 @@ Cobrakind Classifieds (still "Cobra Kind" / `cobrakind` in code and the repo) is
 **Dec 18 (today)**
 - **Desktop Top 100** (`mpTop`, when `!SHMQ.matches`):
   - Podium for the top 3 (`.mkpc p1/p2/p3`, gold/silver/bronze): score ring, % recommend bar from `x.r.like`, review count, and the first like/dislike from `x.r.likes/x.r.dis`.
-  - Rows `.mkr` inside `.hlist.mkls`, with the recommend bar in the middle. **Two columns from 1200px.** Phone keeps `.mptrb` rows.
+  - Rows `.mkr` inside `.hlist.mkls`, with the recommend bar in the middle. **One centred column** (podium and rows max 1040px wide; JD dropped the two columns). Phone keeps `.mptrb` rows.
+  - Crossing the 760px phone breakpoint with a Top 100 showing redraws the page (`SHMQ` change → `route()`), so a resized window gets the right layout.
   - Every child of `.mkpc/.mkr` is placed with an explicit `grid-area`, because the board's `#band .rth` rule names a grid area `th`.
 - **Explore switch on every market with two kinds of things** (`XSCOPE`, `xsBar(key, sub)`, `xsQuick`, `xsLinks`, `xsSw`):
   - Pokémon and Magic: **Cards | Sets | All**.

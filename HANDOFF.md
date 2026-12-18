@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797634427-a343
+  - Latest version: 1797637056-914f
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3102,3 +3102,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 
 ### 2026-12-18 (evening): handoff
 - NEW_CHAT.md rewritten in full (current to 1797634427-a343). New IMAGES.md: every picture we have by market (counts from data/art), sources and licences, zips sent to JD (the only copy now), upload paths under CK_IMG.base, repo images (img/, brand/), rebuild scripts and open picture items. tools/tcg/mtg_tcgcsv_map.json saved (Magic group → set map).
+
+### 2026-12-18 (evening): Top 100 one centred column (1797637056-914f)
+- JD: on a full screen he wants the podium with rows below in one centred column; two columns removed. .mkpod and .hlist.mkls max-width 1040px, centred.
+- JD saw the desktop podium squeezed in a narrowed window: the tab was drawn wide, then the window went under 760px. Now SHMQ 'change' redraws the page (route()) when a Top 100 is showing (listener sits right after `const SHMQ`; earlier in the script it would hit the TDZ). Under 761px the podium also stacks as a fallback.
+- Checks: tools/check/sealed/top100_resize.py (narrow → phone rows, widen → podium), mptabs, top100_func, err/errL, swipeback clean.
