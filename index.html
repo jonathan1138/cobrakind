@@ -8548,6 +8548,14 @@ html body .l2pi .pkbxw{width:100%;height:100%;aspect-ratio:auto;background:trans
 html body .pchips.pkskc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px 4px}html body .pchips.pkskc::-webkit-scrollbar{display:none}html body .pchips.pkskc .pill{flex:none}
 @media(min-width:761px){html body .pchips.pkskc{flex-wrap:wrap;margin-left:0;margin-right:0;padding:0}}
 html body .ghead .pkinfo{align-self:flex-start}
+
+/* (JD, Dec 18) Cards / Sealed / All stands out: bold yellow on the dark page, the chosen one filled; bold red in light mode */
+html body .xsw{background:rgba(245,184,46,.1);box-shadow:inset 0 0 0 1px rgba(245,184,46,.35)}
+html body .xsw button{color:#F5B82E;font-weight:800;font-size:12.5px}
+html body .xsw button.on{background:#F5B82E;color:#14110A;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+html[data-theme=light] body .xsw{filter:invert(1) hue-rotate(180deg);background:rgba(198,40,40,.07);box-shadow:inset 0 0 0 1px rgba(198,40,40,.35)}
+html[data-theme=light] body .xsw button{color:#C62828}
+html[data-theme=light] body .xsw button.on{background:#C62828;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -17678,7 +17686,8 @@ let pushing=0,navNext=null,pushT=0;
 /* RMO: page and card movement deliberately ignores the phone's Reduce Motion setting. JD keeps it on and wants the slides
    (Dec 15, commit 1e9c87d; reintroduced by mistake and removed again Dec 16 evening). Decorative pulses still respect it. */
 const PHONE_L=()=>matchMedia('(max-width:760px)').matches,RMO=()=>false;
-const TABSEL='[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfview,.lmtabs,.modesw,.kindsw,.pside';
+/* (JD, Dec 18) the Explore row and its Market button move between one market's own browse pages, like tabs: no slide */
+const TABSEL='.brbar,[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfview,.lmtabs,.modesw,.kindsw,.pside';
 /* a picture of the page: a copy of #app pinned where #app sits (ids kept so its styles apply; the real page comes first in the
    document, so lookups by id still find it), with every scrolled box scrolled the same, clipped between the header and the tab icons */
 function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');

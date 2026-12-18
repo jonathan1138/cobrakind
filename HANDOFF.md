@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797629280-b3cd
+  - Latest version: 1797630080-605b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3071,3 +3071,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Search: Pokémon sets and sealed products are indexed; new facet "Cards or sealed" (what: Cards/Sealed/Sets) shown with the Pokémon market filter.
 - Checks: tools/check/sealed/func.py (watchlist, search, want sheet, switch, ETB link) FAILS 0; shots.py for the 9 views × phone/desk × dark/light; err/errL ERR []; swipeback, push, mptabs, l2live, wantart, rvsheet, dockback, sheetup FAILS 0.
 - Not yet: sealed listings in the market's Recent/Stats shelves; Magic sealed; baseball (same model: set, cards, sealed wax/factory sets, complete set; extra By player / By team).
+
+### Dec 18 (h)
+- Explore row (.brbar: Market button + quick links, every market) is in TABSEL: taps swap the page in place, no forward slide.
+- Cards / Sealed / All switch (.xsw): bold yellow labels, chosen one filled yellow (dark); re-inverted in light mode to bold red, chosen filled red.
