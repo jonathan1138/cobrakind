@@ -6132,7 +6132,8 @@ html[data-theme=light] body .mapcta>i{color:#141A26!important;background:rgba(20
 /* (JD, Dec 17) market tabs (Activity / Top 100 / ...) as plain text tabs with a bar under the open one, and the time range (1D..1Y) in one
    grey track with a raised thumb; regular text, the open tab and range in bold. Dark-theme values (light mode is the inverted page) */
 html body :is(#app#app,#band#band) .mptabs{display:flex!important;gap:0!important;justify-content:space-between!important;padding:0 4px!important;margin:0 -6px 14px!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.12)!important;border:0!important;background:none!important}
-html body :is(#app#app,#band#band) .mptabs .pill{flex:0 0 auto!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;padding:10px 6px 12px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mist)!important;font:400 15px Inter,sans-serif!important}
+html body :is(#app#app,#band#band) .mptabs .pill{flex:0 0 auto!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:0!important;padding:10px 6px 12px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mist)!important;font:400 14px Inter,sans-serif!important}
+@media(max-width:380px){html body :is(#app#app,#band#band) .mptabs .pill{font-size:13px!important;padding-left:4px!important;padding-right:4px!important}}
 html body :is(#app#app,#band#band) .mptabs .pill.on{color:var(--bone)!important;font-weight:700!important;box-shadow:inset 0 -2.5px 0 var(--bone)!important}
 html body :is(#app#app,#band#band) .mptf{display:flex!important;width:max-content;margin:0 auto 12px!important;gap:0!important;padding:3px!important;border-radius:11px;background:rgba(255,255,255,.08)}
 html body :is(#app#app,#band#band) .mptf .pill{border:0!important;border-radius:8px!important;min-width:56px!important;min-height:0!important;padding:6px 0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:var(--mist)!important;font:400 13px Inter,sans-serif!important}
@@ -7502,15 +7503,14 @@ html[data-theme=light] .bkex{--bkp:#000}
 .bkexf{display:flex;gap:6px;flex-wrap:wrap}.bkexf .pill small{opacity:.65;margin-left:3px}.bkexf .pill[disabled]{opacity:.4}
 .bkexm{margin-top:22px}
 .bkexmh{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-/* Activity: Recent | Statistics switch under the time frame, centred; same look as the Lots For sale / Wanted switch (dark-theme values) */
-html body :is(#app,#band) .mpav{display:flex;width:100%;max-width:326px;margin:12px auto 4px;padding:3px;gap:0;border-radius:11px;background:rgba(255,255,255,.08)}
-html body :is(#app,#band) .mpav>button{flex:1 1 0;border:0;border-radius:8px;padding:7px 10px;background:transparent;color:var(--mist);font:400 13.5px Inter,sans-serif;cursor:pointer}
-html body :is(#app,#band) .mpav>button.on{background:rgba(255,255,255,.16);color:var(--bone);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-html[data-theme=light] body :is(#app,#band) .mpav>button.on{background:#000;box-shadow:0 1px 3px rgba(255,255,255,.22)}
-@media(max-width:760px){html body :is(#app,#band) .mpav{max-width:286px}}
 /* Recent shelves */
-html body .mprec .bkexm{margin-top:18px}
-html body .mprec .bkexm:first-child{margin-top:12px}
+html body .mprec .bkexm{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+html body .mprec .bkexm:first-child{margin-top:12px;padding-top:0;border-top:0}
+html body .mprec .mprc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important}
+html body .mprec .mprc>.bkexa{margin:1px 1px 0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+html body .mprc.drop{--kc:#FF7A7A}html body .mprc .bkexp s{color:var(--mist);margin-right:2px}
+html body .mprc.sold{--kc:var(--mist)}html body .mprc.sold .bkexp b{color:var(--bone)}
+html body .mprc.lot .bkexa{display:grid}
 html body .mprc.b{--kc:var(--kind)}html body .mprc.a{--kc:var(--cobra)}
 html body .mprc>.bkexa{display:block;text-decoration:none}
 html body .mprc>.bkexa>span{display:grid!important;place-items:center;width:100%;height:100%}
@@ -16557,8 +16557,7 @@ function mpActData(key,D,tk){const tf=MPTF.find(t=>t[0]===tk)||MPTF[1],[,,days,n
   {k:'dem',l:'Demand',v:(T.buy/Math.max(1,T.sell)).toFixed(2)+'×',c:pc(sDem),a:sDem,cls:'ka',note:'Buyers for every listing. Above 1×, buyers outnumber sellers and prices tend to rise.',act:['st:none','See what nobody is selling']}]}}
 function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
  let h=`<div class="mptf" role="group" aria-label="Time frame">${MPTF.map(([k,l,,,,sh])=>`<button type="button" class="pill${k===S.tf?' on':''}" aria-pressed="${k===S.tf}" aria-label="${l}" data-mptf="${k}">${sh}</button>`).join('')}</div>`;
- const av=S.av==='rec'?'rec':'stat';h+=`<div class="mpav" role="group" aria-label="Show">${[['rec','Recent'],['stat','Statistics']].map(([k,l])=>`<button type="button" class="${k===av?'on':''}" aria-pressed="${k===av}" data-mpav="${k}">${l}</button>`).join('')}</div>`;
- if(av==='rec')return h+mpRecent(key,S,A,E);
+ if(S.t==='rec')return h+mpRecent(key,D,S,A,E);
  h+=`<div class="mpstats">${A.tiles.filter(t=>!t.hide).map(t=>`<button type="button" class="mpst" data-mpst="${t.k}" aria-label="${esc(t.l)}: ${E?'none yet':esc(t.v)}. Open the chart"><small>${t.l}</small><b class="${t.cls}">${E?(t.money?'–':'0'):t.v}</b>${E?'<i>Be the first</i>':mpPct(t.c)}${E?'':mpSpark(t.a,t.cls||(t.c>=0?'up':'dn'),t.bars)}</button>`).join('')}</div>`;
  if(E){const n2=C.n2,q=(t,w,cls)=>`<section class="mpcard ${cls||'mplist'}"><h3 class="mph2">${t}</h3>${mpQuiet(w)}</section>`;
   h+=`<div class="mpgrid2">${q('Market index','the market index, how prices across these '+n2+' are moving','mpchc')}${q('Buyers and sellers','how many buyers and sellers are here over time','mpchc')}</div>`;
@@ -16584,17 +16583,42 @@ function mpAct(key,D,E,S){const C=MPCFG[key],A=mpActData(key,D,S.tf);
  A.pk=pk;A.rv=rv;S._A=A;return h}
 /* RECENT (JD, Dec 17): the Activity tab's other view. Shelves of the listings posted in the time frame, newest first, swiped
    sideways like Explore baskets; each card goes to the listing or the item's market */
-function mpRecent(key,S,A,E){const B=(!E&&S._rb)||{a:[],b:[]},hrs=A.tf[2]*24,per=A.tf[1],MAX=24;
- const card=(x,kind,sd)=>{const pk=regPost(kind,x);if(goneOf(pk)==='sold')return '';const w=byOf(x,pk),W=sd==='a';let art='';try{art=x.th?x.th():''}catch(e){}
-  if(!art)art=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;
-  const note=W?'will pay':x.vs!=null&&x.vs<-.005?Math.round(-x.vs*100)+'% under fair value':'asking';
-  return `<div class="bkexc mprc ${sd}"><a class="bkexa n1" href="#post-${pk}" data-from="${pk}" aria-label="${esc(x.t)}, ${W?'wanted':'for sale'} at ${esc(x.pt||money(x.price))}"><span>${art}</span><em class="bkexk">${W?'Wanted':'For sale'}</em></a>
-   <span class="bkexb"><a class="bkext" href="#post-${pk}">${esc(x.t)}</a><small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(x.pt||money(x.price))}</b><i>${note}</i></span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}</span>
-   <span class="mprcb"><a class="mprcl" href="#post-${pk}" aria-label="Go to this listing">Listing</a><a class="mprcm" href="${x.href}" aria-label="Go to the ${esc(x.t)} market">Market</a></span></span></div>`};
- const SH=[['b','offers','Recent seller listings','for sale'],['a','wants','Recent want listings','wanted']];
- return `<div class="mprec">${SH.map(([sd,kind,ttl,wd])=>{const L=(B[sd]||[]).filter(x=>x.href&&x.age!=null&&x.age<=hrs).sort((p,q)=>p.age-q.age),V=L.slice(0,MAX).map(x=>card(x,kind,sd)).filter(Boolean);
-  return `<section class="bkexm mprecm ${sd}" aria-label="${ttl}"><div class="bkexmh"><span class="bkexmt"><b>${ttl}</b><small>${L.length?`${fmt(L.length)} posted in the last ${per}${L.length>MAX?`, newest ${MAX} here`:''}`:`Nothing new ${wd} in the last ${per}`}</small></span></div>
-   ${V.length?`<div class="bkexr"><button type="button" class="bkexar l" data-exs="-1" aria-label="Back">‹</button><div class="bkexsc">${V.join('')}</div><button type="button" class="bkexar r" data-exs="1" aria-label="More">›</button></div>`:`<p class="mprecq">${A.tf[0]==='1y'?'Nobody has posted here yet.':'Try a longer time frame above.'}</p>`}</section>`}).join('')}</div>`}
+function mpRecent(key,D,S,A,E){const B=(!E&&S._rb)||{a:[],b:[]},hrs=A.tf[2]*24,per=A.tf[1],MAX=24;
+ const inP=x=>x.href&&x.age!=null&&x.age<=hrs,P={a:(B.a||[]).filter(inP),b:(B.b||[]).filter(inP)},PK=new Map(),pk=(x,sd)=>{if(!PK.has(x))PK.set(x,regPost(sd==='a'?'wants':'offers',x));return PK.get(x)};
+ const live=(x,sd)=>goneOf(pk(x,sd))!=='sold',PX=x=>x.pt||money(x.price),r5=v=>Math.round(v/5)*5;
+ /* sample "sold" picks come off the live shelves so an item never shows as both sold and for sale */
+ const SOLD=new Set([...P.b,...P.a].filter(x=>!x.np&&!x.mine&&rng('rsold'+x.href+x.age+x.price)()<.09));
+ const OPEN=new Set([...P.b,...P.a].filter(x=>!SOLD.has(x)&&!x.mine&&rng('ropen'+x.href+x.age+x.price)()<.07));
+ const ok=sd=>x=>live(x,sd)&&!SOLD.has(x)&&!OPEN.has(x);
+ const bid={},ask={};(B.a||[]).forEach(x=>{if(!x.np&&(bid[x.href]==null||x.price>bid[x.href]))bid[x.href]=x.price});(B.b||[]).forEach(x=>{if(!x.np&&(ask[x.href]==null||x.price<ask[x.href]))ask[x.href]=x.price});
+ const W=new Set((st.watch||[]).map(w=>w.ref));
+ const art=x=>{let a='';try{a=x.th?x.th():''}catch(e){}return a||`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`};
+ const card=(x,sd,o={})=>{const k=pk(x,sd),w=byOf(x,k),Wt=sd==='a',lst=o.sold?'':`#post-${k}`,tag=o.tag||(Wt?'Wanted':'For sale');
+  const note=o.note!=null?o.note:Wt?'will pay':x.vs!=null&&x.vs<-.005?Math.round(-x.vs*100)+'% under fair value':'asking';
+  const A_=lst?`<a class="bkexa n1" href="${lst}" data-from="${k}" aria-label="${esc(x.t)}, ${esc(tag.toLowerCase())}, ${esc(o.price||PX(x))}">`:`<a class="bkexa n1" href="${x.href}" data-mpmode="market" aria-label="${esc(x.t)} market">`;
+  return `<div class="bkexc mprc ${o.cls||sd}">${A_}<span>${art(x)}</span><em class="bkexk">${esc(tag)}</em></a>
+   <span class="bkexb">${lst?`<a class="bkext" href="${lst}">${esc(x.t)}</a>`:`<a class="bkext" href="${x.href}" data-mpmode="market">${esc(x.t)}</a>`}<small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(o.price||PX(x))}</b><i>${note}</i></span><span class="bkexo">${o.sold?`Sold ${ago(x.age)}${x.d!=null?` · ${x.d} mi`:''}`:`<i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}`}</span>
+   <span class="mprcb">${lst?`<a class="mprcl" href="${lst}" aria-label="Go to this listing">Listing</a>`:''}<a class="mprcm" href="${x.href}" data-mpmode="market" aria-label="Go to the ${esc(x.t)} market">Market</a></span></span></div>`};
+ const both=f=>[...P.b.filter(ok('b')).filter(f).map(x=>[x,'b']),...P.a.filter(ok('a')).filter(f).map(x=>[x,'a'])];
+ const newest=(p,q)=>p.age-q.age;
+ const SH=[];
+ SH.push({t:'Recent seller listings',w:'for sale',keep:1,L:P.b.filter(ok('b')).sort(newest).map(x=>card(x,'b'))});
+ SH.push({t:'Recent want listings',w:'wanted',keep:1,L:P.a.filter(ok('a')).sort(newest).map(x=>card(x,'a'))});
+ SH.push({t:'Price drops',sub:'Sellers who lowered their price',w:'price drops',L:P.b.filter(ok('b')).filter(x=>!x.np&&rng('pdrop'+x.href+x.age+x.price)()<.2).sort(newest).map(x=>{const was=r5(x.price*(1.06+rng('pdw'+x.href+x.age)()*.14));return card(x,'b',{tag:'Price drop',cls:'b drop',note:`<s>${money(was)}</s> ${Math.round((1-x.price/was)*100)}% off`})})});
+ SH.push({t:'Best deals',sub:'Furthest under fair value',w:'deals under fair value',L:P.b.filter(ok('b')).filter(x=>!x.np&&x.vs!=null&&x.vs<=-.03).sort((p,q)=>p.vs-q.vs).map(x=>card(x,'b',{tag:'Deal'}))});
+ SH.push({t:'Closest to a deal',sub:'Prices within reach of the other side',w:'near-deals',L:both(x=>!x.np).map(([x,sd])=>{const o=sd==='b'?bid[x.href]:ask[x.href];if(o==null)return null;const g=sd==='b'?x.price-o:o-x.price;return g<0||g/x.price>.15?null:{x,sd,g,r:g/x.price}}).filter(Boolean).sort((p,q)=>p.r-q.r).map(({x,sd,g})=>card(x,sd,{note:g<=0?(sd==='b'?'matches a buyer':'matches a seller'):`${money(g)} from a ${sd==='b'?'buyer':'seller'}`}))});
+ SH.push({t:'Near you',sub:'Within 40 miles',w:'listings within 40 miles',L:both(x=>x.d!=null&&x.d<=40).sort((p,q)=>p[0].d-q[0].d).map(([x,sd])=>card(x,sd))});
+ SH.push({t:'On your watchlist',sub:'New posts for items you watch',w:'posts for items you watch',hint:'Watch items in this market and their new listings show up here.',L:both(x=>W.has(hrefRef(x.href))).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd))});
+ const LTS=(S._lt||[]).filter(o=>!o.c.mine&&(o.c.days||0)*24<=hrs).sort((p,q)=>(p.c.days||0)-(q.c.days||0));
+ SH.push({t:'New lots and want lists',sub:'Baskets posted as one deal',w:'lots or want lists',L:LTS.map(({c,cc,g})=>{const Wt=bkWant(c),n=cc.live.length,mi=2+Math.floor(rng('lotd'+c.id)()*22);
+  return `<div class="bkexc mprc ${Wt?'a':'b'} lot"><a class="bkexa n${Math.min(4,n)}" href="#basket-${esc(c.id)}" aria-label="${esc(lotName(c,cc))}">${cc.live.slice(0,4).map(x=>`<span>${x.art}</span>`).join('')}<em class="bkexk">${Wt?'Want list':'Lot'}</em></a>
+   <span class="bkexb"><a class="bkext" href="#basket-${esc(c.id)}">${esc(lotName(c,cc))}</a><small class="mprcs">${trN(n,'piece')}${g?' · '+esc(g):''}</small><span class="bkexp"><b>${askT(cc)}</b><i>${Wt?'for all':cc.save>0?cc.save+'% under fair value':'for all'}</i></span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(ini(c.owner))}</i>${esc(c.owner)} · ${mi} mi · ${lotAge(c.days||0)}</span>
+   <span class="mprcb"><a class="mprcl" href="#basket-${esc(c.id)}" aria-label="Go to this ${Wt?'want list':'lot'}">${Wt?'Want list':'Lot'}</a></span></span></div>`})});
+ SH.push({t:'Recently sold',sub:'Deals done here',w:'sales',L:[...SOLD].map(x=>[x,P.b.includes(x)?'b':'a']).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd,{sold:1,tag:'Sold',cls:sd+' sold',price:money(r5(x.price*(sd==='b'?.97:1.02))),note:'sold for'}))});
+ SH.push({t:'Open to offers',sub:'Name your price or offer a trade',w:'open listings',L:[...OPEN].map(x=>[x,P.b.includes(x)?'b':'a']).filter(([x,sd])=>live(x,sd)).sort((p,q)=>newest(p[0],q[0])).map(([x,sd])=>card(x,sd,{tag:'Open',cls:sd+' open',price:'Open',note:sd==='a'?'to price or trade':'to offers or trade'}))});
+ return `<div class="mprec">${SH.map(({t,sub,w,L,hint,keep})=>{const V=L.filter(Boolean),n=V.length;if(!n&&!keep&&!hint)return '';
+  return `<section class="bkexm mprecm" aria-label="${t}"><div class="bkexmh"><span class="bkexmt"><b>${t}</b><small>${n?`${sub?sub+' · ':''}${fmt(n)} in the last ${per}${n>MAX?`, newest ${MAX} here`:''}`:hint||`No ${w} in the last ${per}`}</small></span></div>
+   ${n?`<div class="bkexr"><button type="button" class="bkexar l" data-exs="-1" aria-label="Back">‹</button><div class="bkexsc">${V.slice(0,MAX).join('')}</div><button type="button" class="bkexar r" data-exs="1" aria-label="More">›</button></div>`:(hint?'':`<p class="mprecq">${A.tf[0]==='1y'?'Nothing here yet.':'Try a longer time frame above.'}</p>`)}</section>`}).join('')}</div>`}
 /* sample watch and view counts for the Activity cards: watchers follow how much a machine is talked about (reviews),
    views scale with the period; your own watchlist adds you to the count */
 function mpWV(key,D,tk,A){const days=A.tf[2],R=rng('mpwv'+key+tk+D.W.key),sw=Math.min(.6,.05+days/365*.5);
@@ -16661,10 +16685,10 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  if(!el.isConnected)return;
  if(!app.querySelector('[data-mpempty]')){const nt=[...app.querySelectorAll('p.note')].pop();if(nt){nt.insertAdjacentHTML('beforeend',' '+mpNote(key));mpBindNote(key)}}
  try{mpExamples(key,D)}catch(e){}
- const T=[['act','Activity'],['top','Top 100'],['st','Trends'],['lots','Lots'],['rv','Reviews']];
- const LT=S.t==='lots'?await mpLots(key):null;if(!el.isConnected)return;
- if(S.t==='act'&&S.av==='rec'&&!E){try{S._rb=await C.band()}catch(e){S._rb=null}if(!el.isConnected)return}
- const body=S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
+ const T=[['rec','Recent'],['act','Stats'],['top','Top 100'],['st','Trends'],['lots','Lots'],['rv','Reviews']];
+ const LT=S.t==='lots'||S.t==='rec'?await mpLots(key):null;if(!el.isConnected)return;
+ if(S.t==='rec'&&!E){try{S._rb=await C.band()}catch(e){S._rb=null}S._lt=LT;if(!el.isConnected)return}
+ const body=S.t==='rec'?mpAct(key,D,E,S):S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
  el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
  try{mpGrip()}catch(e){}
  /* (JD, Dec 17) changing tab keeps the board where it is: before the redraw the panel is held just tall enough that the page can stay
@@ -16675,7 +16699,6 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
  el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;re()});
- el.querySelectorAll('[data-mpav]').forEach(x=>x.onclick=()=>{if((S.av==='rec'?'rec':'stat')===x.dataset.mpav)return;S.av=x.dataset.mpav;re()});
  el.querySelectorAll('.mprec .bkexr').forEach(r=>{const sc=r.querySelector('.bkexsc'),L=r.querySelector('.l'),Rt=r.querySelector('.r');
   const upd=()=>{const m=sc.scrollWidth-sc.clientWidth;r.classList.toggle('can',m>4);L.disabled=sc.scrollLeft<4;Rt.disabled=sc.scrollLeft>m-4;r.classList.toggle('atl',sc.scrollLeft<4);r.classList.toggle('atr',sc.scrollLeft>m-4)};
   r.querySelectorAll('[data-exs]').forEach(b=>b.onclick=()=>sc.scrollBy({left:+b.dataset.exs*Math.max(240,sc.clientWidth*.8),behavior:'smooth'}));
@@ -17380,7 +17403,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
  const clean=()=>{if(ind)ind.remove();ind=null;if(T)T.classList.remove('mptdrag');T=C=N=null;lock=null;on=false};
  addEventListener('touchstart',e=>{on=false;lock=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;
   if(t.clientX<=48||!g.closest)return;const pn=g.closest('body>#app .hotb.mpb');if(!pn||!pn.querySelector('.mptabs'))return;
-  if(g.closest('input,select,textarea,.mptf,.mpav,.mprec .bkexr,.mplmenus,.mplseg,.mpvt,[contenteditable]')||sideScroll(g,pn))return;
+  if(g.closest('input,select,textarea,.mptf,.mprec .bkexr,.mplmenus,.mplseg,.mpvt,[contenteditable]')||sideScroll(g,pn))return;
   sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true},{passive:true});
  addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){on=false;return}
