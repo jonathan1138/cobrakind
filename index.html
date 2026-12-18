@@ -8466,6 +8466,9 @@ html body .rvb>.dph>.hmsp{justify-self:center;padding-left:10px!important;paddin
 /* (JD, Dec 18) a pinned market card shorter than its tab: the list fades out at the card's foot instead of cutting a line in half,
    and has room after its last line so, scrolled to the end, nothing sits in the fade */
 html body #band.mpband .hotb.mpb.mppin>.mppanel{padding-bottom:26px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
+
+/* (JD, Dec 18) a review read from the market's Reviews tab can open that item's own review board */
+html body .rvsheet .rvboard{display:flex;justify-content:center;align-items:center;width:100%;margin:14px 0 2px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -9293,8 +9296,10 @@ function openReview(r){const box=$('#intm');const ag=()=>st.agreed.has(r.agKey);
   <blockquote class="rvq">${esc(r.text)}</blockquote>
   <p class="rvcount"><b>▲ ${fmt(r.p+(on&&!r.self?1:0))}</b> ${(r.p+(on&&!r.self?1:0))===1?'person agrees':'people agree'}${on&&!r.self?', you included':''}</p>
   <div class="rvby">${r.avh}<div><b>${r.prof?`<a class="rvwho" href="${r.prof}" data-close="1">${esc(r.who)}</a>`:esc(r.who)}${r.self?' <span class="metag">You</span>':''}</b><small>${r.meta}</small></div>${r.prof?`<a class="pbtn sm rvprof" href="${r.prof}" data-close="1">View profile</a>`:''}</div>
+  ${r.board?`<a class="pbtn rvboard" ${r.board}>Go to this market's review board</a>`:''}
   <div class="sheetft">${r.self?`<span class="rvagn">Your review</span>`:`<button type="button" class="pbtn rvag${on?' on':''}" data-rvag="1" aria-pressed="${on}">${on?'Click to disagree':'Click to agree'}</button>`}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Close</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  {const bd=box.querySelector('.rvboard');if(bd)bd.addEventListener('click',()=>{st.mode='ratings';box.hidden=true})}
   const a=box.querySelector('[data-rvag]');if(a)a.onclick=()=>{const rb=app.querySelector(r.agSel);if(rb)rb.click();else{ag()?st.agreed.delete(r.agKey):st.agreed.add(r.agKey)}draw()}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;box.querySelector('.x').focus({preventScroll:true})}
 /* VIEW COUNTER (Dec 10, JD): every item market page shows how often it was opened, under its title. Counts live in the
@@ -12219,15 +12224,18 @@ async function celebratePost(x,cross){cross=cross||[];
  const line=cross.length?`Your ${want?'want':'listing'} for <b>${t}</b> is on the board at ${pr}, and it crosses the other side of the market.`:want?`Your want for <b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Sellers nearby can see it now, and anyone who has one can reach you in Messages.`
   :`<b>${t}</b> is on the board, ${x.open?'open to offers':'at '+pr}. Buyers nearby can see it now, and anyone who wants it can reach you in Messages.`;
  const dots=Array.from({length:18},(_,i)=>`<i style="--a:${i*20}deg;--d:${60+(i%3)*22}px;--c:${['var(--cobra)','var(--kind)','#fff'][i%3]};--t:${(i%4)*40}ms"></i>`).join('');
+ /* (JD, Dec 18) posted from this item's own market: no "Go to the market", just stay */
+ const here=(()=>{const n=h=>String(h||'').replace(/^#/,'').replace(/-(market|ratings|reviews)$/,'');try{return n(location.hash)===n(mkt)}catch(e){return false}})();
  document.body.insertAdjacentHTML('beforeend',`<div class="celebg" id="celeb"><div class="celeb ${want?'a':'b'}" role="dialog" aria-modal="true" aria-labelledby="celh"><button type="button" class="celx" aria-label="Close">×</button>
   <div class="celburst" aria-hidden="true"><span class="celmark">${want?'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L21 21"/></svg>':'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 L12 3 H20 V11 L11 20 Z"/><circle cx="16" cy="7.5" r="1.4"/></svg>'}</span>${dots}</div>
   <h2 id="celh">${h}</h2><p>${line}</p>
-  <div class="celbtns"><a class="celgo" href="${mkt}">Go to the market</a>${pk?`<a class="celsee" href="#post-${pk}">See your listing</a>`:''}</div>
+  <div class="celbtns">${here?`<button type="button" class="celgo celhere">Stay in this market</button>`:`<a class="celgo" href="${mkt}">Go to the market</a>`}${pk?`<a class="celsee" href="#post-${pk}">See your listing</a>`:''}</div>
   ${C.length?`<div class="celmx ${want?'b':'a'}"><p class="celmxh"><b>Match candidates</b><span>We gave ${C.length===1?'them':'each of them'} a heads-up. Say hi to agree on a deal.</span></p>
   <ul>${C.map(({o,th})=>`<li><span class="av" style="--ac:${o.ac||'#3a4560'}" aria-hidden="true">${esc(o.ini||o.n.slice(0,2))}</span><span class="cmw"><b>${esc(o.n)}</b><small><span class="cmst">★${o.st||3}</span>${o.d?` · ${o.d} mi away`:''}</small></span><b class="cmp">${money(o.p)}</b><a class="cmgo" href="#messages-${th.id}">Message</a></li>`).join('')}</ul></div>`:''}
-  <button type="button" class="celstay">Stay here</button></div></div>`);
+  ${here?'':'<button type="button" class="celstay">Stay here</button>'}</div></div>`);
+
  bg=document.getElementById('celeb');const close=()=>{bg.classList.add('out');setTimeout(()=>bg.remove(),180);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
- bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.celx').onclick=close;bg.querySelector('.celstay').onclick=close;bg.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.remove();removeEventListener('keydown',k)}));
+ bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.celx').onclick=close;bg.querySelectorAll('.celstay,.celhere').forEach(b=>b.onclick=close);bg.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{bg.remove();removeEventListener('keydown',k)}));
  bg.querySelector('.celgo').focus();
 }
 function regPost(kind,x){
@@ -16829,7 +16837,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  if(!el._mpck){el._mpck=1;el.addEventListener('click',e=>{const a=e.target.closest('[data-mpmode]');if(a&&!e.target.closest('[data-hpost]'))st.mode=a.dataset.mpmode})}
  {const go2=b=>mpPostHere(b.dataset.h,b.dataset.hpost,()=>{st.autoPost={h:b.dataset.h.replace(/^#/,''),side:b.dataset.hpost,t:b.dataset.t};st.mode='market';if(location.hash===b.dataset.h)route();else NAV.h=b.dataset.h});el.querySelectorAll('[data-hpost]').forEach(b=>{b.onclick=e=>{e.preventDefault();e.stopPropagation();go2(b)};b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();go2(b)}}})}
  /* reviews open whole, in the review sheet */
- const rvOpen=(x,e,like,key2)=>openReview({like,text:revText(e,like),avh:av(e),who:e.n,prof:'',meta:esc(e.w||''),item:x.t,neg:negWord(C.mk),p:e.p||0,self:false,agKey:'mprv'+key2,agSel:'[data-mpnone]'});
+ const rvOpen=(x,e,like,key2)=>openReview({like,text:revText(e,like),avh:av(e),who:e.n,prof:'',meta:esc(e.w||''),item:x.t,neg:negWord(C.mk),p:e.p||0,self:false,agKey:'mprv'+key2,agSel:'[data-mpnone]',board:mpGo(x,'ratings')});
  el.querySelectorAll('[data-mprv]').forEach(c=>{const s=c.dataset.mprv[0],j=+c.dataset.mprv.slice(1),r=(s==='l'?D.F.g:D.F.u)[j];if(!r)return;const f=()=>rvOpen(r.x,r.e,s==='l',r.x.k+s+j);c.onclick=f;c.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();f()}}});
  {const t=el.querySelector('[data-mptoprv]');if(t&&S._A&&S._A.rv)t.onclick=()=>rvOpen(S._A.pk,S._A.rv,true,S._A.pk.k+'top')}
 }
@@ -17704,11 +17712,16 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  const isT=e=>!!e&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type)));
  /* sit just above the keyboard. iOS shrinks innerHeight with the keyboard, so measure from the visual viewport's own bottom edge
     (top = its offset + height) instead of from the layout bottom, which is hidden under the keyboard (JD, Dec 16) */
- const place=()=>{const v=window.visualViewport;const h=b.offsetHeight||40;
-  if(v){b.style.bottom='auto';b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px'}else{b.style.top='auto';b.style.bottom='10px'}};
+ /* (JD, Dec 18) some web views (the Claude app's viewer) never shrink the visible area for the keyboard: then the button sits
+    just above the field being typed in, at the right edge, where it is always on screen */
+ const place=()=>{const v=window.visualViewport;const h=b.offsetHeight||40,a=document.activeElement;b.style.bottom='auto';
+  const kb=v&&v.height<innerHeight*.86;
+  if(kb){b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';return}
+  if(isT(a)){const r=a.getBoundingClientRect(),hd=document.querySelector('body>header'),top0=(hd?hd.getBoundingClientRect().bottom:0)+6;let t=r.top-h-8;if(t<top0)t=Math.min(r.bottom+8,innerHeight-h-10);b.style.top=Math.round(t)+'px';return}
+  if(v)b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';else{b.style.top='auto';b.style.bottom='10px'}};
  const settle=()=>{place();[60,180,350,600].forEach(t=>setTimeout(place,t))};
  document.addEventListener('focusin',e=>{if(isT(e.target)){b.hidden=false;settle()}});
- addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true});
+ addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true});document.addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true,capture:true});
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isT(document.activeElement))b.hidden=true},80));
  if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());

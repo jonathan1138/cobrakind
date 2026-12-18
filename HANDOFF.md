@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797616308-8e5d
+  - Latest version: 1797617766-deed
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3028,3 +3028,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - 2026-12-18: Recent cards draw art for the first 5 a shelf (later ones fade in, IO margin 640px); card-level content-visibility removed (shelves keep it). Review board headings read "Positive N" / "N Negative" on every review board (buttons stay Good Stuff / Ugh). Live 1797613120-d02b.
 - 2026-12-18: cover flicker: SVG defs ids were duplicated (page pictures via ckPic/snapPut, imgShow overlay, cached drawings reused as thumbnails). ckUniq() renames defs ids (SVGDEF: gradients/clip/pattern/mask/filter/symbol/marker) in each picture (called in ckBake), imgShow overlay ids get o_ prefix, and a body MutationObserver uniquifies every added drawing (skips .ckpushl/.ckunder/.ulapp/.ckclosing). Duplicates now 0 at rest and during slides. Pinned market/basket cards use --ckvh (measured innerHeight/visualViewport) instead of 100dvh, which came out ~half height in the Claude iPhone viewer. Live 1797615260-70af.
 - 2026-12-18: covers no longer change after a page shows: d2get registers its layout-group load in D2WAIT, route() awaits those (max 600ms) before dispatching ck:routed, so the first drawing is the real layout (was synth then d2redraw). "I have it" buttons now "Sell Mine" (board, deal, dock). Live 1797616308-8e5d.
+
+### Dec 18 (b)
+- Drawings: ids made unique in the text (svgU in imgShow); the live MutationObserver that renamed ids was removed (Safari left drawings blank).
+- Pinned market card floor: max(--ckvh − --mpcut, --ckvh − --ckhd − --tbh − 4px), so it always reaches the tab bar.
+- New-listing pop-up: when posted from that item's own market, "Stay in this market" (closes) replaces "Go to the market", and "Stay here" is gone.
+- Review sheet opened from a market's Reviews tab: "Go to this market's review board" (opens the item in ratings mode).
+- Keyboard Done button: when the web view doesn't shrink for the keyboard (Claude app viewer), it sits just above the field being typed in.
