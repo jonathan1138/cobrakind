@@ -8426,7 +8426,8 @@ html body .w .figs.f4 .d.dch.up{color:var(--upc,#5FC86E)!important}
 html body .w .figs.f4 .d.dch.dn{color:var(--dnc,#E5604F)!important}
 html body .dpb .dpact{margin:0 0 12px!important}
 html body .dpb>.dph{margin-bottom:10px!important}
-html body .dpb>.dph>.a,html body .dpb>.dph>.b{justify-self:center;text-align:center!important}
+html body .dpb>.dph>.a{justify-self:start!important;text-align:left!important;transform:none!important}
+html body .dpb>.dph>.b{justify-self:end!important;text-align:right!important;transform:none!important}
 @media(max-width:760px){
  html body .w .figs.f4{height:44px!important}
  html body #app .w:has(>.book.gbk) .ghead.ghead{padding-bottom:32px!important}
@@ -8439,7 +8440,6 @@ html body .rvb .dpact{display:grid;grid-template-columns:1fr 1fr;align-items:cen
 html body #app .book.dpon .rvb .dpact>.bkd.a{justify-self:start;width:136px!important}
 html body #app .book.dpon .rvb .dpact>.bkd.b{justify-self:end;width:136px!important}
 html body .rvb>.dph{margin-bottom:10px!important}
-html body .rvb>.dph>.a,html body .rvb>.dph>.b{justify-self:center;text-align:center!important}
 html body .w .ghead .gsegrow{border-top:0!important}
 /* Recent stays light (a swipe back lays out a picture of the whole page): shelves and cards off the screen are not drawn until near */
 html body .mprec .bkexm.mprecm{content-visibility:auto;contain-intrinsic-size:auto 417px}
@@ -8454,6 +8454,17 @@ html body .mprc .mpartl{display:block;width:100%;height:100%;background:rgba(255
  html body .w>p.crumb.crumb{padding-top:9px!important;padding-bottom:7px!important}
  html body .w .ghead .gsegrow{padding-top:6px!important}
 }
+
+/* (JD, Dec 18) Spread reads as one word with its figure; the Recent | Stats ... switch sits midway between the info bar and the pickers */
+html body .hmsp b.sp0{margin-left:1px!important}
+html body .dpb>.dph>.a,html body .dpb>.dph>.b{white-space:nowrap}
+html body .dpb>.dph{column-gap:6px}
+html body .rvb>.dph{grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:8px}
+html body .rvb>.dph>.hmsp{justify-self:center;padding-left:10px!important;padding-right:10px!important;white-space:nowrap}
+@media(max-width:760px){html body .w .ghead .gsegrow{margin-top:0!important;padding-top:2px!important}}
+/* (JD, Dec 18) a pinned market card shorter than its tab: the list fades out at the card's foot instead of cutting a line in half,
+   and has room after its last line so, scrolled to the end, nothing sits in the fade */
+html body #band.mpband .hotb.mpb.mppin>.mppanel{padding-bottom:26px!important;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
 </style>
 </head>
 <body>
@@ -13351,7 +13362,7 @@ function dealLadder(th){if(!th||isJobTh(th))return null;const want=th.about.side
 function dealStrip(th){const G=dealLadder(th);if(!G)return '';
  if(G.deal!=null)return `<div class="ngstrip done"><span class="a"><small>Buyer</small><b>${esc(G.buyer)}</b></span><span class="ngmid"><i class="ngl1"></i><span class="hmsp ok">Deal <b>${money(G.deal)}</b></span><i class="ngl2"></i></span><span class="b"><small>Seller</small><b>${esc(G.seller)}</b></span></div>`;
  const sp=G.ask-G.bid;
- return `<div class="ngstrip" role="img" aria-label="${esc(G.buyer)} at ${money(G.bid)}, ${esc(G.seller)} at ${money(G.ask)}, ${sp>0?money(sp)+' apart':'prices meet'}"><span class="a"><small>${esc(G.buyer)}</small><b>${money(G.bid)}</b></span><span class="ngmid"><i class="ngl1"></i><span class="hmsp${sp<=0?' ok':''}">${sp>0?`Spread <b>${money(sp)}</b>`:'Prices meet'}</span><i class="ngl2"></i></span><span class="b"><small>${esc(G.seller)}</small><b>${money(G.ask)}</b></span></div>`}
+ return `<div class="ngstrip" role="img" aria-label="${esc(G.buyer)} at ${money(G.bid)}, ${esc(G.seller)} at ${money(G.ask)}, ${sp>0?money(sp)+' apart':'prices meet'}"><span class="a"><small>${esc(G.buyer)}</small><b>${money(G.bid)}</b></span><span class="ngmid"><i class="ngl1"></i><span class="hmsp${sp<=0?' ok':''}">${sp>0?`Spread<b class="sp0">${money(sp)}</b>`:'Prices meet'}</span><i class="ngl2"></i></span><span class="b"><small>${esc(G.seller)}</small><b>${money(G.ask)}</b></span></div>`}
 function dealCard(th){const G=dealLadder(th);if(!G)return '';
  const ago=ts=>{if(!ts)return '';const m=Math.max(1,Math.round((Date.now()-ts)/6e4));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
  const V=G.S.map(s=>s.p),lo=Math.min(...V),hi=Math.max(...V),pos=v=>Math.round(hi>lo?18+64*(v-lo)/(hi-lo):50);
@@ -13359,9 +13370,9 @@ function dealCard(th){const G=dealLadder(th);if(!G)return '';
  const rows=G.S.map((s,k)=>{const dl=s.s==='deal';if(s.s==='ask')ask=s.p;else if(s.s==='bid')bid=s.p;else{bid=ask=s.p}
   const sp=bid!=null&&ask!=null?ask-bid:null;if(first==null&&sp!=null&&!dl)first=sp;
   return `<div class="ngr${dl?' ngdone':''}" style="--d:${Math.min(k,8)}"><div class="ngtrack" aria-hidden="true"><i class="nga" style="--p:${bid==null?0:pos(bid)}%"></i><i class="ngb" style="--p:${ask==null?100:pos(ask)}%"></i>${bid!=null?`<b class="ngpa" style="--p:${pos(bid)}%">${money(bid)}</b>`:''}${ask!=null&&!dl?`<b class="ngpb" style="--p:${pos(ask)}%">${money(ask)}</b>`:''}</div>
-   <div class="ngmeta"><span>${esc(s.t)} ${s.s!=='deal'?`<span class="vh">at ${money(s.p)}</span>`:''}<small>${ago(s.ts)}</small></span><span class="hmsp${dl?' ok':''}">${dl?`Deal <b>${money(s.p)}</b>`:sp==null?(s.s==='ask'?'Asking':'Wanting'):`Spread <b>${money(sp)}</b>`}</span></div></div>`}).join('');
+   <div class="ngmeta"><span>${esc(s.t)} ${s.s!=='deal'?`<span class="vh">at ${money(s.p)}</span>`:''}<small>${ago(s.ts)}</small></span><span class="hmsp${dl?' ok':''}">${dl?`Deal <b>${money(s.p)}</b>`:sp==null?(s.s==='ask'?'Asking':'Wanting'):`Spread<b class="sp0">${money(sp)}</b>`}</span></div></div>`}).join('');
  const now=G.deal!=null?0:G.ask-G.bid;
- return `<div class="hmbook dpb ngb2"><div class="hmobh dph"><span class="a">${esc(G.buyer)} <small>buying</small></span><span class="hmsp${G.deal!=null?' ok':''}">${G.deal!=null?`Deal <b>${money(G.deal)}</b>`:`Spread <b>${money(first==null?now:first)}${first!=null&&first!==now?' → '+money(now):''}</b>`}</span><span class="b"><small>selling</small> ${esc(G.seller)}</span></div><div class="ngl">${rows}</div>
+ return `<div class="hmbook dpb ngb2"><div class="hmobh dph"><span class="a">${esc(G.buyer)} <small>buying</small></span><span class="hmsp${G.deal!=null?' ok':''}">${G.deal!=null?`Deal <b>${money(G.deal)}</b>`:`Spread<b class="sp0">${money(first==null?now:first)}${first!=null&&first!==now?' → '+money(now):''}</b>`}</span><span class="b"><small>selling</small> ${esc(G.seller)}</span></div><div class="ngl">${rows}</div>
   <div class="hmft dpft"><div><small>${esc(G.buyer)}</small><b>${money(G.deal!=null?G.deal:G.bid)}</b></div><div class="hmspw"><small>${G.deal!=null?'Deal agreed':now>0?money(now)+' to go':'Prices meet'}</small></div><div class="r"><small>${esc(G.seller)}</small><b>${money(G.deal!=null?G.deal:G.ask)}</b></div></div></div>`}
 function flowHist(th){const f=th.with.n.split(' ')[0],L=[],B=th.about.mine?th.about.side==='want':th.about.side!=='want';
  (th.msgs||[]).forEach(m=>{const who=m.from==='me'?'You':f;
@@ -14285,7 +14296,7 @@ async function viewWelcome(){
   const spark=`<svg class="hmspark" width="120" height="34" viewBox="0 0 120 34" aria-hidden="true"><defs><linearGradient id="hmsg" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F5B82E"/><stop offset="1" stop-color="#67E8F9"/></linearGradient><linearGradient id="hmsa" x1="0" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#67E8F9" stop-opacity=".22"/><stop offset="1" stop-color="#67E8F9" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="120" y1="${Y(M.fair).toFixed(1)}" y2="${Y(M.fair).toFixed(1)}" class="hmfair"/> <path d="${path} L${X(pts.length-1).toFixed(1)} 34 L${X(0).toFixed(1)} 34 Z" fill="url(#hmsa)" stroke="none"/><path d="${path}" stroke="url(#hmsg)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="3.2" fill="#67E8F9"/></svg>`;
   return `<a class="hmbook" href="#g-snes-${SI}">
    <div class="hmbh"><span class="hmart" aria-hidden="true">${obj(SG,SN,false,SI)}</span><div><b>${esc(SG.t)}</b><small>Super Nintendo${SG.y?', '+SG.y:''}. Complete in box</small></div><span class="hmtag">Sample market</span></div>
-   <div class="hmobh"><span class="a">Wants <small>${M.wants.length}</small></span><span class="hmsp">Spread <b>${money(M.offers[0].p-M.wants[0].p)}</b></span><span class="b"><small>${M.offers.length}</small> Sellers</span></div>
+   <div class="hmobh"><span class="a">Wants <small>${M.wants.length}</small></span><span class="hmsp">Spread<b class="sp0">${money(M.offers[0].p-M.wants[0].p)}</b></span><span class="b"><small>${M.offers.length}</small> Sellers</span></div>
    <div class="hmob">${rows}</div>
    <div class="hmft"><div><small>Last deal</small><b>${money(last)}</b></div><div class="hmspw">${spark}<small>Recent deals</small></div><div class="r"><small>Fair value</small><b>${money(M.fair)}</b></div></div>
    <span class="hmopen">Open this market ${CHEV}</span></a>`})();
@@ -16673,9 +16684,7 @@ async function mpRecLoad(key){const C=MPCFG[key],S=mpSt(key);if(!C||!C.band||S._
   await nap(did?3000:30000)}})();
 /* (JD, Dec 18) Wants and Sellers sit centred over their own column of the board. The Spread pill sits between them,
    so each is moved out to its column's middle, but never closer than 8px to the pill */
-function dphFit(h){if(!h)return;const fit=()=>{const W=h.clientWidth,sp=h.querySelector('.hmsp'),P=sp?sp.offsetWidth:0;if(!W)return;
-  [['.a',1],['.b',-1]].forEach(([q,d])=>{const e=h.querySelector(q);if(!e)return;const w=e.offsetWidth,now=(W-P)/4,most=(W-P)/2-8-w/2,want=Math.min(W/4,Math.max(now,most));e.style.transform=`translateX(${(d*(want-now)).toFixed(1)}px)`})};
- fit();requestAnimationFrame(fit);try{new ResizeObserver(fit).observe(h)}catch(e){}}
+function dphFit(h){/* (JD, Dec 18, later) the side headings sit flush left and right now: nothing to fit */}
 /* sample watch and view counts for the Activity cards: watchers follow how much a machine is talked about (reviews),
    views scale with the period; your own watchlist adds you to the count */
 function mpWV(key,D,tk,A){const days=A.tf[2],R=rng('mpwv'+key+tk+D.W.key),sw=Math.min(.6,.05+days/365*.5);
@@ -16847,7 +16856,7 @@ function l2Depth(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||st
  let seen=[];try{seen=JSON.parse(localStorage.getItem('ck-l2seen')||'[]')}catch(e){}const id=String(o.id||location.hash),still=seen.includes(id);
  if(!still)try{localStorage.setItem('ck-l2seen',JSON.stringify([...seen,id].slice(-300)))}catch(e){}
  const card=document.createElement('div');card.className='hmbook dpb'+(still?' still':'');
- card.innerHTML=`<div class="dpact"></div><div class="hmobh dph"><span class="a">Wants <small>${L.length}</small></span><span class="hmsp${spread!=null&&spread<=0?' ok':''}">${spread==null?'No spread yet':spread<=0?'Ready to deal':`Spread <b>${money(spread)}</b>`}</span><span class="b"><small>${R.length}</small> Sellers</span></div>
+ card.innerHTML=`<div class="dpact"></div><div class="hmobh dph"><span class="a">Wants <small>${L.length}</small></span><span class="hmsp${spread!=null&&spread<=0?' ok':''}">${spread==null?'No spread yet':spread<=0?'Ready to deal':`Spread<b class="sp0">${money(spread)}</b>`}</span><span class="b"><small>${R.length}</small> Sellers</span></div>
   <div class="hmob dpob">${rows}</div>
   ${N>CAP?`<button type="button" class="dpall" data-dpall="1">Show all ${N} rows</button>`:''}
   <p class="dpkey">Bars show how many want it at that price or more, and how many sell at that price or less.</p>
@@ -16947,7 +16956,7 @@ async function ppSpread(key){let x=POSTREG[key]||st.savedPosts[key];if(!x){try{c
  const b=want?`<span class="lpb${other==null?' none':''}"><small>Lowest ask</small><b>${other!=null?money(other):'None yet'}</b></span>`:`<span class="lpb"><small>${esc(place)}</small><b>${money(p)}</b></span>`;
  /* (JD, Dec 17) a plain card: tapping it no longer leaves the listing for the item's market */
  const s=document.createElement('div');s.className='lpsx';s.setAttribute('role','group');s.setAttribute('aria-label',`${want?'This want':'This price'} ${money(p)}. ${place}. ${other!=null?(want?'Lowest ask ':'Best want ')+money(other)+', spread '+money(Math.max(0,sp)):'Nobody on the other side yet'}`);
- s.innerHTML=`${a}<span class="hmsp${sp!=null&&sp<=0?' ok':''}">${sp==null?'No spread yet':sp<=0?'Ready to deal':`Spread <b>${money(sp)}</b>`}</span>${b}`;
+ s.innerHTML=`${a}<span class="hmsp${sp!=null&&sp<=0?' ok':''}">${sp==null?'No spread yet':sp<=0?'Ready to deal':`Spread<b class="sp0">${money(sp)}</b>`}</span>${b}`;
  /* under the info box, where the facts are (JD, Dec 15); next to the price when there is no info box */
  const fx=app.querySelector('.ppfacts');if(fx){s.classList.add('under');fx.parentNode.insertBefore(s,fx.nextSibling)}else pp.parentNode.insertBefore(s,pp.nextSibling)}
 {const base=viewPost;viewPost=async function(key){const r=await base(key);try{await ppSpread(key)}catch(e){}return r}}
