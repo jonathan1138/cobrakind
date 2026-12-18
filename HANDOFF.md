@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797624624-fe76
+  - Latest version: 1797629280-b3cd
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3060,3 +3060,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Wikipedia vs ours: 4,614 wiki rows; 1,157 unmatched by title → 57 ours under another name, 588 in MAME but excluded (284 catver "Mature", 170 gambling/mahjong/tabletop, 53 non-arcade, 38 MultiGame, 15 mechanical, 8 bootleg, 3 pinball, rest fixed above), 512 not in MAME (most are alternate names of games we have; pre-2000 ones NOT auto-added — too many false "new"). Details: tools/arcade/wiki/mame_not_ours_by_reason.json.
 - Open decision for JD: catver "Mature" games (Gals Panic, Gun Dealer, Canvas Croquis, Goori Goori, Gumbo, Glass …) are excluded by the original "no adult titles" rule.
 - Maker pages (viewArcMaker): cards name the game (title over "year, value"); ≤8 games → one "All N games, oldest first" grid; bigger makers → Best known + "All N games, oldest first" list (was an unlabelled list repeating the shelf).
+
+### Dec 18 (g) — SETS AND SEALED PRODUCTS (Pokémon first; JD greenlit after mockups in tools/mock/sets_mock*, discover_mock*)
+- Model: a set has three parts. Cards (#pkmn-<card>), Sealed products (#pkse-<TCGplayer productId>), Complete set (#pkse-set-<set>). Sealed products are items with their own market; they are not baskets. Products with no set (Trainer Kits, Battle Academy, promo lines, Miscellaneous) sit under "Other products" by line.
+- Data: data/pokemon_sealed.json (2,992 products, 77 KB gz) from tools/tcg/build_pk_sealed.py; inputs fetched by tools/tcg/fetch_tcgcsv.py from tcgcsv.com (JD allowed that host; TCGplayer catalog mirror). Group→set map tools/tcg/pk_tcgcsv_map.json (code+date, name, date; SM Base Set→Sun & Moon). Row [productId, setId|'', lineIdx|-1, name (set prefix trimmed), kind#, TCGplayer market price, date, inside "n|thing|detail;…"]. Kinds: Booster box, Elite Trainer Box, Booster bundle, Booster pack, Premium collection, Collection, Tin, Deck, Blister, Case, Other.
+- App: pkSealed() loader; pkseFair/pkseMarket (sealed conds PKSCL Factory sealed / Damaged box / Opened complete / Opened incomplete; complete set PKCSCL), pkseRatings, pkBox (drawn by kind, no logos/photos; re-inverted in light mode), viewPkse via itemPage (What's inside button after the lede → pkseInside sheet), refs pkse:<id> in hrefRef/collInfo/wlCalc/mpCtx/HREFCAT/market-of-hash.
+- Set page (viewPkmnSet): stats row (cards, sealed, complete set, booster pack) + tabs Cards | Sealed | Complete set (st.pset.tab). Sealed grouped by kind (factory cases last).
+- #pokemon-sealed (viewPkSealedAll): newest sets first (shelves, See all → set Sealed tab), kind chips (one scrolling row on phone), search, Other products lines.
+- Explore switch (generic): XSCOPE[market]={item,box,all} words; xsSw/xsQuick render the switch and the links per scope (delegated click on [data-xs]); Pokémon: Cards | Sealed | All on home, Sealed, All cards and Sets pages. Other markets get it when they get a sealed catalog (Magic next).
+- Search: Pokémon sets and sealed products are indexed; new facet "Cards or sealed" (what: Cards/Sealed/Sets) shown with the Pokémon market filter.
+- Checks: tools/check/sealed/func.py (watchlist, search, want sheet, switch, ETB link) FAILS 0; shots.py for the 9 views × phone/desk × dark/light; err/errL ERR []; swipeback, push, mptabs, l2live, wantart, rvsheet, dockback, sheetup FAILS 0.
+- Not yet: sealed listings in the market's Recent/Stats shelves; Magic sealed; baseball (same model: set, cards, sealed wax/factory sets, complete set; extra By player / By team).

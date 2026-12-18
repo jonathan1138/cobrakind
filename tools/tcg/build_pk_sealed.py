@@ -1,0 +1,78 @@
+# Pokémon sealed products (JD, Dec 18): every boxed product from TCGplayer's catalog as mirrored by tcgcsv.com (category 3).
+# Input: <W>/pk_groups.json, <W>/pk/<groupId>.json (products), <W>/pr_<groupId>.json (prices), <W>/map.json (group -> our set id).
+# Output data/pokemon_sealed.json: {v, src, k:[kinds], g:[other-product lines], P:[[productId, setId or '', lineIdx or -1, name, kind#, price, date, inside]]}
+#   name: the product name without the set name in front; price: TCGplayer market price (0 if none); inside: "n|thing|detail;..." from the product text.
+import json,re,html,os,sys
+W=sys.argv[1] if len(sys.argv)>1 else '/home/claude/work/tcg/'
+OUT=sys.argv[2] if len(sys.argv)>2 else '/home/claude/cobrakind/data/pokemon_sealed.json'
+G={g['groupId']:g for g in json.load(open(W+'pk_groups.json'))['results']}
+MAP={int(k):v for k,v in json.load(open(W+'map.json')).items()}
+SETS={s[0]:s for s in json.load(open('/home/claude/cobrakind/data/pokemon.json'))['sets']}
+MAP.update({1863:next(k for k,s in SETS.items() if s[1]=='Sun & Moon')})
+K=['Booster box','Elite Trainer Box','Booster bundle','Booster pack','Premium collection','Collection','Tin','Deck','Blister','Case','Other']
+def kind(n):
+    l=n.lower()
+    if re.search(r'\bcase\b',l):return 9
+    if 'booster box' in l or 'booster display' in l or 'half booster' in l:return 0
+    if 'elite trainer' in l:return 1
+    if 'booster bundle' in l or 'build & battle' in l or 'build and battle' in l:return 2
+    if 'blister' in l or 'checklane' in l:return 8
+    if re.search(r'\btins?\b',l):return 6
+    if 'booster pack' in l or re.search(r'\bpack$',l) or re.search(r'\bpack\b',l) and 'collection' not in l:return 3
+    if 'premium' in l:return 4
+    if 'deck' in l or 'trainer kit' in l or 'battle academy' in l:return 7
+    if 'collection' in l or re.search(r'\bbox\b',l) or 'bundle' in l:return 5
+    return 10
+def short(n,g):
+    n=html.unescape(n);n=re.sub(r'^(Pokémon|Pokemon)\s+(TCG:?\s+)?','',n)
+    for k in sorted({g['name'],re.sub(r'^[A-Za-z0-9.]+: ','',g['name']),re.sub(r'^(SM|XY|SWSH|SV) - ','',g['name']),re.sub(r'^EX ','',g['name'])},key=len,reverse=True):
+        if n.lower().startswith(k.lower()+' '):n=n[len(k)+1:];break
+    return n.strip(' -:')
+def inside(t,setn=''):
+    t=html.unescape(t or '');t=re.sub(r'<br\s*/?>|</?p>|</li>|<li>','\n',t);t=re.sub(r'<[^>]+>','',t)
+    L=[]
+    for line in t.split('\n'):
+        line=line.strip()
+        if not re.match(r'^[•\-\*·]\s*',line):continue
+        line=re.sub(r'^[•\-\*·]\s*','',line).strip()
+        if not line:continue
+        m=re.match(r'^(\d+)\s*(?:x\s*)?(.*)$',line,re.I)
+        n,thing=(m.group(1),m.group(2)) if m else ('1',line)
+        thing=re.sub(r'\s+',' ',thing).strip().rstrip('.')
+        thing=re.sub(r'^-?\s*(ct|count)\.?\s+','',thing,flags=re.I);thing=re.sub(r'^(Pok[eé]mon TCG:?\s*)','',thing,flags=re.I)
+        for k in sorted({setn,re.sub(r'^[A-Za-z0-9.]+: ','',setn),re.sub(r'^(SM|XY|SWSH|SV) - ','',setn)},key=len,reverse=True):
+            if k and thing.lower().startswith(k.lower()+' '):thing=thing[len(k)+1:];break
+        thing=thing[0].upper()+thing[1:] if thing else thing
+        det='';m2=re.search(r'\(([^()]*)\)\s*$',thing)
+        if m2:det=m2.group(1);thing=thing[:m2.start()].strip()
+        L.append(f"{n}|{thing[:70]}|{det[:60]}")
+    return ';'.join(L[:14])
+P=[];lines=[]
+for gid,g in G.items():
+    f=W+f'pk/{gid}.json'
+    if not os.path.exists(f):continue
+    try:prods=json.load(open(f))['results']
+    except Exception:continue
+    pr={}
+    try:pr={p['productId']:p for p in json.load(open(W+f'pr_{gid}.json'))['results']}
+    except Exception:pass
+    sid=MAP.get(gid,'')
+    for p in prods:
+        ex={e['name']:e['value'] for e in p.get('extendedData',[])}
+        if 'Number' in ex or 'Rarity' in ex or 'code card' in p['name'].lower():continue
+        price=0
+        q=pr.get(p['productId'])
+        if q:price=round(q.get('marketPrice') or q.get('midPrice') or 0,2)
+        li=-1
+        if not sid:
+            ln=g['name']
+            if ln not in lines:lines.append(ln)
+            li=lines.index(ln)
+        d=((p.get('presaleInfo') or {}).get('releasedOn') or g.get('publishedOn') or '')[:10]
+        P.append([p['productId'],sid,li,short(p['name'],g),kind(p['name']),price,d,inside(ex.get('CardText',''),g['name'])])
+P.sort(key=lambda r:(r[6],r[0]),reverse=True)
+D={'v':'TCGplayer catalog via tcgcsv.com','src':'TCGplayer product catalog (names, kinds, contents, market prices), mirrored daily by tcgcsv.com','k':K,'g':lines,'P':P}
+s=json.dumps(D,separators=(',',':'),ensure_ascii=False);open(OUT,'w').write(s)
+import collections,gzip
+print(len(P),'products',len(s),'bytes',len(gzip.compress(s.encode())),'gz; in sets',sum(1 for r in P if r[1]),'other lines',len(lines))
+print(collections.Counter(K[r[4]] for r in P).most_common())
