@@ -1,3 +1,4 @@
+# Sealed products (JD, Dec 18), Pokémon and Magic. Usage: build_pk_sealed.py <workdir/> <out.json> [pokemon|mtg]
 # Pokémon sealed products (JD, Dec 18): every boxed product from TCGplayer's catalog as mirrored by tcgcsv.com (category 3).
 # Input: <W>/pk_groups.json, <W>/pk/<groupId>.json (products), <W>/pr_<groupId>.json (prices), <W>/map.json (group -> our set id).
 # Output data/pokemon_sealed.json: {v, src, k:[kinds], g:[other-product lines], P:[[productId, setId or '', lineIdx or -1, name, kind#, price, date, inside]]}
@@ -7,10 +8,33 @@ W=sys.argv[1] if len(sys.argv)>1 else '/home/claude/work/tcg/'
 OUT=sys.argv[2] if len(sys.argv)>2 else '/home/claude/cobrakind/data/pokemon_sealed.json'
 G={g['groupId']:g for g in json.load(open(W+'pk_groups.json'))['results']}
 MAP={int(k):v for k,v in json.load(open(W+'map.json')).items()}
-SETS={s[0]:s for s in json.load(open('/home/claude/cobrakind/data/pokemon.json'))['sets']}
-MAP.update({1863:next(k for k,s in SETS.items() if s[1]=='Sun & Moon')})
+GAME=sys.argv[3] if len(sys.argv)>3 else 'pokemon'
+if GAME=='pokemon':
+    SETS={s[0]:s for s in json.load(open('/home/claude/cobrakind/data/pokemon.json'))['sets']}
+    MAP.update({1863:next(k for k,s in SETS.items() if s[1]=='Sun & Moon')})
 K=['Booster box','Elite Trainer Box','Booster bundle','Booster pack','Premium collection','Collection','Tin','Deck','Blister','Case','Other']
+KM=['Booster box','Collector booster box','Bundle','Booster pack','Commander deck','Deck','Secret Lair','Prerelease kit','Gift box','Case','Other']
+MTY={}
+try:
+    _ms=json.load(open('/home/claude/cobrakind/data/mtg/sets.json'));MTY={x[0]:_ms['types'][x[2]] for x in _ms['sets']}
+except Exception:pass
+def kind_mtg(n,sid=''):
+    l=n.lower();ty=MTY.get(sid,'')
+    if re.search(r'\bcase\b',l):return 9
+    if 'secret lair' in l:return 6
+    if 'prerelease' in l:return 7
+    if 'collector booster' in l and ('display' in l or 'box' in l):return 1
+    if re.search(r'(booster|pack|starter|intro|battle pack)s? (box|display)',l) or re.search(r'\bdisplay\b',l) and 'case' not in l and 'pin' not in l:return 0
+    if re.search(r'\b(booster|pack)$',l) or 'booster pack' in l or 'theme booster' in l or 'collector booster' in l or 'blister' in l:return 3
+    if 'bundle' in l or 'fat pack' in l:return 2
+    if 'commander' in l and ('deck' in l or 'precon' in l or 'pack' in l) or ty=='commander' and ('set of' in l or not re.search(r'tin|box|kit',l)):return 4
+    if 'deck' in l or 'starter' in l or 'intro pack' in l or 'quick start' in l or 'two-player' in l or 'guild kit' in l:return 5
+    if re.search(r'\btins?\b',l) or 'draft night' in l or 'land station' in l or 'gift' in l or re.search(r'\bbox\b',l) or 'collection' in l or 'kit' in l or 'mythic edition' in l or 'clue edition' in l:return 8
+    return 10
+_SID=''
 def kind(n):
+    global _SID
+    if GAME=='mtg':return kind_mtg(n,_SID)
     l=n.lower()
     if re.search(r'\bcase\b',l):return 9
     if 'booster box' in l or 'booster display' in l or 'half booster' in l:return 0
@@ -25,7 +49,7 @@ def kind(n):
     return 10
 def short(n,g):
     n=html.unescape(n);n=re.sub(r'^(Pokémon|Pokemon)\s+(TCG:?\s+)?','',n)
-    for k in sorted({g['name'],re.sub(r'^[A-Za-z0-9.]+: ','',g['name']),re.sub(r'^(SM|XY|SWSH|SV) - ','',g['name']),re.sub(r'^EX ','',g['name'])},key=len,reverse=True):
+    for k in sorted({g['name'],re.sub(r'^[A-Za-z0-9.]+: ','',g['name']),re.sub(r'^(SM|XY|SWSH|SV) - ','',g['name']),re.sub(r'^Universes Beyond: ','',g['name']),re.sub(r'^EX ','',g['name'])},key=len,reverse=True):
         if n.lower().startswith(k.lower()+' '):n=n[len(k)+1:];break
     return n.strip(' -:')
 def inside(t,setn=''):
@@ -56,7 +80,7 @@ for gid,g in G.items():
     pr={}
     try:pr={p['productId']:p for p in json.load(open(W+f'pr_{gid}.json'))['results']}
     except Exception:pass
-    sid=MAP.get(gid,'')
+    sid=MAP.get(gid,'');_SID=sid
     for p in prods:
         ex={e['name']:e['value'] for e in p.get('extendedData',[])}
         if 'Number' in ex or 'Rarity' in ex or 'code card' in p['name'].lower():continue
@@ -71,8 +95,8 @@ for gid,g in G.items():
         d=((p.get('presaleInfo') or {}).get('releasedOn') or g.get('publishedOn') or '')[:10]
         P.append([p['productId'],sid,li,short(p['name'],g),kind(p['name']),price,d,inside(ex.get('CardText',''),g['name'])])
 P.sort(key=lambda r:(r[6],r[0]),reverse=True)
-D={'v':'TCGplayer catalog via tcgcsv.com','src':'TCGplayer product catalog (names, kinds, contents, market prices), mirrored daily by tcgcsv.com','k':K,'g':lines,'P':P}
+D={'v':'TCGplayer catalog via tcgcsv.com','game':GAME,'src':'TCGplayer product catalog (names, kinds, contents, market prices), mirrored daily by tcgcsv.com','k':KM if GAME=='mtg' else K,'g':lines,'P':P}
 s=json.dumps(D,separators=(',',':'),ensure_ascii=False);open(OUT,'w').write(s)
 import collections,gzip
 print(len(P),'products',len(s),'bytes',len(gzip.compress(s.encode())),'gz; in sets',sum(1 for r in P if r[1]),'other lines',len(lines))
-print(collections.Counter(K[r[4]] for r in P).most_common())
+print(collections.Counter((KM if GAME=='mtg' else K)[r[4]] for r in P).most_common())

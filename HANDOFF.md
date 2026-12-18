@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797630080-605b
+  - Latest version: 1797631634-79b0
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3075,3 +3075,11 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 ### Dec 18 (h)
 - Explore row (.brbar: Market button + quick links, every market) is in TABSEL: taps swap the page in place, no forward slide.
 - Cards / Sealed / All switch (.xsw): bold yellow labels, chosen one filled yellow (dark); re-inverted in light mode to bold red, chosen filled red.
+
+### 2026-12-18 (late): Explore switch everywhere, Magic sealed (1797631634-79b0)
+- One sealed engine for card games: TCGS config (pokemon, mtg) in index.html; tcSealed/viewTcse/viewTcSealedAll/tcSealedTab. Old pk* names kept as aliases.
+- Magic sealed: data/mtg_sealed.json (3,858 products, 2,555 in sets) from tools/tcg/build_pk_sealed.py <work/> <out> mtg (MTG kinds: booster/collector boxes, bundles, packs, Commander decks, decks, Secret Lair, prerelease kits, gift boxes, cases). Routes #mtg-sealed, #mtse-<id>; ref mtse:<id> in hrefRef/collInfo/wlCalc/mpCtx/HREFCAT/market-of-hash/search. Magic set pages have Cards | Sealed tabs and a stats row.
+- Explore switch is generic: XSCOPE[key] {item, box, home, links()} and xsBar(key, sub). Links may carry a preset (data-xpre "state:field:value"). All = every link of both and is the default.
+  Pokémon/Magic: Cards | Sets | All. Retro/modern games: Games | Hardware | All (Consoles, Accessories open All games with that kind). Funko: Pops | Other lines | All (six biggest lines).
+- More than six links: class bw, wraps to two rows on desktop (--bwn columns); phone still scrolls.
+- Checks: tools/check/sealed/func2.py (switch on 5 markets, presets, MTG sealed, watchlist, search) FAILS 0; err/errL clean; sealed func, swipeback, push, mptabs, l2live, sheetup, liveback FAILS 0.
