@@ -14170,7 +14170,9 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
  cardTo(opt.was&&opt.was.card==='max'?'max':'min',false);
  {const rz=()=>{if(!lcard.isConnected){removeEventListener('resize',rz);return}cardTo(lcard.dataset.state||'min',false)};addEventListener('resize',rz)}
  {let y0=0,x0=0,h0=0,mode=null,pts=[],rows=null,inRows=false,raf=0,ly=0;
-  const paint=()=>{raf=0;if(mode==='card')lcard.style.transform=`translate3d(0,${Math.round(cH-Math.max(H0()-50,Math.min(H1()+16,h0-(ly-y0))))}px,0)`;else if(mode==='sheet')shEl.style.transform=`translate3d(0,${Math.max(0,ly-y0)}px,0)`};
+  /* (JD, Dec 18) past its half-way rest the card only stretches a little (a rubber band), so letting go never sends it back the other way */
+  const band=h=>{const lo=H0();return h<lo?lo-Math.min(14,(lo-h)*.2):h};
+  const paint=()=>{raf=0;if(mode==='card')lcard.style.transform=`translate3d(0,${Math.round(cH-band(Math.min(H1()+16,h0-(ly-y0))))}px,0)`;else if(mode==='sheet')shEl.style.transform=`translate3d(0,${Math.max(0,ly-y0)}px,0)`};
   lcard.addEventListener('touchstart',e=>{mode=null;if(!phone()||e.touches.length!==1)return;if(e.target.closest('input,select,textarea'))return;if(cEnd){lcard.removeEventListener('transitionend',cEnd);clearTimeout(cEnd.t);cEnd=null}
    const t=e.touches[0];y0=ly=t.clientY;x0=t.clientX;h0=cH?cH-ty():lcard.offsetHeight;rows=lcard.querySelector('.maprows');inRows=!!e.target.closest('.maprows');pts=[{y:y0,t:e.timeStamp}];mode='?'},{passive:true});
   lcard.addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dy=t.clientY-y0;
@@ -14183,9 +14185,13 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
    /* a drag is not a tap */
    const f=ev=>{if(!ev.isTrusted)return;ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',f,true)};document.addEventListener('click',f,true);setTimeout(()=>document.removeEventListener('click',f,true),400);
    if(m==='card'){const h=cH-ty();cardTo(v<-.35?'max':v>.35?'min':h>(H0()+H1())/2?'max':'min');return}
-   shEl.classList.remove('ckdrag');shEl.classList.add('ckdrop');
-   if(dy>shEl.offsetHeight*.3||(v>.4&&dy>40)){shEl.style.transform=`translateY(${innerHeight}px)`;setTimeout(()=>{close();shEl.classList.remove('ckdrop');shEl.style.transform=''},200)}
-   else{shEl.style.transform='';setTimeout(()=>shEl.classList.remove('ckdrop'),240)}};
+   /* (JD, Dec 18: the map jumped twice) the drop goes on from where the finger let go and the map closes once it is off the
+      screen, marked as closed by a drag so the closing copy does not play a second drop */
+   if(dy>shEl.offsetHeight*.3||(v>.4&&dy>40)){const to=innerHeight+20,cur=Math.max(0,dy),ms=Math.round(Math.max(170,Math.min(320,(to-cur)/Math.max(v,1.6))));let dn=0,an=null;
+    const done=()=>{if(dn)return;dn=1;box.ckDragShut=performance.now();close();try{an&&an.cancel()}catch(e){}shEl.classList.remove('ckdrop','ckdrag');shEl.style.transform=''};
+    try{an=shEl.animate([{transform:`translate3d(0,${cur}px,0)`},{transform:`translate3d(0,${to}px,0)`}],{duration:ms,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});an.pause();an.onfinish=done;requestAnimationFrame(()=>requestAnimationFrame(()=>{try{an.play()}catch(e){done()}}))}catch(e){shEl.classList.remove('ckdrag');shEl.classList.add('ckdrop');shEl.style.transform=`translateY(${to}px)`;setTimeout(done,240)}
+    setTimeout(done,ms+700)}
+   else{shEl.classList.remove('ckdrag');shEl.classList.add('ckdrop');shEl.style.transform='';setTimeout(()=>shEl.classList.remove('ckdrop'),240)}};
   lcard.addEventListener('touchend',end,{passive:true});lcard.addEventListener('touchcancel',()=>{if(mode&&mode!=='?'){pts=[{y:y0,t:0},{y:y0,t:1}];end()}else mode=null},{passive:true});
   lcard.addEventListener('click',e=>{if(e.target.closest('.mlgrab'))cardTo(lcard.dataset.state==='max'?'min':'max')})}
  /* back to me: under the zoom buttons, flies home and frames what's around you */
@@ -14749,7 +14755,7 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
      it has finished going off the screen: a fixed timer could close it half way down if the first frame came late */
   if(dy>(H||sh.offsetHeight)*.3||(v>.4&&dy>40)){const to=innerHeight+20,ms=Math.round(Math.max(170,Math.min(320,(to-dy)/Math.max(v,1.6))));let dn=0,an=null;
    const done=()=>{if(dn)return;dn=1;/* already off the screen: the closing copy must not play the drop again (JD, Dec 16: it jumped back and stuttered) */box.ckDragShut=performance.now();const x=sh.querySelector('[data-close]');if(x)x.click();else box.hidden=true;try{an&&an.cancel()}catch(e){}reset(sh)};
-   try{an=sh.animate([{transform:`translate3d(0,${dy}px,0)`},{transform:`translate3d(0,${to}px,0)`}],{duration:ms,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});an.onfinish=done}catch(e){sh.classList.remove('ckdrag');sh.classList.add('ckdrop');sh.style.transform=`translateY(${to}px)`;setTimeout(done,240)}
+   try{an=sh.animate([{transform:`translate3d(0,${dy}px,0)`},{transform:`translate3d(0,${to}px,0)`}],{duration:ms,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});an.pause();an.onfinish=done;requestAnimationFrame(()=>requestAnimationFrame(()=>{try{an.play()}catch(e){done()}}))}catch(e){sh.classList.remove('ckdrag');sh.classList.add('ckdrop');sh.style.transform=`translateY(${to}px)`;setTimeout(done,240)}
    setTimeout(done,ms+700)}
   else{sh.classList.remove('ckdrag');sh.classList.add('ckdrop');sh.style.transform='';setTimeout(()=>reset(sh),240)}};
  box.addEventListener('touchend',end,{passive:true});box.addEventListener('touchcancel',()=>{if(S){dy=0;pts=[{y:0,t:0}];end()}},{passive:true});
@@ -16678,7 +16684,7 @@ let mpTouchT=0,mpScrollT=0;addEventListener('touchstart',()=>{mpTouchT=performan
 function mpIdle(){return new Promise(r=>{const B=document.body.classList,ok=()=>!B.contains('ckpushing')&&!B.contains('ckback')&&!B.contains('ckdraw')&&!B.contains('ckdrag')&&!document.querySelector('.ckclosing')&&performance.now()-mpTouchT>600&&performance.now()-mpScrollT>500;
  const t=()=>{if(!ok()){setTimeout(t,300);return}const go=()=>ok()?r():setTimeout(t,300);if(window.requestIdleCallback)requestIdleCallback(go,{timeout:900});else setTimeout(go,60)};setTimeout(t,120)})}
 async function mpRecLoad(key){const C=MPCFG[key],S=mpSt(key);if(!C||!C.band||S._rbBusy)return;S._rbBusy=1;try{const [rb,lt]=await Promise.all([C.band(),mpLots(key)]);S._rb=rb;S._lt=lt;S._rbAt=Date.now()}catch(e){}S._rbBusy=0}
-(async function mpRecWarm(){const nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(2500);
+(async function mpRecWarm(){const nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(900);
  for(;;){const keys=[st.mpLast,'retro','arcade','pinball','modern','phones','funko','pokemon','mtg','cars'].filter((k,i,a)=>k&&a.indexOf(k)===i&&MPCFG[k]);let did=0;
   for(const k of keys){const S=mpSt(k);if(S._rbAt&&Date.now()-S._rbAt<300000)continue;await mpIdle();await mpRecLoad(k);did=1;await nap(500)}
   await nap(did?3000:30000)}})();
@@ -16756,6 +16762,8 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  /* (JD, Dec 18) Recent opens first and must never hold up a page move: it draws from data loaded in idle moments
     (mpRecWarm). Only on a very first visit is there nothing yet: then a quiet placeholder, filled once nothing is moving */
  st.mpLast=key;
+ /* a tab tap is not a page move: load first, then swap once (no placeholder, so nothing pops in afterwards) */
+ if(S.t==='rec'&&!E&&!S._rbAt&&S._now){S._now=0;await mpRecLoad(key);if(!el.isConnected)return}S._now=0;
  if(S.t==='rec'&&!E){if(!S._rbAt){mpIdle().then(()=>mpRecLoad(key)).then(()=>mpIdle()).then(()=>{const b=$('#band');if(b&&b.isConnected&&b.dataset.mpk===key&&b.querySelector('.mpwait')&&mpSt(key).t==='rec'){const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))}})}
   else if(Date.now()-S._rbAt>300000)mpIdle().then(()=>mpRecLoad(key))}
  const body=S.t==='rec'?mpAct(key,D,E,S):S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
@@ -16767,8 +16775,8 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   mpMount(key).then(()=>{scrollTo(0,y);try{if(LF.on)lfApply()}catch(e){}})};
  const go=(t,k)=>{if(k){const p={t:S.t,v:S.v,vshown:S.vshown};ckStop({run:()=>{Object.assign(S,p);return mpMount(key)},after:()=>mpTileOpen(key,S,k,go)})}
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
- el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;re()});
- el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;re()});
+ el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;S._now=1;re()});
+ el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;S._now=1;re()});
  if(S._art&&S._art.size&&'IntersectionObserver' in window)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?x.th():''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;t.outerHTML=a}),{root:sc,rootMargin:'0px 420px 0px 420px'});sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))});
  /* (JD, Dec 18) a tap anywhere on a Recent card (not on its own buttons) opens the item's market, the same way its picture does */
  el.querySelectorAll('.mprec .mprc').forEach(c=>{c.onclick=e=>{if(e.target.closest('a,button'))return;const a=c.querySelector('.bkexa');if(a){e.preventDefault();a.click()}}});
