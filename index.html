@@ -8632,6 +8632,21 @@ html body .lpsx>.hmsp>b.sp0{margin-left:.3em!important}
 
 /* (JD, Dec 19) desktop wordmark a little smaller (was 21px); phone stays at 17px */
 @media (min-width:761px){html body header .logo:is(#zz,a),html body header .logo:is(#zz,a) :is(span,b,i){font-size:19px!important}}
+
+/* (JD, Dec 19) Baskets: "+ New For Sale Lot" in the sellers' colour and "+ New Want List" in the wants' colour, as on the boards
+   (--kind / --cobra, set per theme like the board's Wants / Sellers headings) */
+html body .bkc2.sl :where(.bknew2):is(.bknew2,#zz#zz#zz#zz#zz),html body .bkc2.sl :where(.bkghost):is(.bkghost,#zz#zz#zz){color:var(--kind)!important}
+html body .bkc3.wt :where(.bknew2):is(.bknew2,#zz#zz#zz#zz#zz),html body .bkc3.wt :where(.bkghost):is(.bkghost,#zz#zz#zz){color:var(--cobra)!important}
+/* (JD, Dec 19) Watchlist market groups, dark: the outline was an inset shadow, which the rows painted over below the header;
+   a real 1px border goes all the way round, as in light mode */
+html:not([data-theme=light]) body #app section.wlg:is(#zz,section){border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+/* (JD, Dec 19) Blotter rows on phones a step smaller: title 13, condition 11.5, price 14, side tag 10 */
+@media (max-width:760px){
+html body #app .mypost:is(#zz,div) .mpt>b{font-size:13px!important}
+html body #app .mypost:is(#zz,div) .mpt>small{font-size:11.5px!important}
+html body #app .mypost:is(#zz,div)>b.mpp{font-size:14px!important}
+html body #app .mypost:is(#zz,div)>span.mpk{font-size:10px!important}
+}
 </style>
 </head>
 <body>

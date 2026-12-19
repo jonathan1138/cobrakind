@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797689756-4051
+  - Latest version: 1797690164-9d28
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3126,3 +3126,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Desktop wordmark 19px (was 21px); phone stays 17px.
 - "What did you pay?" sheet sometimes blank on iPhone with the keyboard up. Best guess (can't run WebKit here): the keyboard shrank `--ckvh` (visualViewport), the pinned card behind resized, and Safari kept a stale blurred backdrop over the sheet. Now `--ckvh` holds while a text field has focus (re-measured 350ms after focusout, or on a width change), and a visualViewport resize drops the blur on `#intm` and its `.sheet` for two frames (same idea as glassKick). Check: `dec19/kbhold.py`. Waiting on JD's iPhone.
 - Checks: err, err_light, dec16 kbdone/swipeback/push/sheetup/l2live/rvsheet, chat/keyboard, dec19 ribbon/kbhold.
+
+### Dec 19 (morning, 3): baskets button colours, dark watchlist group border, smaller blotter rows (1797690164-9d28)
+- Baskets: "+ New For Sale Lot" (`.bkc2.sl .bknew2`, `.bkghost`) in `--kind` (cyan / teal) and "+ New Want List" (`.bkc3.wt`) in `--cobra` (marigold / brown), the board headings' colours.
+- Watchlist market groups (`section.wlg`), dark: the outline was an inset box-shadow, which the rows' backgrounds covered below the header. Now a real `1px solid rgba(255,255,255,.18)` border, no shadow. Light unchanged.
+- Blotter rows (`.mypost`), phones: title 13, condition 11.5, price 14, side tag 10 (were 14 / 12 / 15 / 10.5).
+- Checks: err, err_light, dec16/sheetup.
+- Open: JD reports swipe back from All accessories (after switching from Consoles) goes back to the selection instead of the prior page. Not reproduced: #games → Consoles (Explore link or the Games/Consoles/Accessories tabs, also via All games) → Accessories → edge swipe lands on #games in every path. Asked JD for his exact route.
