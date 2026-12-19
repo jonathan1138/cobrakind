@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797694760-e6cb
+  - Latest version: 1797695159-2080
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3162,3 +3162,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Listing page on desktop, someone else's post (`.ppacts:has(>[data-pa=trade])`): two-column grid, Message and Offer a trade side by side at equal width, the buy / sell button (third) across both; all 40px, 600 13.5px.
 - Mock sent: tools/mock/boardfont.py (desktop board card text: A +1, B +2 with bigger avatar, C name and price lead). Heading sizes in the mock didn't take (set elsewhere); left as is.
 - Checks: err, err_light, dec16 deal/wantart.
+
+### Dec 19 (morning, 8): desktop board cards, name and price lead (1797695159-2080)
+- Desktop only (≥761px), JD chose option C of tools/mock/boardfont.py: card name `.dpn>b` 15px/600, note `.dpttl` 13px/400 at .85 opacity, distance line `.dpn>small` 13px, price `.dppx` 21px (needs `:is(#zz#zz#zz,div)>.dppx:is(#zz,b)` to win); Wants / Sellers headings `.hmbook>.hmobh>span.a/.b` 14.5px (was 13), their counts 12.5px; Spread pill 13px / amount 15.5px (was 12 / 14). Phones unchanged.
+- Checks: err, err_light, dec16 l2live/mptabs, dec19/mineshow.
