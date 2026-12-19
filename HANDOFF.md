@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797690164-9d28
+  - Latest version: 1797691496-3b97
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3133,3 +3133,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Blotter rows (`.mypost`), phones: title 13, condition 11.5, price 14, side tag 10 (were 14 / 12 / 15 / 10.5).
 - Checks: err, err_light, dec16/sheetup.
 - Open: JD reports swipe back from All accessories (after switching from Consoles) goes back to the selection instead of the prior page. Not reproduced: #games → Consoles (Explore link or the Games/Consoles/Accessories tabs, also via All games) → Accessories → edge swipe lands on #games in every path. Asked JD for his exact route.
+
+### Dec 19 (morning, 4): swipe back shows the page as it was (1797691496-3b97)
+- JD's recording: Retro games, Hardware, scroll the Explore row, tap Accessories, swipe back. The page under the swipe showed the Explore row scrolled with Accessories marked, then the landed page jumped.
+- Causes: (1) the tap marks the link `on` before `snapPut` copies the page; (2) the "remember sideways scroll" block (SEL / saved / restore, near prevHash) re-applied the current page's row scroll to every matching row in the document, the swipe picture included, and also learned from scroll events inside slide pictures (ckPic copies have id=app too), so the row came back at 122px.
+- Fix: snapPut drops `on` from Explore links whose href isn't the saved page and leaves `.brquick` out of the saved scrolls; the scroll memory only listens to and restores rows inside the real #app (`document.getElementById('app')`), and forgets a page's Explore row position when you leave the page (redraws on the same page still keep it).
+- Check: dec19/xsback.py (FAILS 0); also dec16 swipeback/push/liveback/rmo/fades/holdedge/pinswipe/dockback, sealed/func2, dec19/kbhold, err, err_light.

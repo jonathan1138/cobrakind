@@ -14896,7 +14896,10 @@ function ckBake(src,C){
  ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
 const FXB='.dock,.joinrow';
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=ckBake(app,app.cloneNode(true));n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
- const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if(el.scrollLeft||el.scrollTop)sc.push([i,el.scrollLeft,el.scrollTop])});
+ /* (JD, Dec 19) the page you go back to is the page as it was, not the tap that left it: an Explore link marked when tapped
+    loses the mark (only the link for this page keeps it), and the Explore row is kept at its start, as the page draws it */
+ n.querySelectorAll('.brquick a.on').forEach(a=>{if(a.getAttribute('href')!=='#'+h){a.classList.remove('on');a.removeAttribute('aria-current')}});
+ const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if((el.scrollLeft||el.scrollTop)&&!el.matches('.brquick'))sc.push([i,el.scrollLeft,el.scrollTop])});
  const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
  /* (JD, Dec 16) where each bar fixed to the bottom (a listing's price bar, an item's join bar, deal docks) sat on screen, so the
     picture of the page and the page itself, when you come back, show them in place from the first frame */
@@ -14916,9 +14919,14 @@ const brEnd=t=>{const g=t.closest('.brgrp');if(g)g.classList.toggle('atend',t.sc
 document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('brquick'))brEnd(t)},true);
 (()=>{const SEL=['.ptabs','.mtabs','.stabs','.brnav','.pnav','.brquick','.ghead .gp','.bkdims','.agdec','.aggchips','.srcats','.eras'];const saved={};
  const keyOf=el=>{const i=SEL.findIndex(s=>el.matches(s));return i<0?null:(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'')+'|'+i};
- document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.matches)return;const k=keyOf(t);if(k)saved[k]=t.scrollLeft},true);
- const restore=()=>{SEL.forEach((s,i)=>{const k=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'')+'|'+i;if(saved[k]==null)return;document.querySelectorAll(s).forEach(el=>{el.scrollLeft=saved[k]})})};
+ document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.matches)return;const A=document.getElementById('app');if(!A||!A.contains(t))return;const k=keyOf(t);if(k)saved[k]=t.scrollLeft},true);
+ /* (JD, Dec 19) only the real page: a picture of the page before (under a swipe, or in a slide) keeps the rows it was drawn with */
+ const restore=()=>{const A=document.getElementById('app');if(!A)return;SEL.forEach((s,i)=>{const k=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'')+'|'+i;if(saved[k]==null)return;A.querySelectorAll(s).forEach(el=>{el.scrollLeft=saved[k]})})};
  const app0=document.getElementById('app');if(app0)new MutationObserver(()=>requestAnimationFrame(restore)).observe(app0,{childList:true,subtree:true});
+ /* (JD, Dec 19) a page you leave comes back as it was drawn: its Explore row starts at the beginning again (the row is kept only
+    while you stay on the page and it redraws) */
+ let was=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'');const QI=SEL.indexOf('.brquick');
+ addEventListener('ck:routed',()=>{const now=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'');if(now!==was){delete saved[was+'|'+QI];was=now}});
 })();
 
 /* ---------- edge pull ----------
