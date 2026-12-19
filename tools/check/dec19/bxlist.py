@@ -5,15 +5,16 @@ from harness import *
 import gfonts
 from playwright.sync_api import sync_playwright
 F=0
-ST="(()=>({rows:document.querySelectorAll('#app .bxll>.bxlr').length,split:!!document.querySelector('#app .bxsp:not([hidden]) .bxsv'),on:[...document.querySelectorAll('#app [data-bxview].on')].map(b=>b.textContent)}))()"
+ST="(()=>({rows:document.querySelectorAll('#app .bxll>.bxlr').length,split:[...document.querySelectorAll('#app .bxsp .bxsv')].some(e=>e.offsetParent),on:[...document.querySelectorAll('#app [data-bxview].on')].map(b=>b.textContent)}))()"
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    for dev in ('d','p'):
-     for light in (True,False):
+    for BK in ('#basket-b1','#basket-l1'):
+     for dev in ('d','p'):
+      for light in (True,False):
         ctx,pg,errs=page(b,dev=='p',light,"try{localStorage.removeItem('ck-bxview')}catch(e){}" if False else '');gfonts.use(pg)
         if dev=='d':pg.set_viewport_size({'width':1208,'height':900})
-        pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#basket-b1',3000)
-        a=pg.evaluate(ST);tag=f"{dev} {'light' if light else 'dark'}"
+        pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,BK,3000)
+        a=pg.evaluate(ST);tag=f"{BK} {dev} {'light' if light else 'dark'}"
         pg.evaluate("(()=>{const e=document.querySelector('#app .bxll');if(e)e.scrollIntoView({block:'start'})})()");pg.wait_for_timeout(400)
         pg.screenshot(path=f"/tmp/simp/bx_{dev}{'l' if light else 'k'}_list.png")
         pg.evaluate("[...document.querySelectorAll('#app [data-bxview=preview]')].find(x=>x.offsetParent).click()");pg.wait_for_timeout(1500)

@@ -8878,7 +8878,7 @@ html body #app .bxdone.bxmine a{font-weight:600;color:var(--kind);margin-left:6p
 
 
 /* (JD, Dec 19) chat deal box: when it's your move, the next step reads in red (after the bold "Deal made." etc.) */
-html body .flow:is(.f-now,.f-deal) .fls>.flsx{color:var(--dn)}
+html body .flow:is(.f-now,.f-deal) .fls>.flsx{color:var(--dn);font-weight:600}
 
 /* (JD, Dec 19) other members' baskets: Preview | List (List default) */
 html body #app .bxsec>h3:has(>.bxvw){display:flex;align-items:center;gap:8px}
@@ -8959,11 +8959,9 @@ html body #app .pfview.bxvw>button:is(#zz#zz,button){height:30px!important;min-h
 html body #app .pfview.bxvw>button.on:is(#zz#zz,button){background:var(--bone)!important;color:var(--pg)!important}
 
 /* the Posted in market chip: in the grey line on desktop, on a line of its own under the name on phones (the grey line is cut short there) */
-html body #app .pfr .pft2>i.pfposted.ln:is(#zz,i){display:none}
-@media(max-width:760px){
- html body #app .pfr .pft2>small>i.pfposted:is(#zz,i){display:none}
- html body #app .pfr .pft2>i.pfposted.ln:is(#zz,i){display:block;width:fit-content;margin:3px 0 2px}
-}
+/* on its own line under the name on desktop too (the grey line can be cut short there as well) */
+html body #app .pfr .pft2>small>i.pfposted:is(#zz,i){display:none}
+html body #app .pfr .pft2>i.pfposted.ln:is(#zz,i){display:block;width:fit-content;margin:3px 0 2px}
 html body #app .bxli .bxln i.pfposted:is(#zz,i){display:block;width:fit-content;max-width:100%;margin:4px 0 2px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){html body #app .bxli .bxln i.pfposted:is(#zz,i){font-size:10px;padding:3px 6px}}
 
@@ -8976,6 +8974,59 @@ html body #ncvis.three.two:is(#zz,div){grid-template-columns:repeat(2,minmax(0,1
 
 /* (JD, Dec 19) phones: the In this lot / Holdings row had no room under it (the list started right at its line) and its pieces sat tight */
 @media(max-width:760px){html body .pfh .pfhh:has(>.pfview):is(#zz#zz,div){padding:4px 2px 12px!important;gap:10px!important}}
+
+/* (JD, Dec 19) phones, market Reviews: one list, Positive / Negative buttons on top, Write a review under them */
+html body #app .mprvsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:4px 0 12px;border-radius:14px;border:1px solid var(--hair);background:rgba(255,255,255,.03)}
+html body #app .mprvsw>button:is(#zz#zz,button){height:42px;min-height:42px;border:0!important;border-radius:10px!important;box-shadow:none!important;background:none!important;font:600 15px Inter,sans-serif!important;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:0 8px!important}
+html body #app .mprvsw>button.g:is(#zz#zz,button){color:var(--like,#4ADE80)!important}
+html body #app .mprvsw>button.u:is(#zz#zz,button){color:var(--dislike,#FB7185)!important}
+html body #app .mprvsw>button small{font:500 13px Inter,sans-serif;opacity:.8}
+html body #app .mprvsw>button.g.on:is(#zz#zz,button){background:var(--like,#4ADE80)!important;color:#0e0d0c!important}
+html body #app .mprvsw>button.u.on:is(#zz#zz,button){background:var(--dislike,#FB7185)!important;color:#0e0d0c!important}
+html body #app .mprv1w{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 14px}
+html body #app .mprv1w .pbtn{margin:0}
+html body #app .mprv1pc{font:500 13px Inter,sans-serif;color:var(--mist)}
+html body #app .mprv1pc b{color:var(--bone);font-weight:700}
+html body #app .mprv1l{display:flex;flex-direction:column;gap:10px}
+html body #app .mprv1{position:relative;padding:12px 14px 12px 16px;border-radius:14px;border:1px solid var(--hair);background:rgba(255,255,255,.04);cursor:pointer;overflow:hidden}
+html body #app .mprv1::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--like,#4ADE80)}
+html body #app .mprv1.u::before{background:var(--dislike,#FB7185)}
+html body #app .mprv1t{display:flex;align-items:center;gap:6px;font:400 13px Inter,sans-serif;color:var(--mist)}
+html body #app .mprv1t .hmav{flex:none}
+html body #app .mprv1t b.rvnm:is(#zz#zz#zz,b){font-size:14px!important}
+html body #app .mprv1n{margin-left:auto;font:700 14px Inter,sans-serif;color:var(--like,#4ADE80)}
+html body #app .mprv1.u .mprv1n{color:var(--dislike,#FB7185)}
+html body #app .mprv1i{display:block;margin:6px 0 2px;font:600 14.5px/1.3 Inter,sans-serif;color:var(--bone)}
+html body #app .mprv1 p{margin:0;font:400 14px/1.45 Inter,sans-serif;color:var(--bone);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* (JD, Dec 19) a member's basket in List: the Preview split stays hidden (a display rule on .bxsp was beating [hidden]) */
+html body #app .bxsp[hidden]:is(#zz#zz#zz,div){display:none!important}
+
+/* (JD, Dec 19) chat list beside an open chat: Active / Done Deals / Archived were squeezed under their words; each tab keeps its
+   width and Collapse all moves to its own line when the column is narrow */
+html body #app .thl .thlsw>.xarow:is(#zz#zz,div){flex-wrap:wrap!important;row-gap:8px!important;width:100%}
+html body #app .thl .thlsw .seg.arcsw:is(#zz#zz,div){flex:0 0 auto!important;width:max-content!important;max-width:100%!important}
+html body #app .thl .thlsw .seg.arcsw>button:is(#zz#zz,button){min-width:max-content!important;flex:0 0 auto!important}
+html body #app .thl .thlsw>.xarow>.xall:is(#zz#zz,button){margin-left:auto!important}
+
+/* (JD, Dec 19) Copy or move: your baskets stand out from the text, in the have-side colour; the picked one is filled */
+html body .bkcm .cmto>button:not(.nw):is(#zz#zz,button){color:var(--kind)!important;border-color:color-mix(in srgb,var(--kind) 50%,transparent)!important;background:color-mix(in srgb,var(--kind) 12%,transparent)!important;font-weight:600!important}
+html body .bkcm .cmto>button:not(.nw) small{color:inherit!important;opacity:.8}
+html body .bkcm .cmto>button.on:not(.nw):is(#zz#zz,button){background:var(--kind)!important;color:#0e0d0c!important;border-color:var(--kind)!important}
+
+/* (JD, Dec 19) your basket's list: a row's ⋯ menu opens above the rows under it (it was drawn behind them) */
+html body #app .pfr:has(details[open]):is(#zz#zz,div){position:relative;z-index:40!important}
+html body #app .pfr details[open]>.bxmenu{z-index:41}
+
+/* (JD, Dec 19) phones, watchlist: want | spread | ask sit in fixed columns so every row lines up; prices a step smaller */
+@media(max-width:760px){
+ html body #app .wlrow>.wsx:is(#zz#zz,span){display:grid!important;grid-template-columns:62px 56px 62px;align-items:center;column-gap:3px;flex:none!important;width:auto!important}
+ html body #app .wlrow>.wsx>.wsa:is(#zz,span){text-align:right!important;min-width:0}
+ html body #app .wlrow>.wsx>.wsb:is(#zz,span){text-align:left!important;min-width:0}
+ html body #app .wlrow>.wsx>:is(.wsa,.wsb)>b:is(#zz,b){font-size:15px!important;display:block;white-space:nowrap}
+ html body #app .wlrow>.wsx>:is(.wsa,.wsb)>small:is(#zz,small){font-size:11px!important;display:block;white-space:nowrap}
+ html body #app .wlrow>.wsx>.wsp2:is(#zz,span){justify-self:center;max-width:56px;text-align:center!important;font-size:11px!important;line-height:1.15!important;padding:4px 6px!important;white-space:normal!important}
+}
 </style>
 </head>
 <body>
@@ -15059,6 +15110,8 @@ async function viewWelcome(){
    Deals, Blotter, Messages, Listings and Baskets each get an Active / Archived switch at their top left,
    and the archive is a table with the date each item was created and the date it went inactive. */
 const ARCDAYS=30,DAYMS=864e5;
+/* tapping the Messages tab itself also starts on Active */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tabbar [data-tab=messages],#dtabs [data-tab=messages]')){st.arcv=st.arcv||{};const was=arcMode('msgs');st.arcv.msgs='act';if(location.hash==='#messages'&&was!=='act')setTimeout(()=>{try{viewMessages('');updMsg()}catch(x){}},0)}},true);
 function arcMode(k){const v=(st.arcv||{})[k];return v==='arc'||v==='rm'?v:'act'}
 const dShort=ts=>ts?new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 /* (JD, Dec 19) one Deals tab: Chats (Messages), My posts (the Blotter) and Bought & sold (deals). Not used since JD brought the
@@ -16006,7 +16059,7 @@ async function viewCollections(){
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','from All my stuff'],['Price','it in private'],['Sell These','as one lot or singles, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No wishlists yet. List what you’re after and what you’d pay, then post it when you’re ready and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, price them in private, then sell them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
  app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Track what you own, and build lots and want lists to post to the market.</p></div></div>
- <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections <span>${A?1:0}</span></h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
+ <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · only you see it</small></span>${ICHEV(1)}</a>
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
   ${n?`<div class="bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:''}</section></section>
@@ -16235,6 +16288,7 @@ async function viewColl(id){
  const pfsc=(app.querySelector('.pfw .pfscroll')||{}).scrollTop||0;
  await bkIdxP();const LKS=new Set((st.bkIdx||[]).map(o=>o.key));
  const mineC=st.colls.find(c=>c.id===id),S0=COMMC.find(c=>c.id===id);
+ if(!mineC&&S0&&!commBaskets().some(x=>x.id===id)){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That basket isn’t on the market</h1><p class="lede">Its owner keeps it private now. <a href="#baskets">Back to Baskets</a></p></div>`;return}
  if(!mineC&&!S0){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That basket is gone</h1><p class="lede"><a href="#baskets">Back to Baskets</a></p></div>`;return}
  const c=mineC?myBaskets().find(x=>x.id===id):commBaskets().find(x=>x.id===id);const SET=c.set?SETS.find(x=>x.id===c.set):null;
  const SM=SET?await setMembers(SET):null;
@@ -16416,7 +16470,7 @@ async function viewColl(id){
   [':scope>.ppwho',':scope>.bxtitle',':scope>.bxdescc',':scope>.bkxsold',':scope>.bkhist'].forEach(q=>{const e=P.querySelector(q);if(e)P.insertBefore(e,sx)});
   const mk=document.createElement('div');mk.className='pumk';P.insertBefore(mk,sx);
   const brd=P.querySelector(':scope>.cboard'),note=P.querySelector(':scope>p.note');
-  const sec=puSheet({parent:P,cls:'pubx'+(BXV==='list'?' bxlmode':''),top:[mk],title:W?'On the list':SHOWC?'On display':'In this basket',count:REST.length,right:BXSW,body:[sp,brd,note]});
+  const sec=puSheet({parent:P,cls:'pubx'+(BXV==='list'?' bxlmode':''),top:[mk,brd].filter(Boolean)/* (JD, Dec 19) the basket's message board is its own card above the contents, not inside them */,title:W?'On the list':SHOWC?'On display':'In this basket',count:REST.length,right:BXSW,body:[sp,note]});
   if(sec){const sc=sec.querySelector('.pfscroll');if(sc&&BXV!=='list')sc.classList.add('pfspv');sx.remove()}}}
  app.querySelectorAll('[data-bxview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-bxview',b.dataset.bxview)}catch(e){}re()});
  if(BXV!=='list')bxSplitBind();
@@ -16780,7 +16834,7 @@ async function bkCopyMove(src,done,pre){const box=$('#intm'),AL=!!src.all,L=src.
   const lab=!n?(mv?'Move':'Copy'):f.to==='new'?`Next: name the basket`:to?`${mv?'Move':'Copy'} ${trN(n)} to ${to.name}`:'Pick where they go';
   box.innerHTML=`<div class="sheet post trsheet bkcm" role="dialog" aria-modal="true" aria-labelledby="cm-h"><div class="sheethd"><h2 id="cm-h">${AL?'Copy to a basket':'Copy or move'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${AL?'<p class="small trlead">They stay in All my stuff. It always keeps everything you own.</p>':`<div class="cmseg" role="radiogroup" aria-label="Copy or move">${[['copy','Copy','Keep them here too'],['move','Move','Take them out of here']].map(([k,l,d])=>`<button type="button" role="radio" data-cmm="${k}" aria-checked="${f.mode===k}" class="${f.mode===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div><p class="small trlead">Either way, they stay in All my stuff.</p>`}
-  <p class="plab">To</p><div class="cmto" role="radiogroup" aria-label="To">${TT.map(c=>{const on=String(f.to)===String(c.id);return `<button type="button" role="radio" data-cmt="${c.id}" aria-checked="${on}" class="${on?'on':''}">${esc(c.name)}<small>${trN((c.items||[]).filter(i=>!i.sold).length)}</small></button>`}).join('')}<button type="button" role="radio" data-cmt="new" aria-checked="${f.to==='new'}" class="nw${f.to==='new'?' on':''}">＋ New basket</button></div>
+  <p class="plab">${mv?'Move':'Copy'} to this basket:</p><div class="cmto" role="radiogroup" aria-label="${mv?'Move':'Copy'} to this basket">${TT.map(c=>{const on=String(f.to)===String(c.id);return `<button type="button" role="radio" data-cmt="${c.id}" aria-checked="${on}" class="${on?'on':''}">${esc(c.name)}<small>${trN((c.items||[]).filter(i=>!i.sold).length)}</small></button>`}).join('')}<button type="button" role="radio" data-cmt="new" aria-checked="${f.to==='new'}" class="nw${f.to==='new'?' on':''}">＋ New basket</button></div>
   <div class="cmhd"><p class="plab${n?' cmn':''}" aria-live="polite">${n?`<b>${n}</b> ${n===1?'item':'items'} picked`:'Pick what goes'}</p>${L.length>1?`<button type="button" class="fclear" data-cmall="1">${n===L.length?'Clear':'Pick all'}</button>`:''}</div>${n>1&&src.side!=='want'?'<p class="small cmhint">Two or more go in a basket. Pick where they go above, or a new one.</p>':''}
   ${L.length?`<section class="trbk">${L.map(({it,k})=>{const i=I[it.ref]||{t:it.t||'Item'},on=sel.has(k),one=on&&n===1&&src.side!=='want';const row=`<button type="button" class="trpk${on?' on':''}" data-sppk="${k}" aria-pressed="${on}"><span class="ck" aria-hidden="true"></span><span class="trth">${trArt({t:i.t,ref:it.ref,photos:itPhotos(it)},I)}</span><span class="trtx"><b>${esc(i.t)}</b><small>${esc([i.sub,it.cond].filter(Boolean).join(', '))}${one?' · '+money(i.fair||0):''}</small></span><b class="trv"${one?' aria-hidden="true" style="visibility:hidden"':''}>${money(i.fair||0)}</b></button>`;
    /* one pick sells right from its row, in place of its price (JD, Dec 15) */
@@ -17566,6 +17620,16 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
  const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
   return `<div class="lvl"><div class="${s} rvopen" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}">${like?w+ag:ag+w}</div></div>`};
  const G=F.g.slice(0,S.rshown),U=F.u.slice(0,S.rshown);
+ /* (JD, Dec 19) phones: one list. Positive / Negative buttons at the top pick which list shows, Write a review under them */
+ if(L2DEPTH&&matchMedia('(max-width:760px)').matches){const sd=S.rvs==='u'?'u':'g',L=sd==='g'?F.g:F.u,pc=Math.round(100*F.g.length/Math.max(1,F.g.length+F.u.length));
+  const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`,k=sd==='g'?'l':'r';
+  const one=(r,j)=>{const {x,e,age}=r;return `<div class="mprv1 ${sd}" data-mprv="${k}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(e.p||0)} agree"><div class="mprv1t">${avm(e)}<b class="rvnm">${esc(e.n)}</b><small>· ${ago(age)}</small><span class="mprv1n">▲ ${fmt(e.p||0)}</span></div><b class="mprv1i">${esc(x.t)}</b><p>${esc(revText(e,sd==='g'))}</p></div>`};
+  h=`<div class="mprvsw" role="tablist" aria-label="Which reviews">${[['g','Positive',F.g.length],['u','Negative',F.u.length]].map(([v,l,n])=>`<button type="button" role="tab" class="${v}${sd===v?' on':''}" data-mprvs="${v}" aria-selected="${sd===v}">${l}<small>${fmt(n)}</small></button>`).join('')}</div>
+  <div class="mprv1w"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button><span class="mprv1pc">Recommend <b>${pc}%</b></span></div>`;
+  if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
+  h+=`<div class="mprv1l">${L.slice(0,S.rshown).map(one).join('')||`<p class="mpmeta">No ${sd==='g'?'positive':'negative'} reviews yet.</p>`}</div>`;
+  if(L.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
+  return h}
  /* the same ladder as an item's reviews (JD, Dec 15): green recommends on the left, rose on the right, each bar how many agree */
  if(L2DEPTH){const mx=Math.max(1,...G.map(r=>r.e.p||0),...U.map(r=>r.e.p||0)),N=Math.max(G.length,U.length),pc=Math.round(100*F.g.length/Math.max(1,F.g.length+F.u.length));
   const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`;
@@ -17624,6 +17688,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  {const o=el.querySelector('.mpvt .on');if(o){const v=o.parentElement;v.scrollLeft=Math.max(0,o.offsetLeft-v.clientWidth/2+o.offsetWidth/2)}}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
  el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
+ el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;re()});
  {const sn=el.querySelector('.mpsent'),hl=el.querySelector('.hlist');if(sn&&hl&&window.IntersectionObserver){const io=new IntersectionObserver(E=>{if(!E.some(e=>e.isIntersecting))return;
    const nx=MPTOPREST.splice(0,25);if(nx.length){hl.insertAdjacentHTML('beforeend',nx.join(''));S.shown+=nx.length}
    if(!MPTOPREST.length||!sn.isConnected){io.disconnect();sn.remove()}},{rootMargin:'900px 0px'});io.observe(sn)}}
@@ -18024,7 +18089,9 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
  clearTimeout(route.bt);route.bt=setTimeout(()=>document.documentElement.classList.add('ckbusy'),120);
  {const h0=(location.hash||'#home').slice(1),l0=last.replace(/^#/,'');if(l0&&l0!==h0)snapPut(l0)}try{if(drawerOn&&!navFromDrawer)closeDrawer(true,0)}catch(e){}
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;}
- let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';const xs=exSib;exSib=null;if(!goingBack&&stack[stack.length-1]!==h){if(xs&&xs.to===h&&stack[stack.length-1]===xs.from){if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack[stack.length-1]=h}else if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else if(isProf(h)&&stack.length&&isProf(stack[stack.length-1]))stack[stack.length-1]=h;else if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
+ let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';
+ /* (JD, Dec 19) coming back to Messages from anywhere else always opens on Active */
+ if(/^messages/.test(h)&&!/^#?messages/.test(last||'')){st.arcv=st.arcv||{};st.arcv.msgs='act'}const xs=exSib;exSib=null;if(!goingBack&&stack[stack.length-1]!==h){if(xs&&xs.to===h&&stack[stack.length-1]===xs.from){if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack[stack.length-1]=h}else if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else if(isProf(h)&&stack.length&&isProf(stack[stack.length-1]))stack[stack.length-1]=h;else if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  
  {const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-|^trade-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
