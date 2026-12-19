@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797711020-a69c
+  - Latest version: 1797712490-5e86
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3207,3 +3207,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Your own baskets open in List by default: the view choice moved to a new key ck-pfview2 (default 'list') so earlier Preview picks don't carry over. Visitors' basket split view unchanged (no switch there).
 - Basket card on desktop: the main button (`.pfacts>.pflb`: Sell These / Sell some / Post Want Listings) no longer stretches; own width (min 150px, 0 28px), pushed right beside Add. Phones unchanged.
 - Checks: err, err_light, dec19 rmchat/lapsed/xall/editstay, dec16 swipeback/sechead, chat keyboard/room_layout, baskets private/portfolio (portfolio.py updated: Falling first via the Sort menu, ck-pfview2).
+
+### Dec 19 (afternoon, 14): basket card actions, bought member basket, unread in Active, ⋯ column, List on member baskets, Explore bar size, deal title, next-step red (1797712490-5e86)
+- JD flagged quality: every change now gets a look at his desktop width (~1150–1210px), 1280 and phone, light and dark, before it goes into the artifact.
+- Basket card (your own) on desktop: no ⋯; `.pfico.n<count>` buttons tap the hidden menu's own buttons (`data-pftw` → `.pfmenu [data-<k>]`): Copy or move, Photos, Board (not on a private basket, which has no board), Share. Icons only, with words when they fit (container queries on `.pfacts`: n1 ≥420, n2 ≥540, n3 ≥640, n4 ≥745px). Sell These / Add on the right. Phones keep ⋯.
+- Member basket bought whole: `commBought()` reads your finished buyer deals on `#basket-<id>`; `commBaskets()` gives that basket `sale.done {p,ts,me,deal}` (items stay as they were). The page shows chip "Sold to you", "You bought this basket for $X, <ago>. See the deal", no offer button; its pieces leave the market (bkIdx skips done). New deals also add what was left in it to All my stuff (price shared out by fair value).
+- Messages: a chat with an unread message stays under Active until read (and while you have it open), then returns to Done Deals; the Deals hub Chats count matches. Each row's ⋯ (and Restore) is its own grid column, centred top to bottom; the bell sits under the time. Checks: dec19/unreadfind.py (1150/1280/phone, light/dark), rmchat.py.
+- Other members' baskets: Preview | List (`.bxvw`, `data-bxview`, ck-bxview, List default). List rows `.bxll>a.bxlr`: picture, name, condition · line, Listed / Worth about $X, open the listing or item. Phones: the switch rides in the pull-up sheet's header. Check: dec19/bxlist.py.
+- Explore bar on browse pages (`.brbar.brsub`, All games / By series / By console / By year…) was capped at 780px; now fit-content like the market page (899px, 190px cards) on desktop.
+- Deal page title `.dealhd h1`: 30px desktop / 22px phones (was 48 / 30), up to two lines.
+- Chat deal box: "Deal made." then "Next up: agree in chat with the seller on where to meet up to trade, then mark it arranged."; on your move (`.f-now`, `.f-deal`) the step text `.flsx` is red (`--dn`).
+- Checks: err, err_light, dec19 rmchat/unreadfind/lapsed/bxlist/xall, dec16 swipeback/push/deal, chat flow_actions/keyboard, baskets new_look/private/portfolio.
