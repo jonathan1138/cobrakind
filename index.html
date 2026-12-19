@@ -8817,7 +8817,7 @@ html body .mlist .mrow>.mdet{display:none}
 @media(min-width:761px){
  html body .mlist .mrow:has(>.mdet):is(#zz,a){grid-template-columns:52px minmax(0,1fr) auto auto 11px!important;column-gap:20px}
  html body .mlist .mrow>.mdet:is(#zz,span){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
- html body .mlist .mrow>.mdet{display:grid;grid-template-columns:repeat(3,minmax(104px,auto));column-gap:24px;align-items:center}
+ html body .mlist .mrow>.mdet{display:grid;grid-template-columns:repeat(2,minmax(110px,auto));column-gap:24px;align-items:center}
  html body .mlist .mrow>.mdet>span{display:flex;flex-direction:column;gap:3px;min-width:0}
  html body .mlist .mrow>.mdet small{font:400 12px/1.2 Inter,sans-serif;color:var(--mist)}
  html body .mlist .mrow>.mdet b{font:600 14px/1.2 Inter,sans-serif;color:var(--bone);white-space:nowrap}
@@ -8896,6 +8896,21 @@ html body #app .bxll>.bxlr .bxflag{position:static;font:700 10.5px/1 Inter,sans-
 html body #app .bxll>.bxlr .chev{color:var(--mist)}
 @media(hover:hover){html body #app .bxll>.bxlr:hover{background:rgba(255,255,255,.04)}}
 @media(max-width:760px){html body #app .bxll>.bxlr{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 2px}html body #app .bxll>.bxlr .bxlt{width:44px;height:44px}html body #app .bxll>.bxlr>.chev{display:none}html body #app .pubx .pfhh>.bxvw{margin-left:auto}}
+
+/* (JD, Dec 19) desktop: the Explore bar starts at the same height on the market page and its browse pages (it jumped 16px) */
+@media(min-width:761px){html body #app .w>.brbar.brsub:is(#zz,div){margin-top:24px!important}}
+
+/* (JD, Dec 19) review card: room around who wrote it */
+html body .rvsheet .rvby,html body .sheet .rvby{margin-top:14px!important;padding:12px 14px!important;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--hair);gap:12px!important}
+html body .sheet .rvcount{margin-top:14px!important}
+/* (JD, Dec 19) Chats / My posts / Deals: a coloured bar, the current one filled in marigold */
+html body .dltabs:is(#zz,nav){display:inline-flex;gap:4px;padding:4px;border:1px solid color-mix(in srgb,var(--cobra) 40%,transparent);border-bottom:1px solid color-mix(in srgb,var(--cobra) 40%,transparent);border-radius:14px;background:color-mix(in srgb,var(--cobra) 12%,transparent);max-width:100%}
+html body .dltabs>a:is(#zz,a){padding:9px 16px!important;border-radius:10px!important;color:var(--bone);font:600 14.5px/1 Inter,sans-serif;align-items:center}
+html body .dltabs>a small{font-weight:600}
+html body .dltabs>a.on:is(#zz,a){background:var(--cobra)!important;color:#16130b!important}
+html body .dltabs>a.on::after{display:none!important}
+@media(hover:hover){html body .dltabs>a:not(.on):hover{background:color-mix(in srgb,var(--cobra) 18%,transparent)!important}}
+@media(max-width:760px){html body .dltabs:is(#zz,nav){display:flex}html body .dltabs>a:is(#zz,a){flex:1 1 0;justify-content:center;padding:9px 8px!important;font-size:14px}}
 </style>
 </head>
 <body>
@@ -14973,7 +14988,7 @@ function arcMode(k){const v=(st.arcv||{})[k];return v==='arc'||v==='rm'?v:'act'}
 const dShort=ts=>ts?new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 /* (JD, Dec 19) one Deals tab: Chats (Messages), My posts (the Blotter) and Bought & sold (deals), each with its own Active / Done Deals */
 function dlHub(cur,h1){const nC=(st.threads||[]).filter(t=>(!threadEnd(t)||t.unread)&&!thRmd(t)).length,nP=(st.posts||[]).length,nD=(st.deals||[]).filter(d=>!dealEnd(d)).length;
- return `<div class="dlhub${h1?' dlpgh':''}">${h1?'<h1 class="dlh1">Deals</h1>':''}<nav class="dltabs" aria-label="Deals">${[['chats','#messages','Chats',nC],['posts','#me-posts','My posts',nP],['deals','#me-deals','Bought &amp; sold',nD]].map(([k,h,l,n])=>`<a href="${h}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}>${l}<small>${n}</small></a>`).join('')}</nav></div>`}
+ return `<div class="dlhub${h1?' dlpgh':''}">${h1?'<h1 class="dlh1">Deals</h1>':''}<nav class="dltabs" aria-label="Deals">${[['chats','#messages','Chats',nC],['posts','#me-posts','My posts',nP],['deals','#me-deals','Deals',nD]].map(([k,h,l,n])=>`<a href="${h}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}>${l}<small>${n}</small></a>`).join('')}</nav></div>`}
 /* (JD, Dec 19) remove a chat: ⋯ on its row opens Remove chat; the Removed tab lists them with Restore */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-thmore],[data-threst]');if(!b||b.closest('.ckunder,.ulapp'))return;e.preventDefault();e.stopPropagation();
  const id=b.dataset.thmore||b.dataset.threst,t=st.threads.find(x=>String(x.id)===String(id));if(!t)return;
@@ -16858,7 +16873,7 @@ async function viewMember(slug,tab){
  tab=TABS2.some(t=>t[0]===tab)?tab:'listings';
  const sr=k=>`<span class="stars" role="img" aria-label="${k} of 5">${'★'.repeat(k)}<i>${'★'.repeat(5-k)}</i></span>`;
  const dfmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
- const body=tab==='listings'?(listings.length?`<div class="mlist">${listings.map(l=>`<a class="mrow" href="${l.x.href}"><span class="mart">${svgU(l.x.art)}</span><span class="mmain"><span class="rtag ${l.want?'want':'sale'}">${l.want?'Wanted':'For sale'}</span><b>${esc(l.x.t)}</b><small>${esc(l.x.sub)}<span class="mdph">, posted ${l.days}d ago</span></small></span>${(()=>{const f=l.x.fair||0,pc=f?Math.round((l.p-f)/f*100):0;return `<span class="mdet" aria-hidden="true"><span><small>Fair value</small><b>${f?money(f):'–'}</b></span><span><small>${l.want?'Their bid':'Their ask'}</small><b class="${pc<=0?'up':'dn'}">${!f||pc===0?'At fair value':`${Math.abs(pc)}% ${pc<0?'under':'over'}`}</b></span><span><small>Posted</small><b>${l.days}d ago</b></span></span>`})()/* (JD, Dec 19) desktop fills the row with fair value, how the price sits against it, and when it went up */}<b class="mp ${l.want?'a':'b'}">${money(l.p)}</b>${CHEV}</a>`).join('')}</div>`:'<p class="small">No active listings.</p>')
+ const body=tab==='listings'?(listings.length?`<div class="mlist">${listings.map(l=>`<a class="mrow" href="${l.x.href}"><span class="mart">${svgU(l.x.art)}</span><span class="mmain"><span class="rtag ${l.want?'want':'sale'}">${l.want?'Wanted':'For sale'}</span><b>${esc(l.x.t)}</b><small>${esc(l.x.sub)}<span class="mdph">, posted ${l.days}d ago</span></small></span>${(()=>{const f=l.x.fair||0,pc=f?Math.round((l.p-f)/f*100):0;return `<span class="mdet" aria-hidden="true"><span><small>Fair value</small><b>${f?money(f):'–'}</b></span><span><small>Posted</small><b>${l.days}d ago</b></span></span>`})()/* (JD, Dec 19) desktop fills the row with fair value, how the price sits against it, and when it went up */}<b class="mp ${l.want?'a':'b'}">${money(l.p)}</b>${CHEV}</a>`).join('')}</div>`:'<p class="small">No active listings.</p>')
   :tab==='deals'?`<div class="mlist">${txs.map(t=>`<a class="mrow" href="${t.x.href}"><span class="mart">${svgU(t.x.art)}</span><span class="mmain"><span class="rtag ${t.sold?'sale':'want'}">${t.sold?'Sold':'Bought'}</span><b>${esc(t.x.t)}</b><small>${t.sold?'To':'From'} ${esc(t.with)}, ${dfmt(t.d)}</small></span><b class="mp">${money(t.p)}</b>${CHEV}</a>`).join('')}</div><p class="small mnote">Completed deals on Cobra Kind. Prices show what the item sold for.</p>`
   :tab==='colls'?(()=>{const CC2=cols.map(c=>({c,cc:bkCalc(c,I)})),LV=CC2.filter(o=>bkOnMkt(o.c)&&!o.cc.done),SH=CC2.filter(o=>!bkOnMkt(o.c));const f=n.split(' ')[0];
    return cols.length?`${LV.length?`<h3 class="mlh">Live lots <small>${LV.length}</small></h3><div class="lotrs one">${LV.map(o=>bkAnyRow(o.c,o.cc)).join('')}</div>`:''}${SH.length?`<h3 class="mlh">Showcases <small>${SH.length}</small></h3><p class="small mlsub">Items ${esc(f)} shows off. Not for sale, but you can ask.</p><div class="lotrs one">${SH.map(o=>bkAnyRow(o.c,o.cc)).join('')}</div>`:''}`:`<p class="small">${esc(f)} has no lots or showcases out yet.</p>`})()
