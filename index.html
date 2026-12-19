@@ -8662,6 +8662,17 @@ html body #app .vwc:is(#zz,p,span,div){font-weight:600!important}
 
 /* (JD, Dec 19) review text on the boards is not bold (the market Reviews tab had 500; the item's board already shows 400) */
 html body .rvc .rvw>span.rvq:is(#zz,span),html body .rvopen .tx>b.txt:is(#zz,b){font-weight:400!important}
+
+/* (JD, Dec 19, option C of tools/mock/wlhead.py) Watchlist market group headers, normal and edit views: the Blotter's band with
+   a marigold-to-cyan wash (wants left, sellers right). Written in dark values; light mode's band is the Blotter's light band */
+html body #app section.wlg>.wlgh:is(#zz#zz,div){padding-top:10px!important;padding-bottom:10px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--cobra) 14%,transparent),transparent 45%,transparent 55%,color-mix(in srgb,var(--kind) 14%,transparent)),#0E1524!important}
+html[data-theme=light] body #app section.wlg>.wlgh:is(#zz#zz,div){background:linear-gradient(90deg,color-mix(in srgb,var(--cobra) 14%,transparent),transparent 45%,transparent 55%,color-mix(in srgb,var(--kind) 14%,transparent)),rgb(22,23,27)!important}
+/* (JD, Dec 19, option B of tools/mock/minepost.py) your own post on an item's board stands out to you: a ring and a soft tint in its
+   side's colour, and "You" as a filled pill (marigold for a want, cyan for a sell). Nobody else's board marks it */
+html body .hmob .hmc.a.dpme:is(#zz#zz#zz,div){box-shadow:inset 0 0 0 2px var(--cobra)!important;border-radius:12px!important;background:color-mix(in srgb,var(--cobra) 20%,transparent)!important}
+html body .hmob .hmc.b.dpme:is(#zz#zz#zz,div){box-shadow:inset 0 0 0 2px var(--kind)!important;border-radius:12px!important;background:color-mix(in srgb,var(--kind) 20%,transparent)!important}
+html body .hmob .hmc.dpme:is(#zz#zz#zz,div) .dpst small>b{display:inline-block;background:var(--cobra);color:#0E1524!important;border-radius:999px;padding:0 8px;font:700 10.5px/17px Inter,sans-serif!important;letter-spacing:.02em}
+html body .hmob .hmc.b.dpme:is(#zz#zz#zz,div) .dpst small>b{background:var(--kind)}
 </style>
 </head>
 <body>

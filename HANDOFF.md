@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797692868-3c97
+  - Latest version: 1797693237-7553
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3150,3 +3150,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Basket page list header: "In this want list" (want lists), "In this lot" (selling lots), "Holdings" (All my stuff).
 - Mocks sent: tools/mock/minepost.py (own post on the board: JD chose B, spotlight, both sides in the side colour) and tools/mock/wlhead.py (watchlist group headers: JD chose C, band + wash).
 - Checks: err, err_light, dec16 sheetup/tuck/dockback/swipeback/push/l2live/rvsheet/deal, dec19 editstay/ribbon. baskets/portfolio_sheet.py fails at the row ⋯ tap on the previous version too (stale check, not this batch).
+
+### Dec 19 (morning, 6): your own posts spotlighted on boards; watchlist headers band + wash (1797693237-7553)
+- Own post on an item board (`.hmob .hmc.dpme`, the visible L2 board; the older `.lvl>div.mine` rows are hidden): 2px inset ring + 20% tint in the side colour (`.a` `--cobra`, `.b` `--kind`), and on phones "You" (`.dpst small>b`) as a filled pill in that colour. Desktop keeps "You – title" text (its own element), ring + tint only. JD chose option B of tools/mock/minepost.py. Check: dec19/mineshow.py.
+- Watchlist group headers (`section.wlg>.wlgh`, normal and edit views): Blotter band (#0E1524 dark, rgb(22,23,27) light pre-flip) with a marigold→cyan wash, 10px top/bottom padding. JD chose option C of tools/mock/wlhead.py.
+- Checks: err, err_light, dec16 l2live/deal/sheetup, dec19/mineshow.
