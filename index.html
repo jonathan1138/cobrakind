@@ -9027,6 +9027,38 @@ html body #app .pfr details[open]>.bxmenu{z-index:41}
  html body #app .wlrow>.wsx>:is(.wsa,.wsb)>small:is(#zz,small){font-size:11px!important;display:block;white-space:nowrap}
  html body #app .wlrow>.wsx>.wsp2:is(#zz,span){justify-self:center;max-width:56px;text-align:center!important;font-size:11px!important;line-height:1.15!important;padding:4px 6px!important;white-space:normal!important}
 }
+
+/* (JD, Dec 19) market picker: a column with the list scrolling and the switch + Clear history always showing at the bottom */
+html body .mkpm:not([hidden]):is(#zz#zz,div){display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body .mkpm>.mkpbd:is(#zz,div){flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body .mkpm>:is(.mkpsw,.mkpclr):is(#zz,div){flex:none}
+
+/* (JD, Dec 19) Archived chats read as greyed out in the list, but still open and still have Restore */
+html body #app .thl a.thr:has(>.thrs):is(#zz,a){background:color-mix(in srgb,var(--bone) 3%,transparent)}
+html body #app .thl a.thr:has(>.thrs)>:not(.thrs){filter:grayscale(1);opacity:.55;transition:opacity .15s}
+@media(hover:hover){html body #app .thl a.thr:has(>.thrs):hover>:not(.thrs){opacity:.85}}
+html body #app .thl a.thr:has(>.thrs)[aria-current]>:not(.thrs),html body #app .thl a.thr.cur:has(>.thrs)>:not(.thrs){opacity:.9}
+
+/* (JD, Dec 19) watchlist between 561 and 760px wide: the phone row (want | spread | ask) only; the desktop columns, their header and
+   the spread column were showing under it */
+@media(max-width:760px){
+ html body #app .wlr .wlrow>.wc:is(#zz#zz,span),html body #app .wlr .wlrow>svg:is(#zz#zz,svg){display:none!important}
+ html body #app .wlcols:is(#zz#zz,div){display:none!important}
+}
+
+/* (JD, Dec 19) Blotter rows: a long title stops with … before the price instead of running into it */
+html body #app .mypost>.mpt:is(#zz,a){min-width:0;overflow:hidden}
+html body #app .mypost>.mpt>b:is(#zz,b){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app .mypost>.mpp:is(#zz,b){margin-left:12px}
+
+/* (JD, Dec 19) Help grow this market: the heading in bright green, in both modes */
+html body .bkgrow>b:is(#zz,b){color:var(--like,#4ADE80)!important}
+html body .bkgrow>b svg{color:var(--like,#4ADE80)}
+
+/* (JD, Dec 19) era / genre / decade cards: a long name wraps and the maker and year stay inside the card */
+html body #app .eratop>a:is(#zz,a){gap:12px}
+html body #app .eratop>a>b:is(#zz,b){flex:1 1 auto!important;min-width:0!important}
+html body #app .eratop>a>small:is(#zz,small){flex:0 1 auto!important;min-width:0!important;max-width:48%;white-space:normal!important;text-align:right;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -9909,7 +9941,7 @@ function itemPage(o){
  const sh=(x,R)=>{if(rt)return (.12+w(x)/100*.2);if(x.open||x.p==null)return .05;const span=Math.abs(R[1]-R[0]);const t=span?Math.min(1,Math.abs(x.p-R[0])/span):0;return Math.max(.05,.24-.19*Math.pow(t,.75))};
  const agreeBtn=(x,k)=>{if(x.self)return `<span class="agree own" title="You can't agree with your own review"><b>▲ ${fmt(x.p)}</b><small>your review</small></span>`;const on=st.agreed.has(id+k);return `<button class="agree${on?' on':''}" data-ag="${k}" aria-pressed="${on}" aria-label="Agree, ${x.p+(on?1:0)} people agree"><b>▲ ${fmt(x.p+(on?1:0))}</b><small>${on?'You agree':'agree'}</small></button>`};
  const sm=x=>rt?(x.self?`<span class="metag">You</span> just now`:`${esc(x.n)} ${esc(x.w)}`):x.self?`<span class="metag">You</span> ${x.side==='bid'?'your want':'your listing'}`:`${esc(x.n)} ${stars(x)} ${x.d} mi${x.dl?', can deliver':''}`;
- const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(revText(x,side==='wl')):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&mpw.ltitle)(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
+ const who=(x,side)=>`<span class="who ${side}">${!rt&&side==='wr'?(x.photo?`<img class="thumbimg" src="${x.photo}" alt="Listing photo">`:thumb(o.tc,o.thumbKind)):av(x)}<span class="tx"><b class="txt">${rt?esc(revText(x,side==='wl')):x.self?'<span class="metag">You</span> '+esc(((mpw=>mpw&&ltClean(mpw.ltitle))(st.posts.find(q=>q.item===o.id&&q.side===(side==='wl'?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p)))))||(o.rowT?o.rowT(x):o.title)):esc(postDesc(o.rowT?o.rowT(x):o.title,side==='wl'||side==='l',CL[st.cond]||'',`${x.n}|${o.rowT?o.rowT(x):o.title}|${side==='wl'||side==='l'?'w':'o'}|${x.open?0:Math.round(x.p)}`))}</b><small>${rt?sm(x):x.self?(x.side==='bid'?'Your want':'Your listing'):`${esc(x.n)} <span class="stl">${stars(x)}</span><span class="sts">★${x.st||3}</span><span class="txd"> ${x.d} mi</span>`}</small></span></span>`;
  /* L2 photo cards (market mode): a picture of the copy on the outer side, four lines like the MC rows, price toward the spread */
  const L2SURF=[['#3a2a1f','#5b4332'],['#1d2a37','#344a60'],['#1c3226','#2f4f3d'],['#232a3f','#3a4a66'],['#37332d','#5a544b'],['#2e1e25','#4d323d'],['#203235','#36575b']];
  const l2ph=(x,side,k)=>{const sell=side==='r';let a='';if(x.photo)a=`<img class="l2img" src="${x.photo}" alt="">`;else{try{a=o.th?o.th():''}catch(e){a=''}if(!a)a=thumb(o.tc,o.thumbKind)}
@@ -12861,7 +12893,7 @@ async function openPost(ctx){
    let cross=[];{const M=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
     if(M&&!f.open&&!E){const bid=f.side==='bid';cross=(bid?M.offers:M.wants).filter(o=>!o.self&&!o.open&&(bid?p>=o.p:p<=o.p)).sort((a,b)=>bid?a.p-b.p:b.p-a.p).slice(0,3)}}
    const href=ctx.href||(ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):'');
-   const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ctx.item?(f.ptitle.trim()||autoTitle()):f.title.trim(),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:f.note.trim(),deliver:f.deliver,days:f.days,photos:f.photos.length,year:f.year?+f.year:null,miles:f.miles?+f.miles:null,qty:Math.max(1,f.qty||1),ts:E?E.ts:Date.now()};
+   const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ltClean(ctx.item?(f.ptitle.trim()||autoTitle()):f.title.trim()),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:f.note.trim(),deliver:f.deliver,days:f.days,photos:f.photos.length,year:f.year?+f.year:null,miles:f.miles?+f.miles:null,qty:Math.max(1,f.qty||1),ts:E?E.ts:Date.now()};
    /* (JD, Dec 16) one post per price: a second want or sell of yours for the same thing, condition and price is not a new
       post; it adds to the quantity of the one you have */
    const same=p=>p.id!==NP.id&&p.side===NP.side&&(p.href||'')===(NP.href||'')&&(NP.href||p.title===NP.title)&&p.cond===NP.cond&&(p.ed??null)===(NP.ed??null)&&(!!p.open===!!NP.open)&&(NP.open||+p.price===+NP.price);
@@ -14013,6 +14045,8 @@ function createDeal({role,who,item,price,thread}){const d={id:nowTs()+Math.floor
 const goneAll=()=>{if(!st.gone){try{st.gone=JSON.parse(localStorage.getItem('ck-gone')||'{}')||{}}catch(e){st.gone={}}}return st.gone};
 const goneOf=k=>k?goneAll()[k]||null:null;
 const goneSet=(k,v)=>{if(!k)return;const G=goneAll();if(v)G[k]=v;else delete G[k];try{localStorage.setItem('ck-gone',JSON.stringify(G))}catch(e){}};
+/* (JD, Dec 19) a listing title that repeats itself ("Wanted: X Wanted: X…") keeps its first copy */
+const ltClean=t=>{const v=String(t||'');const m=v.match(/^((?:Wanted|For sale): .+?)\s*(?=(?:Wanted|For sale): )/);return m?m[1].trim():v};
 const postKeyOf=(side,x)=>(x.mine?'m':'')+(x.open?'o':'')+hash(side+'|'+x.t+'|'+x.plat+'|'+x.price+'|'+x.d).toString(36);
 function bkTakeOut(cid,k,ref,why){const c=(st.colls||[]).find(x=>String(x.id)===String(cid));if(!c)return;const it=c.items||(c.items=(c.refs||[]).map(r=>({ref:r})));
  const j=ref?it.findIndex(i=>i&&i.ref===ref&&!i.sold):k;if(j<0||j>=it.length)return;it[j]={...it[j],sold:{ts:nowTs(),how:why||'sold'}}}
@@ -14625,7 +14659,13 @@ const fld={
 const card=(title,body,tint)=>`<section class="pcard" style="--gt:${tint||'#141312'}"><h3>${esc(title)}</h3>${body}</section>`;
 if(!st.pcolClosed)st.pcolClosed=new Set();
 const PCHEV='<svg class="pchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg>';
-const MKT=(href,title,cat,I)=>{if(href&&/^#(g-|pm-|cx-|fk-|car-)/.test(href))return {k:href,n:title,href};const c=cat||'';if(c&&I&&I.names[c])return {k:c,n:I.names[c],href:'#'+(LIVE[c]||'cat-'+c)};return {k:'other',n:'Other markets',href:'#m-aggregator'}};
+/* (JD, Dec 19) posts, deals and saved listings are grouped by their main market (Retro video games, Pokémon TCG…), never by the item:
+   the category first, else the market the item's page belongs to */
+const MKT=(href,title,cat,I)=>{let c=cat||'';
+ if(!(c&&I&&I.names[c])&&href){try{const hh=href.replace(/^#/,'');for(const [re,r] of MKP_SEC)if(re.test(hh)){const s2=Object.keys(I.catTab).find(x=>LIVE[x]===r);if(s2){c=s2;break}}}catch(e){}}
+ if(c&&I&&I.names[c])return {k:c,n:I.names[c],href:'#'+(LIVE[c]||'cat-'+c)};
+ if(href&&/^#(g-|pm-|cx-|fk-|car-)/.test(href))return {k:href,n:title,href};
+ return {k:'other',n:'Other markets',href:'#m-aggregator'}};
 const byMkt=items=>{const G=new Map();items.forEach(([m,h])=>{if(!G.has(m.k))G.set(m.k,{m,rows:[]});G.get(m.k).rows.push(h)});return [...G.values()].map(g=>g.rows.length===1&&/^#/.test(g.m.k)/* (JD, Dec 19) one post in an item's own market: just the row */?`<div class="mkg mkg1">${g.rows[0]}</div>`:`<div class="mkg"><a class="mkgh" href="${g.m.href}"><b>${esc(g.m.n)}</b><span>${g.rows.length}</span><em>Go to market</em>${CHEV}</a>${g.rows.join('')}</div>`).join('')};
 const cardC=(key,title,body,tint,count)=>`<details class="pcard pcol" data-pc="${key}" style="--gt:${tint||'#141312'}"${st.pcolClosed.has(key)?'':' open'}><summary><h3>${esc(title)}</h3>${count!=null?`<span class="pcn">${count}</span>`:''}${PCHEV}</summary><div class="pcb">${body}</div></details>`;
 /* FIND MARKETS TO JOIN (JD, Dec 11): every market, by section (Collectibles, Vehicles, Electronics, … Jobs), in a pull-up sheet over
@@ -14706,7 +14746,7 @@ async function profSection(sec){
   <div class="gpanel" style="--gt:${GTINT[5]}"><h3 class="gname">Pinball makers</h3><div class="cats">${meta.makers.filter(m=>m.n!=='Unknown').slice(0,18).map(m=>chip(m.n,m.n)).join('')}</div></div></div>`);
  }
  if(sec==='posts'){
-  const I=await aggIndex();const row=x=>{const pk=regPost(x.side==='bid'?'wants':'offers',postRow(x,I));const meta=[x.edName,x.condName,x.days==='Until I cancel'?'until you cancel':x.days].filter(Boolean).join(', ');return `<div class="mypost one ${x.side==='bid'?'a':'b'}"><span class="mpk">${x.side==='bid'?'Bid':'Sell'}</span><a class="mpt" href="#post-${pk}" title="Open your listing"><b>${x.qty>1?`<span class="qtyb">×${x.qty}</span> `:''}${esc(x.ltitle||x.title)}</b><small>${esc(meta)}</small></a><b class="mpp${x.open?' open':''}">${x.open?(x.side!=='bid'?'Open':'Open'):money(x.price)}</b><button type="button" class="mpi" data-editpost="${x.id}" aria-label="Edit ${esc(x.ltitle||x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-cancel="${x.id}" aria-label="Cancel ${esc(x.ltitle||x.title)}">×</button></div>`};
+  const I=await aggIndex();const row=x=>{const pk=regPost(x.side==='bid'?'wants':'offers',postRow(x,I));const meta=[x.edName,x.condName,x.days==='Until I cancel'?'until you cancel':x.days].filter(Boolean).join(', ');return `<div class="mypost one ${x.side==='bid'?'a':'b'}"><span class="mpk">${x.side==='bid'?'Bid':'Sell'}</span><a class="mpt" href="#post-${pk}" title="Open your listing"><b>${x.qty>1?`<span class="qtyb">×${x.qty}</span> `:''}${esc(ltClean(x.ltitle||x.title))}</b><small>${esc(meta)}</small></a><b class="mpp${x.open?' open':''}">${x.open?(x.side!=='bid'?'Open':'Open'):money(x.price)}</b><button type="button" class="mpi" data-editpost="${x.id}" aria-label="Edit ${esc(x.ltitle||x.title)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 H8 L19 9 L15 5 L4 16 Z M13.5 6.5 L17.5 10.5"/></svg></button><button type="button" class="mpi x" data-cancel="${x.id}" aria-label="Cancel ${esc(x.ltitle||x.title)}">×</button></div>`};
   const XA=st.postsArc||[],sw=arcSw('posts',st.posts.length,XA.length);
   if(arcMode('posts')==='arc')return sw+arcTable(XA.map(x=>({href:x.href||'',kind:x.side==='bid'?'Bid':'Sell',kc:x.side==='bid'?'a':'b',t:x.ltitle||x.title,sub:[x.edName,x.condName].filter(Boolean).join(', '),why:x.endWhy||'Canceled',price:x.open?'Open':x.price,created:x.ts||x.id,ended:x.endTs})),'Nothing archived yet. Posts you cancel, and posts that run out (7 or 30 days), move here on their own.');
   const B=st.posts.filter(x=>x.side==='bid'),S=st.posts.filter(x=>x.side==='sell');
@@ -14751,7 +14791,7 @@ async function profSection(sec){
  if(sec==='collections'){const L0=myCollsAsBoard(),LX=L0.filter(c=>bkEnd(c)),L=L0.filter(c=>!bkEnd(c)),sw=arcSw('bk',L.length,LX.length);
   if(arcMode('bk')==='arc')return sw+arcTable(bkArcRows(LX),'Nothing archived yet. A basket moves here once it sells whole or its last piece sells.');
   const I=await collInfo([...new Set(L.flatMap(c=>c.refs))]);
-  return sw+(L.length?`<div class="clgrid prof">${L.map(c=>collCard(c,I)).join('')}</div>`:card('No baskets yet','<p class="small">Open any item and tap Add to a basket, or start one now.</p>',GTINT[2]))+`<div class="clprofft"><button type="button" class="pa a" data-newcoll="1">New basket</button><a class="pa ghost" href="#baskets">All baskets</a><a class="pa ghost" href="#sets">Sets</a></div>`;}
+  return sw+(L.length?`<div class="clgrid prof">${L.map(c=>collCard(c,I)).join('')}</div>`:card('No baskets yet','<p class="small">Open any item and tap Add to a basket, or start one now.</p>',GTINT[2]))+`<div class="clprofft"><button type="button" class="pa a" data-newcoll="1">New basket</button><a class="pa ghost" href="#baskets">All baskets</a></div>`;}
  if(sec==='reputation'){
   const REV=[['Priya S.','Buyer','SNES console',5,'Exactly as described and on time.',3],['Sam T.','Seller','Pinball playfield',5,'Paid fast, easy pickup.',9],['Luis G.','Buyer','Chrono Trigger',5,'Great packing. Would deal again.',16],['Kim L.','Buyer','Game Boy Color',4,'Small scuff not in the photos, but fair about it.',24],['Retro Corner','Seller','NES lot',5,'Showed up when he said he would.',33],['Ava R.','Buyer','Super Metroid',5,'Smooth deal, quick replies.',41],['Ben K.','Buyer','Twilight Zone topper',4,'Took a few days to ship. Item was perfect.',58],['Maya P.','Seller','Sega Saturn',5,'Fair offer, no haggling games.',77]];
   const POSTED=[['like','Medieval Madness','The castle never gets old',1,6],['like','Chrono Trigger','Music still gets stuck in my head',1,12],['dislike','Godzilla','Code updates came slow',1,19],['like','Super Metroid','Perfect pacing',0,28],['dislike','Virtual Boy','Headache in ten minutes',1,45],['like','Pinball Pros MKE, repair visit','Fixed my flippers the same day',0,61]];
@@ -16811,7 +16851,7 @@ function openNewColl(done,preset,opts){
  /* Go to market (JD, Dec 14): a third choice that posts it as soon as it can. An empty basket has no price, so it opens Add first;
     once something is in it the Go live sheet opens by itself with the price added up, and Post puts it on the market */
  const nIt=((opts&&opts.items)||[]).length;if(f.vis==='sale'||f.vis==='want')f.vis='mkt';
- const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));O.mkt=[W?'Post my Wants':'Sell a Lot',W?'Post one bid for the lot as soon as you add what you want.':'Post it for sale as soon as it has items in it.'];if(!O[f.vis])f.vis='private';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);g.classList.toggle('two',Object.keys(O).length===2);
+ const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));O.mkt=[W?'Post my Wants':'Sell a Lot',W?'Select multiple items you want, and list them to each market all at once. Manage them together here.':'Select multiple items you have for sale, and list them to the market as a bundle. Manage them together here.'];if(!O[f.vis])f.vis='private';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);g.classList.toggle('two',Object.keys(O).length===2);
   g.innerHTML=Object.entries(O).map(([k,[l,d]])=>`<button type="button" role="radio" data-nv="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('');
   const M=f.vis==='mkt';$('#ncvn').innerHTML=`<span class="ncvd">${esc(O[f.vis][1])} </span>`+esc(M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, tap Post Want Listings and set your bid.':'Add what’s in it first. When it’s ready, tap Sell These and set the price.');
   n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncgo').textContent=M?(nIt&&!W?'Create and set price':'Create and add items'):W?'Create wishlist':'Create basket';
@@ -17833,7 +17873,7 @@ function mpGrowL2(o){const bk=app.querySelector('.book.gbk');if(!bk||st.mode==='
  const msg=esc(mpPick(both?MPMSG.item:e.includes('a')?MPMSG.nobuy:MPMSG.nosell,{t:o.title||'this'}));
  /* only when both sides are empty (JD, Dec 11: with one side empty, the dotted first-post box says enough) */
  if(!both)return;
- (bk.querySelector(':scope>.lvmore')||L).insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg}</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
+ (bk.querySelector(':scope>.lvmore')||L).insertAdjacentHTML('afterend',`<div class="bkgrow"><b><span aria-hidden="true">${MPI.grow.replace('width="24" height="24"','width="17" height="17"')}</span>Help grow this market</b><p>${msg} Or:</p><div class="mpacts"><button type="button" class="pbtn" data-mprate="1">Write a review for this market</button><button type="button" class="pbtn" data-mpshare="1">Share this market with someone</button></div></div>`);
  const g=bk.querySelector('.bkgrow');
  g.querySelector('[data-mprate]').onclick=()=>openRate({side:'like',item:o.id,title:o.title,sub:o.sub,cat:o.cat,thumb:''});
  g.querySelector('[data-mpshare]').onclick=()=>{const s=app.querySelector('[data-share]');if(s)s.click()};
@@ -18318,6 +18358,9 @@ async function mkpOpen(){const m=$('#mkpm'),b=$('#mkp');const I=await aggIndex()
  m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelectorAll('a').forEach(a=>a.onclick=()=>mkpClose());
  /* phones: the menu hangs under the pill, which can sit right of centre; keep it inside the screen */
  m.style.marginLeft='';if(matchMedia('(max-width:760px)').matches){const r=m.getBoundingClientRect(),d=Math.max(0,r.right-(innerWidth-8))-Math.max(0,8-r.left);if(d)m.style.marginLeft=(-d)+'px'}
+ /* (JD, Dec 19) the menu never runs past the screen: the list scrolls inside it and the Markets | Listings switch and Clear history
+    stay at its bottom, above the tab bar */
+ {m.style.maxHeight='';const tb=$('#tabbar'),tr=tb&&matchMedia('(max-width:760px)').matches?tb.getBoundingClientRect():null,bot=tr&&tr.height?tr.top:innerHeight;const top=m.getBoundingClientRect().top;m.style.maxHeight=Math.max(220,Math.floor(bot-top-12))+'px';const bd=m.querySelector('.mkpbd');if(bd)bd.scrollTop=0}
  m.querySelectorAll('[data-mkpt]').forEach(x=>x.onclick=e=>{e.stopPropagation();MKP.tab=x.dataset.mkpt;mkpOpen()});
  {const c=m.querySelector('[data-mkpclr]');if(c)c.onclick=e=>{e.stopPropagation();try{if(LS)localStorage.removeItem(IHK);else localStorage.setItem(MKP.k,JSON.stringify(MKP.cur?[MKP.cur]:[]))}catch(e2){}toast(LS?'Listing history cleared':'Market history cleared');mkpOpen()}}}
 function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false')}
