@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797695495-4077
+  - Latest version: 1797696674-1b11
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3171,3 +3171,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Phones (≤760px): `.hmbook .dpact .bkd.a/.b` (I want this / Sell Mine, Good Stuff / Ugh) all 108px wide, 34px tall, 12.5px, padding 0 10px, so flipping This market / Reviews doesn't move them (were 114/107 vs 136/136, 38px); Map 34px, 12.5px.
 - Phones: item info bar `.ghead>.figs.f4` min-height 57px, centred, height auto (Reviews was 57, market 53), so the switch, the pills and the board start at the same place in both views (board top 481 both).
 - Checks: err, err_light, dec16 l2live/rvsheet/sheetup, dec19/mineshow.
+
+### Dec 19 (morning, 10): Recent shelves hold their place on swipe back; Collapse all / Expand all; desktop board price 17px (1797696674-1b11)
+- JD's recordings: swiping back to a market's Recent tab (docked, scrolled) landed, then the list shifted ~12px. Likely cause on Safari: Recent shelves use `content-visibility:auto; contain-intrinsic-size:auto 417px`, and freshly drawn shelves above the screen count as 417px until drawn. Now snapPut records each `.mprecm` height (`sn.rh`), and `shelfHold(sn)` gives the redrawn shelves `contain-intrinsic-size:auto <h>px` in the swipe landing and in every tick of restoreInner's hold. Chrome never showed the jump; check dec19/recback.py (shelf title at the same y before, under the swipe and after landing). Waiting on JD's iPhone.
+- Collapse all / Expand all at the right of the Active | Done Deals row (Blotter and Messages): an IIFE at the end of the main script wraps `.seg.arcsw` in `.xarow` and adds `button.xall` when the page has 2+ `details.pcol` / `details.thg`; it reads "Collapse all" while any is open; groups keep their own toggle persistence (st.pcolClosed / st.thgClosed). Note: `app` is not the page element at the end of the script; use document.getElementById('app') there. Check: dec19/xall.py.
+- Desktop board price `.dppx` 17px (was 21 from option C; JD: a step over the 15px name).
+- Checks: err, err_light, dec16 swipeback/push/liveback/dockback/mptabs, dec19 xsback/recback/xall, chat keyboard/room_layout.

@@ -8698,7 +8698,7 @@ html body .ppacts:has(>[data-pa=trade]):is(#zz#zz,div)>.pa:nth-child(n+3){grid-c
 html body .hmob .hmc:is(#zz#zz,div) .dpn>b{font-size:15px!important;font-weight:600!important}
 html body .hmob .hmc:is(#zz#zz,div) .dpttl{font-size:13px!important;font-weight:400!important;opacity:.85}
 html body .hmob .hmc:is(#zz#zz,div) .dpn>small{font-size:13px!important}
-html body .hmob .hmc:is(#zz#zz#zz,div)>.dppx:is(#zz,b){font-size:21px!important}
+html body .hmob .hmc:is(#zz#zz#zz,div)>.dppx:is(#zz,b){font-size:17px!important}/* (JD, Dec 19, later) 21px read too big: a step over the 15px name */
 html body .hmbook>.hmobh:is(#zz#zz,div)>span.a,html body .hmbook>.hmobh:is(#zz#zz,div)>span.b{font-size:14.5px!important}
 html body .hmbook>.hmobh:is(#zz#zz,div)>span:is(.a,.b)>small{font-size:12.5px!important}
 html body .hmbook>.hmobh:is(#zz#zz,div)>.hmsp{font-size:13px!important}
@@ -8713,6 +8713,11 @@ html body .hmbook .dpact:is(#zz#zz,div) .mapcta{height:34px!important;min-height
 /* and the info bar above keeps one height in both views (Reviews was 4px taller), so the switch, the pills and the board stay put */
 html body #app .w .ghead>.figs.f4:is(#zz#zz#zz,div){height:auto!important;min-height:57px!important;align-content:center!important}
 }
+
+/* (JD, Dec 19) Collapse all / Expand all beside the Active | Done Deals switch */
+html body #app .xarow:is(#zz,div){display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+html body #app .xarow:is(#zz,div)>.seg{margin-bottom:0!important}
+html body #app .xarow:is(#zz,div)>button.xall{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:transparent;color:var(--mist);font:600 12px Inter,sans-serif;white-space:nowrap;cursor:pointer}
 </style>
 </head>
 <body>
@@ -14976,12 +14981,16 @@ function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=ckBake(app,
  /* (JD, Dec 16) where each bar fixed to the bottom (a listing's price bar, an item's join bar, deal docks) sat on screen, so the
     picture of the page and the page itself, when you come back, show them in place from the first frame */
  const fx=[];app.querySelectorAll(FXB).forEach((el,i)=>{if(getComputedStyle(el).position!=='fixed'||!el.offsetHeight)return;const r=el.getBoundingClientRect();fx.push([i,r.top,r.left,r.width])});
- SNAP.delete(h);SNAP.set(h,{n,sc,iv,fx,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+ /* (JD, Dec 19) each Recent shelf's real height, so the page put back can hold the same place while its shelves draw (Safari
+    otherwise counts each shelf not yet drawn at the 417px stand-in, and the list jumped after a swipe back) */
+ const rh=[...app.querySelectorAll('.mprecm')].map(e=>e.offsetHeight);
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,fx,rh,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 /* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
    held for a short while, and let go the moment you touch or scroll */
-function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn||!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
+function shelfHold(sn){if(!sn||!sn.rh||!sn.rh.length)return;app.querySelectorAll('.mprecm').forEach((e,i)=>{const v=sn.rh[i];if(v&&e.dataset.rh!==String(v)){e.dataset.rh=v;e.style.containIntrinsicSize='auto '+v+'px'}})}
+function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn)return;shelfHold(sn);if(!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
  const quit=()=>{stop=true};['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,quit,{once:true,passive:true,capture:true}));
- const go=()=>{if(stop||(location.hash||'#home').slice(1)!==h)return;
+ const go=()=>{if(stop||(location.hash||'#home').slice(1)!==h)return;shelfHold(sn);
   app.querySelectorAll(INNER).forEach((el,i)=>{const y=sn.iv[i]||0;if(y&&Math.abs(el.scrollTop-y)>2&&el.scrollHeight-el.clientHeight>=y-2)el.scrollTop=y});
   if(Date.now()-t0<1800)setTimeout(go,60)};go()}
 const prevHash=()=>{const cur=(location.hash||'#home').slice(1);return stack.length>1?stack[stack.length-2]:parent(cur)};
@@ -15167,6 +15176,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
  /* the page before slides in: swap it in once the glide ends (shared by the swipe and the back arrow) */
  const land=u=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
+    try{shelfHold(sn)}catch(e){}
     if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
     /* dock the join bar before the page is let go, and drop the picture underneath a frame later, so the bar never blinks (JD, Dec 16) */
     /* the join bar of the page you return to is placed at the bottom straight away (the page is still pinned, which would
@@ -18222,6 +18232,20 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
  b.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();b.hidden=true}})();
+
+/* (JD, Dec 19) Blotter and Messages: a small Collapse all / Expand all at the right of the Active | Done Deals row. It folds or
+   opens every group card on the page (their own toggle handlers keep the choice); shown when there are two groups or more */
+(()=>{const GS='details.pcol,details.thg';
+ const sync=()=>{const A=document.getElementById('app');if(!A)return;const sw=A.querySelector('.seg.arcsw');if(!sw)return;const scope=A;const D=[...scope.querySelectorAll(GS)];
+  let row=sw.parentElement&&sw.parentElement.classList.contains('xarow')?sw.parentElement:null;
+  if(D.length<2){const b=row&&row.querySelector('.xall');if(b)b.remove();return}
+  if(!row){row=document.createElement('div');row.className='xarow';sw.before(row);row.appendChild(sw)}
+  let b=row.querySelector('.xall');if(!b){b=document.createElement('button');b.type='button';b.className='xall';row.appendChild(b);
+   b.onclick=()=>{const L=[...scope.querySelectorAll(GS)],open=!L.some(d=>d.open);L.forEach(d=>{d.open=open});setTimeout(sync,0)}}
+  const t=D.some(d=>d.open)?'Collapse all':'Expand all';if(b.textContent!==t)b.textContent=t};
+ let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}})};
+ addEventListener('ck:routed',later);document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches(GS))later()},true);
+ const a0=document.getElementById('app');if(a0)new MutationObserver(later).observe(a0,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
