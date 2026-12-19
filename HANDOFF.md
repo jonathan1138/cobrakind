@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797693237-7553
+  - Latest version: 1797694760-e6cb
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3155,3 +3155,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Own post on an item board (`.hmob .hmc.dpme`, the visible L2 board; the older `.lvl>div.mine` rows are hidden): 2px inset ring + 20% tint in the side colour (`.a` `--cobra`, `.b` `--kind`), and on phones "You" (`.dpst small>b`) as a filled pill in that colour. Desktop keeps "You – title" text (its own element), ring + tint only. JD chose option B of tools/mock/minepost.py. Check: dec19/mineshow.py.
 - Watchlist group headers (`section.wlg>.wlgh`, normal and edit views): Blotter band (#0E1524 dark, rgb(22,23,27) light pre-flip) with a marigold→cyan wash, 10px top/bottom padding. JD chose option C of tools/mock/wlhead.py.
 - Checks: err, err_light, dec16 l2live/deal/sheetup, dec19/mineshow.
+
+### Dec 19 (morning, 7): desktop price box, posted pop-up buttons, listing buttons (1797694760-e6cb)
+- Every price box (`.pprice>input`, 11 places: post, offer, counter, trade cash, What did you pay, basket and lot asks) on desktop 18px (was 40px), its $ 15px (was 26px); market figures beside it are 16px. Phones keep 16px (iOS zoom).
+- Posted pop-up: "Stay in this market" (`button.celgo.celhere`, missed by the link styling) now matches "See your listing": 36px, 600 13.5px, 9px radius, marigold text and border.
+- Listing page on desktop, someone else's post (`.ppacts:has(>[data-pa=trade])`): two-column grid, Message and Offer a trade side by side at equal width, the buy / sell button (third) across both; all 40px, 600 13.5px.
+- Mock sent: tools/mock/boardfont.py (desktop board card text: A +1, B +2 with bigger avatar, C name and price lead). Heading sizes in the mock didn't take (set elsewhere); left as is.
+- Checks: err, err_light, dec16 deal/wantart.

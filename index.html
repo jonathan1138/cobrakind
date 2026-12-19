@@ -8673,6 +8673,24 @@ html body .hmob .hmc.a.dpme:is(#zz#zz#zz,div){box-shadow:inset 0 0 0 2px var(--c
 html body .hmob .hmc.b.dpme:is(#zz#zz#zz,div){box-shadow:inset 0 0 0 2px var(--kind)!important;border-radius:12px!important;background:color-mix(in srgb,var(--kind) 20%,transparent)!important}
 html body .hmob .hmc.dpme:is(#zz#zz#zz,div) .dpst small>b{display:inline-block;background:var(--cobra);color:#0E1524!important;border-radius:999px;padding:0 8px;font:700 10.5px/17px Inter,sans-serif!important;letter-spacing:.02em}
 html body .hmob .hmc.b.dpme:is(#zz#zz#zz,div) .dpst small>b{background:var(--kind)}
+
+/* (JD, Dec 19) desktop: the typed price in every price box (post, offer, counter, What did you pay) in step with the prices around it
+   (market figures 16px): 18px, the $ 15px. Phones keep 16px, the size that stops iPhone zooming in on the field */
+@media (min-width:761px){
+html body .pprice:is(#zz#zz,div)>input{font-size:18px!important;line-height:24px!important}
+html body .pprice:is(#zz#zz,div)>span{font-size:15px!important;line-height:24px!important}
+}
+
+/* (JD, Dec 19) the posted pop-up: "Stay in this market" (a button, so the link styling missed it) is the same size and shape as
+   "See your listing", in its marigold accent */
+html body .celbtns>button.celgo.celhere:is(#zz#zz,button){display:flex!important;align-items:center;justify-content:center;height:36px;padding:0 14px!important;border:1px solid color-mix(in srgb,var(--cobra) 55%,transparent)!important;border-radius:9px!important;background:transparent!important;color:var(--cobra)!important;font:600 13.5px Inter,sans-serif!important;cursor:pointer}
+/* (JD, Dec 19) desktop listing actions: Message and Offer a trade side by side at the same width, the buy / sell button the width of
+   both below them; one height and type size for all three */
+@media (min-width:761px){
+html body .ppacts:has(>[data-pa=trade]):is(#zz#zz,div){display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;max-width:460px}
+html body .ppacts:has(>[data-pa=trade]):is(#zz#zz,div)>.pa{height:40px!important;min-height:40px!important;margin:0!important;width:100%!important;justify-content:center!important;font-size:13.5px!important;font-weight:600!important;padding:0 14px!important}
+html body .ppacts:has(>[data-pa=trade]):is(#zz#zz,div)>.pa:nth-child(n+3){grid-column:1/-1}
+}
 </style>
 </head>
 <body>
