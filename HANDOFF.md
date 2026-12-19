@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797695159-2080
+  - Latest version: 1797695495-4077
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3166,3 +3166,8 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 ### Dec 19 (morning, 8): desktop board cards, name and price lead (1797695159-2080)
 - Desktop only (≥761px), JD chose option C of tools/mock/boardfont.py: card name `.dpn>b` 15px/600, note `.dpttl` 13px/400 at .85 opacity, distance line `.dpn>small` 13px, price `.dppx` 21px (needs `:is(#zz#zz#zz,div)>.dppx:is(#zz,b)` to win); Wants / Sellers headings `.hmbook>.hmobh>span.a/.b` 14.5px (was 13), their counts 12.5px; Spread pill 13px / amount 15.5px (was 12 / 14). Phones unchanged.
 - Checks: err, err_light, dec16 l2live/mptabs, dec19/mineshow.
+
+### Dec 19 (morning, 9): phone board buttons one size in both views (1797695495-4077)
+- Phones (≤760px): `.hmbook .dpact .bkd.a/.b` (I want this / Sell Mine, Good Stuff / Ugh) all 108px wide, 34px tall, 12.5px, padding 0 10px, so flipping This market / Reviews doesn't move them (were 114/107 vs 136/136, 38px); Map 34px, 12.5px.
+- Phones: item info bar `.ghead>.figs.f4` min-height 57px, centred, height auto (Reviews was 57, market 53), so the switch, the pills and the board start at the same place in both views (board top 481 both).
+- Checks: err, err_light, dec16 l2live/rvsheet/sheetup, dec19/mineshow.
