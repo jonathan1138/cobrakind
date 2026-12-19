@@ -1,4 +1,5 @@
-# Dec 19 (JD): remove a chat from its ⋯ (Remove chat), find it under the Removed tab, Restore brings it back. Phone + desktop, light.
+# Dec 19 (JD): ⋯ on a chat: Archive chat (it goes to the Archived tab, Restore brings it back) and Delete chat (asks first; gone from every
+# list and the counts but still saved, marked deleted; a new message brings it back). Phone + desktop, light.
 import sys,json,time;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
 import gfonts
@@ -23,16 +24,31 @@ with sync_playwright() as pw:
         pg.evaluate("[...document.querySelectorAll('#app [data-thmore]')].find(x=>x.offsetParent&&x.dataset.thmore==='102').click()");pg.wait_for_timeout(400)
         pg.screenshot(path=f"/tmp/simp/rm_{'p' if phone else 'd'}_menu.png")
         h0=pg.evaluate("location.hash")
-        pg.evaluate("document.querySelector('.thmenu button').click()");pg.wait_for_timeout(900)
+        pg.evaluate("document.querySelector('.thmenu [data-tha=arc]').click()");pg.wait_for_timeout(900)
         r=pg.evaluate(ROWS);c=pg.evaluate(CNT);badge=pg.evaluate("(document.querySelector('#tabbar [data-tab=messages]>i')||{}).textContent")
         print('  removed: hash',h0,'->',pg.evaluate("location.hash"),c,r,'badge',badge)
-        if 'Rosa V.' in r or 'Removed 1' not in c or h0!=pg.evaluate("location.hash"):F+=1
+        if 'Rosa V.' in r or 'Archived 1' not in c or h0!=pg.evaluate("location.hash"):F+=1
         pg.evaluate("[...document.querySelectorAll('#app [data-arc=\"msgs:rm\"]')][0].click()");pg.wait_for_timeout(800)
         r=pg.evaluate(ROWS);print('  removed tab',r);pg.screenshot(path=f"/tmp/simp/rm_{'p' if phone else 'd'}_tab.png")
         if r!=['Rosa V.']:F+=1
         pg.evaluate("document.querySelector('#app [data-threst]').click()");pg.wait_for_timeout(800)
         r=pg.evaluate(ROWS);c=pg.evaluate(CNT);print('  restored',c,r)
-        if 'Rosa V.' not in r or 'Removed 0' not in c:F+=1
+        if 'Rosa V.' not in r or 'Archived 0' not in c:F+=1
+        # delete Ben H. (103): asks first, then gone from every tab, still saved with deleted set; a new message brings it back
+        pg.evaluate("[...document.querySelectorAll('#app [data-thmore]')].find(x=>x.offsetParent&&x.dataset.thmore==='103').click()");pg.wait_for_timeout(400)
+        pg.evaluate("document.querySelector('.thmenu [data-tha=del]').click()");pg.wait_for_timeout(500)
+        ask=pg.evaluate("(()=>{const b=document.getElementById('ckask');return b&&!b.hidden?b.innerText.replace(/\\s+/g,' ').slice(0,140):null})()")
+        pg.evaluate("document.querySelector('#ckask [data-cky]').click()");pg.wait_for_timeout(900)
+        r=pg.evaluate(ROWS);c=pg.evaluate(CNT)
+        pg.evaluate("[...document.querySelectorAll('#app [data-arc=\"msgs:rm\"]')][0].click()");pg.wait_for_timeout(600);ra=pg.evaluate(ROWS)
+        pg.evaluate("[...document.querySelectorAll('#app [data-arc=\"msgs:arc\"]')][0].click()");pg.wait_for_timeout(600);rd=pg.evaluate(ROWS)
+        saved=pg.evaluate("(JSON.parse(localStorage.getItem('ck-threads')||'[]').find(t=>t.id===103)||{}).deleted>0")
+        print('  delete: ask',ask,'| active',c,r,'| archived',ra,'| done',rd,'| still saved',saved)
+        if not ask or 'Ben H.' in r+ra+rd or not saved or 'Active 2' not in c:F+=1
+        pg.evaluate("(()=>{const T=JSON.parse(localStorage.getItem('ck-threads'));const t=T.find(x=>x.id===103);t.msgs.push({from:'them',ts:Date.now()+1000,text:'Still there?'});t.ts=Date.now()+1000;t.unread=1;localStorage.setItem('ck-threads',JSON.stringify(T));location.reload()})()");pg.wait_for_timeout(2500)
+        go(pg,'#messages',1500);pg.evaluate("[...document.querySelectorAll('#app [data-arc=\"msgs:act\"]')][0].click()");pg.wait_for_timeout(700)
+        r=pg.evaluate(ROWS);print('  after they write again',r)
+        if not any(x.startswith('Ben H.') for x in r):F+=1
         F+=len([x for x in errs if 'ERR_FAILED' not in x]);errs and print(errs[:2]);ctx.close()
     b.close()
 print('FAILS',F)

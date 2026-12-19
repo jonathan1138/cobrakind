@@ -8872,7 +8872,7 @@ html body #app .bxdone.bxmine{font:500 15px/1.4 Inter,sans-serif;color:var(--bon
 html body #app .bxdone.bxmine a{font-weight:600;color:var(--kind);margin-left:6px}
 
 /* (JD, Dec 19) desktop: the Explore bar keeps the market page's size on its browse pages (All games, By series, By console, By year…); they were capped at 780px, which squeezed the cards */
-@media(min-width:761px){html body #app .brbar.brsub:is(#zz,div){width:fit-content!important;max-width:100%!important}}
+
 
 /* (JD, Dec 19) chat deal box: when it's your move, the next step reads in red (after the bold "Deal made." etc.) */
 html body .flow:is(.f-now,.f-deal) .fls>.flsx{color:var(--dn)}
@@ -8898,7 +8898,14 @@ html body #app .bxll>.bxlr .chev{color:var(--mist)}
 @media(max-width:760px){html body #app .bxll>.bxlr{grid-template-columns:44px minmax(0,1fr) auto;padding:9px 2px}html body #app .bxll>.bxlr .bxlt{width:44px;height:44px}html body #app .bxll>.bxlr>.chev{display:none}html body #app .pubx .pfhh>.bxvw{margin-left:auto}}
 
 /* (JD, Dec 19) desktop: the Explore bar starts at the same height on the market page and its browse pages (it jumped 16px) */
-@media(min-width:761px){html body #app .w>.brbar.brsub:is(#zz,div){margin-top:24px!important}}
+/* one rule for every Explore bar outside the market page's header (Retro, Arcade, Pinball… use .brsub, Pokémon and Magic .brtop):
+   the same top and the same width as on the market page, where the header adds 14px and caps the bar by how many cards it has */
+@media(min-width:761px){
+ html body #app .w:not(.hero)>.brbar:is(#zz#zz,div){width:fit-content!important;max-width:100%!important;margin-top:24px!important}
+ html body #app .w:not(.hero)>.brbar:has(.brquick.b5):is(#zz#zz,div){max-width:960px!important}
+ html body #app .w:not(.hero)>.brbar:has(.brquick.b6):is(#zz#zz,div){max-width:1100px!important}
+}
+@media(max-width:760px){html body #app .w:not(.hero)>.brbar:is(#zz#zz,div){margin-top:14px!important}}
 
 /* (JD, Dec 19) review card: room around who wrote it */
 html body .rvsheet .rvby,html body .sheet .rvby{margin-top:14px!important;padding:12px 14px!important;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--hair);gap:12px!important}
@@ -8911,6 +8918,51 @@ html body .dltabs>a.on:is(#zz,a){background:var(--cobra)!important;color:#16130b
 html body .dltabs>a.on::after{display:none!important}
 @media(hover:hover){html body .dltabs>a:not(.on):hover{background:color-mix(in srgb,var(--cobra) 18%,transparent)!important}}
 @media(max-width:760px){html body .dltabs:is(#zz,nav){display:flex}html body .dltabs>a:is(#zz,a){flex:1 1 0;justify-content:center;padding:9px 8px!important;font-size:14px}}
+
+/* (JD, Dec 19) market picker: Markets | Listings switch at the bottom, Clear history under it */
+html body .mkpm .mkpsw:is(#zz#zz,div){display:grid!important;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding:6px 0 0;border-top:1px solid var(--hair)}
+html body .mkpm .mkpsw>button:is(#zz#zz,button){height:36px;min-height:36px;border:0!important;border-radius:10px!important;background:none!important;box-shadow:none!important;color:var(--mist)!important;font:600 13px Inter,sans-serif!important;cursor:pointer;padding:0 8px!important}
+html body .mkpm .mkpsw>button.on:is(#zz#zz,button){background:var(--s2)!important;color:var(--bone)!important}
+@media(hover:hover){html body .mkpm .mkpsw>button:not(.on):hover:is(#zz#zz,button){color:var(--bone)!important}}
+html body .mkpm .mkpclr:is(#zz,div){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0}
+html body .mkpm .mkpclr>button:is(#zz#zz,button){height:auto;min-height:0;border:0!important;background:none!important;box-shadow:none!important;padding:8px 6px!important;color:var(--mist)!important;font:500 12px Inter,sans-serif!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html body .mkpm .mkpclr>button:disabled:is(#zz#zz,button){opacity:.5;text-decoration:none;cursor:default}
+html body .mkpm .mkpclr>a:is(#zz#zz,a){display:inline-flex!important;padding:8px 6px!important;font:500 12px Inter,sans-serif!important;color:var(--mist)!important;background:none!important;box-shadow:none!important}
+@media(hover:hover){html body .mkpm .mkpclr>a:hover:is(#zz#zz,a),html body .mkpm .mkpclr>button:not(:disabled):hover:is(#zz#zz,button){color:var(--bone)!important}}
+
+/* (JD, Dec 19) reviews: the reviewer's name in bold */
+html body .rvtop b.rvnm:is(#zz#zz,b){font-family:Inter,system-ui,sans-serif!important;font-weight:600!important;color:var(--bone);font-size:inherit!important;letter-spacing:0!important}
+/* (JD, Dec 19) desktop: names on the board one step smaller (15 to 14px, the note keeps its 13px), and reviews' names the same 14px bold */
+@media(min-width:761px){
+ html body .hmbook .hmc.dpc .dpn>b:is(#zz#zz,b){font-size:14px!important}
+ html body .hmbook .hmc.dpc .dpn>b>.dpttl:is(#zz#zz,span){font-size:13px!important}
+ html body .rvtop b.rvnm:is(#zz#zz#zz,b){font-size:14px!important}
+}
+
+/* (JD, Dec 19) your basket: items you have up in their market */
+html body #app i.pfposted:is(#zz,i){display:inline-block;font-style:normal;font:700 11px/1 Inter,sans-serif;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:1px;white-space:nowrap;color:var(--kind);background:color-mix(in srgb,var(--kind) 14%,transparent);border:1px solid color-mix(in srgb,var(--kind) 45%,transparent)}
+html body #app i.pfposted.w:is(#zz,i){color:var(--cobra);background:color-mix(in srgb,var(--cobra) 14%,transparent);border-color:color-mix(in srgb,var(--cobra) 45%,transparent)}
+html body #app .bxli .bxln>small:has(>i.pfposted){white-space:normal}
+
+/* (JD, Dec 19) desktop board, sell side: the name sits closer to the price (still one column) */
+@media(min-width:761px){
+ html body .hmbook .hmob .hmc.b.dpc:is(#zz#zz,div)>b.dppx:is(#zz,b){min-width:3.6em!important}
+ html body .hmbook .hmob .hmc.b.dpc:is(#zz#zz,div)>.dpwho:is(#zz,span){padding-left:6px!important}
+}
+
+/* (JD, Dec 19) someone else's basket: Preview | List as a pill switch, like your own */
+html body #app .pfview.bxvw:is(#zz#zz,span){display:inline-flex!important;gap:0;padding:3px!important;border-radius:999px!important;border:1px solid var(--hair)!important;background:color-mix(in srgb,var(--bone) 4%,transparent)!important}
+html body #app .pfview.bxvw>button:is(#zz#zz,button){height:30px!important;min-height:30px!important;padding:0 12px!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;color:var(--mist)!important;font:600 12.5px Inter,system-ui,sans-serif!important;cursor:pointer}
+html body #app .pfview.bxvw>button.on:is(#zz#zz,button){background:var(--bone)!important;color:var(--pg)!important}
+
+/* the Posted in market chip: in the grey line on desktop, on a line of its own under the name on phones (the grey line is cut short there) */
+html body #app .pfr .pft2>i.pfposted.ln:is(#zz,i){display:none}
+@media(max-width:760px){
+ html body #app .pfr .pft2>small>i.pfposted:is(#zz,i){display:none}
+ html body #app .pfr .pft2>i.pfposted.ln:is(#zz,i){display:block;width:fit-content;margin:3px 0 2px}
+}
+html body #app .bxli .bxln i.pfposted:is(#zz,i){display:block;width:fit-content;max-width:100%;margin:4px 0 2px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){html body #app .bxli .bxln i.pfposted:is(#zz,i){font-size:10px;padding:3px 6px}}
 </style>
 </head>
 <body>
@@ -9776,7 +9828,7 @@ async function vwDb(db,id,k,inc,now){
   VW.n[id]={n:Math.max(n,1)};vwShow(id)}catch(e){}}
 addEventListener('ck:routed',()=>{if(!$('#app .vwc'))VW.base=''});
 function itemPage(o){
- const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;vwOn(id);
+ const rt=st.mode==='ratings',M=mergeMine(o),Rr=mergeRates(o),CL=o.CL,id=o.id;vwOn(id);ihPush(o);
  const bs=document.body.style;{const P=mkColors(o.cat);bs.setProperty('--a',rt?'var(--like)':P[0]);bs.setProperty('--b',rt?'var(--dislike)':P[1])}
  const TWp=(M.wants.find(x=>x.p!=null)||{}).p,LAp=(M.offers.find(x=>x.p!=null)||{}).p,spread=TWp!=null&&LAp!=null?LAp-TWp:null;
  const gk=(x,w)=>postKeyOf(w?'want':'offer',{open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),d:x.self?0:x.d,mine:x.self?1:0});
@@ -11694,6 +11746,9 @@ const xsSw=key=>{const S=XSCOPE[key];if(!S)return '';const v=(st.xs||{})[key]||'
 /* (JD, Dec 18) Safari keeps the old blurred backdrop of a glass box (Market button, Explore panel) when the box changes height,
    leaving stripes; dropping the blur for two frames makes it draw the backdrop again at the new size */
 function glassKick(bar){if(!bar)return;bar.querySelectorAll('.brbrowse,.brgrp').forEach(x=>{x.style.backdropFilter=x.style.webkitBackdropFilter='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.backdropFilter=x.style.webkitBackdropFilter=''}))})}
+/* (JD, Dec 19) the same stripe showed on the Market button after going back to the market page: redraw the glass after every
+   page change, and again once fonts and pictures have settled the bar's size */
+addEventListener('ck:routed',()=>{const k=()=>glassKick(document.querySelector('#app .hero .brbar'));requestAnimationFrame(k);setTimeout(k,350);setTimeout(k,1200)});
 const xsCls=n=>n===3?' b3':n===5?' b5':n===6?' b6':n>6?' bw':'';
 /* the whole Explore bar for a market with a switch: Market button, the switch, the links for the chosen kind */
 function xsBar(key,sub){const S=XSCOPE[key],q=xsQuick(key),n=(q.match(/<a /g)||[]).length,on=location.hash===S.home;
@@ -13061,7 +13116,11 @@ async function viewPost(key){
   if(a==='report'){toast('Thanks. Our team will take a look');return}
   if(a==='dm'){openDM(who);return}
   if(a==='edit'){if(myPost)editPost(myPost.id);return}
-  if(a==='cancel'){if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Done Deals');NAV.h='me-posts';return}
+  if(a==='cancel'){const to=myPost&&myPost.href;if(myPost)endPost(myPost.id,'Canceled');toast('Post canceled. It is in Done Deals');
+   /* (JD, Dec 19) stay where you were: back to the page you opened the post from (usually its market), not My posts */
+   /* the canceled post's page is swapped out of history for that page, so Back doesn't land on a gone post */
+   /* the app's own Back puts you back at the same scroll; if that isn't reachable, the page before (or the item) replaces the gone post */
+   if(PREVH&&PREVH!==location.hash){try{goBack();return}catch(e){}}location.replace((PREVH&&PREVH!==location.hash?PREVH:to||'#me-posts'));return}
   if(a==='trade'){openTrade({post:x,key,who});return}
   openContact(x,who,a);
  });
@@ -13829,16 +13888,18 @@ function bindAdminConds(rer){
 // ---------- messages, deals, saved ----------
 function loadDeals(){st.threads=loadJ('ck-threads',[]);st.deals=loadJ('ck-deals',[]);st.savedPosts=loadJ('ck-savedposts',{})}
 function saveDeals(){setTimeout(()=>{try{updMsg()}catch(e){}},0);try{localStorage.setItem('ck-threads',JSON.stringify(st.threads));localStorage.setItem('ck-deals',JSON.stringify(st.deals));localStorage.setItem('ck-savedposts',JSON.stringify(st.savedPosts))}catch(e){}}
-/* (JD, Dec 19) chats you remove: id -> when (ck-thrm). They leave Active / Done Deals for the Removed tab; a newer message brings one back */
+/* (JD, Dec 19) chats you archive: id -> when (ck-thrm). They leave Active / Done Deals for the Archived tab; a newer message brings one back.
+   A deleted chat (t.deleted = when) leaves every list but stays saved for reference; a newer message brings it back too */
 const THRM=()=>st.thRm||(st.thRm=loadJ('ck-thrm',{}));
 function saveThRm(){try{localStorage.setItem('ck-thrm',JSON.stringify(THRM()))}catch(e){}}
 const thRmd=t=>{const r=t&&THRM()[t.id];return !!r&&(t.ts||0)<=r};
-const unread=()=>st.threads.reduce((s,t)=>s+(thRmd(t)?0:(t.unread||0)),0);
+const thDel=t=>!!(t&&t.deleted)&&(t.ts||0)<=t.deleted;
+const unread=()=>st.threads.reduce((s,t)=>s+(thRmd(t)||thDel(t)?0:(t.unread||0)),0);
 /* does this conversation need the person to act? */
 function needsAction(t){if(!t)return '';if(TRS().some(x=>x.thread===t.id&&trOpen(x)&&trTurn(x)==='me'))return 'trade';const open=st.deals.find(d=>d.thread===t.id&&!d.canceled);if(open)return open.step<4?'deal':'';
  const M=t.msgs||[];if(M.some(m=>m.from==='them'&&m.counter&&!m.done))return 'counter';if(M.some(m=>m.from==='them'&&m.deal&&!m.dealId&&!m.declined))return 'confirm';return ''}
 const BELL='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.6 16.3c-.4.7.1 1.7 1 1.7h14.8c.9 0 1.4-1 1-1.7L18.5 12.6V9A6.5 6.5 0 0 0 12 2.5Zm0 20a3 3 0 0 0 2.9-2.3H9.1A3 3 0 0 0 12 22.5Z"/></svg>';
-const actionCount=()=>st.threads.filter(t=>!thRmd(t)&&needsAction(t)).length;
+const actionCount=()=>st.threads.filter(t=>!thRmd(t)&&!thDel(t)&&needsAction(t)).length;
 const ACTXT={trade:'Answer a trade offer',deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
 /* desktop header: the same six tabs as the phone's bottom bar */
 {const d=document.getElementById('dtabs'),t=document.getElementById('tabbar');if(d&&t){d.innerHTML='<a href="#welcome" data-tab="welcome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4.5 L20 11 V19.5 H14.5 V14 H9.5 V19.5 H4 Z"/></svg><span>Home</span></a>'+t.innerHTML;d.querySelectorAll('svg').forEach(v=>{v.setAttribute('width','20');v.setAttribute('height','20')})}}
@@ -14057,7 +14118,8 @@ function flowSheet(th,F){let bg=document.getElementById('dsheet');if(bg)bg.remov
  bg.onclick=e=>{if(e.target===bg)close()};bg.querySelector('.dsx').onclick=close;bg.querySelector('.dsok').onclick=close;bg.querySelector('.dsok').focus()}
 function viewMessages(sel,soft){
  st.threads.forEach(settleThread);
- const T=[...st.threads].sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
+ {const t0=sel?st.threads.find(t=>String(t.id)===String(sel)):null;if(t0&&t0.deleted){delete t0.deleted;saveDeals()}}/* opening a deleted chat on purpose (a link, contacting them again) brings it back */
+ const T=[...st.threads].filter(t=>!thDel(t)).sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  const thU=!!(th&&th.unread);if(th){th.unread=0;saveDeals();updMsg()}const UN=t=>t.unread||(thU&&t===th);
  const TR=T.filter(thRmd),TK=T.filter(t=>!thRmd(t)),TX=TK.filter(t=>threadEnd(t)&&!UN(t)),TA=TK.filter(t=>!threadEnd(t)||UN(t))/* (JD, Dec 19) a chat with an unread message shows in Active until you read it */;if(th){st.arcv=st.arcv||{};st.arcv.msgs=thRmd(th)?'rm':threadEnd(th)&&!thU?'arc':'act'}
  const amode=arcMode('msgs'),TL=amode==='rm'?TR:amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length,TR.length);
@@ -14065,7 +14127,7 @@ function viewMessages(sel,soft){
  const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${amode==='rm'?`<button type="button" class="thrs" data-threst="${t.id}">Restore</button>`:`<button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>`}${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
- const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No removed chats. Chats you remove wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
+ const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No archived chats. Chats you archive wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
  const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  /* only the newest open proposal carries the Confirm / Not yet buttons; earlier ones stay plain messages (JD, Dec 11) */
@@ -14987,21 +15049,23 @@ const ARCDAYS=30,DAYMS=864e5;
 function arcMode(k){const v=(st.arcv||{})[k];return v==='arc'||v==='rm'?v:'act'}
 const dShort=ts=>ts?new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 /* (JD, Dec 19) one Deals tab: Chats (Messages), My posts (the Blotter) and Bought & sold (deals), each with its own Active / Done Deals */
-function dlHub(cur,h1){const nC=(st.threads||[]).filter(t=>(!threadEnd(t)||t.unread)&&!thRmd(t)).length,nP=(st.posts||[]).length,nD=(st.deals||[]).filter(d=>!dealEnd(d)).length;
+function dlHub(cur,h1){const nC=(st.threads||[]).filter(t=>(!threadEnd(t)||t.unread)&&!thRmd(t)&&!thDel(t)).length,nP=(st.posts||[]).length,nD=(st.deals||[]).filter(d=>!dealEnd(d)).length;
  return `<div class="dlhub${h1?' dlpgh':''}">${h1?'<h1 class="dlh1">Deals</h1>':''}<nav class="dltabs" aria-label="Deals">${[['chats','#messages','Chats',nC],['posts','#me-posts','My posts',nP],['deals','#me-deals','Deals',nD]].map(([k,h,l,n])=>`<a href="${h}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}>${l}<small>${n}</small></a>`).join('')}</nav></div>`}
-/* (JD, Dec 19) remove a chat: ⋯ on its row opens Remove chat; the Removed tab lists them with Restore */
+/* (JD, Dec 19) ⋯ on a chat's row: Archive chat (the Archived tab lists them, with Restore) or Delete chat (asks first; kept in the data, marked deleted) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-thmore],[data-threst]');if(!b||b.closest('.ckunder,.ulapp'))return;e.preventDefault();e.stopPropagation();
  const id=b.dataset.thmore||b.dataset.threst,t=st.threads.find(x=>String(x.id)===String(id));if(!t)return;
  const redraw=()=>{const cur=(location.hash.match(/^#messages-(.+)$/)||[])[1];viewMessages(cur||'');updMsg()};
  if(b.dataset.threst){delete THRM()[t.id];saveThRm();st.arcv=st.arcv||{};st.arcv.msgs='act';toast('Chat restored');redraw();return}
  const had=document.querySelector('.thmenu');document.querySelectorAll('.thmenu').forEach(m=>m.remove());if(had&&had.dataset.id===String(id))return;
- const m=document.createElement('div');m.className='pamenu thmenu';m.dataset.id=String(id);m.setAttribute('role','menu');m.innerHTML='<button type="button" role="menuitem" class="pmcan">Remove chat</button>';document.body.appendChild(m);
+ const m=document.createElement('div');m.className='pamenu thmenu';m.dataset.id=String(id);m.setAttribute('role','menu');m.innerHTML='<button type="button" role="menuitem" data-tha="arc">Archive chat</button><button type="button" role="menuitem" class="pmcan" data-tha="del">Delete chat</button>';document.body.appendChild(m);
  const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+6)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';
  const off=ev=>{if(ev.type==='click'&&(m.contains(ev.target)||b.contains(ev.target)))return;m.remove();document.removeEventListener('click',off,true);removeEventListener('scroll',off,true);removeEventListener('hashchange',off)};
  setTimeout(()=>{document.addEventListener('click',off,true);addEventListener('scroll',off,true);addEventListener('hashchange',off)},0);
- m.querySelector('button').onclick=()=>{m.remove();THRM()[t.id]=Date.now();t.unread=0;saveThRm();saveDeals();toast('Chat removed. Find it under Removed');if(location.hash==='#messages-'+t.id)NAV.h='messages';else redraw()};
+ const away=()=>{if(location.hash==='#messages-'+t.id)NAV.h='messages';else redraw()};
+ m.querySelector('[data-tha=arc]').onclick=()=>{m.remove();THRM()[t.id]=Date.now();t.unread=0;saveThRm();saveDeals();toast('Chat archived. Find it under Archived');away()};
+ m.querySelector('[data-tha=del]').onclick=async()=>{m.remove();const f=t.with.n.split(' ')[0];if(!(await ckAsk({title:'Delete this chat?',body:`Your chat with ${t.with.n}${t.about&&t.about.t&&!t.about.gen?' about '+t.about.t:''} leaves your chats. If ${f} writes again, it comes back.`,ok:'Delete chat',danger:true})))return;t.deleted=Date.now();t.unread=0;delete THRM()[t.id];saveThRm();saveDeals();toast('Chat deleted');away()};
 },true);
-function arcSw(k,nA,nX,nR){const m=arcMode(k),X='Done Deals';return `<div class="seg arcsw${nR!=null?' arc3':''}" role="tablist" aria-label="Active or ${X.toLowerCase()}">${[['act','Active',nA],['arc',X,nX],...(nR!=null?[['rm','Removed',nR]]:[])].map(([v,l,n])=>`<button type="button" role="tab" data-arc="${k}:${v}" class="${m===v?'on':''}" aria-selected="${m===v}">${l}<small>${n}</small></button>`).join('')}</div>`}
+function arcSw(k,nA,nX,nR){const m=arcMode(k),X='Done Deals';return `<div class="seg arcsw${nR!=null?' arc3':''}" role="tablist" aria-label="Active or ${X.toLowerCase()}">${[['act','Active',nA],['arc',X,nX],...(nR!=null?[['rm','Archived',nR]]:[])].map(([v,l,n])=>`<button type="button" role="tab" data-arc="${k}:${v}" class="${m===v?'on':''}" aria-selected="${m===v}">${l}<small>${n}</small></button>`).join('')}</div>`}
 function bindArc(rer){app.querySelectorAll('[data-arc]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.arc.split(':');st.arcv=st.arcv||{};if(arcMode(k)===v)return;st.arcv[k]=v;rer()})}
 function arcTable(rows,empty,note,head){if(!rows.length)return `<p class="small arcempty">${empty}</p>`;rows=[...rows].sort((a,b)=>(b.ended||0)-(a.ended||0));
  const cell=r=>`<span class="arci" role="cell">${r.kind?`<i class="arck ${r.kc||''}">${esc(r.kind)}</i>`:''}<span class="arct2"><b>${esc(r.t)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span></span><span class="arcw" role="cell">${esc(r.why)}</span><span class="arcp" role="cell">${r.price!=null&&r.price!==''?esc(typeof r.price==='number'?money(r.price):r.price):''}</span><span class="arcd" role="cell" data-l="Created">${dShort(r.created)}</span><span class="arcd" role="cell" data-l="Inactive">${dShort(r.ended)}</span>`;
@@ -15009,6 +15073,8 @@ function arcTable(rows,empty,note,head){if(!rows.length)return `<p class="small 
 /* Blotter: a canceled or expired post leaves st.posts (so no board shows it) and is kept in st.postsArc */
 function postEnd(x){if(x.endTs)return x;const n=x.days==='7 days'?7:x.days==='30 days'?30:0;return n&&x.ts&&Date.now()>x.ts+n*DAYMS?{...x,endTs:x.ts+n*DAYMS,endWhy:'Expired'}:null}
 function sweepPosts(){if(!st.posts)return;const keep=[],gone=[];st.posts.forEach(x=>{const e=postEnd(x);e?gone.push(e):keep.push(x)});if(gone.length){st.posts=keep;st.postsArc=[...gone,...(st.postsArc||[])];savePosts();if(typeof BAND!=='undefined'&&BAND)BAND.mcache=null}}
+/* the page before this one, for going back after a post is canceled */
+let PREVH='';addEventListener('hashchange',e=>{try{PREVH=new URL(e.oldURL).hash}catch(x){PREVH=''}});
 function endPost(id,why){const x=st.posts.find(p=>String(p.id)===String(id));if(x){x.endTs=Date.now();x.endWhy=why||'Canceled'}sweepPosts()}
 /* Deals: done or canceled */
 const dealEnd=d=>d.canceled?[d.endTs||d.ts,'Canceled'+(d.reason?': '+d.reason:'')]:d.step===4?[d.doneTs||d.ts,'Done']:null;
@@ -16265,19 +16331,22 @@ async function viewColl(id){
  const sw2=x=>W?{k:'sold',l:'Found it',i:I_OK}:open?{k:'sold',l:'Sold it',i:I_OK}:{k:'sell',l:'Sell',i:I_SELL};
  const pfPdB=(x,pd)=>{if(pd){const d=(x.fair||0)-pd;return `<button type="button" class="pfpdb set" data-pfpaid="${x.k}"><small>What I paid</small><b>${money(pd)}</b><i class="${d>0?'up':d<0?'dn':''}">${dol(d)}</i></button>`}
   const R=pfRef(x);return `<button type="button" class="pfpdb need" data-pfpaid="${x.k}"><small>What I paid</small><b>Please set</b><i>${R.l==='Last market price'?'Last sold':esc(R.l)} ${money(R.p)}</i></button>`};
+ const pfPost=x=>x&&x.href&&!x.sold?(st.posts||[]).find(p=>p.href===x.href&&p.side===(W?'bid':'sell')):null;
+ /* (JD, Dec 19) an item you have up in its market (a want or a listing of your own) says so in your basket */
+ const pfPosted=x=>{const p=pfPost(x);return p?`<i class="pfposted ${W?'w':'s'}" title="${W?'Your want':'Your listing'}${p.open?'':' at '+money(p.price)} is up in the market">Posted in market</i>`:''};
  const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
   return `<div class="pfr" data-k="${x.k}"><div class="pfra">${W?'':`<button type="button" class="pfx cp" data-pfcopy="${x.k}">${I_COPY}<span>Copy</span></button>`}<button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-pfrm="${x.k}">${I_DEL}<span>Remove</span></button></div>
-  <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}</small>${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
+  <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
   <span class="pfrv">${money(x.fair)}<small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small>${W||x.sold||pd?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Paid? <b>Set</b></button>`}</span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':`<button type="button" class="pbtn sm pdm${pd?'':' need'}" data-pfpaid="${x.k}">${pd?'What I paid: '+money(pd)+' · change':'What I paid · <b>Please set</b>'}</button>`}${actsOf(x)}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}</div></details></div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
  const pfView=(()=>{try{return localStorage.getItem('ck-pfview2')||'list'}catch(e){return 'list'}})()/* (JD, Dec 19) List is the default; a fresh key so earlier Preview picks don't carry over */;
  const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
   return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${svgU(x.art)}${L?'<i class="bxflag">Listed</i>':''}</a>
-  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
+  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${pfPosted(x)}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
   <div class="pfpvact"><a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'Details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':`<button type="button" class="pbtn sm pdm${pd?'':' need'}" data-pfpaid="${x.k}">${pd?'What I paid: '+money(pd)+' · change':'What I paid · <b>Please set</b>'}</button>`}${actsOf(x)}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}${W?'':`<button type="button" class="pbtn sm" data-pfcopy="${x.k}">Copy or move</button>`}</div></details></div></div></article></div>`};
- const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${svgU(x.art)}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}</small>${W||x.sold||(x.mi&&x.mi.paid>0)?'':'<i class="bxpdr">Set price paid</i>'}</span></button>`;
+ const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${svgU(x.art)}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}${pfPosted(x)}</small>${W||x.sold||(x.mi&&x.mi.paid>0)?'':'<i class="bxpdr">Set price paid</i>'}</span></button>`;
  const UPA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
  const pfSplit=L=>`<div class="bxsp pfsplit"><div class="bxsl" role="list">${L.map(pfLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden>${UPA}</button><div class="bxsv" tabindex="0" aria-label="Item previews">${L.map(pfPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${L.length>1?'':' hidden'}>${UPA.replace('M6 15l6-6 6 6','M6 9l6 6 6-6')}</button></div></div>`;
  const PCS=bkMode(c)==='pieces',MKS=bkMkts(cc.live),nL=cc.live.length,shown=mineC&&(sale?(mineC.sale&&mineC.sale.prev):mineC.vis)==='show';
@@ -16292,7 +16361,7 @@ async function viewColl(id){
  <section class="pfb">
   <div class="pft"><div class="pftx"><p class="pfk"><span class="pfstat${sale&&!mineC.all?' on':''}"><i aria-hidden="true"></i>${PFSTAT}</span>${sale&&PCS&&!mineC.all?'':` · ${trN(cc.live.length,'item')}${bkKinds(cc.its).length>1?` · ${bkKinds(cc.its).length} markets`:''}`}</p>
   <h1 class="pfn">${esc(c.name)}</h1></div><div class="pftr"><span class="pfkind ${mineC.all?'ka':W?'kw':'ks'}">${mineC.all?'Collection':W?'Want list':'Selling'}</span><button type="button" class="pfgear" data-pfset="1" aria-expanded="false" aria-controls="pfset" aria-label="Basket settings">${I_GEAR}</button></div></div>
-  ${!cc.live.length?`<p class="pfempty0">${W?'Nothing on the list yet. Add what you’re after and see what it would cost.':'Nothing in it yet. Add items and see what they’re worth.'}</p>`:''}<div class="pfv"${cc.live.length?'':' hidden'}><div class="pfvl"><b class="pftot">${money(cc.fairLive)}</b><span class="pfchg ${dV>.5?'up':dV<-.5?'dn':''}">${dol(dV)} (${pct(dP)}) <i>${{'1W':'past week','1M':'past month','3M':'past 3 months','1Y':'past year','All':'since 2023'}[rk]}</i></span>${paidT?`<span class="pfpaid">Paid ${money(paidT)}${PD.length<cc.live.length?` for ${PD.length} of ${cc.live.length}`:''} · <b class="${paidV-paidT>=0?'up':'dn'}">${dol(paidV-paidT)}</b></span>`:''}${cc.live.length&&!cc.done?'<button type="button" class="pfpl" data-pfperf="1"><span class="frl">Performance and market data</span><span class="frs">Market data</span>&nbsp;›</button>':''}</div>
+  ${!cc.live.length?`<p class="pfempty0">${W?'Nothing on the list yet. Add what you’re after and see what it would cost.':'Nothing in it yet. Add items and see what they’re worth.'}</p>`:''}<div class="pfv"${cc.live.length?'':' hidden'}><div class="pfvl"><b class="pftot">${money(cc.fairLive)}</b><span class="pfchg ${dV>.5?'up':dV<-.5?'dn':''}">${dol(dV)} (${pct(dP)}) <i>${{'1W':'past week','1M':'past month','3M':'past 3 months','1Y':'past year','All':'since 2023'}[rk]}</i></span>${paidT?`<span class="pfpaid">Paid ${money(paidT)}${PD.length<cc.live.length?` for ${PD.length} of ${cc.live.length}`:''} · <b class="${paidV-paidT>=0?'up':'dn'}">${dol(paidV-paidT)}</b></span>`:''}${cc.live.length&&!cc.done?'<button type="button" class="pfpl" data-pfperf="1">Collections performance&nbsp;›</button>':''}</div>
    <div class="pfsp"><div class="pfspl ${dV<-.5?'dn':''}">${cc.live.length?SPK.svg:''}</div><div class="pfrg" role="radiogroup" aria-label="Range">${Object.keys(PFR).map(k=>`<button type="button" role="radio" data-pfr="${k}" aria-checked="${k===rk}" class="${k===rk?'on':''}">${k}</button>`).join('')}</div></div></div>
   ${sale&&saleH&&bkMode(c)!=='pieces'?`<div class="pfsale">${saleH}</div>`:''}
   <div class="pfacts${cc.live.length?'':' pfnone'}"><details class="pfmore"><summary aria-label="More: copy, photos, board, share"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary><div class="pfmenu" role="menu">${W?'':`<button type="button" class="pfa" role="menuitem" data-bkcm="1"><span>${I_COPY}</span>${mineC.all?'Copy':'Copy or move'}</button><button type="button" class="pfa" role="menuitem" data-pfph="1"><span>${I_PH}</span>Photos</button>`}${bkVis(c)==='private'?'':`<button type="button" class="pfa pfbd" role="menuitem" data-pfbd="1" aria-label="Basket Message Board"><span>${I_BD}</span>Board</button>`}<button type="button" class="pfa" role="menuitem" data-bkshare="1"><span>${ICON_SHARE}</span>Share</button></div></details>${/* (JD, Dec 19) desktop: the ⋯ menu's actions laid out as buttons (icons, with words when the card is wide); they tap the menu's own buttons */(L=>`<div class="pfico n${L.length}">${L.map(([k,ic,l])=>`<button type="button" class="pfic" data-pftw="${k}" title="${l}" aria-label="${l}"><span class="pfici">${ic}</span><span class="pficl">${l}</span></button>`).join('')}</div>`)([...(W?[]:[['bkcm',I_COPY,mineC.all?'Copy':'Copy or move'],['pfph',I_PH,'Photos']]),...(bkVis(c)==='private'?[]:[['pfbd',I_BD,'Board']]),['bkshare',ICON_SHARE,'Share']])}${PFCTA}<button type="button" class="pfa pfadd" data-additem="1"><span>${I_ADD}</span>${cc.live.length?'Add':W?'Add what you’re after':'Add items'}</button></div>
@@ -16310,7 +16379,7 @@ async function viewColl(id){
  ${mineC&&bkVis(c)==='private'?''/* (JD, Dec 19) nobody else sees a private basket: no message board */:boardHTML(c,cc.its)}
  <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div></section></div>`:'';
  if(PFPAGE){app.innerHTML=PFPAGE;if(!cc.done){const pw=app.querySelector('.pfw');
-  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Performance and market data');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(!C0)bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected)as.innerHTML=h})}
+  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Collections performance');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(!C0)bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected)as.innerHTML=h})}
   app.querySelectorAll('[data-pfperf]').forEach(b=>b.onclick=()=>openPfPerf(c,cc,rk,W))}}
  else app.innerHTML=`<div class="w bkx bkx-${MODE}${W?' isw':''}${mineC?'':' ppw'}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  ${PHOTOS}${HEAD}
@@ -16364,6 +16433,8 @@ async function viewColl(id){
   app.querySelectorAll('[data-pffil]').forEach(b=>b.onclick=()=>{st.pfFil=b.dataset.pffil;re()});
   {const so=app.querySelector('[data-pfsort]');if(so)so.onchange=()=>{st.pfSort=so.value;re()}}
   app.querySelectorAll('[data-pfview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-pfview2',b.dataset.pfview)}catch(e){}re()});
+  /* (JD, Dec 19) your own basket's Preview: tapping a row brings its card into view, scrolling the cards moves the row highlight */
+  if(pfView==='preview')bxSplitBind();
   {const pb=app.querySelector('[data-pfbd]');if(pb)pb.onclick=()=>{const b2=$('#cboard');if(b2){cbOpen(c,true);b2.scrollIntoView({behavior:'smooth',block:'start'})}}}
   {const ph=app.querySelector('[data-pfph]');if(ph)ph.onclick=()=>{const ps=$('#pfset'),g=app.querySelector('[data-pfset]');if(ps&&ps.hidden&&g)g.click();const f2=$('#clphin');if(f2)f2.click()}}
   {const g=app.querySelector('[data-bkgo]');if(g)g.onclick=()=>openGoLive(mineC,c,cc,re)}
@@ -17483,7 +17554,7 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
  if(L2DEPTH){const mx=Math.max(1,...G.map(r=>r.e.p||0),...U.map(r=>r.e.p||0)),N=Math.max(G.length,U.length),pc=Math.round(100*F.g.length/Math.max(1,F.g.length+F.u.length));
   const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`;
   const cell=(s,r,j)=>{if(!r)return `<div class="hmc ${s==='l'?'a':'b'} e"></div>`;const {x,e,age}=r,n=e.p||0,A=s==='l';
-   return `<div class="hmc ${A?'a':'b'} dpc rvc" style="--w:${Math.round(12+88*n/mx)}%" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(n)} agree"><span class="rvw"><span class="rvtop">${A?`<small>${avm(e)}${esc(e.n)} · ${ago(age)}</small><b class="rvn">▲ ${fmt(n)}</b>`:`<b class="rvn">▲ ${fmt(n)}</b><small>${esc(e.n)} · ${ago(age)}${avm(e)}</small>`}</span><span class="rvit">${esc(x.t)}</span><span class="rvq">${esc(revText(e,A))}</span></span></div>`};
+   return `<div class="hmc ${A?'a':'b'} dpc rvc" style="--w:${Math.round(12+88*n/mx)}%" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(n)} agree"><span class="rvw"><span class="rvtop">${A?`<small>${avm(e)}<b class="rvnm">${esc(e.n)}</b> · ${ago(age)}</small><b class="rvn">▲ ${fmt(n)}</b>`:`<b class="rvn">▲ ${fmt(n)}</b><small><b class="rvnm">${esc(e.n)}</b> · ${ago(age)}${avm(e)}</small>`}</span><span class="rvit">${esc(x.t)}</span><span class="rvq">${esc(revText(e,A))}</span></span></div>`};
   h+=`<div class="hmbook dpb rvb mprvb2"><div class="hmobh dph"><span class="a">Positive <small>${fmt(F.g.length)}</small></span><span class="hmsp">Recommend <b>${pc}%</b></span><span class="b"><small>${fmt(F.u.length)}</small> Negative</span></div><div class="hmob dpob">${[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}" style="--d:${Math.min(k,8)}">${cell('l',G[k],k)}${cell('r',U[k],k)}</div>`).join('')}</div><p class="dpkey">Bars show how many people agree with each review. Newest first.</p></div>`}
  else h+=`<div class="book bkdon mprvb" style="--mka:var(--like,#4ADE80);--mkb:var(--dislike,#FB7185)"><div class="mprvhd"><span class="ka">Good Stuff<small>${fmt(F.g.length)} reviews</small></span><span class="kb">${esc(neg)}<small>${fmt(F.u.length)} reviews</small></span></div><div class="lvls two"><div class="lvcol ca">${G.map((r,j)=>card('l',r,j)).join('')}</div><div class="lvcol cb">${U.map((r,j)=>card('r',r,j)).join('')}</div></div></div>`;
  if(F.g.length>S.rshown||F.u.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
@@ -17637,7 +17708,7 @@ function l2Reviews(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||
  const mx=Math.max(1,...L.map(x=>x.n),...R.map(x=>x.n)),N=Math.max(L.length,R.length),CAP=1e9;
  const nm=x=>esc(x.who.split(' ').slice(0,2).join(' ')),av=x=>`<i class="hmav" style="--ac:${x.ac}" aria-hidden="true">${esc(x.ini)}</i>`;
  const ag=x=>x.own?`<b class="rvn" title="Your review">▲ ${x.n}</b>`:`<button type="button" class="rvn${x.on?' on':''}" data-rvag="${x.k}" aria-pressed="${x.on}" aria-label="Agree, ${x.n} people agree">▲ ${x.n}</button>`;
- const cell=(x,s,k)=>!x?`<div class="hmc ${s} e"></div>`:`<div class="hmc ${s} dpc rvc" style="--w:${Math.round(12+88*x.n/mx)}%" data-rvk="${x.k}" role="button" tabindex="0" aria-label="Read the review by ${nm(x)}"><span class="rvw"><span class="rvtop">${s==='a'?`<small>${av(x)}${nm(x)}</small>${ag(x)}`:`${ag(x)}<small>${nm(x)}${av(x)}</small>`}</span><span class="rvq">${esc(x.txt)}</span></span></div>`;
+ const cell=(x,s,k)=>!x?`<div class="hmc ${s} e"></div>`:`<div class="hmc ${s} dpc rvc" style="--w:${Math.round(12+88*x.n/mx)}%" data-rvk="${x.k}" role="button" tabindex="0" aria-label="Read the review by ${nm(x)}"><span class="rvw"><span class="rvtop">${s==='a'?`<small>${av(x)}<b class="rvnm">${nm(x)}</b></small>${ag(x)}`:`${ag(x)}<small><b class="rvnm">${nm(x)}</b>${av(x)}</small>`}</span><span class="rvq">${esc(x.txt)}</span></span></div>`;
  const rows=[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}${k>=CAP?' dpx':''}" style="--d:${Math.min(k,8)}">${cell(L[k],'a',k)}${cell(R[k],'b',k)}</div>`).join('');
  const la=((bk.querySelector('.bkd.a b')||{}).textContent||'Good Stuff').trim(),lb=((bk.querySelector('.bkd.b b')||{}).textContent||'Ugh').trim();
  let seen=[];try{seen=JSON.parse(localStorage.getItem('ck-l2seen')||'[]')}catch(e){}const id=String(o.id||location.hash)+':rv',still=seen.includes(id);
@@ -18131,6 +18202,11 @@ async function mkpCurrent(){const I=await aggIndex();const by={};Object.keys(I.c
  const hh=h.slice(1);for(const [re,r] of MKP_SEC)if(re.test(hh)){const s=Object.keys(I.catTab).find(x=>LIVE[x]===r);if(s)return s}
  const m=hh.match(/^jobs-([a-z-]+)/);if(m&&I.names[m[1]])return m[1];
  return null}
+/* (JD, Dec 19) the listings you open, newest first, for the Listings side of the market picker (this browser only) */
+const IHK='ck-ihist';
+function ihList(){try{return JSON.parse(localStorage.getItem(IHK)||'[]').filter(x=>x&&typeof x.h==='string'&&x.t)}catch(e){return []}}
+function ihPush(o){try{const h=(location.hash||'').replace(/-(market|ratings|reviews)$/,'');if(!h||h==='#home'||!o||!o.title)return;
+ const L=[{h,t:String(o.title),s:String(o.sub||''),c:String(o.cat||'')},...ihList().filter(x=>x.h!==h)].slice(0,12);localStorage.setItem(IHK,JSON.stringify(L))}catch(e){}}
 function mkpRecent(){try{return JSON.parse(localStorage.getItem(MKP.k)||'[]').filter(x=>typeof x==='string')}catch(e){return []}}
 function mkpPush(s){if(!s)return;const L=[s,...mkpRecent().filter(x=>x!==s)].slice(0,8);try{localStorage.setItem(MKP.k,JSON.stringify(L))}catch(e){}}
 async function mkpUpdate(){let s=null;try{s=await mkpCurrent()}catch(e){}MKP.cur=s;let n='Markets';if(s){const I=await aggIndex();n=I.names[s]||n;mkpPush(s)}
@@ -18144,13 +18220,23 @@ function mkpCentre(){const b=$('#mkp'),w=$('#mkpw');if(!b||!w)return;b.style.tra
  w.style.setProperty('--mkpmax',Math.round(Math.max(120,2*Math.min(c-lo,hi-c)))+'px')}
 async function mkpOpen(){const m=$('#mkpm'),b=$('#mkp');const I=await aggIndex();const fav=await favList().catch(()=>[]);
  const row=(s,cls)=>{const t=TABS.find(x=>x[0]===I.catTab[s]);return `<a href="${mkpHref(s)}" class="${cls||''}" role="menuitem"${cls?' aria-current="page"':''}><span><b>${esc(I.names[s])}</b><small>${esc(t?t[1]:'')}</small></span>${LIVE[s]?'<i class="ld" aria-label="Open now"></i>':''}</a>`};
- const cur=MKP.cur&&I.names[MKP.cur]?MKP.cur:null;const seen=new Set(cur?[cur]:[]);
- const rec=mkpRecent().filter(s=>I.names[s]&&!seen.has(s)).slice(0,5);rec.forEach(s=>seen.add(s));
- const pin=fav.map(x=>x.s).filter(s=>I.names[s]&&!seen.has(s));
- m.innerHTML=(cur?`<h4>You're in</h4>${row(cur,'cur')}`:'')+(rec.length?`<h4>Recently visited</h4>${rec.map(s=>row(s)).join('')}`:'')+(pin.length?`<h4>My markets</h4>${pin.map(s=>row(s)).join('')}`:'')
-  +(!cur&&!rec.length&&!pin.length?`<p class="mkpe">Markets you open show up here, so you can jump back fast.</p>`:'')
-  +`<div class="mkpft"><a href="#home">All markets</a><a href="#search">Search every market</a></div>`;
- m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelectorAll('a').forEach(a=>a.onclick=()=>mkpClose())}
+ /* (JD, Dec 19) two lists behind one switch at the bottom: Markets (where you are, the ones you visited, yours) and Listings
+    (the items you opened); under the switch, Clear history for the side you're on */
+ const LS=MKP.tab==='l';let body='',has=false;
+ if(LS){const here=(location.hash||'').replace(/-(market|ratings|reviews)$/,'');const H=ihList().slice(0,8);has=H.length>0;
+  body=H.length?`<h4>Recently viewed</h4>${H.map(x=>`<a href="${esc(x.h)}" role="menuitem"${x.h===here?' class="cur" aria-current="page"':''}><span><b>${esc(x.t)}</b><small>${esc([x.s,I.names[x.c]||''].filter(Boolean).join(' · '))}</small></span></a>`).join('')}`:`<p class="mkpe">Listings you open show up here, so you can jump back fast.</p>`}
+ else{const cur=MKP.cur&&I.names[MKP.cur]?MKP.cur:null;const seen=new Set(cur?[cur]:[]);
+  const rec=mkpRecent().filter(s=>I.names[s]&&!seen.has(s)).slice(0,5);rec.forEach(s=>seen.add(s));has=rec.length>0;
+  const pin=fav.map(x=>x.s).filter(s=>I.names[s]&&!seen.has(s));
+  body=(cur?`<h4>You're in</h4>${row(cur,'cur')}`:'')+(rec.length?`<h4>Recently visited</h4>${rec.map(s=>row(s)).join('')}`:'')+(pin.length?`<h4>My markets</h4>${pin.map(s=>row(s)).join('')}`:'')
+   +(!cur&&!rec.length&&!pin.length?`<p class="mkpe">Markets you open show up here, so you can jump back fast.</p>`:'')}
+ m.innerHTML=`<div class="mkpbd">${body}</div><div class="mkpft mkpsw" role="group" aria-label="Show">${[['m','Markets'],['l','Listings']].map(([k,l])=>`<button type="button" data-mkpt="${k}" aria-pressed="${(k==='l')===LS}" class="${(k==='l')===LS?'on':''}">${l}</button>`).join('')}</div>
+  <div class="mkpclr"><button type="button" data-mkpclr="1"${has?'':' disabled'}>Clear ${LS?'listing':'market'} history</button>${LS?'':'<a href="#home">All markets ›</a>'}</div>`;
+ m.hidden=false;b.setAttribute('aria-expanded','true');m.querySelectorAll('a').forEach(a=>a.onclick=()=>mkpClose());
+ /* phones: the menu hangs under the pill, which can sit right of centre; keep it inside the screen */
+ m.style.marginLeft='';if(matchMedia('(max-width:760px)').matches){const r=m.getBoundingClientRect(),d=Math.max(0,r.right-(innerWidth-8))-Math.max(0,8-r.left);if(d)m.style.marginLeft=(-d)+'px'}
+ m.querySelectorAll('[data-mkpt]').forEach(x=>x.onclick=e=>{e.stopPropagation();MKP.tab=x.dataset.mkpt;mkpOpen()});
+ {const c=m.querySelector('[data-mkpclr]');if(c)c.onclick=e=>{e.stopPropagation();try{if(LS)localStorage.removeItem(IHK);else localStorage.setItem(MKP.k,JSON.stringify(MKP.cur?[MKP.cur]:[]))}catch(e2){}toast(LS?'Listing history cleared':'Market history cleared');mkpOpen()}}}
 function mkpClose(){const m=$('#mkpm'),b=$('#mkp');if(!m||m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false')}
 {const b=$('#mkp');if(b){b.onclick=e=>{e.stopPropagation();if($('#mkpm').hidden)mkpOpen();else mkpClose()};
  document.addEventListener('click',e=>{if(!e.target.closest('#mkpw'))mkpClose()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mkpm').hidden){mkpClose();b.focus()}});

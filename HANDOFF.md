@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797714215-9fcb
+  - Latest version: 1797717803-8e2d
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3219,10 +3219,23 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Chat deal box: "Deal made." then "Next up: agree in chat with the seller on where to meet up to trade, then mark it arranged."; on your move (`.f-now`, `.f-deal`) the step text `.flsx` is red (`--dn`).
 - Checks: err, err_light, dec19 rmchat/unreadfind/lapsed/bxlist/xall, dec16 swipeback/push/deal, chat flow_actions/keyboard, baskets new_look/private/portfolio.
 
-### Dec 19 (afternoon, 15): Explore bar no jump, review card room, member listings without over/under, Deals bar in colour (1797714215-9fcb)
+### Dec 19 (afternoon, 15): Explore bar no jump, review card room, member listings without over/under, Deals bar in colour (1797717803-8e2d)
 - Desktop: the market page's hero wrapper adds 14px top padding, the browse pages' `.w>.brbar.brsub` didn't, so the Explore bar jumped 16px between them; brsub margin-top 24px (collapses with the crumb's 8px) → bar top 134px on both at 1208. Phones were already equal (118).
 - Review sheet: `.rvby` (who wrote it) is a light card, 12px 14px padding, 14px above; `.rvcount` 14px above.
 - Member Listings (desktop): the Their bid / Their ask over/under column is gone (JD doesn't want to draw attention to people's prices); Fair value and Posted stay.
 - Deals hub `.dltabs`: a marigold-tinted bar (12% fill, 40% edge, 14px radius) with the current tab filled `--cobra` and dark text; phones spread the three across. Third tab renamed "Deals" (was Bought & sold).
 - Open with JD: how chats should be cleared away (Remove / Removed tab). Proposal in chat; nothing changed yet.
 - Checks: err, err_light, dec19 rmchat/unreadfind/editstay/xall, dec16 sechead/rvsheet/swipeback.
+
+### Dec 19 (afternoon, 16) — version 1797717803-8e2d
+- Explore bar: one rule for every bar outside the market header (`#app .w:not(.hero)>.brbar`): fit-content, 24px top (14px phone), capped 960 (.b5) / 1100 (.b6), so browse pages match the market page on Retro, Pokémon, Magic, Arcade… Check tools/check/dec19/explore_shift.py (only phone quick-row scroll differences remain, expected). Market tile stripe in Safari: `glassKick` now runs on every `ck:routed` (rAF, 350ms, 1.2s).
+- Chats: ⋯ menu Archive chat / Delete chat (confirm; kept in ck-threads with `deleted`), tabs Active | Done Deals | Archived; a new message brings either back. Checks dec19/rmchat, unreadfind.
+- Reviews: names `b.rvnm` 600, 14px on desktop; board names 14px desktop (note 13px).
+- Basket link renamed "Collections performance".
+- Your basket: `pfPosted(x)` chip "Posted in market" (your sell post, or want post on want lists, matched by href) in list rows (grey line on desktop, own line on phones), preview list and cards.
+- Your basket Preview: `bxSplitBind()` now runs for your own basket too (rows and cards stay in step).
+- Market picker: Markets | Listings switch at the bottom (MKP.tab), Listings = recently viewed items (`ihPush(o)` in itemPage, ck-ihist, 12 kept, 8 shown), "Clear market/listing history" under the switch, All markets › on the Markets side; phones keep the menu inside the screen.
+- Board sell side: price min-width 3.6em, name padding 6px (gap ~32px).
+- Member basket Preview | List styled as a pill switch.
+- Cancel this post: goes back (app goBack, same scroll) instead of My posts; PREVH tracks the previous hash. Check dec19/cancelstay.py.
+- New checks: dec19/batch20.py, cancelstay.py.
