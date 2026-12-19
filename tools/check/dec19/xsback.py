@@ -1,5 +1,6 @@
-# Dec 19 (JD's recording): on Retro games, Hardware, scroll the Explore row to Accessories and tap it; swipe back. The page under the
-# swipe, and the page you land on, show the Explore row as a fresh page does: scrolled to its start, no link marked
+# Dec 19 (JD's recording): on Retro games, Hardware, scroll the Explore row to Accessories and tap it; swipe back.
+# Updated Dec 19 evening (JD: "swipe back to same page markets should never be allowed"): an Explore page swaps the market page in
+# place, so the swipe leaves the market for the page before it (#home here), never back to the market or the selection.
 import sys;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
 import gfonts
@@ -23,14 +24,10 @@ with sync_playwright() as pw:
         pg.screenshot(path=f"/tmp/ks/xsb_mid_{'L' if light else 'D'}.png")
         for i in range(8,14):T('touchMove',[{'x':6+i*14,'y':420}]);pg.wait_for_timeout(16)
         T('touchEnd',[])
-        land0=None
-        for _ in range(80):
-            pg.wait_for_timeout(15)
-            if pg.evaluate("location.hash==='#games'&&!!document.querySelector('#app h1')&&/Every retro/.test(document.querySelector('#app h1').textContent)"):land0=pg.evaluate(Q,'#app');break
-        pg.wait_for_timeout(1500);land=pg.evaluate(Q,'#app')
-        ok=isinstance(under,dict) and under['sl']==0 and not under['marked'] and land0 and land0['sl']==0 and land['sl']==0 and not land['marked']
+        pg.wait_for_timeout(2600);land=pg.evaluate("location.hash")
+        ok=land=='#home' and under=='no row'
         F+=0 if ok else 1
-        print('light' if light else 'dark','under',under,'landed',land0,land,pg.evaluate("location.hash"),'OK' if ok else 'FAIL',[e for e in errs if 'ERR_FAILED' not in e][:2])
+        print('light' if light else 'dark','under',under,'landed',land,'OK' if ok else 'FAIL',[e for e in errs if 'ERR_FAILED' not in e][:2])
         ctx.close()
     b.close()
 print('FAILS',F)

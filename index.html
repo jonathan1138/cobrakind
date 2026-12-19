@@ -4359,7 +4359,10 @@ html body .agbar select.on{background:rgba(255,255,255,.1)!important;border-colo
 /* market home heroes: the browse panel floats over a taller picture on glass */
 @media(min-width:761px){html body #app .w.hero:has(>div>.brbar.brtop):not(.hubhd)>.heroart{min-height:380px!important}
  html body .hero .brbar.brtop{position:relative;z-index:3}
- html body .hero .brbar.brtop .brgrp,html body .hero .brbar.brtop .brbrowse{background:rgba(14,21,36,.42)!important;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}}
+ html body .hero .brbar.brtop .brgrp,html body .hero .brbar.brtop .brbrowse{background:rgba(14,21,36,.42)!important;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+/* (JD, Dec 19) Safari kept leaving a grey stripe down the right of the Market button's blurred backdrop (even after glassKick):
+   the button drops the blur; it sits on the plain page, so it looks the same */
+html body .hero .brbar.brtop .brbrowse:is(#zz,a){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* basket cards: the outline is drawn above the picture strip, so it runs all the way round */
 html body .clcard{position:relative}
 html body .clcard::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none;z-index:4}
@@ -8749,7 +8752,7 @@ html body .pfh .pfhh:has(>.pfview):is(#zz,div)>h2:is(#zz,h2){flex:0 0 auto!impor
 html body .pfh .pfhh>.pfview:is(#zz,div){margin:0!important;flex:none}
 @media(max-width:760px){html body .pfh .pfhh:has(>.pfview) .pfsortl{display:none!important}html body .pfh .pfhh:has(>.pfview):is(#zz,div)>.pfsort:is(#zz,label){flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:170px}html body .pfh .pfhh:has(>.pfview)>.pfsort select:is(#zz,select){width:100%!important;min-width:0!important}html body .pfh .pfhh>.pfview:is(#zz,div)>button{padding-left:10px!important;padding-right:10px!important}}
 /* 11: one Deals tab (Chats, My posts, Bought & sold); five tabs on phones */
-@media(max-width:760px){html body #tabbar.tabbar:is(#zz,nav){grid-template-columns:repeat(5,1fr)!important}}
+
 html body .dlhub{margin:6px 0 14px}
 html body .dltabs{display:flex;gap:22px;border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none}
 html body .dltabs>a{position:relative;display:flex;align-items:baseline;gap:6px;padding:10px 0 11px;font:500 15px/1 Inter,sans-serif;color:var(--mist);text-decoration:none;white-space:nowrap}
@@ -8963,6 +8966,16 @@ html body #app .pfr .pft2>i.pfposted.ln:is(#zz,i){display:none}
 }
 html body #app .bxli .bxln i.pfposted:is(#zz,i){display:block;width:fit-content;max-width:100%;margin:4px 0 2px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){html body #app .bxli .bxln i.pfposted:is(#zz,i){font-size:10px;padding:3px 6px}}
+
+/* (JD, Dec 19) New basket: two choices now (Private / Sell a Lot, My Wishlist / Post my Wants) */
+html body #ncvis.three.two:is(#zz,div){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+/* (JD, Dec 19) phones: the fade at the right of the Explore cards started under the Games / Hardware / All switch and washed over All;
+   it starts where the cards start */
+@media(max-width:760px){html body #app .brgrp:has(.xsw):is(#zz,div)::after{top:50px!important}}
+
+/* (JD, Dec 19) phones: the In this lot / Holdings row had no room under it (the list started right at its line) and its pieces sat tight */
+@media(max-width:760px){html body .pfh .pfhh:has(>.pfview):is(#zz#zz,div){padding:4px 2px 12px!important;gap:10px!important}}
 </style>
 </head>
 <body>
@@ -8975,7 +8988,7 @@ html body #app .bxli .bxln i.pfposted:is(#zz,i){display:block;width:fit-content;
 </div></header>
 <main id="app" aria-live="polite"><div class="ckload" role="status"><span class="ckld" aria-hidden="true"><i></i><i></i></span><span class="ckldt">Loading the catalog</span></div></main>
 <button type="button" class="totop" id="totop" aria-label="Back to top" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 V5"/><path d="M6 11 L12 5 L18 11"/></svg></button>
-<nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a></nav>
+<nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a><a href="#me-posts" data-tab="me-posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 H17 L13.5 4.5 M20 16 H7 L10.5 19.5"/></svg><span>Blotter</span></a></nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="intm" hidden></div>
 <div class="modal ckask" id="ckask" hidden></div>
@@ -14539,7 +14552,7 @@ function saveProf(){try{localStorage.setItem('ck-profile',JSON.stringify(st.prof
 const PSECS=[
  ['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 20 C5 15.5 8 14 12 14 C16 14 19 15.5 20 20"/>'],
  ['favorites','My markets','<path d="M9 3.5 H15 L14 9.2 L17.5 12.8 H6.5 L10 9.2 Z M12 12.8 V20.5"/>'],
- ['posts','My posts','<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>'],
+ ['posts','Blotter','<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>'],
  ['deals','Deals','<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15 M8 7.5 V5 M16 7.5 V5"/>'],
  ['saved','Listings','<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>'],
  ['account','Account','<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10 V7.5 C8 5 9.8 3.5 12 3.5 C14.2 3.5 16 5 16 7.5 V10"/>'],
@@ -15130,8 +15143,8 @@ async function viewProfile(sec){
    const sg=v=>(v>=0?'+':'−')+money(Math.abs(v));
    const sum=`<div class="pusum puplw">${P.n?puTile('Profit and loss',`<span class="${P.pl>=0?'up':'dn'}">${sg(P.pl)}</span>`,`against fair value today, ${P.n} deal${P.n===1?'':'s'}`,'pubig'):puTile('Profit and loss','–','shows here once you finish a deal','pubig')}${puTile('Sold',money(P.sold),`${P.ns} deal${P.ns===1?'':'s'}`)}${puTile('Bought',money(P.bought),`${P.nb} deal${P.nb===1?'':'s'}`)}${puTile('Open now',String(P.nw+P.nl),`${P.nw} want${P.nw===1?'':'s'} · ${P.nl} listing${P.nl===1?'':'s'}${P.ov?' · '+money(P.ov):''}`)}</div>`;
    /* desktop keeps its side menu: the sheet goes in the content column, beside it */
-   if(innerWidth>760)puSheet({parent:pb,cls:'publ',top:[],title:'My posts',count:st.posts.length,summary:sum,body:[...pb.children]});
-   else{const hub=pb.querySelector(':scope>.dlhub');puSheet({parent:W0,cls:'publ',top:[W0.querySelector(':scope>.phd'),pr,hub].filter(Boolean),title:'My posts',count:st.posts.length,summary:sum,body:[...pb.children].filter(e=>e!==hub)});pb.remove()}}}
+   if(innerWidth>760)puSheet({parent:pb,cls:'publ',top:[],title:'Blotter',count:st.posts.length,summary:sum,body:[...pb.children]});
+   else{const hub=pb.querySelector(':scope>.dlhub');puSheet({parent:W0,cls:'publ',top:[W0.querySelector(':scope>.phd'),pr,hub].filter(Boolean),title:'Blotter',count:st.posts.length,summary:sum,body:[...pb.children].filter(e=>e!==hub)});pb.remove()}}}
 }
 /* profit and loss for the Blotter: every finished buy and sell against the item's fair value today (bought under it, or sold
    over it, counts as a gain), with totals and what is open now */
@@ -15178,9 +15191,10 @@ let last='',stack=[],goingBack=false;
 let exSib=null,exBase=null;
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('.brbar a[href^="#"]');if(!a)return;
  const bar=a.closest('.brbar'),to=a.getAttribute('href').slice(1),cur=(location.hash||'#home').slice(1);if(!to||to===cur)return;
- if(bar.querySelector('.brbrowse.on')){exBase=cur;return}
+ /* (JD, Dec 19: "swipe back to same page markets should never be allowed") a market and its Explore pages are one page: every tap in
+    the row, from the market page too, swaps the page in place, so Back always leaves the market for the page before it */
  exSib={from:cur,to};
- if(!TOUCHNAV){e.preventDefault();if(exBase===to&&a.classList.contains('brbrowse')){exBase=null;history.back()}else location.replace('#'+to)}},true);
+ if(!TOUCHNAV){e.preventDefault();location.replace('#'+to)}},true);
 function parent(h){let m;if(/^trade-/.test(h))return 'me-deals';if(/^baskets-/.test(h))return 'baskets';if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();let prev=stack.length?stack[stack.length-1]:parent(cur);
  /* the step before is a place on a page (see ckStop): put that page back the way it was */
@@ -15372,7 +15386,7 @@ function drawerHTML(){
  ${row('#watchlist',/^watchlist$|^me-favorites$/,'<path d="M3.5 17 L9 11.5 L13 15 L20.5 7.5 M15 7.5 H20.5 V13"/>','Watchlist',(st.watch||[]).length?`<i class="mb">${st.watch.length}</i>`:'')}
  <div class="dkmine"></div>
  ${row('#me-deals',/^me-deals$|^deal-/,'<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15"/>','Deals',act?`<i class="mb${a?' a':''}">${act}</i>`:'')}
- ${row('#me-posts',/^me-posts/,'<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>','My posts','')}
+ ${row('#me-posts',/^me-posts/,'<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>','Blotter','')}
  ${row('#me-saved',/^me-saved/,'<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>','Listings','')}
  ${row('#baskets',/^(baskets|collections|coll-|basket-)/,'<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5"/>','Baskets',st.colls.length?`<i class="mb">${st.colls.length}</i>`:'')}
  ${row('#coll-'+myStuff().id,/^(coll|basket)-mystuff$/,'<path d="M4 8 L12 4 L20 8 L12 12 Z M4 8 V16 L12 20 L20 16 V8 M12 12 V20"/>','All my stuff',stuffLive().length?`<i class="mb">${stuffLive().length}</i>`:'')}
@@ -15661,7 +15675,7 @@ function stuffRemove(ref){(st.colls||[]).filter(c=>c.side!=='want').forEach(c=>{
 function refFromHref(h){h=String(h||'').replace(/-(market|reviews)$/,'');let m;const P=[[/^#g-(.+)-(\d+)$/,'g'],[/^#mtgc-([^-]+)-(.+)$/,'mtg'],[/^#hw-(.+)-(\d+)$/,'hw'],[/^#c-(.+)-i(\d+)$/,'cb'],[/^#phone-(.+)$/,'phn'],[/^#arc-(.+)$/,'arc'],[/^#pkmn-(.+)$/,'pkmn'],[/^#fxi-(\d+)$/,'fx'],[/^#fk-(\d+)$/,'fk'],[/^#pm-(.+)$/,'pm'],[/^#car-(.+)$/,'car'],[/^#cx-(.+)$/,'cx']];
  for(const [re,k] of P)if((m=re.exec(h)))return [k,...m.slice(1)].join(':');return null}
 function stuffAdd(ref,o){if(!ref)return;const c=myStuff();c.items.push({ref,cond:o&&o.cond||'',note:o&&o.note||'',photos:o&&o.photos||[],added:Date.now(),t:o&&o.t||'',from:o&&o.from||'',...(o&&o.paid?{paid:o.paid}:{})});return c.items.length-1}
-function loadColls(){st.colls=loadJ('ck-colls',[]);st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[]);myStuff();stuffSync()}
+function loadColls(){st.colls=loadJ('ck-colls',[]);(st.colls||[]).forEach(c=>{if(!c.vis||c.vis==='show')c.vis='private';if(c.sale&&c.sale.prev==='show')c.sale.prev='private'});st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[]);myStuff();stuffSync()}
 function saveFollows(){try{localStorage.setItem('ck-follows',JSON.stringify(st.follows))}catch(e){}}
 function toggleFollow(n){const i=st.follows.indexOf(n);if(i>=0)st.follows.splice(i,1);else st.follows.unshift(n);saveFollows();toast(i>=0?`Unfollowed ${n}`:`Following ${n}`)}
 /* an empty basket can't be live (JD, Dec 14): with nothing in it, it goes back to staged and its old price is dropped */
@@ -15775,13 +15789,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  document.querySelectorAll(`[data-bkvs="${CSS.escape(id)}"]`).forEach(w=>{const sz=[...w.classList].find(x=>x!=='bkrvs');w.outerHTML=bkVote(c,sz)})},true);
 const BKPATH='<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/>';
 const BKICO=(w=18)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BKPATH}</svg>`;
-const BKV={private:['Private','Just for me. Nobody else sees it.'],show:['Showcase','On the board for members to see. Not for sale.'],sale:['For sale','Listed in the markets of everything in it.']};
+/* (JD, Dec 19) no view-only baskets for now (Showcase / Shared wishlist): a basket is private, or on the market */
+const BKV={private:['Private','Just for me. Nobody else sees it.'],sale:['Sell a Lot','Listed in the markets of everything in it.']};
 /* a want basket is a wishlist: the same three steps, mirrored. Private wishlist, shared wishlist, or one bid for the lot posted in the markets of everything in it */
-const BKVW={private:['Wishlist','Just for me. See what it would cost as the markets move.'],show:['Shared','Members can see it and offer you pieces.'],want:['Wanted','One bid for the lot, posted in the markets of everything in it.']};
+const BKVW={private:['My Wishlist','Just for me. See what it would cost as the markets move.'],want:['Post my Wants','One bid for the lot, posted in the markets of everything in it.']};
 const bkWant=c=>(c&&c.side)==='want';
 const bkVOpts=c=>bkWant(c)?BKVW:BKV;
 const bkOnMkt=c=>c.vis==='sale'||c.vis==='want';
-const bkVis=c=>{const v=c.vis||(c.pub===false?'private':'show');return bkWant(c)?(v==='sale'?'want':v):(v==='want'?'sale':v)};
+const bkVis=c=>{let v=c.vis||'private';if(v==='show')v='private';return bkWant(c)?(v==='sale'?'want':v):(v==='want'?'sale':v)};
 const BKDISC=.9,BKCOMM=.88,BKINCS=[1,5,10,50,100,500,1000];
 const roundP=x=>x>200?Math.round(x/5)*5:Math.round(x);
 /* stock photos: off unless the owner turns them on, so a basket for sale only shows the seller's own photos. Want baskets may always use them */
@@ -15791,7 +15806,7 @@ const bkStock=c=>bkWant(c);
 function myBaskets(){return st.colls.slice().sort((a,b)=>(b.all?1:0)-(a.all?1:0)).map(c=>({all:!!c.all,id:c.id,mine:1,side:c.side||'have',stock:!!c.stock,owner:st.prof.name||'JD',name:c.name,desc:c.desc,likes:0,ts:c.created,days:0,vis:bkVis(c),sale:c.sale||{},set:c.set||'',photos:c.photos||[],refs:c.items.map(x=>x.ref),items:c.items}))}
 /* (JD, Dec 19) a member's basket you bought whole (a finished deal on #basket-<id>) shows as sold: worked out from your deals, so it holds for deals done before this too */
 function commBought(){const m={};(st.deals||[]).forEach(d=>{if(d.role!=='buyer'||d.canceled||!(d.step>=4))return;const x=/^#basket-(.+)$/.exec((d.item&&d.item.href)||'');if(x)m[x[1]]={p:d.price,ts:d.doneTs||d.ts,deal:d.id}});return m}
-function commBaskets(){const BB=commBought();return COMMC.map(c=>{const b=BB[c.id];return {...c,mine:0,vis:c.vis||'show',sale:b?{...(c.sale||{}),done:{p:b.p,ts:b.ts,me:1,deal:b.deal}}:c.sale||{},items:c.refs.map((ref,k)=>({ref,sold:(c.sold||[]).includes(k)?{p:0,ts:Date.now()-(c.days||3)*864e5+k*36e5,where:'here',seed:1}:null}))}})}
+function commBaskets(){const BB=commBought();return COMMC.filter(c=>c.vis==='sale'||c.vis==='want'||BB[c.id]).map(c=>{const b=BB[c.id];return {...c,mine:0,vis:c.vis||'show',sale:b?{...(c.sale||{}),done:{p:b.p,ts:b.ts,me:1,deal:b.deal}}:c.sale||{},items:c.refs.map((ref,k)=>({ref,sold:(c.sold||[]).includes(k)?{p:0,ts:Date.now()-(c.days||3)*864e5+k*36e5,where:'here',seed:1}:null}))}})}
 const myCollsAsBoard=myBaskets;
 /* ---- value history for the basket portfolio. The prototype has no sales history yet, so each item gets a seeded
    three-year walk that ends at today's fair value: the same item always draws the same line ---- */
@@ -15955,7 +15970,7 @@ async function bkExplore(el){const S=st.bkex||(st.bkex={k:'all'});
  const fan=L=>{const A=[];L.forEach(o=>o.cc.live.forEach(x=>{if(A.length<4&&!A.some(y=>y.r===x.r))A.push(x)}));return `<span class="bkexfan n${A.length}" aria-hidden="true">${A.map(x=>`<span>${svgU(x.art)}</span>`).join('')}</span>`};
  const sum=L=>['sale','want','show'].map(k=>[k,L.filter(o=>o.kd===k).length]).filter(x=>x[1]).map(([k,v])=>`${v} ${k==='sale'?'for sale':k==='want'?'wanted':v===1?'collection':'collections'}`).join(' · ');
  el.innerHTML=`<div class="bkexh"><div><h2>Explore baskets across markets</h2><small>Lots for sale, want lists and collections from members. Swipe along a market, tap one to look inside.</small></div>
-  <div class="bkexf" role="group" aria-label="Show">${[['all','Everything'],['sale','For sale'],['want','Wanted'],['show','Collections']].map(([k,l])=>`<button type="button" class="pill${S.k===k?' on':''}" data-exk="${k}" aria-pressed="${S.k===k}"${cnt[k]?'':' disabled'}>${l} <small>${cnt[k]}</small></button>`).join('')}</div></div>
+  <div class="bkexf" role="group" aria-label="Show">${[['all','Everything'],['sale','For sale'],['want','Wanted']].map(([k,l])=>`<button type="button" class="pill${S.k===k?' on':''}" data-exk="${k}" aria-pressed="${S.k===k}"${cnt[k]?'':' disabled'}>${l} <small>${cnt[k]}</small></button>`).join('')}</div></div>
   ${shelves.length?shelves.map(([k,F,L])=>`<section class="bkexm" aria-label="${esc(nmK(k))}"><div class="bkexmh">${fan(F)}<span class="bkexmt"><b>${esc(nmK(k))}</b><small>${sum(L)}</small></span>${k==='other'?'':`<a class="bkexgo" href="#${esc(MPCFG[k].home||k)}" data-lotsgo="${esc(k)}">Lots<span class="bkexg2"> in this market</span> ›</a>`}</div>
    <div class="bkexr"><button type="button" class="bkexar l" data-exs="-1" aria-label="Back">‹</button><div class="bkexsc">${F.map(card).join('')}</div><button type="button" class="bkexar r" data-exs="1" aria-label="More">›</button></div></section>`).join(''):'<p class="pfpsub">Nothing here yet.</p>'}`;
  el.querySelectorAll('[data-exk]').forEach(b=>b.onclick=()=>{S.k=b.dataset.exk;bkExplore(el)});
@@ -16174,7 +16189,7 @@ function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=b
   box.querySelectorAll('[data-glpb]').forEach(b=>b.onclick=()=>{nm();keepP();const o=st.colls.find(x=>x.id===b.dataset.glpb);if(o){bkPull(o);saveColls();toast(`Cancelled the listings for ${o.name}`)}draw()});
   const g=box.querySelector('[data-glgo]');if(g)g.onclick=()=>{nm();keepP();if(!pcs&&langBlock(box,[['#glname',ln]],{allow:c.name}))return;
    const open=pr==='open',tot=pcs?L.reduce((a,x)=>a+P[x.k],0):lotAsk;
-   mc.sale=mc.sale||{};const s2=mc.sale;s2.prev=mc.vis==='show'?'show':'private';s2.mode=mode;s2.pieces=pcs;s2.price=pr;s2.off=-1;
+   mc.sale=mc.sale||{};const s2=mc.sale;s2.prev='private';s2.mode=mode;s2.pieces=pcs;s2.price=pr;s2.off=-1;
    if(pcs&&!open)L.forEach(x=>{const it=mc.items[x.k];if(it)it.ask=P[x.k]});
    if(!pcs){s2.ask=tot;s2.lotName=(ln||'').trim()||lotAuto(L)}
    s2.since=Date.now();delete s2.done;mc.vis=W?'want':'sale';delete mc.pub;saveColls();box.hidden=true;
@@ -16732,7 +16747,7 @@ async function openCollAddItem(coll,done,fromSess){
 function openNewColl(done,preset,opts){
  const box=$('#intm');const f={name:preset||'',side:(opts&&opts.side)||'have',vis:(opts&&opts.vis)||((opts&&opts.side)==='want'?'private':'show')};
  box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="nc-h"><div class="sheethd"><h2 id="nc-h">New basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
- <div class="pblk"><p class="plab">It holds</p><div class="bkside" role="radiogroup" aria-label="It holds">${[['want','Items I want','A wishlist. List it, share it, or bid on the lot'],['have','Items I have','Track them, showcase them, or sell them']].map(([k,l,d])=>`<button type="button" role="radio" data-ns="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+ <div class="pblk"><p class="plab">It holds</p><div class="bkside" role="radiogroup" aria-label="It holds">${[['want','Items I want','A wishlist. Track it, or post your wants'],['have','Items I have','Track them, or sell them as a lot']].map(([k,l,d])=>`<button type="button" role="radio" data-ns="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
  <label class="pblk"><span class="plab">Name</span><input type="text" class="pin" id="ncn" maxlength="60" autocomplete="off" autocorrect="off" name="ck-basket-name" placeholder="" value="${esc(f.name)}"></label>
  <label class="pblk"><span class="plab">About it (optional)</span><textarea class="pin" id="ncd" rows="2" maxlength="200" placeholder="What ties it together"></textarea></label>
  <div class="pblk"><p class="plab">How it is used</p><div class="bkvis sm" role="radiogroup" aria-label="How it is used" id="ncvis"></div><p class="small" id="ncvn"></p></div>
@@ -16742,7 +16757,7 @@ function openNewColl(done,preset,opts){
  /* Go to market (JD, Dec 14): a third choice that posts it as soon as it can. An empty basket has no price, so it opens Add first;
     once something is in it the Go live sheet opens by itself with the price added up, and Post puts it on the market */
  const nIt=((opts&&opts.items)||[]).length;if(f.vis==='sale'||f.vis==='want')f.vis='mkt';
- const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));O.mkt=['Go to market',W?'Post one bid for the lot as soon as you add what you want.':'Post it for sale as soon as it has items in it.'];if(!O[f.vis])f.vis=W?'private':'show';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);
+ const drawVis=()=>{const W=f.side==='want',O=Object.fromEntries(Object.entries(W?BKVW:BKV).filter(([k])=>k!=='sale'&&k!=='want'));O.mkt=[W?'Post my Wants':'Sell a Lot',W?'Post one bid for the lot as soon as you add what you want.':'Post it for sale as soon as it has items in it.'];if(!O[f.vis])f.vis='private';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);g.classList.toggle('two',Object.keys(O).length===2);
   g.innerHTML=Object.entries(O).map(([k,[l,d]])=>`<button type="button" role="radio" data-nv="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('');
   const M=f.vis==='mkt';$('#ncvn').innerHTML=`<span class="ncvd">${esc(O[f.vis][1])} </span>`+esc(M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, tap Post Want Listings and set your bid.':'Add what’s in it first. When it’s ready, tap Sell These and set the price.');
   n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncgo').textContent=M?(nIt&&!W?'Create and set price':'Create and add items'):W?'Create wishlist':'Create basket';
@@ -18011,7 +18026,7 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
  {const mb=$('#intm');if(mb&&!mb.hidden&&mb.dataset.keep!=='1')mb.hidden=true;const mm=$('#mem');if(mm)mm.hidden=true;}
  let jump=0;const h=(location.hash||'#home').slice(1);if(h!==last.replace(/^#/,''))st.lmode='market';const xs=exSib;exSib=null;if(!goingBack&&stack[stack.length-1]!==h){if(xs&&xs.to===h&&stack[stack.length-1]===xs.from){if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack[stack.length-1]=h}else if(isTop(h)&&stack.length&&isTop(stack[stack.length-1]))stack[stack.length-1]=h;else if(isProf(h)&&stack.length&&isProf(stack[stack.length-1]))stack[stack.length-1]=h;else if(stack.length>1&&stack[stack.length-2]===h)stack.pop();else stack.push(h)}goingBack=false;['--a','--b'].forEach(v=>document.body.style.removeProperty(v));
  
- {const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-|^trade-/.test(h)?'messages':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+ {const tb=h==='welcome'?'welcome':/^watchlist/.test(h)?'watchlist':/^search/.test(h)?'search':/^(coll|basket|set)/.test(h)?'collections':/^messages|^deal-|^trade-/.test(h)?'messages':/^me-posts/.test(h)?'me-posts':/^(me|u-)/.test(h)?'':'home';document.querySelectorAll('#tabbar a,#dtabs a').forEach(a=>{const on=a.dataset.tab===tb;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
  try{
   boardsInit();let m;
   document.body.classList.toggle('onbon',/^start/.test(h));
