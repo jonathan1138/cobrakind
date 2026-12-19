@@ -8617,8 +8617,21 @@ html body header #mkpl.mkpl{font-size:13px!important}
    (height:auto) beat the 58px height, so the Reviews notes made the bar 17px taller and moved everything under it.
    Both views now share the Reviews height, and the market figures sit centred in it */
 @media(min-width:761px){html body #app .w .ghead>.figs.f4{min-height:78px!important;align-content:center!important}}
+/* (JD, Dec 19, later) desktop info bar tighter and in step with the facts beside the picture (labels 11.5, values 13.5):
+   less padding, figures 16px, labels and notes 11px; the bar still keeps one height in both views (62px fits the
+   Reviews notes; height:auto so dark mode's fixed 58px can't squeeze them) */
+@media(min-width:761px){
+html body #app .w .ghead>.figs.f4:is(#zz,div){height:auto!important;min-height:62px!important;padding:6px 0!important}
+html body #app .w .ghead>.figs.f4:is(#zz,div)>div>p{font-size:11px!important;line-height:13px!important;margin:0 0 2px!important}
+html body #app .w .ghead>.figs.f4:is(#zz,div) .v .d{font-size:16px!important;line-height:19px!important}
+html body #app .w .ghead>.figs.f4:is(#zz,div) .v .d.vtxt{font-size:14px!important;line-height:19px!important}
+html body #app .w .ghead>.figs.f4:is(#zz,div) .v>p{font-size:11px!important;line-height:13px!important}
+}
 /* (JD, Dec 19) listing page price strip: a space between "Spread" and the amount (the board's centre pill stays tight) */
 html body .lpsx>.hmsp>b.sp0{margin-left:.3em!important}
+
+/* (JD, Dec 19) desktop wordmark a little smaller (was 21px); phone stays at 17px */
+@media (min-width:761px){html body header .logo:is(#zz,a),html body header .logo:is(#zz,a) :is(span,b,i){font-size:19px!important}}
 </style>
 </head>
 <body>
@@ -12705,7 +12718,7 @@ async function viewPost(key){
  ${gs?`<p class="ppgone ${gs}" role="status">${gs==='sold'?'<b>Sold.</b> This item is off the market.':'<b>Sale pending.</b> A deal is in progress on this item, so it isn’t taking offers.'}</p>`:''}
  <div class="ppg ${want?'want':'offer'}${me?' minep':''}${gs?' gone':''}">
   <div class="ppL">
-   <div class="pphead pphero">${gs?'':`<span class="pprib ${want?'a':'b'}" aria-hidden="true">${want?'They Want This':'For Sale'}</span>`}
+   <div class="pphead pphero">${gs?'':`<span class="pprib ${want?'a':'b'}${me?' mine':''}" aria-hidden="true">${/* (JD, Dec 19) your own post says so */want?(me?'Your Want':'They Want This'):(me?'Your For Sale':'For Sale')}</span>`}
     <div class="pphsel"><span class="av" style="--ac:${who.ac}" aria-hidden="true">${esc(who.ini)}</span><span class="pphw"><b>${esc(who.n)}${me?' <span class="metag">You</span>':''} ${stars(who)}</b><small>${deals} deals, member since ${since} · <span class="ppside">${esc(x.label)}</span></small></span></div>
     <h1 class="clip" title="${esc(x.t)}">${esc(x.t)}</h1>
     ${BKW&&!(BK&&BK.priv)?`<p class="pplotp"><span>${want?'On a want list':'Part of a lot'}</span>No price on its own. ${want?'The bid covers':'The price covers'} all ${BK.n} together</p>`:`<div class="ppprice"><b class="${x.open&&!BKW?'open':''}">${esc(priceTxt)}</b><span>${BK&&BK.priv?'Your price when it goes public':BKW?(want?`Bid for the whole lot of ${BK.n}`:`The whole basket of ${BK.n}`):x.open?(want?'No price yet. Send them an offer':'Make them an offer'):want?'Will pay up to':generalTab?'':'Asking'}${!want&&x.vs&&!x.open?`, ${x.vs<0?Math.round(-x.vs*100)+'% under':Math.round(x.vs*100)+'% over'} fair value`:''}</span></div>`}
@@ -14830,7 +14843,16 @@ const INNER='#band .mppanel,.book .lvcol,.pfh>.pfscroll';
    hide them) inside a copy; and the page's own passing styles (half way through a fade, frozen for a swipe) are not copied */
 /* (JD, Dec 18) the window's real height for pinned cards: inside the Claude app's viewer on iPhone the dvh unit came out at about
    half the screen, so a market card stopped half way down */
-(()=>{const set=()=>{const h=Math.round((window.visualViewport&&visualViewport.height)||innerHeight),R=document.documentElement.style;if(h>200)R.setProperty('--ckvh',h+'px');const hd=document.querySelector('body>header');if(hd&&hd.offsetHeight)R.setProperty('--ckhd',hd.offsetHeight+'px')};set();addEventListener('resize',set);if(window.visualViewport)visualViewport.addEventListener('resize',set);addEventListener('pageshow',set);setTimeout(set,400)})();
+(()=>{let lastW=innerWidth;
+ /* (JD, Dec 19) typing in a pop-up ("What did you pay?") sometimes left the sheet blank on iPhone: the keyboard shrank the
+    visible height, the pinned card behind re-sized, and Safari kept a stale blurred backdrop over the sheet. So the height
+    holds while a text field has focus (re-measured when it closes, or if the width changes), and an open pop-up redraws its glass */
+ const typing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color)$/.test(a.type)))};
+ const kick=()=>{const m=document.getElementById('intm');if(!m||!m.querySelector('.sheet'))return;[m,...m.querySelectorAll('.sheet')].forEach(x=>{x.style.backdropFilter=x.style.webkitBackdropFilter='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.backdropFilter=x.style.webkitBackdropFilter=''}))})};
+ const set=()=>{const h=Math.round((window.visualViewport&&visualViewport.height)||innerHeight),R=document.documentElement.style,cur=parseInt(R.getPropertyValue('--ckvh'))||0,w=innerWidth;
+  if(!(typing()&&cur&&h<cur&&w===lastW)&&h>200)R.setProperty('--ckvh',h+'px');lastW=w;const hd=document.querySelector('body>header');if(hd&&hd.offsetHeight)R.setProperty('--ckhd',hd.offsetHeight+'px')};
+ set();addEventListener('resize',set);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{set();kick()});addEventListener('pageshow',set);setTimeout(set,400);
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())set()},350),true)})();
 /* (JD, Dec 18: covers flickered on a page change) a picture of the page is a copy of it, and the cover drawings inside name their
    own shading and clip shapes; two copies with the same names borrow each other's parts until one goes. Each picture gets its own names */
 let ckPicN=0;

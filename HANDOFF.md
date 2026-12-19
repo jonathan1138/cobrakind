@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797688487-27f6
+  - Latest version: 1797689756-4051
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3119,3 +3119,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Fix (≥761px): `html body #app .w .ghead>.figs.f4{min-height:78px!important;align-content:center!important}`. Both views are 78px in light and dark; market figures sit centred. Measured on SNES F-Zero (#g-snes-431), pinball (#pm-20), Pokémon sealed (#pkse-704190): bar, switch and board top identical in both views. Phones were already equal (notes hidden there), unchanged.
 - JD: the listing page price strip (`.lpsx`, "Want 2 of 10 · Spread · Lowest ask") gets a space: `html body .lpsx>.hmsp>b.sp0{margin-left:.3em!important}`. The board's centre pill keeps "Spread$83" tight (Dec 18 rule, `b.sp0{margin-left:1px!important}`), as JD wants.
 - Checks: err, err_light (ERR []), dec16 l2live, rvsheet, deal (FAILS 0).
+
+### Dec 19 (morning, 2): tighter info bar, "Your Want" ribbon, desktop wordmark 19px, keyboard height hold (1797689756-4051)
+- Desktop info bar (≥761px, `.ghead>.figs.f4:is(#zz,div)`): padding 6px, `height:auto` + `min-height:62px` (fits the Reviews notes in both themes; dark's old fixed 58px squeezed them), figures 16px/19px (verdict 14px), labels and notes 11px/13px. Was 78px with 20px figures; now in step with the facts beside the picture (11.5 / 13.5).
+- Listing ribbon (`.pprib`): your own post says "Your Want" / "Your For Sale" (adds class `mine`); others' unchanged. Check: `dec19/ribbon.py` (uses viewPost's `ck-lastpost` fallback to open each kind).
+- Desktop wordmark 19px (was 21px); phone stays 17px.
+- "What did you pay?" sheet sometimes blank on iPhone with the keyboard up. Best guess (can't run WebKit here): the keyboard shrank `--ckvh` (visualViewport), the pinned card behind resized, and Safari kept a stale blurred backdrop over the sheet. Now `--ckvh` holds while a text field has focus (re-measured 350ms after focusout, or on a width change), and a visualViewport resize drops the blur on `#intm` and its `.sheet` for two frames (same idea as glassKick). Check: `dec19/kbhold.py`. Waiting on JD's iPhone.
+- Checks: err, err_light, dec16 kbdone/swipeback/push/sheetup/l2live/rvsheet, chat/keyboard, dec19 ribbon/kbhold.
