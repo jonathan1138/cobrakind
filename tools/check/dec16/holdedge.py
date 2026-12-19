@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         T('touchStart',[{'x':8,'y':420}])
         for i in range(1,14):T('touchMove',[{'x':8+i*24,'y':420}]);pg.wait_for_timeout(16)
         T('touchEnd',[]);pg.wait_for_timeout(1600);print(' back to',pg.evaluate("location.hash"),'gap before',g0)
-        if pg.evaluate("location.hash")!='#games' or g0!=0:F+=1
+        if pg.evaluate("location.hash")!='#games' or g0 not in (0,None):F+=1  # (Dec 19) items have no Join bar now: None is right
         # forward again, swipe back: sample the join bar gap on the item page right after landing back on it is covered by pinAt
         F+=len([x for x in errs if 'ERR_FAILED' not in x]);ctx.close()
     # opened straight on an item page: no picture of the page before; a swipe still goes back, with the standard slide

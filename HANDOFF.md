@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797696674-1b11
+  - Latest version: 1797707710-1ac9
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3177,3 +3177,18 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Collapse all / Expand all at the right of the Active | Done Deals row (Blotter and Messages): an IIFE at the end of the main script wraps `.seg.arcsw` in `.xarow` and adds `button.xall` when the page has 2+ `details.pcol` / `details.thg`; it reads "Collapse all" while any is open; groups keep their own toggle persistence (st.pcolClosed / st.thgClosed). Note: `app` is not the page element at the end of the script; use document.getElementById('app') there. Check: dec19/xall.py.
 - Desktop board price `.dppx` 17px (was 21 from option C; JD: a step over the 15px name).
 - Checks: err, err_light, dec16 swipeback/push/liveback/dockback/mptabs, dec19 xsback/recback/xall, chat keyboard/room_layout.
+
+### Dec 19 (midday, 11): simpler pages, JD's ideas 2–11 from the simplify audit (1797707710-1ac9)
+- Audit and mocks: tools/mock/simplify.py (Now | Simpler, phone light), probes simp_probe.py / simp_run.py; before/after shots of the built version: tools/check/dec19/simplify_look.py (OUT= dir; CKROOT= a folder holding the old index.html gives the before). JD skipped idea 1 (market page Join bar stays as it was).
+- 2 Item page: no "Join this market" bar (`joinrow[data-join=item]` only rendered in Reviews mode, "Add your review"): the board's I want this / Sell Mine do it. Code that pins it copes with it missing.
+- 3 Someone's listing: Sold by / Posted by row is `a.ppwhor.ppwhol` to #u-<name> with a › (`.ppwgo`); no Message <name> / View profile buttons (`.ppwhob` gone; "Message about this listing" stays). Basket listings' seller card unchanged.
+- 4 Your own listing: "Edit post" + `button.pa.pamore` (⋯, data-pa=more) opening `div.pamenu` (position:fixed under the button; the card clips): Cancel this post (`.pmcan`, red), See all my posts, Share. Closes on outside click, scroll, hashchange, or after picking. No Save on your own post (ppmini only for own basket pieces, Share only), no Edit profile.
+- 5 Post sheet (`openPost`): the long "You name the most…" line and the `.pside` want/sell switch are gone; `.pexp` = bold line + `button.pswap` ("Selling instead?" / "Buying instead?", data-side swaps). Item posts: Listing title + Note to sellers render after the price as `.pxtra` once `f.more` (or a note, or editing), else `button.paddx[data-pxtra]` "+ Add a title or note · Optional". Posts without an item (category wants) unchanged. Review sheet's own `.pside` (Good Stuff / Ugh) untouched.
+- 6 Watchlist (phone sheet): no `.pusum` tiles; `.wlhd p.small` becomes "N items in M markets, worth $X ▲ y%. A rising most, B falling most."
+- 7 Baskets: no summary tiles (phone `.pusum`, desktop `.bkstat`); intro "Track what you own, and build lots and want lists to post to the market."
+- 8 Inside a basket: no All / Rising / Falling chips (filK fixed 'all'); Sort menu Value, Rising first (change), Falling first (new 'fall'), Market, Name, Recently added; Preview | List sits in `.pfhh` beside Sort; phones hide "Sort by". Your private basket (`bkVis(c)==='private'`) has no Basket Message Board.
+- 9 byMkt: an item's own market (`m.k` starts '#') with one row renders `.mkg.mkg1` with just the row (no "Mega Man 2 · 1 · Go to market" header). Applies to Blotter, Deals and Listings.
+- 10 Chat: `LK=null`, no View <name>'s profile / Go to this market (phone `.thout`, desktop `.tstop` links); the crumb name and the item title already link.
+- 11 One Deals tab: bottom bar / desktop tabs lose Blotter (5 tabs on phones, `#tabbar` grid repeat(5)); Messages tab labelled Deals and current for messages, deal-, trade-, me-posts, me-deals. `dlHub(cur,h1)` (beside arcSw): `.dlhub` > `nav.dltabs` Chats (#messages) · My posts (#me-posts) · Bought & sold (#me-deals), counts = open threads / posts / open deals. Messages list heading "Deals" (crumb gone). Profile pages posts/deals get `.w.dlpg` and the hub at the top of `.pbody` (h2 after it hidden); phones hide the profile header and sideways menu there and show `h1.dlh1` Deals; the phone Blotter sheet takes the hub as a top piece. "Blotter" is called "My posts" everywhere (sheet title, PSECS, drawer). Done stays inside each page (Active | Done Deals), since done means different things in each.
+- Checks updated: dec16/mybtns.py (Edit post + ⋯ on one row, menu items and red Cancel), dec16/holdedge.py (no Join bar on items is right). Pass: err, err_light, dec16 swipeback/push/dockback/mptabs/sheetup/holdedge/liveback/tuck/mybtns/sechead/mine/qty/colors, dec19 all, chat keyboard/room_layout/flow_actions, baskets/private. baskets/pieces.py fails on the old version too (stale, `.ppside` null).
+- Next (JD): mockups only of the size fixes from the first button/text audit (tools/audit/buttons.py, analyse.py), each on phone and desktop, before changing anything.
