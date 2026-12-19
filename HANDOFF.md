@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797710251-b09b
+  - Latest version: 1797711020-a69c
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3200,3 +3200,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Deal page, rate step: `.rrow` holds the stars and `span.rhint` "Tap a star to rate <first>" until a star is picked (marigold dark, `--dn` red light).
 - JD stuck: a chat whose offers lapsed showed "Make an offer to buy" but the tap said "Your request is still open". reqState now ignores my requests older than OFFER_TTL (48h). Check: dec19/lapsed.py (also checks the rating hint).
 - Checks: err, err_light, dec16 l2live/mptabs/swipeback/deal/dealbtn, dec19 mineshow/lapsed, chat keyboard/flow_actions/offer_expiry/counter_cap/deal_done.
+
+### Dec 19 (afternoon, 13): remove chats, member listing details, List default in baskets, basket card buttons (1797711020-a69c)
+- Remove a chat: each conversation row (`a.thr`) has `button.thmore[data-thmore]` (⋯) opening `.pamenu.thmenu` "Remove chat"; the Messages switch has a third tab Removed (`arcSw(k,nA,nX,nR)` adds it when nR is given, `.arc3`; arcMode returns 'act' | 'arc' | 'rm'). Removed rows show `button.thrs[data-threst]` Restore. Store: `st.thRm` {id: ts} in ck-thrm; `thRmd(t)` is true while the chat's last activity (t.ts) is not newer than the removal, so a new message brings it back. unread(), actionCount(), the Deals hub Chats count and the "N conversations" line skip removed chats. The click handler sits beside arcSw (inside the main block: `st` is not reachable at the very end of the script). Check: dec19/rmchat.py.
+- Member page Listings (`#u-<name>`): price `.mp` 14.5px/600 like the title; desktop adds `span.mdet` (Fair value, Their bid / Their ask N% under / over, Posted) in the row's middle and hides ", posted Nd ago" (`.mdph`); phones unchanged.
+- Your own baskets open in List by default: the view choice moved to a new key ck-pfview2 (default 'list') so earlier Preview picks don't carry over. Visitors' basket split view unchanged (no switch there).
+- Basket card on desktop: the main button (`.pfacts>.pflb`: Sell These / Sell some / Post Want Listings) no longer stretches; own width (min 150px, 0 28px), pushed right beside Add. Phones unchanged.
+- Checks: err, err_light, dec19 rmchat/lapsed/xall/editstay, dec16 swipeback/sechead, chat keyboard/room_layout, baskets private/portfolio (portfolio.py updated: Falling first via the Sort menu, ck-pfview2).

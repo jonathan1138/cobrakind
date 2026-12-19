@@ -8797,6 +8797,36 @@ html body .rrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
 html body .rrow>.rstars{margin:0}
 html body .rrow>.rhint{font:500 14px/1.3 Inter,sans-serif;color:var(--cobra,#F5B82E)}
 html[data-theme=light] body .rrow>.rhint{color:var(--dn)}
+
+/* (JD, Dec 19) remove a chat: ⋯ on each row (Restore in the Removed tab) */
+html body .thl a.thr{position:relative}
+html body .thl a.thr>:is(.thmore,.thrs){position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;cursor:pointer;font:600 12px/1 Inter,sans-serif;color:var(--mist);background:var(--pg,#0E1524);border:1px solid rgba(255,255,255,.14);border-radius:999px}
+html body .thl a.thr>.thmore{width:30px;height:26px;padding:0;font-size:16px;letter-spacing:.04em}
+html body .thl a.thr>.thrs{height:28px;padding:0 12px;color:var(--bone)}
+html body .thl a.thr:has(>.thmore,>.thrs)>.thx{padding-right:36px}
+html body .thl a.thr:has(>.thrs)>.thx{padding-right:84px}
+@media(hover:hover){html body .thl a.thr>.thmore{opacity:.55}html body .thl a.thr:hover>.thmore,html body .thl a.thr>.thmore:focus-visible{opacity:1}}
+html body .seg.arcsw.arc3>button:is(#zz,button){white-space:nowrap!important}
+@media(max-width:760px){html body #app .xarow>.seg.arcsw.arc3>button:is(#zz,button){font-size:12.5px!important;padding:0 9px!important;height:34px!important;min-height:34px!important}html body #app .xarow>.seg.arcsw.arc3>button small{margin-left:3px}html body #app .xarow:has(>.arc3)>.xall:is(#zz,button){font-size:11.5px!important;padding:0 9px!important;height:28px!important}html body #app .xarow:has(>.arc3){gap:6px}}
+
+/* (JD, Dec 19) member Listings: the price the size of the title; desktop shows Fair value / against fair / Posted in the row's empty middle */
+html body .mlist .mrow>b.mp:is(#zz,b){font:600 14.5px/1.2 Inter,sans-serif!important}
+@media(max-width:760px){html body .mlist .mrow>b.mp:is(#zz,b){font-size:14px!important}}
+html body .mlist .mrow>.mdet{display:none}
+@media(min-width:761px){
+ html body .mlist .mrow:has(>.mdet):is(#zz,a){grid-template-columns:52px minmax(0,1fr) auto auto 11px!important;column-gap:20px}
+ html body .mlist .mrow>.mdet:is(#zz,span){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+ html body .mlist .mrow>.mdet{display:grid;grid-template-columns:repeat(3,minmax(104px,auto));column-gap:24px;align-items:center}
+ html body .mlist .mrow>.mdet>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+ html body .mlist .mrow>.mdet small{font:400 12px/1.2 Inter,sans-serif;color:var(--mist)}
+ html body .mlist .mrow>.mdet b{font:600 14px/1.2 Inter,sans-serif;color:var(--bone);white-space:nowrap}
+ html body .mlist .mrow>.mdet b.up{color:var(--upc,#4ADE80)} html body .mlist .mrow>.mdet b.dn{color:var(--dnc,#FB7185)}
+ html body .mlist .mrow .mdph{display:none}
+ html body .mlist .mrow>b.mp:is(#zz,b){min-width:72px;text-align:right}
+}
+
+/* (JD, Dec 19) basket card on desktop: Sell These (Sell some, Post Want Listings…) no longer stretches; it sits with Add on the right at its own width */
+@media(min-width:761px){html body #app .pfacts>.pflb:is(#zz,button){flex:0 0 auto!important;min-width:150px;padding:0 28px!important;margin-left:auto!important}}
 </style>
 </head>
 <body>
@@ -13715,12 +13745,16 @@ function bindAdminConds(rer){
 // ---------- messages, deals, saved ----------
 function loadDeals(){st.threads=loadJ('ck-threads',[]);st.deals=loadJ('ck-deals',[]);st.savedPosts=loadJ('ck-savedposts',{})}
 function saveDeals(){setTimeout(()=>{try{updMsg()}catch(e){}},0);try{localStorage.setItem('ck-threads',JSON.stringify(st.threads));localStorage.setItem('ck-deals',JSON.stringify(st.deals));localStorage.setItem('ck-savedposts',JSON.stringify(st.savedPosts))}catch(e){}}
-const unread=()=>st.threads.reduce((s,t)=>s+(t.unread||0),0);
+/* (JD, Dec 19) chats you remove: id -> when (ck-thrm). They leave Active / Done Deals for the Removed tab; a newer message brings one back */
+const THRM=()=>st.thRm||(st.thRm=loadJ('ck-thrm',{}));
+function saveThRm(){try{localStorage.setItem('ck-thrm',JSON.stringify(THRM()))}catch(e){}}
+const thRmd=t=>{const r=t&&THRM()[t.id];return !!r&&(t.ts||0)<=r};
+const unread=()=>st.threads.reduce((s,t)=>s+(thRmd(t)?0:(t.unread||0)),0);
 /* does this conversation need the person to act? */
 function needsAction(t){if(!t)return '';if(TRS().some(x=>x.thread===t.id&&trOpen(x)&&trTurn(x)==='me'))return 'trade';const open=st.deals.find(d=>d.thread===t.id&&!d.canceled);if(open)return open.step<4?'deal':'';
  const M=t.msgs||[];if(M.some(m=>m.from==='them'&&m.counter&&!m.done))return 'counter';if(M.some(m=>m.from==='them'&&m.deal&&!m.dealId&&!m.declined))return 'confirm';return ''}
 const BELL='<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.6 16.3c-.4.7.1 1.7 1 1.7h14.8c.9 0 1.4-1 1-1.7L18.5 12.6V9A6.5 6.5 0 0 0 12 2.5Zm0 20a3 3 0 0 0 2.9-2.3H9.1A3 3 0 0 0 12 22.5Z"/></svg>';
-const actionCount=()=>st.threads.filter(t=>needsAction(t)).length;
+const actionCount=()=>st.threads.filter(t=>!thRmd(t)&&needsAction(t)).length;
 const ACTXT={trade:'Answer a trade offer',deal:'Your turn in a deal',counter:'Answer their counteroffer',confirm:'Confirm or decline a deal'};
 /* desktop header: the same six tabs as the phone's bottom bar */
 {const d=document.getElementById('dtabs'),t=document.getElementById('tabbar');if(d&&t){d.innerHTML='<a href="#welcome" data-tab="welcome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4.5 L20 11 V19.5 H14.5 V14 H9.5 V19.5 H4 Z"/></svg><span>Home</span></a>'+t.innerHTML;d.querySelectorAll('svg').forEach(v=>{v.setAttribute('width','20');v.setAttribute('height','20')})}}
@@ -13939,13 +13973,13 @@ function viewMessages(sel,soft){
  st.threads.forEach(settleThread);
  const T=[...st.threads].sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  if(th){th.unread=0;saveDeals();updMsg()}
- const TX=T.filter(t=>threadEnd(t)),TA=T.filter(t=>!threadEnd(t));if(th){st.arcv=st.arcv||{};st.arcv.msgs=threadEnd(th)?'arc':'act'}
- const amode=arcMode('msgs'),TL=amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length);
+ const TR=T.filter(thRmd),TK=T.filter(t=>!thRmd(t)),TX=TK.filter(t=>threadEnd(t)),TA=TK.filter(t=>!threadEnd(t));if(th){st.arcv=st.arcv||{};st.arcv.msgs=thRmd(th)?'rm':threadEnd(th)?'arc':'act'}
+ const amode=arcMode('msgs'),TL=amode==='rm'?TR:amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length,TR.length);
  const last=t=>t.msgs[t.msgs.length-1]||{};
- const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
+ const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${amode==='rm'?`<button type="button" class="thrs" data-threst="${t.id}">Restore</button>`:`<button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>`}${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
- const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
+ const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No removed chats. Chats you remove wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
  const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  /* only the newest open proposal carries the Confirm / Not yet buttons; earlier ones stay plain messages (JD, Dec 11) */
@@ -13971,7 +14005,7 @@ function viewMessages(sel,soft){
   <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
   </div><p class="rmline"><a href="${th.about.itemHref||th.about.href}" title="${esc(th.about.t)}">${esc(th.about.t)}</a><span>· <a class="rmlk" href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></span></p>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
- const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<div class="brhd"><div><h1>Deals</h1><p class="lede">${T.length?`${T.length} conversation${T.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>${dlHub('chats')}`}
+ const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<div class="brhd"><div><h1>Deals</h1><p class="lede">${TK.length?`${TK.length} conversation${TK.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>${dlHub('chats')}`}
 ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`No done deals yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>${LK?`<div class="thout">${LK.join('')}</div>`:''}`}</div>`;
  if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
   const sw=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);if(a&&b)a.replaceWith(b);else if(a&&!b)a.remove()};
@@ -14864,12 +14898,24 @@ async function viewWelcome(){
    Deals, Blotter, Messages, Listings and Baskets each get an Active / Archived switch at their top left,
    and the archive is a table with the date each item was created and the date it went inactive. */
 const ARCDAYS=30,DAYMS=864e5;
-function arcMode(k){return (st.arcv||{})[k]==='arc'?'arc':'act'}
+function arcMode(k){const v=(st.arcv||{})[k];return v==='arc'||v==='rm'?v:'act'}
 const dShort=ts=>ts?new Date(ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
 /* (JD, Dec 19) one Deals tab: Chats (Messages), My posts (the Blotter) and Bought & sold (deals), each with its own Active / Done Deals */
-function dlHub(cur,h1){const nC=(st.threads||[]).filter(t=>!threadEnd(t)).length,nP=(st.posts||[]).length,nD=(st.deals||[]).filter(d=>!dealEnd(d)).length;
+function dlHub(cur,h1){const nC=(st.threads||[]).filter(t=>!threadEnd(t)&&!thRmd(t)).length,nP=(st.posts||[]).length,nD=(st.deals||[]).filter(d=>!dealEnd(d)).length;
  return `<div class="dlhub${h1?' dlpgh':''}">${h1?'<h1 class="dlh1">Deals</h1>':''}<nav class="dltabs" aria-label="Deals">${[['chats','#messages','Chats',nC],['posts','#me-posts','My posts',nP],['deals','#me-deals','Bought &amp; sold',nD]].map(([k,h,l,n])=>`<a href="${h}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}>${l}<small>${n}</small></a>`).join('')}</nav></div>`}
-function arcSw(k,nA,nX){const m=arcMode(k),X='Done Deals';return `<div class="seg arcsw" role="tablist" aria-label="Active or ${X.toLowerCase()}">${[['act','Active',nA],['arc',X,nX]].map(([v,l,n])=>`<button type="button" role="tab" data-arc="${k}:${v}" class="${m===v?'on':''}" aria-selected="${m===v}">${l}<small>${n}</small></button>`).join('')}</div>`}
+/* (JD, Dec 19) remove a chat: ⋯ on its row opens Remove chat; the Removed tab lists them with Restore */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-thmore],[data-threst]');if(!b||b.closest('.ckunder,.ulapp'))return;e.preventDefault();e.stopPropagation();
+ const id=b.dataset.thmore||b.dataset.threst,t=st.threads.find(x=>String(x.id)===String(id));if(!t)return;
+ const redraw=()=>{const cur=(location.hash.match(/^#messages-(.+)$/)||[])[1];viewMessages(cur||'');updMsg()};
+ if(b.dataset.threst){delete THRM()[t.id];saveThRm();st.arcv=st.arcv||{};st.arcv.msgs='act';toast('Chat restored');redraw();return}
+ const had=document.querySelector('.thmenu');document.querySelectorAll('.thmenu').forEach(m=>m.remove());if(had&&had.dataset.id===String(id))return;
+ const m=document.createElement('div');m.className='pamenu thmenu';m.dataset.id=String(id);m.setAttribute('role','menu');m.innerHTML='<button type="button" role="menuitem" class="pmcan">Remove chat</button>';document.body.appendChild(m);
+ const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+6)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';
+ const off=ev=>{if(ev.type==='click'&&(m.contains(ev.target)||b.contains(ev.target)))return;m.remove();document.removeEventListener('click',off,true);removeEventListener('scroll',off,true);removeEventListener('hashchange',off)};
+ setTimeout(()=>{document.addEventListener('click',off,true);addEventListener('scroll',off,true);addEventListener('hashchange',off)},0);
+ m.querySelector('button').onclick=()=>{m.remove();THRM()[t.id]=Date.now();t.unread=0;saveThRm();saveDeals();toast('Chat removed. Find it under Removed');if(location.hash==='#messages-'+t.id)NAV.h='messages';else redraw()};
+},true);
+function arcSw(k,nA,nX,nR){const m=arcMode(k),X='Done Deals';return `<div class="seg arcsw${nR!=null?' arc3':''}" role="tablist" aria-label="Active or ${X.toLowerCase()}">${[['act','Active',nA],['arc',X,nX],...(nR!=null?[['rm','Removed',nR]]:[])].map(([v,l,n])=>`<button type="button" role="tab" data-arc="${k}:${v}" class="${m===v?'on':''}" aria-selected="${m===v}">${l}<small>${n}</small></button>`).join('')}</div>`}
 function bindArc(rer){app.querySelectorAll('[data-arc]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.arc.split(':');st.arcv=st.arcv||{};if(arcMode(k)===v)return;st.arcv[k]=v;rer()})}
 function arcTable(rows,empty,note,head){if(!rows.length)return `<p class="small arcempty">${empty}</p>`;rows=[...rows].sort((a,b)=>(b.ended||0)-(a.ended||0));
  const cell=r=>`<span class="arci" role="cell">${r.kind?`<i class="arck ${r.kc||''}">${esc(r.kind)}</i>`:''}<span class="arct2"><b>${esc(r.t)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span></span><span class="arcw" role="cell">${esc(r.why)}</span><span class="arcp" role="cell">${r.price!=null&&r.price!==''?esc(typeof r.price==='number'?money(r.price):r.price):''}</span><span class="arcd" role="cell" data-l="Created">${dShort(r.created)}</span><span class="arcd" role="cell" data-l="Inactive">${dShort(r.ended)}</span>`;
@@ -16132,7 +16178,7 @@ async function viewColl(id){
   <span class="pfrv">${money(x.fair)}<small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small>${W||x.sold||pd?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Paid? <b>Set</b></button>`}</span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':`<button type="button" class="pbtn sm pdm${pd?'':' need'}" data-pfpaid="${x.k}">${pd?'What I paid: '+money(pd)+' · change':'What I paid · <b>Please set</b>'}</button>`}${actsOf(x)}${!W&&!open?`<button type="button" class="pbtn sm" data-pfsell="${x.k}">Sell this one</button>`:''}</div></details></div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
- const pfView=(()=>{try{return localStorage.getItem('ck-pfview')||'preview'}catch(e){return 'preview'}})();
+ const pfView=(()=>{try{return localStorage.getItem('ck-pfview2')||'list'}catch(e){return 'list'}})()/* (JD, Dec 19) List is the default; a fresh key so earlier Preview picks don't carry over */;
  const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
   return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${svgU(x.art)}${L?'<i class="bxflag">Listed</i>':''}</a>
   <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
@@ -16223,7 +16269,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pfr]').forEach(b=>b.onclick=()=>{st.pfRange=b.dataset.pfr;re()});
   app.querySelectorAll('[data-pffil]').forEach(b=>b.onclick=()=>{st.pfFil=b.dataset.pffil;re()});
   {const so=app.querySelector('[data-pfsort]');if(so)so.onchange=()=>{st.pfSort=so.value;re()}}
-  app.querySelectorAll('[data-pfview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-pfview',b.dataset.pfview)}catch(e){}re()});
+  app.querySelectorAll('[data-pfview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-pfview2',b.dataset.pfview)}catch(e){}re()});
   {const pb=app.querySelector('[data-pfbd]');if(pb)pb.onclick=()=>{const b2=$('#cboard');if(b2){cbOpen(c,true);b2.scrollIntoView({behavior:'smooth',block:'start'})}}}
   {const ph=app.querySelector('[data-pfph]');if(ph)ph.onclick=()=>{const ps=$('#pfset'),g=app.querySelector('[data-pfset]');if(ps&&ps.hidden&&g)g.click();const f2=$('#clphin');if(f2)f2.click()}}
   {const g=app.querySelector('[data-bkgo]');if(g)g.onclick=()=>openGoLive(mineC,c,cc,re)}
@@ -16732,7 +16778,7 @@ async function viewMember(slug,tab){
  tab=TABS2.some(t=>t[0]===tab)?tab:'listings';
  const sr=k=>`<span class="stars" role="img" aria-label="${k} of 5">${'★'.repeat(k)}<i>${'★'.repeat(5-k)}</i></span>`;
  const dfmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
- const body=tab==='listings'?(listings.length?`<div class="mlist">${listings.map(l=>`<a class="mrow" href="${l.x.href}"><span class="mart">${svgU(l.x.art)}</span><span class="mmain"><span class="rtag ${l.want?'want':'sale'}">${l.want?'Wanted':'For sale'}</span><b>${esc(l.x.t)}</b><small>${esc(l.x.sub)}, posted ${l.days}d ago</small></span><b class="mp ${l.want?'a':'b'}">${money(l.p)}</b>${CHEV}</a>`).join('')}</div>`:'<p class="small">No active listings.</p>')
+ const body=tab==='listings'?(listings.length?`<div class="mlist">${listings.map(l=>`<a class="mrow" href="${l.x.href}"><span class="mart">${svgU(l.x.art)}</span><span class="mmain"><span class="rtag ${l.want?'want':'sale'}">${l.want?'Wanted':'For sale'}</span><b>${esc(l.x.t)}</b><small>${esc(l.x.sub)}<span class="mdph">, posted ${l.days}d ago</span></small></span>${(()=>{const f=l.x.fair||0,pc=f?Math.round((l.p-f)/f*100):0;return `<span class="mdet" aria-hidden="true"><span><small>Fair value</small><b>${f?money(f):'–'}</b></span><span><small>${l.want?'Their bid':'Their ask'}</small><b class="${pc<=0?'up':'dn'}">${!f||pc===0?'At fair value':`${Math.abs(pc)}% ${pc<0?'under':'over'}`}</b></span><span><small>Posted</small><b>${l.days}d ago</b></span></span>`})()/* (JD, Dec 19) desktop fills the row with fair value, how the price sits against it, and when it went up */}<b class="mp ${l.want?'a':'b'}">${money(l.p)}</b>${CHEV}</a>`).join('')}</div>`:'<p class="small">No active listings.</p>')
   :tab==='deals'?`<div class="mlist">${txs.map(t=>`<a class="mrow" href="${t.x.href}"><span class="mart">${svgU(t.x.art)}</span><span class="mmain"><span class="rtag ${t.sold?'sale':'want'}">${t.sold?'Sold':'Bought'}</span><b>${esc(t.x.t)}</b><small>${t.sold?'To':'From'} ${esc(t.with)}, ${dfmt(t.d)}</small></span><b class="mp">${money(t.p)}</b>${CHEV}</a>`).join('')}</div><p class="small mnote">Completed deals on Cobra Kind. Prices show what the item sold for.</p>`
   :tab==='colls'?(()=>{const CC2=cols.map(c=>({c,cc:bkCalc(c,I)})),LV=CC2.filter(o=>bkOnMkt(o.c)&&!o.cc.done),SH=CC2.filter(o=>!bkOnMkt(o.c));const f=n.split(' ')[0];
    return cols.length?`${LV.length?`<h3 class="mlh">Live lots <small>${LV.length}</small></h3><div class="lotrs one">${LV.map(o=>bkAnyRow(o.c,o.cc)).join('')}</div>`:''}${SH.length?`<h3 class="mlh">Showcases <small>${SH.length}</small></h3><p class="small mlsub">Items ${esc(f)} shows off. Not for sale, but you can ask.</p><div class="lotrs one">${SH.map(o=>bkAnyRow(o.c,o.cc)).join('')}</div>`:''}`:`<p class="small">${esc(f)} has no lots or showcases out yet.</p>`})()

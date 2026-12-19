@@ -9,7 +9,7 @@ R=['g:snes:1674','g:snes:1671','g:snes:1887','g:snes:340','hw:snes:0','g:nes:100
 mk=lambda i,n,v,rs,side='have',extra={}:{'id':i,'name':n,'desc':'','side':side,'vis':v,'created':1,'items':[{'ref':r,'cond':'Complete in box','note':'','photos':[],'added':1+k} for k,r in enumerate(rs)],**extra}
 colls=[mk('shelf','SNES shelf','show',R[:5]),mk('keep','Garage finds','private',R[5:]),mk('forsale','Mario lot','sale',R[:3],extra={'sale':{'ask':190,'pieces':True}}),mk('wants','Still hunting','private',['g:snes:1561','g:snes:394'],side='want')]
 colls[0]['items'][0]['paid']=40
-INIT="try{localStorage.setItem('ck-colls',%s);localStorage.setItem('ck-pfview','list')}catch(e){}"%json.dumps(json.dumps(colls))
+INIT="try{localStorage.setItem('ck-colls',%s);localStorage.setItem('ck-pfview2','list')}catch(e){}"%json.dumps(json.dumps(colls))
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     ctx,pg,errs=page(b,PH,LT,INIT)
@@ -23,7 +23,8 @@ with sync_playwright() as pw:
     print('bar',pg.evaluate("document.querySelector('.pfb .pfk').innerText.replace(/\\s+/g,' ')"))
     tap('[data-pfr="1Y"]',1200);print('1Y',pg.evaluate("document.querySelector('.pfchg').innerText"))
     pg.select_option('[data-pfsort]','change');pg.wait_for_timeout(1200);print('by change',pg.evaluate("[...document.querySelectorAll('.pfrv small')].slice(0,4).map(s=>s.innerText).join(' ')"))
-    tap('[data-pffil=down]',1200);print('falling rows',pg.evaluate("document.querySelectorAll('.pfr').length"));tap('[data-pffil=all]',1200)
+    pg.select_option('[data-pfsort]','fall');pg.wait_for_timeout(1200);print('falling first',pg.evaluate("[...document.querySelectorAll('.pfr')].length"))  # (Dec 19) Rising / Falling are sorts now
+    pg.select_option('[data-pfsort]','value');pg.wait_for_timeout(1200)
     pg.evaluate("document.querySelectorAll('.pfr')[1].classList.add('open')");pg.wait_for_timeout(400);pg.screenshot(path='/tmp/ks/pf_%s_swipe.png'%tag)
     tap('.pfr.open [data-pfcopy]',1200);print('copy sheet',pg.evaluate("[(document.querySelector('#intm h2')||{}).innerText,document.querySelectorAll('#intm .trpk.on').length]"));tap('#intm [data-close]',500)
     tap('.pfr .pfm summary',300);tap('.pfr .pfm[open] [data-pfpaid], #intm .pfms [data-pfpaid]',600);pg.fill('#pdin','150');pg.click('#pdgo');pg.wait_for_timeout(1200)
