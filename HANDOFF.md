@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797641110-22a3
+  - Latest version: 1797688487-27f6
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3113,3 +3113,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Now (≤760px): wordmark Space Grotesk 700 17px, -0.03em (`html body header .hd>.logo:is(#zz,a)`); market picker text 13px (`#mkpl.mkpl`) so the wordmark leads. Desktop unchanged.
 - Fixed a stray `}` left at the end of the stylesheet by the Top 100 one-column change (d26d0a7; its `@media (min-width:1200px){` opener was removed, the closer wasn't). It made the browser drop the next rule after it.
 - Still there, older: an unmatched `}` after `html body .deal.aggdeal{margin:10px 0 12px}\n}` (about char 240k of the style block) swallows the `.gp…` rule that follows. Not touched; check what that rule was meant to do before fixing.
+
+### Dec 19: item info bar keeps one height in This market / Reviews; listing "Spread $x" spacing (1797688487-27f6)
+- JD: switching This market ↔ Reviews changed the height of the info bar (Last price / Change / Fair value / Volume). Cause: on desktop the Dec 18 `height:58px!important` lost to the Dec 16 light-mode band rule (`html[data-theme=light] body #app .w:has(>.book.gbk) .ghead>.figs{height:auto!important}`), so the bar sized to its content and the Reviews notes ("94% of reviews" …) added 17px, moving the switch and the board down.
+- Fix (≥761px): `html body #app .w .ghead>.figs.f4{min-height:78px!important;align-content:center!important}`. Both views are 78px in light and dark; market figures sit centred. Measured on SNES F-Zero (#g-snes-431), pinball (#pm-20), Pokémon sealed (#pkse-704190): bar, switch and board top identical in both views. Phones were already equal (notes hidden there), unchanged.
+- JD: the listing page price strip (`.lpsx`, "Want 2 of 10 · Spread · Lowest ask") gets a space: `html body .lpsx>.hmsp>b.sp0{margin-left:.3em!important}`. The board's centre pill keeps "Spread$83" tight (Dec 18 rule, `b.sp0{margin-left:1px!important}`), as JD wants.
+- Checks: err, err_light (ERR []), dec16 l2live, rvsheet, deal (FAILS 0).
