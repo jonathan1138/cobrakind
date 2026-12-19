@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797691496-3b97
+  - Latest version: 1797692868-3c97
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3139,3 +3139,14 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Causes: (1) the tap marks the link `on` before `snapPut` copies the page; (2) the "remember sideways scroll" block (SEL / saved / restore, near prevHash) re-applied the current page's row scroll to every matching row in the document, the swipe picture included, and also learned from scroll events inside slide pictures (ckPic copies have id=app too), so the row came back at 122px.
 - Fix: snapPut drops `on` from Explore links whose href isn't the saved page and leaves `.brquick` out of the saved scrolls; the scroll memory only listens to and restores rows inside the real #app (`document.getElementById('app')`), and forgets a page's Explore row position when you leave the page (redraws on the same page still keep it).
 - Check: dec19/xsback.py (FAILS 0); also dec16 swipeback/push/liveback/rmo/fades/holdedge/pinswipe/dockback, sealed/func2, dec19/kbhold, err, err_light.
+
+### Dec 19 (morning, 5): edit in place, views, pinned cards, Spread pill, review weight, lot headers (1797692868-3c97)
+- Board centre Spread pill on phones (`.hmobh>.hmsp`): label 10.5px, amount 12.5px, padding 3px 10px (22px tall). Desktop 12/14.
+- Pinned Watchlist / Blotter / Baskets cards on phones (`.pfw>.pfh.mppin`): height `max(ckvh - mpcut, ckvh - ckhd - tbh - 8px)` like the market card, so a docked card ends 8px above the tab bar (was 63px short on Watchlist).
+- Baskets "+ New For Sale Lot" / "+ New Want List" bold (600) as well as coloured.
+- Editing a post (Blotter Edit, listing Edit) opens the item's post sheet in place via `mpCtx(p.href)` (the same context Baskets' Sell this one uses), so saving keeps you on the Blotter; only an item mpCtx can't build still goes to its market (`editPost.go` guard). Check: dec19/editstay.py.
+- View counter: reads "Viewed N times" (no "on this device") and bold (`.vwc` 600). frDb() now keeps the platform promise (`frDb.u`) instead of a timed-out null, and vwOn, after falling back to the device count, switches to the shared count (`vwDb`) when the db answers late. The db's views/ collection does hold counts from other sessions (checked with db_list); JD's iPhone session had fallen back after the 8s wait.
+- Review text not bold: market Reviews tab `.rvc .rvq` 400 (was 500); item board `.rvopen b.txt` already 400.
+- Basket page list header: "In this want list" (want lists), "In this lot" (selling lots), "Holdings" (All my stuff).
+- Mocks sent: tools/mock/minepost.py (own post on the board: JD chose B, spotlight, both sides in the side colour) and tools/mock/wlhead.py (watchlist group headers: JD chose C, band + wash).
+- Checks: err, err_light, dec16 sheetup/tuck/dockback/swipeback/push/l2live/rvsheet/deal, dec19 editstay/ribbon. baskets/portfolio_sheet.py fails at the row ⋯ tap on the previous version too (stale check, not this batch).

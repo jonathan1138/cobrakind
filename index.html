@@ -8633,10 +8633,10 @@ html body .lpsx>.hmsp>b.sp0{margin-left:.3em!important}
 /* (JD, Dec 19) desktop wordmark a little smaller (was 21px); phone stays at 17px */
 @media (min-width:761px){html body header .logo:is(#zz,a),html body header .logo:is(#zz,a) :is(span,b,i){font-size:19px!important}}
 
-/* (JD, Dec 19) Baskets: "+ New For Sale Lot" in the sellers' colour and "+ New Want List" in the wants' colour, as on the boards
+/* (JD, Dec 19) Baskets: "+ New For Sale Lot" (bold) in the sellers' colour and "+ New Want List" in the wants' colour, as on the boards
    (--kind / --cobra, set per theme like the board's Wants / Sellers headings) */
-html body .bkc2.sl :where(.bknew2):is(.bknew2,#zz#zz#zz#zz#zz),html body .bkc2.sl :where(.bkghost):is(.bkghost,#zz#zz#zz){color:var(--kind)!important}
-html body .bkc3.wt :where(.bknew2):is(.bknew2,#zz#zz#zz#zz#zz),html body .bkc3.wt :where(.bkghost):is(.bkghost,#zz#zz#zz){color:var(--cobra)!important}
+html body .bkc2.sl :where(.bknew2):is(.bknew2,#zz#zz#zz#zz#zz),html body .bkc2.sl :where(.bkghost):is(.bkghost,#zz#zz#zz){color:var(--kind)!important;font-weight:600!important}
+html body .bkc3.wt :where(.bknew2):is(.bknew2,#zz#zz#zz#zz#zz),html body .bkc3.wt :where(.bkghost):is(.bkghost,#zz#zz#zz){color:var(--cobra)!important;font-weight:600!important}
 /* (JD, Dec 19) Watchlist market groups, dark: the outline was an inset shadow, which the rows painted over below the header;
    a real 1px border goes all the way round, as in light mode */
 html:not([data-theme=light]) body #app section.wlg:is(#zz,section){border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
@@ -8647,6 +8647,21 @@ html body #app .mypost:is(#zz,div) .mpt>small{font-size:11.5px!important}
 html body #app .mypost:is(#zz,div)>b.mpp{font-size:14px!important}
 html body #app .mypost:is(#zz,div)>span.mpk{font-size:10px!important}
 }
+
+/* (JD, Dec 19) phones: the board's centre Spread pill a step smaller (label 10.5, amount 12.5) */
+@media (max-width:760px){
+html body #app .hmobh>.hmsp:is(#zz,span){font-size:10.5px!important;padding:3px 10px!important}
+html body #app .hmobh>.hmsp:is(#zz,span)>b{font-size:12.5px!important}
+}
+
+/* (JD, Dec 19) phones: a pinned Watchlist / Blotter / Baskets card reaches down to the tab bar, leaving 8px, like the market card */
+@media (max-width:760px){html body .pfw>.pfh.mppin:is(#zz,section,div){height:max(calc(var(--ckvh,100dvh) - var(--mpcut,120px)),calc(var(--ckvh,100dvh) - var(--ckhd,56px) - var(--tbh,56px) - 8px))!important}}
+
+/* (JD, Dec 19) the item's view count reads "Viewed N times", in bold */
+html body #app .vwc:is(#zz,p,span,div){font-weight:600!important}
+
+/* (JD, Dec 19) review text on the boards is not bold (the market Reviews tab had 500; the item's board already shows 400) */
+html body .rvc .rvw>span.rvq:is(#zz,span),html body .rvopen .tx>b.txt:is(#zz,b){font-weight:400!important}
 </style>
 </head>
 <body>
@@ -9486,7 +9501,7 @@ function openReview(r){const box=$('#intm');const ag=()=>st.agreed.has(r.agKey);
    access) see the count without adding to it. Without the shared db (GitHub Pages) it counts on this device, and says so. */
 const VW={base:'',n:{}};
 const vwKey=id=>String(id).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,120);
-const vwText=id=>{const v=VW.n[id];if(!v)return '';const t=v.n===1?'once':fmt(v.n)+' times';return `Viewed ${t}${v.local?' on this device':''}`};
+const vwText=id=>{const v=VW.n[id];if(!v)return '';const t=v.n===1?'once':fmt(v.n)+' times';return `Viewed ${t}`};
 function vwShow(id){document.querySelectorAll('.vwc').forEach(el=>{if(el.dataset.vw===id){el.textContent=vwText(id);el.classList.toggle('on',!!VW.n[id])}})}
 /* Repeat visits (Dec 10, JD): each person counts at most once per item per day (VWDAY). A private note in their own
    account (data/users/<id>/view_<key> = {t}, readable by nobody else, not even the owner) says when they were last
@@ -9500,7 +9515,11 @@ function vwStamp(k){const L=vwLast(),now=Date.now();L[k]=now;for(const x in L)if
 async function vwOn(id){const base=(location.hash||'#home').replace(/-(market|ratings|reviews)$/,'');let inc=base!==VW.base;VW.base=base;if(!inc&&VW.n[id])return;
  const k=vwKey(id),now=Date.now();if(inc&&now-(vwLast()[k]||0)<VWDAY)inc=false;
  const db=await frDb().catch(()=>null);
- if(!db){let L={};try{L=JSON.parse(localStorage.getItem('ck-views')||'{}')||{}}catch(e){}if(inc){L[k]=(L[k]||0)+1;try{localStorage.setItem('ck-views',JSON.stringify(L))}catch(e){}vwStamp(k)}VW.n[id]={n:L[k]||1,local:1};vwShow(id);return}
+ if(!db){const inc0=inc;let L={};try{L=JSON.parse(localStorage.getItem('ck-views')||'{}')||{}}catch(e){}if(inc){L[k]=(L[k]||0)+1;try{localStorage.setItem('ck-views',JSON.stringify(L))}catch(e){}vwStamp(k)}VW.n[id]={n:L[k]||1,local:1};vwShow(id);
+  /* the db came late: show (and add to) the shared count for this item as soon as it answers, if the page is still open */
+  if(frDb.u)frDb.u.then(d=>{if(d&&VW.base===base&&VW.n[id]&&VW.n[id].local)vwDb(d,id,k,inc0,now)}).catch(()=>{});return}
+ return vwDb(db,id,k,inc,now)}
+async function vwDb(db,id,k,inc,now){
  try{const uid=inc?await vwMe():null,mine=uid?db.collection('data/users/'+uid).doc('view_'+k):null;
   if(mine){try{const m=await mine.get();const t=m.exists?+((m.data()||{}).t)||0:0;if(now-t<VWDAY){inc=false;vwStamp(k)}}catch(e){}}
   const ref=db.doc('views/'+k);const sn=await ref.get();const fresh=!(sn.metadata&&sn.metadata.fromCache);let n=sn.exists?(+((sn.data()||{}).n)||0):0;
@@ -10086,7 +10105,9 @@ const FR_K={auto:'Automatic',web:'Web check',closed:'Closed',none:'Not reachable
 const frDate=d=>{if(!d)return '—';if(String(d).length===4)return String(d);const x=new Date(d.length===7?d+'-01T12:00':d+'T12:00');return d.length===7?x.toLocaleDateString('en-US',{month:'short',year:'numeric'}):x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
 const frDays=d=>d?Math.floor((Date.now()-new Date(d+'T12:00').getTime())/864e5):null;
 function frStatus(m){const due=frDays(m.checked)>m.cadence;return due&&m.status==='current'?'due':m.status}
-async function frDb(){if(frDb.p)return frDb.p;return frDb.p=(async()=>{const db=window.claude&&typeof claude.use==='function'?await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))]).catch(()=>null):null;return db})()}
+/* (JD, Dec 19) the db can answer late on iPhone (the platform allows 60s+): keep the platform's own promise (frDb.u) and only
+   give up waiting per call, so a slow start no longer leaves the whole session on this-device fallbacks */
+async function frDb(){if(!(window.claude&&typeof claude.use==='function'))return null;if(!frDb.u)frDb.u=Promise.resolve().then(()=>claude.use('db')).catch(()=>null);return Promise.race([frDb.u,new Promise(r=>setTimeout(()=>r(null),8000))])}
 async function viewAdminFresh(){
  const F=await load('data/fresh.json').catch(()=>null);if(!F)return notFound();
  const K=Object.keys(F.markets),Q=st.frq||(st.frq={});
@@ -15996,7 +16017,7 @@ async function viewColl(id){
   ${stockH}${photosH}
   ${mineC.all?'':`<div class="pfsrow"><span><b>Delete this basket</b><small>The things in it stay in All my stuff.</small></span><button type="button" class="pbtn danger sm" data-delcoll="1">Delete</button></div>`}</section>
  ${setH}
- <section class="pfh${pfKeep?pfKeep.cls:''}"${pfKeep&&pfKeep.cut?` style="--mpcut:${pfKeep.cut}"`:''}><button type="button" class="pfpull" aria-label="Pull your holdings up"><i></i></button><div class="pfhh"><h2 class="pfgrab">Holdings <span>${cc.live.length}</span></h2><label class="pfsort"><span class="pfsortl">Sort by</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <section class="pfh${pfKeep?pfKeep.cls:''}"${pfKeep&&pfKeep.cut?` style="--mpcut:${pfKeep.cut}"`:''}><button type="button" class="pfpull" aria-label="Pull the list up"><i></i></button><div class="pfhh"><h2 class="pfgrab">${/* (JD, Dec 19) a lot or a want list says what it is; All my stuff keeps Holdings */W?'In this want list':c.all?'Holdings':'In this lot'} <span>${cc.live.length}</span></h2><label class="pfsort"><span class="pfsortl">Sort by</span><select data-pfsort="1">${[['value','Value'],['change','Change'],['market','Market'],['name','Name'],['added','Recently added']].map(([k,l])=>`<option value="${k}"${k===sortK?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="pfchips" role="group" aria-label="Show">${[['all','All'],['up','Rising'],['down','Falling']].map(([k,l])=>`<button type="button" data-pffil="${k}" aria-pressed="${k===filK}" class="${k===filK?'on':''}">${l}</button>`).join('')}<div class="pfview" role="group" aria-label="View">${[['preview','Preview'],['list','List']].map(([k,l])=>`<button type="button" data-pfview="${k}" aria-pressed="${k===pfView}" class="${k===pfView?'on':''}">${l}</button>`).join('')}</div></div>
   <div class="pfscroll${pfView==='preview'&&HL.length?' pfspv':''}">${pfView==='preview'&&HL.length?pfSplit(HL):''}<div class="pflist"${pfView==='preview'&&HL.length?' hidden':''}>${HL.length?HL.map(pfRow).join(''):`<p class="small pfempty">${cc.live.length?'Nothing here for this filter.':W?'Nothing on the list yet. Tap Add to start it.':'Nothing here yet. Tap Add to put in what you own.'}</p>`}</div>
  ${cc.sold.length?`<details class="bkxsold"><summary>${W?'Found so far':'Sold from this basket'} <span>${cc.sold.length}</span></summary><div class="bxlist">${cc.sold.map(bxRow).join('')}</div></details>`:''}
@@ -17590,6 +17611,11 @@ function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=
  if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else NAV.h=to}
  else openRate({side:r.side,edit:r})}
 function editPost(id){const p=st.posts.find(x=>x.id===+id);if(!p)return;
+ /* (JD, Dec 19) editing stays where you are (Blotter, the listing): the item's sheet opens in place, from the same item details
+    the market page uses (mpCtx); only an item that has none goes to its market as before */
+ if(p.item&&p.href&&!editPost.go){(async()=>{let c=null;try{c=await mpCtx(p.href)}catch(e){}
+  if(!c){editPost.go=1;try{editPost(id)}finally{editPost.go=0}return}
+  openPost({...c,side:p.side==='bid'?'bid':'sell',cond:p.cond>=0?p.cond:c.cond,ed:p.ed??0,edit:p})})();return}
  if(p.item&&p.href){st.editPost=p.id;st.mode='market';st.wlGo={h:p.href.replace(/^#/,'').replace(/-(market|ratings|reviews)$/,''),c:p.cond>=0?p.cond:1,e:p.ed||0};st.autoPost={h:p.href.replace(/^#/,''),side:p.side==='bid'?'a':'b'};const h=p.href.replace(/-(market|ratings|reviews)$/,'');if(location.hash===h)route();else NAV.h=h.replace(/^#/,'')}
  else openPost({side:p.side,cat:p.cat,title:p.title,edit:p})}
 function addBack(h){h=h==null?(location.hash||'#home').slice(1):h;const cr=app.querySelector('.crumb');if(!cr||h==='home'||cr.querySelector('.back'))return;const b=document.createElement('button');b.className='back';b.type='button';b.setAttribute('aria-label','Back');b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=goBack;cr.prepend(b)}
