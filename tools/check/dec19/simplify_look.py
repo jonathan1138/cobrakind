@@ -4,6 +4,7 @@ EXTRA=[('own-menu','#g-snes-431',"(()=>{const c=[...document.querySelectorAll('.
  ('sheet-more','#g-snes-431',"(()=>{document.querySelector('#app [data-act=a]').click();setTimeout(()=>{const b=document.querySelector('#intm [data-pxtra]');b&&b.click()},1200)})()"),
  ('sheet-swap','#g-snes-431',"(()=>{document.querySelector('#app [data-act=a]').click();setTimeout(()=>{const b=document.querySelector('#intm .pswap');b&&b.click()},1200)})()"),
  ('deals','#me-deals',None)]
+EXTRA+=[('item-rv','#g-snes-431',"document.querySelector('#app .msr').click()"),('allg','#all-games',None),('mkt','#games',None)]
 P=dict((n,(r,a)) for n,r,a in PAGES+EXTRA)
 NAMES=os.environ.get('N','item,listing,own-listing,own-menu,sheet-post,sheet-more,sheet-swap,watchlist,baskets,basket-all,basket-lot,blotter,messages,chat,deals').split(',')
 DEV=os.environ.get('DEV','phone,desk').split(',')

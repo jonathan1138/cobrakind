@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797707710-1ac9
+  - Latest version: 1797710251-b09b
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3193,3 +3193,10 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Checks updated: dec16/mybtns.py (Edit post + ⋯ on one row, menu items and red Cancel), dec16/holdedge.py (no Join bar on items is right). Pass: err, err_light, dec16 swipeback/push/dockback/mptabs/sheetup/holdedge/liveback/tuck/mybtns/sechead/mine/qty/colors, dec19 all, chat keyboard/room_layout/flow_actions, baskets/private. baskets/pieces.py fails on the old version too (stale, `.ppside` null).
 - Next (JD): mockups only of the size fixes from the first button/text audit (tools/audit/buttons.py, analyse.py), each on phone and desktop, before changing anything.
 - Font / size mocks sent (no app change): tools/mock/fontfix.py writes /tmp/simp/font/Font 1–9.png, close-ups Now | New on phone and desktop for the first audit's items (1 chat list tabs desktop, 2 Reviews info bar labels phone, 3 price box + Step/Increment + white box behind the number in light mode, 4 chat deal buttons, 5 Baskets Explore chips, 6 basket range chips (+ "Market data ›" on phones), 7 All games Back to Browse + switch, 8 Games/Hardware/All switch, 9 desktop item header buttons and chips). Audit item 3 (own listing buttons wrapping) went away with change 4; item 10 is part of Font 3. Waiting on JD's picks.
+
+### Dec 19 (afternoon, 12): font fixes, desktop sell side aligned, rating hint, lapsed offers (1797710251-b09b)
+- JD took all nine font mocks (tools/mock/fontfix.py): the CSS of Font 1-9 is in one block "(JD, Dec 19) font and size fixes"; words: Reviews info bar label `Don't<span class="frl"> recommend</span>` (phones hide `.frl`), basket chart link `.frl` Performance and market data / `.frs` Market data (phones), browse back link BKMK says "Browse" (plain link look for every `a.btmk`).
+- Desktop board, sell side (`.hmc.b.dpc`): price min-width 4.4em so names / notes / distance start in one column, all left-aligned; picture stays right.
+- Deal page, rate step: `.rrow` holds the stars and `span.rhint` "Tap a star to rate <first>" until a star is picked (marigold dark, `--dn` red light).
+- JD stuck: a chat whose offers lapsed showed "Make an offer to buy" but the tap said "Your request is still open". reqState now ignores my requests older than OFFER_TTL (48h). Check: dec19/lapsed.py (also checks the rating hint).
+- Checks: err, err_light, dec16 l2live/mptabs/swipeback/deal/dealbtn, dec19 mineshow/lapsed, chat keyboard/flow_actions/offer_expiry/counter_cap/deal_done.
