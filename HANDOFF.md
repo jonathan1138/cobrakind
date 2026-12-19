@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797637056-914f
+  - Latest version: 1797641110-22a3
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3107,3 +3107,9 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - JD: on a full screen he wants the podium with rows below in one centred column; two columns removed. .mkpod and .hlist.mkls max-width 1040px, centred.
 - JD saw the desktop podium squeezed in a narrowed window: the tab was drawn wide, then the window went under 760px. Now SHMQ 'change' redraws the page (route()) when a Top 100 is showing (listener sits right after `const SHMQ`; earlier in the script it would hit the TDZ). Under 761px the podium also stacks as a fallback.
 - Checks: tools/check/sealed/top100_resize.py (narrow → phone rows, widen → podium), mptabs, top100_func, err/errL, swipeback clean.
+
+### Dec 18 (evening): phone header wordmark back in the brand font (1797641110-22a3)
+- JD: the header font felt out of place. At 760px and under the wordmark had drifted to Inter 500 17px; the logo files and desktop header use Space Grotesk Bold, -0.03em. Mocked four options (`tools/mock/wordmark.py` / `.css`); JD picked D.
+- Now (≤760px): wordmark Space Grotesk 700 17px, -0.03em (`html body header .hd>.logo:is(#zz,a)`); market picker text 13px (`#mkpl.mkpl`) so the wordmark leads. Desktop unchanged.
+- Fixed a stray `}` left at the end of the stylesheet by the Top 100 one-column change (d26d0a7; its `@media (min-width:1200px){` opener was removed, the closer wasn't). It made the browser drop the next rule after it.
+- Still there, older: an unmatched `}` after `html body .deal.aggdeal{margin:10px 0 12px}\n}` (about char 240k of the style block) swallows the `.gp…` rule that follows. Not touched; check what that rule was meant to do before fixing.
