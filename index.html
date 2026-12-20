@@ -14325,7 +14325,9 @@ const thPost=th=>{const a=th.about,k=(a.href||'').replace(/^#post-/,'');return /
 const OFFER_TTL=48*36e5;
 const thBuy=th=>th.about.mine?th.about.side==='want':th.about.side!=='want';
 /* the last price named in the messages after a point in time: "$25", "do 25", "how about 21", "for 30". null if none */
-function chatPrice(M,since){for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.ts<since)break;if(m.from==='sys'||!m.text||m.offer||m.counter||m.deal||m.dealId||m.chg||m.chgReq||m.decl)continue;
+function chatPrice(M,since){for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.ts<since)break;if(m.from==='sys'||!m.text||m.offer||m.counter||m.deal||m.dealId||m.chg||m.chgReq||m.decl||m.trade||m.tr)continue;
+ /* (JD, Dec 19) money said about a trade is cash on top of items, never a price on its own */
+ if(/\btrad(e|es|ing)\b|\bswap/i.test(m.text))continue;
  const x=String(m.text).match(/\$\s?(\d{1,3}(?:,\d{3})+|\d{1,7})(?!\d)|\b(?:do|take|for|at|about|pay|offer|make it|meet at|settle on)\s+\$?(\d{1,3}(?:,\d{3})+|\d{1,7})\b/i);
  if(x){const p=+String(x[1]||x[2]).replace(/,/g,'');if(p>0)return {p,from:m.from,i}}}return null}
 function flowOf(th){if(!th||isJobTh(th)||isGenTh(th))return null;const f=th.with.n.split(' ')[0],M=th.msgs||[],want=th.about.side==='want';
@@ -14343,6 +14345,11 @@ function flowOf(th){if(!th||isJobTh(th)||isGenTh(th))return null;const f=th.with
   if(D.step===2)return {k:'deal',eb:'Handoff arranged',t,s:dmS||(trd?'When you both have the items in hand, mark it swapped.':buyer?'When you have it in hand and have paid, mark it paid.':`When ${f} has it in hand and has paid you, mark it paid.`),A:[{l:trd?'Swapped':'Paid',c:'ok',d:'data-fds="pay"'},dmB||open],idx:3,trade:trd};
   return {k:'deal',eb:trd?'Swapped':'Paid',t,s:`Last step: rate ${f} to finish the deal.`,A:[{l:`Rate ${f}`,c:'ok',href:'#deal-'+D.id}],idx:4,trade:trd}}
  const T=TRS().filter(x=>x.thread===th.id&&trOpen(x)).sort((a,b)=>b.id-a.id)[0];
+ /* (JD, Dec 19) a trade that was turned down or pulled is closed: nothing is on the table, so no price from the chat is offered */
+ if(!T){const TC=TRS().filter(x=>x.thread===th.id&&!trOpen(x)&&(x.status==='declined'||x.status==='withdrawn'||x.status==='expired')).sort((a,b)=>b.id-a.id)[0];
+  if(TC){const ci2=M.reduce((a,m,i)=>m.trade===TC.id&&m.tr?i:a,-1),after=ci2<0?[]:M.slice(ci2+1);
+   if(ci2>=0&&!after.some(m=>m.offer||m.counter||m.deal||m.dealId||(m.trade&&m.trade!==TC.id))){const meDid=(TC.status==='declined'&&TC.dir==='in')||(TC.status==='withdrawn'&&TC.dir==='out');
+    return {k:'none',trade:1,idx:0,eb:TC.status==='declined'?'Trade declined':TC.status==='withdrawn'?'Trade withdrawn':'Trade expired',t:TC.status==='expired'?`The trade with ${f} ran out`:meDid?(TC.status==='declined'?`You passed on ${f}’s trade`:'You withdrew your trade offer'):(TC.status==='declined'?`${f} passed on your trade`:`${f} withdrew the trade offer`),s:`Nothing is on the table now. No items or cash are owed. You can keep chatting, or start a new offer from the listing.`,A:[{l:'See the trade',c:'sec',href:'#trade-'+TC.id}]}}}}
  if(T){const see={l:'See the trade',c:'sec',href:'#trade-'+T.id},mineL=trNames(T.give),theirL=trNames(T.get),cash=T.cash||0;
   if(trTurn(T)==='me'){
    if(T.status==='pending')return {k:'now',trade:1,idx:1,eb:'Trade offer',t:`You received a trade offer for your ${mineL}`,s:`${f} gives ${theirL}${cash<0?' plus '+money(-cash):''}${cash>0?` and asks you to add ${money(cash)}`:''}. Look it over, then accept, counter or decline.`,A:[{l:'Review the trade',c:'trd',href:'#trade-'+T.id},{l:'Decline',c:'no',d:`data-trx="decline:${T.id}"`}]};
