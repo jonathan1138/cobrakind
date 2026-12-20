@@ -9275,6 +9275,18 @@ html body #app .bkhub .bkhbig svg{display:block;width:100%;height:100%}
  html body #app .bkhub .bkhbig{grid-column:2;grid-row:1;width:clamp(100px,28vw,124px);height:clamp(100px,28vw,124px);position:static;margin:0}
  html body #app .bkhd.bkhub .lede:is(#zz#zz,p){grid-column:1/-1;grid-row:2;font-size:15px!important}
  html body #app .bkhub .bkhch{grid-column:1/-1;grid-row:3}}
+/* (JD, Dec 19 late) Baskets header starts where Watchlist and Messages do (same title size and top); the basket sits up by the
+   title. Desktop: text left, basket right, tops lined up. Phones: the basket floats right and the text flows round it */
+html body #app .clhead.bkhd.bkhub:is(#zz#zz,div){grid-template-columns:minmax(0,640px) minmax(0,1fr);align-items:start;padding:30px 0 4px!important}
+html body #app .bkhub>.bkhtx{grid-column:1;grid-row:1}
+html body #app .bkhub>.bkhbig:is(#zz,span){grid-column:2;grid-row:1;align-self:start;justify-self:center;width:150px;height:150px;margin-top:-8px}
+@media (max-width:760px){
+ html body #app .clhead.bkhd.bkhub:is(#zz#zz,div){display:block!important;padding:0 0 4px!important;margin-top:14px}
+ html body #app .clhead.bkhd.bkhub:is(#zz#zz,div)::after{content:"";display:block;clear:both}
+ html body #app .bkhub>.bkhtx:is(#zz,div){display:block}
+ html body #app .bkhub>.bkhbig:is(#zz,span){float:right;width:92px;height:92px;margin:-2px -4px 6px 12px;shape-outside:circle(48%)}
+ html body #app .bkhd.bkhub .lede:is(#zz#zz,p){margin-top:8px!important}
+ html body #app .bkhub .bkhch{clear:both}}
 </style>
 </head>
 <body>
@@ -16381,9 +16393,9 @@ async function viewCollections(){
  const stat=`<div class="bkstat" aria-label="Summary"><div><small>Want lists</small><b>${WL.length}</b><i>${nLive(WL)} posted</i></div><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</i>`:'<i>no items yet</i>'}</a><div><small>Selling</small><b>${SL.length}</b><i>${nLive(SL)} live</i></div></div>`;
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','items from All my stuff'],['Price','the lot, or each one'],['Post','it to the market, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, set a price, and post them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
- app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd bkhub"><div class="bkhtx"><h1>Bundle up,<br>Buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
+ app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd bkhub"><span class="bkhbig" aria-hidden="true">${ckMarkSm()}</span><div class="bkhtx"><h1>Bundle up,<br>buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
   <div class="bkhch"><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span></div></div>
-  <span class="bkhbig" aria-hidden="true">${ckMarkSm()}</span></div>
+  </div>
  <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
