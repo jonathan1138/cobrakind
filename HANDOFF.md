@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797724616-2ee7
+  - Latest version: 1797726903-63e7
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -3219,7 +3219,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Chat deal box: "Deal made." then "Next up: agree in chat with the seller on where to meet up to trade, then mark it arranged."; on your move (`.f-now`, `.f-deal`) the step text `.flsx` is red (`--dn`).
 - Checks: err, err_light, dec19 rmchat/unreadfind/lapsed/bxlist/xall, dec16 swipeback/push/deal, chat flow_actions/keyboard, baskets new_look/private/portfolio.
 
-### Dec 19 (afternoon, 15): Explore bar no jump, review card room, member listings without over/under, Deals bar in colour (1797724616-2ee7)
+### Dec 19 (afternoon, 15): Explore bar no jump, review card room, member listings without over/under, Deals bar in colour (1797726903-63e7)
 - Desktop: the market page's hero wrapper adds 14px top padding, the browse pages' `.w>.brbar.brsub` didn't, so the Explore bar jumped 16px between them; brsub margin-top 24px (collapses with the crumb's 8px) → bar top 134px on both at 1208. Phones were already equal (118).
 - Review sheet: `.rvby` (who wrote it) is a light card, 12px 14px padding, 14px above; `.rvcount` 14px above.
 - Member Listings (desktop): the Their bid / Their ask over/under column is gone (JD doesn't want to draw attention to people's prices); Fair value and Posted stay.
@@ -3227,7 +3227,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Open with JD: how chats should be cleared away (Remove / Removed tab). Proposal in chat; nothing changed yet.
 - Checks: err, err_light, dec19 rmchat/unreadfind/editstay/xall, dec16 sechead/rvsheet/swipeback.
 
-### Dec 19 (afternoon, 16) — version 1797724616-2ee7
+### Dec 19 (afternoon, 16) — version 1797726903-63e7
 - Explore bar: one rule for every bar outside the market header (`#app .w:not(.hero)>.brbar`): fit-content, 24px top (14px phone), capped 960 (.b5) / 1100 (.b6), so browse pages match the market page on Retro, Pokémon, Magic, Arcade… Check tools/check/dec19/explore_shift.py (only phone quick-row scroll differences remain, expected). Market tile stripe in Safari: `glassKick` now runs on every `ck:routed` (rAF, 350ms, 1.2s).
 - Chats: ⋯ menu Archive chat / Delete chat (confirm; kept in ck-threads with `deleted`), tabs Active | Done Deals | Archived; a new message brings either back. Checks dec19/rmchat, unreadfind.
 - Reviews: names `b.rvnm` 600, 14px on desktop; board names 14px desktop (note 13px).
@@ -3240,17 +3240,17 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Cancel this post: goes back (app goBack, same scroll) instead of My posts; PREVH tracks the previous hash. Check dec19/cancelstay.py.
 - New checks: dec19/batch20.py, cancelstay.py.
 
-### Dec 19 (afternoon, 17) — version 1797724616-2ee7
+### Dec 19 (afternoon, 17) — version 1797726903-63e7
 - JD: "Bring back messages". The tab reads Messages again (phone bar and desktop header, which copies it); the page is titled Messages with no Chats / My posts / Deals strip. My posts (#me-posts) and Deals (#me-deals) are ordinary profile pages again (sidebar on desktop, header on phones), reachable from the profile and the drawer; the Messages tab lights for messages-, deal-, trade- only. `dlHub()` and its CSS are left in place, unused. Phone tab bar stays at five. Check dec19/msgback.py.
 
-### Dec 19 (evening, 18) — version 1797724616-2ee7
+### Dec 19 (evening, 18) — version 1797726903-63e7
 - Blotter tab back (sixth on phones, also in the desktop header; data-tab="me-posts", lights on ^me-posts). The page, phone sheet, profile menu and drawer say Blotter again. The 5-column tab bar override is gone. Check dec19/blotterback.py.
 - Market tile stripe (Safari): the hero Market button no longer uses backdrop-filter (`.hero .brbar.brtop .brbrowse` none); the Explore box keeps its blur and glassKick.
 - Explore pages and their market are one page (JD: "swipe back to same page markets should never be allowed"): every `.brbar` tap swaps the page in place (exSib on phones, location.replace on desktop), so Back/swipe leaves for the page before the market. exBase is no longer used. Checks dec19/exswipe.py, xsback.py (updated).
 - No view-only baskets: BKV = Private / Sell a Lot, BKVW = My Wishlist / Post my Wants; New basket mkt choice "Sell a Lot" / "Post my Wants" (#ncvis.two). Own 'show' baskets load as private (loadColls), bkVis maps show→private, commBaskets keeps only sale/want (or bought by you), Explore baskets lost the Collections pill. Check dec19/nobshow.py.
 - Phones: Explore fade (.brgrp::after) starts at 50px under the Games/Hardware/All switch; In this lot / Holdings row padding 4px 2px 12px, gap 10px.
 
-### Dec 19 (evening, 19) — version 1797724616-2ee7
+### Dec 19 (evening, 19) — version 1797726903-63e7
 - Phones, market Reviews tab: one list. `.mprvsw` Positive / Negative buttons (S.rvs 'g'|'u', data-mprvs) on top, Write a review + "Recommend N%" under them, `.mprv1` cards (data-mprv still opens the review). Desktop keeps the two-column ladder. Checks dec19/rvone.py, dec16/mptabs.py (updated).
 - Chat list beside an open chat: `.thl .thlsw>.xarow` wraps; tabs keep their width; Collapse all drops to its own line.
 - Member baskets: `.bxsp[hidden]` really hidden in List (a display rule beat [hidden]); bxlist.py now covers #basket-l1 too. Phones: the Basket Message Board (.cboard) is a card above the contents sheet (puSheet top), not in it. A member basket that's no longer on the market (old showcase) shows "That basket isn't on the market".
@@ -3260,7 +3260,7 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Phones, watchlist: want | spread | ask in fixed columns (62/56/62px), prices 15px, labels 11px.
 - Messages: coming back from another page, or tapping the Messages tab, opens on Active (route + capture click). Check dec19/msgactive.py.
 
-### Dec 19 (evening, 20) — version 1797724616-2ee7
+### Dec 19 (evening, 20) — version 1797726903-63e7
 - Market picker: a flex column (`.mkpbd` scrolls); max-height set on open so it ends above the phone tab bar (or the window bottom); the Markets | Listings switch and Clear history always show.
 - Archived chats: rows with Restore (`.thr:has(>.thrs)`) greyed (grayscale, .55) but still open.
 - MKT(): groups by the main market (category, else the market of the item's page via MKP_SEC), never by the item, so Blotter / deals / saved listings read Retro video games, Pokémon TCG… `ltClean()` keeps the first copy of a repeated "Wanted: X" title (on save, in Blotter rows and on the board). Blotter titles end with … before the price.
@@ -3268,3 +3268,13 @@ This is the docking model now; it replaces the square-off attempts. JD's screens
 - Era/genre/decade cards (.eratop): long names wrap, maker/year stays inside (max 48%, right aligned).
 - Help grow this market: heading green (--like), "… takes a minute. Or:". New basket: Post my Wants / Sell a Lot descriptions per JD. Profile Baskets: Sets button removed.
 - Pending: JD's collections refactor (profile "what they own" card by market, Public/Private per item in All my stuff, board, remove old basket/collection code) — questions asked first.
+
+### Dec 19 (evening, 21) — version 1797726903-63e7 — COLLECTIONS REFACTOR (JD)
+JD's direction: collections belong to profiles; baskets are only lots for sale and want lists, always public; no community on baskets.
+- Baskets: New basket has no use choice (#ncvis hidden, f.vis always 'mkt': Add → price → post). Old private baskets load as drafts labelled "Not posted yet". Basket settings lost "How this basket is used" radios and the Private switch. Pull back text: "comes off the market and waits here".
+- Removed: Copy to a basket / Copy or move everywhere (card menu, desktop icons, acts, bxbar, swipe Copy, row menu). `bkCopyMove` now only serves All my stuff's **Sell some** (title Sell some, "Put them in:" your lots + "＋ New lot", Add N to X). Per-basket Message Boards (boardHTML no longer rendered on baskets). Likes were already not rendered. Old Sets pages (viewSet/viewSets, #sets/#set- routes → Baskets) and set links on Pokémon/Magic pages.
+- Saves: saved baskets (st.bkSaved) show as a "Saved baskets" card on #me-saved (Listings), remove with ×.
+- Collections on profiles: each All my stuff item has `priv` (absent = Public). `.pfpub` Public/Private pill on list rows (right column) and preview cards. `collOf(who)` (null = me: public items of All my stuff, For sale if posted/in a live lot; members: every ref in their have-side COMMC baskets via `commAll()`), `collCardHTML(who)` = `.pccard` grouped with byMkt/MKT, no prices, + `boardHTML(collBoardC(who))` (board labels now come from the object: bt, bmine, bother, bph, bnote). My profile: new section `mycoll` "My collection" (#me-mycoll). Member page tab 'colls' is "Collection" (+ "Lots on the market" below). All my stuff kicker "N of M on your profile"; Baskets page card "N on your profile".
+- `commAll()` = all member baskets mapped; `commBaskets()` = those on the market or bought by you.
+- How baskets work: `bkHow3()` on #baskets (under the title) and the home page (#welcome, before the trust row, with Go to Baskets).
+- Checks: dec19/refactor.py (new), nobshow.py and baskets/portfolio.py updated; baskets/all_my_stuff.py retired to tools/check/retired/ (it tested Copy/Move).

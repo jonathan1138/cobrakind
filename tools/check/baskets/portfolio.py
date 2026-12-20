@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     pg.select_option('[data-pfsort]','fall');pg.wait_for_timeout(1200);print('falling first',pg.evaluate("[...document.querySelectorAll('.pfr')].length"))  # (Dec 19) Rising / Falling are sorts now
     pg.select_option('[data-pfsort]','value');pg.wait_for_timeout(1200)
     pg.evaluate("document.querySelectorAll('.pfr')[1].classList.add('open')");pg.wait_for_timeout(400);pg.screenshot(path='/tmp/ks/pf_%s_swipe.png'%tag)
-    tap('.pfr.open [data-pfcopy]',1200);print('copy sheet',pg.evaluate("[(document.querySelector('#intm h2')||{}).innerText,document.querySelectorAll('#intm .trpk.on').length]"));tap('#intm [data-close]',500)
+    # (Dec 19 refactor) the swipe Copy action is gone: selling some goes through Sell some on the card
     tap('.pfr .pfm summary',300);tap('.pfr .pfm[open] [data-pfpaid], #intm .pfms [data-pfpaid]',600);pg.fill('#pdin','150');pg.click('#pdgo');pg.wait_for_timeout(1200)
     print('paid line',pg.evaluate("(document.querySelector('.pfpaid')||{}).innerText"))
     tap('[data-pfset]',600);pg.screenshot(path='/tmp/ks/pf_%s_set.png'%tag);print('settings',pg.evaluate("document.querySelector('#pfset').innerText.replace(/\\s+/g,' ').slice(0,160)"))
