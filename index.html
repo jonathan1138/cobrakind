@@ -9196,6 +9196,7 @@ html body #intm .bohck input{width:20px;height:20px;accent-color:var(--kind);fle
 /* (JD, Dec 19 late) the status chip on a basket row: Live / Live in Each Market, a size up */
 html body #app .bkr2 .bkr2s:is(#zz,span){font-size:13px;padding:3px 10px;white-space:nowrap}
 html body #app .bkr2 .bkmrt>b:is(#zz,b){white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:ellipsis}
+html body #intm .ncsum .ncex{display:block;margin-top:8px;font:italic 400 13.5px/1.4 Inter,sans-serif;color:var(--mist)}
 </style>
 </head>
 <body>
@@ -17066,7 +17067,7 @@ function openNewColl(done,preset,opts){
  f.vis='mkt';
  const drawVis=()=>{const W=f.side==='want',O={};O.mkt=[W?'Post my Wants':'Sell a Lot',W?'Select multiple items you want, and list them to each market all at once. Manage them together in the basket you created.':'Select multiple items you have for sale, and list them to the market as a bundle. Manage them together in the basket you created.'];f.vis='mkt';const g=$('#ncvis');g.classList.toggle('wb',W);g.classList.toggle('three',true);g.classList.toggle('two',Object.keys(O).length===2);
   g.innerHTML=Object.entries(O).map(([k,[l,d]])=>`<button type="button" role="radio" data-nv="${k}" aria-checked="${f.vis===k}" class="${f.vis===k?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('');
-  const M=f.vis==='mkt';$('#ncsum').innerHTML=`<b>${esc(O.mkt[0])}</b><span>${esc(O.mkt[1])}</span>`;$('#ncsum').classList.toggle('wb',W);$('#ncvn').innerHTML=esc(M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, tap Post Want Listings and set your bid.':'Add what’s in it first. When it’s ready, tap Sell These and set the price.');
+  const M=f.vis==='mkt';$('#ncsum').innerHTML=`<b>${esc(O.mkt[0])}</b><span>${esc(O.mkt[1])}</span>${W?'':'<small class="ncex">For example: a video game console with a few games and controllers, or a card set with a few of the same characters or abilities.</small>'}`;$('#ncsum').classList.toggle('wb',W);$('#ncvn').innerHTML=esc(M?(W?'Next, add what you’re after. Then set your bid and it posts.':nIt?'Next, set the price and it posts.':'Next, add what’s in it. Then set the price and it posts.'):W?'Add what you’re after first. When it’s ready, tap Post Want Listings and set your bid.':'Add what’s in it first. When it’s ready, tap Sell These and set the price.');
   n.placeholder=W?'Like: Every Zelda I am missing':'Like: Super Nintendo and 30 games';$('#ncphb').style.display=W?'none':'';$('#ncgo').textContent=nIt&&!W?'Create and set price':'Next: add items';
   g.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{f.vis=b.dataset.nv;drawVis()})};
  box.querySelectorAll('[data-ns]').forEach(b=>b.onclick=()=>{f.side=b.dataset.ns;f.vis='mkt';box.querySelectorAll('[data-ns]').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-checked',y===b)});drawVis()});

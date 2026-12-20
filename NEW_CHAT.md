@@ -42,7 +42,7 @@ Cobrakind Classifieds (still "Cobra Kind" / `cobrakind` in code and the repo) is
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat, add the repo with **push** access and clone it to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds** |
 | Artifact slug | `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`) |
-| Latest version | **1797736103-28d5**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797736215-c4bb**. Always confirm with `get_artifact` before publishing |
 | GitHub Pages copy | jonathan1138.github.io (JD pushes index.html there himself) |
 | Data | `data/*.json`: markets (price ticks `tk`), platforms + `data/p/<console>.json`, pinball, `arcade.json`, cars, phones, funko, `pokemon.json`, `pokemon_sealed.json`, `mtg/` (sets, names, chunks), `mtg_sealed.json`, search. Map regions in `data/geo/` |
 | Build scripts | `tools/arcade/` (MAME → arcade.json; see its README), `tools/tcg/` (Pokémon, Magic, sealed products), `tools/mock/` (all mockups), `tools/perf/` (cssbucket, deadcss, deadjs, bench), `tools/bench/` (Dec 18 speed pass) |
