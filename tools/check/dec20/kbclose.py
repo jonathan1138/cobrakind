@@ -1,0 +1,22 @@
+# Dec 20: on phones the keyboard closes on its Search key and when the results are scrolled with a finger
+import sys,os;exec(open('/home/claude/cobrakind/tools/audit/buttons.py').read().split('out={}')[0])
+F=[]
+with sync_playwright() as pw:
+    br=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    ctx,pg,errs=page(br,True,False,INIT);cdp=ctx.new_cdp_session(pg)
+    pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#basket-mystuff',2500)
+    print('coarse',pg.evaluate("matchMedia('(pointer:coarse)').matches"))
+    pg.evaluate("(document.querySelector('#app .pfadd')||document.querySelector('[data-stadd]')).click()");pg.wait_for_timeout(900)
+    inp=pg.evaluate("(()=>{const i=document.querySelector('#intm input[type=search],#intm input[type=text]');if(!i)return null;i.focus();return i.outerHTML.slice(0,120)})()")
+    print('input',inp)
+    pg.keyboard.type('zelda');pg.wait_for_timeout(700)
+    pg.keyboard.press('Enter');pg.wait_for_timeout(300)
+    a=pg.evaluate("document.activeElement&&document.activeElement.tagName");print('after enter',a)
+    if a=='INPUT':F.append('enter')
+    pg.evaluate("document.querySelector('#intm input[type=search],#intm input[type=text]').focus()");pg.wait_for_timeout(200)
+    T=lambda t,pts:cdp.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':pts})
+    T('touchStart',[{'x':200,'y':600}]);[T('touchMove',[{'x':200,'y':600-i*8}]) for i in range(1,8)];T('touchEnd',[]);pg.wait_for_timeout(300)
+    b=pg.evaluate("document.activeElement&&document.activeElement.tagName");print('after scroll',b)
+    if b=='INPUT':F.append('scroll')
+    print('errs',[e for e in errs if 'ERR_FAILED' not in e][:3]);ctx.close();br.close()
+print('FAILS',len(F),F)

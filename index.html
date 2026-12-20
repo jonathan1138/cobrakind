@@ -9364,7 +9364,7 @@ html body #app :is(.wlhd,.brhd).hban .small:is(#zz#zz,p),html body #app :is(.wlh
  html body #app .hban .hchips>*{flex:1 1 auto;justify-content:center;padding:5px 9px;gap:5px}
  html body #app .hban .hchips small{font-size:12px}html body #app .hban .hchips b{font-size:14px}html body #app .hban .hchips i{font-size:11.5px}
  html body #app .hban .hchips:has(>:nth-child(4):last-child)>*{flex-basis:calc(50% - 3px)}
- html body #app .hban .hchips:has(>.hcn)>*{flex-basis:auto}html body #app .hban .hchips>.hcn:is(#zz,span){flex-basis:100%;order:9}html body #app .hban .hchips .hcn b{max-width:none}
+ html body #app .hban .hchips:has(>.hcn)>*{flex-basis:auto}html body #app .hban .hchips>.hcn:is(#zz,span,button){flex-basis:100%;order:9}html body #app .hban .hchips .hcn b{max-width:none}
  /* Baskets: Collection, Selling, Want lists always on one row */
  html body #app .bkhero .hchips{flex-wrap:nowrap}html body #app .bkhero .hchips>*{flex:1 1 auto;min-width:0}html body #app .bkhero .hchips small{overflow:hidden;text-overflow:ellipsis}}
 /* Watchlist market headers: no spectrum (it moved up to the banner), a plain band */
@@ -9454,7 +9454,7 @@ html body #app .wllist:not(.editing):is(#zz,div){display:block!important;gap:0!i
 
 /* (JD, Dec 20) phones: Collapse all in the Chats sheet header; the Active | Done Deals | Archived switch gets the full row */
 html body #app .pug .pfhh>button.xall:is(#zz#zz,button){margin-left:auto;flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:transparent;color:var(--mist);font:600 12.5px Inter,sans-serif}
-html body #app .pumsg .xarow:is(#zz,div){justify-content:center}html body #app .pumsg .xarow>.seg.arcsw:is(#zz#zz,div){flex:1 1 auto;justify-content:space-between}
+html body #app .pumsg .xarow:is(#zz,div){justify-content:center}html body #app .pumsg .seg.arcsw:is(#zz#zz,div){width:100%!important;max-width:none!important;box-sizing:border-box;justify-content:space-between}html body #app .pumsg .xarow:is(#zz,div){width:100%}html body #app .pumsg .xarow>.seg.arcsw:is(#zz#zz,div){flex:1 1 auto;justify-content:space-between}
 @media(max-width:760px){html body #app .wllist:not(.editing) .wlgt .pcn{white-space:nowrap}
  html body #app .wllist:not(.editing) .wlgh>.wlgo:is(#zz,a){font-size:0!important;gap:2px}html body #app .wllist:not(.editing) .wlgh>.wlgo::before{content:'Market';font:500 12.5px Inter,sans-serif}}
 
@@ -9462,6 +9462,18 @@ html body #app .pumsg .xarow:is(#zz,div){justify-content:center}html body #app .
 html body #app .thg>summary>svg:is(#zz#zz,svg){order:-1;margin:0 2px 0 -2px!important;flex:none;transform:none!important;transition:transform .18s}
 html body #app .thg:not([open])>summary>svg:is(#zz#zz,svg){transform:rotate(-90deg)!important}
 html body #app .thg>summary>.abell.inrow~*{margin-left:0}
+
+/* (JD, Dec 20) phone watchlist rows: the want | spread | ask block sits flush right, the ask right-aligned, so names get more room */
+@media(max-width:760px){html body #app .wlrow>.wsx:is(#zz#zz#zz,span){grid-template-columns:58px 48px 58px!important;column-gap:4px!important;margin-right:-4px}
+ html body #app .wlrow>.wsx>.wsb:is(#zz#zz,span){text-align:right!important;align-items:flex-end!important}
+ html body #app .wlrow>.wsx>:is(.wsa,.wsb):is(#zz#zz,span){min-width:50px}}
+
+/* chips that filter: buttons that look like the chips, the picked one outlined */
+html body #app .hban .hchips>button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:baseline;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);min-width:0;white-space:nowrap}
+html body #app .hban .hchips>button:hover{background:rgba(255,255,255,.1)}html body #app .hban .hchips>button:focus-visible{outline:2px solid var(--ckm);outline-offset:2px}
+html body #app .hban .hchips>button.on{box-shadow:inset 0 0 0 2px var(--bone);background:rgba(255,255,255,.12)}
+@media(max-width:760px){html body #app .hban .hchips>button{flex:1 1 auto;justify-content:center;padding:5px 9px;gap:5px}}
+html body #app .pumsg .pfhh:is(#zz,div){min-height:44px}
 </style>
 </head>
 <body>
@@ -14662,7 +14674,7 @@ function viewMessages(sel,soft){
  const T=[...st.threads].filter(t=>!thDel(t)).sort((a,b)=>b.ts-a.ts);const th=sel?T.find(t=>String(t.id)===String(sel)):null;
  const thU=!!(th&&th.unread);if(th){th.unread=0;saveDeals();updMsg()}const UN=t=>t.unread||(thU&&t===th);
  const TR=T.filter(thRmd),TK=T.filter(t=>!thRmd(t)),TX=TK.filter(t=>threadEnd(t)&&!UN(t)),TA=TK.filter(t=>!threadEnd(t)||UN(t))/* (JD, Dec 19) a chat with an unread message shows in Active until you read it */;if(th){st.arcv=st.arcv||{};st.arcv.msgs=thRmd(th)?'rm':threadEnd(th)&&!thU?'arc':'act'}
- const amode=arcMode('msgs'),TL=amode==='rm'?TR:amode==='arc'?TX:TA,msw=arcSw('msgs',TA.length,TX.length,TR.length);
+ const amode=arcMode('msgs'),TL=(amode==='rm'?TR:amode==='arc'?TX:TA).filter(t=>amode!=='act'||!st.msgF||(st.msgF==='unread'?!!t.unread:needsAction(t))),msw=arcSw('msgs',TA.length,TX.length,TR.length);
  const last=t=>t.msgs[t.msgs.length-1]||{};
  const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${amode==='rm'?`<button type="button" class="thrs" data-threst="${t.id}">Restore</button>`:`<button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>`}${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
@@ -14693,8 +14705,8 @@ function viewMessages(sel,soft){
   <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
   </div><p class="rmline"><a href="${th.about.itemHref||th.about.href}" title="${esc(th.about.t)}">${esc(th.about.t)}</a><span>· <a class="rmlk" href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></span></p>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
- const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<div class="brhd hban msghd"><div><h1>Messages</h1>${TK.length?`<div class="hchips"><span class="cw"><small>Unread</small><b>${unread()}</b></span><span><small>Your turn</small><b>${actionCount()}</b></span><span><small>Active</small><b>${TA.length}</b></span><span class="cs"><small>Done deals</small><b>${TX.length}</b></span></div>`:'<p class="lede">Your conversations with buyers and sellers.</p>'}</div></div>`}
-${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`No done deals yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>${LK?`<div class="thout">${LK.join('')}</div>`:''}`}</div>`;
+ const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<div class="brhd hban msghd"><div><h1>Messages</h1>${TK.length?`<div class="hchips">${[['unread','cw','Unread',unread()],['turn','','Your turn',actionCount()],['act','','Active',TA.length],['arc','cs','Done deals',TX.length]].map(([k,c,l,n])=>{const on=k==='unread'||k==='turn'?amode==='act'&&st.msgF===k:k==='arc'?amode==='arc':amode==='act'&&!st.msgF;return `<button type="button" class="${c}${on?' on':''}" data-hcf="msg:${k}" aria-pressed="${on}"><small>${l}</small><b>${n}</b></button>`}).join('')}</div>`:'<p class="lede">Your conversations with buyers and sellers.</p>'}</div></div>`}
+${th?'':msw}${false/* (JD, Dec 20) Done Deals is the same list, filtered: no separate table */&&!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`No done deals yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>${LK?`<div class="thout">${LK.join('')}</div>`:''}`}</div>`;
  if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
   const sw=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);if(a&&b)a.replaceWith(b);else if(a&&!b)a.remove()};
   const same=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);return a&&b&&a.outerHTML===b.outerHTML};
@@ -16580,7 +16592,7 @@ async function viewCollections(){
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','items from All my stuff'],['Price','the lot, or each one'],['Post','it to the market, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, set a price, and post them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
  app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead hhero hban bkhero"><span class="hmk" aria-hidden="true">${ckMarkSm()}</span><div class="htx"><h1>Bundle up,<br>buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
-  <div class="hchips"><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span></div></div>
+  <div class="hchips">${wide?['coll','sale','want'].map((k,i)=>{const on=(st.bkM||{v:'sale'}).v===k;return `<button type="button" class="${['','cs','cw'][i]}${on?' on':''}" data-hcf="bk:${k}" aria-pressed="${on}"><small>${['Collection','Selling','Want lists'][i]}</small><b>${[money(ac.fairLive),SL.length,WL.length][i]}</b></button>`}).join(''):`<a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span>`}</div></div>
   </div>
  ${wide?bkMgrShell(A,ac,n,sp,up,chg,pct):` <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
@@ -16609,6 +16621,11 @@ async function viewCollections(){
    summary:'',
    body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))})}}
 }
+/* (JD, Dec 20) tapping a chip in a tab's header filters the list under it; tap it again for everything */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hcf]');if(!b)return;e.preventDefault();const [pg,k]=b.dataset.hcf.split(':');
+ if(pg==='wl'){st.wlF=(k==='all'||st.wlF===k)?null:k;viewWatchlist();return}
+ if(pg==='msg'){st.arcv=st.arcv||{};if(k==='arc'){st.arcv.msgs='arc';st.msgF=null}else{st.arcv.msgs='act';st.msgF=(k==='act'||st.msgF===k)?null:k}viewMessages();return}
+ if(pg==='bk'){const M=st.bkM||(st.bkM={v:'sale',f:'all',q:'',s:'val'});if(M.v!==k){M.v=k;M.f='all';M.q=''}const y=scrollY;viewCollections().then(()=>{scrollTo(0,y);const m=$('#bkmgr');if(m&&m.getBoundingClientRect().top>innerHeight*.6)m.scrollIntoView({block:'start',behavior:'smooth'})})}});
 /* BASKETS MANAGER (desktop, JD Dec 20): Collections on the left (All my stuff, then cards that are views), Your baskets on the right.
    A card picks what the right side shows; its search, filters, columns and New button follow. My collection lists items: tick some to sell
    them together or change Public / Private. Phones keep the pull-up sheet */
@@ -18441,7 +18458,8 @@ async function viewWatchlist(){
  const k=st.wlSort;const by={mine:(a,b)=>((a.x.o??1e6)-(b.x.o??1e6))||((b.x.at||0)-(a.x.at||0)),added:(a,b)=>(b.x.at||0)-(a.x.at||0),move:(a,b)=>Math.abs(b.chg)-Math.abs(a.chg),tight:(a,b)=>(a.spp==null?1e9:a.spp)-(b.spp==null?1e9:b.spp),value:(a,b)=>b.fair-a.fair,wanted:(a,b)=>b.nW-a.nW,name:(a,b)=>a.t.localeCompare(b.t)};
  rows.sort(by[k]||by.added);
  const groups=new Map();
- rows.forEach(r=>{if(!groups.has(r.cat))groups.set(r.cat,[]);groups.get(r.cat).push(r)});
+ const wf=st.wlEdit?null:st.wlF,wpass=r=>!wf||(wf==='bid'?r.youBid:wf==='ask'?r.youAsk:wf==='up'?(r.chg||0)>0:true);/* (JD, Dec 20) the header chips filter the list */
+ rows.filter(wpass).forEach(r=>{if(!groups.has(r.cat))groups.set(r.cat,[]);groups.get(r.cat).push(r)});
  const gk=c=>{const i=st.wlGOrder.indexOf(c);if(i>=0)return i;const j=WLORDER.indexOf(c);return 100+(j<0?99:j)};
  const order=[...groups.keys()].sort((a,b)=>gk(a)-gk(b));
  const nm=c=>I.names[c]||(c==='video-games'?'Retro video games':c==='modern-video-games'?'Modern video games':c);
@@ -18475,7 +18493,8 @@ async function viewWatchlist(){
   /* (JD, Dec 19) one line under the title instead of four tiles */
   /* (JD, Dec 20) the header is a spectrum banner: the title and chips with the numbers, no sentence */
   {const sm=hd&&hd.querySelector('p.small');if(sm){const nb=rows.filter(r=>r.youBid).length,na=rows.filter(r=>r.youAsk).length,ci=v=>`<i class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</i>`;
-   const c=document.createElement('div');c.className='hchips';c.innerHTML=`<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span><span><small>Watching</small><b>${rows.length}</b></span>${nb?`<span class="cw"><small>Your bids</small><b>${nb}</b></span>`:''}${na?`<span class="cs"><small>Your asks</small><b>${na}</b></span>`:''}${hi&&(hi.chg||0)>0?`<span class="hcn"><small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}</span>`:''}`;sm.replaceWith(c)}}
+   const c=document.createElement('div');c.className='hchips';const F=st.wlF,cb=(k,cls,inner)=>`<button type="button" class="${cls}${F===k?' on':''}" data-hcf="wl:${k}" aria-pressed="${F===k}">${inner}</button>`;
+   c.innerHTML=`<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span>${cb('all','',`<small>Watching</small><b>${rows.length}</b>`).replace(' on"','"')}${nb?cb('bid','cw',`<small>Your bids</small><b>${nb}</b>`):''}${na?cb('ask','cs',`<small>Your asks</small><b>${na}</b>`):''}${hi&&(hi.chg||0)>0?cb('up','hcn',`<small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}`):''}`;sm.replaceWith(c)}}
   puSheet({parent:W0,cls:'puwl',top:[hd],title:'Watching',count:rows.length,right:'',summary:'',
    body:[...W0.children].filter(e=>e!==hd)});
   /* the Sort and Edit buttons ride in the sheet's header */
@@ -19107,6 +19126,10 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  const b=document.createElement('button');b.type='button';b.id='kbdone';b.hidden=true;b.setAttribute('aria-label','Close the keyboard');
  b.innerHTML='Done<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 8h.01M11 8h.01M15 8h.01M8 11.5h8M9 19l3 2.5 3-2.5"/></svg>';
  document.body.appendChild(b);
+ /* (JD, Dec 20) the keyboard also closes on its own Search / Go / Done key, and when you scroll the results with a finger */
+ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t&&t.tagName==='INPUT'&&t.type!=='password'){const ok=t.type==='search'||/^(search|go|done)$/i.test(t.getAttribute('enterkeyhint')||'')||t.matches('#intm input');if(ok)setTimeout(()=>{try{t.blur()}catch(_){}},0)}},true);
+ {let y0=null,x0=null;document.addEventListener('touchstart',e=>{const a=document.activeElement;if(!isT(a)||(e.target&&a.contains(e.target))||e.target===a){y0=null;return}const p=e.touches[0];y0=p.clientY;x0=p.clientX},{passive:true,capture:true});
+  document.addEventListener('touchmove',e=>{if(y0==null)return;const p=e.touches[0];if(Math.abs(p.clientY-y0)>14||Math.abs(p.clientX-x0)>14){y0=null;const a=document.activeElement;if(isT(a)&&a.tagName!=='TEXTAREA')a.blur()}},{passive:true,capture:true})}
  const isT=e=>!!e&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type)));
  /* sit just above the keyboard. iOS shrinks innerHeight with the keyboard, so measure from the visual viewport's own bottom edge
     (top = its offset + height) instead of from the layout bottom, which is hidden under the keyboard (JD, Dec 16) */
