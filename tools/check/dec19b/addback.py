@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         if not ph:pg.set_viewport_size({'width':1227,'height':900})
         pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#baskets',2500)
         n0=pg.evaluate("JSON.parse(localStorage.getItem('ck-colls')).length")
-        pg.evaluate("document.querySelector('#app [data-newcoll]').click()");pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelector('#app [data-newcoll],#app [data-mgrnew]').click()");pg.wait_for_timeout(500)
         pg.evaluate("(()=>{const n=document.querySelector('#ncn');n.value='SNES test';n.dispatchEvent(new Event('input'));document.querySelector('#ncgo').click()})()");pg.wait_for_timeout(1500)
         a=pg.evaluate("({h:document.querySelector('#intm h2').textContent,first:(document.querySelector('#intm .mkpick .stfrom')||{}).previousElementSibling?.className||'',n:JSON.parse(localStorage.getItem('ck-colls')).length})")
         chk(a['h']=='Add to SNES test' and a['n']==n0,f'{tag} add sheet, nothing made yet {a}')

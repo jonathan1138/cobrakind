@@ -14,7 +14,7 @@ with sync_playwright() as pw:
         tag='p' if ph else 'd';ctx,pg,errs=page(br,ph,True,INIT+EXTRA);gfonts.use(pg)
         if not ph:pg.set_viewport_size({'width':1227,'height':900})
         pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#baskets',3000)
-        pg.evaluate("document.querySelector('#app [data-newcoll]').click()");pg.wait_for_timeout(900)
+        pg.evaluate("document.querySelector('#app [data-newcoll],#app [data-mgrnew]').click()");pg.wait_for_timeout(900)
         pg.evaluate("document.querySelector('#intm [data-ns=have]').click()");pg.wait_for_timeout(400)
         hv=pg.evaluate("[...document.querySelectorAll('#ncvis button')].map(b=>b.querySelector('b').textContent)")
         pg.screenshot(path=f'/tmp/simp/nb_{tag}_have.png')

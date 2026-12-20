@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         u=pg.evaluate("({rows:document.querySelectorAll('#app .pccard .pcrow').length,board:!!document.querySelector('#app .cboard')})");chk(u['rows']>0 and u['board'],f'{tag} member {u}')
         go(pg,'#basket-b1',3000);chk(pg.evaluate("document.querySelectorAll('#app .cboard').length")==0,f'{tag} b1 board')
         go(pg,'#me-saved',3000);chk(pg.evaluate("!!document.querySelector('#app [data-unsavebk]')"),f'{tag} saved basket')
-        pg.evaluate("document.querySelector('#app .pnav,body')");go(pg,'#baskets',2500);pg.evaluate("(()=>{const b=document.querySelector('#app [data-newcoll]');b&&b.click()})()");pg.wait_for_timeout(800)
+        pg.evaluate("document.querySelector('#app .pnav,body')");go(pg,'#baskets',2500);pg.evaluate("(()=>{const b=document.querySelector('#app [data-newcoll],#app [data-mgrnew]');b&&b.click()})()");pg.wait_for_timeout(800)
         chk(pg.evaluate("document.querySelector('#ncvis')&&document.querySelector('#ncvis').hidden"),f'{tag} new basket choice hidden')
         print(tag,c,sh,m,u)
         e=[x for x in errs if 'ERR_FAILED' not in x];chk(not e,f'{tag} errors {e[:2]}');ctx.close()
