@@ -9474,6 +9474,21 @@ html body #app .hban .hchips>button:hover{background:rgba(255,255,255,.1)}html b
 html body #app .hban .hchips>button.on{box-shadow:inset 0 0 0 2px var(--bone);background:rgba(255,255,255,.12)}
 @media(max-width:760px){html body #app .hban .hchips>button{flex:1 1 auto;justify-content:center;padding:5px 9px;gap:5px}}
 html body #app .pumsg .pfhh:is(#zz,div){min-height:44px}
+
+/* (JD, Dec 20) phones: a page whose list sits in a pull-up sheet ends where the sheet ends, so scrolling down leaves no grey band (Watchlist had 40px more than Baskets) */
+@media(max-width:760px){html body #app>.w:has(>.pugw):is(#zz,div){padding-bottom:0!important;margin-bottom:0!important}html body main#app:has(>.w>.pugw){padding-bottom:0!important}}
+
+/* (JD, Dec 20) drawn objects (Funko boxes, cards, phones, cabinets) in basket covers: a fixed-size object centred in its cell, not stretched
+   with percentage heights (iPhone Safari left these cells grey) */
+html body .bkexa>span:has(>.clfk){display:grid!important;place-items:center;background:color-mix(in srgb,var(--pg) 80%,#888)}
+html body .bkexa>span>.clfk:is(#zz,div){width:auto!important;height:auto!important;display:block;transform:translateZ(0)}
+html body .bkexa>span>.clfk>*{width:48px!important;max-width:48px!important;height:auto;margin:0 auto}
+html body .bkexa.n1>span>.clfk>*,html body .bkexa.n2>span>.clfk>*{width:96px!important;max-width:96px!important}
+
+/* (JD, Dec 20) Messages group rows: Pinball · 9 chats · 1 unread, the bell at the right end */
+html body #app .thg>summary .pcn:is(#zz,span){padding:0!important;background:none!important;display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+html body #app .thg>summary .thsep{font-style:normal;color:var(--smoke)}html body #app .thg>summary .thun{font-style:normal;color:var(--cobra);font-weight:700}
+html body #app .thg>summary>.abell.inrow:is(#zz#zz,span){margin-left:auto!important}
 </style>
 </head>
 <body>
@@ -14679,7 +14694,7 @@ function viewMessages(sel,soft){
  const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${amode==='rm'?`<button type="button" class="thrs" data-threst="${t.id}">Restore</button>`:`<button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>`}${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
- const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${trN(g.L.length,'chat')}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No archived chats. Chats you archive wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
+ const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn"><i class="thsep" aria-hidden="true">·</i>${trN(g.L.length,'chat')}${un?`<i class="thsep" aria-hidden="true">·</i><em class="thun">${un} unread</em>`:''}</span>${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No archived chats. Chats you archive wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
  const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  /* only the newest open proposal carries the Confirm / Not yet buttons; earlier ones stay plain messages (JD, Dec 11) */
