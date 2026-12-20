@@ -9938,6 +9938,9 @@ html body #app .bkll .bmcards>.bmlab:first-child:is(#zz#zz#zz#zz,p){margin:0 4px
 html body #app .bkll .bmcards>.bmlab:not(:first-child):is(#zz#zz#zz#zz,p){margin:12px 4px 2px!important}
 html body #app .bkll .bmcards>.bmc:is(#zz#zz#zz,button){min-height:104px!important;padding:14px 18px!important}
 html body #app .bkll .bmcards>.bmfoot:is(#zz#zz#zz,div){margin-top:6px!important}
+/* (JD, Dec 20 eve) the tag field is one rounded box: the input inside has no background or box of its own */
+html body #intm .tagsh .tgq input:is(#zz#zz#zz,input){background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;height:22px;line-height:22px;min-width:0;-webkit-appearance:none;appearance:none;font-family:Inter,sans-serif!important}
+html body #intm .tagsh .tgq:is(#zz#zz,label){background:var(--pg);padding:10px 16px!important;cursor:text}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -16416,7 +16419,7 @@ function drawerHTML(){
  ${row('#me-deals',/^me-deals$|^deal-/,'<path d="M3.5 12 L8 7.5 L12 9.5 L16 7.5 L20.5 12 L14 17.5 L11 15"/>','Deals',act?`<i class="mb${a?' a':''}">${act}</i>`:'')}
  ${row('#me-posts',/^me-posts/,'<path d="M5 7 H15 L12.5 4.5 M19 17 H9 L11.5 19.5"/>','Blotter','')}
  ${row('#me-saved',/^me-saved/,'<path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/>','Listings','')}
- ${row('#baskets',/^(baskets|collections|coll-|basket-)/,'<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5"/>','Baskets',st.colls.length?`<i class="mb">${st.colls.length}</i>`:'')}
+ ${row('#baskets',/^(baskets|collections|(coll|basket)-(?!mystuff$))/,'<path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5"/>','Baskets',st.colls.length?`<i class="mb">${st.colls.length}</i>`:'')}
  ${row('#coll-'+myStuff().id,/^(coll|basket)-mystuff$/,'<path d="M4 8 L12 4 L20 8 L12 12 Z M4 8 V16 L12 20 L20 16 V8 M12 12 V20"/>','All my stuff',stuffLive().length?`<i class="mb">${stuffLive().length}</i>`:'')}
  </div>
  <div class="dkgrp"><p>Explore</p>
