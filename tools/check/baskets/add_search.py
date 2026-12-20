@@ -26,6 +26,6 @@ with sync_playwright() as pw:
     pg.locator('#mkright [data-fi]').nth(0).tap();pg.wait_for_timeout(1500)
     print('stage:',pg.evaluate("(document.querySelector('#as-h')||{}).innerText"),'|',pg.evaluate("(document.querySelector('.pitem b')||{}).innerText"),'| conds',pg.locator('[data-cd]').count())
     pg.screenshot(path='/tmp/ks/as_%s_stage.png'%tag)
-    pg.locator('#asgo').tap();pg.wait_for_timeout(900);pg.locator('#ssave').tap();pg.wait_for_timeout(1200)
+    pg.locator('#asgo').tap();pg.wait_for_timeout(1500);pg.locator('[data-adsave]').tap();pg.wait_for_timeout(1200)  # (Dec 19 late) Add returns to the builder; Save there
     print('saved:',pg.evaluate("JSON.parse(localStorage.getItem('ck-colls')||'[]').map(c=>c.name+':'+c.items.map(i=>i.ref).join(',')).join(' | ')"))
     print(errs)
