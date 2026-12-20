@@ -9255,6 +9255,26 @@ html body #app .bkex>.bkexm:is(#zz,section){margin-top:0;padding:22px 0 24px;bor
 html body #app .bkex>.bkexh+.bkexm:is(#zz,section){margin-top:20px;border-top:0;padding-top:4px}
 html body #app .bkex>.bkexm:last-child{padding-bottom:8px}
 html body #app .bkex:is(#zz,div){margin-top:32px;padding-top:28px}
+/* (JD, Dec 19 late) Baskets header matches the Markets page: no card, a big tagline ("Bundle up, Buttercup."), the intro and
+   the stat chips under it, and the cobra basket large on the right, tilted. Phones: tagline and basket side by side, the rest below */
+html body #app .clhead.bkhd.bkhub:is(#zz,div){display:grid!important;grid-template-columns:minmax(0,640px) minmax(0,1fr);align-items:center;column-gap:clamp(28px,4.5vw,88px);margin:0;padding:34px 0 6px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible}
+html body #app .bkhub .bkhtx{min-width:0}
+html body #app .bkhub h1:is(#zz,h1){font:700 54px/1.02 'Space Grotesk',sans-serif!important;letter-spacing:-.025em;margin:0!important}
+html body #app .bkhd.bkhub .lede:is(#zz#zz,p){white-space:normal;font-size:15px!important;color:var(--mist);margin:12px 0 0!important;max-width:60ch!important}
+html body #app .bkhub .bkhch{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+html body #app .bkhub .bkhch>*{display:inline-flex;align-items:baseline;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);text-decoration:none;color:inherit}
+html body #app .bkhub .bkhch small{font:500 12.5px Inter,sans-serif;color:var(--mist)}
+html body #app .bkhub .bkhch b{font:700 15px Inter,sans-serif;color:var(--bone)}
+html body #app .bkhub .bkhch .cs b{color:var(--kind)}html body #app .bkhub .bkhch .cw b{color:var(--cobra)}
+html body #app .bkhub .bkhbig{justify-self:center;width:clamp(170px,17vw,200px);height:clamp(170px,17vw,200px);transform:rotate(-8deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+html body #app .bkhub .bkhbig svg{display:block;width:100%;height:100%}
+@media (max-width:760px){
+ html body #app .clhead.bkhd.bkhub:is(#zz,div){grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:16px 0 4px!important}
+ html body #app .bkhub .bkhtx{display:contents}
+ html body #app .bkhub h1:is(#zz,h1){grid-column:1;grid-row:1;font-size:clamp(34px,10.4vw,42px)!important}
+ html body #app .bkhub .bkhbig{grid-column:2;grid-row:1;width:clamp(100px,28vw,124px);height:clamp(100px,28vw,124px);position:static;margin:0}
+ html body #app .bkhd.bkhub .lede:is(#zz#zz,p){grid-column:1/-1;grid-row:2;font-size:15px!important}
+ html body #app .bkhub .bkhch{grid-column:1/-1;grid-row:3}}
 </style>
 </head>
 <body>
@@ -16361,7 +16381,7 @@ async function viewCollections(){
  const stat=`<div class="bkstat" aria-label="Summary"><div><small>Want lists</small><b>${WL.length}</b><i>${nLive(WL)} posted</i></div><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</i>`:'<i>no items yet</i>'}</a><div><small>Selling</small><b>${SL.length}</b><i>${nLive(SL)} live</i></div></div>`;
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','items from All my stuff'],['Price','the lot, or each one'],['Post','it to the market, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, set a price, and post them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
- app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd bkhero"><div class="bkhtx"><h1>Baskets</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
+ app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd bkhub"><div class="bkhtx"><h1>Bundle up,<br>Buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
   <div class="bkhch"><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span></div></div>
   <span class="bkhbig" aria-hidden="true">${ckMarkSm()}</span></div>
  <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
