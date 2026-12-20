@@ -1,4 +1,4 @@
-"""Staged / Live: a basket goes live through the review sheet (each piece, or one lot when it's all one market),
+"""(Dec 19 late: Cancel this basket now deletes it.) Staged / Live: a basket goes live through the review sheet (each piece, or one lot when it's all one market),
    pulls back in one tap, an item can be live in one place at a time; Baskets tab sections; Featured lots and the Lots tab on a console page, the market page Lots tab, In N lots on an item page.
    python3 tools/check/baskets/stage_live.py [light] [desktop]   (screenshots to /tmp/ks/sl_*.png)"""
 import sys,json;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
@@ -41,8 +41,9 @@ with sync_playwright() as pw:
     tap('[data-glpb]',800);print('after pull other',J("[!!document.querySelector('.glwarn'),document.querySelector('[data-glgo]').disabled,document.querySelector('[data-glgo]').innerText]"))
     tap('[data-glgo]',1800);print('mixed live',J("document.querySelector('.pfb .pfk').innerText.replace(/\\s+/g,' ')"))
     tap('[data-bkpull]',700);pg.screenshot(path='/tmp/ks/sl_%s_pull.png'%tag);print('pull ask',J("document.querySelector('#ckask').innerText.replace(/\\s+/g,' ')"))
-    pg.locator('#ckask button',has_text='Cancel listings').click();pg.wait_for_timeout(1500)
-    print('pulled',J("document.querySelector('.pfb .pfk').innerText.replace(/\\s+/g,' ')"),J("JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.id==='mixed').items.map(i=>i.ask).join(',')"))
+    # (Dec 19 late) cancelling a basket deletes it and takes its listings down
+    pg.locator('#ckask button',has_text='Cancel basket').click();pg.wait_for_timeout(1500)
+    print('pulled',J("location.hash"),J("JSON.parse(localStorage.getItem('ck-colls')).some(c=>c.id==='mixed')"))
     # wish list from the Baskets tab
     go(pg,'#coll-hunt',2200);tap('[data-bkgo]',800);print('want sheet',J("[document.querySelector('#gl-h').innerText,document.querySelector('[data-glgo]').innerText]"));tap('[data-glgo]',1800)
     go(pg,'#baskets',2200);print('tab after',J("[...document.querySelectorAll('.bkr2')].map(r=>r.innerText.replace(/\\s+/g,' ')).join(' / ')"));pg.screenshot(path='/tmp/ks/sl_%s_tab2.png'%tag)

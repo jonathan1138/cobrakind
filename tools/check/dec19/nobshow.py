@@ -22,7 +22,7 @@ with sync_playwright() as pw:
         wv=pg.evaluate("[...document.querySelectorAll('#ncvis button')].map(b=>b.querySelector('b').textContent)")
         sides=pg.evaluate("[...document.querySelectorAll('#intm [data-ns] small')].map(s=>s.textContent)")
         pg.screenshot(path=f'/tmp/simp/nb_{tag}_want.png')
-        print(tag,hv,wv,sides);nv=pg.evaluate("document.querySelector('#ncvn').textContent");chk(pg.evaluate("document.querySelector('#ncvis').hidden") and 'list them' in nv,f'{tag} options {hv} {wv} {nv}')
+        print(tag,hv,wv,sides);nv=pg.evaluate("document.querySelector('#ncsum').textContent");chk(pg.evaluate("document.querySelector('#ncvis').hidden") and 'list them' in nv,f'{tag} options {hv} {wv} {nv}')
         pg.keyboard.press('Escape');go(pg,'#basket-sh1',3000)
         k=pg.evaluate("(()=>{const t=document.querySelector('#app');return /Showcase|On display/.test(t.innerText)})()");chk(not k,f'{tag} old showcase still says Showcase')
         go(pg,'#baskets',3000);txt=pg.evaluate("document.querySelector('#app').innerText")
