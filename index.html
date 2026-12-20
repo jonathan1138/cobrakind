@@ -9941,6 +9941,17 @@ html body #app .bkll .bmcards>.bmfoot:is(#zz#zz#zz,div){margin-top:6px!important
 /* (JD, Dec 20 eve) the tag field is one rounded box: the input inside has no background or box of its own */
 html body #intm .tagsh .tgq input:is(#zz#zz#zz,input){background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;height:22px;line-height:22px;min-width:0;-webkit-appearance:none;appearance:none;font-family:Inter,sans-serif!important}
 html body #intm .tagsh .tgq:is(#zz#zz,label){background:var(--pg);padding:10px 16px!important;cursor:text}
+/* (JD, Dec 20 eve) a real picture shows on its own: no dark fill round it, and the drawing under it hides once it has loaded */
+html body .hasdrw>img.rimg:is(#zz#zz,img){background:transparent!important}
+html body .hasdrw.rok:is(#zz#zz,div){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body .hasdrw.rok::before,html body .hasdrw.rok::after{display:none!important}
+html body .hasdrw.rok>:not(img.rimg){visibility:hidden!important}
+/* the item viewer: small stand-ins (phones, Pops, cards, cabinets) grow to fill the stage instead of their list-row size */
+html body .dtgs.art .dtgart>.clfk:is(#zz#zz,div){height:100%!important;width:auto!important;display:flex;align-items:center;justify-content:center}
+html body .dtgs.art .dtgart>.clfk>*:is(#zz#zz#zz,div){max-width:none!important;height:100%!important;width:auto!important;margin:0!important}
+/* (JD, Dec 20 eve) a real picture sits at the top of its frame, level with the text beside it; the item viewer keeps it centred */
+html body .hasdrw>img.rimg:is(#zz#zz,img){object-position:50% 0}
+html body .dtgart .hasdrw>img.rimg:is(#zz#zz#zz,img){object-position:50% 50%}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10050,7 +10061,7 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
  d=svgU(d);gen=svgU(gen);
  let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
  if(m==='real'&&url&&!(src&&imgOff(mk,src))){const sf=url.startsWith('sf:')?url.slice(3).split('|'):null;
-  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async"${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onerror="this.remove()"></div>`)}
+  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async"${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`)}
  return h}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
