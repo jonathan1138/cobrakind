@@ -13,7 +13,7 @@ Every item picture goes through one policy layer (block "IMAGE DISPLAY POLICY" i
 | **Real** | The real picture laid over the drawing. If it fails to load, the drawing shows. Only works when an image host is set. |
 
 **Switches**
-- **`window.CK_IMG={base:'https://<cdn>'}`**: where hosted pictures load from. **Not set anywhere yet**, so Real shows drawings today. URL paths under the base are listed in section 2.
+- **`window.CK_IMG={base:'https://<cdn>'}`**: where hosted pictures load from. Set in index.html (Dec 20) to `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com`. Uploaded: games/ (50,540), pinball/ (3,954), pokemon/ (19,774), mtg/ (113,597 incl. 2,650 back faces), about 12 GB. Arcade not uploaded yet. URL paths under the base are listed in section 2.
 - **Admin → Market images** (`#admin-images`, report rows from `IMGM`):
   - Generic / Drawn / Real per market.
   - A take-down checkbox per source.
