@@ -9687,6 +9687,36 @@ html body #app #bkmgr{position:relative}
 
 /* (JD, Dec 20 pm) What price did you pay? fits its column on two short lines */
 html body #app .pfrv .pfpdq:is(#zz#zz,button){white-space:normal!important;width:96px!important;max-width:96px!important;min-width:0!important;font-size:11.5px!important;line-height:1.2!important;padding:4px 8px!important;text-align:center;height:auto!important;margin-left:8px!important}
+
+/* (JD, Dec 20 pm) My collection columns: In basket, Tags, Showing (a switch), Price you paid (tap to set), Value */
+html body #app .bmr.it:is(#zz#zz,div){grid-template-columns:18px 40px minmax(0,1fr) 92px 104px 86px 78px 70px 12px;gap:8px}
+html body #app .bmhead.it:is(#zz#zz,div){grid-template-columns:66px minmax(0,1fr) 92px 104px 86px 78px 70px 12px;gap:8px}
+html body #app .bmhead.it>:nth-child(n){text-align:left}html body #app .bmhead.it>:nth-child(7){text-align:right}
+html body #app .bmhead.it>span{white-space:normal;line-height:1.15}
+html body #app .bmtgc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-width:0;max-width:100%;border-radius:10px;padding:3px}
+html body #app .bmtgc:hover{background:color-mix(in srgb,var(--cobra) 8%,transparent)}
+html body #app .bmtgc i{font-style:normal;font:600 11px/1 Inter,sans-serif;border-radius:999px;padding:4px 7px;background:color-mix(in srgb,var(--cobra) 14%,transparent);color:var(--bone);max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app .bmtgc em{font-style:normal;font:600 11px/1 Inter,sans-serif;color:var(--mist)}
+html body #app .bmtgc.none span{font:600 11.5px/1 Inter,sans-serif;color:var(--mist);border-radius:999px;padding:4px 8px;box-shadow:inset 0 0 0 1px var(--hair)}
+html body #app .bmpub{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px 4px 5px;font:600 11.5px/1 Inter,sans-serif;color:var(--mist);box-shadow:inset 0 0 0 1px var(--hair);white-space:nowrap}
+html body #app .bmpub i{position:relative;width:24px;height:14px;border-radius:999px;background:var(--hair);flex:none}html body #app .bmpub i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--bone);transition:left .15s}
+html body #app .bmpub.on{color:var(--like,#4ADE80);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--like,#4ADE80) 55%,transparent);background:color-mix(in srgb,var(--like,#4ADE80) 12%,transparent)}html body #app .bmpub.on i{background:var(--like,#4ADE80)}html body #app .bmpub.on i::after{left:12px;background:#fff}
+html body #app .bmpaid{all:unset;box-sizing:border-box;cursor:pointer;font:600 12.5px/1 Inter,sans-serif;color:var(--cobra);border-radius:999px;padding:5px 10px;border:1px dashed color-mix(in srgb,var(--cobra) 60%,transparent);justify-self:start}
+html body #app .bmpaid.set{color:var(--bone);border-color:transparent;padding-left:0}html body #app .bmpaid.set:hover{text-decoration:underline}
+@media(min-width:761px) and (max-width:1060px){html body #app .bmr.it:is(#zz#zz,div){grid-template-columns:18px 40px minmax(0,1fr) 92px 104px 86px 78px 70px 12px}html body #app .bmhead.it:is(#zz#zz,div){grid-template-columns:66px minmax(0,1fr) 92px 104px 86px 78px 70px 12px}html body #app .bmhead.it>:nth-child(n){display:block}html body #app .bmr.it>.bmu{display:block}}
+/* the tag sheet */
+html body #intm .tagsh{max-width:460px}
+html body #intm .tagsh .tgsub b{color:var(--bone)}
+html body #intm .tagsh .tgon,html body #intm .tagsh .tgall{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+html body #intm .tagsh .tgchip{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:7px 12px;font:600 13px/1 Inter,sans-serif;color:var(--bone);box-shadow:inset 0 0 0 1px var(--hair)}
+html body #intm .tagsh .tgchip.on{box-shadow:inset 0 0 0 1.5px var(--cobra);background:color-mix(in srgb,var(--cobra) 14%,transparent)}html body #intm .tagsh .tgchip i{font-style:normal;margin-left:4px;color:var(--mist)}
+html body #intm .tagsh .tgq{display:flex;align-items:center;gap:8px;border:1.5px solid var(--hair);border-radius:999px;padding:9px 14px;color:var(--mist);margin-top:6px}
+html body #intm .tagsh .tgq:focus-within{border-color:var(--cobra)}html body #intm .tagsh .tgq input{all:unset;flex:1;font:500 14px Inter,sans-serif;color:var(--bone)}
+html body #intm .tagsh .tgnew{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:8px;border-radius:12px;padding:10px 12px;font:700 13.5px/1.2 Inter,sans-serif;color:var(--cobra);background:color-mix(in srgb,var(--cobra) 10%,transparent)}
+html body #intm .tagsh .tgl{margin:14px 2px 0;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mist)}
+html body #app .pftw{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}html body #app .pftw>.pft2{flex:none;min-width:0}
+html body #app .pftgl{display:flex;align-items:center;gap:6px;min-width:0}html body #app .pftgl>span{font:700 10px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}html body #app .pftgl .pftg{flex-wrap:nowrap;overflow:hidden}
+html body .pfw.pfwide .pfr .pfrv:is(#zz#zz#zz,span){grid-template-columns:78px 100px 84px}html body .pfw.pfwide .pfr .pfrv .pfpdq:is(#zz#zz#zz,button){margin-left:0!important;justify-self:center}
 </style>
 </head>
 <body>
@@ -16891,18 +16921,29 @@ function bkAskTag(){return new Promise(res=>{const box=$('#intm');
  i.oninput=()=>{g.disabled=!bkTagClean(i.value)};i.onkeydown=e=>{if(e.key==='Enter'&&!g.disabled){e.preventDefault();g.click()}};
  g.onclick=()=>{const v=bkTagClean(i.value);if(!v)return;if(langBlock(box,[['#tnv',v]],{verb:'save'}))return;end(v)};
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>end(''));box.onclick=e=>{if(e.target===box)end('')};setTimeout(()=>{if(!PHONE_L())i.focus()},30)})}
-/* the tag pop-up on an item's row: tap tags on or off, or make a new one */
-function bkTagPop(anchor,mc,k,redraw){document.querySelectorAll('.tagpop').forEach(m=>m.remove());const it=mc.items[k];if(!it)return;
- const m=document.createElement('div');m.className='pamenu tagpop';m.setAttribute('role','dialog');m.setAttribute('aria-label','Tags');
- const draw=()=>{const on=it.tags||[],A=bkTagsAll(mc);
-  m.innerHTML=`<b class="tgph">Tags</b><div class="tgpc">${A.map(t=>`<button type="button" class="${on.includes(t)?'on':''}" data-tgp="${esc(t)}" aria-pressed="${on.includes(t)}">${esc(t)}${on.includes(t)?' ✓':''}</button>`).join('')||'<small>No tags yet. Make your first one.</small>'}</div>
-  <div class="tgpn"><input type="text" maxlength="28" placeholder="New tag" aria-label="New tag" id="tgpv"><button type="button" class="go" data-tgpadd="1">Add</button></div>`;
-  m.querySelectorAll('[data-tgp]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.dataset.tgp;it.tags=on.includes(t)?on.filter(x=>x!==t):[...on,t];if(!it.tags.length)delete it.tags;saveColls();draw();redraw&&redraw()});
-  const v=m.querySelector('#tgpv'),add=()=>{const t=bkTagClean(v.value);if(!t)return;if(langBlock(m,[['#tgpv',t]],{verb:'save'}))return;bkTagAdd(t);it.tags=[...new Set([...(it.tags||[]),t])];saveColls();draw();redraw&&redraw()};
-  m.querySelector('[data-tgpadd]').onclick=e=>{e.stopPropagation();add()};v.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}}};
- draw();document.body.appendChild(m);const r=anchor.getBoundingClientRect(),W=Math.min(300,innerWidth-16);m.style.width=W+'px';m.style.top=Math.round(Math.min(r.bottom+6,innerHeight-260))+'px';m.style.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-W-8)))+'px';
- const off=e=>{if(e.type==='click'&&m.contains(e.target))return;m.remove();document.removeEventListener('click',off,true);removeEventListener('scroll',off,true);removeEventListener('hashchange',off)};
- setTimeout(()=>{document.addEventListener('click',off,true);addEventListener('scroll',off,true);addEventListener('hashchange',off)},0)}
+/* the tag picker (JD, Dec 20 pm): a small sheet. Type to find a tag or make a new one; tap tags to put them on or take them off */
+function bkTagPop(anchor,mc,k,redraw){const it=mc&&mc.items[k];if(!it)return;const box=$('#intm');let q='';
+ const nm=typeof anchor==='string'?anchor:(anchor&&anchor.getAttribute&&(anchor.getAttribute('aria-label')||'').replace(/^Tags for /,'').replace(/:.*$/,''))||'this item';
+ const draw=(focus)=>{const on=it.tags||[],A=bkTagsAll(mc),v=bkTagClean(q),lv=v.toLowerCase(),F=A.filter(t=>!lv||t.toLowerCase().includes(lv)),exact=A.some(t=>t.toLowerCase()===lv);
+  box.innerHTML=`<div class="sheet post tagsh" role="dialog" aria-modal="true" aria-labelledby="tg-h"><div class="sheethd"><h2 id="tg-h">Tags</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="small tgsub">For <b>${esc(nm)}</b>. Tags are yours: they sort your collection, and a tag can become a sub-collection.</p>
+  <div class="tgon">${on.length?on.map(t=>`<button type="button" class="tgchip on" data-tgoff="${esc(t)}" aria-label="Take off ${esc(t)}">${esc(t)} <i aria-hidden="true">×</i></button>`).join(''):'<span class="small">No tags on it yet.</span>'}</div>
+  <label class="tgq"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input type="text" id="tgq" maxlength="28" value="${esc(q)}" placeholder="Type a tag, or pick one below" autocomplete="off" aria-label="Find or make a tag"></label>
+  ${v&&!exact?`<button type="button" class="tgnew" data-tgmk="1">＋ Make “${esc(v)}” and add it</button>`:''}
+  <p class="tgl">${A.length?(lv?'Matching tags':'Your tags'):'You have no tags yet'}</p>
+  <div class="tgall">${F.map(t=>`<button type="button" class="tgchip${on.includes(t)?' on':''}" data-tgt="${esc(t)}" aria-pressed="${on.includes(t)}">${on.includes(t)?'✓ ':''}${esc(t)}</button>`).join('')||(A.length?'<span class="small">No tag matches. Make it above.</span>':'<span class="small">Type one above, like Boxed or Kid me.</span>')}</div>
+  <div class="sheetft"><button type="button" class="pgo" data-close="1">Done</button></div></div>`;
+  box.hidden=false;const i=$('#tgq');
+  const save=()=>{if(!(it.tags||[]).length)delete it.tags;saveColls();redraw&&redraw()};
+  i.oninput=()=>{q=i.value;const p=i.selectionStart;draw(1);const n=$('#tgq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
+  const make=()=>{const t=bkTagClean(q);if(!t)return;if(langBlock(box,[['#tgq',t]],{verb:'save'}))return;const ex=bkTagsAll(mc).find(x=>x.toLowerCase()===t.toLowerCase())||t;bkTagAdd(ex);it.tags=[...new Set([...(it.tags||[]),ex])];q='';save();draw(1)};
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();make()}};
+  box.querySelectorAll('[data-tgmk]').forEach(b=>b.onclick=make);
+  box.querySelectorAll('[data-tgt]').forEach(b=>b.onclick=()=>{const t=b.dataset.tgt,on2=it.tags||[];it.tags=on2.includes(t)?on2.filter(x=>x!==t):[...on2,t];save();draw()});
+  box.querySelectorAll('[data-tgoff]').forEach(b=>b.onclick=()=>{it.tags=(it.tags||[]).filter(x=>x!==b.dataset.tgoff);save();draw()});
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  if(focus||!PHONE_L())setTimeout(()=>{const n=$('#tgq');if(n&&document.activeElement!==n&&!PHONE_L())n.focus()},20)};
+ box.onclick=e=>{if(e.target===box)box.hidden=true};draw()}
 /* a sub-collection: its photos, a line about it, Public or Private, what's in it, and its message board */
 function openSubColl(tag,redraw,its){const box=$('#intm'),S=bkSubs(),sc=S[tag];if(!sc)return;sc.photos=sc.photos||[];const bid='sub-'+uslug(tag);
  const draw=()=>{const P=(st.collPosts[bid]||[]).slice().sort((a,b)=>a.ts-b.ts),me=st.prof.name||'JD';
@@ -16956,14 +16997,14 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
    if(M.mk.length)L=L.filter(x=>M.mk.includes(mkn(x)));if(M.tag)L=L.filter(x=>tgOf(x).includes(M.tag));
    if(q)L=L.filter(x=>(x.t+' '+(x.sub||'')+' '+tgOf(x).join(' ')).toLowerCase().includes(q));
    L=[...L].sort(M.s==='name'?(a,b)=>a.t.localeCompare(b.t):M.s==='new'?(a,b)=>b.k-a.k:(a,b)=>(b.fair||0)-(a.fair||0));
-   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Each item','In basket','Showing','Price paid','Value'];
+   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Each item','In basket','Tags','Showing','Price you paid','Value'];
    const SB=bkSubs(),cntT=t=>items.filter(x=>tgOf(x).includes(t)).length;
    mkBar=`<button type="button" class="bmmk${M.mk.length?' on':''}" data-bmmk="1" aria-expanded="${!!M.mkOpen}">Markets${M.mk.length?` <em>${M.mk.length}</em>`:''} <i aria-hidden="true">▾</i></button>`;
    under=(M.mkOpen?`<div class="bmmkpop" role="dialog" aria-label="Show markets"><b>Show markets</b><small>Pick one or more. Your collection shows only those.</small><label class="bmmkq"><span aria-hidden="true">⌕</span><input type="search" data-bmmkq value="${esc(M.mkq||'')}" placeholder="Find a market" aria-label="Find a market"></label><div class="bmmkc">${[...MKC].filter(([m])=>!M.mkq||m.toLowerCase().includes(M.mkq.toLowerCase())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([m,n])=>`<button type="button" class="${M.mk.includes(m)?'on':''}" data-bmmkc="${esc(m)}" aria-pressed="${M.mk.includes(m)}">${esc(m)}<i>${n}</i></button>`).join('')}</div><div class="bmmkft"><button type="button" data-bmmkclr="1">Clear</button><button type="button" class="go" data-bmmkok="1">Show ${trN(M.mk.length?items.filter(x=>M.mk.includes(mkn(x))).length:items.length)}</button></div></div>`:'')
     +(M.mk.length?`<div class="bmmkon">${M.mk.map(m=>`<button type="button" data-bmmkx="${esc(m)}" aria-label="Stop showing only ${esc(m)}">${esc(m)} <i aria-hidden="true">×</i></button>`).join('')}</div>`:'')
     +`<div class="bmtags"><b>Tags</b>${TG.map(t=>`<button type="button" class="${M.tag===t?'on':''}${SB[t]?' sub':''}" data-bmtag="${esc(t)}" aria-pressed="${M.tag===t}">${esc(t)}<i>${cntT(t)}</i></button>`).join('')}<button type="button" class="nw" data-bmtagnew="1">＋ New tag</button></div>`
     +(M.tag?`<div class="bmsub">${SB[M.tag]?`<span><b>${esc(M.tag)}</b> is a sub-collection · ${trN(cntT(M.tag))} · ${SB[M.tag].pub?'Public':'Private'} · ${trN((SB[M.tag].photos||[]).length,'photo')}</span><button type="button" class="go" data-bmsubopen="1">Open sub-collection ›</button>`:`<span>Items tagged <b>${esc(M.tag)}</b>. Make it a sub-collection to give it photos, a message board, and show it on your profile.</span><button type="button" class="go" data-bmsubmk="1">Make a sub-collection</button>`}</div>`:'');
-   body=L.map(x=>{const lot=myBaskets().find(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r));return `<div class="bmr it"><input type="checkbox" data-bmsel="${x.k}" aria-label="Pick ${esc(x.t)}"${SEL.has(x.k)?' checked':''}><a class="bmart" href="${x.href||'#'}">${svgU(x.art)}</a><div class="bmtx"><a href="${x.href||'#'}"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></a><span class="bmtgs">${tgOf(x).map(t=>`<i>${esc(t)}</i>`).join('')}<button type="button" data-bmtg="${x.k}" aria-label="Tags for ${esc(x.t)}">＋ tag</button></span></div><span class="bms ${lot?'zl':'zn bmnone2'}">${lot?esc(lot.name):'Not in a basket'}</span><span class="bms bmsh ${pub(x)?'zp':'zv'}">${pub(x)?'Public':'Private'}</span><span class="bmu">${paid(x)?money(x.mi.paid):'<em>Not set</em>'}</span><b class="bmv">${money(x.fair)}</b></div>`}).join('')||`<p class="bmnone">Nothing here${q||M.mk.length||M.tag?' matches':''}.</p>`}
+   body=L.map(x=>{const lot=myBaskets().find(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r)),T=tgOf(x),P=pub(x);return `<div class="bmr it"><input type="checkbox" data-bmsel="${x.k}" aria-label="Pick ${esc(x.t)}"${SEL.has(x.k)?' checked':''}><a class="bmart" href="${x.href||'#'}">${svgU(x.art)}</a><div class="bmtx"><a href="${x.href||'#'}"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></a></div><span class="bms ${lot?'zl':'zn bmnone2'}">${lot?esc(lot.name):'No basket'}</span><button type="button" class="bmtgc${T.length?'':' none'}" data-bmtg="${x.k}" aria-label="Tags for ${esc(x.t)}${T.length?': '+esc(T.join(', ')):''}">${T.length?T.slice(0,2).map(t=>`<i>${esc(t)}</i>`).join('')+(T.length>2?`<em>+${T.length-2}</em>`:''):'<span>＋ Tag</span>'}</button><button type="button" class="bmpub${P?' on':''}" role="switch" aria-checked="${P}" data-bmpub="${x.k}" aria-label="${esc(x.t)} shows to the community"><i aria-hidden="true"></i>${P?'Public':'Private'}</button><button type="button" class="bmpaid${paid(x)?' set':''}" data-bmpaid="${x.k}" aria-label="Price you paid for ${esc(x.t)}">${paid(x)?money(x.mi.paid):'Set'}</button><b class="bmv">${money(x.fair)}</b></div>`}).join('')||`<p class="bmnone">Nothing here${q||M.mk.length||M.tag?' matches':''}.</p>`}
   else if(isL){const L0=v==='isell'?PS:PW;FB=[['all','All',L0.length],['bk','Part of a lot',L0.filter(x=>x.from).length],['one','Single',L0.filter(x=>!x.from).length]];
    if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your listings';
    let L=L0.filter(x=>M.f==='all'||(M.f==='bk'&&x.from)||(M.f==='one'&&!x.from));if(q)L=L.filter(x=>(x.t+' '+(x.from?x.from.name:'')).toLowerCase().includes(q));
@@ -16988,7 +17029,7 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
   const sel=isC?[...SEL].filter(k=>items.some(x=>x.k===k)):[];
   box.innerHTML=`<div class="bmh"><h3>${ttl} <span>${cnt}</span></h3><label class="bmsort"><span class="sr">Sort</span><select data-bms>${[['val',isL?'Price':'Value'],['new','Newest'],['name','Name']].map(([k,l])=>`<option value="${k}"${M.s===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
    <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="${isC?'Search':'Search '+ph}" aria-label="Search ${ph}"></label>${mkBar}${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>${under}
-   ${sel.length?`<div class="bmsel"><b>${sel.length} picked</b>${sel.length===1?`<button type="button" class="go" data-bmact="one">${(MS().items[sel[0]]||{}).pub?'Listed · take off':'Sell'}</button><button type="button" data-bmact="sell">Add to basket</button>`:'<button type="button" class="go" data-bmact="sell">Add to basket</button>'}<button type="button" data-bmact="${sel.every(k=>pub(items.find(x=>x.k===k)))?'priv':'pub'}">${sel.every(k=>pub(items.find(x=>x.k===k)))?'Make private':'Make public'}</button><button type="button" class="x" data-bmact="clear">Clear</button></div>`:''}
+   ${sel.length?`<div class="bmsel"><b>${sel.length} picked</b>${sel.length===1?`<button type="button" class="go" data-bmact="one">${(MS().items[sel[0]]||{}).pub?'Listed · take off':'Sell'}</button><button type="button" data-bmact="sell">Add to basket</button>`:'<button type="button" class="go" data-bmact="sell">Add to basket</button>'}<button type="button" class="x" data-bmact="clear">Clear</button></div>`:''}
    <div class="bmhead${hcls}" aria-hidden="true">${head.map(h=>`<span>${h}</span>`).join('')}<span></span></div><div class="bmlist">${body}</div>`;
   box.querySelectorAll('[data-bmf]').forEach(b=>b.onclick=()=>{M.f=b.dataset.bmf;draw()});
   const qi=box.querySelector('[data-bmq]');if(qi)qi.oninput=()=>{M.q=qi.value;const p=qi.selectionStart;draw();const n2=box.querySelector('[data-bmq]');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
@@ -17007,6 +17048,9 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
   {const mq=box.querySelector('[data-bmmkq]');if(mq)mq.oninput=()=>{M.mkq=mq.value;const p=mq.selectionStart;draw();const n2=box.querySelector('[data-bmmkq]');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}}}
   {const pop=box.querySelector('.bmmkpop');if(pop){pop.onclick=e=>e.stopPropagation();setTimeout(()=>{const off=e=>{if(!document.body.contains(pop)){document.removeEventListener('click',off,true);return}if(pop.contains(e.target)||e.target.closest('[data-bmmk]'))return;document.removeEventListener('click',off,true);M.mkOpen=false;draw()};document.addEventListener('click',off,true)},0)}}
   box.querySelectorAll('[data-bmtag]').forEach(b=>b.onclick=()=>{M.tag=M.tag===b.dataset.bmtag?'':b.dataset.bmtag;draw()});
+  box.querySelectorAll('[data-bmpub]').forEach(b=>b.onclick=()=>{const it=MS().items[+b.dataset.bmpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();toast(it.priv?'Marked Private. Now it doesn’t show to the community':'Marked Public. It shows to the community');rer()});
+  box.querySelectorAll('[data-bmpaid]').forEach(b=>b.onclick=()=>{const k=+b.dataset.bmpaid,it=MS().items[k],x=items.find(y=>y.k===k);if(!it||!x)return;
+   openPaid({x,paid:it.paid||0,ref:x.fair||0,refL:'Fair value',fair:x.fair||0,save:n=>{if(n>0)it.paid=n;else delete it.paid;(st.colls||[]).filter(c2=>!c2.all&&c2.side!=='want').forEach(c2=>c2.items.forEach(i=>{if(i.ref===it.ref&&!i.sold){if(n>0)i.paid=n;else delete i.paid}}));saveColls();toast(n>0?'Saved the price you paid':'Cleared');rer()}})});
   box.querySelectorAll('[data-bmtagnew]').forEach(b=>b.onclick=async()=>{const t=await bkAskTag();if(!t)return;bkTagAdd(t);M.tag=t;draw();toast(`Tag ${t} made. Tag items with ＋ tag on their row`)});
   box.querySelectorAll('[data-bmtg]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();bkTagPop(b,MS(),+b.dataset.bmtg,()=>draw())});
   box.querySelectorAll('[data-bmsubmk]').forEach(b=>b.onclick=()=>{const S=bkSubs();S[M.tag]=S[M.tag]||{pub:0,photos:[],desc:'',made:Date.now()};bkSubsSave();openSubColl(M.tag,()=>draw(),items.filter(x=>bkItTags(MS(),x.k).includes(M.tag)))});
@@ -17268,6 +17312,8 @@ async function viewColl(id){
  const sw2=x=>W?{k:'sold',l:'Found it',i:I_OK}:open?{k:'sold',l:'Sold it',i:I_OK}:{k:'sell',l:'Sell',i:I_SELL};
  /* (JD, Dec 20 pm) what you paid is set only in My collection (All my stuff); a basket shows it, read from there */
  const ALLC=mineC&&mineC.all,pdOf=bkPaidOf;
+ /* (JD, Dec 20 pm) tags on My collection's own page too: the item's tags, tap to change them */
+ const pfTagB=x=>{const T=bkItTags(mineC,x.k);return `<button type="button" class="bmtgc pftg${T.length?'':' none'}" data-pftg="${x.k}" aria-label="Tags for ${esc(x.t)}${T.length?': '+esc(T.join(', ')):''}">${T.length?T.slice(0,2).map(t=>`<i>${esc(t)}</i>`).join('')+(T.length>2?`<em>+${T.length-2}</em>`:''):'<span>＋ Tag</span>'}</button>`};
  const pfPdB=(x,pd)=>{if(pd){const d=(x.fair||0)-pd;return `<button type="button" class="pfpdb set" data-pfpaid="${x.k}"><small>What I paid</small><b>${money(pd)}</b><i class="${d>0?'up':d<0?'dn':''}">${dol(d)}</i></button>`}
   const R=pfRef(x);return `<button type="button" class="pfpdb need" data-pfpaid="${x.k}"><small>What I paid</small><b>Please set</b><i>${R.l==='Last market price'?'Last sold':esc(R.l)} ${money(R.p)}</i></button>`};
  /* (JD, Dec 19) All my stuff: each item Public (on your profile's collection) or Private; Public unless you switch it */
@@ -17277,7 +17323,7 @@ async function viewColl(id){
  const pfPosted=x=>{const p=pfPost(x)||(x&&!x.sold&&x.mi&&x.mi.pub?{price:x.mi.ask||0,open:0}:null);return p?`<i class="pfposted ${W?'w':'s'}" title="${W?'Your want':'Your listing'}${p.open?'':' at '+money(p.price)} is up in the market">Posted in market</i>`:''};
  const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=pdOf(x);
   return `<div class="pfr" data-k="${x.k}"><div class="pfra"><button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-pfrm="${x.k}">${I_DEL}<span>Remove</span></button></div>
-  <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
+  <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a>${ALLC&&!x.sold?'<div class="pftw">':''}<a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>${ALLC&&!x.sold?`<div class="pftgl"><span>Tags</span>${pfTagB(x)}</div></div>`:''}
   <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>${W||x.sold||pd||!ALLC?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">What price did you pay?</button>`}${pfPubB(x)}</span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'What price did you pay?','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
@@ -17391,6 +17437,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pfsold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.pfsold,re));
   app.querySelectorAll('[data-pfsell]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.pfsell);const L2=x&&mineC.all&&lk(x);if(L2){bkIdxP().then(()=>{const e=POSTREG[L2];if(e&&e.bk)bkPubSheet(e.bk,re)});return}if(x)mpPostHere(x.href||'','b',()=>toast('This one can’t be listed from here yet'))});
   app.querySelectorAll('[data-pfpaid]').forEach(b=>b.onclick=()=>setPaid(+b.dataset.pfpaid));
+  app.querySelectorAll('[data-pftg]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();bkTagPop(b,mineC,+b.dataset.pftg,()=>re())});
   }
   function setPaid(k,after){const it=mineC&&mineC.items[k],x=cc.its.find(y=>y.k===k);if(!it||!x)return;const R=pfRef(x);
    openPaid({x,paid:it.paid||0,ref:R.p,refL:R.l,fair:x.fair,save:n=>{if(n>0)it.paid=n;else delete it.paid;
