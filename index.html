@@ -9167,6 +9167,16 @@ html[data-theme=light] body #intm .drnote{background:#604400;border-color:#ad840
 html body #app#app#app .pphead .ppacts>.pa.pub:is(#zz#zz,button),html body #app#app#app .pphead .ppacts>.pa.pub:is(#zz#zz,button):hover{background:var(--kind)!important;color:#06302A!important;border-color:var(--kind)!important;font-weight:700}
 html body .ppw .pphero>.pprib.drft:is(#zz,span){background:#F5B82E!important;color:#2a1e00!important}
 html[data-theme=light] body .ppw .pphero>.pprib.drft:is(#zz,span){background:#E0A800!important;color:#2a1e00!important}
+/* (JD, Dec 19 late) How baskets work: each number sits centred on its title line, the text under it lines up with the title */
+html body #app .bkhow3 li:is(#zz,li){display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;align-items:start}
+html body #app .bkhow3 li>.bkh3n{align-self:start;margin-top:0}
+html body #app .bkhow3 li>span:last-child{display:block}
+html body #app .bkhow3 li b{display:block;line-height:26px;margin:0 0 2px}
+html body #app .bkhow3 li small{display:block}
+/* (JD, Dec 19 late) From All my stuff as its own light marigold card with a border, like the All my stuff card */
+html body #intm .mkpick>.stfrom:is(#zz#zz,button){margin:12px 0 0;padding:13px 16px!important;border:1.5px solid color-mix(in srgb,var(--ckm) 55%,transparent)!important;border-radius:14px!important;background:color-mix(in srgb,var(--ckm) 15%,var(--pg))!important}
+html body #intm .mkpick>.stfrom:is(#zz#zz,button):hover{background:color-mix(in srgb,var(--ckm) 22%,var(--pg))!important}
+html body #intm .mkpick>.stfrom small{color:var(--bone);opacity:.8}
 </style>
 </head>
 <body>
@@ -16068,7 +16078,7 @@ async function collOf(who){const me=who===null;let L=[],hidden=0;
  return {L,hidden}}
 function collBoardC(who){const me=who===null,n=me?(st.prof.name||'JD'):who;return {id:'pc-'+uslug(n),mine:me?1:0,owner:n,name:me?'your collection':n.split(' ')[0]+'’s collection',bt:'Collection Message Board',bmine:'Members can post about your collection here.',bother:'Say something about this collection.',bph:'Post a message about this collection',bnote:'collection'}}
 /* (JD, Dec 19) the new way, in three steps: on the Baskets page and the home page */
-const bkHow3=(cls)=>`<section class="bkhow3${cls?' '+cls:''}" aria-label="How baskets work"><h2>How baskets work</h2><ol>${[['Add what you own','Put everything you have in All my stuff. It shows in the collection on your profile, unless you set an item to Private.'],['Pick a lot','Choose the items to sell together, or the items you want, and make them a basket.'],['Price it and post','Set one price, or one bid. It goes up in the market of every item in it, and you manage it all here.']].map(([t,d],k)=>`<li><span class="bkh3n">${k+1}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></section>`;
+const bkHow3=(cls)=>`<section class="bkhow3${cls?' '+cls:''}" aria-label="How baskets work"><h2>How baskets work</h2><ol>${[['Add what you own','Put everything you have in All my stuff. It shows in the collection on your profile, unless you set an item to Private.'],['Pick a lot','Choose the items to sell together, or the items you want, and make them a basket.'],['Price it and Post','Set one price for your bundle, post them to the market all at once and track them together in one place. Selling lots of items has never been easier.']].map(([t,d],k)=>`<li><span class="bkh3n">${k+1}</span><span><b>${t}:</b><small>${d}</small></span></li>`).join('')}</ol></section>`;
 async function collCardHTML(who){const {L,hidden}=await collOf(who),AI=await aggIndex(),me=who===null,f=me?'':who.split(' ')[0];
  const row=x=>`<a class="pcrow" href="${x.href||'#'}"><span class="pcart">${svgU(x.art)}</span><span class="pctx"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></span>${x.sale?'<i class="pcsale">For sale</i>':''}${CHEV}</a>`;
  const body=L.length?byMkt(L.map(x=>[MKT(x.href||'',x.t,x.cat||'',AI),row(x)])):`<p class="small pcempty">${me?'Nothing public yet. In All my stuff, set items to Public and they show here.':esc(f)+' hasn’t shown anything yet.'}</p>`;
@@ -16270,8 +16280,7 @@ async function viewCollections(){
  const stat=`<div class="bkstat" aria-label="Summary"><div><small>Want lists</small><b>${WL.length}</b><i>${nLive(WL)} posted</i></div><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</i>`:'<i>no items yet</i>'}</a><div><small>Selling</small><b>${SL.length}</b><i>${nLive(SL)} live</i></div></div>`;
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','from All my stuff'],['Price','it in private'],['Sell These','as one lot or singles, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No wishlists yet. List what you’re after and what you’d pay, then post it when you’re ready and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, price them in private, then sell them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
- app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Track what you own, and build lots and want lists to post to the market.</p></div></div>
- ${bkHow3()}
+ app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p></div></div>
  <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>

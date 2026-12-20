@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         tag='p' if ph else 'd';ctx,pg,errs=page(br,ph,True,INIT+";try{localStorage.setItem('ck-bksaved',JSON.stringify(['b1']))}catch(e){}");gfonts.use(pg)
         if not ph:pg.set_viewport_size({'width':1227,'height':900})
         pg.goto(BASE+'#home');pg.wait_for_timeout(900)
-        go(pg,'#baskets',3000);chk(pg.evaluate("!!document.querySelector('#app .bkhow3')"),f'{tag} baskets how3')
+        go(pg,'#baskets',3000);chk(not pg.evaluate("!!document.querySelector('#app .bkhow3')"),f'{tag} baskets no how3')
         go(pg,'#welcome',3000);chk(pg.evaluate("!!document.querySelector('#app .bkhow3')"),f'{tag} home how3')
         go(pg,'#basket-mystuff',3200)
         c=pg.evaluate("({copy:document.querySelectorAll('#app [data-bkcm],#app [data-pfcopy]').length,board:document.querySelectorAll('#app .cboard').length,pub:document.querySelectorAll('#app [data-pfpub]').length})")
