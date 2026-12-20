@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     for lt in (True,False):
         ctx,pg,errs=page(br,False,lt,INIT);gfonts.use(pg);pg.set_viewport_size({'width':1290,'height':1000})
         pg.goto(B+'zz_mock.html#home');pg.wait_for_timeout(900);go(pg,'#baskets',2500)
-        for v in (['lsale','lwant','isell','iwant'] if lt else ['lsale','isell']):
+        for v in (os.environ.get('V','lsale,lwant,isell,iwant').split(',') if lt else os.environ.get('VK','lsale,isell').split(',')):
             go(pg,'#home',800);go(pg,'#baskets',2200);pg.evaluate("document.querySelector('[data-bmv=%s]').click()"%('want' if v=='lwant' else 'sale'));pg.wait_for_timeout(700)
             print(pg.evaluate(RUN+f";lotsMock('{v}')"));pg.wait_for_timeout(500)
             pg.evaluate("document.querySelector('.bkrow3').scrollIntoView()");pg.evaluate("scrollBy(0,-70)");pg.wait_for_timeout(300)
