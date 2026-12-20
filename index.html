@@ -9204,7 +9204,7 @@ html body #intm .ncsum .ncex{display:block;margin-top:8px;font:italic 400 13.5px
 html body #app .pfacts .pflb.pfedit:is(#zz,button){background:var(--kind);color:#06302A;font-weight:700}
 html body #app .pfw.isw .pfacts .pflb.pfedit:is(#zz,button){background:var(--cobra);color:#16130b}
 /* (JD, Dec 19 late) Baskets column headers: New Want List / New For Sale Lot / Add to collection as real buttons, same colours */
-html body #app .bkmh2 .bknew2:is(#zz#zz#zz#zz#zz#zz,button){display:inline-flex;align-items:center;gap:4px;padding:8px 15px!important;border-radius:999px!important;font-size:14.5px!important;font-weight:700!important;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent)!important;background:color-mix(in srgb,currentColor 12%,transparent)!important;white-space:nowrap;line-height:1.1}
+html body #app .bkmh2 .bknew2:is(#zz#zz#zz#zz#zz#zz,button){display:inline-flex;align-items:center;gap:3px;padding:4px 11px!important;min-height:0!important;height:auto!important;border-radius:999px!important;font-size:13.5px!important;font-weight:700!important;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent)!important;background:color-mix(in srgb,currentColor 12%,transparent)!important;white-space:nowrap;line-height:1.1}
 html body #app .bkmh2 .bknew2:is(#zz#zz#zz#zz#zz#zz,button):hover{background:color-mix(in srgb,currentColor 20%,transparent)!important}
 @media (max-width:760px){html body #app .pfb .pfacts:has(.pfedit){flex-wrap:wrap;row-gap:10px}
 html body #app .pfb .pfacts:has(.pfedit)>:is(.pfedit,.pull){order:9;flex:1 1 calc(50% - 6px)!important;min-width:0}
@@ -9258,6 +9258,14 @@ html body #intm .cmto .nw.nudge:is(#zz#zz,button){animation:cmnudge 1.6s ease-in
 @keyframes cmnudge{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--kind) 55%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--kind) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){html body #intm .cmto .nw.nudge{animation:none}}
 html body #intm .cmhint b{color:var(--kind);font-weight:700}
+/* (JD, Dec 19 late) builder tray: a marigold header band, white item cards, so it doesn't blend into the sheet */
+html body #intm .adb .adbr:is(#zz,aside){padding:0;border:1.5px solid color-mix(in srgb,var(--cobra) 60%,transparent);background:rgba(255,255,255,.02);overflow:auto}
+html body #intm .adb .adbrh:is(#zz,div){position:sticky;top:0;z-index:1;margin:0;padding:11px 14px;background:color-mix(in srgb,var(--cobra) 16%,var(--pg));border-bottom:1.5px solid color-mix(in srgb,var(--cobra) 45%,transparent)}
+html body #intm .adb .adbrh b{color:var(--cobra);font:700 16px Inter,sans-serif}
+html body #intm .adb .adbrl:is(#zz,div){padding:10px 12px 12px;gap:8px}
+html body #intm .adb .adbrl .bksr:is(#zz,div){background:color-mix(in srgb,var(--pg) 84%,#fff);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+html[data-theme=light] body #intm .adb .adbrl .bksr:is(#zz,div){background:#000;box-shadow:0 1px 3px rgba(255,255,255,.18)}
+html body #intm .adb .adbe{padding:10px 14px}
 </style>
 </head>
 <body>
@@ -17087,6 +17095,8 @@ async function openCollAddItem(coll,done,fromSess){
  let sugg=coll.onAdd?[]:I.filter(c=>c.k!=='hw'||H.hw).map(c=>({c,s:mkScore(c,T,H,inB.has(c.id)||inH.has(c.id)?.6:0)})).filter(x=>x.s>=.7).sort((a,b)=>b.s-a.s||b.c.pop-a.c.pop).slice(0,12).map(x=>x.c);
  /* every suggested system near the top also offers its consoles and accessories, right under it */
  if(!H.hw){const out=[];sugg.forEach((c,k)=>{out.push(c);if(c.k==='games'&&k<3){const h=I.find(x=>x.id==='h:'+c.pk);if(h)out.push(h)}});sugg=out.slice(0,13)}
+ /* (JD, Dec 19) the search is kept while you build; a fresh Add (a new basket, or opening Add again) starts empty */
+ if(!fromSess)st.addQ='';
  const f={view:'kinds',q:st.addQ||'',lim:30};
  /* items first, found with the Search tab's own rules; markets after */
  let XS=st.srIdx||null;if(!XS)srIndex().then(x=>{XS=x;if(f.q.trim()&&!box.hidden){const r=$('#mkright');if(r){r.innerHTML=right();bindRight()}}}).catch(()=>{});
@@ -17109,7 +17119,7 @@ async function openCollAddItem(coll,done,fromSess){
   else groups=[[{pinball:'Makers',arcade:'Makers',phones:'Brands',cars:'Makes'}[f.view]||'Lines',L.filter(c=>f.view==='cars'||f.view==='funko'||c.pop>=(f.view==='phones'?10:8)).sort((a,b)=>AZ(a.n,b.n)).slice(0,300)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const SS=bkSess(coll),TWO=!coll.onAdd,PH=matchMedia('(max-width:760px)').matches;
- const tray=()=>{const n=SS.items.length;return `<aside class="adbr" aria-label="Added to ${esc(coll.name)}"><div class="adbrh"><b>${W?'On the list':'Added'}</b><span>${n}</span>${n&&PH?`<button type="button" class="adbtg" data-adbtg="1" aria-expanded="${!st.adbShut}">${st.adbShut?'Show':'Hide'}</button>`:''}</div>
+ const tray=()=>{const n=SS.items.length;return `<aside class="adbr" aria-label="Added to ${esc(coll.name)}"><div class="adbrh"><b>${n?`${n} ${n===1?'Item':'Items'} Added to Basket`:'Nothing added yet'}</b>${n&&PH?`<button type="button" class="adbtg" data-adbtg="1" aria-expanded="${!st.adbShut}">${st.adbShut?'Show':'Hide'}</button>`:''}</div>
   ${n&&PH&&st.adbShut?'':`<div class="adbrl">${n?SS.items.map((x,k)=>`<div class="bksr"><span class="bksth">${x.thumb||''}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond&&(W?x.cond+' or better':x.cond),(x.photos||[]).length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Take ${esc(x.t)} off">×</button></div>`).join(''):`<p class="small adbe">Search ${PH?'above':'on the left'}, pick an item, set it and tap Add. It lands here.</p>`}</div>`}</aside>`};
  const draw=()=>{addBackWatch();st.addBack=()=>openCollAddItem(coll,done,1);const n=SS.items.length,SAVE=coll.all?'Save':W?'Save and post wants':'Save and set the price';box.innerHTML=`<div class="sheet post mkpick${TWO?' adb':''}${W?' wbk':''}" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${TWO?'<div class="adbg"><div class="adbl">':''}
