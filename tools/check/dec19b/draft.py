@@ -14,7 +14,7 @@ with sync_playwright() as pw:
         if not ph:pg.set_viewport_size({'width':1227,'height':900})
         pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#basket-mystuff',3000)
         m=pg.evaluate("[...document.querySelector('#app .pfr .bxmenu').children].map(x=>x.textContent.trim()).filter(Boolean)")
-        chk(m==['Set Paid Price','Draft listing','Sell this one','Add photos','Remove'],f'{tag} menu {m}')
+        chk(m==['Set Paid Price','Edit Listing (Draft)','Sell this one','Add photos','Remove'],f'{tag} menu {m}')
         h=pg.evaluate("document.querySelector('#app .pfr .bxmenu a.lst').getAttribute('href')");go(pg,h,3000)
         d=pg.evaluate("({rib:(document.querySelector('.pprib')||{}).textContent,y:!!document.querySelector('.ppbk2.drft'),b:[...document.querySelectorAll('.ppacts>.pa')].map(x=>x.textContent.trim())})")
         chk(d['rib']=='Your Draft' and d['y'] and d['b'][:2]==['Edit draft','Sell it'],f'{tag} draft page {d}')
