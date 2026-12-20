@@ -6,7 +6,7 @@ with sync_playwright() as pw:
     ctx,pg,errs=page(br,False,True,INIT);pg.set_viewport_size({'width':1290,'height':900})
     pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#baskets',2500)
     t=lambda: pg.evaluate("document.querySelector('#bkmgr .bmh h3').firstChild.textContent.trim()")
-    for v,want in (('lwant','Want list lots'),('isell','Selling'),('iwant','Wanting'),('done','Done'),('lsale','For sale lots')):
+    for v,want in (('lwant','Want list lots'),('isell','Selling'),('iwant','Wants'),('done','Done'),('lsale','For sale lots')):
         pg.evaluate(f"document.querySelector('[data-bmv={v}]').click()");pg.wait_for_timeout(250)
         if t()!=want:F.append(('view',v,t()))
     nb=pg.evaluate("[...document.querySelectorAll('body>#app .bmright .bmnew .bknew2')].map(b=>b.offsetWidth?b.textContent:'').join('|')")

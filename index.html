@@ -9656,6 +9656,37 @@ html body #intm .scposts{list-style:none;margin:0 0 8px;padding:0;display:flex;f
 html body #intm .scpost{display:flex;gap:8px}html body #intm .scpost input{flex:1}
 html body #app .bmr.it>.bmtx{overflow:hidden}html body #app .bmr.it>.bmtx>a>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body #intm .scpost .pgo:is(#zz,button){flex:none;width:auto;min-width:0;padding:0 18px}
+
+/* (JD, Dec 20 pm) profile collection: a swipe collage of its pictures */
+html body #app .pccol{position:relative;margin:4px 0 14px}
+html body #app .pccolt{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 4px}html body #app .pccolt::-webkit-scrollbar{display:none}
+html body #app .pcc{flex:0 0 min(520px,86%);scroll-snap-align:start;display:grid;grid-template-columns:3fr 2fr;gap:8px;height:300px}
+html body #app .pcc.n1{grid-template-columns:1fr}html body #app .pcc .s{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-height:0}html body #app .pcc.n2 .s{grid-template-rows:1fr}
+html body #app .pcc a{position:relative;display:block;border-radius:16px;overflow:hidden;background:#1c2536;min-height:0;text-decoration:none}
+html body #app .pcc a>:first-child{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;max-width:none!important;border-radius:0!important}
+html body #app .pcc a svg{width:100%!important;height:100%!important}html body #app .pcc a img{width:100%;height:100%;object-fit:cover}
+html body #app .pcc a>span{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font:700 13.5px/1.25 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .pcc a.m>span{font-size:12px;padding:18px 10px 8px}
+html body #app .pcc a>i{position:absolute;top:10px;left:10px;font-style:normal;border-radius:999px;padding:4px 8px;background:#1b6f8c;color:#fff;font:700 11px/1 Inter,sans-serif}
+html body #app .pccar{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(10,14,22,.65);color:#fff;font:700 20px/1 Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+html body #app .pccar.l{left:6px}html body #app .pccar.r{right:6px}
+@media(max-width:760px){html body #app .pcc{height:230px;flex-basis:88%}html body #app .pccar{display:none}}
+html body #app .pcc a>span,html body #app .pcc a>i{z-index:2}
+
+/* (JD, Dec 20 pm) collection cards in Explore and the Lots tab; Part of is plain text */
+html body #app .bkexc.coll .bkexk{background:var(--cobra)!important;color:#fff!important}
+html body #app .bkexc.coll .bkexp b{font-size:15px}html body #app .lotr.coll .lotp b{font-size:15px;color:var(--bone)}
+html body #app .bmone.bmpart{color:var(--bone);font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* (JD, Dec 20 pm) the search and filter chips stay on one row: a shorter search, tighter chips; the row scrolls sideways if it must */
+html body #app #bkmgr .bmbar:is(#zz,div){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:4px}html body #app #bkmgr .bmbar::-webkit-scrollbar{display:none}
+html body #app #bkmgr .bmbar .bmq:is(#zz,label){flex:0 1 140px!important;min-width:110px;max-width:140px}
+html body #app #bkmgr .bmbar>.bmf:is(#zz,button),html body #app #bkmgr .bmbar>.bmmk{flex:none;padding:5px 8px;font-size:12px}html body #app #bkmgr .bmbar>.bmf i{margin-left:1px}
+html body #app #bkmgr .bmmkpop{top:-4px}
+html body #app #bkmgr{position:relative}
+
+/* (JD, Dec 20 pm) What price did you pay? fits its column on two short lines */
+html body #app .pfrv .pfpdq:is(#zz#zz,button){white-space:normal!important;width:96px!important;max-width:96px!important;min-width:0!important;font-size:11.5px!important;line-height:1.2!important;padding:4px 8px!important;text-align:center;height:auto!important;margin-left:8px!important}
 </style>
 </head>
 <body>
@@ -16566,8 +16597,13 @@ function collBoardC(who){const me=who===null,n=me?(st.prof.name||'JD'):who;retur
 const bkHow3=(cls)=>`<section class="bkhow3${cls?' '+cls:''}" aria-label="How baskets work"><h2>How baskets work</h2><ol>${[['Add what you own','Put everything you have in All my stuff. It shows in the collection on your profile, unless you set an item to Private.'],['Pick a lot','Choose the items to sell together, or the items you want, and make them a basket.'],['Price it and Post','Set one price for your bundle, post them to the market all at once and track them together in one place. Selling lots of items has never been easier.']].map(([t,d],k)=>`<li><span class="bkh3n">${k+1}</span><span><b>${t}:</b><small>${d}</small></span></li>`).join('')}</ol></section>`;
 async function collCardHTML(who){const {L,hidden}=await collOf(who),AI=await aggIndex(),me=who===null,f=me?'':who.split(' ')[0];
  const row=x=>`<a class="pcrow" href="${x.href||'#'}"><span class="pcart">${svgU(x.art)}</span><span class="pctx"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></span>${x.sale?'<i class="pcsale">For sale</i>':''}${CHEV}</a>`;
+ /* (JD, Dec 20 pm) a swipe collage of the collection's pictures on top: groups of three, one big and two small */
+ const fill=x=>svgU(x.art).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+ const tile=(x,c)=>`<a class="${c}" href="${x.href||'#'}" aria-label="${esc(x.t)}">${fill(x)}<span>${esc(x.t)}</span>${x.sale?'<i>For sale</i>':''}</a>`;
+ const G=[];for(let i=0;i<Math.min(L.length,18);i+=3)G.push(L.slice(i,i+3));
+ const col=L.length>=2?`<div class="pccol" aria-label="${me?'Your':esc(f)+'’s'} collection in pictures"><div class="pccolt" tabindex="0">${G.map(g=>`<div class="pcc n${g.length}">${tile(g[0],'b')}${g.length>1?`<div class="s">${g.slice(1).map(x=>tile(x,'m')).join('')}</div>`:''}</div>`).join('')}</div>${G.length>1?'<button type="button" class="pccar l" data-pccs="-1" aria-label="Back">‹</button><button type="button" class="pccar r" data-pccs="1" aria-label="More">›</button>':''}</div>`:'';
  const body=L.length?byMkt(L.map(x=>[MKT(x.href||'',x.t,x.cat||'',AI),row(x)])):`<p class="small pcempty">${me?'Nothing public yet. In All my stuff, set items to Public and they show here.':esc(f)+' hasn’t shown anything yet.'}</p>`;
- return `<section class="pccard"><div class="pchd"><h2>${me?'My collection':'Collection'} <small>${L.length}</small></h2><span class="small">${me?`<b class="pcsee">What members see on your profile.</b>${hidden?` ${trN(hidden,'item')} set to Private ${hidden===1?'isn’t':'aren’t'} shown.`:''} <a href="#basket-mystuff">All my stuff</a>`:`What ${esc(f)} owns. Prices aren’t shown.`}</span></div>${body}</section>${boardHTML(collBoardC(who),L.map(x=>({t:x.t})))}`}
+ return `<section class="pccard"><div class="pchd"><h2>${me?'My collection':'Collection'} <small>${L.length}</small></h2><span class="small">${me?`<b class="pcsee">What members see on your profile.</b>${hidden?` ${trN(hidden,'item')} set to Private ${hidden===1?'isn’t':'aren’t'} shown.`:''} <a href="#basket-mystuff">All my stuff</a>`:`What ${esc(f)} owns. Prices aren’t shown.`}</span></div>${col}${body}</section>${boardHTML(collBoardC(who),L.map(x=>({t:x.t})))}`}
 /* ---- value history for the basket portfolio. The prototype has no sales history yet, so each item gets a seeded
    three-year walk that ends at today's fair value: the same item always draws the same line ---- */
 const PFW=new Map(),PFR={'1W':[7,8],'1M':[30,31],'3M':[90,46],'1Y':[365,53],'All':[1095,60]};
@@ -16688,9 +16724,9 @@ async function bkPerf(c,cc,rk,W,only){
  if(W){const askT=L.reduce((s,x)=>s+(pfAsk(x)||x.fair),0);
   T.push(['Would cost about',money(cc.fairLive),pc(val),val,''],['Buy-now cost',money(askT),pc(val)*1.1,val.map(v=>v*askT/Math.max(1,cc.fairLive)),'kb','The lowest ask on each item, added up'],
    ['Sellers with yours',fmt(nO),pc(sO),sO,'kb'],['Other buyers',fmt(nW),pc(sW),sW,'ka'],['Demand for yours',(nW/Math.max(1,nO)).toFixed(2)+'×',pc(sD),sD,'ka'],['Sold lately',fmt(nS),pc(sS),sS,'',0,1])}
- else{const PD=L.filter(x=>x.mi&&x.mi.paid>0),paidT=PD.reduce((s,x)=>s+x.mi.paid,0),gS=val.map((_,i)=>PD.reduce((s,x)=>s+at(x,i),0)-paidT),g=PD.reduce((s,x)=>s+x.fair,0)-paidT,bidT=L.reduce((s,x)=>s+pfBid(x),0);
+ else{const PD=L.filter(x=>bkPaidOf(x)>0),paidT=PD.reduce((s,x)=>s+bkPaidOf(x),0),gS=val.map((_,i)=>PD.reduce((s,x)=>s+at(x,i),0)-paidT),g=PD.reduce((s,x)=>s+x.fair,0)-paidT,bidT=L.reduce((s,x)=>s+pfBid(x),0);
   T.push([c.all?'Collection value':'Basket value',money(cc.fairLive),pc(val),val,''],
-   PD.length?['Gain on what you paid',(g>=0?'+':'−')+money(Math.abs(g)),paidT?g/paidT*100:0,gS,g>=0?'up':'dn',`On ${PD.length} of ${L.length} with a price paid`]:['Gain on what you paid','–',0,null,'',`Add what you paid from an item’s ⋯ menu`],
+   PD.length?['Gain on what you paid',(g>=0?'+':'−')+money(Math.abs(g)),paidT?g/paidT*100:0,gS,g>=0?'up':'dn',`On ${PD.length} of ${L.length} with a price paid`]:['Gain on what you paid','–',0,null,'',`Set what you paid in My collection`],
    ['Sell-now value',money(bidT),pc(val),val.map(v=>v*bidT/Math.max(1,cc.fairLive)),'kb','The top bid on each item, added up'],
    ['Buyers wanting yours',fmt(nW),pc(sW),sW,'ka'],['Demand for yours',(nW/Math.max(1,nO)).toFixed(2)+'×',pc(sD),sD,'ka','Buyers per seller for your exact items'],['Sold lately',fmt(nS),pc(sS),sS,'',0,1])}
  const tiles=`<div class="pfpst">${T.map(([l,v,ch,a,cls,note,bars])=>`<div class="pfpt"${note?` title="${esc(note)}"`:''}><small>${l}</small><b class="${cls}">${v}</b>${a?mpPct(ch):`<i class="pfpn">${esc(note||'')}</i>`}${a?mpSpark(a,cls||(ch>=0?'up':'dn'),bars):''}</div>`).join('')}</div>`;
@@ -16722,26 +16758,31 @@ function openPfPerf(c,cc,rk,W){const box=$('#intm');
    and fans out a few of the things in it; each card is a collage of the basket with its price or bid */
 const BKEXK={sale:['For sale','sale'],want:['Wanted','want'],show:['Collection','show']};
 async function bkExplore(el){const S=st.bkex||(st.bkex={k:'all'});
- const B=commBaskets().filter(c=>c.vis!=='private');
- const I=await collInfo([...new Set(B.flatMap(c=>c.refs))]);if(!el.isConnected)return;
+ const B=commBaskets().filter(c=>c.vis!=='private'),CB=commAll().filter(c=>c.side!=='want'&&c.owner);
+ const I=await collInfo([...new Set([...B,...CB].flatMap(c=>c.refs))]);if(!el.isConnected)return;
  const AI=await aggIndex(),keys=Object.keys(MPCFG);
  const kindOf=c=>bkWant(c)?'want':c.vis==='sale'?'sale':'show';
  const G=new Map();
  B.forEach(c=>{const cc=bkCalc(c,I);if(!cc.live.length||cc.done)return;const t={};cc.live.forEach(x=>{if(x.ms)t[x.ms]=(t[x.ms]||0)+(x.fair||1)});
   const ms=Object.keys(t).sort((a,b)=>t[b]-t[a])[0],k=keys.find(k=>MPCFG[k].mk===ms)||'other';(G.get(k)||G.set(k,[]).get(k)).push({c,cc,kd:kindOf(c)})});
- const cnt={all:0,sale:0,want:0,show:0};G.forEach(L=>L.forEach(o=>{cnt.all++;cnt[o.kd]++}));
+ /* (JD, Dec 20 pm) members' collections join the shelves: what each member owns in that market, no prices */
+ {const O=new Map();CB.forEach(c=>{const cc=bkCalc(c,I);cc.live.forEach(x=>{const k=keys.find(k=>MPCFG[k].mk===x.ms)||'other',id=c.owner+'|'+k;let o=O.get(id);if(!o){o={owner:c.owner,k,its:[],seen:new Set()};O.set(id,o)}if(!o.seen.has(x.r)){o.seen.add(x.r);o.its.push(x)}})});
+  O.forEach(o=>{if(o.its.length<2)return;(G.get(o.k)||G.set(o.k,[]).get(o.k)).push({kd:'coll',owner:o.owner,its:o.its})})}
+ const cnt={all:0,sale:0,want:0,show:0,coll:0};G.forEach(L=>L.forEach(o=>{cnt.all++;cnt[o.kd]++}));
  if(S.k!=='all'&&!cnt[S.k])S.k='all';
  const nmK=k=>k==='other'?'Everything else':AI.names[MPCFG[k].mk]||k;
  const ini=n=>String(n).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
- const card=({c,cc,kd})=>{const n=cc.live.length,A=cc.live.slice(0,4),W=kd==='want';
+ const ccard=o=>{const n=o.its.length,A=o.its.slice(0,4);return `<a class="bkexc coll" href="#u-${uslug(o.owner)}" data-ucoll="1"><span class="bkexa n${Math.min(4,n)}" aria-hidden="true">${A.map(x=>`<span>${svgU(x.art)}</span>`).join('')}<em class="bkexk">Collection</em>${n>4?`<i class="bkexn">+${n-4}</i>`:''}</span>
+   <span class="bkexb"><b class="bkext">${esc(o.owner)}’s collection</b><span class="bkexp"><b>${trN(n,'piece')}</b><i>in this market · prices aren’t shown</i></span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(ini(o.owner))}</i>${esc(o.owner)} · on their profile</span></span></a>`};
+ const card=o=>{if(o.kd==='coll')return ccard(o);const {c,cc,kd}=o;const n=cc.live.length,A=cc.live.slice(0,4),W=kd==='want';
   const pr=kd==='show'?`<b>${money(cc.fairLive)}</b><i>worth about</i>`:`<b>${cc.ask!=null?askT(cc):money(cc.fairLive)}</b><i>${W?'bid for the lot':cc.save>0?cc.save+'% under fair value':'for the lot'}</i>`;
   return `<a class="bkexc ${kd}" href="#basket-${esc(c.id)}"><span class="bkexa n${Math.min(4,n)}" aria-hidden="true">${A.map(x=>`<span>${svgU(x.art)}</span>`).join('')}<em class="bkexk">${BKEXK[kd][0]}</em>${n>4?`<i class="bkexn">+${n-4}</i>`:''}</span>
    <span class="bkexb"><b class="bkext">${esc(c.name)}</b><span class="bkexp">${pr}</span><span class="bkexo"><i class="bkexav" aria-hidden="true">${esc(ini(c.owner))}</i>${esc(c.owner)} · ${trN(n,'piece')} · ${lotAge(c.days||0)}</span></span></a>`};
  const shelves=[...G].map(([k,L])=>[k,S.k==='all'?L:L.filter(o=>o.kd===S.k),L]).filter(([,F])=>F.length).sort((a,b)=>b[1].length-a[1].length);
- const fan=L=>{const A=[];L.forEach(o=>o.cc.live.forEach(x=>{if(A.length<4&&!A.some(y=>y.r===x.r))A.push(x)}));return `<span class="bkexfan n${A.length}" aria-hidden="true">${A.map(x=>`<span>${svgU(x.art)}</span>`).join('')}</span>`};
- const sum=L=>['sale','want','show'].map(k=>[k,L.filter(o=>o.kd===k).length]).filter(x=>x[1]).map(([k,v])=>`${v} ${k==='sale'?'for sale':k==='want'?'wanted':v===1?'collection':'collections'}`).join(' · ');
- el.innerHTML=`<div class="bkexh"><div><h2>Explore baskets across markets</h2><small>Lots for sale, want lists and collections from members. Swipe along a market, tap one to look inside.</small></div>
-  <div class="bkexf" role="group" aria-label="Show">${[['all','Everything'],['sale','For sale'],['want','Wanted']].map(([k,l])=>`<button type="button" class="pill${S.k===k?' on':''}" data-exk="${k}" aria-pressed="${S.k===k}"${cnt[k]?'':' disabled'}>${l} <small>${cnt[k]}</small></button>`).join('')}</div></div>
+ const fan=L=>{const A=[];L.forEach(o=>(o.its||o.cc.live).forEach(x=>{if(A.length<4&&!A.some(y=>y.r===x.r))A.push(x)}));return `<span class="bkexfan n${A.length}" aria-hidden="true">${A.map(x=>`<span>${svgU(x.art)}</span>`).join('')}</span>`};
+  const sum=L=>['sale','want','show','coll'].map(k=>[k,L.filter(o=>o.kd===k).length]).filter(x=>x[1]).map(([k,v])=>`${v} ${k==='sale'?'for sale':k==='want'?'wanted':v===1?'collection':'collections'}`).join(' · ');
+ el.innerHTML=`<div class="bkexh"><div><h2>Explore baskets and collections</h2><small>Lots for sale, want lists and collections from members. Swipe along a market, tap one to look inside.</small></div>
+  <div class="bkexf" role="group" aria-label="Show">${[['all','Everything'],['sale','For sale'],['want','Wanted'],['coll','Collections']].map(([k,l])=>`<button type="button" class="pill${S.k===k?' on':''}" data-exk="${k}" aria-pressed="${S.k===k}"${cnt[k]?'':' disabled'}>${l} <small>${cnt[k]}</small></button>`).join('')}</div></div>
   ${shelves.length?shelves.map(([k,F,L])=>`<section class="bkexm" aria-label="${esc(nmK(k))}"><div class="bkexmh">${fan(F)}<span class="bkexmt"><b>${esc(nmK(k))}</b><small>${sum(L)}</small></span>${k==='other'?'':`<a class="bkexgo" href="#${esc(MPCFG[k].home||k)}" data-lotsgo="${esc(k)}">Lots<span class="bkexg2"> in this market</span> ›</a>`}</div>
    <div class="bkexr"><button type="button" class="bkexar l" data-exs="-1" aria-label="Back">‹</button><div class="bkexsc">${F.map(card).join('')}</div><button type="button" class="bkexar r" data-exs="1" aria-label="More">›</button></div></section>`).join(''):'<p class="pfpsub">Nothing here yet.</p>'}`;
  el.querySelectorAll('[data-exk]').forEach(b=>b.onclick=()=>{S.k=b.dataset.exk;bkExplore(el)});
@@ -16787,7 +16828,7 @@ async function viewCollections(){
  <section class="bkcol bkc2 sl${bkFold('c2')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c2" aria-expanded="${!bkFold('c2')}"><h2>Lots <span>· ${nLots}</span></h2>${ICHEV(1)}</button></div>
  <div class="bkcb">${nLots?`<p class="bklab">For sale lots · ${LS.length}</p>${LS.map(c=>bkRow2(c,CC.get(c.id))).join('')||'<p class="bklnone">None yet.</p>'}<p class="bklab">Want list lots · ${LW.length}</p>${LW.map(c=>bkRow2(c,CC.get(c.id))).join('')||'<p class="bklnone">None yet.</p>'}`:emp(0)}</div></section>
  <section class="bkcol bkc3 wt${bkFold('c3')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c3" aria-expanded="${!bkFold('c3')}"><h2>Individual listings <span>· ${nLst}</span></h2>${ICHEV(1)}</button></div>
- <div class="bkcb">${nLst?[['Selling',PS],['Wanting',PW]].map(([l,L])=>`<p class="bklab">${l} · ${L.length}</p>${L.map(x=>`<a class="bkli" href="${x.href||'#'}"><span class="bklia">${x.art?svgU(x.art):''}</span><span class="bklit"><b>${esc(x.t||'')}</b><small>${esc(x.mk||'')}</small><i class="${x.from?'bmfrom':'bmone'}">${x.from?'From '+esc(x.from.name):'Single listing'}</i></span><b class="bkliv">${x.open?'Open':money(x.p||0)}</b></a>`).join('')||'<p class="bklnone">None yet.</p>'}`).join(''):'<p class="bklnone">No single listings yet. Post an item from its page, or post a basket in each market, and each piece shows here.</p>'}</div></section>
+ <div class="bkcb">${nLst?[['Selling',PS],['Wants',PW]].map(([l,L])=>`<p class="bklab">${l} · ${L.length}</p>${L.map(x=>`<a class="bkli" href="${x.href||'#'}"><span class="bklia">${x.art?svgU(x.art):''}</span><span class="bklit"><b>${esc(x.t||'')}</b><small>${esc(x.mk||'')}</small><i class="bmone">${x.from?'Part of '+esc(bkLotNm(x.from.name)):'Single listing'}</i></span><b class="bkliv">${x.open?'Open':money(x.p||0)}</b></a>`).join('')||'<p class="bklnone">None yet.</p>'}`).join(''):'<p class="bklnone">No single listings yet. Post an item from its page, or post a basket in each market, and each piece shows here.</p>'}</div></section>
  ${done.length?`<section class="bkcol bkc4${bkFold('c4')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c4" aria-expanded="${!bkFold('c4')}"><h2>Done <span>· ${done.length}</span></h2>${ICHEV(1)}</button></div><div class="bkcb">${done.map(c=>bkRow2(c,CC.get(c.id))).join('')}</div></section>`:''}</div>`}
  <section class="bkex" id="bkex" aria-label="Explore baskets across markets"><p class="pfpsub">Gathering baskets…</p></section>
  <p class="note">Values use each item's fair value in its market; the month's change is simulated until there is real sales history.</p></div>`;
@@ -16810,6 +16851,10 @@ async function viewCollections(){
  app.querySelectorAll('.pfhh [data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
  app.querySelectorAll('.pfhh [data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
 }
+/* a collection card opens the member's Collection tab */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-ucoll]');if(a)st.memTabNext='colls'},true);
+/* the collection collage's arrows: one group at a time */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pccs]');if(!b)return;const t=b.parentElement.querySelector('.pccolt');if(!t)return;const c=t.querySelector('.pcc');t.scrollBy({left:(+b.dataset.pccs)*((c?c.offsetWidth:300)+12),behavior:'smooth'})});
 /* (JD, Dec 20 pm) Home's Start a want list: the new want list sheet, then its basket */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hmwant]');if(!b||b.closest('.ckunder,.ulapp,.ckpushl'))return;e.preventDefault();openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'})});
 /* (JD, Dec 20) tapping a chip in a tab's header filters the list under it; tap it again for everything */
@@ -16824,7 +16869,10 @@ function bkLst(SL,WL,CC,I){const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0
  const fromB=(L,W)=>L.filter(pcs).flatMap(c=>cc(c).live.map(x=>({key:'b'+c.id+':'+x.k,t:x.t,art:x.art,href:x.href,p:cc(c).open?null:(x.ask||x.fair||0),open:cc(c).open,from:c,mk:mktOf(x.href).n,w:W})));
  const solo=W=>(st.posts||[]).filter(p=>p.side===(W?'bid':'sell')).map(p=>{const r=bkRefOf(p.href),it=I&&I[r];return {key:'p'+p.id,t:p.title,art:it&&it.art,href:p.href,p:p.open?null:p.price,open:!!p.open,from:null,mk:mktOf(p.href).n,w:W,id:p.id}});
  return {PS:[...fromB(SL,0),...solo(0)],PW:[...fromB(WL,1),...solo(1)]}}
-const bkAllHd=(id,ac,n,A)=>`<a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span><span class="bka2go">Click here</span>${ICHEV(1)}</a>`;
+/* (JD, Dec 20 pm) what you paid for an item: set in My collection, read from there by any basket it's in */
+const bkPaidOf=x=>(x&&x.mi&&x.mi.paid>0?x.mi.paid:0)||((((st.colls||[]).find(c=>c.all)||{items:[]}).items.find(i=>i.ref===(x&&x.r)&&!i.sold&&i.paid>0)||{}).paid||0);
+const bkLotNm=n=>/\blot$/i.test(String(n).trim())?String(n).trim():String(n).trim()+' lot';
+const bkAllHd=(id,ac,n,A)=>`<a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>`;
 /* (JD, Dec 20 pm) TAGS AND SUB-COLLECTIONS. A tag is yours alone: put any number on items in All my stuff to sort them. Make a tag a
    sub-collection and it gets photos, a line about it, its own message board, and can show on your profile (Private until you say) */
 const bkSubs=()=>st.subs||(st.subs=loadJ('ck-subs',{}));
@@ -16870,7 +16918,7 @@ function openSubColl(tag,redraw,its){const box=$('#intm'),S=bkSubs(),sc=S[tag];i
   box.hidden=false;
   const keep=()=>{const d=$('#scd');if(d)sc.desc=d.value.trim();bkSubsSave()};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{keep();box.hidden=true;redraw&&redraw()});
-  box.querySelectorAll('[data-scpub]').forEach(b=>b.onclick=()=>{keep();sc.pub=+b.dataset.scpub;bkSubsSave();draw();toast(sc.pub?`${tag} shows on your profile`:`${tag} is private`)});
+  box.querySelectorAll('[data-scpub]').forEach(b=>b.onclick=()=>{keep();sc.pub=+b.dataset.scpub;bkSubsSave();draw();toast(sc.pub?`${tag} marked Public. It shows to the community`:`${tag} marked Private. Now it doesn’t show to the community`)});
   bindPhSlots($('#scph'),sc.photos,5,'scp',()=>{keep();draw()});
   box.querySelectorAll('[data-scpost]').forEach(b=>b.onclick=()=>{const t=$('#scpt'),v=(t.value||'').trim();if(!v)return;if(langBlock(box,[['#scpt',v]],{}))return;keep();(st.collPosts[bid]=st.collPosts[bid]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();draw();toast('Posted')});
   box.querySelectorAll('[data-scdel]').forEach(b=>b.onclick=async()=>{if(!(await ckAsk({title:`Remove the ${tag} sub-collection?`,body:'Its photos and board go. The tag stays on your items.',ok:'Remove',danger:true})))return;delete S[tag];bkSubsSave();box.hidden=true;redraw&&redraw()})};
@@ -16892,14 +16940,14 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
  const LS=SL.filter(isLot),LW=WL.filter(isLot),{PS,PW}=bkLst(SL,WL,CC,I),psum=L=>L.reduce((t,x)=>t+(x.p||0),0);
  const card=(k,l,b,i,c)=>`<button type="button" class="bmc" role="tab" data-bmv="${k}"><small>${l}</small><b class="${c}">${b}</b><i>${esc(i)}</i></button>`;
  const cards=app.querySelector('.bmcards'),box=$('#bkmgr'),rt=app.querySelector('.bmright .bmrt'),allC=app.querySelector('.bkmgrw .bkall2');if(!cards||!box)return;
- cards.innerHTML=`<p class="bmlab">Lots <i>one lot, one price</i></p>`+card('lsale','For sale lots',money(sum(LS)),`${trN(LS.length,'lot')} · ${LS.filter(LV).length} live`,'k')+card('lwant','Want list lots',money(sum(LW)),`${trN(LW.length,'lot')} · ${trN(LW.reduce((t,c)=>t+cc(c).live.length,0),'want')}`,'c')
-  +`<p class="bmlab">Individual listings <i>one item, one price</i></p>`+card('isell','Selling',money(psum(PS)),`${trN(PS.length,'listing')}${PS.some(x=>x.from)?` · ${PS.filter(x=>x.from).length} from baskets`:''}`,'k')+card('iwant','Wanting',money(psum(PW)),`${trN(PW.length,'listing')}${PW.some(x=>x.from)?` · ${PW.filter(x=>x.from).length} from baskets`:''}`,'c')
+ cards.innerHTML=`<p class="bmlab">Your lots <i>one lot, one price</i></p>`+card('lsale','For sale lots',money(sum(LS)),`${trN(LS.length,'lot')} · ${LS.filter(LV).length} live`,'k')+card('lwant','Want list lots',money(sum(LW)),`${trN(LW.length,'lot')} · ${trN(LW.reduce((t,c)=>t+cc(c).live.length,0),'want')}`,'c')
+  +`<p class="bmlab">Your individual listings <i>one item, one price</i></p>`+card('isell','Selling',money(psum(PS)),`${trN(PS.length,'listing')}${PS.some(x=>x.from)?` · ${PS.filter(x=>x.from).length} part of lots`:''}`,'k')+card('iwant','Wants',money(psum(PW)),`${trN(PW.length,'listing')}${PW.some(x=>x.from)?` · ${PW.filter(x=>x.from).length} part of lots`:''}`,'c')
   +`<div class="bmfoot"><button type="button" class="bmdone" data-bmv="done">Done <b>${done.length}</b> <small>sold or filled</small></button></div>`;
  const draw=()=>{const v=M.v,isC=v==='coll',isL=v==='isell'||v==='iwant',isW=v==='lwant'||v==='iwant';
   cards.querySelectorAll('[data-bmv]').forEach(b=>{const on=b.dataset.bmv===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(allC)allC.classList.toggle('on',isC);
   if(rt)rt.textContent=isC?'My collection':isL?'Your listings':v==='done'?'Done':'Your lots';
   let FB,body,head,ttl,cnt,ph='your lots',hcls='',mkBar='',under='';const RT=app.querySelector('.bmright');if(RT)RT.classList.toggle('cvon',isC);{const W2=app.querySelector('.bkmgrw');if(W2)W2.classList.toggle('cvon',isC)}const q=M.q.trim().toLowerCase();
-  if(isC){FB=[['all','All',items.length],['pub','Public',items.filter(pub).length],['priv','Private',items.filter(x=>!pub(x)).length],['lot','In a basket',items.filter(inLot).length],['nolot','Not in a basket',items.filter(x=>!inLot(x)).length],['nopaid','No Paid price',items.filter(x=>!paid(x)).length]];
+  if(isC){FB=[['all','All',items.length],['pub','Public',items.filter(pub).length],['priv','Private',items.filter(x=>!pub(x)).length],['lot','In basket',items.filter(inLot).length],['nolot','No basket',items.filter(x=>!inLot(x)).length],['nopaid','Needs Paid Price',items.filter(x=>!paid(x)).length]];
    if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your collection';hcls=' it';
    /* (JD, Dec 20 pm) markets to show, picked in a pop-up; and tags: an item's tags, a Tags row to filter by one, a tag made into a sub-collection */
    const mkn=x=>mktOf(x.href).n,MKC=new Map();items.forEach(x=>{const m=mkn(x);MKC.set(m,(MKC.get(m)||0)+1)});M.mk=(M.mk||[]).filter(m=>MKC.has(m));
@@ -16908,20 +16956,20 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
    if(M.mk.length)L=L.filter(x=>M.mk.includes(mkn(x)));if(M.tag)L=L.filter(x=>tgOf(x).includes(M.tag));
    if(q)L=L.filter(x=>(x.t+' '+(x.sub||'')+' '+tgOf(x).join(' ')).toLowerCase().includes(q));
    L=[...L].sort(M.s==='name'?(a,b)=>a.t.localeCompare(b.t):M.s==='new'?(a,b)=>b.k-a.k:(a,b)=>(b.fair||0)-(a.fair||0));
-   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Each item','In basket','Showing','Paid','Value'];
+   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Each item','In basket','Showing','Price paid','Value'];
    const SB=bkSubs(),cntT=t=>items.filter(x=>tgOf(x).includes(t)).length;
-   mkBar=`<button type="button" class="bmmk${M.mk.length?' on':''}" data-bmmk="1" aria-expanded="${!!M.mkOpen}">Markets${M.mk.length?` <em>${M.mk.length}</em>`:''} <i aria-hidden="true">▾</i></button>`
-    +(M.mkOpen?`<div class="bmmkpop" role="dialog" aria-label="Show markets"><b>Show markets</b><small>Pick one or more. Your collection shows only those.</small><label class="bmmkq"><span aria-hidden="true">⌕</span><input type="search" data-bmmkq value="${esc(M.mkq||'')}" placeholder="Find a market" aria-label="Find a market"></label><div class="bmmkc">${[...MKC].filter(([m])=>!M.mkq||m.toLowerCase().includes(M.mkq.toLowerCase())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([m,n])=>`<button type="button" class="${M.mk.includes(m)?'on':''}" data-bmmkc="${esc(m)}" aria-pressed="${M.mk.includes(m)}">${esc(m)}<i>${n}</i></button>`).join('')}</div><div class="bmmkft"><button type="button" data-bmmkclr="1">Clear</button><button type="button" class="go" data-bmmkok="1">Show ${trN(M.mk.length?items.filter(x=>M.mk.includes(mkn(x))).length:items.length)}</button></div></div>`:'');
-   under=(M.mk.length?`<div class="bmmkon">${M.mk.map(m=>`<button type="button" data-bmmkx="${esc(m)}" aria-label="Stop showing only ${esc(m)}">${esc(m)} <i aria-hidden="true">×</i></button>`).join('')}</div>`:'')
+   mkBar=`<button type="button" class="bmmk${M.mk.length?' on':''}" data-bmmk="1" aria-expanded="${!!M.mkOpen}">Markets${M.mk.length?` <em>${M.mk.length}</em>`:''} <i aria-hidden="true">▾</i></button>`;
+   under=(M.mkOpen?`<div class="bmmkpop" role="dialog" aria-label="Show markets"><b>Show markets</b><small>Pick one or more. Your collection shows only those.</small><label class="bmmkq"><span aria-hidden="true">⌕</span><input type="search" data-bmmkq value="${esc(M.mkq||'')}" placeholder="Find a market" aria-label="Find a market"></label><div class="bmmkc">${[...MKC].filter(([m])=>!M.mkq||m.toLowerCase().includes(M.mkq.toLowerCase())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([m,n])=>`<button type="button" class="${M.mk.includes(m)?'on':''}" data-bmmkc="${esc(m)}" aria-pressed="${M.mk.includes(m)}">${esc(m)}<i>${n}</i></button>`).join('')}</div><div class="bmmkft"><button type="button" data-bmmkclr="1">Clear</button><button type="button" class="go" data-bmmkok="1">Show ${trN(M.mk.length?items.filter(x=>M.mk.includes(mkn(x))).length:items.length)}</button></div></div>`:'')
+    +(M.mk.length?`<div class="bmmkon">${M.mk.map(m=>`<button type="button" data-bmmkx="${esc(m)}" aria-label="Stop showing only ${esc(m)}">${esc(m)} <i aria-hidden="true">×</i></button>`).join('')}</div>`:'')
     +`<div class="bmtags"><b>Tags</b>${TG.map(t=>`<button type="button" class="${M.tag===t?'on':''}${SB[t]?' sub':''}" data-bmtag="${esc(t)}" aria-pressed="${M.tag===t}">${esc(t)}<i>${cntT(t)}</i></button>`).join('')}<button type="button" class="nw" data-bmtagnew="1">＋ New tag</button></div>`
     +(M.tag?`<div class="bmsub">${SB[M.tag]?`<span><b>${esc(M.tag)}</b> is a sub-collection · ${trN(cntT(M.tag))} · ${SB[M.tag].pub?'Public':'Private'} · ${trN((SB[M.tag].photos||[]).length,'photo')}</span><button type="button" class="go" data-bmsubopen="1">Open sub-collection ›</button>`:`<span>Items tagged <b>${esc(M.tag)}</b>. Make it a sub-collection to give it photos, a message board, and show it on your profile.</span><button type="button" class="go" data-bmsubmk="1">Make a sub-collection</button>`}</div>`:'');
    body=L.map(x=>{const lot=myBaskets().find(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r));return `<div class="bmr it"><input type="checkbox" data-bmsel="${x.k}" aria-label="Pick ${esc(x.t)}"${SEL.has(x.k)?' checked':''}><a class="bmart" href="${x.href||'#'}">${svgU(x.art)}</a><div class="bmtx"><a href="${x.href||'#'}"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></a><span class="bmtgs">${tgOf(x).map(t=>`<i>${esc(t)}</i>`).join('')}<button type="button" data-bmtg="${x.k}" aria-label="Tags for ${esc(x.t)}">＋ tag</button></span></div><span class="bms ${lot?'zl':'zn bmnone2'}">${lot?esc(lot.name):'Not in a basket'}</span><span class="bms bmsh ${pub(x)?'zp':'zv'}">${pub(x)?'Public':'Private'}</span><span class="bmu">${paid(x)?money(x.mi.paid):'<em>Not set</em>'}</span><b class="bmv">${money(x.fair)}</b></div>`}).join('')||`<p class="bmnone">Nothing here${q||M.mk.length||M.tag?' matches':''}.</p>`}
-  else if(isL){const L0=v==='isell'?PS:PW;FB=[['all','All',L0.length],['bk','From a basket',L0.filter(x=>x.from).length],['one','Single',L0.filter(x=>!x.from).length]];
+  else if(isL){const L0=v==='isell'?PS:PW;FB=[['all','All',L0.length],['bk','Part of a lot',L0.filter(x=>x.from).length],['one','Single',L0.filter(x=>!x.from).length]];
    if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your listings';
    let L=L0.filter(x=>M.f==='all'||(M.f==='bk'&&x.from)||(M.f==='one'&&!x.from));if(q)L=L.filter(x=>(x.t+' '+(x.from?x.from.name:'')).toLowerCase().includes(q));
    L=[...L].sort(M.s==='name'?(a,b)=>a.t.localeCompare(b.t):M.s==='new'?(a,b)=>String(b.key).localeCompare(String(a.key)):(a,b)=>(b.p||0)-(a.p||0));
-   ttl=v==='isell'?'Selling':'Wanting';cnt=trN(L0.length,'listing');head=['','Listing','From','Market','Price'];
-   const row=x=>`<a class="bmr" href="${x.href||'#'}"><span></span><span class="bmart">${x.art?svgU(x.art):'<i class="bmnoart"></i>'}</span><span class="bmtx"><b>${esc(x.t||'')}</b><small>${x.w?'Want':'For sale'} · Live</small></span><span class="bms zf">${x.from?`<i class="bmfrom">${esc(x.from.name)}</i>`:'<i class="bmone">Single listing</i>'}</span><span class="bmu">${esc(x.mk||'')}</span><b class="bmv">${x.open?'Open':money(x.p||0)}</b></a>`;
+   ttl=v==='isell'?'Selling':'Wants';cnt=trN(L0.length,'listing');head=['','Listing','Part of','Market','Price'];
+   const row=x=>`<a class="bmr" href="${x.href||'#'}"><span></span><span class="bmart">${x.art?svgU(x.art):'<i class="bmnoart"></i>'}</span><span class="bmtx"><b>${esc(x.t||'')}</b><small>${x.w?'Want':'For sale'} · Live</small></span><span class="bms zf">${x.from?`<i class="bmone bmpart">${esc(bkLotNm(x.from.name))}</i>`:'<i class="bmone">Single listing</i>'}</span><span class="bmu">${esc(x.mk||'')}</span><b class="bmv">${x.open?'Open':money(x.p||0)}</b></a>`;
    if(M.f==='bk'){const G=[...new Set(L.map(x=>x.from))];
     body=G.map(c=>{const R=L.filter(x=>x.from===c);return `<div class="bmg"><div class="bmgh"><a class="bmgt" href="#basket-${esc(c.id)}"><b>${esc(c.name)}</b><span>· ${trN(R.length,'listing')} · Live in Each Market</span></a><em>${money(R.reduce((t,x)=>t+(x.p||0),0))}</em><a class="bmgo" href="#basket-${esc(c.id)}">Open basket ›</a><button type="button" class="bmgm" data-bmgm="${esc(c.id)}" aria-label="More for ${esc(c.name)}" aria-haspopup="menu">⋯</button></div>${R.map(row).join('')}</div>`}).join('')}
    else body=L.map(row).join('');
@@ -16939,8 +16987,8 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
     ||(base.length?`<p class="bmnone">Nothing here${q?' matches':''}.</p>`:v==='lsale'?`<div class="bmempty"><p>No lots for sale yet. Pick items from your collection, set one price, and post them as a lot.</p><button type="button" class="bkcta" data-newcoll="1">Start a for sale lot</button></div>`:v==='lwant'?`<div class="bmempty"><p>No want list lots yet. List what you’re after and one price for the lot, post it, and sellers come to you.</p><button type="button" class="bkcta" data-newwant="1">Start a want list</button></div>`:`<p class="bmnone">Nothing done yet. Baskets that sell or fill land here.</p>`)}
   const sel=isC?[...SEL].filter(k=>items.some(x=>x.k===k)):[];
   box.innerHTML=`<div class="bmh"><h3>${ttl} <span>${cnt}</span></h3><label class="bmsort"><span class="sr">Sort</span><select data-bms>${[['val',isL?'Price':'Value'],['new','Newest'],['name','Name']].map(([k,l])=>`<option value="${k}"${M.s===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
-   <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="Search ${ph}" aria-label="Search"></label>${mkBar}${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>${under}
-   ${sel.length?`<div class="bmsel"><b>${sel.length} picked</b><button type="button" class="go" data-bmact="sell">Sell together</button><button type="button" data-bmact="${sel.every(k=>pub(items.find(x=>x.k===k)))?'priv':'pub'}">${sel.every(k=>pub(items.find(x=>x.k===k)))?'Make private':'Make public'}</button><button type="button" class="x" data-bmact="clear">Clear</button></div>`:''}
+   <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="${isC?'Search':'Search '+ph}" aria-label="Search ${ph}"></label>${mkBar}${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>${under}
+   ${sel.length?`<div class="bmsel"><b>${sel.length} picked</b>${sel.length===1?`<button type="button" class="go" data-bmact="one">${(MS().items[sel[0]]||{}).pub?'Listed · take off':'Sell'}</button><button type="button" data-bmact="sell">Add to basket</button>`:'<button type="button" class="go" data-bmact="sell">Add to basket</button>'}<button type="button" data-bmact="${sel.every(k=>pub(items.find(x=>x.k===k)))?'priv':'pub'}">${sel.every(k=>pub(items.find(x=>x.k===k)))?'Make private':'Make public'}</button><button type="button" class="x" data-bmact="clear">Clear</button></div>`:''}
    <div class="bmhead${hcls}" aria-hidden="true">${head.map(h=>`<span>${h}</span>`).join('')}<span></span></div><div class="bmlist">${body}</div>`;
   box.querySelectorAll('[data-bmf]').forEach(b=>b.onclick=()=>{M.f=b.dataset.bmf;draw()});
   const qi=box.querySelector('[data-bmq]');if(qi)qi.oninput=()=>{M.q=qi.value;const p=qi.selectionStart;draw();const n2=box.querySelector('[data-bmq]');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
@@ -16949,7 +16997,8 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
   box.querySelectorAll('[data-bmact]').forEach(b=>b.onclick=()=>{const a=b.dataset.bmact,K=[...SEL];
    if(a==='clear'){SEL.clear();draw();return}
    if(a==='sell'){SEL.clear();bkCopyMove(MS(),()=>rer(),K);return}
-   const mc=MS();K.forEach(k=>{const it=mc.items[k];if(!it)return;if(a==='priv')it.priv=1;else delete it.priv});saveColls();SEL.clear();toast(a==='priv'?'Private. Off your profile':'Public. On your profile');rer()});
+   if(a==='one'){const k=K[0],mc=MS();SEL.clear();bkIdxP().then(()=>bkPubSheet({id:mc.id,k,key:bkPKey(mc,k)},()=>rer()));return}
+   const mc=MS();K.forEach(k=>{const it=mc.items[k];if(!it)return;if(a==='priv')it.priv=1;else delete it.priv});saveColls();SEL.clear();toast(a==='priv'?'Marked Private. Now it doesn’t show to the community':'Marked Public. It shows to the community');rer()});
   box.querySelectorAll('[data-bmmk]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.mkOpen=!M.mkOpen;draw();const i=box.querySelector('[data-bmmkq]');if(i&&!PHONE_L())i.focus()});
   box.querySelectorAll('[data-bmmkc]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.dataset.bmmkc;M.mk=M.mk.includes(m)?M.mk.filter(x=>x!==m):[...M.mk,m];draw()});
   box.querySelectorAll('[data-bmmkx]').forEach(b=>b.onclick=()=>{M.mk=M.mk.filter(x=>x!==b.dataset.bmmkx);draw()});
@@ -17079,23 +17128,33 @@ async function marketLots(mkt,refOk){const B=[...myBaskets(),...commBaskets()].f
 const MPLOT={retro:r=>/^(g|hw):/.test(r)&&gmOf(PK[r.split(':')[1]])==='retro',modern:r=>/^(g|hw):/.test(r)&&gmOf(PK[r.split(':')[1]])==='modern',pinball:r=>r.startsWith('pm:'),arcade:r=>r.startsWith('arc:'),phones:r=>r.startsWith('phn:'),funko:r=>r.startsWith('fk:'),pokemon:r=>r.startsWith('pkmn:'),mtg:r=>r.startsWith('mtg:'),cars:r=>r.startsWith('car:')};
 const MPLOTG={retro:'Every console',modern:'Every console',pinball:'Every maker',arcade:'Every maker',phones:'Every brand',funko:'Every line',pokemon:'Every set',mtg:'Every set',cars:'Every make'};
 async function mpLots(key){const fx=key.startsWith('fx-')&&FXT[key.slice(3)],ok=MPLOT[key]||(fx?r=>r.startsWith('fx:'):null);if(!ok)return [];
- const B=[...myBaskets(),...commBaskets()].filter(c=>bkOnMkt(c)&&bkMode(c)!=='pieces'&&c.refs.length&&c.refs.every(ok));if(!B.length)return [];
+ const B=[...myBaskets(),...commBaskets()].filter(c=>bkOnMkt(c)&&bkMode(c)!=='pieces'&&c.refs.length&&c.refs.every(ok));
  const I=await collInfo([...new Set(B.flatMap(c=>c.refs))]);
- return B.map(c=>({c,cc:bkCalc(c,I)})).filter(({c,cc})=>bkIsLot(c,cc)&&(!fx||cc.live.every(x=>x.kind===fx.n))).map(o=>({...o,g:bkMkts(o.cc.live)[0]}))}
+ const out=B.map(c=>({c,cc:bkCalc(c,I)})).filter(({c,cc})=>bkIsLot(c,cc)&&(!fx||cc.live.every(x=>x.kind===fx.n))).map(o=>({...o,g:bkMkts(o.cc.live)[0]}));out.colls=await mpColls(key,ok);return out}
+/* (JD, Dec 20 pm) what members own in this market, one card each, no prices */
+async function mpColls(key,ok){const CB=commAll().filter(c=>c.side!=='want'&&c.owner&&c.refs.some(ok));if(!CB.length)return [];const I=await collInfo([...new Set(CB.flatMap(c=>c.refs))]);
+ const O=new Map();CB.forEach(c=>bkCalc(c,I).live.forEach(x=>{if(!ok(x.r))return;let o=O.get(c.owner);if(!o){o={owner:c.owner,its:[],seen:new Set()};O.set(c.owner,o)}if(!o.seen.has(x.r)){o.seen.add(x.r);o.its.push(x)}}));
+ return [...O.values()].filter(o=>o.its.length>=2).sort((a,b)=>b.its.length-a.its.length)}
 const lotAge=d=>!d?'today':d===1?'yesterday':d<7?d+' days ago':Math.floor(d/7)===1?'a week ago':Math.floor(d/7)+' weeks ago';
 function lotRow({c,cc,g}){const W=bkWant(c),n=cc.live.length,mi=2+Math.floor(rng('lotd'+c.id)()*22);
  return `<a class="lotr ${W?'wt':'sl'}" href="#basket-${esc(c.id)}"><span class="lotart lotra n${Math.min(4,n)}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${svgU(x.art)}</span>`).join('')}${n>4?`<i class="lotn">+${n-4}</i>`:''}</span><span class="lotb"><span class="lotk">${W?'Wanted lot':'Lot'} · ${trN(n,'piece')} · <b class="lot1p">one price</b>${g?' · '+esc(g):''}</span><b class="lott">${esc(lotName(c,cc))}</b><span class="lotp"><b>${askT(cc)}</b>${cc.save>0&&!W?`<i>${cc.save}% under fair value</i>`:''}</span><small>${c.mine?'Your lot':`${esc(c.owner)} · ${mi} mi · ${lotAge(c.days||0)}`}</small></span></a>`}
 /* any member basket as a row: a lot shows its price, a showcase what it's worth */
 function bkAnyRow(c,cc){if(bkIsLot(c,cc))return lotRow({c,cc,g:bkMkts(cc.live)[0]});const W=bkWant(c),n=cc.live.length,LV=bkOnMkt(c)&&!cc.done;
  return `<a class="lotr sc" href="#basket-${esc(c.id)}"><span class="lotart lotra n${Math.min(4,Math.max(1,n))}" aria-hidden="true">${cc.live.slice(0,4).map(x=>`<span>${svgU(x.art)}</span>`).join('')}${n>4?`<i class="lotn">+${n-4}</i>`:''}</span><span class="lotb"><span class="lotk">${LV?(W?'Wanted, piece by piece':'For sale, piece by piece'):W?'Wishlist':'Showcase'} · ${trN(n,'piece')}</span><b class="lott">${esc(c.name)}</b><span class="lotp"><b>${LV&&cc.ask!=null?askT(cc):'about '+money(cc.fairLive)}</b></span><small>${c.mine?'Yours':esc(c.owner)} · ${lotAge(c.days||0)}</small></span></a>`}
-function mpLotsTab(key,L,E,S){const C=MPCFG[key],side=S.ls||'sale',A=E?[]:L,SL=A.filter(o=>!bkWant(o.c)),WL=A.filter(o=>bkWant(o.c)),B=side==='want'?WL:SL;
+function mpCollsTab(key,CL,S,nS,nW){const sh=S.lshown||10;
+ const row=o=>{const n=o.its.length;return `<a class="lotr coll" href="#u-${uslug(o.owner)}" data-ucoll="1"><span class="lotart lotra n${Math.min(4,n)}" aria-hidden="true">${o.its.slice(0,4).map(x=>`<span>${svgU(x.art)}</span>`).join('')}${n>4?`<i class="lotn">+${n-4}</i>`:''}</span><span class="lotb"><span class="lotk">Collection · ${trN(n,'piece')}</span><b class="lott">${esc(o.owner)}’s collection</b><span class="lotp"><b>Prices aren’t shown</b></span><small>${esc(o.owner)} · on their profile</small></span></a>`};
+ return `<div class="mplots"><div class="mplbar"><div class="seg mplseg" role="tablist" aria-label="Lots or collections">${[['sale','For sale',nS],['want','Wanted',nW],['coll','Collections',CL.length]].map(([k,l,n])=>`<button type="button" role="tab" data-mpls="${k}" class="${k==='coll'?'on':''}" aria-selected="${k==='coll'}">${l} <small>${n}</small></button>`).join('')}</div></div>
+  <p class="mplrule"><b>Collections.</b> What members own in this market. They aren’t for sale as a lot: open one and tap a piece to see if it’s listed.</p>
+  ${CL.length?`<div class="lotrs">${CL.slice(0,sh).map(row).join('')}</div>${CL.length>sh?`<div class="mplmore"><button type="button" class="pbtn" data-mplmore="1">Show ${Math.min(10,CL.length-sh)} more</button></div>`:''}`:`<div class="mplemp"><p><b>No collections here yet.</b></p><p class="small">Members’ collections show here once they own things in this market.</p></div>`}</div>`}
+function mpLotsTab(key,L,E,S){const C=MPCFG[key],side=S.ls||'sale',A=E?[]:L,SL=A.filter(o=>!bkWant(o.c)),WL=A.filter(o=>bkWant(o.c)),B=side==='want'?WL:SL,CL=E?[]:(L&&L.colls)||[];
+ if(side==='coll')return mpCollsTab(key,CL,S,SL.length,WL.length);
  const G=new Map();B.forEach(o=>G.set(o.g,(G.get(o.g)||0)+1));if(S.lg&&!G.has(S.lg))S.lg='';
  const SO=side==='want'?[['high','Highest bid'],['new','Newest'],['big','Most pieces']]:[['deal','Best deal'],['low','Lowest price'],['high','Highest price'],['new','Newest'],['big','Most pieces']];
  if(!SO.some(x=>x[0]===S.lsort))S.lsort=SO[0][0];
  const by={deal:(a,b)=>b.cc.save-a.cc.save,low:(a,b)=>a.cc.ask-b.cc.ask,high:(a,b)=>b.cc.ask-a.cc.ask,new:(a,b)=>(a.c.mine?-1:b.c.mine?1:(a.c.days||0)-(b.c.days||0)),big:(a,b)=>b.cc.live.length-a.cc.live.length};
  const X=(S.lg?B.filter(o=>o.g===S.lg):B).slice().sort(by[S.lsort]),sh=S.lshown||10;
  const W=side==='want',n2=C.n2||'items';
- return `<div class="mplots"><div class="mplbar"><div class="seg mplseg" role="tablist" aria-label="Lots for sale or wanted">${[['sale','For sale',SL.length],['want','Wanted',WL.length]].map(([k,l,n])=>`<button type="button" role="tab" data-mpls="${k}" class="${side===k?'on':''}" aria-selected="${side===k}">${l} <small>${n}</small></button>`).join('')}</div>
+ return `<div class="mplots"><div class="mplbar"><div class="seg mplseg" role="tablist" aria-label="Lots for sale or wanted">${[['sale','For sale',SL.length],['want','Wanted',WL.length],['coll','Collections',CL.length]].map(([k,l,n])=>`<button type="button" role="tab" data-mpls="${k}" class="${side===k?'on':''}" aria-selected="${side===k}">${l} <small>${n}</small></button>`).join('')}</div>
   ${G.size>1||B.length>1?`<div class="mplmenus">${G.size>1?`<label class="mpsel mplcons"><span class="vh">Narrow the lots</span><span class="mplv" aria-hidden="true">${esc(S.lg||MPLOTG[key]||'Everything')}</span><select data-mplg="1"><option value=""${S.lg?'':' selected'}>${MPLOTG[key]||'Everything'}</option>${[...G].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([g,n])=>`<option value="${esc(g)}"${S.lg===g?' selected':''}>${esc(g)} · ${n}</option>`).join('')}</select></label>`:'<span></span>'}${B.length>1?`<label class="mpsel mplsort"><span class="vh">Sort lots</span><span class="mplv" aria-hidden="true">${esc((SO.find(o=>o[0]===S.lsort)||SO[0])[1])}</span><select data-mplsort="1">${SO.map(([v,l])=>`<option value="${v}"${S.lsort===v?' selected':''}>${l}</option>`).join('')}</select></label>`:''}</div>`:''}</div>
   <p class="mplrule"><b>One lot, one price.</b> ${W?'A wanted lot is one bid for everything in it. A seller fills it all.':'A lot sells as a whole: the buyer takes everything in it.'}</p>
   ${X.length?`<div class="lotrs">${X.slice(0,sh).map(lotRow).join('')}</div>${X.length>sh?`<div class="mplmore"><button type="button" class="pbtn" data-mplmore="1">Show ${Math.min(10,X.length-sh)} more</button></div>`:''}`
@@ -17195,7 +17254,7 @@ async function viewColl(id){
    <p class="pstat small" id="bkaskst" aria-live="polite">Fair value of ${W?'what you still want':'what is left'} is ${money(cc.fairLive)}. ${cc.fairLive?(cc.ask<cc.fairLive?`${W?'Your bid':'Your price'} is <b class="ok">${Math.round((1-cc.ask/cc.fairLive)*100)}% under</b>.`:cc.ask>cc.fairLive?`${W?'Your bid':'Your price'} is ${Math.round((cc.ask/cc.fairLive-1)*100)}% over.`:'You are at fair value.'):''} Changes save as you go.</p></div>
    <div class="bkbtns"><button type="button" class="pbtn" data-soldall="1">${W?'Bought the whole lot':'Sold the whole lot'}</button></div></div>`):''):'',photosH=mineC&&!W?`<div class="bkphm"><span class="bkphml">Basket photos <small>${PH.length} of ${BKMAXPH}. The first one is the cover. Item photos join the slideshow too.</small></span><div class="bkphs">${PH.map((u,k)=>`<div class="bkph"><img src="${u}" alt="Basket photo ${k+1}"><span class="bkphact">${k?`<button type="button" data-phcov="${k}" aria-label="Make photo ${k+1} the cover">Set cover</button>`:'<i>Cover</i>'}<button type="button" data-phrm="${k}" aria-label="Remove photo ${k+1}">×</button></span></div>`).join('')}${PH.length<BKMAXPH?`<label class="bkph add"><input type="file" accept="image/*" multiple id="clphin"><span aria-hidden="true">+</span><small>Add photos</small></label>`:''}</div></div>`:'';
  const rk=st.pfRange||'1M',[rD,rN]=PFR[rk];const SPK=pfSpark(cc.live,rD,rN);const dV=SPK.last-SPK.first,dP=SPK.first?dV/SPK.first:0;
- const PD=cc.live.filter(x=>x.mi&&x.mi.paid>0),paidT=PD.reduce((s2,x)=>s2+x.mi.paid,0),paidV=PD.reduce((s2,x)=>s2+(x.fair||0),0);
+ const PD=cc.live.filter(x=>bkPaidOf(x)>0),paidT=PD.reduce((s2,x)=>s2+bkPaidOf(x),0),paidV=PD.reduce((s2,x)=>s2+(x.fair||0),0);
  const pct=v=>`${v>0?'+':v<0?'−':''}${Math.abs(v*100).toFixed(1)}%`,dol=v=>`${v>0?'+':v<0?'−':''}${money(Math.abs(Math.round(v)))}`;
  const sortK=st.pfSort||'value',filK='all'/* (JD, Dec 19) Rising / Falling are sorts now */;
  let HL=cc.live.map(x=>({x,ch:pfChg(x,rD)}));
@@ -17207,6 +17266,8 @@ async function viewColl(id){
   I_SELL=IC('<path d="M3.5 12.5 V4.5 H11.5 L20 13 L12.5 20.5 Z"/><circle cx="8" cy="8.5" r="1.4"/>'),I_DEL=IC('<path d="M5 7 H19 M9.5 7 V4.5 H14.5 V7 M7 7 L8 20 H16 L17 7"/>'),
   I_OK=IC('<path d="M5 12.5 L10 17 L19 7.5"/>'),I_GEAR=IC('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>');
  const sw2=x=>W?{k:'sold',l:'Found it',i:I_OK}:open?{k:'sold',l:'Sold it',i:I_OK}:{k:'sell',l:'Sell',i:I_SELL};
+ /* (JD, Dec 20 pm) what you paid is set only in My collection (All my stuff); a basket shows it, read from there */
+ const ALLC=mineC&&mineC.all,pdOf=bkPaidOf;
  const pfPdB=(x,pd)=>{if(pd){const d=(x.fair||0)-pd;return `<button type="button" class="pfpdb set" data-pfpaid="${x.k}"><small>What I paid</small><b>${money(pd)}</b><i class="${d>0?'up':d<0?'dn':''}">${dol(d)}</i></button>`}
   const R=pfRef(x);return `<button type="button" class="pfpdb need" data-pfpaid="${x.k}"><small>What I paid</small><b>Please set</b><i>${R.l==='Last market price'?'Last sold':esc(R.l)} ${money(R.p)}</i></button>`};
  /* (JD, Dec 19) All my stuff: each item Public (on your profile's collection) or Private; Public unless you switch it */
@@ -17214,18 +17275,18 @@ async function viewColl(id){
  const pfPost=x=>x&&x.href&&!x.sold?(st.posts||[]).find(p=>p.href===x.href&&p.side===(W?'bid':'sell')):null;
  /* (JD, Dec 19) an item you have up in its market (a want or a listing of your own) says so in your basket */
  const pfPosted=x=>{const p=pfPost(x)||(x&&!x.sold&&x.mi&&x.mi.pub?{price:x.mi.ask||0,open:0}:null);return p?`<i class="pfposted ${W?'w':'s'}" title="${W?'Your want':'Your listing'}${p.open?'':' at '+money(p.price)} is up in the market">Posted in market</i>`:''};
- const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
+ const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=pdOf(x);
   return `<div class="pfr" data-k="${x.k}"><div class="pfra"><button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-pfrm="${x.k}">${I_DEL}<span>Remove</span></button></div>
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
-  <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>${W||x.sold||pd?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Paid? <b>Set</b></button>`}${pfPubB(x)}</span>
-  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':mItem('paid',pd?`Edit Paid Price: <b>(${money(pd)})</b>`:'Set Paid Price','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div>`};
+  <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>${W||x.sold||pd||!ALLC?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">What price did you pay?</button>`}${pfPubB(x)}</span>
+  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'What price did you pay?','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
  const pfView=(()=>{try{return localStorage.getItem('ck-pfview2')||'list'}catch(e){return 'list'}})()/* (JD, Dec 19) List is the default; a fresh key so earlier Preview picks don't carry over */;
- const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
+ const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=bkPaidOf(x);
   return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${svgU(x.art)}${L?'<i class="bxflag">Listed</i>':''}</a>
-  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${pfPosted(x)}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
+  <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${pfPosted(x)}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold||!ALLC?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}</small>`:''}
   <div class="pfpvact">${pfPubB(x)}<a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'Details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':mItem('paid',pd?`Edit Paid Price: <b>(${money(pd)})</b>`:'Set Paid Price','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div></article></div>`};
+  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'What price did you pay?','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div></article></div>`};
  const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${svgU(x.art)}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}${pfPosted(x)}</small>${W||x.sold||(x.mi&&x.mi.paid>0)?'':'<i class="bxpdr">Set price paid</i>'}</span></button>`;
  const UPA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
  const pfSplit=L=>`<div class="bxsp pfsplit"><div class="bxsl" role="list">${L.map(pfLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden>${UPA}</button><div class="bxsv" tabindex="0" aria-label="Item previews">${L.map(pfPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${L.length>1?'':' hidden'}>${UPA.replace('M6 15l6-6 6 6','M6 9l6 6 6-6')}</button></div></div>`;
@@ -17293,13 +17354,13 @@ async function viewColl(id){
  {const rp=app.querySelector('[data-bkrep]');if(rp)rp.onclick=()=>toast('Thanks. Our team will take a look')}
  app.querySelectorAll('[data-itd]').forEach(el=>{const f=e=>{if(e)e.preventDefault();const k=+el.dataset.itd,x=cc.its.find(y=>y.k===k);if(!x)return;
    const pc=open&&cc.pieces&&!x.sold?(W&&bkMode(c)!=='pieces'?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask):null;const card=el.closest('.clit,.bxr,.bxtile,.pfr');const ab=card&&card.querySelector('[data-askpc],[data-sold],[data-itph]');
-   const own=mineC&&!W&&!x.sold,PH=x.phs||[],S=[...PH.map(u=>({src:u})),...(x.art?[{html:x.art}]:[])],pd=x.mi&&x.mi.paid>0?x.mi.paid:0,R=pfRef(x);
+   const own=mineC&&!W&&!x.sold,PH=x.phs||[],S=[...PH.map(u=>({src:u})),...(x.art?[{html:x.art}]:[])],pd=bkPaidOf(x),R=pfRef(x);
    const again=()=>{const e=app.querySelector(`[data-itd="${k}"]`);if(e)e.click()};
    openDetail({tone:W?'a':'b',title:x.t,tag:cond(x),sub:esc(x.sub),
     media:dtGal(S,x.t,own?(PH.length?`${I_PH}<span>${PH.length<ITMAXPH?'Add photos':'Photos'} · ${PH.length}/${ITMAXPH}</span>`:`${I_PH}<span>Add photos</span>`):''),
     bind:box=>{dtGalBind(box,S,x.t);const ph=box.querySelector('[data-dtph]');if(ph)ph.onclick=()=>openItemPhotos(mineC,k,x.t,()=>{re();setTimeout(again,60)});box.querySelectorAll('[data-dtpd]').forEach(b=>b.onclick=()=>setPaid(k,again))},
     quote:x.mi&&x.mi.note?x.mi.note:'',
-    rows:[...(own?[['What I paid',pd?`<button type="button" class="dtpd set" data-dtpd="1">${money(pd)} <i class="${x.fair-pd>0?'up':x.fair-pd<0?'dn':''}">${dol((x.fair||0)-pd)}</i><small>Change</small></button>`:`<button type="button" class="dtpd need" data-dtpd="1"><b>Please set</b><small>Tap to add it</small></button>`],[R.l,money(R.p)]]:[]),['Condition',esc(cond(x))],['Fair value',money(x.fair)],...(pc!=null?[[W?'Piece bid':'Single piece',money(pc)]]:[]),...(x.sold?[[W?'Found':'Sold',x.sold.p?money(x.sold.p):'Yes']]:[]),...(x.status==='pending'?[['Status','Pending review']]:[])],
+    rows:[...(own&&!ALLC?[['What I paid',pd?`${money(pd)} <small>· set in My collection</small>`:'<small>Set it in My collection</small>'],[R.l,money(R.p)]]:[]),...(own&&ALLC?[['What I paid',pd?`<button type="button" class="dtpd set" data-dtpd="1">${money(pd)} <i class="${x.fair-pd>0?'up':x.fair-pd<0?'dn':''}">${dol((x.fair||0)-pd)}</i><small>Change</small></button>`:`<button type="button" class="dtpd need" data-dtpd="1"><b>Please set</b><small>Tap to add it</small></button>`],[R.l,money(R.p)]]:[]),['Condition',esc(cond(x))],['Fair value',money(x.fair)],...(pc!=null?[[W?'Piece bid':'Single piece',money(pc)]]:[]),...(x.sold?[[W?'Found':'Sold',x.sold.p?money(x.sold.p):'Yes']]:[]),...(x.status==='pending'?[['Status','Pending review']]:[])],
     actions:[...(!mineC&&!x.sold&&((open&&cc.pieces)||(W&&c.vis==='show'))?[{label:W?'I have this one':'Ask about this piece',primary:true,run:()=>{const b=card.querySelector('[data-askpc]');if(b)b.click()}}]:[]),
      ...(mineC&&!x.sold&&(open||W)?[{label:W?'Found it':'Sold it',run:()=>{const b=card.querySelector('[data-sold]');if(b)b.click()}}]:[]),
      ...(x.href?[{label:'Open its market',href:x.href}]:[])]})};
@@ -17315,7 +17376,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pfview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-pfview2',b.dataset.pfview)}catch(e){}re()});
   /* (JD, Dec 19) your own basket's Preview: tapping a row brings its card into view, scrolling the cards moves the row highlight */
   if(pfView==='preview')bxSplitBind();
-  app.querySelectorAll('[data-pfpub]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const it=mineC.items[+b.dataset.pfpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();toast(it.priv?'Private. It’s off your profile':'Public. It shows on your profile');const on=!it.priv;app.querySelectorAll(`[data-pfpub="${b.dataset.pfpub}"]`).forEach(y=>{y.classList.toggle('on',on);y.setAttribute('aria-pressed',on);y.textContent=on?'Public':'Private'})});
+  app.querySelectorAll('[data-pfpub]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const it=mineC.items[+b.dataset.pfpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();toast(it.priv?'Marked Private. Now it doesn’t show to the community':'Marked Public. It shows to the community');const on=!it.priv;app.querySelectorAll(`[data-pfpub="${b.dataset.pfpub}"]`).forEach(y=>{y.classList.toggle('on',on);y.setAttribute('aria-pressed',on);y.textContent=on?'Public':'Private'})});
   {const pb=app.querySelector('[data-pfbd]');if(pb)pb.onclick=()=>{const b2=$('#cboard');if(b2){cbOpen(c,true);b2.scrollIntoView({behavior:'smooth',block:'start'})}}}
   {const ph=app.querySelector('[data-pfph]');if(ph)ph.onclick=()=>{const ps=$('#pfset'),g=app.querySelector('[data-pfset]');if(ps&&ps.hidden&&g)g.click();const f2=$('#clphin');if(f2)f2.click()}}
   {const g=app.querySelector('[data-bkgo]');if(g)g.onclick=()=>openGoLive(mineC,c,cc,re)}
@@ -17630,7 +17691,7 @@ function openNewColl(done,preset,opts){
  const box=$('#intm');const f={name:preset||'',side:(opts&&opts.side)||'have',vis:(opts&&opts.vis)||((opts&&opts.side)==='want'?'private':'show')};
  box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="nc-h"><div class="sheethd"><h2 id="nc-h">New basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <div class="ncsum" id="ncsum" aria-live="polite"></div>
- <p class="ncrule"><b>One lot, one price.</b> Set one price for the whole lot, and a buyer takes everything in it. Or piece it out when you post.</p><div class="pblk"><p class="plab">It holds</p><div class="bkside" role="radiogroup" aria-label="It holds">${[['want','Items I want','A want list, posted to each item’s market'],['have','Items I have','One lot, one price. Or piece it out']].map(([k,l,d])=>`<button type="button" role="radio" data-ns="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+ <div class="pblk"><p class="plab">It holds</p><div class="bkside" role="radiogroup" aria-label="It holds">${[['want','Items I want','A want list, posted to each item’s market'],['have','Items I have','One lot, one price. Or piece it out']].map(([k,l,d])=>`<button type="button" role="radio" data-ns="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
  <label class="pblk"><span class="plab">Name</span><input type="text" class="pin" id="ncn" maxlength="60" autocomplete="off" autocorrect="off" name="ck-basket-name" placeholder="" value="${esc(f.name)}"></label>
  <label class="pblk"><span class="plab">About it (optional)</span><textarea class="pin" id="ncd" rows="2" maxlength="200" placeholder="What ties it together"></textarea></label>
  <div class="bkvis sm" id="ncvis" hidden></div><p class="small ncnext" id="ncvn"></p>
@@ -17807,7 +17868,7 @@ function itemOwners(ref){if(!ref)return [];const out=[];const seen=new Set();
  COMMC.forEach(c=>{if(!bkWant(c)&&c.refs.includes(ref)&&!seen.has(c.owner)){seen.add(c.owner);out.push({n:c.owner,coll:c})}});
  const R=rng('own'+ref);const k=2+Math.floor(R()*5),base=out.length;for(let j=0;j<k*4&&out.length<base+k;j++){const n=PEOPLE[Math.floor(R()*PEOPLE.length)];if(!seen.has(n)){seen.add(n);out.push({n})}}
  return out}
-async function viewMember(slug,tab){
+async function viewMember(slug,tab){if(!tab&&st.memTabNext){tab=st.memTabNext;st.memTabNext=null}
  const n=memberNames().find(x=>uslug(x)===slug);if(!n){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>Member not found</h1><p class="lede"><a href="#baskets">Back to Baskets</a></p></div>`;return}
  const R=rng('memp'+n),S=memberStats(n),o=collOwner(n),shop=SHOPS.some(x=>x[0]===n)||PSHOPS.some(x=>x[0]===n);
  const pick=k=>{const a=[...MEMPOOL];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)};
