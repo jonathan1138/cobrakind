@@ -9300,6 +9300,21 @@ html body #app .mkgh>.mkgt:is(#zz#zz#zz,button) span{font:700 11.5px Inter,sans-
 @media(max-width:760px){html body #app .mkgh>.mkgt:is(#zz#zz#zz,button) b{font-size:16px!important}}
 html body #app .pcb .mkgh>.mkgt:is(#zz#zz#zz,button) b{font-size:15px!important}
 @media(max-width:760px){html body #app .pcb .mkg>.mkgh:is(#zz#zz#zz,div){padding:8px 10px!important}html body #app .pcb .mkgh>.mkgt:is(#zz#zz#zz,button) b{font-size:14.5px!important}html body #app .pcb .mkgh>.mkgt:is(#zz#zz#zz,button){gap:6px!important}html body #app .pcb .mkgh>.mkgo{font-size:0!important;gap:2px}html body #app .pcb .mkgh>.mkgo::before{content:'Market';font:500 12px Inter,sans-serif}}
+
+/* (JD, Dec 20) collection cards: white content (like the member stat boxes and lists), the grey market bands stay */
+html body #app .pccard:is(#zz#zz,section){background:#18223a!important}
+html[data-theme=light] body #app .pccard:is(#zz#zz,section){background:#000!important}
+html body #app .pccard>.mkg>.mkgh:is(#zz#zz#zz,div){background:rgba(255,255,255,.08)!important}
+
+/* (JD, Dec 20) What did you pay: a compact price field between the steppers, and Use Reference Price as a green button */
+html body .pdsheet .pdrow:is(#zz#zz,div){justify-content:center!important}
+html body .pdsheet .pdrow .pprice:is(#zz#zz,div){flex:0 0 auto!important;width:200px!important;justify-content:center!important;gap:2px!important}
+html body .pdsheet .pdrow .pprice input:is(#zz#zz,input){width:5ch!important;text-align:left!important}
+html body .pdsheet .pdref:is(#zz#zz,button){padding:8px 8px 8px 14px!important}
+html body .pdsheet .pdref i:is(#zz#zz,i){background:var(--up)!important;color:#04110a!important;font:700 14px Inter,sans-serif!important;padding:9px 16px;border-radius:999px;white-space:nowrap}
+@media(hover:hover){html body .pdsheet .pdref:hover i:is(#zz#zz,i){filter:brightness(1.08)}}
+html body .pdsheet .pdref span{white-space:nowrap}
+@media(max-width:760px){html body .pdsheet .pdref:is(#zz#zz,button){gap:6px!important;font-size:13px!important}html body .pdsheet .pdref i:is(#zz#zz,i){font-size:13px!important;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -10101,7 +10116,7 @@ function openPaid({x,paid,ref,refL,fair,save}){const box=$('#intm');const prev=d
  box.innerHTML=`<div class="sheet post pdsheet" role="dialog" aria-modal="true" aria-labelledby="pd-h"><div class="sheethd"><h2 id="pd-h">What did you pay?</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <div class="pditem"><span class="pdart" aria-hidden="true">${x.art||''}</span><span><b>${esc(x.t)}</b><small>Fair value today ${money(fair)}</small></span></div>
  <div class="pprow pdrow"><button type="button" class="pstep" data-pdst="-1" aria-label="Lower">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="pdin" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${paid?paid:''}" placeholder="${ref?fmt(ref):'0'}" aria-labelledby="pd-h" aria-describedby="pdhint"></div><button type="button" class="pstep" data-pdst="1" aria-label="Raise">+</button></div>
- ${ref?`<button type="button" class="pdref" data-pduse="1"><span>${esc(refL)}</span><b>${money(ref)}</b><i>Use it</i></button>`:''}
+ ${ref?`<button type="button" class="pdref" data-pduse="1"><span>${esc(refL)}</span><b>${money(ref)}</b><i>Use Reference Price</i></button>`:''}
  <p class="pdhint small" id="pdhint"></p>
  <div class="sheetft">${paid?'<button type="button" class="fclear" data-pdclr="1">Clear</button>':''}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Cancel</button><button type="button" class="pgo a" id="pdgo">Save</button></div></div>`;
  box.hidden=false;const inp=$('#pdin'),go=$('#pdgo'),hint=$('#pdhint');
@@ -17162,7 +17177,7 @@ function openAddColl(it){
  const draw=()=>{const has=st.colls.filter(c=>c.items.some(x=>x.ref===it.ref)).map(c=>c.id);const selC=f.sel==='new'?null:st.colls.find(c=>c.id===f.sel),W=selC?bkWant(selC):f.side==='want';
   box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="ac-h"><div class="sheethd"><h2 id="ac-h">Add to a basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
-  <div class="pblk"><p class="plab">Basket</p><div class="clpick" role="radiogroup" aria-label="Basket">${st.colls.filter(c=>c.all||!bkEnd(c)).map(c=>{const v=bkVis(c);return `<button type="button" role="radio" data-sel="${c.id}" aria-checked="${f.sel===c.id}" class="${f.sel===c.id?'on':''}"><b>${esc(c.name)}</b><small>${(n=>`${n} item${n===1?'':'s'}`)(c.items.filter(x=>!x.sold).length)}, ${c.all?'your collection':bkWant(c)?'want list':'lot for sale'}${!c.all&&bkOnMkt(c)?', live':''}${has.includes(c.id)?', already has this':''}</small></button>`}).join('')}<button type="button" role="radio" data-sel="new" aria-checked="${f.sel==='new'}" class="${f.sel==='new'?'on':''}"><b>＋ New lot or want list</b><small>Start one with this item</small></button></div>
+  <div class="pblk"><p class="plab">Basket</p><div class="clpick" role="radiogroup" aria-label="Basket">${st.colls.filter(c=>c.all||!bkEnd(c)).sort((x,y)=>(y.all?1:0)-(x.all?1:0))/* (JD, Dec 20) All my stuff first */.map(c=>{const v=bkVis(c);return `<button type="button" role="radio" data-sel="${c.id}" aria-checked="${f.sel===c.id}" class="${f.sel===c.id?'on':''}"><b>${esc(c.name)}</b><small>${(n=>`${n} item${n===1?'':'s'}`)(c.items.filter(x=>!x.sold).length)}, ${c.all?'your collection':bkWant(c)?'want list':'lot for sale'}${!c.all&&bkOnMkt(c)?', live':''}${has.includes(c.id)?', already has this':''}</small></button>`}).join('')}<button type="button" role="radio" data-sel="new" aria-checked="${f.sel==='new'}" class="${f.sel==='new'?'on':''}"><b>＋ New lot or want list</b><small>Start one with this item</small></button></div>
   ${f.sel==='new'?`<div class="bkside sm" role="radiogroup" aria-label="It holds" style="margin-top:8px">${[['want','Items I want'],['have','Items I have']].map(([k,l])=>`<button type="button" role="radio" data-as="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b></button>`).join('')}</div><input type="text" class="pin" id="acn" maxlength="60" autocomplete="off" autocorrect="off" name="ck-basket-name" placeholder="Name it, like: ${esc(W?(it.kind==='Pinball'?'Next machines for the garage':'Games I am still missing'):it.kind==='Pinball'?'Garage machines':'Super Nintendo and games')}" value="${esc(f.name)}" style="margin-top:8px">`:''}</div>
   ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want, or better':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
   ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="acph">${phSlots(f.photos,ITMAXPH,'acf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
