@@ -9345,6 +9345,8 @@ html body #app .hban .hchips b{font:700 15px Inter,sans-serif;color:var(--bone);
 html body #app .hban .hchips i{font:600 12.5px Inter,sans-serif;font-style:normal}html body #app .hban .hchips i.up{color:var(--upc,var(--up))}html body #app .hban .hchips i.dn{color:var(--dnc)}
 html body #app .hban .hchips .cs b{color:var(--kind)}html body #app .hban .hchips .cw b{color:var(--cobra)}
 html body #app .hban .hchips .hcn b{max-width:16ch}
+/* (JD, Dec 20) a long name shrinks with … instead of running over its label */
+html body #app .hban .hchips>*>:is(small,i){flex:none}html body #app .hban .hchips>*>b{flex:0 1 auto;min-width:0}
 /* Watchlist and Messages: the title, chips under it; Watchlist's Sort and Edit sit on the right of the banner */
 html body #app :is(.wlhd,.brhd).hban:is(#zz#zz#zz,div){margin:22px 0 18px!important;padding:26px 30px!important;align-items:center!important}
 html body #app :is(.wlhd,.brhd).hban h1:is(#zz#zz#zz,h1){font:700 54px/1.02 'Space Grotesk',sans-serif!important;letter-spacing:-.025em;margin:0!important}
@@ -9362,6 +9364,7 @@ html body #app :is(.wlhd,.brhd).hban .small:is(#zz#zz,p),html body #app :is(.wlh
  html body #app .hban .hchips>*{flex:1 1 auto;justify-content:center;padding:5px 9px;gap:5px}
  html body #app .hban .hchips small{font-size:12px}html body #app .hban .hchips b{font-size:14px}html body #app .hban .hchips i{font-size:11.5px}
  html body #app .hban .hchips:has(>:nth-child(4):last-child)>*{flex-basis:calc(50% - 3px)}
+ html body #app .hban .hchips:has(>.hcn)>*{flex-basis:auto}html body #app .hban .hchips>.hcn:is(#zz,span){flex-basis:100%;order:9}html body #app .hban .hchips .hcn b{max-width:none}
  /* Baskets: Collection, Selling, Want lists always on one row */
  html body #app .bkhero .hchips{flex-wrap:nowrap}html body #app .bkhero .hchips>*{flex:1 1 auto;min-width:0}html body #app .bkhero .hchips small{overflow:hidden;text-overflow:ellipsis}}
 /* Watchlist market headers: no spectrum (it moved up to the banner), a plain band */
@@ -18446,7 +18449,7 @@ async function viewWatchlist(){
   /* (JD, Dec 19) one line under the title instead of four tiles */
   /* (JD, Dec 20) the header is a spectrum banner: the title and chips with the numbers, no sentence */
   {const sm=hd&&hd.querySelector('p.small');if(sm){const nb=rows.filter(r=>r.youBid).length,na=rows.filter(r=>r.youAsk).length,ci=v=>`<i class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</i>`;
-   const c=document.createElement('div');c.className='hchips';c.innerHTML=`<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span><span><small>Watching</small><b>${rows.length}</b></span><span><small>Markets</small><b>${order.length}</b></span>${nb?`<span class="cw"><small>Your bids</small><b>${nb}</b></span>`:''}${na?`<span class="cs"><small>Your asks</small><b>${na}</b></span>`:''}${hi&&(hi.chg||0)>0?`<span class="hcn"><small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}</span>`:''}`;sm.replaceWith(c)}}
+   const c=document.createElement('div');c.className='hchips';c.innerHTML=`<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span><span><small>Watching</small><b>${rows.length}</b></span>${nb?`<span class="cw"><small>Your bids</small><b>${nb}</b></span>`:''}${na?`<span class="cs"><small>Your asks</small><b>${na}</b></span>`:''}${hi&&(hi.chg||0)>0?`<span class="hcn"><small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}</span>`:''}`;sm.replaceWith(c)}}
   puSheet({parent:W0,cls:'puwl',top:[hd],title:'Watching',count:rows.length,right:'',summary:'',
    body:[...W0.children].filter(e=>e!==hd)});
   /* the Sort and Edit buttons ride in the sheet's header */
