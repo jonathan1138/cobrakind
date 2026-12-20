@@ -9214,7 +9214,8 @@ html body #app .pccard .pchd .pcsee{color:var(--like);font-weight:700}
 html body #intm>.sheet.pfpsh:is(#zz,div){height:auto;min-height:min(60dvh,560px);max-height:90dvh!important}
 /* (JD, Dec 19 late) Messages, Baskets, Watchlist: one page header. Same container, same top space, same title size (a step up),
    and a bigger one-line intro on Baskets with the cobra basket on the right, centred under the JD avatar */
-html body #app .w.bkw2.bkw3:is(#zz,div){max-width:none}
+html body #app .w.bkw2.bkw3:is(#zz,div){max-width:1240px}
+@media (min-width:1240px){html body #app .w.bkw2.bkw3:is(#zz,div){max-width:1180px}}
 html body #app .w.wlw:is(#zz,div){padding-top:0}
 html body #app :is(.bkhd,.brhd,.wlhd):is(#zz,div){padding-top:30px;margin-top:0}
 html body #app :is(.clhead.bkhd,.brhd,.wlhd) h1:is(#zz,h1){font:700 40px/1.1 'Space Grotesk',sans-serif!important;letter-spacing:-.02em;margin:0}
@@ -16368,8 +16369,8 @@ async function viewCollections(){
  /* desktop (JD, Dec 14): full width, a summary in the header, the three kinds side by side, and a workbench to build baskets. Phones keep the single column */
  const wide=matchMedia('(min-width:761px)').matches,nLive=L=>L.filter(c=>bkOnMkt(c)).length;
  const stat=`<div class="bkstat" aria-label="Summary"><div><small>Want lists</small><b>${WL.length}</b><i>${nLive(WL)} posted</i></div><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</i>`:'<i>no items yet</i>'}</a><div><small>Selling</small><b>${SL.length}</b><i>${nLive(SL)} live</i></div></div>`;
- const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','from All my stuff'],['Price','it in private'],['Sell These','as one lot or singles, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
- const emp=w=>`<div class="bkemp2"><p>${w?'No wishlists yet. List what you’re after and what you’d pay, then post it when you’re ready and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, price them in private, then sell them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
+ const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','items from All my stuff'],['Price','the lot, or each one'],['Post','it to the market, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
+ const emp=w=>`<div class="bkemp2"><p>${w?'No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, set a price, and post them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
  app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd"><div><h1>Baskets</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p></div><span class="bkhdic" aria-hidden="true">${ckMarkSm()}</span></div>
  <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
