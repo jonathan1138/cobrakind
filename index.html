@@ -9438,6 +9438,30 @@ html body #app .srpage>.srbox:is(#zz#zz#zz,div){background:linear-gradient(115de
 }
 @media(min-width:761px) and (max-width:1060px){html body #app .bkrow3.bkmgrw:is(#zz#zz,div){grid-template-columns:1fr!important}
  html body #app .bmcards{grid-template-columns:repeat(3,1fr)}html body #app .bmhead,html body #app .bmr{grid-template-columns:18px 44px minmax(0,1fr) 140px 84px 12px}html body #app .bmhead{grid-template-columns:74px minmax(0,1fr) 140px 84px 12px}html body #app :is(.bmhead,.bmr)>.bmu,html body #app .bmhead>:nth-child(4){display:none}}
+
+/* (JD, Dec 20) one look for grouped lists: Watchlist's market groups match Messages: one card, flat header rows with separators */
+html body #app .wllist:not(.editing):is(#zz,div){border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);background:#18223a}
+html[data-theme=light] body #app .wllist:not(.editing):is(#zz,div){background:#000}
+html body #app .wllist:not(.editing)>section.wlg:is(#zz#zz#zz,section){border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;margin:0!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
+html body #app .wllist:not(.editing)>section.wlg:last-child{border-bottom:0!important}
+html body #app .wllist:not(.editing) section.wlg>.wlgh:is(#zz#zz#zz#zz,div){background:rgba(255,255,255,.05)!important;min-height:42px;padding:2px 14px 2px 6px!important;border-bottom:1px solid rgba(255,255,255,.1)}
+html body #app .wllist:not(.editing) section.wlg:not(.open)>.wlgh:is(#zz#zz#zz#zz,div){border-bottom:0}
+html body #app .wllist:not(.editing) .wlgt b:is(#zz#zz,b){font:600 15px Inter,sans-serif!important;letter-spacing:0}
+html body #app .wllist:not(.editing) .wlgt .pcn{font:600 12px Inter,sans-serif;color:var(--mist)}
+@media(max-width:760px){html body #app .wllist:not(.editing) .wlgt b:is(#zz#zz,b){font-size:14.5px!important}}
+/* the list moved into a sheet card: no gaps between groups */
+html body #app .wllist:not(.editing):is(#zz,div){display:block!important;gap:0!important}
+
+/* (JD, Dec 20) phones: Collapse all in the Chats sheet header; the Active | Done Deals | Archived switch gets the full row */
+html body #app .pug .pfhh>button.xall:is(#zz#zz,button){margin-left:auto;flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--gline);background:transparent;color:var(--mist);font:600 12.5px Inter,sans-serif}
+html body #app .pumsg .xarow:is(#zz,div){justify-content:center}html body #app .pumsg .xarow>.seg.arcsw:is(#zz#zz,div){flex:1 1 auto;justify-content:space-between}
+@media(max-width:760px){html body #app .wllist:not(.editing) .wlgt .pcn{white-space:nowrap}
+ html body #app .wllist:not(.editing) .wlgh>.wlgo:is(#zz,a){font-size:0!important;gap:2px}html body #app .wllist:not(.editing) .wlgh>.wlgo::before{content:'Market';font:500 12.5px Inter,sans-serif}}
+
+/* (JD, Dec 20) Messages group rows: the fold chevron on the left, like Watchlist and Blotter (down when open, right when folded) */
+html body #app .thg>summary>svg:is(#zz#zz,svg){order:-1;margin:0 2px 0 -2px!important;flex:none;transform:none!important;transition:transform .18s}
+html body #app .thg:not([open])>summary>svg:is(#zz#zz,svg){transform:rotate(-90deg)!important}
+html body #app .thg>summary>.abell.inrow~*{margin-left:0}
 </style>
 </head>
 <body>
@@ -14643,7 +14667,7 @@ function viewMessages(sel,soft){
  const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${amode==='rm'?`<button type="button" class="thrs" data-threst="${t.id}">Restore</button>`:`<button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>`}${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
- const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${g.L.length}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No archived chats. Chats you archive wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
+ const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn">${trN(g.L.length,'chat')}</span>${un?`<i class="dot" aria-label="${un} unread"></i>`:''}${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No archived chats. Chats you archive wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
  const deal=th&&(st.deals.find(d=>d.thread===th.id&&!d.canceled)||st.deals.find(d=>d.thread===th.id));
  const openDeal=th&&st.deals.find(d=>d.thread===th.id&&!d.canceled);
  /* only the newest open proposal carries the Confirm / Not yet buttons; earlier ones stay plain messages (JD, Dec 11) */
@@ -14687,6 +14711,8 @@ ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return
  {const tb=app.querySelector('[data-toinbox]');if(tb)tb.onclick=()=>backTo('messages')}
  bindArc(()=>{if(th)backTo('messages');else viewMessages()});
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
+ /* (JD, Dec 20) phones: the chats in a pull-up sheet under the header, like Watchlist and Baskets; Collapse all rides in the sheet's header */
+ if(!th&&!keepC){const W0=app.querySelector('.w'),hd=W0&&W0.querySelector('.brhd');if(W0&&hd)puSheet({parent:W0,cls:'pumsg',top:[hd],title:'Chats',count:TL.length,right:'',summary:'',body:[...W0.children].filter(e=>e!==hd)})}
  if(!th)return;
  /* phones: the room fills the screen between the top bar and the tab bar. Measured once (at the top of the page, keyboard down) as an
     offset from the screen's height, so the keyboard coming and going cannot leave it short (JD, Dec 12) */
@@ -18424,7 +18450,7 @@ async function viewWatchlist(){
  const E=!!st.wlEdit;
  const grp=(c,gi)=>{const L=groups.get(c),closed=st.wlClosed.has(c),lk=WLLINK[c]||['#'+(LIVE[c]||'cat-'+c),'item'];
   const worth=L.reduce((s,r)=>s+r.fair,0),avg=L.length?L.reduce((s,r)=>s+r.chg,0)/L.length:0;
-  return `<section class="wlg${closed?'':' open'}" data-g="${c}"><div class="wlgh">${E?`<button type="button" class="wlgrip" aria-label="Drag to reorder ${esc(nm(c))}. Arrow keys move it"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>`:''}<button type="button" class="wlgt" data-wlg="${c}" aria-expanded="${!closed}">${PCHEV}<b>${esc(nm(c))}</b><span class="pcn">${L.length}</span></button>${E?'':`${L.length?`<span class="wlgs">Worth ${money(worth)} ${wlChg(avg)}</span>`:''}<a class="wlgo" href="${lk[0]}">Go to market${CHEV}</a>`}</div>
+  return `<section class="wlg${closed?'':' open'}" data-g="${c}"><div class="wlgh">${E?`<button type="button" class="wlgrip" aria-label="Drag to reorder ${esc(nm(c))}. Arrow keys move it"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>`:''}<button type="button" class="wlgt" data-wlg="${c}" aria-expanded="${!closed}">${PCHEV}<b>${esc(nm(c))}</b><span class="pcn">${trN(L.length)}</span></button>${E?'':`${L.length?`<span class="wlgs">Worth ${money(worth)} ${wlChg(avg)}</span>`:''}<a class="wlgo" href="${lk[0]}">Go to market${CHEV}</a>`}</div>
   <div class="wlgb">${E?'':cols}${L.map((r,j)=>wlRow(r,j,L.length)).join('')}</div></section>`};
  app.innerHTML=`<div class="w wlw"><div class="wlhd hban"><div><h1>Watchlist</h1><p class="small">${!rows.length?'Follow prices on the items you care about, in any market. Tap <span class="wlic">'+ICO_STAR+'</span> on an item and it shows up here.':E?'Drag the handles to move markets and items. Tap Done when you are finished.':`${rows.length} item${rows.length===1?'':'s'} in ${order.length} market${order.length===1?'':'s'}. Top wants, lowest asks and recent deals for everything you follow. Tap a row to open its market.`}</p></div>
  ${rows.length?`<div class="wltools">${E?'<span></span>':`<div class="sortw"><button type="button" class="wlsort" aria-haspopup="true" aria-expanded="false">${esc(lab)} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${WLSORTS.map(([v,l])=>`<button type="button" data-wls="${v}" aria-selected="${v===k}">${l}</button>`).join('')}</div></div>`}<button type="button" class="wled${E?' on':''}" aria-pressed="${E}">${E?'Done':'Edit'}</button></div>`:''}</div>
@@ -19104,9 +19130,11 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
 (()=>{const GS='details.pcol,details.thg';
  const sync=()=>{const A=document.getElementById('app');if(!A)return;const sw=A.querySelector('.seg.arcsw');if(!sw)return;const scope=A;const D=[...scope.querySelectorAll(GS)];
   let row=sw.parentElement&&sw.parentElement.classList.contains('xarow')?sw.parentElement:null;
-  if(D.length<2){const b=row&&row.querySelector('.xall');if(b)b.remove();return}
+  const pg0=sw.closest('.pug'),tgt0=pg0&&pg0.querySelector('.pfhh');/* (JD, Dec 20) in a phone sheet it rides in the sheet's header */
+  if(D.length<2){[row,tgt0].forEach(r=>{const b=r&&r.querySelector('.xall');if(b)b.remove()});return}
   if(!row){row=document.createElement('div');row.className='xarow';sw.before(row);row.appendChild(sw)}
-  let b=row.querySelector('.xall');if(!b){b=document.createElement('button');b.type='button';b.className='xall';row.appendChild(b);
+  const tgt=tgt0||row;let b=tgt.querySelector('.xall')||row.querySelector('.xall');if(b&&b.parentElement!==tgt)tgt.appendChild(b);
+  if(!b){b=document.createElement('button');b.type='button';b.className='xall';tgt.appendChild(b);
    b.onclick=()=>{const L=[...scope.querySelectorAll(GS)],open=!L.some(d=>d.open);L.forEach(d=>{d.open=open});setTimeout(sync,0)}}
   const t=D.some(d=>d.open)?'Collapse all':'Expand all';if(b.textContent!==t)b.textContent=t};
  let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}})};
