@@ -9587,6 +9587,9 @@ html body #app .hmcmp .r b{font:700 13px/1.2 Inter,sans-serif;display:block}html
 html body #app .hmcmp .t{font:600 11.5px/1 Inter,sans-serif;border-radius:999px;padding:5px 9px;border:1px solid var(--kind);color:var(--kind);white-space:nowrap}
 html body #app .hmcmp .v{font:800 14px/1 Inter,sans-serif}
 @media(max-width:760px){html body #app .hmcm{grid-template-columns:1fr;margin:4px 0 22px}html body #app .hmcmp{display:none}html body #app .hmcm h2{font-size:26px}html body #app .hmcmc a{flex:1;justify-content:center}}
+
+/* (JD, Dec 20 pm) Home: a small label over From want to deal, the same as Basket Management System's */
+html body #app .hmsh>p.hmkick:is(#zz,p){margin:0 0 8px;font:700 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cobra)}
 </style>
 </head>
 <body>
@@ -15713,7 +15716,7 @@ async function viewWelcome(){
   ${book}
  </section>
  <section class="hmstats" aria-label="What is in the catalog">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</section>
- <section class="hmsec"><div class="hmsh"><h2>From want to deal</h2><p>One board per item. Wants on the left, offers on the right.</p></div>
+ <section class="hmsec"><div class="hmsh"><p class="hmkick">First of its Kind Two Sided Marketplace</p><h2>From want to deal</h2><p>One board per item. Wants on the left, offers on the right.</p></div>
   <ol class="hmsteps">${steps.map(([t,d,c],k)=>`${k?AR(k):''}<li class="${c}"><span class="hmn">${k+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>
  <section class="hmcm" aria-label="Basket Management System"><div class="hmcmt"><p class="k">Basket Management System</p><h2>Your collection, managed.</h2><p class="hmcml">Track what you own and what it’s worth with your own Basket Management System. When it’s time to sell or buy, bundle it into a basket and post it, as one lot or piece by piece.</p><ol><li><i>1</i><span><b>Track it</b><small>Everything you own in All my stuff, valued every day from real deals.</small></span></li><li><i>2</i><span><b>Bundle it</b><small>Pick items for a lot to sell, or build a want list of what you’re after.</small></span></li><li><i>3</i><span><b>Post it</b><small>One price for the whole lot, or each piece as its own listing in its own market.</small></span></li></ol><div class="hmcmc"><a class="p" href="#baskets">${BKICO(16)} Open my baskets</a><a href="#baskets" data-hmwant="1">Start a want list</a></div></div><div class="hmcmp" aria-hidden="true"><div class="hd">All my stuff<span>Sample</span></div><div class="all"><div><b>$5,450</b><em>▲ $33 (0.6%) this month</em></div><svg width="120" height="34" viewBox="0 0 120 34" fill="none" aria-hidden="true"><path d="M2 22 L14 20 L22 26 L32 18 L40 24 L52 14 L62 19 L74 10 L84 16 L96 6 L106 12 L118 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><small>5 items · 5 on your profile</small></div><p class="lab">Lots</p><div class="r"><span><b>SNES lot</b><small>2 items · one price</small></span><span class="t">For sale lot</span><span class="v">$315</span></div><p class="lab">Individual listings</p><div class="r"><span><b>Gorgar</b><small>From Pinball pair · Pinball</small></span><span class="t">Selling</span><span class="v">$3,230</span></div></div></section>
  <section class="hmsec"><div class="hmsh"><h2>Everything else you need</h2></div>
@@ -16736,7 +16739,7 @@ async function viewCollections(){
  /* phones: Baskets' summary on top, the baskets and Explore in the pull-up sheet */
  {const W0=app.querySelector('.w.bkw2');if(W0&&(!wide||deskCards())){const sum=L=>L.reduce((t,c)=>t+((CC.get(c.id)||{}).fairLive||0),0);
   puSheet({parent:W0,cls:'pubk',top:[W0.querySelector('.clhead')],icon:ckMarkSm(),title:'Your baskets',count:(A?1:0)+SL.length+WL.length,
-   right:'<span class="bkpunw"><button type="button" class="bkpun s" data-newcoll="1">＋ Sell</button><button type="button" class="bkpun w" data-newwant="1">＋ Want</button></span>',summary:'',
+   right:'<span class="bkpunw"><button type="button" class="bkpun s" data-newcoll="1">＋ Sell Lot</button><button type="button" class="bkpun w" data-newwant="1">＋ Want Lot</button></span>',summary:'',
    body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))})}}
  app.querySelectorAll('.pfhh [data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
  app.querySelectorAll('.pfhh [data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
@@ -16765,7 +16768,7 @@ function bkMgrShell(A,ac,n,sp,up,chg,pct){const id=esc(A?A.id:'mystuff');
   <a class="bka2v" href="#basket-${id}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
   ${n?`<div class="bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:''}</section>
  <div class="bmcards" role="tablist" aria-label="What to show"></div></section>
- <section class="bkcol bmright"><div class="bkmh2"><button type="button" class="bkfold" tabindex="-1"><h2 class="bmrt">Your lots</h2></button><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New sell</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New want</button></span></div><div class="bmbox" id="bkmgr"></div></section></div>`}
+ <section class="bkcol bmright"><div class="bkmh2"><button type="button" class="bkfold" tabindex="-1"><h2 class="bmrt">Your lots</h2></button><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New Sell Lot</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New Want Lot</button></span></div><div class="bmbox" id="bkmgr"></div></section></div>`}
 function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM={v:'lsale',f:'all',q:'',s:'val'});const SEL=st.bkSel||(st.bkSel=new Set());
  if(!['coll','lsale','lwant','isell','iwant','done'].includes(M.v)){M.v=M.v==='want'?'lwant':'lsale';M.f='all'}
  const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0},sum=L=>L.reduce((t,c)=>t+(cc(c).fairLive||0),0),LV=c=>bkOnMkt(c)&&!cc(c).done,isLot=c=>bkMode(c)!=='pieces'||!bkOnMkt(c);

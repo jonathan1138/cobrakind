@@ -9,8 +9,8 @@ with sync_playwright() as pw:
     for v,want in (('lwant','Want list lots'),('isell','Selling'),('iwant','Wanting'),('done','Done'),('lsale','For sale lots')):
         pg.evaluate(f"document.querySelector('[data-bmv={v}]').click()");pg.wait_for_timeout(250)
         if t()!=want:F.append(('view',v,t()))
-    nb=pg.evaluate("[...document.querySelectorAll('.bmright .bmnew .bknew2')].map(b=>b.offsetWidth?b.textContent:'').join('|')")
-    if nb!='＋ New sell|＋ New want':F.append(('newbtn',nb))
+    nb=pg.evaluate("[...document.querySelectorAll('body>#app .bmright .bmnew .bknew2')].map(b=>b.offsetWidth?b.textContent:'').join('|')")
+    if nb!='＋ New Sell Lot|＋ New Want Lot':F.append(('newbtn',nb))
     pg.evaluate("document.querySelector('.bkmgrw .bka2t').click()");pg.wait_for_timeout(400)
     if t()!='My collection' or pg.evaluate("location.hash")!='#baskets':F.append(('clickhere',t(),pg.evaluate("location.hash")))
     pg.evaluate("document.querySelector('.bkmgrw .bka2t').click()");pg.wait_for_timeout(250)
