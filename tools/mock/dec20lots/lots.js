@@ -28,8 +28,9 @@ cards.innerHTML=`<div class="lmlab">Lots <i>sold or wanted as one bundle</i></di
  `<div class="lmlab">Individual listings <i>one item, one price</i></div>`+
  card('isell','Selling',money(sum(PS)),`${trN(PS.length,'listing')}`,'k')+
  card('iwant','Wanting',money(sum(PW)),`${trN(PW.length,'listing')}`,'c')+
- `<div class="lmfoot"><span>Done<b>${done}</b></span><span>Drafts<b>0</b></span></div>`;
+ `<div class="lmfoot"><span>Done<b>${done}</b></span></div>`;
 // right side
+{const iv=view[0]==='i',w=view==='lwant'||view==='iwant';const h2=[...R.querySelectorAll('.bkmh2 h2')].find(h=>/Your baskets/.test(h.textContent));if(h2)h2.firstChild.textContent=iv?'Your listings':'Your lots';const nb=R.querySelector('[data-mgrnew]');if(nb){nb.textContent=iv?(w?'＋ New want listing':'＋ New listing'):(w?'＋ New want list lot':'＋ New lot');nb.className='bknew2 '+(w?'bmw':'bms')}}
 const box=R.querySelector('#bkmgr');const h3=box.querySelector('.bmh h3'),head=box.querySelector('.bmhead'),list=box.querySelector('.bmlist');
 const bar=box.querySelector('.bmbar');
 if(view==='isell'||view==='iwant'){const L=view==='isell'?PS:PW;

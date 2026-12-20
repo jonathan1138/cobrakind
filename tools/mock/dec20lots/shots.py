@@ -8,8 +8,8 @@ with sync_playwright() as pw:
     for lt in (True,False):
         ctx,pg,errs=page(br,False,lt,INIT);gfonts.use(pg);pg.set_viewport_size({'width':1290,'height':1000})
         pg.goto(B+'zz_mock.html#home');pg.wait_for_timeout(900);go(pg,'#baskets',2500)
-        for v in (['lsale','isell','iwant'] if lt else ['lsale']):
-            go(pg,'#home',800);go(pg,'#baskets',2200);pg.evaluate("document.querySelector('[data-bmv=sale]').click()");pg.wait_for_timeout(700)
+        for v in (['lsale','lwant','isell','iwant'] if lt else ['lsale','isell']):
+            go(pg,'#home',800);go(pg,'#baskets',2200);pg.evaluate("document.querySelector('[data-bmv=%s]').click()"%('want' if v=='lwant' else 'sale'));pg.wait_for_timeout(700)
             print(pg.evaluate(RUN+f";lotsMock('{v}')"));pg.wait_for_timeout(500)
             pg.evaluate("document.querySelector('.bkrow3').scrollIntoView()");pg.evaluate("scrollBy(0,-70)");pg.wait_for_timeout(300)
             pg.screenshot(path=f"/tmp/mc/lm_{v}_{'l' if lt else 'k'}.png")
