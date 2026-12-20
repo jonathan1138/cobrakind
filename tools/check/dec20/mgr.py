@@ -8,7 +8,7 @@ with sync_playwright() as pw:
         ctx,pg,errs=page(br,False,lt,INIT);pg.set_viewport_size({'width':1290,'height':900})
         pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#baskets',2500);pg.wait_for_timeout(1200)
         hd=pg.evaluate("[...document.querySelectorAll('.bkhubh h2,.bkllh h2')].map(h=>h.firstChild.textContent.trim())")
-        if hd!=['My Stuff','Your Baskets (Lots) and Listings']:F.append(('heads',hd))
+        if hd!=['My Stuff','My Baskets and Listings']:F.append(('heads',hd))
         wing=pg.evaluate("[document.querySelectorAll('[data-wing=l] .pfpt').length,document.querySelectorAll('[data-wing=r] .pfpt').length,!document.querySelector('[data-wing=vs]').hidden]")
         if wing!=[3,3,True]:F.append(('wings',wing))
         t=lambda: pg.evaluate("document.querySelector('#bkmgr .bmh h3').firstChild.textContent.trim()")

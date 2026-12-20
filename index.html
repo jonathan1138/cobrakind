@@ -9909,6 +9909,26 @@ html body #app #bkmgr .bmlist>.bmnone{margin:0;font:400 13.5px/1.55 Inter,sans-s
 html body #app #bkmgr .bmmore{display:none}
 html body #app #bkmgr .bmhead:is(#zz#zz#zz#zz,div){display:grid!important}
 html body .pfw .pfb .pfn:is(#zz#zz,h1),html body .pfw .pfh .pfhh h2.pfgrab:is(#zz#zz,h2){font-family:'Space Grotesk',Inter,sans-serif!important}
+/* (JD, Dec 20 eve) In basket is plain words, no chip */
+html body .pftlot:is(#zz#zz,i){display:block;padding:0;border:0;border-radius:0;background:none;color:var(--bone);font:400 13px Inter,sans-serif}
+html body #app .bkhc:is(#zz,div){justify-content:center;gap:16px}
+/* (JD, Dec 20 eve) section heads: title and button on one centred line, more air; the cards beside the manager fill its height */
+html body #app :is(.bkhubh,.bkllh):is(#zz#zz,div){display:flex!important;align-items:center!important;justify-content:space-between;min-height:40px;margin:0 0 18px!important;padding:0 4px}
+html body #app :is(.bkhubh,.bkllh) h2:is(#zz#zz#zz#zz,h2){display:flex;align-items:baseline;gap:10px;line-height:1!important;margin:0!important}
+html body #app .bkhubh h2 small{margin:0!important}
+html body #app :is(.bkhubh,.bkllh) .bknew2:is(#zz#zz#zz,button){height:36px!important;margin:0!important;align-self:center}
+html body #app .bkll:is(#zz,section){margin-top:40px;padding-top:34px}
+html body #app .bkll .bkrow3.bkmgrw:is(#zz#zz#zz,div){grid-template-columns:380px minmax(0,1fr)!important;gap:26px!important;align-items:stretch!important}
+html body #app .bkll .bkc1:is(#zz#zz,section){display:flex;flex-direction:column}
+html body #app .bkll .bmcards:is(#zz#zz#zz,div){display:grid;grid-template-columns:1fr 1fr!important;grid-template-rows:none;gap:12px!important;align-content:start;padding-top:6px}
+html body #app .bkll .bmcards>.bmlab:is(#zz#zz#zz,p){margin:4px 4px 0!important;font:600 13.5px/1.2 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--bone);display:flex;align-items:baseline;gap:8px}
+html body #app .bkll .bmcards>.bmlab:not(:first-child):is(#zz#zz#zz,p){margin-top:26px!important}
+html body #app .bkll .bmcards>.bmlab i:is(#zz#zz,i){font:400 12.5px Inter,sans-serif!important;color:var(--smoke)}
+html body #app .bkll .bmcards>.bmc:is(#zz#zz,button){padding:18px 20px!important;border-radius:18px!important;justify-content:center;gap:6px;min-height:132px}
+html body #app .bkll .bmc small:is(#zz#zz#zz,small){font:500 13px Inter,sans-serif!important}
+html body #app .bkll .bmc b:is(#zz#zz#zz#zz#zz,b){font:600 20px/1.2 Inter,sans-serif!important}
+html body #app .bkll .bmc i:is(#zz#zz#zz,i){font:400 12px Inter,sans-serif!important}
+html body #app .bkll .bmcards>.bmfoot:is(#zz#zz,div){margin-top:18px}
 </style>
 </head>
 <body>
@@ -17166,11 +17186,10 @@ function bkMgrShell(A,ac,n,sp,up,chg,pct){const sl=h=>String(svgU(h)||'').replac
   <div class="bkhc" data-hcgo="${id}" role="link" tabindex="0" aria-label="Open All my stuff">
    <div class="bkhct"><span class="bkhcph n${ph.length}" aria-hidden="true">${ph.map(x=>`<span>${sl(x.art)}</span>`).join('')||`<span>${ckMarkSm()}</span>`}</span><span class="bkhcn"><b>All my stuff</b><small>${trN(n,'item')}${MK?` · ${trN(MK,'market')}`:''}${n?` · ${pub} on your profile`:''}</small></span><a class="bkhco" href="#basket-${id}">Open collection ›</a></div>
    <div class="bkhcm"><span class="bkhcv"><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</i>`:'<i>Add what you own to see what it’s worth</i>'}</span>${sp?`<span class="bkhcsp ${up?'up':'dn'}">${sp.svg}</span>`:''}</div>
-   ${strip.length?`<div class="bkhcs" aria-hidden="true">${strip.map(x=>`<span>${sl(x.art)}</span>`).join('')}${[...Array(Math.max(0,8-strip.length))].map(()=>'<span class="e"></span>').join('')}</div>`:''}
    ${n?`<div class="bkhcb bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:`<div class="bkhcb bka2b"><button type="button" class="bka2s" data-stadd="1">＋ Add what you own</button></div>`}</div>
   <div class="bkwing r" data-wing="r"><p class="bkwh">Who wants it</p>${n?'<p class="bkwq">Working it out…</p>':'<p class="bkwq">Buyers, demand and recent sales for your things show here.</p>'}</div>
   <div class="bkhvs" data-wing="vs" hidden></div></div></section>
- <section class="bkll" aria-label="Your Baskets (Lots) and Listings"><div class="bkmh2 bkllh"><h2>Your Baskets (Lots) and Listings</h2><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New Sell Lot</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New Want Lot</button></span></div>
+ <section class="bkll" aria-label="My Baskets and Listings"><div class="bkmh2 bkllh"><h2>My Baskets and Listings</h2><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New Sell Lot</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New Want Lot</button></span></div>
  <div class="bkrow3 bkmgrw"><section class="bkcol bkc1"><div class="bmcards" role="tablist" aria-label="What to show"></div></section>
  <section class="bkcol bmright"><div class="bmbox" id="bkmgr"></div></section></div></section>`}
 /* the wings: the collection's own tiles (as on its page), three a side, and You vs your markets under them */
@@ -17192,8 +17211,8 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
  const LS=SL.filter(isLot),LW=WL.filter(isLot),{PS,PW}=bkLst(SL,WL,CC,I),psum=L=>L.reduce((t,x)=>t+(x.p||0),0);
  const card=(k,l,b,i,c)=>`<button type="button" class="bmc" role="tab" data-bmv="${k}"><small>${l}</small><b class="${c}">${b}</b><i>${esc(i)}</i></button>`;
  const cards=app.querySelector('.bmcards'),box=$('#bkmgr'),rt=app.querySelector('.bmright .bmrt'),allC=app.querySelector('.bkmgrw .bkall2');if(!cards||!box)return;
- cards.innerHTML=`<p class="bmlab">Your lots <i>one lot, one price</i></p>`+card('lsale','For sale lots',money(sum(LS)),`${trN(LS.length,'lot')} · ${LS.filter(LV).length} live`,'k')+card('lwant','Want list lots',money(sum(LW)),`${trN(LW.length,'lot')} · ${trN(LW.reduce((t,c)=>t+cc(c).live.length,0),'want')}`,'c')
-  +`<p class="bmlab">Your individual listings <i>one item, one price</i></p>`+card('isell','Selling',money(psum(PS)),`${trN(PS.length,'listing')}${PS.some(x=>x.from)?` · ${PS.filter(x=>x.from).length} part of lots`:''}`,'k')+card('iwant','Wants',money(psum(PW)),`${trN(PW.length,'listing')}${PW.some(x=>x.from)?` · ${PW.filter(x=>x.from).length} part of lots`:''}`,'c')
+ cards.innerHTML=`<p class="bmlab">Lots <i>one lot, one price</i></p>`+card('lsale','For sale lots',money(sum(LS)),`${trN(LS.length,'lot')} · ${LS.filter(LV).length} live`,'k')+card('lwant','Want list lots',money(sum(LW)),`${trN(LW.length,'lot')} · ${trN(LW.reduce((t,c)=>t+cc(c).live.length,0),'want')}`,'c')
+  +`<p class="bmlab">Individual listings <i>one item, one price</i></p>`+card('isell','Selling',money(psum(PS)),`${trN(PS.length,'listing')}${PS.some(x=>x.from)?` · ${PS.filter(x=>x.from).length} part of lots`:''}`,'k')+card('iwant','Wants',money(psum(PW)),`${trN(PW.length,'listing')}${PW.some(x=>x.from)?` · ${PW.filter(x=>x.from).length} part of lots`:''}`,'c')
   +`<div class="bmfoot"><button type="button" class="bmdone" data-bmv="done">Done <b>${done.length}</b> <small>sold or filled</small></button></div>`;
  const L_n=h=>(h.match(/class="bmr[ "]/g)||[]).length;
  const draw=()=>{const v=M.v,isC=v==='coll',isL=v==='isell'||v==='iwant',isW=v==='lwant'||v==='iwant';
