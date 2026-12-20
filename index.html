@@ -9314,7 +9314,85 @@ html body .pdsheet .pdref:is(#zz#zz,button){padding:8px 8px 8px 14px!important}
 html body .pdsheet .pdref i:is(#zz#zz,i){background:var(--up)!important;color:#04110a!important;font:700 14px Inter,sans-serif!important;padding:9px 16px;border-radius:999px;white-space:nowrap}
 @media(hover:hover){html body .pdsheet .pdref:hover i:is(#zz#zz,i){filter:brightness(1.08)}}
 html body .pdsheet .pdref span{white-space:nowrap}
+@media(min-width:761px){html body #intm .sheet.post.pdsheet:is(#zz#zz,div){max-width:480px!important;width:min(480px,calc(100vw - 24px))!important}}
 @media(max-width:760px){html body .pdsheet .pdref:is(#zz#zz,button){gap:6px!important;font-size:13px!important}html body .pdsheet .pdref i:is(#zz#zz,i){font-size:13px!important;padding:8px 12px}}
+
+/* (JD, Dec 20) ONE HEADER SYSTEM for the top tabs: a spectrum banner (cobra to kind), toned down on phones.
+   Markets and Baskets: tagline, words left, the mark centred 3/4 across. Watchlist and Messages: the title and chips, no mark */
+html body #app .hban:is(#zz#zz#zz,div){--hbg:linear-gradient(115deg,color-mix(in srgb,var(--cobra) 16%,var(--pg)) 0%,var(--pg) 55%,color-mix(in srgb,var(--kind) 15%,var(--pg)) 100%)}
+@media(max-width:760px){html body #app .hban:is(#zz#zz#zz,div){--hbg:linear-gradient(115deg,color-mix(in srgb,var(--cobra) 9%,var(--pg)) 0%,var(--pg) 55%,color-mix(in srgb,var(--kind) 8%,var(--pg)) 100%)}}
+html body #app :is(.hhero,.wlhd,.brhd).hban:is(#zz#zz#zz,div){position:relative;box-sizing:border-box;border-radius:24px;background:var(--hbg)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important;border:0!important}
+/* Markets: the hero is a .w, so the banner is drawn inside its side padding */
+html body #app .w.hero.hubhd.hasmark.hban:is(#zz#zz#zz,div){position:relative;isolation:isolate;margin-top:22px!important;padding:26px 54px!important}
+html body #app .w.hero.hubhd.hasmark.hban::before{content:"";position:absolute;inset:0 24px;z-index:-1;border-radius:24px;background:var(--hbg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+@media(max-width:760px){html body #app .w.hero.hubhd.hasmark.hban:is(#zz#zz#zz,div){margin-top:12px!important;padding:14px 26px 14px 30px!important;column-gap:8px!important}
+ html body #app .w.hero.hubhd.hasmark.hban::before{inset:0 14px;border-radius:18px}
+ html body #app .w.hero.hubhd.hasmark.hban .hubmark:is(#zz#zz,div){width:clamp(96px,26vw,112px)!important}
+ html body #app .w.hero.hubhd.hasmark.hban h1:is(#zz#zz,h1){max-width:calc(100% - clamp(96px,26vw,112px) - 8px)!important;font-size:clamp(32px,9.6vw,40px)!important}}
+/* Baskets */
+html body #app .clhead.hhero:is(#zz#zz,div){display:block!important;margin:22px 0 0!important;padding:26px 30px!important;min-height:248px}
+html body #app .hhero .htx{max-width:640px}
+html body #app .hhero h1:is(#zz#zz#zz,h1){font:700 54px/1.02 'Space Grotesk',sans-serif!important;letter-spacing:-.025em;margin:0!important}
+html body #app .hhero .lede:is(#zz#zz#zz,p){font-size:15px!important;color:var(--mist);margin:12px 0 0!important;max-width:60ch!important;white-space:normal}
+html body #app .hhero .hmk{position:absolute;left:75%;top:50%;width:196px;height:196px;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+html body #app .hhero .hmk svg{display:block;width:100%;height:100%}
+@media(max-width:1060px) and (min-width:761px){html body #app .hhero .hmk{left:auto;right:30px;transform:translateY(-50%) rotate(-8deg);width:160px;height:160px}html body #app .hhero .htx{max-width:calc(100% - 190px)}}
+/* chips, the same on every tab */
+html body #app .hban .hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+html body #app .hban .hchips>*{display:inline-flex;align-items:baseline;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);text-decoration:none;color:inherit;min-width:0;white-space:nowrap}
+html body #app .hban .hchips small{font:500 12.5px Inter,sans-serif;color:var(--mist)}
+html body #app .hban .hchips b{font:700 15px Inter,sans-serif;color:var(--bone);overflow:hidden;text-overflow:ellipsis}
+html body #app .hban .hchips i{font:600 12.5px Inter,sans-serif;font-style:normal}html body #app .hban .hchips i.up{color:var(--upc,var(--up))}html body #app .hban .hchips i.dn{color:var(--dnc)}
+html body #app .hban .hchips .cs b{color:var(--kind)}html body #app .hban .hchips .cw b{color:var(--cobra)}
+html body #app .hban .hchips .hcn b{max-width:16ch}
+/* Watchlist and Messages: the title, chips under it; Watchlist's Sort and Edit sit on the right of the banner */
+html body #app :is(.wlhd,.brhd).hban:is(#zz#zz#zz,div){margin:22px 0 18px!important;padding:26px 30px!important;align-items:center!important}
+html body #app :is(.wlhd,.brhd).hban h1:is(#zz#zz#zz,h1){font:700 54px/1.02 'Space Grotesk',sans-serif!important;letter-spacing:-.025em;margin:0!important}
+html body #app :is(.wlhd,.brhd).hban .small:is(#zz#zz,p),html body #app :is(.wlhd,.brhd).hban .lede:is(#zz#zz,p){font-size:15px!important;color:var(--mist);margin:12px 0 0!important}
+@media(max-width:760px){
+ html body #app .clhead.hhero:is(#zz#zz,div){margin:12px 0 0!important;padding:16px 16px 14px!important;min-height:0;border-radius:18px}
+ html body #app .clhead.hhero::after{content:"";display:block;clear:both}
+ html body #app .hhero .hmk{position:static;float:right;width:96px;height:96px;transform:rotate(-8deg);margin:-4px -4px 6px 10px;shape-outside:circle(48%)}
+ html body #app .hhero h1:is(#zz#zz#zz,h1){font-size:clamp(32px,9.6vw,40px)!important}
+ html body #app .hhero .lede:is(#zz#zz#zz,p){margin-top:8px!important}
+ html body #app :is(.wlhd,.brhd).hban:is(#zz#zz#zz,div){margin:12px 0 12px!important;padding:16px 14px 14px!important;border-radius:18px}
+ html body #app :is(.wlhd,.brhd).hban h1:is(#zz#zz#zz,h1){font-size:clamp(32px,9.6vw,40px)!important}
+ /* chips fill the row; centred when they wrap */
+ html body #app .hban .hchips{clear:both;gap:6px;margin-top:12px}
+ html body #app .hban .hchips>*{flex:1 1 auto;justify-content:center;padding:5px 9px;gap:5px}
+ html body #app .hban .hchips small{font-size:12px}html body #app .hban .hchips b{font-size:14px}html body #app .hban .hchips i{font-size:11.5px}
+ html body #app .hban .hchips:has(>:nth-child(4):last-child)>*{flex-basis:calc(50% - 3px)}
+ /* Baskets: Collection, Selling, Want lists always on one row */
+ html body #app .bkhero .hchips{flex-wrap:nowrap}html body #app .bkhero .hchips>*{flex:1 1 auto;min-width:0}html body #app .bkhero .hchips small{overflow:hidden;text-overflow:ellipsis}}
+/* Watchlist market headers: no spectrum (it moved up to the banner), a plain band */
+html body #app section.wlg>.wlgh:is(#zz#zz#zz,div),html[data-theme=light] body #app section.wlg>.wlgh:is(#zz#zz#zz,div){background:rgba(255,255,255,.07)!important}
+
+/* (JD, Dec 20) basket page on desktop: Totals beside the list (tiles, You vs your markets), Performance under it, three across */
+@media(min-width:761px){
+ html body .pfw.pfwide>aside.pfperf:is(#zz#zz,aside){grid-row:2/span 4!important}
+ html body .pfw.pfwide>aside.pfperf>.pfph.pftot:is(#zz#zz,div){display:flex!important;align-items:baseline;justify-content:space-between;padding:2px 0 8px;margin:0 0 10px;border-bottom:1px solid var(--hair)}
+ html body .pfw.pfwide .pfph.pftot h2,html body .pfw.pfwide .pfbh h2{font:700 22px 'Space Grotesk',sans-serif!important;margin:0!important;letter-spacing:-.01em}
+ html body .pfw.pfwide .pfph.pftot span,html body .pfw.pfwide .pfbh span{color:var(--smoke);font:500 13px Inter,sans-serif}
+ html body .pfw.pfwide>.pfbelow.pfperf:is(#zz#zz,section){grid-column:1/-1!important;grid-row:30!important;position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;margin-top:30px}
+ html body .pfw.pfwide .pfbh{display:flex;align-items:baseline;justify-content:space-between;padding:0 0 10px;margin-bottom:14px;border-bottom:1px solid var(--hair)}
+ html body .pfw.pfwide .pfbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+ html body .pfw.pfwide .pfbg>.pfpc:is(#zz,section){margin:0!important}
+ html body .pfw.pfwide .pfbelow>.note{margin-top:14px}}
+/* card titles like the Markets cards: bold title, its note on the right, a hairline under */
+html body .pfperf .pfpc>h3:is(#zz#zz,h3){display:flex!important;align-items:baseline;justify-content:space-between;gap:8px;font:700 15.5px 'Space Grotesk',sans-serif!important;margin:-12px -14px 8px!important;padding:12px 14px 10px;border-bottom:1px solid var(--pfpl)}
+html body .pfperf .pfpc>h3 small{font:500 12.5px Inter,sans-serif!important;color:var(--smoke)!important}
+html body .pfperf .pfpc>h3.pfph2:is(#zz#zz,h3){margin:12px -14px 6px!important;border-top:1px solid var(--pfpl)}
+html body .pfperf .pfpc>h3+.pfpmk{border-top:0}
+html body .pfrv>.pfrvv{display:flex;flex-direction:column;align-items:flex-end}html body .pfrv>.pfrvv>b{font-weight:inherit}
+/* holdings rows on wide screens: value, Paid, Public and the menu as centred columns, a little smaller, so the name has room */
+@media(min-width:1150px){
+ html body .pfw.pfwide .pfr .pfrf:is(#zz#zz,div){display:grid!important;grid-template-columns:48px minmax(0,1fr) auto 30px;align-items:center!important;column-gap:12px}
+ html body .pfw.pfwide .pfr .pfrv:is(#zz#zz,span){display:grid!important;grid-template-columns:78px 72px 80px;align-items:center!important;justify-items:end;column-gap:8px;margin:0!important}
+ html body .pfw.pfwide .pfrv .pfrvv{grid-column:1;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+ html body .pfw.pfwide .pfrv .pfrvv b{font:600 14px Inter,sans-serif}html body .pfw.pfwide .pfrv .pfrvv small:is(#zz,small){font-size:11.5px!important}
+ html body .pfw.pfwide .pfrv .pfpdq:is(#zz#zz,button){grid-column:2;margin:0!important;font-size:11.5px!important;padding:3px 8px!important}
+ html body .pfw.pfwide .pfrv .pfpub:is(#zz#zz,button){grid-column:3;margin:0!important;font-size:11.5px!important;padding:3px 8px 3px 5px!important}
+ html body .pfw.pfwide .pfr .pfm:is(#zz,details){align-self:center!important;margin:0!important}}
 </style>
 </head>
 <body>
@@ -9327,7 +9405,7 @@ html body .pdsheet .pdref span{white-space:nowrap}
 </div></header>
 <main id="app" aria-live="polite"><div class="ckload" role="status"><span class="ckld" aria-hidden="true"><i></i><i></i></span><span class="ckldt">Loading the catalog</span></div></main>
 <button type="button" class="totop" id="totop" aria-label="Back to top" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19 V5"/><path d="M6 11 L12 5 L18 11"/></svg></button>
-<nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a><a href="#me-posts" data-tab="me-posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 H17 L13.5 4.5 M20 16 H7 L10.5 19.5"/></svg><span>Blotter</span></a></nav>
+<nav class="tabbar" id="tabbar" aria-label="Main"><a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Markets</span></a><a href="#search" data-tab="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg><span>Search</span></a><a href="#baskets" data-tab="collections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 H20.5 L18.6 19.5 H5.4 Z M7.5 10 L10.5 4.5 M16.5 10 L13.5 4.5 M9 13.5 V16.5 M12 13.5 V16.5 M15 13.5 V16.5"/></svg><span>Baskets</span></a><a href="#watchlist" data-tab="watchlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17 L9 11.5 L13 14.5 L20.5 7"/><path d="M15.5 7 H20.5 V12"/></svg><span>Watchlist</span></a><a href="#messages" data-tab="messages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5 H20 V16 H11 L6.5 19.5 V16 H4 Z"/></svg><span>Messages</span><i hidden></i></a><a href="#me-posts" data-tab="me-posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 H17 L13.5 4.5 M20 16 H7 L10.5 19.5"/></svg><span>Blotter</span></a></nav>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="intm" hidden></div>
 <div class="modal ckask" id="ckask" hidden></div>
@@ -12642,7 +12720,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 async function hubHead(tab,side){
  const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';const LC=await liveCats(),liveN=LC.top.length+LC.rest.length;
  const mk=side?'':(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckh$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
- return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':'Choose a category to open its market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||mk}</div>
+ return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':'Choose a category to open its market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||mk}</div>
  <div class="w"><nav class="ptabs" aria-label="Markets"><a href="#m-live" class="${tab==='live'?'on':''}"${tab==='live'?' aria-current="page"':''}>Live markets<small>${liveN}</small></a>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>
  <div class="w hubbtns${NOAGG.has(tab)?' noagg':''}">${NOAGG.has(tab)?'':`<div><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg class="aggic" width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l5 7M3 10h10M3 17h5l5-7M13 10h8M18 7l3 3-3 3"/></svg>Aggregator</a></div>`}<div><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>`;
 }
@@ -14546,7 +14624,7 @@ function viewMessages(sel,soft){
   <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
   </div><p class="rmline"><a href="${th.about.itemHref||th.about.href}" title="${esc(th.about.t)}">${esc(th.about.t)}</a><span>· <a class="rmlk" href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></span></p>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
- const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<div class="brhd"><div><h1>Messages</h1><p class="lede">${TK.length?`${TK.length} conversation${TK.length>1?'s':''}${unread()?`, ${unread()} unread`:''}.`:'Your conversations with buyers and sellers.'}</p></div></div>`}
+ const html=`<div class="w${th?' inroom':''}"${th?` data-th="${th.id}"`:''}>${th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:`<div class="brhd hban msghd"><div><h1>Messages</h1>${TK.length?`<div class="hchips"><span class="cw"><small>Unread</small><b>${unread()}</b></span><span><small>Your turn</small><b>${actionCount()}</b></span><span><small>Active</small><b>${TA.length}</b></span><span class="cs"><small>Done deals</small><b>${TX.length}</b></span></div>`:'<p class="lede">Your conversations with buyers and sellers.</p>'}</div></div>`}
 ${th?'':msw}${!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`No done deals yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>${LK?`<div class="thout">${LK.join('')}</div>`:''}`}</div>`;
  if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
   const sw=(sel)=>{const a=app.querySelector(sel),b=tmp.querySelector(sel);if(a&&b)a.replaceWith(b);else if(a&&!b)a.remove()};
@@ -16319,6 +16397,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const PFTK={'1W':'7d','1M':'30d','3M':'90d','1Y':'1y','All':'1y'};
 const pfRs=(a,N)=>[...Array(N)].map((_,i)=>{const t=i/(N-1)*(a.length-1),j=Math.floor(t),f=t-j;return a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*f});
 const pfMk=x=>x.mkt||{},pfBid=x=>{const w=pfMk(x).wants;return w&&w[0]?w[0].p:0},pfAsk=x=>{const o=pfMk(x).offers;return o&&o[0]?o[0].p:0},pfLast=x=>{const p=pfMk(x).prints;return p&&p[0]||null},pfRef=x=>{const l=pfLast(x);return l&&l.p?{p:Math.round(l.p),l:'Last market price'}:{p:Math.round(x.fair||0),l:'Fair value'}};
+/* (JD, Dec 20) desktop basket page: Totals (the tiles and You vs your markets) beside the list, the rest under it as Performance, three across */
+function pfLay(as,pw,cc){if(!as||!pw)return;pw.querySelectorAll(':scope>.pfbelow').forEach(e=>e.remove());const cols=[...as.querySelectorAll(':scope>.pfpcol')];if(cols.length<2)return;
+ const vs=cols[0].firstElementChild,rest=[...cols[0].children].slice(1).concat([...cols[1].children]);
+ const ph=as.querySelector(':scope>.pfph');if(ph){const per=ph.querySelector('span');ph.innerHTML=`<h2>Totals</h2><span>${per?per.innerHTML:''}</span>`;ph.classList.add('pftot')}
+ const nMk=rest.reduce((t,x)=>t+x.querySelectorAll('.pfpmk').length,0);
+ const S=document.createElement('section');S.className='pfbelow pfperf';S.setAttribute('aria-label','Performance');
+ S.innerHTML=`<div class="pfbh"><h2>Performance</h2><span>${cc?trN(cc.live.length,'item'):''}${nMk>1?` · ${nMk} markets`:''}</span></div><div class="pfbg"></div>`;
+ const G=S.querySelector('.pfbg');rest.forEach(x=>G.appendChild(x));const nt=as.querySelector(':scope>.note');if(nt)S.appendChild(nt);
+ cols.forEach(cl=>{if(!cl.children.length)cl.remove()});pw.appendChild(S)}
 async function bkPerf(c,cc,rk,W,only){
  const L=cc.live.filter(x=>x.fair);
  /* nothing priced in it yet (JD, Dec 15): the same cards, each saying what it will show */
@@ -16421,8 +16508,8 @@ async function viewCollections(){
  const stat=`<div class="bkstat" aria-label="Summary"><div><small>Want lists</small><b>${WL.length}</b><i>${nLive(WL)} posted</i></div><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(pct*100).toFixed(1)}%</i>`:'<i>no items yet</i>'}</a><div><small>Selling</small><b>${SL.length}</b><i>${nLive(SL)} live</i></div></div>`;
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','items from All my stuff'],['Price','the lot, or each one'],['Post','it to the market, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, set a price, and post them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
- app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead bkhd bkhub"><span class="bkhbig" aria-hidden="true">${ckMarkSm()}</span><div class="bkhtx"><h1>Bundle up,<br>buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
-  <div class="bkhch"><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span></div></div>
+ app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead hhero hban bkhero"><span class="hmk" aria-hidden="true">${ckMarkSm()}</span><div class="htx"><h1>Bundle up,<br>buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
+  <div class="hchips"><a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span></div></div>
   </div>
  <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections</h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
@@ -16687,7 +16774,7 @@ async function viewColl(id){
  const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=x.mi&&x.mi.paid>0?x.mi.paid:0;
   return `<div class="pfr" data-k="${x.k}"><div class="pfra"><button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-pfrm="${x.k}">${I_DEL}<span>Remove</span></button></div>
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a><a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>
-  <span class="pfrv">${money(x.fair)}<small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small>${W||x.sold||pd?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Paid? <b>Set</b></button>`}${pfPubB(x)}</span>
+  <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>${W||x.sold||pd?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Paid? <b>Set</b></button>`}${pfPubB(x)}</span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold?'':mItem('paid',pd?`Edit Paid Price: <b>(${money(pd)})</b>`:'Set Paid Price','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
  const pfView=(()=>{try{return localStorage.getItem('ck-pfview2')||'list'}catch(e){return 'list'}})()/* (JD, Dec 19) List is the default; a fresh key so earlier Preview picks don't carry over */;
@@ -16730,7 +16817,7 @@ async function viewColl(id){
  
  <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div></section></div>`:'';
  if(PFPAGE){app.innerHTML=PFPAGE;if(!cc.done){const pw=app.querySelector('.pfw');
-  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Collections performance');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(!C0)bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected)as.innerHTML=h})}
+  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Collections performance');const ck=c.id+rk+cc.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(C0)pfLay(as,pw,cc);else bkPerf(c,cc,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected){as.innerHTML=h;pfLay(as,pw,cc)}})}
   app.querySelectorAll('[data-pfperf]').forEach(b=>b.onclick=()=>openPfPerf(c,cc,rk,W))}}
  else app.innerHTML=`<div class="w bkx bkx-${MODE}${W?' isw':''}${mineC?'':' ppw'}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  ${PHOTOS}${HEAD}
@@ -18232,7 +18319,7 @@ async function viewWatchlist(){
   const worth=L.reduce((s,r)=>s+r.fair,0),avg=L.length?L.reduce((s,r)=>s+r.chg,0)/L.length:0;
   return `<section class="wlg${closed?'':' open'}" data-g="${c}"><div class="wlgh">${E?`<button type="button" class="wlgrip" aria-label="Drag to reorder ${esc(nm(c))}. Arrow keys move it"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>`:''}<button type="button" class="wlgt" data-wlg="${c}" aria-expanded="${!closed}">${PCHEV}<b>${esc(nm(c))}</b><span class="pcn">${L.length}</span></button>${E?'':`${L.length?`<span class="wlgs">Worth ${money(worth)} ${wlChg(avg)}</span>`:''}<a class="wlgo" href="${lk[0]}">Go to market${CHEV}</a>`}</div>
   <div class="wlgb">${E?'':cols}${L.map((r,j)=>wlRow(r,j,L.length)).join('')}</div></section>`};
- app.innerHTML=`<div class="w wlw"><div class="wlhd"><div><h1>Watchlist</h1><p class="small">${!rows.length?'Follow prices on the items you care about, in any market. Tap <span class="wlic">'+ICO_STAR+'</span> on an item and it shows up here.':E?'Drag the handles to move markets and items. Tap Done when you are finished.':`${rows.length} item${rows.length===1?'':'s'} in ${order.length} market${order.length===1?'':'s'}. Top wants, lowest asks and recent deals for everything you follow. Tap a row to open its market.`}</p></div>
+ app.innerHTML=`<div class="w wlw"><div class="wlhd hban"><div><h1>Watchlist</h1><p class="small">${!rows.length?'Follow prices on the items you care about, in any market. Tap <span class="wlic">'+ICO_STAR+'</span> on an item and it shows up here.':E?'Drag the handles to move markets and items. Tap Done when you are finished.':`${rows.length} item${rows.length===1?'':'s'} in ${order.length} market${order.length===1?'':'s'}. Top wants, lowest asks and recent deals for everything you follow. Tap a row to open its market.`}</p></div>
  ${rows.length?`<div class="wltools">${E?'<span></span>':`<div class="sortw"><button type="button" class="wlsort" aria-haspopup="true" aria-expanded="false">${esc(lab)} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${WLSORTS.map(([v,l])=>`<button type="button" data-wls="${v}" aria-selected="${v===k}">${l}</button>`).join('')}</div></div>`}<button type="button" class="wled${E?' on':''}" aria-pressed="${E}">${E?'Done':'Edit'}</button></div>`:''}</div>
  <div class="wllist${E?' editing':''}">${order.length?order.map(grp).join(''):`<div class="wlstart"><h2 class="wlhead">Build your watchlist</h2><a class="wlsearch" href="#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search markets</span></a><p>Use search to browse markets and add items to your watchlist by tapping the <span class="wlic" role="img" aria-label="watchlist star">${ICO_STAR}</span> icon so you can track them here.</p></div>`}</div>
  <p class="note">Prices, people and distances are sample data.</p></div>`;
@@ -18253,7 +18340,9 @@ async function viewWatchlist(){
   const worth=rows.reduce((t,r)=>t+(r.fair||0),0),avg=rows.reduce((t,r)=>t+(r.chg||0),0)/rows.length,M=[...rows].sort((a,b)=>(b.chg||0)-(a.chg||0)),hi=M[0],lo=M[M.length-1];
   const pc=v=>`<span class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</span>`;
   /* (JD, Dec 19) one line under the title instead of four tiles */
-  {const sm=hd&&hd.querySelector('p.small');if(sm)sm.innerHTML=`${rows.length} item${rows.length===1?'':'s'} in ${order.length} market${order.length===1?'':'s'}, worth ${money(worth)} ${pc(avg)}.${hi&&(hi.chg||0)>0?` ${esc(hi.t)} rising most${lo&&(lo.chg||0)<0?`, ${esc(lo.t)} falling most`:''}.`:lo&&(lo.chg||0)<0?` ${esc(lo.t)} falling most.`:''}`}
+  /* (JD, Dec 20) the header is a spectrum banner: the title and chips with the numbers, no sentence */
+  {const sm=hd&&hd.querySelector('p.small');if(sm){const nb=rows.filter(r=>r.youBid).length,na=rows.filter(r=>r.youAsk).length,ci=v=>`<i class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</i>`;
+   const c=document.createElement('div');c.className='hchips';c.innerHTML=`<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span><span><small>Watching</small><b>${rows.length}</b></span><span><small>Markets</small><b>${order.length}</b></span>${nb?`<span class="cw"><small>Your bids</small><b>${nb}</b></span>`:''}${na?`<span class="cs"><small>Your asks</small><b>${na}</b></span>`:''}${hi&&(hi.chg||0)>0?`<span class="hcn"><small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}</span>`:''}`;sm.replaceWith(c)}}
   puSheet({parent:W0,cls:'puwl',top:[hd],title:'Watching',count:rows.length,right:'',summary:'',
    body:[...W0.children].filter(e=>e!==hd)});
   /* the Sort and Edit buttons ride in the sheet's header */
