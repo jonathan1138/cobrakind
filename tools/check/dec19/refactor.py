@@ -14,7 +14,7 @@ with sync_playwright() as pw:
         if not ph:pg.set_viewport_size({'width':1227,'height':900})
         pg.goto(BASE+'#home');pg.wait_for_timeout(900)
         go(pg,'#baskets',3000);chk(not pg.evaluate("!!document.querySelector('#app .bkhow3')"),f'{tag} baskets no how3')
-        go(pg,'#welcome',3000);chk(pg.evaluate("!!document.querySelector('#app .bkhow3')"),f'{tag} home how3')
+        go(pg,'#welcome',3000);chk(pg.evaluate("!!document.querySelector('#app .hmcm')"),f'{tag} home collection section')
         go(pg,'#basket-mystuff',3200)
         c=pg.evaluate("({copy:document.querySelectorAll('#app [data-bkcm],#app [data-pfcopy]').length,board:document.querySelectorAll('#app .cboard').length,pub:document.querySelectorAll('#app [data-pfpub]').length})")
         chk(c['copy']==0 and c['board']==0 and c['pub']>0,f'{tag} stuff {c}')

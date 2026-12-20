@@ -1,4 +1,4 @@
-# Dec 20: Baskets manager on desktop: cards switch views, search and filters work, picking items opens Sell some with them, Private toggles
+# Dec 20 (pm: Lots / Individual listings cards; Click here on All my stuff opens the collection): cards switch views, search and filters work, picking items opens Sell some with them, Private toggles
 import sys,os;exec(open('/home/claude/cobrakind/tools/audit/buttons.py').read().split('out={}')[0])
 F=[]
 with sync_playwright() as pw:
@@ -6,12 +6,14 @@ with sync_playwright() as pw:
     ctx,pg,errs=page(br,False,True,INIT);pg.set_viewport_size({'width':1290,'height':900})
     pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#baskets',2500)
     t=lambda: pg.evaluate("document.querySelector('#bkmgr .bmh h3').firstChild.textContent.trim()")
-    for v,want in (('want','Want lists'),('coll','My collection'),('sale','For sale')):
+    for v,want in (('lwant','Want list lots'),('isell','Selling'),('iwant','Wanting'),('done','Done'),('lsale','For sale lots')):
         pg.evaluate(f"document.querySelector('[data-bmv={v}]').click()");pg.wait_for_timeout(250)
         if t()!=want:F.append(('view',v,t()))
-    nb=pg.evaluate("document.querySelector('[data-mgrnew]').textContent")
-    if 'New lot' not in nb:F.append(('newbtn',nb))
-    pg.evaluate("document.querySelector('[data-bmv=coll]').click()");pg.wait_for_timeout(250)
+    nb=pg.evaluate("[...document.querySelectorAll('.bmright .bmnew .bknew2')].map(b=>b.offsetWidth?b.textContent:'').join('|')")
+    if nb!='＋ New sell|＋ New want':F.append(('newbtn',nb))
+    pg.evaluate("document.querySelector('.bkmgrw .bka2t').click()");pg.wait_for_timeout(400)
+    if t()!='My collection' or pg.evaluate("location.hash")!='#baskets':F.append(('clickhere',t(),pg.evaluate("location.hash")))
+    pg.evaluate("document.querySelector('.bkmgrw .bka2t').click()");pg.wait_for_timeout(250)
     pg.fill('[data-bmq]','gor');pg.wait_for_timeout(300)
     n=pg.evaluate("document.querySelectorAll('#bkmgr .bmr').length");foc=pg.evaluate("document.activeElement&&document.activeElement.matches('[data-bmq]')")
     if n!=1 or not foc:F.append(('search',n,foc))
@@ -27,7 +29,7 @@ with sync_playwright() as pw:
     print('lot filter',n2,'sell sheet',sh)
     if not sh['h']:F.append(('sellsheet',sh))
     pg.keyboard.press('Escape');pg.wait_for_timeout(400);go(pg,'#home',800);go(pg,'#baskets',2000)
-    pg.evaluate("document.querySelector('[data-bmv=coll]').click()");pg.wait_for_timeout(250)
+    pg.evaluate("document.querySelector('.bkmgrw .bka2t').click()");pg.wait_for_timeout(250)
     pg.evaluate("document.querySelectorAll('[data-bmsel]')[0].click()");pg.wait_for_timeout(150)
     pg.evaluate("document.querySelector('[data-bmact=priv]').click()");pg.wait_for_timeout(1500)
     pv=pg.evaluate("JSON.parse(localStorage.getItem('ck-colls')).find(c=>c.all).items.filter(i=>i.priv).length")

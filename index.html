@@ -9521,6 +9521,72 @@ html body #app .thg>summary>b{white-space:nowrap;overflow:hidden;text-overflow:e
 
 /* (JD, Dec 20) desktop Messages: a chat opens in the centre pane under the same Messages header; the pane carries who and what */
 html body .w.inroom.dkm .thpane .thhd:is(#zz#zz,div){display:flex!important}
+
+/* (JD, Dec 20 pm) Baskets: Lots and Individual listings. Section labels over two cards each, Done as a small button; Click here on All my stuff */
+html body #app .bmcards:is(#zz,div){grid-template-columns:1fr 1fr!important;row-gap:10px}
+html body #app .bmcards>.bmlab{grid-column:1/-1;margin:10px 2px -2px;font:700 11px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mist);display:flex;align-items:baseline;gap:8px}
+html body #app .bmcards>.bmlab i{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;font-size:12px}
+html body #app .bmcards>.bmfoot{grid-column:1/-1;display:flex}
+html body #app .bmdone{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--hair);border-radius:999px;padding:7px 13px;font:600 13px/1 Inter,sans-serif;color:var(--bone);display:inline-flex;align-items:baseline;gap:6px}
+html body #app .bmdone b{font-weight:700}html body #app .bmdone small{color:var(--mist);font-size:12px}
+html body #app .bmdone.on{box-shadow:inset 0 0 0 2px var(--bone);border-color:transparent}
+html body #app .bkall2 .bka2go{margin-left:auto;font:600 12px/1 Inter,sans-serif;color:var(--mist);white-space:nowrap;align-self:center}
+html body #app .bkall2 .bka2t:has(>.bka2go)>.bkmrt{flex:1 1 auto;min-width:0}
+html body #app .bkmgrw .bkall2.on{box-shadow:inset 0 0 0 2px var(--bone)}
+html body #app .bmright .bmnew{display:inline-flex;gap:8px}
+html body #app .bmh h3 .bmfull{margin-left:10px;font:600 12.5px/1 Inter,sans-serif;color:var(--kind);text-decoration:none}
+html body #app .bms.zf:is(#zz,span){box-shadow:none;padding:0;overflow:visible}
+html body #app .bmfrom,html body #app .pubk .bmfrom{font-style:normal;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px/1 Inter,sans-serif;border:1px solid var(--hair);border-radius:999px;padding:5px 9px;color:var(--bone)}
+html body #app .bmone{font-style:normal;font:600 12px/1 Inter,sans-serif;color:var(--mist)}
+html body #app .bmnoart{display:block;width:44px;height:44px;border-radius:8px;background:var(--hair)}
+html body #app .bmg+.bmg{margin-top:6px}
+html body #app .bmgh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--hair)}
+html body #app .bmgt{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;color:var(--bone);text-decoration:none;font:600 13px/1.2 Inter,sans-serif}
+html body #app .bmgt b{font-weight:700;font-size:14px;white-space:nowrap}html body #app .bmgt span{color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .bmgh em{font-style:normal;font:800 14px/1 Inter,sans-serif;color:var(--bone)}
+html body #app .bmgo{font:700 12.5px/1 Inter,sans-serif;color:var(--kind);text-decoration:none;white-space:nowrap}
+html body #app .bmgm{all:unset;cursor:pointer;border:1px solid var(--hair);border-radius:999px;padding:3px 9px;color:var(--mist);font:700 13px/1 Inter,sans-serif}
+/* phones: the sheet's Lots / Individual listings folds */
+html body .pubk .bklab{margin:12px 16px 8px;font:700 11px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mist)}
+html body .pubk .bklnone,html body #app .bklnone{margin:4px 16px 10px;color:var(--mist);font-size:13.5px;line-height:1.45}
+html body .pubk .bkli,html body #app .bkli{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 12px 8px;border:1px solid var(--hair);border-radius:14px;padding:10px 12px;color:var(--bone);text-decoration:none;background:#18223a}
+html[data-theme=light] body #app .bkli{background:#000}
+html body #app .bklia{width:44px;height:44px;border-radius:8px;overflow:hidden;background:var(--hair);display:block}html body #app .bklia>*{width:100%;height:100%;object-fit:cover;display:block}
+html body #app .bklit{min-width:0}html body #app .bklit b{display:block;font:700 15px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .bklit small{display:block;color:var(--mist);font-size:12.5px;margin:3px 0 6px}
+html body #app .bkliv{font:800 15px/1 Inter,sans-serif;white-space:nowrap}
+html body #app .pubk .pfhh .bkpunw{display:inline-flex;gap:6px;margin-left:auto;flex:0 0 auto}
+html body #app .pubk .pfhh .bkpun{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:7px 11px;font:700 12.5px/1 Inter,sans-serif;white-space:nowrap;box-shadow:inset 0 0 0 1.5px currentColor}
+html body #app .pubk .pfhh .bkpun.s{color:var(--kind)}html body #app .pubk .pfhh .bkpun.w{color:var(--cobra)}
+html body #app .bmright .bkmh2 .bmnew .bknew2:is(#zz#zz,button){display:inline-flex!important}
+
+/* (JD, Dec 20 pm) Home: Your collection, managed. The Basket Management System section; the sample panel matches the text column's height
+   (top at the label, bottom at the buttons) and is left off on phones */
+html body #app .hmcm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch;margin:8px 0 28px;color:var(--bone)}
+html body #app .hmcm .k{margin:0;font:700 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cobra)}
+html body #app .hmcm h2{margin:8px 0 6px;font:800 30px/1.1 Inter,sans-serif;letter-spacing:-.015em}
+html body #app .hmcml{margin:0 0 14px;color:var(--mist);font-size:14.5px;line-height:1.5;max-width:50ch}
+html body #app .hmcm ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px}
+html body #app .hmcm ol li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+html body #app .hmcm ol li>i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 Inter,sans-serif;color:#fff;background:#b8561a}
+html body #app .hmcm ol li:nth-child(2)>i{background:#4d5a3a}html body #app .hmcm ol li:nth-child(3)>i{background:#1b6f8c}
+html body #app .hmcm ol b{display:block;font:700 14.5px/1.3 Inter,sans-serif}html body #app .hmcm ol small{display:block;color:var(--mist);font-size:13px;line-height:1.4;margin-top:2px}
+html body #app .hmcmc{display:flex;gap:10px;flex-wrap:wrap}
+html body #app .hmcmc a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:999px;padding:10px 16px;font:700 13.5px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid var(--kind);color:var(--kind)}
+html body #app .hmcmc a.p{background:#0b2a35;border-color:#0b2a35;color:#fff}
+html body #app .hmcmp{border:1px solid var(--hair);border-radius:22px;background:#18223a;padding:10px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:3px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+html[data-theme=light] body #app .hmcmp{background:#000}
+html body #app .hmcmp .hd{display:flex;justify-content:space-between;align-items:center;font:700 13px/1 Inter,sans-serif}
+html body #app .hmcmp .hd span{font:600 11px/1 Inter,sans-serif;border:1px solid var(--hair);border-radius:999px;padding:4px 8px;color:var(--mist)}
+html body #app .hmcmp .all{border-radius:14px;padding:8px 12px;background:rgba(200,116,58,.16);display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px;color:#3d9b5a}
+html body #app .hmcmp .all b{font:800 20px/1 Inter,sans-serif;color:var(--bone)}html body #app .hmcmp .all em{font-style:normal;font-size:12px;display:block;margin-top:4px}
+html body #app .hmcmp .all small{grid-column:1/-1;color:var(--mist);font-size:12px}
+html body #app .hmcmp .lab{margin:2px 2px 0;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mist)}
+html body #app .hmcmp .r{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border:1px solid var(--hair);border-radius:10px;padding:5px 10px}
+html body #app .hmcmp .r b{font:700 13px/1.2 Inter,sans-serif;display:block}html body #app .hmcmp .r small{color:var(--mist);font-size:11.5px}
+html body #app .hmcmp .t{font:600 11.5px/1 Inter,sans-serif;border-radius:999px;padding:5px 9px;border:1px solid var(--kind);color:var(--kind);white-space:nowrap}
+html body #app .hmcmp .v{font:800 14px/1 Inter,sans-serif}
+@media(max-width:760px){html body #app .hmcm{grid-template-columns:1fr;margin:4px 0 22px}html body #app .hmcmp{display:none}html body #app .hmcm h2{font-size:26px}html body #app .hmcmc a{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -15643,13 +15709,13 @@ async function viewWelcome(){
  <section class="hmhero">
   <div class="hmht"><div class="hmtop"><h1>Every market,<br><span>both sides.</span></h1>${(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hmmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckw$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})()}</div>
    <p class="hmlede">See what people want and what people have, side by side.<br>Collectibles like games, pinball, cars and Funko, and your community too: jobs, local services, leagues, swap meets, rides and free stuff.<br>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p>
-   <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn cy" href="#baskets">Explore Baskets</a></div></div>
+   <div class="hmcta"><a class="hmbtn pri" href="#home">Explore the markets</a><a class="hmbtn cy" href="#baskets">Manage your collection</a></div></div>
   ${book}
  </section>
  <section class="hmstats" aria-label="What is in the catalog">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</section>
  <section class="hmsec"><div class="hmsh"><h2>From want to deal</h2><p>One board per item. Wants on the left, offers on the right.</p></div>
   <ol class="hmsteps">${steps.map(([t,d,c],k)=>`${k?AR(k):''}<li class="${c}"><span class="hmn">${k+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>
- ${bkHow3('hmhow3')}<p class="hmh3go"><a href="#baskets">Go to Baskets${CHEV}</a></p>
+ <section class="hmcm" aria-label="Basket Management System"><div class="hmcmt"><p class="k">Basket Management System</p><h2>Your collection, managed.</h2><p class="hmcml">Track what you own and what it’s worth with your own Basket Management System. When it’s time to sell or buy, bundle it into a basket and post it, as one lot or piece by piece.</p><ol><li><i>1</i><span><b>Track it</b><small>Everything you own in All my stuff, valued every day from real deals.</small></span></li><li><i>2</i><span><b>Bundle it</b><small>Pick items for a lot to sell, or build a want list of what you’re after.</small></span></li><li><i>3</i><span><b>Post it</b><small>One price for the whole lot, or each piece as its own listing in its own market.</small></span></li></ol><div class="hmcmc"><a class="p" href="#baskets">${BKICO(16)} Open my baskets</a><a href="#baskets" data-hmwant="1">Start a want list</a></div></div><div class="hmcmp" aria-hidden="true"><div class="hd">All my stuff<span>Sample</span></div><div class="all"><div><b>$5,450</b><em>▲ $33 (0.6%) this month</em></div><svg width="120" height="34" viewBox="0 0 120 34" fill="none" aria-hidden="true"><path d="M2 22 L14 20 L22 26 L32 18 L40 24 L52 14 L62 19 L74 10 L84 16 L96 6 L106 12 L118 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><small>5 items · 5 on your profile</small></div><p class="lab">Lots</p><div class="r"><span><b>SNES lot</b><small>2 items · one price</small></span><span class="t">For sale lot</span><span class="v">$315</span></div><p class="lab">Individual listings</p><div class="r"><span><b>Gorgar</b><small>From Pinball pair · Pinball</small></span><span class="t">Selling</span><span class="v">$3,230</span></div></div></section>
  <section class="hmsec"><div class="hmsh"><h2>Everything else you need</h2></div>
   <div class="hmgrid">${F.map(([t,d,ic,h])=>`<a class="hmcard" href="${h}"><span class="hmic">${WLI(ic)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div></section>
  <section class="hmtrust">${[['Nothing is automatic','A deal needs both sides to agree.'],['Distance, never your address','Members see miles away until you choose to meet.'],['Ratings from real deals','Verified members, and ratings left after finished deals.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</section>
@@ -16519,7 +16585,7 @@ function bkRow2(c,cc){const W=bkWant(c),n=cc.live.length,LV=bkOnMkt(c)&&!cc.done
  /* a card like All my stuff's, half its height (JD, Dec 15): what it is on the left, its value and where it stands on the right */
  const sub=n?`${trN(n,W?'want':'item')}${lot?` · ${cc.open?'open to price or trade':(W?'bid ':'lot at ')+askT(cc)}`:''}${MK.length>1?` · ${MK.length} markets`:''}`:(W?'Empty · add what you’re after':'Empty · add what you’d sell');
  return `<div class="bkr2${LV?' on':''}${W?' wt':' sl'}"><a class="bkr2a" href="#basket-${esc(c.id)}">${bkCol(cc,n)}<span class="bkmrt"><b>${esc(c.name)}</b><small>${sub}</small></span></a>
-  ${n?`<a class="bkr2r" href="#basket-${esc(c.id)}" tabindex="-1"><b class="bkr2v">${money(cc.fairLive)}</b><span class="bkr2s${LV?' on':''}">${LV?(lot?'Live as a Lot':'Live in Each Market'):'Not posted'}</span></a>`:`<button type="button" class="bkr2add" data-bkadd="${esc(c.id)}">Add items ›</button>`}</div>`}
+  ${n?`<a class="bkr2r" href="#basket-${esc(c.id)}" tabindex="-1"><b class="bkr2v">${money(cc.fairLive)}</b><span class="bkr2s${LV?' on':''}">${LV?(lot?(W?'Wanted as a Lot':'Live as a Lot'):'Live in Each Market'):'Not posted'}</span></a>`:`<button type="button" class="bkr2add" data-bkadd="${esc(c.id)}">Add items ›</button>`}</div>`}
 /* Baskets page sections fold on phones (JD, Dec 15); wider screens keep all three columns open, side by side */
 function bkFold(k){try{return !!(JSON.parse(localStorage.getItem('ck-bkfold')||'{}')[k])}catch(e){return false}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bkfold]');if(!b||innerWidth>760)return;const k=b.dataset.bkfold,col=b.closest('.bkcol');if(!col)return;
@@ -16631,7 +16697,8 @@ const puTile=(l,v,sub,cls,href)=>`<${href?`a href="${href}"`:'div'} class="pust$
 async function viewCollections(){
  const mine=myBaskets(),A=mine.find(c=>c.all),act=mine.filter(c=>!c.all&&!bkEnd(c)),done=mine.filter(c=>!c.all&&bkEnd(c)),SL=act.filter(c=>!bkWant(c)),WL=act.filter(c=>bkWant(c));
  const fol=commBaskets().filter(c=>st.follows.includes(c.owner)&&c.vis!=='private');
- const I=await collInfo([...new Set(mine.flatMap(c=>c.refs))]);const CC=new Map(mine.map(c=>[c.id,bkCalc(c,I)]));
+ const I=await collInfo([...new Set([...mine.flatMap(c=>c.refs),...(st.posts||[]).map(p=>bkRefOf(p.href)).filter(Boolean)])]);const CC=new Map(mine.map(c=>[c.id,bkCalc(c,I)]));
+ const isLot=c=>bkMode(c)!=='pieces'||!bkOnMkt(c),LS=SL.filter(isLot),LW=WL.filter(isLot),{PS,PW}=bkLst(SL,WL,CC,I),nLots=LS.length+LW.length,nLst=PS.length+PW.length;
  const ac=A?CC.get(A.id):{live:[],fairLive:0},n=ac.live.length,sp=n?pfSpark(ac.live,30,31,140,40):null,chg=sp?sp.last-sp.first:0,pct=sp&&sp.first?chg/sp.first:0,up=chg>=0;
  const AI=await aggIndex(),keys=Object.keys(MPCFG),kOf=s=>keys.find(k=>MPCFG[k].mk===s);
  let shop=[...st.interests].map(kOf).filter(Boolean);shop=[...new Set(shop.length?shop:['retro','pinball','funko'])].slice(0,6);
@@ -16642,16 +16709,17 @@ async function viewCollections(){
  const steps=w=>`<ol class="bksteps">${(w?[['Search','what you’re after in bulk'],['Set','what you’d pay'],['Post','your list, and sellers come to you']]:[['Pick','items from All my stuff'],['Price','the lot, or each one'],['Post','it to the market, all at once']]).map(([a,b],k)=>`<li><span>${k+1}</span><b>${a}</b><small>${b}</small></li>`).join('')}</ol>`;
  const emp=w=>`<div class="bkemp2"><p>${w?'No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.':'Nothing for sale yet. Pick items from All my stuff, set a price, and post them as one lot or as single listings.'}</p>${steps(w)}<button type="button" class="bkcta" data-${w?'newwant':'newcoll'}="1">${w?'Start a want list':'Start a for sale lot'}</button></div>`;
  app.innerHTML=`<div class="w bkw2 bkw3"><div class="clhead hhero hban bkhero"><span class="hmk" aria-hidden="true">${ckMarkSm()}</span><div class="htx"><h1>Bundle up,<br>buttercup.</h1><p class="lede">Track market performance for what you own, bundle up your items for sale in one lot, or build wish lists and get what you want in bulk.</p>
-  <div class="hchips">${wide?['coll','sale','want'].map((k,i)=>{const on=(st.bkM||{v:'sale'}).v===k;return `<button type="button" class="${['','cs','cw'][i]}${on?' on':''}" data-hcf="bk:${k}" aria-pressed="${on}"><small>${['Collection','Selling','Want lists'][i]}</small><b>${[money(ac.fairLive),SL.length,WL.length][i]}</b></button>`}).join(''):`<a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Selling</small><b>${SL.length}</b></span><span class="cw"><small>Want lists</small><b>${WL.length}</b></span>`}</div></div>
+  <div class="hchips">${wide?[['coll','','Collection',money(ac.fairLive),['coll']],['lsale','cs','Lots',nLots,['lsale','lwant']],['isell','cw','Listings',nLst,['isell','iwant']]].map(([k,c,l,b,on0])=>{const on=on0.includes((st.bkM||{v:'lsale'}).v);return `<button type="button" class="${c}${on?' on':''}" data-hcf="bk:${k}" aria-pressed="${on}"><small>${l}</small><b>${b}</b></button>`}).join(''):`<a href="#basket-${esc(A?A.id:'mystuff')}"><small>Collection</small><b>${money(ac.fairLive)}</b></a><span class="cs"><small>Lots</small><b>${nLots}</b></span><span class="cw"><small>Listings</small><b>${nLst}</b></span>`}</div></div>
   </div>
  ${wide?bkMgrShell(A,ac,n,sp,up,chg,pct):` <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections <span>· ${trN(n)}</span></h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
- <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${esc(A?A.id:'mystuff')}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
+ <section class="bkall2" aria-label="All my stuff">${bkAllHd(esc(A?A.id:'mystuff'),ac,n,A)}
   <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
   ${n?`<div class="bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:''}</section></section>
- <section class="bkcol bkc2 sl${bkFold('c2')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c2" aria-expanded="${!bkFold('c2')}"><h2>Selling <span>· ${trN(SL.length,'lot')}</span></h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-newcoll="1">＋ New For Sale Lot</button></div>
- <div class="bkcb">${SL.length?SL.map(c=>bkRow2(c,CC.get(c.id))).join('')+'<button type="button" class="bkghost" data-newcoll="1">＋ New For Sale Lot</button>':emp(0)}</div></section>
- <section class="bkcol bkc3 wt${bkFold('c3')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c3" aria-expanded="${!bkFold('c3')}"><h2>Want lists <span>· ${trN(WL.length,'list')}</span></h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-newwant="1">＋ New Want List</button></div>
- <div class="bkcb">${WL.length?WL.map(c=>bkRow2(c,CC.get(c.id))).join('')+'<button type="button" class="bkghost" data-newwant="1">＋ New Want List</button>':emp(1)}</div></section></div>`}
+ <section class="bkcol bkc2 sl${bkFold('c2')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c2" aria-expanded="${!bkFold('c2')}"><h2>Lots <span>· ${nLots}</span></h2>${ICHEV(1)}</button></div>
+ <div class="bkcb">${nLots?`<p class="bklab">For sale lots · ${LS.length}</p>${LS.map(c=>bkRow2(c,CC.get(c.id))).join('')||'<p class="bklnone">None yet.</p>'}<p class="bklab">Want list lots · ${LW.length}</p>${LW.map(c=>bkRow2(c,CC.get(c.id))).join('')||'<p class="bklnone">None yet.</p>'}`:emp(0)}</div></section>
+ <section class="bkcol bkc3 wt${bkFold('c3')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c3" aria-expanded="${!bkFold('c3')}"><h2>Individual listings <span>· ${nLst}</span></h2>${ICHEV(1)}</button></div>
+ <div class="bkcb">${nLst?[['Selling',PS],['Wanting',PW]].map(([l,L])=>`<p class="bklab">${l} · ${L.length}</p>${L.map(x=>`<a class="bkli" href="${x.href||'#'}"><span class="bklia">${x.art?svgU(x.art):''}</span><span class="bklit"><b>${esc(x.t||'')}</b><small>${esc(x.mk||'')}</small><i class="${x.from?'bmfrom':'bmone'}">${x.from?'From '+esc(x.from.name):'Single listing'}</i></span><b class="bkliv">${x.open?'Open':money(x.p||0)}</b></a>`).join('')||'<p class="bklnone">None yet.</p>'}`).join(''):'<p class="bklnone">No single listings yet. Post an item from its page, or post a basket in each market, and each piece shows here.</p>'}</div></section>
+ ${done.length?`<section class="bkcol bkc4${bkFold('c4')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c4" aria-expanded="${!bkFold('c4')}"><h2>Done <span>· ${done.length}</span></h2>${ICHEV(1)}</button></div><div class="bkcb">${done.map(c=>bkRow2(c,CC.get(c.id))).join('')}</div></section>`:''}</div>`}
  <section class="bkex" id="bkex" aria-label="Explore baskets across markets"><p class="pfpsub">Gathering baskets…</p></section>
  <p class="note">Values use each item's fair value in its market; the month's change is simulated until there is real sales history.</p></div>`;
  const rer=()=>{const y=scrollY;return viewCollections().then(()=>scrollTo(0,y))};
@@ -16668,62 +16736,83 @@ async function viewCollections(){
  /* phones: Baskets' summary on top, the baskets and Explore in the pull-up sheet */
  {const W0=app.querySelector('.w.bkw2');if(W0&&(!wide||deskCards())){const sum=L=>L.reduce((t,c)=>t+((CC.get(c.id)||{}).fairLive||0),0);
   puSheet({parent:W0,cls:'pubk',top:[W0.querySelector('.clhead')],icon:ckMarkSm(),title:'Your baskets',count:(A?1:0)+SL.length+WL.length,
-   summary:'',
+   right:'<span class="bkpunw"><button type="button" class="bkpun s" data-newcoll="1">＋ Sell</button><button type="button" class="bkpun w" data-newwant="1">＋ Want</button></span>',summary:'',
    body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))})}}
+ app.querySelectorAll('.pfhh [data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
+ app.querySelectorAll('.pfhh [data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
 }
+/* (JD, Dec 20 pm) Home's Start a want list: the new want list sheet, then its basket */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hmwant]');if(!b||b.closest('.ckunder,.ulapp,.ckpushl'))return;e.preventDefault();openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'})});
 /* (JD, Dec 20) tapping a chip in a tab's header filters the list under it; tap it again for everything */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hcf]');if(!b)return;e.preventDefault();const [pg,k]=b.dataset.hcf.split(':');
  if(pg==='wl'){st.wlF=(k==='all'||st.wlF===k)?null:k;viewWatchlist();return}
  if(pg==='msg'){st.arcv=st.arcv||{};if(k==='arc'){st.arcv.msgs='arc';st.msgF=null}else{st.arcv.msgs='act';st.msgF=(k==='act'||st.msgF===k)?null:k}viewMessages();return}
  if(pg==='bk'){const M=st.bkM||(st.bkM={v:'sale',f:'all',q:'',s:'val'});if(M.v!==k){M.v=k;M.f='all';M.q=''}const y=scrollY;viewCollections().then(()=>{scrollTo(0,y);const m=$('#bkmgr');if(m&&m.getBoundingClientRect().top>innerHeight*.6)m.scrollIntoView({block:'start',behavior:'smooth'})})}});
-/* BASKETS MANAGER (desktop, JD Dec 20): Collections on the left (All my stuff, then cards that are views), Your baskets on the right.
-   A card picks what the right side shows; its search, filters, columns and New button follow. My collection lists items: tick some to sell
-   them together or change Public / Private. Phones keep the pull-up sheet */
+/* (JD, Dec 20 pm) LOTS vs INDIVIDUAL LISTINGS. A lot is a basket posted as one listing at one price. An individual listing is one item at one
+   price: an item of a basket posted "in each market", or a want / sale posted straight from an item page. bkLst gathers the listings */
+const bkRefOf=h=>{const m=String(h||'').match(/^#([a-z]+)-([a-z0-9]+)-?([a-z0-9]*)$/);return m?(m[3]?`${m[1]}:${m[2]}:${m[3]}`:`${m[1]}:${m[2]}`):''};
+function bkLst(SL,WL,CC,I){const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0},pcs=c=>bkOnMkt(c)&&bkMode(c)==='pieces'&&!cc(c).done;
+ const fromB=(L,W)=>L.filter(pcs).flatMap(c=>cc(c).live.map(x=>({key:'b'+c.id+':'+x.k,t:x.t,art:x.art,href:x.href,p:cc(c).open?null:(x.ask||x.fair||0),open:cc(c).open,from:c,mk:mktOf(x.href).n,w:W})));
+ const solo=W=>(st.posts||[]).filter(p=>p.side===(W?'bid':'sell')).map(p=>{const r=bkRefOf(p.href),it=I&&I[r];return {key:'p'+p.id,t:p.title,art:it&&it.art,href:p.href,p:p.open?null:p.price,open:!!p.open,from:null,mk:mktOf(p.href).n,w:W,id:p.id}});
+ return {PS:[...fromB(SL,0),...solo(0)],PW:[...fromB(WL,1),...solo(1)]}}
+const bkAllHd=(id,ac,n,A)=>`<a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span><span class="bka2go">Click here</span>${ICHEV(1)}</a>`;
+/* BASKETS MANAGER (desktop, JD Dec 20): Collections on the left (All my stuff, then the Lots and Individual listings cards), the view on the
+   right. Click here on All my stuff shows the collection itself on the right (tick items to sell them together, or change Public / Private).
+   New sell and New want always show. Phones keep the pull-up sheet */
 function bkMgrShell(A,ac,n,sp,up,chg,pct){const id=esc(A?A.id:'mystuff');
  return `<div class="bkrow3 bkmgrw"><section class="bkcol bkc1"><div class="bkmh2"><button type="button" class="bkfold" tabindex="-1"><h2>Collections</h2></button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
- <section class="bkall2" aria-label="All my stuff"><a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>
+ <section class="bkall2" aria-label="All my stuff">${bkAllHd(id,ac,n,A)}
   <a class="bka2v" href="#basket-${id}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
   ${n?`<div class="bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:''}</section>
  <div class="bmcards" role="tablist" aria-label="What to show"></div></section>
- <section class="bkcol bmright"><div class="bkmh2"><button type="button" class="bkfold" tabindex="-1"><h2>Your baskets</h2></button><button type="button" class="bknew2" data-mgrnew="1">＋ New lot</button></div><div class="bmbox" id="bkmgr"></div></section></div>`}
-function bkMgr(o){const {A,ac,SL,WL,done,CC,rer,MS}=o;const M=st.bkM||(st.bkM={v:'sale',f:'all',q:'',s:'val'});const SEL=st.bkSel||(st.bkSel=new Set());
- const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0},sum=L=>L.reduce((t,c)=>t+(cc(c).fairLive||0),0),LV=c=>bkOnMkt(c)&&!cc(c).done;
+ <section class="bkcol bmright"><div class="bkmh2"><button type="button" class="bkfold" tabindex="-1"><h2 class="bmrt">Your lots</h2></button><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New sell</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New want</button></span></div><div class="bmbox" id="bkmgr"></div></section></div>`}
+function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM={v:'lsale',f:'all',q:'',s:'val'});const SEL=st.bkSel||(st.bkSel=new Set());
+ if(!['coll','lsale','lwant','isell','iwant','done'].includes(M.v)){M.v=M.v==='want'?'lwant':'lsale';M.f='all'}
+ const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0},sum=L=>L.reduce((t,c)=>t+(cc(c).fairLive||0),0),LV=c=>bkOnMkt(c)&&!cc(c).done,isLot=c=>bkMode(c)!=='pieces'||!bkOnMkt(c);
  const items=ac.live,inLot=x=>myBaskets().some(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r)),pub=x=>!(x.mi&&x.mi.priv),paid=x=>x.mi&&x.mi.paid;
- const lots=[...SL,...WL],liveL=lots.filter(LV),npL=lots.filter(c=>!LV(c)),wants=WL.reduce((t,c)=>t+cc(c).live.length,0);
- const V=[['coll','My collection',money(ac.fairLive),`${trN(items.length)} · ${items.filter(pub).length} on profile`,''],
-  ['sale','For sale',money(sum(SL)),`${trN(SL.length,'lot')} · ${SL.filter(LV).length} live`,'k'],
-  ['want','Want lists',money(sum(WL)),`${trN(WL.length,'list')} · ${trN(wants,'want')}`,'c'],
-  ['live','Live',String(liveL.length),'on the market now','g'],
-  ['np','Not posted',String(npL.length),npL.length?'ready to post':'nothing waiting',''],
-  ['done','Done',String(done.length),'sold or filled','']];
- const cards=app.querySelector('.bmcards'),box=$('#bkmgr'),nb=app.querySelector('[data-mgrnew]');if(!cards||!box)return;
- const draw=()=>{const v=M.v,isC=v==='coll',isW=v==='want';
-  cards.innerHTML=V.map(([k,l,b,i,c])=>`<button type="button" class="bmc${k===v?' on':''}" role="tab" aria-selected="${k===v}" data-bmv="${k}"><small>${l}</small><b class="${c}">${b}</b><i>${esc(i)}</i></button>`).join('');
-  if(nb){nb.textContent=isW?'＋ New want list':isC?'＋ Add to collection':'＋ New lot';nb.className='bknew2 '+(isW?'bmw':isC?'':'bms')}
-  const F=isC?[['all','All',items.length],['pub','Public',items.filter(pub).length],['priv','Private',items.filter(x=>!pub(x)).length],['lot','In a lot',items.filter(inLot).length],['nolot','Not in a lot',items.filter(x=>!inLot(x)).length],['nopaid','No Paid price',items.filter(x=>!paid(x)).length]]
-   :null;
-  const base=isC?null:v==='sale'?SL:isW?WL:v==='live'?liveL:v==='np'?npL:done;
-  const FB=isC?F:[['all','All',base.length],['live','Live',base.filter(LV).length],['np','Not posted',base.filter(c=>!LV(c)&&!bkEnd(c)).length],['some',isW?'Found some':'Sold some',base.filter(c=>cc(c).sold.length).length]].filter((f,k)=>!k||f[2]||M.f===f[0]);
-  if(!FB.some(f=>f[0]===M.f))M.f='all';
-  const q=M.q.trim().toLowerCase();let body,head,ttl,cnt;
-  if(isC){let L=items.filter(x=>M.f==='all'||(M.f==='pub'&&pub(x))||(M.f==='priv'&&!pub(x))||(M.f==='lot'&&inLot(x))||(M.f==='nolot'&&!inLot(x))||(M.f==='nopaid'&&!paid(x)));
+ const LS=SL.filter(isLot),LW=WL.filter(isLot),{PS,PW}=bkLst(SL,WL,CC,I),psum=L=>L.reduce((t,x)=>t+(x.p||0),0);
+ const card=(k,l,b,i,c)=>`<button type="button" class="bmc" role="tab" data-bmv="${k}"><small>${l}</small><b class="${c}">${b}</b><i>${esc(i)}</i></button>`;
+ const cards=app.querySelector('.bmcards'),box=$('#bkmgr'),rt=app.querySelector('.bmright .bmrt'),allC=app.querySelector('.bkmgrw .bkall2');if(!cards||!box)return;
+ cards.innerHTML=`<p class="bmlab">Lots <i>sold or wanted as one bundle</i></p>`+card('lsale','For sale lots',money(sum(LS)),`${trN(LS.length,'lot')} · ${LS.filter(LV).length} live`,'k')+card('lwant','Want list lots',money(sum(LW)),`${trN(LW.length,'lot')} · ${trN(LW.reduce((t,c)=>t+cc(c).live.length,0),'want')}`,'c')
+  +`<p class="bmlab">Individual listings <i>one item, one price</i></p>`+card('isell','Selling',money(psum(PS)),`${trN(PS.length,'listing')}${PS.some(x=>x.from)?` · ${PS.filter(x=>x.from).length} from baskets`:''}`,'k')+card('iwant','Wanting',money(psum(PW)),`${trN(PW.length,'listing')}${PW.some(x=>x.from)?` · ${PW.filter(x=>x.from).length} from baskets`:''}`,'c')
+  +`<div class="bmfoot"><button type="button" class="bmdone" data-bmv="done">Done <b>${done.length}</b> <small>sold or filled</small></button></div>`;
+ const draw=()=>{const v=M.v,isC=v==='coll',isL=v==='isell'||v==='iwant',isW=v==='lwant'||v==='iwant';
+  cards.querySelectorAll('[data-bmv]').forEach(b=>{const on=b.dataset.bmv===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(allC)allC.classList.toggle('on',isC);
+  if(rt)rt.textContent=isC?'My collection':isL?'Your listings':v==='done'?'Done':'Your lots';
+  let FB,body,head,ttl,cnt,ph='your lots',hcls='';const q=M.q.trim().toLowerCase();
+  if(isC){FB=[['all','All',items.length],['pub','Public',items.filter(pub).length],['priv','Private',items.filter(x=>!pub(x)).length],['lot','In a lot',items.filter(inLot).length],['nolot','Not in a lot',items.filter(x=>!inLot(x)).length],['nopaid','No Paid price',items.filter(x=>!paid(x)).length]];
+   if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your collection';hcls=' it';
+   let L=items.filter(x=>M.f==='all'||(M.f==='pub'&&pub(x))||(M.f==='priv'&&!pub(x))||(M.f==='lot'&&inLot(x))||(M.f==='nolot'&&!inLot(x))||(M.f==='nopaid'&&!paid(x)));
    if(q)L=L.filter(x=>(x.t+' '+(x.sub||'')).toLowerCase().includes(q));
    L=[...L].sort(M.s==='name'?(a,b)=>a.t.localeCompare(b.t):M.s==='new'?(a,b)=>b.k-a.k:(a,b)=>(b.fair||0)-(a.fair||0));
-   ttl='My collection';cnt=trN(items.length);head=['','Item','Status','Paid','Value'];
+   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Item','Status','Paid','Value'];
    body=L.map(x=>{const lot=myBaskets().find(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r));return `<div class="bmr it"><input type="checkbox" data-bmsel="${x.k}" aria-label="Pick ${esc(x.t)}"${SEL.has(x.k)?' checked':''}><a class="bmart" href="${x.href||'#'}">${svgU(x.art)}</a><a class="bmtx" href="${x.href||'#'}"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></a><span class="bms ${lot?'zl':pub(x)?'zp':'zv'}">${lot?esc(lot.name):pub(x)?'Public':'Private'}</span><span class="bmu">${paid(x)?money(x.mi.paid):'<em>Not set</em>'}</span><b class="bmv">${money(x.fair)}</b></div>`}).join('')||`<p class="bmnone">Nothing here${q?' matches':''}.</p>`}
-  else{let L=base.filter(c=>M.f==='all'||(M.f==='live'&&LV(c))||(M.f==='np'&&!LV(c)&&!bkEnd(c))||(M.f==='some'&&cc(c).sold.length));
+  else if(isL){const L0=v==='isell'?PS:PW;FB=[['all','All',L0.length],['bk','From a basket',L0.filter(x=>x.from).length],['one','Single',L0.filter(x=>!x.from).length]];
+   if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your listings';
+   let L=L0.filter(x=>M.f==='all'||(M.f==='bk'&&x.from)||(M.f==='one'&&!x.from));if(q)L=L.filter(x=>(x.t+' '+(x.from?x.from.name:'')).toLowerCase().includes(q));
+   L=[...L].sort(M.s==='name'?(a,b)=>a.t.localeCompare(b.t):M.s==='new'?(a,b)=>String(b.key).localeCompare(String(a.key)):(a,b)=>(b.p||0)-(a.p||0));
+   ttl=v==='isell'?'Selling':'Wanting';cnt=trN(L0.length,'listing');head=['','Listing','From','Market','Price'];
+   const row=x=>`<a class="bmr" href="${x.href||'#'}"><span></span><span class="bmart">${x.art?svgU(x.art):'<i class="bmnoart"></i>'}</span><span class="bmtx"><b>${esc(x.t||'')}</b><small>${x.w?'Want':'For sale'} · Live</small></span><span class="bms zf">${x.from?`<i class="bmfrom">${esc(x.from.name)}</i>`:'<i class="bmone">Single listing</i>'}</span><span class="bmu">${esc(x.mk||'')}</span><b class="bmv">${x.open?'Open':money(x.p||0)}</b></a>`;
+   if(M.f==='bk'){const G=[...new Set(L.map(x=>x.from))];
+    body=G.map(c=>{const R=L.filter(x=>x.from===c);return `<div class="bmg"><div class="bmgh"><a class="bmgt" href="#basket-${esc(c.id)}"><b>${esc(c.name)}</b><span>· ${trN(R.length,'listing')} · Live in Each Market</span></a><em>${money(R.reduce((t,x)=>t+(x.p||0),0))}</em><a class="bmgo" href="#basket-${esc(c.id)}">Open basket ›</a><button type="button" class="bmgm" data-bmgm="${esc(c.id)}" aria-label="More for ${esc(c.name)}" aria-haspopup="menu">⋯</button></div>${R.map(row).join('')}</div>`}).join('')}
+   else body=L.map(row).join('');
+   body=body||(L0.length?`<p class="bmnone">Nothing here${q?' matches':''}.</p>`:`<div class="bmempty"><p>${v==='isell'?'No single listings for sale yet. Post an item from its page, or post a basket in each market.':'No single wants yet. Post a want from any item’s page, or post a want list in each market.'}</p><button type="button" class="bkcta" data-${v==='isell'?'newcoll':'newwant'}="1">${v==='isell'?'Start selling':'Start a want list'}</button></div>`)}
+  else{const base=v==='lsale'?LS:v==='lwant'?LW:done;
+   FB=[['all','All',base.length],['live','Live',base.filter(LV).length],['np','Not posted',base.filter(c=>!LV(c)&&!bkEnd(c)).length],['some',isW?'Found some':'Sold some',base.filter(c=>cc(c).sold.length).length]].filter((f,k)=>!k||f[2]||M.f===f[0]);
+   if(!FB.some(f=>f[0]===M.f))M.f='all';
+   let L=base.filter(c=>M.f==='all'||(M.f==='live'&&LV(c))||(M.f==='np'&&!LV(c)&&!bkEnd(c))||(M.f==='some'&&cc(c).sold.length));
    if(q)L=L.filter(c=>c.name.toLowerCase().includes(q));
    L=[...L].sort(M.s==='name'?(a,b)=>a.name.localeCompare(b.name):M.s==='new'?(a,b)=>(b.created||0)-(a.created||0):(a,b)=>(cc(b).fairLive||0)-(cc(a).fairLive||0));
-   ttl=V.find(x=>x[0]===v)[1];cnt=trN(base.length,isW?'list':v==='sale'?'lot':'basket');head=['','Basket','Status','Markets','Value'];
+   ttl=v==='lsale'?'For sale lots':v==='lwant'?'Want list lots':'Done';cnt=trN(base.length,v==='done'?'basket':'lot');head=['','Basket','Status','Markets','Value'];
    body=L.map(c=>{const C=cc(c),W=bkWant(c),n=C.live.length,on=LV(c),lot=on&&bkMode(c)!=='pieces',MK=bkMain(C.live),end=bkEnd(c);
-    const stt=end?(W?'Filled':'Sold'):on?(lot?'Live as a Lot':'Live in Each Market'):'Not posted',sc=end?'zs':on?'zl':'zn';
+    const stt=end?(W?'Filled':'Sold'):on?(lot?(W?'Wanted as a Lot':'Live as a Lot'):'Live in Each Market'):'Not posted',sc=end?'zs':on?'zl':'zn';
     return `<a class="bmr" href="#basket-${esc(c.id)}"><span></span><span class="bmart">${bkCol(C,n)}</span><span class="bmtx"><b>${esc(c.name)}</b><small>${W?'Want list':'For sale'} · ${trN(n,W?'want':'item')}${C.sold.length?` · ${C.sold.length} ${W?'found':'sold'}`:''}</small></span><span class="bms ${sc}">${stt}</span><span class="bmu">${MK.length?esc(MK.length>1?MK.length+' markets':(st.aggNames&&st.aggNames[MK[0]])||MK[0]):''}</span><b class="bmv">${money(C.fairLive)}</b></a>`}).join('')
-    ||(base.length?`<p class="bmnone">Nothing here${q?' matches':''}.</p>`:v==='sale'?`<div class="bmempty"><p>Nothing for sale yet. Pick items from My collection, set a price, and post them as one lot or as single listings.</p><button type="button" class="bkcta" data-mgrnew="1">Start a for sale lot</button></div>`:isW?`<div class="bmempty"><p>No want lists yet. List what you’re after and what you’d pay, post it, and sellers come to you.</p><button type="button" class="bkcta" data-mgrnew="1">Start a want list</button></div>`:`<p class="bmnone">Nothing here yet.</p>`)}
+    ||(base.length?`<p class="bmnone">Nothing here${q?' matches':''}.</p>`:v==='lsale'?`<div class="bmempty"><p>No lots for sale yet. Pick items from your collection, set one price, and post them as a lot.</p><button type="button" class="bkcta" data-newcoll="1">Start a for sale lot</button></div>`:v==='lwant'?`<div class="bmempty"><p>No want list lots yet. List what you’re after and one price for the lot, post it, and sellers come to you.</p><button type="button" class="bkcta" data-newwant="1">Start a want list</button></div>`:`<p class="bmnone">Nothing done yet. Baskets that sell or fill land here.</p>`)}
   const sel=isC?[...SEL].filter(k=>items.some(x=>x.k===k)):[];
-  box.innerHTML=`<div class="bmh"><h3>${ttl} <span>${cnt}</span></h3><label class="bmsort"><span class="sr">Sort</span><select data-bms>${[['val','Value'],['new','Newest'],['name','Name']].map(([k,l])=>`<option value="${k}"${M.s===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
-   <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="Search ${isC?'your collection':'your baskets'}" aria-label="Search"></label>${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>
+  box.innerHTML=`<div class="bmh"><h3>${ttl} <span>${cnt}</span></h3><label class="bmsort"><span class="sr">Sort</span><select data-bms>${[['val',isL?'Price':'Value'],['new','Newest'],['name','Name']].map(([k,l])=>`<option value="${k}"${M.s===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
+   <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="Search ${ph}" aria-label="Search"></label>${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>
    ${sel.length?`<div class="bmsel"><b>${sel.length} picked</b><button type="button" class="go" data-bmact="sell">Sell together</button><button type="button" data-bmact="${sel.every(k=>pub(items.find(x=>x.k===k)))?'priv':'pub'}">${sel.every(k=>pub(items.find(x=>x.k===k)))?'Make private':'Make public'}</button><button type="button" class="x" data-bmact="clear">Clear</button></div>`:''}
-   <div class="bmhead${isC?' it':''}" aria-hidden="true">${head.map(h=>`<span>${h}</span>`).join('')}<span></span></div><div class="bmlist">${body}</div>`;
+   <div class="bmhead${hcls}" aria-hidden="true">${head.map(h=>`<span>${h}</span>`).join('')}<span></span></div><div class="bmlist">${body}</div>`;
   box.querySelectorAll('[data-bmf]').forEach(b=>b.onclick=()=>{M.f=b.dataset.bmf;draw()});
   const qi=box.querySelector('[data-bmq]');if(qi)qi.oninput=()=>{M.q=qi.value;const p=qi.selectionStart;draw();const n2=box.querySelector('[data-bmq]');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}};
   const so=box.querySelector('[data-bms]');if(so)so.onchange=()=>{M.s=so.value;draw()};
@@ -16732,10 +16821,22 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,rer,MS}=o;const M=st.bkM||(st.bkM={v
    if(a==='clear'){SEL.clear();draw();return}
    if(a==='sell'){SEL.clear();bkCopyMove(MS(),()=>rer(),K);return}
    const mc=MS();K.forEach(k=>{const it=mc.items[k];if(!it)return;if(a==='priv')it.priv=1;else delete it.priv});saveColls();SEL.clear();toast(a==='priv'?'Private. Off your profile':'Public. On your profile');rer()});
-  box.querySelectorAll('[data-mgrnew]').forEach(b=>b.onclick=newB)};
- const newB=()=>{const v=M.v;if(v==='coll')openCollAddItem(MS(),()=>rer());else if(v==='want')openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'});else openNewColl(id=>{NAV.h='basket-'+id},'')};
- if(nb)nb.onclick=newB;
+  box.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
+  box.querySelectorAll('[data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
+  /* a basket's ⋯ in From a basket: open it, add items, or cancel it (its listings come down) */
+  box.querySelectorAll('[data-bmgm]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const had=document.querySelector('.bmgmenu');document.querySelectorAll('.bmgmenu').forEach(m=>m.remove());if(had&&had.dataset.id===b.dataset.bmgm)return;
+   const c=myBaskets().find(x=>String(x.id)===b.dataset.bmgm),mc=st.colls.find(x=>String(x.id)===b.dataset.bmgm);if(!c||!mc)return;
+   const m=document.createElement('div');m.className='pamenu thmenu bmgmenu';m.dataset.id=b.dataset.bmgm;m.setAttribute('role','menu');
+   m.innerHTML='<button type="button" role="menuitem" data-g="open">Open basket</button><button type="button" role="menuitem" data-g="add">Add items</button><button type="button" role="menuitem" class="pmcan" data-g="cancel">Cancel basket</button>';document.body.appendChild(m);
+   const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+6)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';
+   const off=ev=>{if(ev.type==='click'&&(m.contains(ev.target)||b.contains(ev.target)))return;m.remove();document.removeEventListener('click',off,true);removeEventListener('scroll',off,true)};
+   setTimeout(()=>{document.addEventListener('click',off,true);addEventListener('scroll',off,true)},0);
+   m.querySelector('[data-g=open]').onclick=()=>{m.remove();NAV.h='basket-'+c.id};
+   m.querySelector('[data-g=add]').onclick=()=>{m.remove();openCollAddItem(mc,()=>rer())};
+   m.querySelector('[data-g=cancel]').onclick=async()=>{m.remove();await bkPullBack(mc,c,cc(c));rer()}})};
  cards.onclick=e=>{const b=e.target.closest('[data-bmv]');if(!b)return;if(M.v!==b.dataset.bmv){M.v=b.dataset.bmv;M.f='all';M.q=''}draw()};
+ /* Click here on All my stuff: the collection, on the right */
+ if(allC)allC.querySelectorAll('.bka2t,.bka2v').forEach(a=>a.onclick=e=>{e.preventDefault();if(M.v!=='coll'){M.v='coll';M.f='all';M.q=''}draw()});
  draw()}
 /* BUILD A BASKET (desktop, JD Dec 14): search on the left with the Search tab's own rules, the basket on the right.
    Tap ＋ and the item lands in the basket you picked; tap the tick or × to take it back out. Live baskets are changed from their own page */

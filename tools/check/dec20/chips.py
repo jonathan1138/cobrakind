@@ -24,9 +24,9 @@ with sync_playwright() as pw:
         print(ph,'msg',m0,m1,un,seg,m2)
         if not(m1<=m0 and un and 'Done' in (seg or '') and m2==m0):F.append(('msg',ph,m0,m1,un,seg,m2))
         if not ph:
-            go(pg,'#baskets',2500);pg.evaluate("document.querySelector('[data-hcf=\"bk:want\"]').click()");pg.wait_for_timeout(1500)
+            go(pg,'#baskets',2500);pg.evaluate("document.querySelector('[data-hcf=\"bk:isell\"]').click()");pg.wait_for_timeout(1500)
             t=pg.evaluate("document.querySelector('#bkmgr .bmh h3').firstChild.textContent.trim()");print('bk',t)
-            if t!='Want lists':F.append(('bk',t))
+            if t!='Selling':F.append(('bk',t))
         print('errs',[e for e in errs if 'ERR_FAILED' not in e][:3]);ctx.close()
     br.close()
 print('FAILS',len(F),F)
