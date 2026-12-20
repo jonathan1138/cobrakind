@@ -9097,6 +9097,28 @@ html body #app .hmhow3{margin-top:28px}
 html body #app .hmh3go{margin:-12px 0 24px;text-align:right}
 html body #app .hmh3go a{font:600 14px Inter,sans-serif;color:var(--bone);display:inline-flex;align-items:center;gap:4px}
 @media(max-width:760px){html body #app .bkhow3>ol{grid-template-columns:1fr;gap:10px}html body #app .bkhow3{padding:14px}}
+
+/* (JD, Dec 19) market groups: the market name in blue (unlike the items), a chevron to fold the group, Go to market on the right */
+html body #app .mkg>.mkgh:is(#zz,div){display:flex;align-items:center;gap:8px;padding:4px 2px 6px;margin-bottom:4px;border-bottom:1px solid var(--hair)}
+html body #app .mkgh>.mkgt:is(#zz#zz,button){display:inline-flex;align-items:center;gap:8px;min-width:0;height:auto;min-height:30px;padding:0 4px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;color:#8FB4FF!important}
+html body #app .mkgh>.mkgt b{font:700 14.5px 'Space Grotesk',sans-serif;color:#8FB4FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .mkgh>.mkgt span{font:600 11.5px Inter,sans-serif;color:var(--mist)}
+html body #app .mkgh>.mkgt .pchev{flex:none;width:15px;height:15px;transition:transform .18s;color:#8FB4FF}
+html body #app .mkg.shut>.mkgh>.mkgt .pchev{transform:rotate(-90deg)}
+html body #app .mkg.shut>:not(.mkgh){display:none!important}
+html body #app .mkg.shut>.mkgh{margin-bottom:0}
+html body #app .mkgh>.mkgo{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:500 12px Inter,sans-serif;color:var(--smoke);text-decoration:none;white-space:nowrap}
+html body #app .mkgh>.mkgo svg{width:12px;height:12px}
+@media(hover:hover){html body #app .mkgh>.mkgo:hover{color:var(--bone)}html body #app .mkgh>.mkgt:hover b{text-decoration:underline;text-underline-offset:3px}}
+
+/* (JD, Dec 19) All my stuff: Paid? Set and Public sit apart; Public / Private reads as a switch (a small track and knob) */
+html body #app .pfrv>button.pfpub:is(#zz#zz,button){margin-top:8px}
+html body #app .pfrv>.pfpdq{margin-top:4px}
+html body #app button.pfpub:is(#zz#zz,button){gap:6px;padding:0 10px 0 6px!important;height:26px;min-height:26px}
+html body #app button.pfpub::before{content:'';flex:none;width:22px;height:13px;border-radius:999px;background:color-mix(in srgb,var(--mist) 35%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mist) 55%,transparent);background-image:radial-gradient(circle at 6.5px 50%,var(--bone) 0 4.5px,transparent 5px);transition:background .15s}
+html body #app button.pfpub.on::before{background-color:var(--like,#4ADE80);box-shadow:none;background-image:radial-gradient(circle at 15.5px 50%,#fff 0 4.5px,transparent 5px)}
+@media(hover:hover){html body #app button.pfpub:hover{filter:brightness(1.08);border-color:var(--bone)!important}}
+html[data-theme=light] body #app button.pfpub.on::before{background-image:radial-gradient(circle at 15.5px 50%,#000 0 4.5px,transparent 5px)}
 </style>
 </head>
 <body>
@@ -14705,7 +14727,9 @@ const MKT=(href,title,cat,I)=>{let c=cat||'';
  if(c&&I&&I.names[c])return {k:c,n:I.names[c],href:'#'+(LIVE[c]||'cat-'+c)};
  if(href&&/^#(g-|pm-|cx-|fk-|car-)/.test(href))return {k:href,n:title,href};
  return {k:'other',n:'Other markets',href:'#m-aggregator'}};
-const byMkt=items=>{const G=new Map();items.forEach(([m,h])=>{if(!G.has(m.k))G.set(m.k,{m,rows:[]});G.get(m.k).rows.push(h)});return [...G.values()].map(g=>g.rows.length===1&&/^#/.test(g.m.k)/* (JD, Dec 19) one post in an item's own market: just the row */?`<div class="mkg mkg1">${g.rows[0]}</div>`:`<div class="mkg"><a class="mkgh" href="${g.m.href}"><b>${esc(g.m.n)}</b><span>${g.rows.length}</span><em>Go to market</em>${CHEV}</a>${g.rows.join('')}</div>`).join('')};
+const byMkt=items=>{const G=new Map();items.forEach(([m,h])=>{if(!G.has(m.k))G.set(m.k,{m,rows:[]});G.get(m.k).rows.push(h)});return [...G.values()].map(g=>g.rows.length===1&&/^#/.test(g.m.k)/* (JD, Dec 19) one post in an item's own market: just the row */?`<div class="mkg mkg1">${g.rows[0]}</div>`:(sh=>`<div class="mkg${sh?' shut':''}"><div class="mkgh"><button type="button" class="mkgt" data-mkgt="${esc(g.m.k)}" aria-expanded="${!sh}">${PCHEV}<b>${esc(g.m.n)}</b><span>${g.rows.length}</span></button><a class="mkgo" href="${g.m.href}">Go to market${CHEV}</a></div>${g.rows.join('')}</div>`)((st.mkgShut||new Set()).has((location.hash||'')+'|'+g.m.k))).join('')};
+/* (JD, Dec 19) each market group (Blotter, deals, saved, collections) folds: tap its name */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkgt]');if(!b)return;e.preventDefault();const g=b.closest('.mkg');if(!g)return;const sh=!g.classList.contains('shut');g.classList.toggle('shut',sh);b.setAttribute('aria-expanded',String(!sh));const S=st.mkgShut||(st.mkgShut=new Set()),k=(location.hash||'')+'|'+b.dataset.mkgt;sh?S.add(k):S.delete(k)});
 const cardC=(key,title,body,tint,count)=>`<details class="pcard pcol" data-pc="${key}" style="--gt:${tint||'#141312'}"${st.pcolClosed.has(key)?'':' open'}><summary><h3>${esc(title)}</h3>${count!=null?`<span class="pcn">${count}</span>`:''}${PCHEV}</summary><div class="pcb">${body}</div></details>`;
 /* FIND MARKETS TO JOIN (JD, Dec 11): every market, by section (Collectibles, Vehicles, Electronics, … Jobs), in a pull-up sheet over
    the blurred page. The row of sections at the top jumps the list to that section and follows along as you scroll. Join / Joined on each
