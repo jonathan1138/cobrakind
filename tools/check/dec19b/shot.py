@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     if not ph:pg.set_viewport_size({'width':int(os.environ.get('W',1227)),'height':int(os.environ.get('H',900))})
     pg.goto(BASE+'#home');pg.wait_for_timeout(900)
     go(pg,h,3000)
-    for step in [x for x in JS.split('||') if x.strip()]:
+    for step in [x for x in JS.split('@@') if x.strip()]:
         r=pg.evaluate(step);pg.wait_for_timeout(int(os.environ.get('MS',1200)))
         if r is not None:print('JS->',r)
     c=os.environ.get('CLIP')
