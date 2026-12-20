@@ -1,11 +1,11 @@
 window.cvMock=(v,pop)=>{const css=document.getElementById('cvm')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'cvm'}));
 css.textContent=`
 /* collection mode: the panel takes All my stuff's colour, so the card and the panel read as one thing */
-#app .bmright.cvon .bmbox{border-color:#c8743a!important}
+#app .bmright.cvon .bmbox{border-color:#c8743a!important}html[data-theme=light] #app .bmright.cvon .bmbox{background:color-mix(in srgb,#000 93%,#c8743a)!important;border-color:color-mix(in srgb,#c8743a 55%,transparent)!important}html[data-theme=light] #app .bkmgrw.cvon .bkall2{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#c8743a 70%,transparent)!important}
 #app .bkmgrw.cvon .bkall2{box-shadow:inset 0 0 0 2px #c8743a!important}
 #app .cvband{display:flex;align-items:center;gap:10px;margin:-4px 0 12px;padding:9px 12px;border-radius:12px;font:600 13px/1.3 Inter,sans-serif}
 #app .cvband b{white-space:nowrap;font:800 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
-#app .cvband.each{background:rgba(0,0,0,.12);color:var(--bone)}html[data-theme=light] #app .cvband.each{background:rgba(255,255,255,.35)}#app .cvband.each b{background:#c8743a;color:#fff}
+#app .cvband.each{background:rgba(0,0,0,.12);color:var(--bone)}html[data-theme=light] #app .cvband.each{background:color-mix(in srgb,#000 86%,#c8743a)}#app .cvband.each b{background:#c8743a;color:#fff}
 #app .cvband.lots{background:rgba(27,111,140,.12);color:var(--bone)}#app .cvband.lots b{background:#1b6f8c;color:#fff}
 #app .cvband i{font-style:normal;color:var(--mist);font-weight:500}
 #app .cvmk{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font:600 13px/1 Inter,sans-serif;color:var(--bone);box-shadow:inset 0 0 0 1.5px #c8743a}
@@ -25,7 +25,7 @@ html[data-theme=light] #app .cvpop{background:#000}
 `;
 const R=document.querySelector('.bmright'),M=document.querySelector('.bkmgrw'),box=document.querySelector('#bkmgr');if(!R||!box)return 'no';
 const bar=box.querySelector('.bmbar');
-if(v==='coll'){R.classList.add('cvon');M.classList.add('cvon');{const a=getComputedStyle(document.querySelector('.bkmgrw .bkall2'));box.style.setProperty('background',a.background,'important')}
+if(v==='coll'){R.classList.add('cvon');M.classList.add('cvon');if(document.documentElement.dataset.theme!=='light'){const a=getComputedStyle(document.querySelector('.bkmgrw .bkall2'));box.style.setProperty('background',a.background,'important')}
  box.querySelector('.bmh').insertAdjacentHTML('afterend','<div class="cvband each"><b>Each item</b>Everything you own, one row per item.<i>Tick items to sell them together, or set them public or private.</i></div>');
  const hd=box.querySelector('.bmhead span:nth-child(2)');if(hd)hd.textContent='Each item';
  const h3=box.querySelector('.bmh h3');if(h3)h3.firstChild.textContent='My collection · each item ';
