@@ -9610,6 +9610,52 @@ html body #app .bmhead.it>:nth-child(5){text-align:left}html body #app .bmhead.i
 html body #app .bms.bmnone2{box-shadow:none;padding-left:0;color:var(--smoke)}
 @media(min-width:761px) and (max-width:1060px){html body #app .bmr.it:is(#zz,div){grid-template-columns:18px 44px minmax(0,1fr) 120px 72px 84px 12px}html body #app .bmhead.it:is(#zz,div){grid-template-columns:74px minmax(0,1fr) 120px 72px 84px 12px}
  html body #app .bmhead.it>:nth-child(4){display:block}html body #app .bmhead.it>:nth-child(5){display:none}}
+
+/* (JD, Dec 20 pm) Baskets manager: empty and no-match text sits at the list's own size; its button is a small pill */
+html body #app #bkmgr :is(.bmempty,.bmnone):is(#zz,div,p){padding:16px 4px 14px;font:500 13.5px/1.5 Inter,sans-serif;color:var(--mist)}
+html body #app #bkmgr .bmempty p:is(#zz,p){margin:0 0 12px;max-width:60ch;font:500 13.5px/1.5 Inter,sans-serif;color:var(--mist)}
+html body #app #bkmgr .bmempty .bkcta:is(#zz#zz,button){all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;border-radius:999px;padding:8px 14px;font:700 13px/1 Inter,sans-serif;color:var(--kind);box-shadow:inset 0 0 0 1.5px currentColor}
+html body #app #bkmgr .bmempty .bkcta[data-newwant]:is(#zz#zz,button){color:var(--cobra)}
+html body #app #bkmgr .bmhead:has(+.bmlist>.bmempty){display:none!important}
+
+/* (JD, Dec 20 pm) collection view: a quiet tint so it reads as your collection (each item), not lots */
+html body #app .bmright.cvon .bmbox:is(#zz,div){background:color-mix(in srgb,var(--kind) 9%,#18223a);border-color:color-mix(in srgb,var(--kind) 35%,transparent)}
+html[data-theme=light] body #app .bmright.cvon .bmbox:is(#zz,div){background:color-mix(in srgb,#000 97.5%,#c8743a);border-color:color-mix(in srgb,#c8743a 35%,transparent)}
+html body #app .bmbar{position:relative}
+html body #app .bmmk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font:600 12.5px/1 Inter,sans-serif;color:var(--bone);box-shadow:inset 0 0 0 1px var(--hair);white-space:nowrap}
+html body #app .bmmk.on{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cobra) 60%,transparent)}html body #app .bmmk em{font-style:normal;background:var(--cobra);color:#fff;border-radius:999px;padding:2px 7px;font-size:11px}html body #app .bmmk i{font-style:normal;font-size:10px;color:var(--mist)}
+html body #app .bmmkpop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:min(380px,100%);border-radius:16px;padding:14px;background:#18223a;border:1px solid var(--hair);box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px}
+html[data-theme=light] body #app .bmmkpop{background:#000}
+html body #app .bmmkpop>b{font:800 15px/1.2 Inter,sans-serif;color:var(--bone)}html body #app .bmmkpop>small{color:var(--mist);font-size:12.5px;margin-top:-4px}
+html body #app .bmmkq{display:flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:999px;padding:7px 12px;color:var(--mist)}html body #app .bmmkq input{all:unset;flex:1;font:500 13px Inter,sans-serif;color:var(--bone)}
+html body #app .bmmkc{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto}
+html body #app .bmmkc button,html body #app .bmmkon button,html body #app .bmtags button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:999px;padding:6px 11px;font:600 12.5px/1 Inter,sans-serif;color:var(--bone);box-shadow:inset 0 0 0 1px var(--hair);white-space:nowrap}
+html body #app .bmmkc button.on,html body #app .bmtags button.on{box-shadow:inset 0 0 0 1.5px var(--cobra);background:color-mix(in srgb,var(--cobra) 12%,transparent)}
+html body #app .bmmkc i,html body #app .bmtags button i{font-style:normal;color:var(--mist);margin-left:5px}
+html body #app .bmmkft{display:flex;justify-content:space-between;align-items:center;margin-top:4px}html body #app .bmmkft button{all:unset;cursor:pointer;font:600 13px/1 Inter,sans-serif;color:var(--mist)}
+html body #app .bmmkft .go:is(#zz,button){background:#0b2a35;color:#fff;border-radius:999px;padding:9px 14px}
+html body #app .bmmkon{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 8px}html body #app .bmmkon button{background:color-mix(in srgb,var(--cobra) 12%,transparent)}html body #app .bmmkon button i{font-style:normal;margin-left:4px;color:var(--mist)}
+html body #app .bmtags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+html body #app .bmtags>b{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mist);margin-right:4px}
+html body #app .bmtags button.sub::after{content:'◆';margin-left:5px;font-size:9px;color:var(--cobra)}
+html body #app .bmtags button.nw{color:var(--cobra);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cobra) 45%,transparent)}
+html body #app .bmsub{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--cobra) 8%,transparent);font:500 13px/1.4 Inter,sans-serif;color:var(--mist)}
+html body #app .bmsub b{color:var(--bone)}html body #app .bmsub .go{all:unset;cursor:pointer;flex:none;border-radius:999px;padding:8px 13px;background:#0b2a35;color:#fff;font:700 12.5px/1 Inter,sans-serif}
+html body #app .bmr.it>.bmtx{display:flex;flex-direction:column;gap:3px;min-width:0}html body #app .bmr.it>.bmtx>a{color:inherit;text-decoration:none;min-width:0}html body #app .bmr.it>.bmtx>a>b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #app .bmtgs{display:flex;flex-wrap:wrap;gap:4px}html body #app .bmtgs i{font-style:normal;font:600 11px/1 Inter,sans-serif;border-radius:999px;padding:3px 7px;background:color-mix(in srgb,var(--cobra) 14%,transparent);color:var(--bone)}
+html body #app .bmtgs button{all:unset;cursor:pointer;font:600 11px/1 Inter,sans-serif;border-radius:999px;padding:3px 7px;box-shadow:inset 0 0 0 1px var(--hair);color:var(--mist)}
+html body .tagpop{position:fixed;z-index:9500;padding:12px;border-radius:14px;display:flex;flex-direction:column;gap:8px}
+html body .tagpop .tgph{font:800 14px/1.2 Inter,sans-serif}html body .tagpop .tgpc{display:flex;flex-wrap:wrap;gap:6px}
+html body .tagpop .tgpc button{all:unset;cursor:pointer;border-radius:999px;padding:6px 10px;font:600 12.5px/1 Inter,sans-serif;box-shadow:inset 0 0 0 1px var(--hair)}html body .tagpop .tgpc button.on{box-shadow:inset 0 0 0 1.5px var(--cobra);background:color-mix(in srgb,var(--cobra) 14%,transparent)}
+html body .tagpop .tgpn{display:flex;gap:6px}html body .tagpop .tgpn input{flex:1;min-width:0;border:1px solid var(--hair);border-radius:999px;padding:7px 11px;font:500 13px Inter,sans-serif;background:transparent;color:inherit}
+html body .tagpop .tgpn .go{all:unset;cursor:pointer;border-radius:999px;padding:7px 12px;background:#0b2a35;color:#fff;font:700 12.5px/1 Inter,sans-serif}
+html body #intm .subc .subcv button{display:flex;flex-direction:column;align-items:flex-start;gap:3px}html body #intm .subc .subcv small{font-size:11.5px;color:var(--mist)}
+html body #intm .scits{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+html body #intm .scit{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;font:600 11.5px/1.2 Inter,sans-serif}html body #intm .scit>:first-child{aspect-ratio:1;border-radius:10px;overflow:hidden}html body #intm .scit span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #intm .scposts{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}html body #intm .scposts li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;font-size:13px}html body #intm .scposts time{color:var(--mist);font-size:11.5px}
+html body #intm .scpost{display:flex;gap:8px}html body #intm .scpost input{flex:1}
+html body #app .bmr.it>.bmtx{overflow:hidden}html body #app .bmr.it>.bmtx>a>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #intm .scpost .pgo:is(#zz,button){flex:none;width:auto;min-width:0;padding:0 18px}
 </style>
 </head>
 <body>
@@ -16779,6 +16825,56 @@ function bkLst(SL,WL,CC,I){const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0
  const solo=W=>(st.posts||[]).filter(p=>p.side===(W?'bid':'sell')).map(p=>{const r=bkRefOf(p.href),it=I&&I[r];return {key:'p'+p.id,t:p.title,art:it&&it.art,href:p.href,p:p.open?null:p.price,open:!!p.open,from:null,mk:mktOf(p.href).n,w:W,id:p.id}});
  return {PS:[...fromB(SL,0),...solo(0)],PW:[...fromB(WL,1),...solo(1)]}}
 const bkAllHd=(id,ac,n,A)=>`<a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span><span class="bka2go">Click here</span>${ICHEV(1)}</a>`;
+/* (JD, Dec 20 pm) TAGS AND SUB-COLLECTIONS. A tag is yours alone: put any number on items in All my stuff to sort them. Make a tag a
+   sub-collection and it gets photos, a line about it, its own message board, and can show on your profile (Private until you say) */
+const bkSubs=()=>st.subs||(st.subs=loadJ('ck-subs',{}));
+const bkTagL=()=>st.tagsL||(st.tagsL=loadJ('ck-tags',[]));
+function bkSubsSave(){try{localStorage.setItem('ck-subs',JSON.stringify(bkSubs()));localStorage.setItem('ck-tags',JSON.stringify(bkTagL()))}catch(e){}}
+const bkItTags=(mc,k)=>((mc&&mc.items&&mc.items[k]&&mc.items[k].tags)||[]);
+function bkTagsAll(mc){const S=new Set(bkTagL());(mc&&mc.items||[]).forEach(i=>(i.tags||[]).forEach(t=>S.add(t)));return [...S].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}))}
+function bkTagAdd(t){const L=bkTagL();if(!L.includes(t))L.push(t);bkSubsSave()}
+const bkTagClean=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,28);
+function bkAskTag(){return new Promise(res=>{const box=$('#intm');
+ box.innerHTML=`<div class="sheet post tagnew" role="dialog" aria-modal="true" aria-labelledby="tn-h"><div class="sheethd"><h2 id="tn-h">New tag</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <p class="small">A word for a group of your things, like Boxed, Kid me or Pinball wall. Only you see your tags until you make one a sub-collection.</p>
+ <label class="pblk"><span class="plab">Tag</span><input type="text" class="pin" id="tnv" maxlength="28" placeholder="Like: Boxed" autocomplete="off"></label>
+ <div class="sheetft"><button type="button" class="fclear" data-close="1">Cancel</button><button type="button" class="pgo" id="tngo" disabled>Make tag</button></div></div>`;
+ box.hidden=false;const i=$('#tnv'),g=$('#tngo');const end=v=>{box.hidden=true;res(v)};
+ i.oninput=()=>{g.disabled=!bkTagClean(i.value)};i.onkeydown=e=>{if(e.key==='Enter'&&!g.disabled){e.preventDefault();g.click()}};
+ g.onclick=()=>{const v=bkTagClean(i.value);if(!v)return;if(langBlock(box,[['#tnv',v]],{verb:'save'}))return;end(v)};
+ box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>end(''));box.onclick=e=>{if(e.target===box)end('')};setTimeout(()=>{if(!PHONE_L())i.focus()},30)})}
+/* the tag pop-up on an item's row: tap tags on or off, or make a new one */
+function bkTagPop(anchor,mc,k,redraw){document.querySelectorAll('.tagpop').forEach(m=>m.remove());const it=mc.items[k];if(!it)return;
+ const m=document.createElement('div');m.className='pamenu tagpop';m.setAttribute('role','dialog');m.setAttribute('aria-label','Tags');
+ const draw=()=>{const on=it.tags||[],A=bkTagsAll(mc);
+  m.innerHTML=`<b class="tgph">Tags</b><div class="tgpc">${A.map(t=>`<button type="button" class="${on.includes(t)?'on':''}" data-tgp="${esc(t)}" aria-pressed="${on.includes(t)}">${esc(t)}${on.includes(t)?' ✓':''}</button>`).join('')||'<small>No tags yet. Make your first one.</small>'}</div>
+  <div class="tgpn"><input type="text" maxlength="28" placeholder="New tag" aria-label="New tag" id="tgpv"><button type="button" class="go" data-tgpadd="1">Add</button></div>`;
+  m.querySelectorAll('[data-tgp]').forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.dataset.tgp;it.tags=on.includes(t)?on.filter(x=>x!==t):[...on,t];if(!it.tags.length)delete it.tags;saveColls();draw();redraw&&redraw()});
+  const v=m.querySelector('#tgpv'),add=()=>{const t=bkTagClean(v.value);if(!t)return;if(langBlock(m,[['#tgpv',t]],{verb:'save'}))return;bkTagAdd(t);it.tags=[...new Set([...(it.tags||[]),t])];saveColls();draw();redraw&&redraw()};
+  m.querySelector('[data-tgpadd]').onclick=e=>{e.stopPropagation();add()};v.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}}};
+ draw();document.body.appendChild(m);const r=anchor.getBoundingClientRect(),W=Math.min(300,innerWidth-16);m.style.width=W+'px';m.style.top=Math.round(Math.min(r.bottom+6,innerHeight-260))+'px';m.style.left=Math.round(Math.max(8,Math.min(r.left,innerWidth-W-8)))+'px';
+ const off=e=>{if(e.type==='click'&&m.contains(e.target))return;m.remove();document.removeEventListener('click',off,true);removeEventListener('scroll',off,true);removeEventListener('hashchange',off)};
+ setTimeout(()=>{document.addEventListener('click',off,true);addEventListener('scroll',off,true);addEventListener('hashchange',off)},0)}
+/* a sub-collection: its photos, a line about it, Public or Private, what's in it, and its message board */
+function openSubColl(tag,redraw,its){const box=$('#intm'),S=bkSubs(),sc=S[tag];if(!sc)return;sc.photos=sc.photos||[];const bid='sub-'+uslug(tag);
+ const draw=()=>{const P=(st.collPosts[bid]||[]).slice().sort((a,b)=>a.ts-b.ts),me=st.prof.name||'JD';
+  box.innerHTML=`<div class="sheet post subc" role="dialog" aria-modal="true" aria-labelledby="sc-h"><div class="sheethd"><h2 id="sc-h">${esc(tag)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <p class="small subck">Sub-collection · ${trN((its||[]).length)} tagged ${esc(tag)}</p>
+  <div class="pblk"><p class="plab">Showing</p><div class="seg subcv" role="radiogroup" aria-label="Showing">${[[0,'Private','Only you'],[1,'Public','On your profile']].map(([v,l,d])=>`<button type="button" role="radio" data-scpub="${v}" aria-checked="${!!sc.pub===!!v}" class="${!!sc.pub===!!v?'on':''}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+  <label class="pblk"><span class="plab">About it <span class="popt">optional</span></span><input type="text" class="pin" id="scd" maxlength="120" placeholder="What ties it together" value="${esc(sc.desc||'')}"></label>
+  <div class="pblk"><p class="plab">Photos <span class="popt">optional</span></p><div class="pphotos p6" id="scph">${phSlots(sc.photos,5,'scp')}</div><p class="small">Up to 5. The first one is the cover.</p></div>
+  <div class="pblk"><p class="plab">In it</p><div class="scits">${(its||[]).map(x=>`<a href="${x.href||'#'}" class="scit" title="${esc(x.t)}">${svgU(x.art)}<span>${esc(x.t)}</span></a>`).join('')||'<p class="small">Nothing tagged yet.</p>'}</div></div>
+  <div class="pblk scbd"><p class="plab">Message board <span class="popt">${P.length}</span></p>${P.length?`<ul class="scposts">${P.map(p=>`<li><b>${esc(me)}</b><span>${esc(p.text)}</span><time>${cpTime(p.ts)}</time></li>`).join('')}</ul>`:'<p class="small">No posts yet. When it’s Public, members can post here too.</p>'}
+   <div class="scpost"><input type="text" class="pin" id="scpt" maxlength="500" placeholder="Post something about ${esc(tag)}"><button type="button" class="pgo" data-scpost="1">Post</button></div></div>
+  <div class="sheetft"><button type="button" class="fclear" data-scdel="1" style="margin-right:auto">Remove sub-collection</button><button type="button" class="pgo" data-close="1">Done</button></div></div>`;
+  box.hidden=false;
+  const keep=()=>{const d=$('#scd');if(d)sc.desc=d.value.trim();bkSubsSave()};
+  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{keep();box.hidden=true;redraw&&redraw()});
+  box.querySelectorAll('[data-scpub]').forEach(b=>b.onclick=()=>{keep();sc.pub=+b.dataset.scpub;bkSubsSave();draw();toast(sc.pub?`${tag} shows on your profile`:`${tag} is private`)});
+  bindPhSlots($('#scph'),sc.photos,5,'scp',()=>{keep();draw()});
+  box.querySelectorAll('[data-scpost]').forEach(b=>b.onclick=()=>{const t=$('#scpt'),v=(t.value||'').trim();if(!v)return;if(langBlock(box,[['#scpt',v]],{}))return;keep();(st.collPosts[bid]=st.collPosts[bid]||[]).push({id:'u'+Date.now().toString(36),text:v,ts:Date.now(),likes:0});saveCollPosts();draw();toast('Posted')});
+  box.querySelectorAll('[data-scdel]').forEach(b=>b.onclick=async()=>{if(!(await ckAsk({title:`Remove the ${tag} sub-collection?`,body:'Its photos and board go. The tag stays on your items.',ok:'Remove',danger:true})))return;delete S[tag];bkSubsSave();box.hidden=true;redraw&&redraw()})};
+ box.onclick=e=>{if(e.target===box){box.hidden=true;redraw&&redraw()}};draw()}
 /* BASKETS MANAGER (desktop, JD Dec 20): Collections on the left (All my stuff, then the Lots and Individual listings cards), the view on the
    right. Click here on All my stuff shows the collection itself on the right (tick items to sell them together, or change Public / Private).
    New sell and New want always show. Phones keep the pull-up sheet */
@@ -16802,14 +16898,24 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
  const draw=()=>{const v=M.v,isC=v==='coll',isL=v==='isell'||v==='iwant',isW=v==='lwant'||v==='iwant';
   cards.querySelectorAll('[data-bmv]').forEach(b=>{const on=b.dataset.bmv===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});if(allC)allC.classList.toggle('on',isC);
   if(rt)rt.textContent=isC?'My collection':isL?'Your listings':v==='done'?'Done':'Your lots';
-  let FB,body,head,ttl,cnt,ph='your lots',hcls='';const q=M.q.trim().toLowerCase();
+  let FB,body,head,ttl,cnt,ph='your lots',hcls='',mkBar='',under='';const RT=app.querySelector('.bmright');if(RT)RT.classList.toggle('cvon',isC);{const W2=app.querySelector('.bkmgrw');if(W2)W2.classList.toggle('cvon',isC)}const q=M.q.trim().toLowerCase();
   if(isC){FB=[['all','All',items.length],['pub','Public',items.filter(pub).length],['priv','Private',items.filter(x=>!pub(x)).length],['lot','In a basket',items.filter(inLot).length],['nolot','Not in a basket',items.filter(x=>!inLot(x)).length],['nopaid','No Paid price',items.filter(x=>!paid(x)).length]];
    if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your collection';hcls=' it';
+   /* (JD, Dec 20 pm) markets to show, picked in a pop-up; and tags: an item's tags, a Tags row to filter by one, a tag made into a sub-collection */
+   const mkn=x=>mktOf(x.href).n,MKC=new Map();items.forEach(x=>{const m=mkn(x);MKC.set(m,(MKC.get(m)||0)+1)});M.mk=(M.mk||[]).filter(m=>MKC.has(m));
+   const TG=bkTagsAll(MS()),tgOf=x=>bkItTags(MS(),x.k);if(M.tag&&!TG.includes(M.tag))M.tag='';
    let L=items.filter(x=>M.f==='all'||(M.f==='pub'&&pub(x))||(M.f==='priv'&&!pub(x))||(M.f==='lot'&&inLot(x))||(M.f==='nolot'&&!inLot(x))||(M.f==='nopaid'&&!paid(x)));
-   if(q)L=L.filter(x=>(x.t+' '+(x.sub||'')).toLowerCase().includes(q));
+   if(M.mk.length)L=L.filter(x=>M.mk.includes(mkn(x)));if(M.tag)L=L.filter(x=>tgOf(x).includes(M.tag));
+   if(q)L=L.filter(x=>(x.t+' '+(x.sub||'')+' '+tgOf(x).join(' ')).toLowerCase().includes(q));
    L=[...L].sort(M.s==='name'?(a,b)=>a.t.localeCompare(b.t):M.s==='new'?(a,b)=>b.k-a.k:(a,b)=>(b.fair||0)-(a.fair||0));
-   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Item','In basket','Showing','Paid','Value'];
-   body=L.map(x=>{const lot=myBaskets().find(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r));return `<div class="bmr it"><input type="checkbox" data-bmsel="${x.k}" aria-label="Pick ${esc(x.t)}"${SEL.has(x.k)?' checked':''}><a class="bmart" href="${x.href||'#'}">${svgU(x.art)}</a><a class="bmtx" href="${x.href||'#'}"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></a><span class="bms ${lot?'zl':'zn bmnone2'}">${lot?esc(lot.name):'Not in a basket'}</span><span class="bms bmsh ${pub(x)?'zp':'zv'}">${pub(x)?'Public':'Private'}</span><span class="bmu">${paid(x)?money(x.mi.paid):'<em>Not set</em>'}</span><b class="bmv">${money(x.fair)}</b></div>`}).join('')||`<p class="bmnone">Nothing here${q?' matches':''}.</p>`}
+   ttl=`My collection`;cnt=trN(items.length)+` <a class="bmfull" href="#basket-${esc(A?A.id:'mystuff')}">Open full page ›</a>`;head=['','Each item','In basket','Showing','Paid','Value'];
+   const SB=bkSubs(),cntT=t=>items.filter(x=>tgOf(x).includes(t)).length;
+   mkBar=`<button type="button" class="bmmk${M.mk.length?' on':''}" data-bmmk="1" aria-expanded="${!!M.mkOpen}">Markets${M.mk.length?` <em>${M.mk.length}</em>`:''} <i aria-hidden="true">▾</i></button>`
+    +(M.mkOpen?`<div class="bmmkpop" role="dialog" aria-label="Show markets"><b>Show markets</b><small>Pick one or more. Your collection shows only those.</small><label class="bmmkq"><span aria-hidden="true">⌕</span><input type="search" data-bmmkq value="${esc(M.mkq||'')}" placeholder="Find a market" aria-label="Find a market"></label><div class="bmmkc">${[...MKC].filter(([m])=>!M.mkq||m.toLowerCase().includes(M.mkq.toLowerCase())).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([m,n])=>`<button type="button" class="${M.mk.includes(m)?'on':''}" data-bmmkc="${esc(m)}" aria-pressed="${M.mk.includes(m)}">${esc(m)}<i>${n}</i></button>`).join('')}</div><div class="bmmkft"><button type="button" data-bmmkclr="1">Clear</button><button type="button" class="go" data-bmmkok="1">Show ${trN(M.mk.length?items.filter(x=>M.mk.includes(mkn(x))).length:items.length)}</button></div></div>`:'');
+   under=(M.mk.length?`<div class="bmmkon">${M.mk.map(m=>`<button type="button" data-bmmkx="${esc(m)}" aria-label="Stop showing only ${esc(m)}">${esc(m)} <i aria-hidden="true">×</i></button>`).join('')}</div>`:'')
+    +`<div class="bmtags"><b>Tags</b>${TG.map(t=>`<button type="button" class="${M.tag===t?'on':''}${SB[t]?' sub':''}" data-bmtag="${esc(t)}" aria-pressed="${M.tag===t}">${esc(t)}<i>${cntT(t)}</i></button>`).join('')}<button type="button" class="nw" data-bmtagnew="1">＋ New tag</button></div>`
+    +(M.tag?`<div class="bmsub">${SB[M.tag]?`<span><b>${esc(M.tag)}</b> is a sub-collection · ${trN(cntT(M.tag))} · ${SB[M.tag].pub?'Public':'Private'} · ${trN((SB[M.tag].photos||[]).length,'photo')}</span><button type="button" class="go" data-bmsubopen="1">Open sub-collection ›</button>`:`<span>Items tagged <b>${esc(M.tag)}</b>. Make it a sub-collection to give it photos, a message board, and show it on your profile.</span><button type="button" class="go" data-bmsubmk="1">Make a sub-collection</button>`}</div>`:'');
+   body=L.map(x=>{const lot=myBaskets().find(c=>!c.all&&!bkWant(c)&&!bkEnd(c)&&c.refs.includes(x.r));return `<div class="bmr it"><input type="checkbox" data-bmsel="${x.k}" aria-label="Pick ${esc(x.t)}"${SEL.has(x.k)?' checked':''}><a class="bmart" href="${x.href||'#'}">${svgU(x.art)}</a><div class="bmtx"><a href="${x.href||'#'}"><b>${esc(x.t)}</b><small>${esc([x.mi&&x.mi.cond||x.cond,x.sub].filter(Boolean).join(' · '))}</small></a><span class="bmtgs">${tgOf(x).map(t=>`<i>${esc(t)}</i>`).join('')}<button type="button" data-bmtg="${x.k}" aria-label="Tags for ${esc(x.t)}">＋ tag</button></span></div><span class="bms ${lot?'zl':'zn bmnone2'}">${lot?esc(lot.name):'Not in a basket'}</span><span class="bms bmsh ${pub(x)?'zp':'zv'}">${pub(x)?'Public':'Private'}</span><span class="bmu">${paid(x)?money(x.mi.paid):'<em>Not set</em>'}</span><b class="bmv">${money(x.fair)}</b></div>`}).join('')||`<p class="bmnone">Nothing here${q||M.mk.length||M.tag?' matches':''}.</p>`}
   else if(isL){const L0=v==='isell'?PS:PW;FB=[['all','All',L0.length],['bk','From a basket',L0.filter(x=>x.from).length],['one','Single',L0.filter(x=>!x.from).length]];
    if(!FB.some(f=>f[0]===M.f))M.f='all';ph='your listings';
    let L=L0.filter(x=>M.f==='all'||(M.f==='bk'&&x.from)||(M.f==='one'&&!x.from));if(q)L=L.filter(x=>(x.t+' '+(x.from?x.from.name:'')).toLowerCase().includes(q));
@@ -16833,7 +16939,7 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
     ||(base.length?`<p class="bmnone">Nothing here${q?' matches':''}.</p>`:v==='lsale'?`<div class="bmempty"><p>No lots for sale yet. Pick items from your collection, set one price, and post them as a lot.</p><button type="button" class="bkcta" data-newcoll="1">Start a for sale lot</button></div>`:v==='lwant'?`<div class="bmempty"><p>No want list lots yet. List what you’re after and one price for the lot, post it, and sellers come to you.</p><button type="button" class="bkcta" data-newwant="1">Start a want list</button></div>`:`<p class="bmnone">Nothing done yet. Baskets that sell or fill land here.</p>`)}
   const sel=isC?[...SEL].filter(k=>items.some(x=>x.k===k)):[];
   box.innerHTML=`<div class="bmh"><h3>${ttl} <span>${cnt}</span></h3><label class="bmsort"><span class="sr">Sort</span><select data-bms>${[['val',isL?'Price':'Value'],['new','Newest'],['name','Name']].map(([k,l])=>`<option value="${k}"${M.s===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
-   <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="Search ${ph}" aria-label="Search"></label>${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>
+   <div class="bmbar"><label class="bmq"><span aria-hidden="true">⌕</span><input type="search" data-bmq value="${esc(M.q)}" placeholder="Search ${ph}" aria-label="Search"></label>${mkBar}${FB.map(([k,l,n])=>`<button type="button" class="bmf${M.f===k?' on':''}" data-bmf="${k}" aria-pressed="${M.f===k}">${l} <i>${n}</i></button>`).join('')}</div>${under}
    ${sel.length?`<div class="bmsel"><b>${sel.length} picked</b><button type="button" class="go" data-bmact="sell">Sell together</button><button type="button" data-bmact="${sel.every(k=>pub(items.find(x=>x.k===k)))?'priv':'pub'}">${sel.every(k=>pub(items.find(x=>x.k===k)))?'Make private':'Make public'}</button><button type="button" class="x" data-bmact="clear">Clear</button></div>`:''}
    <div class="bmhead${hcls}" aria-hidden="true">${head.map(h=>`<span>${h}</span>`).join('')}<span></span></div><div class="bmlist">${body}</div>`;
   box.querySelectorAll('[data-bmf]').forEach(b=>b.onclick=()=>{M.f=b.dataset.bmf;draw()});
@@ -16844,6 +16950,18 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
    if(a==='clear'){SEL.clear();draw();return}
    if(a==='sell'){SEL.clear();bkCopyMove(MS(),()=>rer(),K);return}
    const mc=MS();K.forEach(k=>{const it=mc.items[k];if(!it)return;if(a==='priv')it.priv=1;else delete it.priv});saveColls();SEL.clear();toast(a==='priv'?'Private. Off your profile':'Public. On your profile');rer()});
+  box.querySelectorAll('[data-bmmk]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.mkOpen=!M.mkOpen;draw();const i=box.querySelector('[data-bmmkq]');if(i&&!PHONE_L())i.focus()});
+  box.querySelectorAll('[data-bmmkc]').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.dataset.bmmkc;M.mk=M.mk.includes(m)?M.mk.filter(x=>x!==m):[...M.mk,m];draw()});
+  box.querySelectorAll('[data-bmmkx]').forEach(b=>b.onclick=()=>{M.mk=M.mk.filter(x=>x!==b.dataset.bmmkx);draw()});
+  box.querySelectorAll('[data-bmmkclr]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.mk=[];draw()});
+  box.querySelectorAll('[data-bmmkok]').forEach(b=>b.onclick=()=>{M.mkOpen=false;M.mkq='';draw()});
+  {const mq=box.querySelector('[data-bmmkq]');if(mq)mq.oninput=()=>{M.mkq=mq.value;const p=mq.selectionStart;draw();const n2=box.querySelector('[data-bmmkq]');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}}}
+  {const pop=box.querySelector('.bmmkpop');if(pop){pop.onclick=e=>e.stopPropagation();setTimeout(()=>{const off=e=>{if(!document.body.contains(pop)){document.removeEventListener('click',off,true);return}if(pop.contains(e.target)||e.target.closest('[data-bmmk]'))return;document.removeEventListener('click',off,true);M.mkOpen=false;draw()};document.addEventListener('click',off,true)},0)}}
+  box.querySelectorAll('[data-bmtag]').forEach(b=>b.onclick=()=>{M.tag=M.tag===b.dataset.bmtag?'':b.dataset.bmtag;draw()});
+  box.querySelectorAll('[data-bmtagnew]').forEach(b=>b.onclick=async()=>{const t=await bkAskTag();if(!t)return;bkTagAdd(t);M.tag=t;draw();toast(`Tag ${t} made. Tag items with ＋ tag on their row`)});
+  box.querySelectorAll('[data-bmtg]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();bkTagPop(b,MS(),+b.dataset.bmtg,()=>draw())});
+  box.querySelectorAll('[data-bmsubmk]').forEach(b=>b.onclick=()=>{const S=bkSubs();S[M.tag]=S[M.tag]||{pub:0,photos:[],desc:'',made:Date.now()};bkSubsSave();openSubColl(M.tag,()=>draw(),items.filter(x=>bkItTags(MS(),x.k).includes(M.tag)))});
+  box.querySelectorAll('[data-bmsubopen]').forEach(b=>b.onclick=()=>openSubColl(M.tag,()=>draw(),items.filter(x=>bkItTags(MS(),x.k).includes(M.tag))));
   box.querySelectorAll('[data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
   box.querySelectorAll('[data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
   /* a basket's ⋯ in From a basket: open it, add items, or cancel it (its listings come down) */
