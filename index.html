@@ -9506,6 +9506,18 @@ html body #app .thg>summary>.abell.inrow:is(#zz#zz,span){margin-left:auto!import
  html body #app .pubk .bkrow3 .bkmh2 .bknew2:is(#zz#zz#zz#zz#zz#zz#zz,button){font-size:12.5px!important;padding:4px 10px!important;flex:none}
  html body #app .pubk .bkrow3 .bkcol:not(.fold)>:not(.bkmh2){margin:12px!important}
 }
+
+/* (JD, Dec 20) Finish the deal: room between the rating stars and the comments field */
+html body #app textarea#dnote:is(#zz,textarea){margin-top:22px!important}
+
+/* (JD, Dec 20) chat rows: time, ⋯ and bell stacked in one right-hand column, flush with the group row's bell */
+html body .thl a.thr:is(#zz#zz,a){grid-template-columns:40px minmax(0,1fr) auto!important;grid-template-rows:auto auto auto;column-gap:12px!important;row-gap:4px;padding-right:14px!important}
+html body .thl a.thr>.av:is(#zz,span){grid-column:1;grid-row:1/4}
+html body .thl a.thr>.thx:is(#zz,span){grid-column:2;grid-row:1/4}
+html body .thl a.thr>.tht:is(#zz,small){grid-column:3;grid-row:1;justify-self:end;align-self:start;position:static!important;white-space:nowrap}
+html body .thl a.thr>.thmore:is(#zz#zz,button){grid-column:3!important;grid-row:2!important;justify-self:end!important;align-self:center!important}
+html body .thl a.thr>.abell.inrow:is(#zz#zz,span){grid-column:3;grid-row:3;justify-self:end;align-self:end;position:static!important;margin:0!important}
+html body #app .thg>summary>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
@@ -14708,7 +14720,7 @@ function viewMessages(sel,soft){
  const TR=T.filter(thRmd),TK=T.filter(t=>!thRmd(t)),TX=TK.filter(t=>threadEnd(t)&&!UN(t)),TA=TK.filter(t=>!threadEnd(t)||UN(t))/* (JD, Dec 19) a chat with an unread message shows in Active until you read it */;if(th){st.arcv=st.arcv||{};st.arcv.msgs=thRmd(th)?'rm':threadEnd(th)&&!thU?'arc':'act'}
  const amode=arcMode('msgs'),TL=(amode==='rm'?TR:amode==='arc'?TX:TA).filter(t=>amode!=='act'||!st.msgF||(st.msgF==='unread'?!!t.unread:needsAction(t))),msw=arcSw('msgs',TA.length,TX.length,TR.length);
  const last=t=>t.msgs[t.msgs.length-1]||{};
- const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small>${amode==='rm'?`<button type="button" class="thrs" data-threst="${t.id}">Restore</button>`:`<button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>`}${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
+ const thRow=t=>{const l=last(t);return `<a class="thr${th&&th.id===t.id?' on':''}" href="#messages-${t.id}"><span class="av" style="--ac:${t.with.ac}" aria-hidden="true">${esc(t.with.ini)}</span><span class="thx"><b>${esc(t.with.n)}${t.unread?'<i class="dot" aria-label="Unread"></i>':''}</b><small>${isGenTh(t)?'<em class="throle">General chat</em>':`${isJobTh(t)?'':`<em class="throle">${(t.about.mine?t.about.side==='want':t.about.side!=='want')?'Buying':'Selling'}</em> · `}${esc(t.about.t)}`}</small><span>${esc((l.from==='me'?'You: ':'')+(l.text||''))}</span></span><small class="tht">${tAgo(t.ts)}</small><button type="button" class="thmore" data-thmore="${t.id}" aria-label="More for this chat" aria-haspopup="menu">⋯</button>${needsAction(t)?`<span class="abell inrow" title="${ACTXT[needsAction(t)]}">${BELL}</span>`:''}</a>`};
  const G=new Map();TL.forEach(t=>{const m=mktOf(t.about.itemHref||t.about.href);if(!G.has(m.k))G.set(m.k,{m,L:[]});G.get(m.k).L.push(t)});
  if(!st.thgClosed)st.thgClosed=new Set();
  const list=TL.length?[...G.values()].map(g=>{const un=g.L.reduce((s,t)=>s+(t.unread?1:0),0),cur=th&&g.L.includes(th);return `<details class="thg" data-thg="${esc(g.m.k)}"${cur||!st.thgClosed.has(g.m.k)?' open':''}><summary><b>${esc(g.m.n)}</b><span class="pcn"><i class="thsep" aria-hidden="true">·</i>${trN(g.L.length,'chat')}${un?`<i class="thsep" aria-hidden="true">·</i><em class="thun">${un} unread</em>`:''}</span>${g.L.some(t=>needsAction(t))?`<span class="abell inrow" title="Needs you">${BELL}</span>`:''}${PCHEV}</summary>${g.L.map(thRow).join('')}</details>`}).join(''):`<p class="small" style="padding:14px">${amode==='rm'?'No archived chats. Chats you archive wait here, and a new message brings one back.':amode==='arc'?'No done deals yet.':T.length?'No active conversations. Older ones are in Done Deals.':'No messages yet. Message a buyer or seller from any post.'}</p>`;
@@ -15658,13 +15670,15 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const redraw=()=>{const cur=(location.hash.match(/^#messages-(.+)$/)||[])[1];viewMessages(cur||'');updMsg()};
  if(b.dataset.threst){delete THRM()[t.id];saveThRm();st.arcv=st.arcv||{};st.arcv.msgs='act';toast('Chat restored');redraw();return}
  const had=document.querySelector('.thmenu');document.querySelectorAll('.thmenu').forEach(m=>m.remove());if(had&&had.dataset.id===String(id))return;
- const m=document.createElement('div');m.className='pamenu thmenu';m.dataset.id=String(id);m.setAttribute('role','menu');m.innerHTML='<button type="button" role="menuitem" data-tha="arc">Archive chat</button><button type="button" role="menuitem" class="pmcan" data-tha="del">Delete chat</button>';document.body.appendChild(m);
+ const m=document.createElement('div');m.className='pamenu thmenu';m.dataset.id=String(id);m.setAttribute('role','menu');/* (JD, Dec 20) a chat is archived first; Delete only shows on an archived chat */
+ const isA=!!THRM()[t.id];m.innerHTML=isA?'<button type="button" role="menuitem" data-tha="rest">Restore chat</button><button type="button" role="menuitem" class="pmcan" data-tha="del">Delete chat</button>':'<button type="button" role="menuitem" data-tha="arc">Archive chat</button>';document.body.appendChild(m);
  const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+6)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';
  const off=ev=>{if(ev.type==='click'&&(m.contains(ev.target)||b.contains(ev.target)))return;m.remove();document.removeEventListener('click',off,true);removeEventListener('scroll',off,true);removeEventListener('hashchange',off)};
  setTimeout(()=>{document.addEventListener('click',off,true);addEventListener('scroll',off,true);addEventListener('hashchange',off)},0);
  const away=()=>{if(location.hash==='#messages-'+t.id)NAV.h='messages';else redraw()};
- m.querySelector('[data-tha=arc]').onclick=()=>{m.remove();THRM()[t.id]=Date.now();t.unread=0;saveThRm();saveDeals();toast('Chat archived. Find it under Archived');away()};
- m.querySelector('[data-tha=del]').onclick=async()=>{m.remove();const f=t.with.n.split(' ')[0];if(!(await ckAsk({title:'Delete this chat?',body:`Your chat with ${t.with.n}${t.about&&t.about.t&&!t.about.gen?' about '+t.about.t:''} leaves your chats. If ${f} writes again, it comes back.`,ok:'Delete chat',danger:true})))return;t.deleted=Date.now();t.unread=0;delete THRM()[t.id];saveThRm();saveDeals();toast('Chat deleted');away()};
+ {const rs=m.querySelector('[data-tha=rest]');if(rs)rs.onclick=()=>{m.remove();delete THRM()[t.id];saveThRm();st.arcv=st.arcv||{};st.arcv.msgs='act';toast('Chat restored');redraw()}}
+ const ab=m.querySelector('[data-tha=arc]');if(ab)ab.onclick=()=>{m.remove();THRM()[t.id]=Date.now();t.unread=0;saveThRm();saveDeals();toast('Chat archived. Find it under Archived');away()};
+ const db=m.querySelector('[data-tha=del]');if(db)db.onclick=async()=>{m.remove();const f=t.with.n.split(' ')[0];if(!(await ckAsk({title:'Delete this chat?',body:`Your chat with ${t.with.n}${t.about&&t.about.t&&!t.about.gen?' about '+t.about.t:''} leaves your chats. If ${f} writes again, it comes back.`,ok:'Delete chat',danger:true})))return;t.deleted=Date.now();t.unread=0;delete THRM()[t.id];saveThRm();saveDeals();toast('Chat deleted');away()};
 },true);
 function arcSw(k,nA,nX,nR){const m=arcMode(k),X='Done Deals';return `<div class="seg arcsw${nR!=null?' arc3':''}" role="tablist" aria-label="Active or ${X.toLowerCase()}">${[['act','Active',nA],['arc',X,nX],...(nR!=null?[['rm','Archived',nR]]:[])].map(([v,l,n])=>`<button type="button" role="tab" data-arc="${k}:${v}" class="${m===v?'on':''}" aria-selected="${m===v}">${l}<small>${n}</small></button>`).join('')}</div>`}
 function bindArc(rer){app.querySelectorAll('[data-arc]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.arc.split(':');st.arcv=st.arcv||{};if(arcMode(k)===v)return;st.arcv[k]=v;rer()})}
