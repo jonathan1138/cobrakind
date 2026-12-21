@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~2.7 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1797826995-8935**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797830457-d9d1**. Always confirm with `get_artifact` before publishing |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -107,6 +107,10 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 19–20 (newest first; details in HANDOFF.md)
 
+**Dec 20 night: back-swipe jump and keyboard** (HANDOFF Dec 20 (42)–(43))
+- Back swipe "flash" = the page froze then leapt 85–177px. Fixed: a `:has()` on a `style` attribute made every style change cost ~17ms (now a class `.pfmv`); no universal `body.ckback *` rule (animations paused from JS); underlay built ahead in idle (`idleU`); 130ms catch-up glide. 1×: first move 70ms (was 345).
+- KEYBOARD KEEPER: every field (not chat) centred above the keyboard with room; pop-ups fitted to the visible area while typing (`.ckkb`); no swipe-close while typing; form sheets close only from grab bar/title; scroll closes keyboard only in search boxes; no Done pill in chat; Inter everywhere except wordmark and drawn art.
+
 **Dec 20 evening: pictures and iPhone stability**
 - **Small picture copies (thumbs):** cards and rows use `<base>/thumbs/<same path>` for a folder once `thumbs/<folder>/_ok.webp` exists in the bucket; the item page hero, listing slides and the viewer use the full picture (`data-full`). Missing small copy → full picture → alt host. Why: full-size Magic scans (488×680, ~1.3 MB decoded each) ran iPhone Safari out of memory and the tab reloaded. `tools/art/thumbs.py` makes them from JD's zips (fit 360×420, WebP q74) and uploads with boto3.
 - **Pictures load ahead:** market rows draw cards ~1000px sideways ahead (was 360px); pictures in drawn rows load at once; other scrollers load all their pictures when within ~1 screen; page pictures start ~1 screen early (`ahead()` in the image observer).
@@ -149,6 +153,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - iPhone Safari: masks on scrolling rows break taps; duplicate SVG ids blank drawings (`svgU`); backdrop-filter keeps stale backdrops (`glassKick`); message box must be 16px; `content-visibility:auto` shelves count as 417px until drawn (`shelfHold`); async-decoded image copies blank for a frame (`decoding=sync` for known pictures); too many full-size pictures = the tab reloads.
 - Claude iPhone viewer: use `--ckvh` (measured), not `100dvh`.
 - Native lazy loading never looks sideways inside a scroller, and IntersectionObserver rootMargin doesn't extend past a clipping scroller: preload per row (`ahead()`).
+- **Never use an attribute selector on `style` inside `:has()`** (every inline style change re-checks the page). Avoid universal rules keyed on a body class (`body.x *`): adding the class restyles every node. ~170 `:has()` rules on big containers still make some class changes cost 30–50ms (lfOff/lfMeasure): convert to render-time classes if more speed is needed.
 - `| head` on a long script can kill it (broken pipe) before it finishes: log to a file.
 - JS string offsets are UTF-16: cut large functions with node, not Python offsets.
 
@@ -159,7 +164,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 2. **USA box fixes zip:** upload to `games/` (same paths) and purge `games/*` on the CDN.
 
 **Waiting on JD's iPhone (can't reproduce here)**
-3. Flashing: the row jump is fixed; JD still reported "flashing" — ask for a timestamp in a recording. Check whether he has reloaded the latest version first.
+0. Check the back swipe (no jump) and keyboard on every field on his iPhone.
+3. Flashing (older note): the row jump is fixed; JD still reported "flashing" — ask for a timestamp in a recording. Check whether he has reloaded the latest version first.
 4. Resets: should stop once thumbs are live (memory). If not, next levers: fewer page copies, smaller shelves, check SNAP clones.
 5. Swipe-back sheet slide (`ckRest`), message field scroll on keyboard open.
 6. Some items' real pictures fail on his phone (Royal Flush pinball shows only the drawing; Mole Mania, Pit-Fighter, Lolo 2 earlier): check those files exist in the bucket.
@@ -180,6 +186,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 ## 9. Checks worth knowing (`tools/check/`, each prints `FAILS 0` or `ERR []`)
 
 - **Core:** `err.py`, `err_light.py` (need the 8765 server); `jump.py` (slow); `hero_sweep.py [light]`.
+- **Keyboard / swipe start (Dec 20 night):** `dec20/kbkeep.py [routes]` (env KBOFF, LIMIT, AUTOLINK), `dec20/ticketkb.py`, `dec20/kbmsg.py`, `dec20/swipestart.py` (env CPU). Harness needs `/home/claude/files.json` (list_files output, `[]` works). `testimg/` is gitignored: recreate stand-ins if missing.
 - **Pictures (Dec 20):** `dec20/thumbs.py` (small copies, full on big places, fallback), `dec20/ahead.py` (rows preload), `dec20/lightbox.py` (zoom viewer, swipe down, swipe back), `dec20/rowkeep.py` (row scroll in slide/back pictures).
 - **Baskets / All my stuff (Dec 20):** `dec20/fonts.py` (no Space Grotesk), `dec20/mgr.py` (hub + manager, 504px list), `dec20/tags.py` (carousel + table), `dec20/chips.py`, `dec20/addstay.py`, `dec20/chatmenu.py`, `dec20/kbclose.py`.
 - **Transitions:** `dec16/swipeback`, `push`, `liveback`, `rmo`, `fades`, `holdedge`, `pinswipe`, `dockback`, `tuck`, `sheetup`; `dec19/exswipe`, `xsback`, `recback`.

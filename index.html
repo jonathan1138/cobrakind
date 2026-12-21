@@ -6040,7 +6040,8 @@ html body .thg summary .abell svg,html body .abell svg{margin:0!important}
 html body #band .mpcard>h3.mph2:first-child{margin:-10px -12px 6px;padding:11px 12px 10px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.10);border-radius:10px 10px 0 0}
 /* back pull: the page underneath is a still picture, and nothing on the page being pulled animates (a pulsing bell at the seam flickered) */
 .ckunder *,.ckunder *::before,.ckunder *::after{animation:none!important;transition:none!important}
-body.ckback *,body.ckback *::before,body.ckback *::after{animation-play-state:paused!important}
+/* (JD, Dec 20 night) paused from the script (freeze pauses what is running, unfreeze plays it): a rule on every element under the
+   body's class restyled the whole page (5,000+ nodes) at the first frame of every swipe back */
 /* market page lists (JD, Dec 11): rows a touch closer; the byline and the "31 new ▲" line sit together under the title, centred on the card */
 html body #band.mpband .hotb.mpb .hlist{gap:4px}
 html body #band.mpband .hlist>.hrow>.hti{align-self:end}
@@ -7270,7 +7271,9 @@ html body .bkmore.go:hover{background:color-mix(in srgb,var(--upc) 16%,transpare
 /* docked under the top bar (JD, Dec 14): flush, square top, no top border or shadow showing above it */
 html body .pfw>.pfh{margin-top:0!important}
 /* the swipe actions stay hidden while a row is closed, so no coloured sliver shows at the card's rounded corner */
-html body .pfw .pfr:not(.open):not(:has(>.pfrf[style*="translate"])) .pfra{visibility:hidden}
+/* (JD, Dec 20 night) marked with a class while it moves (.pfmv), not read from its style: a :has() on a style attribute made every
+   style change anywhere in the app re-check the whole page (16ms+ a frame, the stall at the start of every back swipe) */
+html body .pfw .pfr:not(.open):not(.pfmv) .pfra{visibility:hidden}
 /* THE THREE SHEETS (JD, Dec 14): the basket's holdings, an item's Wants / Offers board (L2) and a market's panel look and dock
    the same way. At rest: a thin grey ring and slightly raised. Docked under the top bar (.attop, phones): flush and square on top,
    no ring or shadow above it, the ring down the sides and along the bottom, still raised */
@@ -9988,6 +9991,9 @@ html[data-theme=light] .zin .zraw>svg{filter:invert(1) hue-rotate(180deg)}
 html body .ppart .hasdrw>img.rimg:is(#zz#zz#zz#zz,img){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:50% 50%!important}
 html body .ppart .hasdrw.rok:is(#zz#zz#zz,div){background:transparent!important;box-shadow:none!important;width:100%!important;max-width:none!important;height:100%!important;transform:none!important;flex:none!important}
 html body .cv .ppart:has(>.hasdrw.rok):is(#zz#zz#zz,div){padding:26px 26px 104px!important}
+/* (JD, Dec 20 night) KEYBOARD KEEPER: while you type in a pop-up on a phone it is fitted into what you can see above the keyboard
+   (.ckkb, inline top/height = the visible area); its card may be no taller than that, and scrolls inside */
+@media (max-width:760px){html body :is(.modal,.dsbg).ckkb>:is(.sheet,.dsheet,div):is(#zz#zz#zz#zz#zz#zz#zz,div){max-height:calc(var(--kbvh,100vh) - 10px)!important;min-height:0!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -16013,7 +16019,7 @@ async function openMap(o,opt={}){const box=$('#intm');const W0=opt.was||null;con
   /* (JD, Dec 18) past its half-way rest the card only stretches a little (a rubber band), so letting go never sends it back the other way */
   const band=h=>{const lo=H0();return h<lo?lo-Math.min(14,(lo-h)*.2):h};
   const paint=()=>{raf=0;if(mode==='card')lcard.style.transform=`translate3d(0,${Math.round(cH-band(Math.min(H1()+16,h0-(ly-y0))))}px,0)`;else if(mode==='sheet')shEl.style.transform=`translate3d(0,${Math.max(0,ly-y0)}px,0)`};
-  lcard.addEventListener('touchstart',e=>{mode=null;if(!phone()||e.touches.length!==1)return;if(e.target.closest('input,select,textarea'))return;if(cEnd){lcard.removeEventListener('transitionend',cEnd);clearTimeout(cEnd.t);cEnd=null}
+  lcard.addEventListener('touchstart',e=>{mode=null;if(!phone()||e.touches.length!==1)return;if(e.target.closest('input,select,textarea')||ckTyping())return;if(cEnd){lcard.removeEventListener('transitionend',cEnd);clearTimeout(cEnd.t);cEnd=null}
    const t=e.touches[0];y0=ly=t.clientY;x0=t.clientX;h0=cH?cH-ty():lcard.offsetHeight;rows=lcard.querySelector('.maprows');inRows=!!e.target.closest('.maprows');pts=[{y:y0,t:e.timeStamp}];mode='?'},{passive:true});
   lcard.addEventListener('touchmove',e=>{if(!mode)return;const t=e.touches[0],dy=t.clientY-y0;
    if(mode==='?'){if(Math.abs(dy)<2&&Math.abs(t.clientX-x0)<2)return;if(Math.abs(t.clientX-x0)>Math.abs(dy)+2){mode=null;return}
@@ -16464,6 +16470,7 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
  try{if(typeof lfOff==='function'&&LF.on)lfOff()}catch(e){}
  const y=scrollY,r=app.getBoundingClientRect(),D=[...app.querySelectorAll('.dock,.joinrow')].filter(el=>getComputedStyle(el).position==='fixed')/* the market's Join / Add your review bar is fixed too: pinned like the docks, or it lands mid-page in a frozen swipe (JD, Dec 16) */.map(el=>[el,el.getBoundingClientRect(),el.getAttribute('style')]);
  frozen={y,old:app.getAttribute('style')};document.body.classList.add(cls);
+ if(cls==='ckback')try{frozen.an=document.getAnimations().filter(a=>{if(a.playState!=='running')return false;const t=a.effect&&a.effect.target;return !(t&&t.closest&&t.closest('.ckunder'))});frozen.an.forEach(a=>{try{a.pause()}catch(e){}})}catch(e){}
  const T=Math.max(0,r.top),S=Math.max(0,-r.top);
  /* it starts at the very top: the thin strip between the header and the page is filled in page colour (a top border, under the header),
     so the page underneath never shows through above the one you are pulling */
@@ -16479,7 +16486,7 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
 /* (JD, Dec 20 eve) after a swipe back the market sheet goes straight back to where it was: no slide for half a second */
 const ckRest=()=>{document.body.classList.add('ckrest');clearTimeout(ckRest.t);ckRest.t=setTimeout(()=>document.body.classList.remove('ckrest'),600)};
 function unfreeze(y){ckRest();requestAnimationFrame(()=>{try{if(!frozen)lfMeasure()}catch(e){}});pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
- const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.sp&&f.sp.isConnected)f.sp.remove();if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
+ const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.an)f.an.forEach(a=>{try{if(a.playState==='paused')a.play()}catch(e){}});if(f.sp&&f.sp.isConnected)f.sp.remove();if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
 function setPull(p){curP=p;const t=`translate3d(${p}px,0,0)`;app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
 function endPull(y){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unfreeze(y)}
 /* safety net (JD, Dec 15: "cannot scroll", "lost bottom toolbar"): a back swipe or menu drag turns the page into a still window
@@ -16579,14 +16586,32 @@ function settleNow(sn,want){try{clearTimeout(lfT);if(!LF.touch&&!LF.mom&&!LF.ani
 const ckSH=()=>document.documentElement.dataset.theme==='light'?.16:.32;
 function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(p);U.querySelector('.ckshade').style.opacity=ckSH()*(1-f)}
 (()=>{let sx=0,sy=0,mode=null,lock=false,p=0,U=null,pts=[],pre=null,preT=0,tg=null;const EDGE=44;
- const dropPre=()=>{clearTimeout(preT);if(pre){pre.remove();pre=null}};
+ /* (JD, Dec 20 night: the page stood still, then jumped and the page underneath popped in, on every swipe back) the picture of the
+    page before is made ahead, while nothing is happening (built, styled and laid out, invisible at opacity 0), so a swipe only has to
+    show it. Its first screen of pictures is decoded ahead too. Made again after every page change; used if it still matches */
+ let idleU=null,idleT=0;
+ const idleOk=()=>idleU&&idleU.isConnected&&idleU.__sn&&SNAP.get(prevHash())===idleU.__sn;
+ const idleDrop=()=>{clearTimeout(idleT);if(idleU){idleU.remove();idleU=null}};
+ const idleMake=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(!TOUCHNAV||innerWidth>760||pulling||frozen||mode||document.body.classList.contains('ckdraw'))return idleMake();
+   const h=(location.hash||'#home').slice(1);if(isTop(h))return;const sn=SNAP.get(prevHash());if(!sn)return;if(idleOk())return;if(idleU){idleU.remove();idleU=null}
+   try{const u=underlay();u.style.opacity='0';u.__idle=1;u.__sn=sn;idleU=u;
+    const H=innerHeight;u.querySelectorAll('img').forEach(i=>{try{const r=i.getBoundingClientRect();if(r.bottom>-50&&r.top<H+50&&i.decode)i.decode().catch(()=>{})}catch(e){}})}catch(e){}},700)};
+ addEventListener('ck:routed',()=>{idleDrop();idleMake()});addEventListener('ck:local',()=>{if(!idleOk())idleMake()});
+ const dropPre=()=>{clearTimeout(preT);if(pre){if(pre.__idle&&pre.isConnected&&!idleU){pre.style.opacity='0';idleU=pre}else pre.remove();pre=null}};
  const blocked=()=>{const m=document.getElementById('intm');if(m&&!m.hidden)return true;if(document.querySelector('.shov,.dsbg,.celebg,.zbox'))return true};
+ /* (JD, Dec 20 night) catch-up: the first frame of a swipe back can come late (the page is turned into a still window first). Instead
+    of the page leaping to the finger in one frame, which showed the page underneath popping in, it glides there over 130ms, then follows
+    the finger exactly */
+ const CU={t:0,tgt:0,raf:0};
+ const cuStep=()=>{CU.raf=0;if(mode!=='back'||!U)return;const k=Math.min(1,(performance.now()-CU.t)/130);p=k>=1?CU.tgt:CU.tgt*EOUT(k);underPos(U,p);if(k<1)CU.raf=requestAnimationFrame(cuStep)};
+ const cuGo=x=>{CU.tgt=x;if(!CU.t)CU.t=performance.now();if(performance.now()-CU.t>=130&&!CU.raf){p=x;underPos(U,p);return}if(!CU.raf)cuStep()};
+ const cuStop=()=>{cancelAnimationFrame(CU.raf);CU.raf=0;CU.t=0};
  const vel=()=>{if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1];return (b.x-a.x)/Math.max(1,b.t-a.t)};
- addEventListener('touchstart',e=>{mode=null;lock=false;dropPre();tg=e.target;if(e.touches.length!==1||pulling)return;const t=e.touches[0];
+ addEventListener('touchstart',e=>{cuStop();mode=null;lock=false;dropPre();tg=e.target;if(e.touches.length!==1||pulling)return;const t=e.touches[0];
   if(drawerOn){if(t.clientX<DW()-10)return;mode='close'}
   else{if(t.clientX>EDGE||blocked())return;const top=isTop((location.hash||'#home').slice(1));mode=!top?'back':innerWidth<=760?'menu':null;if(!mode)return}
   sx=t.clientX;sy=t.clientY;p=mode==='close'?DW():0;pts=[{x:sx,t:e.timeStamp}];
-  if(mode==='back')preT=setTimeout(()=>{if(mode==='back'&&!lock&&!pre){pre=underlay();pre.style.visibility='hidden'}},0);
+  if(mode==='back'){if(idleOk()){pre=idleU;idleU=null}else{idleDrop();preT=setTimeout(()=>{if(mode==='back'&&!lock&&!pre){pre=underlay();pre.style.opacity='0'}},0)}}
   /* claim a touch that starts right at the edge, so where the browser allows it, its own swipe-back stays out (taps on buttons there still work) */
   if(mode!=='close'&&t.clientX<22&&e.cancelable&&!(e.target.closest&&e.target.closest('a,button,input,select,textarea,label,[role=button]')))e.preventDefault()},{passive:false});
  const onMove=e=>{if(!mode)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
@@ -16596,9 +16621,9 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    /* (JD, Dec 16 evening) it must still follow your finger: a picture of this page rides on top while the real page before is
       drawn underneath, then glides off at the same pace as any swipe */
    if(mode==='back'&&!SNAP.get(prevHash())){dropPre();if(!liveStart()){mode=null;lock=false;return}mode='live'}
-   if(mode==='back'){clearTimeout(preT);freeze('ckback');U=pre||underlay();pre=null;U.style.visibility=''}else if(mode==='menu')prepDrawer()}
+   if(mode==='back'){clearTimeout(preT);freeze('ckback');U=pre||underlay();pre=null;U.__idle=0;U.style.opacity=''}else if(mode==='menu')prepDrawer()}
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
-  if(mode==='back'){p=Math.max(0,Math.min(innerWidth,dx));underPos(U,p)}
+  if(mode==='back'){cuGo(Math.max(0,Math.min(innerWidth,dx)))}
   else if(mode==='live'){p=Math.max(0,Math.min(innerWidth,dx));livePos(p)}
   else if(mode==='menu'){p=Math.max(0,Math.min(DW(),dx));drawerPos(p)}
   else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}
@@ -16619,7 +16644,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
  window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
-  freeze('ckback');const u=underlay();u.style.visibility='';const W=innerWidth;tween(0,W,420,EIO,x=>underPos(u,x),()=>land(u));return true};
+  freeze('ckback');let u;if(idleOk()){u=idleU;idleU=null;u.__idle=0}else{idleDrop();u=underlay()}u.style.opacity='';const W=innerWidth;tween(0,W,420,EIO,x=>underPos(u,x),()=>land(u));return true};
  /* the swipe with no picture of the page before: L = {O: picture of this page, S: shade, from: this page's address} */
  let L=null;const SHL=ckSH;
  const liveStart=()=>{try{const O=ckPicW('cklive',10),S=document.createElement('div');S.className='cklivesh';S.style.clipPath=O.style.clipPath;S.style.opacity=SHL();document.body.insertBefore(S,O);
@@ -16635,7 +16660,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    else tween(x0,0,tms(x0,W,220,520),EOUT,livePos,()=>{/* changed your mind: put this page back under its picture, then let the picture go */
      const fin=()=>{l.O.remove();l.S.remove();L=null;ckHold(0);document.body.classList.remove('ckpushing');try{lfMeasure()}catch(e){}};
      document.body.classList.add('ckpushing');addEventListener('ck:routed',()=>requestAnimationFrame(fin),{once:true});setTimeout(fin,2500);try{NAV.h=l.from}catch(e){location.replace(l.from)}})};
- const finish=()=>{if(!mode||!lock){mode=null;dropPre();return}const v=vel(),m=mode;mode=null;lock=false;
+ const finish=()=>{if(!mode||!lock){mode=null;dropPre();return}const v=vel(),m=mode;cuStop();mode=null;lock=false;
   if(m==='live'){liveEnd(p>innerWidth*.3||v>.5);return}
   if(m==='back'){const W=innerWidth,u=U;U=null;
    /* past 30%: glide the rest of the way off (gentle in and out), then swap in the page before */
@@ -16652,6 +16677,9 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
    finger can scroll, it only drags once that is at its top. Released past 30% of the sheet, or flicked, it closes the
    way its own × does; otherwise it springs back. A drag never counts as a tap */
 const SHEET_HANDLES='.sheethd,.mapsub,.mapctl,.mapft,.l2pull';
+/* a text field that brings up the keyboard, and whether one has focus now (JD, Dec 20 night) */
+const CKFORMF='input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]):not([type=color]):not([type=search]):not([type=button]):not([type=submit]):not([readonly]),textarea:not([readonly])';
+function ckTyping(){const a=document.activeElement;return !!a&&a.isConnected&&(a.tagName==='TEXTAREA'||a.isContentEditable||(a.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(a.type)))}
 function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=[],H=0;
  const reset=sh=>{sh.classList.remove('ckdrag','ckdrop');sh.style.transform=''};
  const scroller=(el,sh)=>{for(let e=el;e&&e!==sh.parentNode;e=e.parentElement){if(e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll'||e===sh)return e}}return sh};
@@ -16660,6 +16688,10 @@ function sheetDrag(box){if(!box)return;let S=null,y0=0,x0=0,dy=0,lock=false,pts=
   /* handles (grab bar, title row, the map's filters and bottom bar) never scroll, so a drag there always moves the sheet;
      elsewhere it only does once whatever is under the finger is scrolled to its top */
   const hz=e.target.closest(SHEET_HANDLES)||e.touches[0].clientY-sh.getBoundingClientRect().top<30;
+  /* (JD, Dec 20 night: a ticket closed while he scrolled to its price) never while typing, and a sheet you fill in (a ticket,
+     a form) only closes from its grab bar or title row: dragging its content always just scrolls it */
+  if(ckTyping())return;
+  if(!hz&&sh.querySelector(CKFORMF))return;
   if(!hz){const sc=scroller(e.target,sh);if(sc.scrollTop>0||sh.scrollTop>0)return}
   const t=e.touches[0];S=sh;y0=t.clientY;x0=t.clientX;dy=0;lock=false;pts=[{y:y0,t:e.timeStamp}];H=sh.offsetHeight},{passive:true});
  let rf=0;const paint=()=>{rf=0;if(S&&lock)S.style.transform=`translate3d(0,${dy}px,0)`};
@@ -18378,7 +18410,8 @@ async function viewMember(slug,tab){if(!tab&&st.memTabNext){tab=st.memTabNext;st
    transform only, with a little stretch past either end; it settles on the last few points' speed (±0.4 px/ms) or halfway,
    and opening one closes the others. A layer is held only while a row moves */
 function pfSwipe(root){if(!root||root.dataset.sw)return;root.dataset.sw='1';const EASE='transform .26s cubic-bezier(.2,.85,.25,1)';
- const set=(f,x,anim)=>{f.style.willChange='transform';f.style.transition=anim?EASE:'none';f.style.transform=`translate3d(${Math.round(x)}px,0,0)`;if(anim){clearTimeout(f._wc);f._wc=setTimeout(()=>{f.style.willChange=''},320)}};
+ const set=(f,x,anim)=>{const r=f.parentElement,X=Math.round(x);f.style.willChange='transform';f.style.transition=anim?EASE:'none';f.style.transform=`translate3d(${X}px,0,0)`;
+  clearTimeout(f._mv);if(X)r.classList.add('pfmv');else if(anim)f._mv=setTimeout(()=>r.classList.remove('pfmv'),320);else r.classList.remove('pfmv');if(anim){clearTimeout(f._wc);f._wc=setTimeout(()=>{f.style.willChange=''},320)}};
  const sw=(r,op)=>{const f=r.querySelector('.pfrf'),W=r.querySelector('.pfra').offsetWidth;set(f,op?-W:0,true);r.classList.toggle('open',op);
   if(op)root.querySelectorAll('.pfr.open').forEach(o=>{if(o!==r){set(o.querySelector('.pfrf'),0,true);o.classList.remove('open')}})};
  let S=null,raf=0;
@@ -19960,13 +19993,17 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  /* (JD, Dec 20) the keyboard also closes on its own Search / Go / Done key, and when you scroll the results with a finger */
  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t&&t.tagName==='INPUT'&&t.type!=='password'){const ok=t.type==='search'||/^(search|go|done)$/i.test(t.getAttribute('enterkeyhint')||'')||t.matches('#intm input');if(ok)setTimeout(()=>{try{t.blur()}catch(_){}},0)}},true);
  {let y0=null,x0=null;document.addEventListener('touchstart',e=>{const a=document.activeElement;if(!isT(a)||(e.target&&a.contains(e.target))||e.target===a){y0=null;return}const p=e.touches[0];y0=p.clientY;x0=p.clientX},{passive:true,capture:true});
-  document.addEventListener('touchmove',e=>{if(y0==null)return;const p=e.touches[0];if(Math.abs(p.clientY-y0)>14||Math.abs(p.clientX-x0)>14){y0=null;const a=document.activeElement;if(isT(a)&&a.tagName!=='TEXTAREA')a.blur()}},{passive:true,capture:true})}
+  document.addEventListener('touchmove',e=>{if(y0==null)return;const p=e.touches[0];if(Math.abs(p.clientY-y0)>14||Math.abs(p.clientX-x0)>14){y0=null;const a=document.activeElement;if(isT(a)&&a.tagName!=='TEXTAREA'&&isS(a))a.blur()}},{passive:true,capture:true})}
+ /* (JD, Dec 20 night) only a search box closes its keyboard when you scroll: in a ticket or form, scrolling to look while you type keeps it */
  const isT=e=>!!e&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type)));
+ const isS=e=>e.type==='search'||/^(search|go)$/i.test(e.getAttribute('enterkeyhint')||'')||/^(search|find)\b/i.test(e.placeholder||'');
  /* sit just above the keyboard. iOS shrinks innerHeight with the keyboard, so measure from the visual viewport's own bottom edge
     (top = its offset + height) instead of from the layout bottom, which is hidden under the keyboard (JD, Dec 16) */
  /* (JD, Dec 18) some web views (the Claude app's viewer) never shrink the visible area for the keyboard: then the button sits
     just above the field being typed in, at the right edge, where it is always on screen */
  const place=()=>{const v=window.visualViewport;const h=b.offsetHeight||40,a=document.activeElement;b.style.bottom='auto';
+  /* (JD, Dec 20 night) a field that was closed with its pop-up can stay "focused" on iPhone: no Done pill for it */
+  if(!isT(a)||!a.isConnected||!a.getClientRects().length){b.hidden=true;return}
   const kb=v&&v.height<innerHeight*.86;
   if(kb){b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';return}
   if(isT(a)){const r=a.getBoundingClientRect(),hd=document.querySelector('body>header'),top0=(hd?hd.getBoundingClientRect().bottom:0)+6;let t=r.top-h-8;if(t<top0)t=Math.min(r.bottom+8,innerHeight-h-10);b.style.top=Math.round(t)+'px';return}
@@ -19975,11 +20012,63 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  /* (JD, Dec 20) not in Messages: the chat box has its own send button and the phone's keyboard bar already closes it */
  const noDone=e=>e.id==='cmsg'||!!(e.closest&&e.closest('.cbar'));
  document.addEventListener('focusin',e=>{if(isT(e.target)){if(noDone(e.target)){b.hidden=true;return}b.hidden=false;settle()}});
+ setInterval(()=>{if(!b.hidden)place()},600);
  addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true});document.addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true,capture:true});
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isT(document.activeElement))b.hidden=true},80));
  if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
  b.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();b.hidden=true}})();
+/* KEYBOARD KEEPER (JD, Dec 20 night: "any click to keyboard fields anywhere in app should bring that portion to screen front and
+   center above keyboard with some room to spare"). Phones only, every text field in the app (chat's message box has its own).
+   - In a pop-up (ticket, sheet, dialog: .modal / .dsbg) the pop-up is fitted into what you can see above the keyboard while you
+     type (.ckkb, height --kbvh, following iOS when it shifts the screen), then scrolled inside so the field sits in the middle.
+   - On a page, the page scrolls so the field sits in the middle of the space between the header and the keyboard.
+   - "Room to spare": the field's top stays at least 16px below the top, and its bottom at least ~12% of the space (and the
+     Done pill) above the keyboard. A field already sitting comfortably is not moved.
+   - iOS: the keyboard shrinks visualViewport, not innerHeight; when a web view does not report it, the usual iPhone keyboard
+     (the lower 46% of the screen) is assumed. */
+(()=>{if(!matchMedia('(pointer:coarse)').matches)return;
+ const V=window.visualViewport,OV='.modal,.dsbg';
+ const TXT=e=>!!e&&e.isConnected&&(e.tagName==='TEXTAREA'||e.isContentEditable||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/i.test(e.type)));
+ const OWN=e=>e.id==='cmsg'||!!(e.closest&&e.closest('.cbar'));
+ const ph=()=>innerWidth<=760;
+ let FULL=Math.max(innerHeight,V?V.height:0),cur=null,t0=0,fitted=null,T=[];
+ const full=()=>Math.max(innerHeight,FULL);
+ const band=()=>{const top=V?V.offsetTop:0;let h=V?V.height:innerHeight;
+  if(full()-h<120&&performance.now()-t0>450)h=Math.min(h,Math.round(full()*.54));return {top,bot:top+h}};
+ const fit=ov=>{const b=band(),h=Math.round(b.bot-b.top);if(fitted&&fitted!==ov)unfit();fitted=ov;
+  ov.classList.add('ckkb');ov.style.top=Math.round(b.top)+'px';ov.style.bottom='auto';ov.style.height=h+'px';ov.style.setProperty('--kbvh',h+'px')};
+ const unfit=()=>{const o=fitted;fitted=null;if(!o)return;o.classList.remove('ckkb');['top','bottom','height','--kbvh'].forEach(k=>o.style.removeProperty(k))};
+ const fixedIn=el=>{for(let e=el.parentElement;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==='fixed')return true;return false};
+ const scrollers=(el,stop)=>{const L=[];for(let e=el.parentElement;e&&e!==stop&&e!==document.body;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+1)L.push(e)}return L};
+ const show=()=>{const a=cur;if(!a||document.activeElement!==a||!ph())return;
+  if(!a.getClientRects().length){try{a.blur()}catch(e){}return}
+  const ov=a.closest(OV);if(ov)fit(ov);
+  const b=band();let top=b.top;const bot=b.bot;
+  if(!ov){const hd=document.querySelector('body>header');if(hd){const r=hd.getBoundingClientRect();if(r.bottom>top&&r.top<=top+2)top=r.bottom}}
+  const kd=document.getElementById('kbdone'),spare=Math.max(28,Math.round((bot-top)*.12))+(kd&&!kd.hidden&&!OWN(a)?40:0);
+  const okTop=top+16,okBot=bot-spare;
+  let r=a.getBoundingClientRect();const fh=Math.min(r.height,a.tagName==='TEXTAREA'?96:r.height);
+  if(r.top>=okTop&&r.top+fh<=okBot)return;
+  const aim=(lo,hi)=>hi-lo<=fh?lo:Math.round((lo+hi)/2-fh/2);
+  for(const sc of scrollers(a,ov?ov.parentNode:null)){const R=sc.getBoundingClientRect(),lo=Math.max(okTop,R.top+12),hi=Math.min(okBot,R.bottom-12);
+   const d=Math.round(r.top-aim(lo,hi));if(Math.abs(d)<2)continue;sc.scrollTop+=d;r=a.getBoundingClientRect()}
+  if(!ov&&!fixedIn(a)){let d=Math.round(r.top-aim(okTop,okBot));if(Math.abs(d)>=2)scrollBy(0,d);
+   /* a field near the end of a page (the page stops short of where it should sit): room is added under the page while you type */
+   r=a.getBoundingClientRect();d=Math.round(r.top-aim(okTop,okBot));if(d>=2){pad(d+24);scrollBy(0,d)}}};
+ let PAD=null;const pad=n=>{if(!PAD){PAD=document.createElement('div');PAD.id='ckkbpad';PAD.setAttribute('aria-hidden','true');PAD.style.cssText='height:0;pointer-events:none';document.body.appendChild(PAD)}PAD.style.height=(parseFloat(PAD.style.height)||0)+n+'px'};
+ const unpad=()=>{if(PAD){PAD.remove();PAD=null}};
+ const plan=()=>{T.forEach(clearTimeout);T=[0,90,200,340,500,720,1000].map(ms=>setTimeout(show,ms))};
+ document.addEventListener('focusin',e=>{const a=e.target;if(!ph()||!TXT(a)||OWN(a))return;cur=a;t0=performance.now();plan()},true);
+ document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(TXT(a)&&!OWN(a)&&a===cur)return;if(!TXT(a)){cur=null;T.forEach(clearTimeout);unfit();unpad()}},140),true);
+ document.addEventListener('input',e=>{if(e.target===cur&&cur.tagName==='TEXTAREA')show()},true);
+ if(V){V.addEventListener('resize',()=>{if(!cur){if(V.height>FULL)FULL=V.height;return}show()});
+  /* iOS shifts the screen while you type: the fitted pop-up follows, so it stays exactly over what you can see */
+  V.addEventListener('scroll',()=>{if(fitted&&cur)fit(fitted)})}
+ addEventListener('resize',()=>{if(!cur)FULL=Math.max(innerHeight,V?V.height:0)});
+ /* a pop-up closed while one of its fields had focus: let go of the field, so no Done pill or fitted size is left behind */
+ new MutationObserver(R=>R.forEach(r=>{const m=r.target;if(m.hidden&&cur&&m.contains(cur)){try{cur.blur()}catch(e){}cur=null;unfit()}})).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
+})();
 
 /* (JD, Dec 19) Blotter and Messages: a small Collapse all / Expand all at the right of the Active | Done Deals row. It folds or
    opens every group card on the page (their own toggle handlers keep the choice); shown when there are two groups or more */

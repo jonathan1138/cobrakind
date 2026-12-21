@@ -3611,3 +3611,31 @@ JD's iPhone recordings (19:48, 19:52):
 - JD (screenshot of the chat with the keyboard open): no "Done ⌨" button in Messages. `#kbdone` stays hidden when the focused field is the chat box `#cmsg` (or anything in `.cbar`); every other field still shows it.
 - Checks: err, err_light, dec20/fonts, dec20/kbclose, new dec20/kbmsg (hidden in chat, shown on Search). Screenshots phone dark / desktop light of welcome, home, pinball, mtg, pokemon, baskets.
 - Harness note: `harness.py` reads `/home/claude/files.json` (the artifact's file list from list_files); write it at the start of a chat (`[]` also works).
+
+### Dec 20 (43) — back-swipe "flash" fixed at the source; keyboard keeper for every field (live 1797830457-d9d1)
+**Back swipe (JD video 22:28, "the flash still happens, every time on back swipe").** Frame-by-frame: no colour flash; the page stood still
+for several frames after the finger landed, then leapt 85–177px in one frame, so the page underneath popped in. Measured in Chrome
+(`dec20/swipestart.py`, 4× CPU): first move 1,266ms after touch. Causes and fixes:
+1. **One CSS rule made every style change in the app cost ~17ms** (0.5ms without it): `.pfr:not(.open):not(:has(>.pfrf[style*="translate"])) .pfra`.
+   A `:has()` that reads the `style` attribute makes Blink re-check the page on every inline style change anywhere. Now `.pfr.pfmv`,
+   set by `pfSwipe`'s `set()` while a row moves. **Never put an attribute selector on `style` inside `:has()`.** Swipe frames went from
+   40–50ms to 17ms.
+2. `body.ckback *{animation-play-state:paused}` restyled all ~5,600 nodes at the first frame: removed; `freeze('ckback')` pauses
+   `document.getAnimations()` (outside `.ckunder`) and `unfreeze` plays them.
+3. The underlay (picture of the page before) is built ahead in idle time (`idleMake`, 700ms after `ck:routed`), kept at opacity 0
+   (`idleU`, valid while `SNAP.get(prevHash())===idleU.__sn`), its first screen of pictures pre-decoded; a swipe or the back arrow
+   (`ckBackGlide`) shows it by opacity. Visibility flips restyled the whole copy.
+4. Catch-up: the first moved frame glides to the finger over 130ms (`cuGo`/`cuStep`) instead of jumping.
+Result at 1×: first move 70ms (was ~345ms), biggest one-frame move 12px. At 4× still ~300ms wait (left: `lfOff()`/`lfMeasure()` in
+`freeze` cost 30–50ms of style each, caused by the many `:has()` rules on big containers like `.w:has(> .book.gbk) .ghead`; converting
+those to classes set at render is the next lever).
+**Keyboard (JD: "any click to keyboard fields anywhere ... front and center above keyboard with room to spare"; ticket closed while he
+scrolled to its price).** KEYBOARD KEEPER (after the `#kbdone` block): on phones, every text field except the chat box, on focus and on
+keyboard resize: a pop-up (`.modal`, `.dsbg`) is fitted to the visible area (`.ckkb`, inline top/height, `--kbvh`; follows iOS's screen
+shift on `visualViewport` scroll) and scrolled so the field sits centred; a page scrolls (room added under a short page, `#ckkbpad`).
+Comfortable = top ≥ visible top + 16, first ~96px ≤ keyboard top − max(28, 12%) (− 40 with the Done pill). If the web view does not report
+the keyboard, the lower 46% is assumed. Swipe-to-close (`sheetDrag`) never while typing (`ckTyping()`), and on sheets with text fields
+(`CKFORMF`) only from the grab bar / title row. Scroll-closes-keyboard only for search boxes (`isS`). Done pill hides when its field is
+gone/hidden (it showed on the item page after a ticket closed). Checks: `dec20/kbkeep.py` (crawler with a fake iPhone keyboard, KBOFF
+for the screen shift), `dec20/ticketkb.py` (JD's case), `dec20/swipestart.py`. testimg/ recreated with stand-in pictures (gitignored).
+- Keyboard audit totals: 3 crawler passes + direct calls. Pass 1 (37 routes): 68 field/context pairs, 2 fails (Start a market Item 2/3 at the page end → fixed with `#ckkbpad`). Pass 2 (follows links): 43, 0 fails. Pass 3 (chats, boards, settings, jobs): 39, 0 fails. Direct: `ckAsk` prompt and What you paid pad pass. Not reached by the crawler (same code path, not individually verified): trade sheet, deal note, job posting fields, admin catalog fields, tag/sub-collection sheets, lot price, listing editor.
