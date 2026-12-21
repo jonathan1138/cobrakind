@@ -10090,9 +10090,9 @@ html body #app .pflist>.pfr:is(#zz#zz#zz,div){margin:0!important;border-radius:0
 html body #app .pflist>.pfr:first-child:is(#zz#zz#zz,div){border-top:0}
 html body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz,div){border-radius:0!important;padding:12px 14px!important}
 }
-/* (JD, Dec 21, colour 12 of the mock in tools/mock/col21; tried 8, 10 and 11 first) dark mode: warm bronze for the All my stuff card in
+/* (JD, Dec 21, colour 6 of the mock in tools/mock/col21, cyan glow; tried 8, 10, 11 and 12 first) dark mode: cyan glow for the All my stuff card in
    Collections and for the top card of the All my stuff page */
-html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb):is(#zz#zz#zz#zz#zz,section){background:linear-gradient(160deg,#3d2f1c,#221a10)!important}
+html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb):is(#zz#zz#zz#zz#zz,section){background:linear-gradient(150deg,color-mix(in srgb,#67E8F9 18%,#18223a),#18223a 70%)!important}
 /* (JD, Dec 21, second pass) Blotter: each section (My wants, My haves, In your baskets) is a heading like the old "My posts" one —
    title, count, its own Collapse all / Expand all for the markets in it, and a chevron that folds the whole section — over its
    own Watchlist-style box: markets as light bands, rows on the sheet colour, a line between every row. The sheet's single
@@ -10100,12 +10100,12 @@ html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb
    round (a see-through line looked bolder over the market bands than over the rows) */
 html body #app .blpg details.pcard:is(#zz#zz#zz#zz,details){position:static;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;background:transparent!important;padding:0!important;margin:0 0 18px!important}
 html body #app .blpg details.pcard>summary:is(#zz#zz#zz#zz,summary){background:transparent!important;border:0!important;margin:0!important;padding:2px 2px 10px!important;display:flex!important;align-items:center;gap:8px;min-height:0!important}
-html body #app .blpg details.pcard>summary>h3:is(#zz#zz#zz#zz,h3){font:700 17px/1.2 Inter,sans-serif!important;margin:0!important;flex:0 1 auto}
-html body #app .blpg details.pcard>summary>.pcn:is(#zz#zz#zz#zz,span){margin:0 auto 0 0!important;background:transparent!important;color:var(--mist);font:500 15px Inter,sans-serif!important;padding:0 2px!important}
+html body #app .blpg details.pcard>summary>h3:is(#zz#zz#zz#zz,h3){font:700 15px/1.2 Inter,sans-serif!important;margin:0!important;flex:0 1 auto}
+html body #app .blpg details.pcard>summary>.pcn:is(#zz#zz#zz#zz,span){margin:0 auto 0 0!important;background:transparent!important;color:var(--mist);font:500 14px Inter,sans-serif!important;padding:0 2px!important}
 html body #app .blpg details.pcard>summary>.secx:is(#zz#zz#zz#zz,button){flex:none;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--gline);background:transparent;color:var(--mist);font:600 12px Inter,sans-serif;white-space:nowrap}
 html body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz,div){position:relative;border-radius:16px;overflow:hidden;background:transparent;margin:0!important;padding:0!important}
-html body #app .blpg details.pcard>.pcb::after,html body #app .wllist::after{box-shadow:inset 0 0 0 1px #737a8a!important}
-html[data-theme=light] body #app .blpg details.pcard>.pcb::after,html[data-theme=light] body #app .wllist::after{box-shadow:inset 0 0 0 1px #4a4f5a!important}
+html body #app .blpg details.pcard>.pcb::after,html body #app .wllist::after{box-shadow:inset 0 0 0 1px #475066!important}
+html[data-theme=light] body #app .blpg details.pcard>.pcb::after,html[data-theme=light] body #app .wllist::after{box-shadow:inset 0 0 0 1px #2c3038!important}
 html body #app .blpg details.pcard>.pcb::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6}
 html body #app .blpg details.pcard .mkgh:is(#zz#zz#zz#zz,div){background:rgba(255,255,255,.05)!important;border-bottom:1px solid rgba(255,255,255,.1)!important;border-radius:0!important;margin:0!important}
 html body #app .blpg details.pcard .mkg.shut .mkgh:is(#zz#zz#zz#zz,div){border-bottom:0!important}
@@ -10120,6 +10120,21 @@ html body #app .publ>.pfh.pug>.pfhh>.xall:is(#zz#zz#zz,button),html body #app .b
 html body #app .puwl>.pfh.pug>.pfhh>h2.pfgrab:is(#zz#zz#zz,h2){display:none!important}
 html body #app .puwl>.pfh.pug>.pfhh:is(#zz#zz#zz,div){justify-content:flex-start!important}
 html body #app .puwl>.pfh.pug>.pfhh>*:last-child:is(#zz#zz#zz,div,span,form){flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0!important}
+/* (JD, Dec 21) phones: the Blotter's market lists run the full width of the sheet (no outlined box), a line above and below;
+   header chips (Blotter, Watchlist, Messages and every page card with chips) are fixed equal halves, whatever the numbers say */
+@media (max-width:760px){
+html body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz#zz,div){margin:0 -14px!important;border-radius:0!important;overflow:visible!important;border-top:1px solid rgba(255,255,255,.1)!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
+html body #app .blpg details.pcard>.pcb::after{display:none!important}
+html body #app .blpg details.pcard>summary:is(#zz#zz#zz#zz#zz,summary){padding:4px 0 10px!important}
+html body #app .blpg details.pcard .mkgh:is(#zz#zz#zz#zz#zz,div){padding-left:16px!important;padding-right:16px!important}
+html body #app .hban>div:has(>.hchips):is(#zz#zz#zz,div){flex:1 1 auto!important;width:100%!important;min-width:0!important;max-width:none!important}
+html body #app .hban .hchips:is(#zz#zz#zz,div){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;width:100%}
+html body #app .hban .hchips>*:is(#zz#zz#zz,span,button,a){flex:none!important;width:auto!important;min-width:0!important;justify-content:center!important;box-sizing:border-box}
+html body #app .hban .hchips>:is(.hcn,:last-child:nth-child(odd)):is(#zz#zz#zz,span,button,a){grid-column:1/-1!important}
+}
+@media (min-width:761px){
+html body #app .hban .hchips>*:is(#zz#zz#zz,span,button,a){min-width:150px;justify-content:center}
+}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
