@@ -10217,7 +10217,8 @@ const fmt=n=>n.toLocaleString('en-US');
 const money=n=>'$'+(n>=1000?fmt(Math.round(n/10)*10):fmt(Math.round(n)));
 const cache={};
 const BRC={};
-const load=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}));
+/* (JD, Dec 21) a failed download is retried twice and never kept, so one bad moment on the phone doesn't break a page until reload */
+const load=u=>cache[u]||(cache[u]=(function get(n){return fetch(u,n?{cache:'reload'}:undefined).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).catch(e=>{if(n<2)return new Promise(ok=>setTimeout(ok,700*(n+1))).then(()=>get(n+1));throw e})})(0).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}).catch(e=>{delete cache[u];throw e}));
 const DISC=new Set(['tgcd','cdi','segacd','3do','neogeocd','pcfx','saturn','psx','jaguarcd','dreamcast','ps2','gc','xbox','psp','x360','ps3','wii','wiiu','ps4','xone','ps5','xsx']);
 const MAKERC={Magnavox:'#9BB4E0',Fairchild:'#D29B6C',RCA:'#86A9CF',Atari:'#E07F5A',Bally:'#C9A64C',Interton:'#8FBF93',Mattel:'#CF9E70',VTech:'#7CC3BE',
 Emerson:'#C9A098',Coleco:'#6FA6E3',GCE:'#B3B3B3',Entex:'#C4B66E',Casio:'#6DBBAA',Philips:'#5E9DE6',Sega:'#4E8FF0',Nintendo:'#E8695F',Epoch:'#D98E6E',
@@ -19830,7 +19831,7 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
   else if((m=h.match(/^me-([a-z]+)$/)))await viewProfile(m[1]);
   else if((m=h.match(/^m-([a-z-]+)$/)))await viewHub(m[1]);
   else await viewHub(st.hubTab||'items');
- }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and reload.</p></div>'}
+ }catch(err){console.error(err);app.innerHTML='<div class="w"><p class="empty">This page did not load. Check your connection and try again.</p><p class="empty"><button type="button" class="pbtn" id="rtry">Try again</button></p></div>';const rb=document.getElementById('rtry');if(rb)rb.onclick=()=>{app.innerHTML='';route()}}
  addBack(h);
  try{autoPost()}catch(e){}try{scrollHints()}catch(e){}document.body.classList.toggle('hasdock',!!app.querySelector('.dock:not(.jdock)'));try{const a=app.querySelector('.brsub .brquick a.on');if(a){const q=a.parentNode;q.scrollLeft=Math.max(0,a.offsetLeft-q.offsetLeft-12)}app.querySelectorAll('.brquick').forEach(brEnd);setTimeout(()=>app.querySelectorAll('.brbar').forEach(glassKick),350)}catch(e){}
  /* the Join button is part of the page before anything measures or scrolls it (added after, it pushed the page down 54px) */
