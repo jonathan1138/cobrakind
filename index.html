@@ -10065,6 +10065,28 @@ html body .bkexa.n1>span>.mpartf>.clfk>*,html body .bkexa.n2>span>.mpartf>.clfk>
 html body .mjoin>.mjw{display:inline-grid;align-items:center;justify-items:center}
 html body .mjoin>.mjw>span{grid-area:1/1;display:inline-flex;align-items:center;gap:inherit;column-gap:6px;white-space:nowrap}
 html body .mjoin:not(.on)>.mjw>.mjy,html body .mjoin.on>.mjw>.mjn{visibility:hidden}
+/* (JD, Dec 21, option C) phones: Your baskets as a grouped list. Each section's title sits above its own outlined box (tap the title
+   to fold it); inside, lots, want lots and listings are plain rows edge to edge with a hairline between (no inset cards).
+   Holdings (any basket's item list): one outlined list, rows edge to edge, a hairline between. Outlines are drawn on top (::after)
+   so row backgrounds can't hide them; swiping still moves .pfrf as before */
+@media (max-width:760px){
+html body #app .pubk .bkrow3:is(#zz#zz#zz#zz,div){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:flex!important;flex-direction:column;gap:18px!important;overflow:visible!important}
+html body #app .pubk .bkrow3>.bkcol:is(#zz#zz#zz#zz,section){background:transparent;overflow:visible}
+html body #app .pubk .bkrow3 .bkmh2:is(#zz#zz#zz#zz,div){background:transparent!important;border:0!important;min-height:36px!important;padding:0 4px 6px 2px!important}
+html body #app .pubk .bkrow3 .bkmh2 h2:is(#zz#zz#zz#zz,h2){font-size:17px!important}
+html body #app .pubk .bkrow3>.bkcol>:not(.bkmh2):is(#zz#zz#zz#zz,div,section){position:relative;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.035)!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+html body #app .pubk .bkrow3>.bkcol>:not(.bkmh2)::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);pointer-events:none;z-index:6}
+html body #app .pubk .bkrow3>.bkcol>section.bkall2:is(#zz#zz#zz#zz,section){padding:14px 16px!important;background:color-mix(in srgb,#1b3544 80%,transparent)!important}
+html body #app .pubk .bkrow3 .bkcb>.bklab:is(#zz#zz#zz,p){margin:0!important;padding:12px 16px 6px!important}
+html body #app .pubk .bkrow3 .bkcb>:is(.bkr2,.bkli):is(#zz#zz#zz,div,a){margin:0!important;border-radius:0!important;border:0!important;box-shadow:none!important;background:transparent!important;border-top:1px solid rgba(255,255,255,.08)!important;padding:12px 16px!important}
+html body #app .pubk .bkrow3 .bkcb>.bklab+:is(.bkr2,.bkli):is(#zz#zz#zz,div,a){border-top:0!important}
+html body #app .pubk .bkrow3 .bkcb>.bklnone:is(#zz#zz#zz,p){margin:0!important;padding:4px 16px 12px!important}
+html body #app .pflist:is(#zz#zz#zz,div){position:relative;border-radius:16px;overflow:hidden}
+html body #app .pflist::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;z-index:6}
+html body #app .pflist>.pfr:is(#zz#zz#zz,div){margin:0!important;border-radius:0!important;border-top:1px solid rgba(255,255,255,.08)}
+html body #app .pflist>.pfr:first-child:is(#zz#zz#zz,div){border-top:0}
+html body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz,div){border-radius:0!important;padding:12px 14px!important}
+}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}

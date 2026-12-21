@@ -3754,3 +3754,9 @@ on an older copy when he recorded it.
 - Item board (`l2Depth`): seller side shows only a photo the seller posted (`.l2ph.up`); no photo → their initials (`.hmav`), same as wants.
 - Post sheet photos were `URL.createObjectURL` (gone on reload) and the post saved only `photos:<count>`. Now each pick goes through `shrinkImage(fl,900)` (data URL), the post saves `photos:[…]` (max 5), editing restores them, your own board rows carry `photo:photos[0]`, and your listing page slideshow shows them ("Your photo k of n"). Older posts with a number still work.
 - `savePosts()` falls back if storage is full: keep all → archived without photos → main photo only → none (toast once).
+
+### Dec 21 (16) Baskets grouped list (option C) + Holdings true list — version 1797875653-24ab
+- Mock: `tools/mock/bx21/` (mock.png, common.css, B.css, C.css, shot.py). JD picked C ("start with c and go from there").
+- Phones only (≤760px), `.pubk .bkrow3`: sections stacked with 18px gaps; section title (`.bkmh2`, tap to fold) sits above its own outlined box; inside, `.bkr2` (lots/want lots) and `.bkli` (listings) are flush rows with hairlines; `.bklab` labels padded 16px; outlines drawn by `::after` on top.
+- Holdings `.pflist` (any basket's item list): one outlined list, rows flush with hairlines, `.pfrf` radius 0. Touch swipe on a row still opens Sell/Remove (checked with CDP touch).
+- dec15f and portfolio_sheet row-swipe line fail/print the same before and after (stale expectations / mouse drag).
