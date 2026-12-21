@@ -10093,25 +10093,29 @@ html body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz,div){border-radius:0!important;pa
 /* (JD, Dec 21, colour 12 of the mock in tools/mock/col21; tried 8, 10 and 11 first) dark mode: warm bronze for the All my stuff card in
    Collections and for the top card of the All my stuff page */
 html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb):is(#zz#zz#zz#zz#zz,section){background:linear-gradient(160deg,#3d2f1c,#221a10)!important}
-/* (JD, Dec 21) Blotter: three section boxes (My wants, My haves, In your baskets), each with its dark header band (tap to fold);
-   the markets inside look like the Watchlist's: a light band per market, rows on the sheet colour, a line between every row; one
-   outline drawn on top (the header band hid the old one). The sheet has no "My posts" title: Active | Done Deals and Expand all
-   sit in its head. The Watchlist box uses the same outline */
-html body #app .blpg details.pcard:is(#zz#zz#zz#zz,details){position:relative;border:0!important;box-shadow:none!important;border-radius:16px!important;overflow:hidden!important}
-html body #app .blpg details.pcard::after,html body #app .wllist::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)!important}
-html body #app .blpg details.pcard::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6}
-html body #app .blpg details.pcard>summary:is(#zz#zz#zz#zz,summary){border-bottom:1px solid rgba(255,255,255,.12)!important}
-html body #app .blpg details.pcard:not([open])>summary:is(#zz#zz#zz#zz,summary){border-bottom:0!important}
-html body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz,div){background:transparent}
-html body #app .blpg details.pcard .mkgh:is(#zz#zz#zz#zz,div){background:rgba(255,255,255,.05)!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
+/* (JD, Dec 21, second pass) Blotter: each section (My wants, My haves, In your baskets) is a heading like the old "My posts" one —
+   title, count, its own Collapse all / Expand all for the markets in it, and a chevron that folds the whole section — over its
+   own Watchlist-style box: markets as light bands, rows on the sheet colour, a line between every row. The sheet's single
+   Collapse all is gone (each heading has one). Box outlines (Blotter and Watchlist) are one solid colour, the same all the way
+   round (a see-through line looked bolder over the market bands than over the rows) */
+html body #app .blpg details.pcard:is(#zz#zz#zz#zz,details){position:static;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;background:transparent!important;padding:0!important;margin:0 0 18px!important}
+html body #app .blpg details.pcard>summary:is(#zz#zz#zz#zz,summary){background:transparent!important;border:0!important;margin:0!important;padding:2px 2px 10px!important;display:flex!important;align-items:center;gap:8px;min-height:0!important}
+html body #app .blpg details.pcard>summary>h3:is(#zz#zz#zz#zz,h3){font:700 17px/1.2 Inter,sans-serif!important;margin:0!important;flex:0 1 auto}
+html body #app .blpg details.pcard>summary>.pcn:is(#zz#zz#zz#zz,span){margin:0 auto 0 0!important;background:transparent!important;color:var(--mist);font:500 15px Inter,sans-serif!important;padding:0 2px!important}
+html body #app .blpg details.pcard>summary>.secx:is(#zz#zz#zz#zz,button){flex:none;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--gline);background:transparent;color:var(--mist);font:600 12px Inter,sans-serif;white-space:nowrap}
+html body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz,div){position:relative;border-radius:16px;overflow:hidden;background:transparent;margin:0!important;padding:0!important}
+html body #app .blpg details.pcard>.pcb::after,html body #app .wllist::after{box-shadow:inset 0 0 0 1px #737a8a!important}
+html[data-theme=light] body #app .blpg details.pcard>.pcb::after,html[data-theme=light] body #app .wllist::after{box-shadow:inset 0 0 0 1px #4a4f5a!important}
+html body #app .blpg details.pcard>.pcb::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6}
+html body #app .blpg details.pcard .mkgh:is(#zz#zz#zz#zz,div){background:rgba(255,255,255,.05)!important;border-bottom:1px solid rgba(255,255,255,.1)!important;border-radius:0!important;margin:0!important}
+html body #app .blpg details.pcard .mkg.shut .mkgh:is(#zz#zz#zz#zz,div){border-bottom:0!important}
 html body #app .blpg details.pcard .mkg+.mkg:is(#zz#zz#zz#zz,div){border-top:1px solid rgba(255,255,255,.1)!important}
 html body #app .blpg details.pcard .mypost:is(#zz#zz#zz#zz,div,a){background:transparent!important;border-top:1px solid rgba(255,255,255,.1)!important}
 html body #app .blpg details.pcard .mkgh+.mypost:is(#zz#zz#zz#zz,div,a),html body #app .blpg details.pcard .pcb>.mypost:first-child:is(#zz#zz#zz#zz,div,a){border-top:0!important}
 html body #app .publ>.pfh.pug>.pfhh>h2.pfgrab:is(#zz#zz#zz,h2){display:none!important}
-html body #app .publ>.pfh.pug>.pfhh:is(#zz#zz#zz,div){display:flex!important;align-items:center;justify-content:space-between;gap:10px}
-html body #app .publ>.pfh.pug>.pfhh>.xarow:is(#zz#zz#zz,div){margin:0!important;flex:0 1 auto;min-width:0}
+html body #app .publ>.pfh.pug>.pfhh:is(#zz#zz#zz,div){display:flex!important;align-items:center;justify-content:flex-start;gap:10px}
 html body #app .publ>.pfh.pug>.pfhh>:is(.xarow,.seg.arcsw):is(#zz#zz#zz,div){margin:0!important;flex:0 1 auto;min-width:0}
-html body #app .publ>.pfh.pug>.pfhh>.xall:is(#zz#zz#zz,button){margin-left:auto!important;flex:none}
+html body #app .publ>.pfh.pug>.pfhh>.xall:is(#zz#zz#zz,button),html body #app .blpg .xarow>.xall:is(#zz#zz#zz,button){display:none!important}
 /* Watchlist sheet: no "Watching 13" title (the card above has it); the sort list sits at the left, Edit on the right */
 html body #app .puwl>.pfh.pug>.pfhh>h2.pfgrab:is(#zz#zz#zz,h2){display:none!important}
 html body #app .puwl>.pfh.pug>.pfhh:is(#zz#zz#zz,div){justify-content:flex-start!important}
@@ -20276,6 +20280,18 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}})};
  addEventListener('ck:routed',later);document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches(GS))later()},true);
  const a0=document.getElementById('app');if(a0)new MutationObserver(later).observe(a0,{childList:true,subtree:true})})();
+/* (JD, Dec 21) Blotter: each section heading has its own Collapse all / Expand all for the market groups inside it (the heading's
+   chevron still folds the whole section). Uses the groups' own toggles, so the choice is kept like a tap on each */
+(()=>{const lab=d=>{const G=[...d.querySelectorAll('.pcb .mkg')];return G.some(g=>!g.classList.contains('shut'))?'Collapse all':'Expand all'};
+ const sync=()=>{document.querySelectorAll('#app .blpg details.pcard').forEach(d=>{const sm=d.querySelector(':scope>summary');if(!sm)return;const n=d.querySelectorAll('.pcb .mkg').length;let b=sm.querySelector(':scope>.secx');
+  if(!n){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.type='button';b.className='secx';const ch=sm.querySelector(':scope>svg');ch?sm.insertBefore(b,ch):sm.appendChild(b)}
+  const t=lab(d);if(b.textContent!==t)b.textContent=t})};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.secx');if(!b)return;e.preventDefault();e.stopPropagation();const d=b.closest('details');if(!d)return;
+  const shut=lab(d)==='Collapse all';if(!d.open)d.open=true;d.querySelectorAll('.pcb .mkg').forEach(g=>{if(g.classList.contains('shut')!==shut){const t=g.querySelector('[data-mkgt]');if(t)t.click()}});sync()},true);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-mkgt]'))setTimeout(sync,0)});
+ let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}})};
+ addEventListener('ck:routed',later);const a0=document.getElementById('app');if(a0)new MutationObserver(later).observe(a0,{childList:true,subtree:true})})();
 </script>
 </body>
 </html>
