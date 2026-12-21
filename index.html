@@ -9974,6 +9974,10 @@ html body .hasdrw.rld>img.rimg:is(#zz#zz#zz,img){opacity:0}
 html,html body,html body a,html body button,html body [role=button],html body label{-webkit-tap-highlight-color:transparent!important}
 /* (JD, Dec 20 eve) coming back to a page (swipe or back button): the pull-up sheet and its panel take their place without animating */
 html body.ckrest :is(.hotb.mpb,.mppanel,.pfh,.pug,.l2sheet,.mpband .hotb,.lfx,.lfel):is(#zz#zz,*){transition:none!important;animation:none!important}
+/* (JD, Dec 20 video) the market sheet's gold-to-cyan edge made a yellow line under the header whenever the sheet docked at the top:
+   docked, its edge is a plain soft line */
+html:not([data-theme=light]) body #band.mpband .hotb.mpb.attop{background:linear-gradient(#18223a,#18223a) padding-box,linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)) border-box!important}
+html[data-theme=light] body #band.mpband .hotb.mpb.attop{background:linear-gradient(#000,#000) padding-box,linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)) border-box!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -16354,11 +16358,13 @@ function ckBake(src,C){
  const st=C.style;try{if(frozen&&src===app){if(frozen.old==null)C.removeAttribute('style');else C.setAttribute('style',frozen.old)}}catch(e){}
  ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
 const FXB='.dock,.joinrow';
-function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=ckBake(app,app.cloneNode(true));n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
+function snapPut(h){if(!h||!app.firstElementChild)return;try{const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if((el.scrollLeft||el.scrollTop)&&!el.matches('.brquick')){sc.push([i,el.scrollLeft,el.scrollTop]);el.setAttribute('data-cksi',i)}});
+ /* (JD, Dec 20) marked before the copy, so the picture finds its scrolled rows after shelves off the screen are emptied */
+ const n0=app.cloneNode(true);app.querySelectorAll('[data-cksi]').forEach(el=>el.removeAttribute('data-cksi'));const n=ckBake(app,n0);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  /* (JD, Dec 19) the page you go back to is the page as it was, not the tap that left it: an Explore link marked when tapped
     loses the mark (only the link for this page keeps it), and the Explore row is kept at its start, as the page draws it */
  n.querySelectorAll('.brquick a.on').forEach(a=>{if(a.getAttribute('href')!=='#'+h){a.classList.remove('on');a.removeAttribute('aria-current')}});
- const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if((el.scrollLeft||el.scrollTop)&&!el.matches('.brquick'))sc.push([i,el.scrollLeft,el.scrollTop])});
+
  const iv=[...app.querySelectorAll(INNER)].map(el=>el.scrollTop);
  /* (JD, Dec 16) where each bar fixed to the bottom (a listing's price bar, an item's join bar, deal docks) sat on screen, so the
     picture of the page and the page itself, when you come back, show them in place from the first frame */
@@ -16514,7 +16520,7 @@ function underlay(){const U=document.createElement('div');U.className='ckunder';
  let n=null;if(sn){n=sn.n.cloneNode(true);n.style.top=(sn.top-sn.y)+'px';U.appendChild(n)}
  {const mb=st.mapBack;if(mb&&mb.post&&mb.shot&&'#'+prevHash()===mb.h)U.appendChild(mb.shot.cloneNode(true))}
  const sh=document.createElement('div');sh.className='ckshade';U.appendChild(sh);document.body.appendChild(U);
- if(n&&sn.sc.length){const L=n.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
+ if(n&&sn.sc.length){const M=new Map(sn.sc.map(v=>[String(v[0]),v]));n.querySelectorAll('[data-cksi]').forEach(el=>{const v=M.get(el.getAttribute('data-cksi'));if(v){el.scrollLeft=v[1];el.scrollTop=v[2]}})}
  /* the page underneath shows its join bar where it sits on that page (as a fixed bar inside the picture it fell to the page's end) (JD, Dec 16) */
  try{const j=n&&n.querySelector('.joinrow[data-join=item]');if(j){j.style.setProperty('position','absolute','important');j.style.setProperty('bottom','auto','important');
   /* where the bottom bar's top edge was on that page (it is taller on a page with a deal dock, like the one being pulled away) */
@@ -19643,12 +19649,15 @@ const TABSEL='.brbar,[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchi
 function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
  /* (JD, Dec 18 speed) scroll offsets are read before the picture joins the page, while layout is clean: reading them after,
     for every element, laid out the whole page and its picture again */
- const SO=[];try{const S=app.querySelectorAll('*');for(let k=0;k<S.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft)SO.push([k,a.scrollTop,a.scrollLeft])}}catch(e){}
- const C=ckBake(app,app.cloneNode(true));C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
+ const SO=[];try{const S=app.querySelectorAll('*');for(let k=0;k<S.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft)SO.push([a,a.scrollTop,a.scrollLeft])}}catch(e){}
+ /* (JD, Dec 20 video: a row scrolled sideways jumped back to its first cards as a page slid in) the copy empties shelves off the
+    screen, which shifted every element after them, so offsets went by position to the wrong boxes. Each scrolled box is marked first */
+ SO.forEach((v,k)=>v[0].setAttribute('data-cksc',k));const C0=app.cloneNode(true);SO.forEach(v=>v[0].removeAttribute('data-cksc'));
+ const C=ckBake(app,C0);C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
  const hd=document.querySelector('header'),tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
- try{if(SO.length){const D=C.querySelectorAll('*');SO.forEach(([k,t,l])=>{const d=D[k];if(d){d.scrollTop=t;d.scrollLeft=l}})}}catch(e){}
+ try{if(SO.length)C.querySelectorAll('[data-cksc]').forEach(d=>{const v=SO[+d.getAttribute('data-cksc')];d.removeAttribute('data-cksc');if(v){d.scrollTop=v[1];d.scrollLeft=v[2]}})}catch(e){}
  /* a bottom dock (a listing's price bar) sits over the tab bar's raised top: keep it in the picture by clipping at the dock's bottom
     instead (JD, Dec 17: this test was the wrong way round, so the price bar was cut out of the slide and popped in on landing) */
  const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom<b)U.style.clipPath=`inset(${t}px 0 ${Math.max(0,Math.round(innerHeight-q.bottom))}px 0)`}
