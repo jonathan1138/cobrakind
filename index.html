@@ -10049,6 +10049,22 @@ html body #app .blpg details.pcard .mkg+.mkg:is(#zz#zz#zz,div){border-top:1px so
 html body #app .blpg details.pcard .mkgh:is(#zz#zz#zz,div){margin:0!important;border-radius:0!important;padding:10px 16px!important;background:rgba(255,255,255,.05)!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
 html body #app .blpg details.pcard .mypost:is(#zz#zz#zz,div,a){margin:0!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;background:transparent!important;padding:10px 12px 10px 16px!important}
 html body #app .blpg details.pcard .mkgh+.mypost:is(#zz#zz#zz,div,a),html body #app .blpg details.pcard .pcb>.mypost:first-child:is(#zz#zz#zz,div,a){border-top:0!important}
+/* (JD, Dec 21 "the images are not using the space given to them") a picture fills the box it is given:
+   trade pages: the item's picture (or its stand-in) takes the whole picture box, no grey frame around a real picture */
+html body #app .trbig>:is(.hasdrw.rok,.pphoto,.clph):is(#zz#zz#zz#zz#zz,div){zoom:1!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important}
+html body #app .trbig .hasdrw.rok:is(#zz#zz#zz#zz#zz,div){background:transparent!important}html body #app .trbig>.hasdrw.rok:is(#zz#zz#zz#zz#zz,div){border-radius:0!important}
+html body #app .trbig>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz,img){inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;border-radius:6px}
+html body #app .trbig>.clfk:is(#zz#zz#zz,div){zoom:1!important;height:100%!important;width:100%!important;display:flex!important;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
+html body #app .trbig>.clfk>*:is(#zz#zz#zz,div,span){max-width:100%!important;height:100%!important;width:auto!important;margin:0!important;flex:none}
+/* listing cards whose picture arrives as you scroll (.mpartf wrapper) size it like the ones drawn at once */
+html body .bkexa>span>.mpartf>:not(.clfk):not(.rgen):is(#zz,div,span,img){width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border-radius:0!important}
+html body .bkexa>span>.mpartf>.clfk:is(#zz,div){width:auto!important;height:auto!important;display:block;transform:translateZ(0)}
+html body .bkexa>span>.mpartf>.clfk>*{width:48px!important;max-width:48px!important;height:auto;margin:0 auto}
+html body .bkexa.n1>span>.mpartf>.clfk>*,html body .bkexa.n2>span>.mpartf>.clfk>*{width:96px!important;max-width:96px!important}
+/* (JD, Dec 21) Join market / Joined keep one size (the larger) so the buttons beside it don't move when tapped */
+html body .mjoin>.mjw{display:inline-grid;align-items:center;justify-items:center}
+html body .mjoin>.mjw>span{grid-area:1/1;display:inline-flex;align-items:center;gap:inherit;column-gap:6px;white-space:nowrap}
+html body .mjoin:not(.on)>.mjw>.mjy,html body .mjoin.on>.mjw>.mjn{visibility:hidden}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10175,7 +10191,7 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
  return h}
 /* (JD, Dec 20 eve) no flash on re-render: a real picture inserted again (cached HTML, back navigation) is marked ready before the screen
    paints if the browser already has it, so its drawing never shows for a frame */
-{const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
+{const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart,.trbig',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
   if(ok().has(F)){i.setAttribute('decoding','sync');i.src=F;return}const P=new Image();P.onload=()=>{ok().add(F);if(i.isConnected&&i.getAttribute('src')!==F){i.setAttribute('decoding','sync');i.src=F}};P.src=F},
  /* (JD, Dec 20 video: a card scrolled into a row showed its drawing, then the picture popped in) lazy loading only looks down the
     page, so cards off to the side of a row never got a head start. A row (or board column) within about a screen of view now loads
@@ -15778,7 +15794,7 @@ async function addJoinBtn(){const h=(location.hash||'#home').slice(1),s=mkSlugOf
  if((location.hash||'#home').slice(1)!==h)return;const h1=app.querySelector('.w h1');if(!h1||app.querySelector('[data-mjoin]'))return;
  const sl=Object.keys(LIVE).filter(k=>LIVE[k]===LIVE[s]&&I.catTab[k]),all=sl.length?sl:[s],on=()=>all.some(k=>st.interests.has(k));
  const b=document.createElement('button');b.type='button';b.className='mjoin';b.dataset.mjoin=s;
- let paint=()=>{const o=on();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);b.innerHTML=o?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg>Joined':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>Join market';b.setAttribute('aria-label',o?`Leave ${I.names[s]}`:`Join ${I.names[s]}`)};
+ let paint=()=>{const o=on();b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);/* (JD, Dec 21) both labels sit in the same spot, one hidden, so the button is always as wide as "Join market" and nothing shifts */b.innerHTML=`<span class="mjw"><span class="mjy"${o?'':' aria-hidden="true"'}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg>Joined</span><span class="mjn"${o?' aria-hidden="true"':''}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>Join market</span></span>`;b.setAttribute('aria-label',o?`Leave ${I.names[s]}`:`Join ${I.names[s]}`)};
  b.onclick=()=>{if(on()){all.forEach(k=>st.interests.delete(k));toast('Left '+I.names[s])}else{st.interests.add(s);toast('Joined '+I.names[s]+'. It shows in Choose a market')}saveInterests();paint()};
  const p0=paint;paint=()=>{p0();heroJoin()};
  paint();const w=document.createElement('div');w.className='mjrow';

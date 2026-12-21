@@ -3739,3 +3739,9 @@ on an older copy when he recorded it.
 - Watchlist: `.wllist` outline was an inset box-shadow painted under the rows' backgrounds, so only the market header showed side lines. Now drawn by `.wllist::after` on top (pointer-events none).
 - Blotter groups (`.blpg details.pcard`): no padding; section header, market headers (`.mkgh`) and rows (`.mypost`) run edge to edge with hairlines, like the Watchlist.
 - dec15n/dec15u fail the same before and after (stale expectations, P&L tiles were intentionally removed).
+
+### Dec 21 (13) Pictures fill their boxes; Join button one size — version 1797871524-3a1d
+- Trade page (`.trbig`): a loaded picture (`.hasdrw.rok`) now fills the whole picture box (inset 8px, contain), no grey frame; card/phone/arcade/funko stand-ins in `.clfk` keep their own shape at full box height; `.trbig` added to BIG so it loads the full-size copy, not the thumb.
+- Market listing cards whose picture arrives as you scroll (`.bkexa>span>.mpartf>…`) were sized to the small stand-in; now sized like `.bkexa>span>*`.
+- New audit `tools/check/dec21/picfill.py` (env PH=0 desktop): serves a stand-in for every testimg picture, seeds two trades (#trade-501/502), crawls ~30 pages and lists pictures that fill neither the width nor height of their box. Left as-is on purpose: multi-picture fans (`.lotart.n3`, `.bkexfan.n4`) and the Twilight Zone photo frame (0.83).
+- `.mjoin` (Join market / Joined): both labels stacked in one grid cell (`.mjw>.mjy/.mjn`), one hidden, so the button keeps the "Join market" width; row positions identical before/after tapping (phone dark/light, desktop).
