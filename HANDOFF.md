@@ -3708,3 +3708,7 @@ B 60/40 wider column for wide pictures + stretched; C picture covers the stretch
   copy it.
 - Home intro (option A): "What people want and what people have, side by side. Post a want or a sell, watch the spread close, and
   deal when you both agree."
+
+### Dec 21 (7) — home intro text restored (live 1797865756-6c13)
+JD: "Revert, you did it in the wrong place." The hero lede (`.hmlede`) is back to the original three lines. Option A was meant for a
+different text block; asked JD which one.
