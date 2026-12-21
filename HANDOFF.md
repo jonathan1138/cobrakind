@@ -3781,3 +3781,4 @@ on an older copy when he recorded it.
 - (31) version 1797884758-9ce8: home (#welcome, `.hubhd.hmhub`) intro text back to 15px — the 13.5px rule now uses `.hubhd:not(.hmhub)`; Markets and Baskets keep 13.5px.
 - (32) version 1797884935-4ace: All my stuff cards (Your baskets + page top card), dark mode → graphite #1f2329 (mock colour 3).
 - (33) version 1797885108-dc51: Baskets phone sheet head (`.pubk .pfhh`): "Your baskets" title + icon + count hidden; `.bkpunw` spans the row, Want Lot (`.bkpun.w`, order -1) left, Sell Lot right.
+- (34) version 1797885682-1eab: mock `tools/mock/hd21/mock.png`; JD: remove the header card everywhere on mobile (desktop later). Phones: every `.hban` page header (home, Markets, Baskets, Watchlist, Blotter, Messages, market banners) has no background, border, shadow or ::before/::after.
