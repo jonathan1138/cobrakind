@@ -3745,3 +3745,7 @@ on an older copy when he recorded it.
 - Market listing cards whose picture arrives as you scroll (`.bkexa>span>.mpartf>…`) were sized to the small stand-in; now sized like `.bkexa>span>*`.
 - New audit `tools/check/dec21/picfill.py` (env PH=0 desktop): serves a stand-in for every testimg picture, seeds two trades (#trade-501/502), crawls ~30 pages and lists pictures that fill neither the width nor height of their box. Left as-is on purpose: multi-picture fans (`.lotart.n3`, `.bkexfan.n4`) and the Twilight Zone photo frame (0.83).
 - `.mjoin` (Join market / Joined): both labels stacked in one grid cell (`.mjw>.mjy/.mjn`), one hidden, so the button keeps the "Join market" width; row positions identical before/after tapping (phone dark/light, desktop).
+
+### Dec 21 (14) — version 1797871928-d271
+- #me-saved retitled "My Watched Listings" (profile tab, side menu, page heading); its empty card is "Watched listings".
+- Markets page lede: dropped "Go to it!" (now "For what you want or what you have, find your Market. …").
