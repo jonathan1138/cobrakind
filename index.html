@@ -20252,7 +20252,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
   const t=(b.getAttribute('aria-label')||b.textContent||b.value||'').replace(/\s+/g,' ').trim();if(!t||NO.test(t)||!ACT.test(t))return;check(b,vb(t),e)},true);
  document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;const f=e.target;if(!f||f.tagName!=='INPUT'||!TX(f))return;check(f,'save',e)},true);
 })();
-/* KEYBOARD KEEPER (JD, Dec 20 night: "any click to keyboard fields anywhere in app should bring that portion to screen front and
+/* KEYBOARD KEEPER — see the Dec 21 note in band(): pop-ups are no longer fitted to the visible area. (JD, Dec 20 night: "any click to keyboard fields anywhere in app should bring that portion to screen front and
    center above keyboard with some room to spare"). Phones only, every text field in the app (chat's message box has its own).
    - In a pop-up (ticket, sheet, dialog: .modal / .dsbg) the pop-up is fitted into what you can see above the keyboard while you
      type (.ckkb, height --kbvh, following iOS when it shifts the screen), then scrolled inside so the field sits in the middle.
@@ -20268,17 +20268,20 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  const ph=()=>innerWidth<=760;
  let FULL=Math.max(innerHeight,V?V.height:0),cur=null,t0=0,fitted=null,T=[];
  const full=()=>Math.max(innerHeight,FULL);
- const band=()=>{const top=V?V.offsetTop:0;let h=V?V.height:innerHeight;
-  if(full()-h<120&&performance.now()-t0>450)h=Math.min(h,Math.round(full()*.54));return {top,bot:top+h}};
- const fit=ov=>{const b=band(),h=Math.round(b.bot-b.top);if(fitted&&fitted!==ov)unfit();fitted=ov;
-  ov.classList.add('ckkb');ov.style.top=Math.round(b.top)+'px';ov.style.bottom='auto';ov.style.height=h+'px';ov.style.setProperty('--kbvh',h+'px')};
+ /* (JD, Dec 21 video: the New basket sheet slid up out of sight as soon as the keyboard came up) the pop-up itself is no longer
+    moved or resized: iOS pans the screen to the field on its own, and moving a fixed pop-up to follow the visible area set off a
+    chase (iOS panned again, the pop-up moved again) that left it above the screen. Nor is a keyboard assumed when the web view
+    does not report one. Only the pop-up's own scrolling list (and, on pages, the page) is moved, and only when the keyboard is
+    reported and the field is really hidden */
+ const band=()=>{if(!V)return null;const top=V.offsetTop,h=V.height;if(full()-h<120)return null;return {top,bot:top+h}};
+ const fit=ov=>{};
  const unfit=()=>{const o=fitted;fitted=null;if(!o)return;o.classList.remove('ckkb');['top','bottom','height','--kbvh'].forEach(k=>o.style.removeProperty(k))};
  const fixedIn=el=>{for(let e=el.parentElement;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==='fixed')return true;return false};
  const scrollers=(el,stop)=>{const L=[];for(let e=el.parentElement;e&&e!==stop&&e!==document.body;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+1)L.push(e)}return L};
  const show=()=>{const a=cur;if(!a||document.activeElement!==a||!ph())return;
   if(!a.getClientRects().length){try{a.blur()}catch(e){}return}
-  const ov=a.closest(OV);if(ov)fit(ov);
-  const b=band();let top=b.top;const bot=b.bot;
+  const ov=a.closest(OV);
+  const b=band();if(!b)return;let top=b.top;const bot=b.bot;
   if(!ov){const hd=document.querySelector('body>header');if(hd){const r=hd.getBoundingClientRect();if(r.bottom>top&&r.top<=top+2)top=r.bottom}}
   const kd=document.getElementById('kbdone'),spare=Math.max(28,Math.round((bot-top)*.12))+(kd&&!kd.hidden&&!OWN(a)?40:0);
   const okTop=top+16,okBot=bot-spare;
@@ -20298,7 +20301,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  document.addEventListener('input',e=>{if(e.target===cur&&cur.tagName==='TEXTAREA')show()},true);
  if(V){V.addEventListener('resize',()=>{if(!cur){if(V.height>FULL)FULL=V.height;return}show()});
   /* iOS shifts the screen while you type: the fitted pop-up follows, so it stays exactly over what you can see */
-  V.addEventListener('scroll',()=>{if(fitted&&cur)fit(fitted)})}
+  /* (Dec 21) no re-fitting on iOS's own pans */}
  addEventListener('resize',()=>{if(!cur)FULL=Math.max(innerHeight,V?V.height:0)});
  /* a pop-up closed while one of its fields had focus: let go of the field, so no Done pill or fitted size is left behind */
  new MutationObserver(R=>R.forEach(r=>{const m=r.target;if(m.hidden&&cur&&m.contains(cur)){try{cur.blur()}catch(e){}cur=null;unfit()}})).observe(document.body,{attributes:true,attributeFilter:['hidden'],subtree:true});
