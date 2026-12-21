@@ -10157,6 +10157,9 @@ html body #app .pubk .bkc2>.bkmh2>.bkpunw.inlots>.bkpun.w:is(#zz#zz#zz#zz,button
 html body #app .pubk .bkc2>.bkmh2>.bkpunw.inlots>.bkpun.s:is(#zz#zz#zz#zz,button){color:var(--kind)!important}
 }
 html:not([data-theme=light]) body #app .bkmh2 .bknew2[data-stadd]:is(#zz#zz#zz#zz#zz#zz#zz,button){color:#4ADE80!important}
+/* (JD, Dec 21) the price sheet keeps the height it took over (or grew to): its buttons stay at the bottom edge */
+html body #intm>.sheet.glv:is(#zz#zz,div){display:flex!important;flex-direction:column}
+html body #intm>.sheet.glv>.sheetft:is(#zz#zz,div){margin-top:auto!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -17691,6 +17694,9 @@ const bkLiveElsewhere=(mc,refs)=>{const W=mc.side==='want';return st.colls.filte
 const theName=n=>/^(the|my|a|an|our|your)\s/i.test(n)?n:'the '+n;
 const GLPCT=[[-.1,'10% under'],[-.05,'5% under'],[0,'Fair value'],[.05,'5% over'],[.1,'10% over']];
 function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=bkMain(L),one=M.length===1,S=mc.sale||{};
+ /* (JD, Dec 21) taking over from the Add sheet in the same spot, and the sheet never shrinks while you pick prices, so its top doesn't jump */
+ let swap=box.dataset.keep==='1'&&!box.hidden,H0=0;if(swap){delete box.dataset.keep;const o=box.querySelector(':scope>.sheet');H0=o?o.offsetHeight:0}/* starts as tall as the Add sheet it replaces: no jump at the hand-over */
+ const hold=()=>{const sh=box.querySelector(':scope>.sheet');if(!sh)return;if(swap){sh.classList.add('kswapin');swap=false}const h=sh.offsetHeight;if(h>H0)H0=h;sh.style.minHeight=H0+'px'};
  /* (JD, Dec 19) baskets live on the market: a new one closed here without posting is not kept (All my stuff keeps its items) */
  const shut=async()=>{if(mc.fresh&&!bkOnMkt(mc)&&!mc.all){if(!(await ckAsk({title:`Leave without posting ${theName(c.name)}?`,body:`A basket is only kept once it is on the market.${W?'':' The items stay in All my stuff.'}`,ok:'Delete basket',no:W?'Keep posting':'Keep selling',danger:true})))return;
    st.colls=st.colls.filter(x=>x!==mc&&String(x.id)!==String(mc.id));saveColls();box.hidden=true;toast('Basket not kept');NAV.h='baskets';return}box.hidden=true};if(!L.length){toast(W?'Add what you’re after first':'Add something first, then sell these');return}
@@ -17721,7 +17727,7 @@ function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=b
   ${busy.length?`<div class="glwarn">${busy.map(o=>`<p><b>${esc(o.name)}</b> is live with some of these. An item can be live in one place at a time.</p><button type="button" class="pbtn sm" data-glpb="${esc(o.id)}">Cancel ${esc(o.name)}</button>`).join('')}</div>`:''}
   <p class="glnote">${pcs?(W?'<b>Pieced out.</b> Each want goes up in its own market, at its own price. Sellers can fill one piece.':'<b>Pieced out.</b> Each item goes up as its own listing in its own market, at its own price. Buyers can buy one piece.'):(W?`<b>One lot, one price.</b> One bid for everything goes up in ${esc(M[0])}, under Lots. Sellers offer you the whole lot, not pieces.`:`<b>One lot, one price.</b> The lot goes up in ${esc(M[0])}, under Lots, at one price for everything in it. Buyers make an offer on the whole lot, not on pieces.`)} Edit it or cancel it anytime from the basket.</p>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">${(mc.fresh&&!bkOnMkt(mc))||bkOnMkt(mc)?'Cancel':'Not yet'}</button><button type="button" class="glgo ${W?'wt':'sl'}" data-glgo="1"${busy.length?' disabled':''}>${go}</button></div></div>`;
-  box.hidden=false;bind()};
+  box.hidden=false;hold();bind()};
  /* the lot's price, its own little step */
  const drawLot=()=>{const f=cc.fairLive||0,on=lotPct!=null&&fp(f,lotPct)===lotAsk?lotPct:null,d=f?Math.round((lotAsk/f-1)*100):0;
   box.innerHTML=`<div class="sheet post glv gllot ${W?'isbid':'issell'}" role="dialog" aria-modal="true" aria-labelledby="gll-h"><div class="sheethd"><button type="button" class="mkback" data-glback="1" aria-label="Back">${ICHEV(-1)}</button><h2 id="gll-h">${W?'Your bid for the lot':'Price the lot'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -17730,7 +17736,7 @@ function openGoLive(mc,c,cc,done){const W=bkWant(c),box=$('#intm'),L=cc.live,M=b
   <div class="pblk"><label class="plab" for="gllp">${W?'Your bid':'Lot price'}</label><div class="pprow"><button type="button" class="pstep" data-glst="-1" aria-label="Lower by $5">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="gllp" type="text" inputmode="numeric" value="${lotAsk}" autocomplete="off"></div><button type="button" class="pstep" data-glst="1" aria-label="Raise by $5">+</button></div>
   <p class="small glrel">${!f?'':d<0?`${-d}% under fair value`:d>0?`${d}% over fair value`:'At fair value'}</p></div>
   <div class="sheetft"><button type="button" class="fclear" data-glback="1" style="margin-right:auto">Back</button><button type="button" class="glgo ${W?'wt':'sl'}" data-gllotok="1">Use ${money(lotAsk)}</button></div></div>`;
-  box.hidden=false;
+  box.hidden=false;hold();
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>shut());
   box.querySelectorAll('[data-glback]').forEach(b=>b.onclick=()=>{view='main';draw()});
   box.querySelectorAll('[data-glo]').forEach(b=>b.onclick=()=>{lotPct=+b.dataset.glo;lotAsk=fp(f,lotPct);drawLot()});
@@ -18122,8 +18128,8 @@ async function viewColl(id){
   app.querySelectorAll('[data-itph]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.itph);openItemPhotos(mineC,x.k,x.t,re)});
   app.querySelectorAll('[data-additem],[data-additem2]').forEach(b=>b.onclick=()=>openCollAddItem(mineC,re));
   /* made with Go to market: Add opens once while it's empty, and the Go live sheet opens as soon as it has something in it */
-  if(!mineC.all&&st.glAsk===mineC.id&&cc.live.length&&!cc.done){st.glAsk=null;setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openGoLive(mineC,c,cc,re)},350)}
-  if(mineC.goMkt&&!bkOnMkt(mineC)){if(cc.live.length){delete mineC.goMkt;saveColls();setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openGoLive(mineC,c,cc,re)},350)}
+  if(!mineC.all&&st.glAsk===mineC.id&&cc.live.length&&!cc.done){st.glAsk=null;const sw=$('#intm').dataset.keep==='1';setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openGoLive(mineC,c,cc,re);else if(sw){const b=$('#intm');delete b.dataset.keep;b.hidden=true}},sw?30:350)}
+  if(mineC.goMkt&&!bkOnMkt(mineC)){if(cc.live.length){delete mineC.goMkt;saveColls();const sw=$('#intm').dataset.keep==='1';setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openGoLive(mineC,c,cc,re);else if(sw){const b=$('#intm');delete b.dataset.keep;b.hidden=true}},sw?30:350)}
    else if(st.goMktAsk!==mineC.id){st.goMktAsk=mineC.id;setTimeout(()=>{if(location.hash.endsWith(String(mineC.id)))openCollAddItem(mineC,re)},350)}}
   app.querySelectorAll('[data-bkcm]').forEach(b=>b.onclick=()=>bkCopyMove(mineC,re));
    app.querySelectorAll('[data-pftw]').forEach(b=>b.onclick=()=>{const t=app.querySelector(`.pfmenu [data-${b.dataset.pftw}]`);if(t)t.click()});
@@ -18315,7 +18321,11 @@ function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
 function bkSessSave(coll,done){const S=bkSess(coll),n=S.items.length,box=$('#intm');if(!n)return;{bkCommit(coll);if(!coll.all&&!coll.onAdd&&!coll.goMkt)st.glAsk=coll.id;S.items.forEach(x=>coll.items.unshift({ref:x.ref,cond:x.cond,note:x.note,photos:x.photos,added:x.added}));
   /* what goes in one of your have baskets is in All my stuff too */
-  if(!coll.all&&coll.side!=='want')S.items.forEach(x=>{if(!stuffLive().some(i=>i.ref===x.ref))stuffAdd(x.ref,{t:x.t,cond:x.cond,photos:x.photos,from:'basket'})});saveColls();st.bkSess=null;box.hidden=true;toast(`${n} item${n===1?'':'s'} saved to ${coll.name}`);done&&done()}}
+  if(!coll.all&&coll.side!=='want')S.items.forEach(x=>{if(!stuffLive().some(i=>i.ref===x.ref))stuffAdd(x.ref,{t:x.t,cond:x.cond,photos:x.photos,from:'basket'})});saveColls();st.bkSess=null;
+  /* (JD, Dec 21 video: "all this shifting at the point of the basket set up has to go") when the price step comes next, this sheet stays
+     up (not dropped and a new one slid up over a page redrawing underneath); the price sheet takes its place in the same spot */
+  if(st.glAsk===coll.id||(coll.goMkt&&!coll.all)){box.dataset.keep='1';const sh=box.querySelector('.sheet');if(sh)sh.inert=true;setTimeout(()=>{if(box.dataset.keep==='1'){delete box.dataset.keep;box.hidden=true}},2500)}else box.hidden=true;
+  toast(`${n} item${n===1?'':'s'} saved to ${coll.name}`);done&&done()}}
 /* every console, handheld, controller and add-on of one system, to pick from directly */
 function openHwPick(p,side,coll,done){const box=$('#intm');const order=['console','handheld','controller','add-on','accessory'];
  const G=order.map(k=>[k,p.hw.map((h,j)=>({h,j})).filter(x=>x.h.k===k)]).filter(g=>g[1].length);
