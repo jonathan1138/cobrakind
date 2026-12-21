@@ -3763,3 +3763,6 @@ on an older copy when he recorded it.
 
 ### Dec 21 (17) Baskets switched to option B — version 1797876524-9a9d
 - JD: "go with B instead and make sure to border between items". Each `.pubk .bkrow3>.bkcol` is its own rounded box (#18223a, outline via ::after, 14px gaps), header band `.bkmh2` inside the top with a line under it; rows `.bkr2`/`.bkli` flush with a 1px rgba(255,255,255,.14) line between each (and above each later `.bklab`). Holdings lines raised to .14, outline .2. Fold, reload-fold and row swipe checked.
+
+### Dec 21 (18) All my stuff card colour — version 1797877186-9e7f
+- Mock of 12 dark colours: `tools/mock/col21/` (mock.png, shot.py). JD picked 8: dark mode `section.bkall2` = linear-gradient(160deg,#16402f,#0f2620). Light mode unchanged.
