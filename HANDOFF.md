@@ -3788,3 +3788,4 @@ on an older copy when he recorded it.
 - (38) version 1797888610-b381: mock `tools/mock/col22/mock.png` (light-mode card pasted into dark). JD then picked plum: dark-mode All my stuff cards = linear-gradient(160deg,#352448,#1d1529) (mock colour 9).
 - (39) version 1797888716-8913: toasts (`#toast.toast`) are now a full-width gold bar (#F5B82E, dark text, shadow) right under the header (`top:var(--ckhd)`), z-index 9999, no taps; light mode's flip turns it rust with light text. Same `toast()` function, 2.2s.
 - (40) version 1797888951-6af2: new colour mock `tools/mock/col23/mock.png` (12 options); JD picked 2, midnight teal: dark-mode All my stuff cards = linear-gradient(160deg,#0f3b44,#0b2229).
+- (41) version 1797889141-8a77: Holdings row button "What price did you pay?" → "Price I Paid" (row button + ⋯ menu item when unpaid). Mock of 12 Holdings row colours: `tools/mock/hr21/mock.png` (awaiting JD's pick; rows = `.pflist>.pfr` and `>.pfrf` background).
