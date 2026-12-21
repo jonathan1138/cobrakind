@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#0E1524">
 <meta name="description" content="Cobra Kind puts the people who want something and the people who have it side by side: one market for games, pinball, cards, cars, Funko and more.">
-<script>/* (JD, Dec 20) hosted pictures: box art and card scans on DigitalOcean Spaces (CDN), under games/, pinball/, pokemon/, mtg/. A market shows them once it is set to Real in Admin → Market images */window.CK_IMG={base:'https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com'};</script>
+<script>/* (JD, Dec 20) hosted pictures: box art and card scans on DigitalOcean Spaces (CDN), under games/, pinball/, pokemon/, mtg/. A market shows them once it is set to Real in Admin → Market images */window.CK_IMG={base:'https://img.cobrakind.com'};</script>
 <script>try{if(localStorage.getItem("ck.theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#E4EBFA"}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Cobrakind Classifieds</title>
@@ -10038,7 +10038,9 @@ const IMSRC={retro:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']]
  pokemon:[['tcgdex','TCGdex card scans']],magic:[['scryfall','Scryfall card scans'],['scryfall-standin','Scryfall English stand-ins for foreign printings']],
  cars:[['wikimedia','Wikimedia Commons photos (free licences, credited)']]};
 let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};IMGP.host=IMGP.host||{};
-const imgMode=mk=>IMGP.mode[mk]||'drawn';
+/* (JD, Dec 20 eve) markets whose pictures are in the bucket show them by default; an admin's saved choice still wins */
+const IMGREAL=new Set(['retro','modern','pinball','pokemon','magic']);
+const imgMode=mk=>IMGP.mode[mk]||(IMGREAL.has(mk)&&window.CK_IMG&&CK_IMG.base?'real':'drawn');
 /* VENDOR LINKS (Dec 9, JD): Pokémon and Magic can take their Real pictures straight from the card databases instead of our
    hosting: TCGdex (assets.tcgdex.net) and Scryfall's image CDN (cards.scryfall.io, no rate limit). Admin → Market images,
    "Real pictures from". Default Our hosting: nothing links out until an admin flips it. Take-down switches still win, and a
