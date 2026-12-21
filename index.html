@@ -4691,6 +4691,9 @@ html body .menu button:hover,html body .menu button[aria-selected=true]{backgrou
 html.ckbusy body::after{content:'';position:fixed;left:0;right:0;top:var(--hh,64px);height:2px;z-index:80;background:linear-gradient(90deg,transparent,var(--cobra),var(--kind),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:ckbusy 1s linear infinite;pointer-events:none}
 @keyframes ckbusy{from{background-position:-40% 0}to{background-position:140% 0}}
 @media(prefers-reduced-motion:reduce){html.ckbusy body::after{animation:none;background:var(--cobra);opacity:.6}}
+/* (JD, Dec 21 video: a yellow line under the header when opening a market, first time after launch) the loading bar is gone: with
+   Reduce Motion it was a solid gold line, and the page's own slide already shows something is happening */
+html.ckbusy body::after{content:none!important;display:none!important}
 
 /* ===================== TYPE SCALE (Dec 7) =====================
    One place for text sizes outside the market boards (#band), item boards (.book / L2) and the Markets hub, which

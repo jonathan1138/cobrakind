@@ -3727,3 +3727,9 @@ on the left and what they have on the right." (`hubHead`, non-aggregator tab; fu
 
 ### Dec 21 (10) — home block first line centred on phones (live 1797867773-e85a)
 `.hmhub .lede>.hmc1` (block; centred at ≤760px) holds "See what people want…side by side."; the second line stays left-aligned.
+
+### Dec 21 (11) — no loading line under the header (live 1797868058-5849)
+JD video: a yellow line under the header for ~0.3s when opening a market the first time after launch. It was the ckbusy bar
+(`html.ckbusy body::after`, shown when a page takes >120ms); with Reduce Motion (JD has it on) it was a solid gold line. Now
+`content:none` for it; the ckbusy class logic is untouched. JD's recording still showed the old Markets text, so his phone may have been
+on an older copy when he recorded it.
