@@ -3712,3 +3712,11 @@ B 60/40 wider column for wide pictures + stretched; C picture covers the stretch
 ### Dec 21 (7) — home intro text restored (live 1797865756-6c13)
 JD: "Revert, you did it in the wrong place." The hero lede (`.hmlede`) is back to the original three lines. Option A was meant for a
 different text block; asked JD which one.
+
+### Dec 21 (8) — home opens with the Markets page block (live 1797866118-a441)
+JD (screenshot of the Markets page top): the home page's "Every market, both sides." should be exactly that block. Home now renders
+`div.w.hero.solo.hubhd.hmhub.hasmark.hban` (same markup as `hubHead`, mark clip ids prefixed `ckw`) above `.w.hm`; the old `.hmtop`
+title/mark and `.hmlede` are gone; `.hmhero` keeps the buttons and the sample market (top-aligned, 14px under the block). Text (JD):
+"See what people want and what people have, side by side.<br>Post a want or place a sell, watch the spread close, and make the deal
+when you both agree, using tried and tested tools straight from the stock market." The Markets page keeps its own line.
+Checks: err, err_light, fonts; screenshots phone dark/light, desktop.
