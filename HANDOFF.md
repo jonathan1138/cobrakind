@@ -3797,3 +3797,4 @@ on an older copy when he recorded it.
 - (46) version 1797892959-6185: Search rows now Down 1 #161f36 in dark mode (Up 1 tried first).
 - Layering mock (dark mode, rows lighter than sheet #18223a): tools/mock/lay21/mock.png — Now #141d33 vs Lighter A #1c2741 vs Lighter B #202c48 on Holdings, Watchlist, Messages. Light mode already lighter-inside (it is the flip). Awaiting pick.
 - (47) version 1797895336-65ce: reverted Search rows (back to #18223a, override removed) and Messages rows (back to transparent on the sheet). Holdings and Watchlist rows stay deep navy #141d33.
+- (48) version 1797895560-dbbb: phones (max-width 760) .srbox has no gradient sweep, just page + faint outline. Search field colour is #18223a (same as sheets). Holdings rows now #18223a in dark mode (navy #141d33 tried); Messages rows already that colour (transparent on the #18223a inbox). Watchlist rows stay navy #141d33.
