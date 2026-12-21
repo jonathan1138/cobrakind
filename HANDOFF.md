@@ -3639,3 +3639,22 @@ the keyboard, the lower 46% is assumed. Swipe-to-close (`sheetDrag`) never while
 gone/hidden (it showed on the item page after a ticket closed). Checks: `dec20/kbkeep.py` (crawler with a fake iPhone keyboard, KBOFF
 for the screen shift), `dec20/ticketkb.py` (JD's case), `dec20/swipestart.py`. testimg/ recreated with stand-in pictures (gitignored).
 - Keyboard audit totals: 3 crawler passes + direct calls. Pass 1 (37 routes): 68 field/context pairs, 2 fails (Start a market Item 2/3 at the page end → fixed with `#ckkbpad`). Pass 2 (follows links): 43, 0 fails. Pass 3 (chats, boards, settings, jobs): 39, 0 fails. Direct: `ckAsk` prompt and What you paid pad pass. Not reached by the crawler (same code path, not individually verified): trade sheet, deal note, job posting fields, admin catalog fields, tag/sub-collection sheets, lot price, listing editor.
+
+### Dec 21 (1) — the real "flash" after a swipe back: the returning page drew over its own picture (live 1797859154-a880)
+JD video 06:53 "Still flashes". Frames: ~20 frames after a back swipe lands, the market sheet gains an outline and shifts ~1px, then
+settles. Found with `dec21/swapdiff.py` (holds the swipe picture, screenshots it, then the real page; reports changed pixels):
+1. **The market sheet (`#band.mpband .hotb.mpb`, position relative, z-index 3) drew OVER the swipe picture** (`.ckunder`, z-index 1):
+   `#app` is static, so its z-indexed children join the root stacking context. While the page coming back was still settling (not
+   docked yet, at its mid-page spot, no `attop`), it showed through the picture, then jumped. Now `land()` adds `body.ckland`
+   (`#app{isolation:isolate;z-index:0}`) until the picture is removed (`landEnd`), with 2.6s/4s safety releases.
+2. `attop` (docked, squared sheet) was only set by `chk()` on scroll/resize/400ms timer: now `window.ckSheetChk()` runs on `ck:routed`
+   and in `land()` before the picture goes.
+3. Drawn cover art was seeded with the render's element id (`field()`: `hsh(id+grid)`, id = a render counter), so every render drew
+   different facets and a returning page's drawings changed under the picture. Now seeded by `grid|cols x rows`: same card, same
+   drawing, every time (existing drawings changed shape once).
+4. Pictures keep what animations show now (`ckAnimKeep` in `snapPut` and `ckPic`): scroll-linked `.lfsh`/`.lfx` and fade-ins are copied
+   as inline opacity/transform (copies have animations off).
+Result: picture vs real page = 0 changed pixels docked, 5–16 (grab handle antialiasing) un-docked, dark and light. Checks: dec21/swapdiff
+(L=light, IMG=1, V=1 for detail), swipeback, push, liveback, exswipe, rowkeep, dockback, recback, wantart, ticketkb, lightbox, err,
+err_light, swipestart (1×: first move 89ms, biggest step 12px).
+**Gotcha:** anything inside #app with its own z-index can draw over page pictures (`.ckunder`, `.ckpushl`); keep `.ckland` in mind.

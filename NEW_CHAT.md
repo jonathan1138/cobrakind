@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~2.7 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1797830457-d9d1**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1797859154-a880**. Always confirm with `get_artifact` before publishing |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -106,6 +106,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 19–20 (newest first; details in HANDOFF.md)
+
+**Dec 21: the back-swipe flash, root cause** (HANDOFF Dec 21 (1)): the returning page's market sheet (z-index 3) drew over the swipe picture while it settled; now the page is held beneath it (`body.ckland`) until the picture goes, `attop` is set before, drawn art is deterministic, pictures keep animated looks. Picture vs real page: 0 changed pixels (`dec21/swapdiff.py`).
 
 **Dec 20 night: back-swipe jump and keyboard** (HANDOFF Dec 20 (42)–(43))
 - Back swipe "flash" = the page froze then leapt 85–177px. Fixed: a `:has()` on a `style` attribute made every style change cost ~17ms (now a class `.pfmv`); no universal `body.ckback *` rule (animations paused from JS); underlay built ahead in idle (`idleU`); 130ms catch-up glide. 1×: first move 70ms (was 345).

@@ -9994,6 +9994,9 @@ html body .cv .ppart:has(>.hasdrw.rok):is(#zz#zz#zz,div){padding:26px 26px 104px
 /* (JD, Dec 20 night) KEYBOARD KEEPER: while you type in a pop-up on a phone it is fitted into what you can see above the keyboard
    (.ckkb, inline top/height = the visible area); its card may be no taller than that, and scrolls inside */
 @media (max-width:760px){html body :is(.modal,.dsbg).ckkb>:is(.sheet,.dsheet,div):is(#zz#zz#zz#zz#zz#zz#zz,div){max-height:calc(var(--kbvh,100vh) - 10px)!important;min-height:0!important}}
+/* (JD, Dec 21) while a swipe-back picture is up after landing, nothing of the page coming back may draw over it (the market sheet has
+   z-index 3): the page is one layer beneath the picture (.ckunder is z-index 1) until the picture goes */
+html body.ckland>#app:is(#zz#zz#zz,main){isolation:isolate!important;z-index:0!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -11046,7 +11049,7 @@ const D2=(function(){
   function hsh(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) } return h >>> 0 }
   function field(lay, x, y, w, h, id, opt = {}) {
     field.last = [x, y, w, h];
-    const c = lay.cols, r = lay.rows, cw = w / c, rh = h / r, H = hsh(id + lay.grid.join(''));
+    const c = lay.cols, r = lay.rows, cw = w / c, rh = h / r, H = hsh(lay.grid.join('') + '|' + c + 'x' + r); // (JD, Dec 21) seeded by the picture, not the render's id: the same card draws the same every time (a page coming back no longer changes its drawings)
     const P = []; // jittered vertex lattice (edges stay on the panel's border)
     for (let j = 0; j <= r; j++) for (let i = 0; i <= c; i++) {
       const k = j * (c + 1) + i, jx = (i > 0 && i < c) ? (((H >>> (k % 24)) % 100) / 100 - .5) * cw * .55 : 0, jy = (j > 0 && j < r) ? (((H >>> ((k * 7) % 24)) % 100) / 100 - .5) * rh * .55 : 0;
@@ -16404,9 +16407,18 @@ function ckBake(src,C){
  const st=C.style;try{if(frozen&&src===app){if(frozen.old==null)C.removeAttribute('style');else C.setAttribute('style',frozen.old)}}catch(e){}
  ['opacity','transform','filter','visibility','will-change'].forEach(k=>st.removeProperty(k));return C}
 const FXB='.dock,.joinrow';
+function ckAnimKeep(src,make){const A=[];try{document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target;if(!t||a.effect.pseudoElement||!src.contains(t)||t.hasAttribute('data-ckan'))return;
+  const c=getComputedStyle(t);t.setAttribute('data-ckan',A.length);A.push([c.opacity,c.transform])})}catch(e){}
+ const n=make();if(A.length){src.querySelectorAll('[data-ckan]').forEach(el=>el.removeAttribute('data-ckan'));
+  n.querySelectorAll('[data-ckan]').forEach(el=>{const v=A[+el.getAttribute('data-ckan')];el.removeAttribute('data-ckan');if(!v)return;
+   el.style.setProperty('animation','none','important');el.style.setProperty('opacity',v[0],'important');el.style.setProperty('transform',v[1],'important')})}
+ return n}
 function snapPut(h){if(!h||!app.firstElementChild)return;try{const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if((el.scrollLeft||el.scrollTop)&&!el.matches('.brquick')){sc.push([i,el.scrollLeft,el.scrollTop]);el.setAttribute('data-cksi',i)}});
  /* (JD, Dec 20) marked before the copy, so the picture finds its scrolled rows after shelves off the screen are emptied */
- const n0=app.cloneNode(true);app.querySelectorAll('[data-cksi]').forEach(el=>el.removeAttribute('data-cksi'));const n=ckBake(app,n0);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
+ /* (JD, Dec 21 video, the blink after every swipe back) the picture keeps what animations show right now: the pull-up effect's
+    scroll-linked shade and header (.lfsh, .lfx) and fade-ins. Copies have animations off, so without this the picture showed their
+    resting look (the sheet's edge gold, not whitish) and the page changed look the moment the picture was swapped for it */
+ const n0=ckAnimKeep(app,()=>app.cloneNode(true));app.querySelectorAll('[data-cksi]').forEach(el=>el.removeAttribute('data-cksi'));const n=ckBake(app,n0);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  /* (JD, Dec 19) the page you go back to is the page as it was, not the tap that left it: an Explore link marked when tapped
     loses the mark (only the link for this page keeps it), and the Explore row is kept at its start, as the page draws it */
  n.querySelectorAll('.brquick a.on').forEach(a=>{if(a.getAttribute('href')!=='#'+h){a.classList.remove('on');a.removeAttribute('aria-current')}});
@@ -16629,7 +16641,11 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
   else{p=Math.max(0,Math.min(DW(),DW()+dx));drawerPos(p)}
   if(e.cancelable)e.preventDefault()};addEventListener('touchmove',onMove,{passive:false});
  /* the page before slides in: swap it in once the glide ends (shared by the swipe and the back arrow) */
- const land=u=>{const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
+ /* (JD, Dec 21 video: the flash after every swipe back) the page coming back is drawn under the picture while it settles, but parts of
+    it with their own layer (the market sheet, z-index 3) drew OVER the picture: first un-docked, mid-page, then docked. While the
+    picture is up the whole page is kept beneath it as one layer (.ckland), and let go in the frame the picture goes */
+ const landEnd=u=>{document.body.classList.remove('ckland');try{u.remove()}catch(e){}};
+ const land=u=>{document.body.classList.add('ckland');setTimeout(()=>{if(!u.isConnected)document.body.classList.remove('ckland')},2600);setTimeout(()=>landEnd(u),4000);const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
     try{shelfHold(sn)}catch(e){}
     if(sn&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el){el.scrollLeft=x;el.scrollTop=y}})}
@@ -16641,7 +16657,8 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     const FX=[];try{if(sn&&sn.fx){const F=app.querySelectorAll(FXB);sn.fx.forEach(([i,t,l,w])=>{const el=F[i];if(!el||el===J)return;FX.push([el,t,l,w,el.getAttribute('style')])})}}catch(e){}
     const pinF=()=>FX.forEach(([el,t,l,w])=>{el.style.setProperty('left',l+'px','important');el.style.setProperty('width',w+'px','important');el.style.setProperty('right','auto','important');pinAt(el,t)});
     const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k));FX.forEach(([el,,,,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)})};pinJ();pinF();
-    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}try{setTbh()}catch(e){}requestAnimationFrame(()=>u.remove())})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
+    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}try{setTbh()}catch(e){}try{window.ckSheetChk&&window.ckSheetChk()}catch(e){}
+     requestAnimationFrame(()=>{try{window.ckSheetChk&&window.ckSheetChk()}catch(e){}landEnd(u)})})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
  window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
   freeze('ckback');let u;if(idleOk()){u=idleU;idleU=null;u.__idle=0}else{idleDrop();u=underlay()}u.style.opacity='';const W=innerWidth;tween(0,W,420,EIO,x=>underPos(u,x),()=>land(u));return true};
@@ -19381,6 +19398,9 @@ function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el
      iPhone a list resized mid-scroll drops the gesture, so it looked stuck. Wait for a still moment, and at most every 1.5s */
   if(ph&&p.classList.contains('mppin')&&!LF.touch&&performance.now()-lastMove>450&&performance.now()-(p._pcT||0)>1500){const mx=document.documentElement.scrollHeight-innerHeight;if(scrollY>=mx-.5&&(t<h-.5||t>=h+1)&&Math.abs(t-h)<8&&p._pcN!==Math.round(t*100)){p._pcT=performance.now();pinCut(p,h);p._pcN=Math.round(p.getBoundingClientRect().top*100)}}};
  let lastMove=0;const mark=()=>{lastMove=performance.now()};addEventListener('scroll',mark,{passive:true,capture:true});addEventListener('touchmove',mark,{passive:true,capture:true});
+ /* (JD, Dec 21 video) callable at once: a page coming back under the swipe picture must have its sheet docked/squared before the
+    picture goes, or the sheet shows its outlined, not-docked look for a frame or more (the "flash" after every back swipe) */
+ window.ckSheetChk=()=>{try{if(q){cancelAnimationFrame(q);q=0}chk()}catch(e){}};addEventListener('ck:routed',()=>window.ckSheetChk());
  const ask=()=>{if(!q)q=requestAnimationFrame(chk)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);document.addEventListener('scroll',ask,{passive:true,capture:true});setInterval(ask,400)}
 function scrollHints(){const SEL='nav.pnav,.ptabs,.srfil,.stabs';document.querySelectorAll(SEL).forEach(el=>{
  if(el.dataset.sh)return;const cs=getComputedStyle(el);if(cs.flexDirection==='column'||!/(auto|scroll)/.test(cs.overflowX)||el.scrollWidth<=el.clientWidth+2)return;el.dataset.sh='1';
@@ -19725,7 +19745,7 @@ function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElemen
  const SO=[];try{const S=app.querySelectorAll('*');for(let k=0;k<S.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft)SO.push([a,a.scrollTop,a.scrollLeft])}}catch(e){}
  /* (JD, Dec 20 video: a row scrolled sideways jumped back to its first cards as a page slid in) the copy empties shelves off the
     screen, which shifted every element after them, so offsets went by position to the wrong boxes. Each scrolled box is marked first */
- SO.forEach((v,k)=>v[0].setAttribute('data-cksc',k));const C0=app.cloneNode(true);SO.forEach(v=>v[0].removeAttribute('data-cksc'));
+ SO.forEach((v,k)=>v[0].setAttribute('data-cksc',k));const C0=ckAnimKeep(app,()=>app.cloneNode(true));/* (JD, Dec 21) with what animations show now */SO.forEach(v=>v[0].removeAttribute('data-cksc'));
  const C=ckBake(app,C0);C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
  const hd=document.querySelector('header'),tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
