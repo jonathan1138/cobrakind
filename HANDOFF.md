@@ -3733,3 +3733,9 @@ JD video: a yellow line under the header for ~0.3s when opening a market the fir
 (`html.ckbusy body::after`, shown when a page takes >120ms); with Reduce Motion (JD has it on) it was a solid gold line. Now
 `content:none` for it; the ckbusy class logic is untouched. JD's recording still showed the old Markets text, so his phone may have been
 on an older copy when he recorded it.
+
+### Dec 21 (12) Blotter its own page; Watchlist sides; Blotter rows edge to edge — version 1797870405-87e4
+- #me-posts: no profile name/tabs/tiles. A Messages-style card (`.brhd.hban.msghd.blhd`, h1 "Blotter", chips P&L / Open now / Sold / Bought from `blotterPL()`), then the list. Phones: list in the pull-up sheet titled "My posts"; desktop: profile side menu removed (`.prof.blone`), list full width. Page wrapper gets `.blpg`.
+- Watchlist: `.wllist` outline was an inset box-shadow painted under the rows' backgrounds, so only the market header showed side lines. Now drawn by `.wllist::after` on top (pointer-events none).
+- Blotter groups (`.blpg details.pcard`): no padding; section header, market headers (`.mkgh`) and rows (`.mypost`) run edge to edge with hairlines, like the Watchlist.
+- dec15n/dec15u fail the same before and after (stale expectations, P&L tiles were intentionally removed).
