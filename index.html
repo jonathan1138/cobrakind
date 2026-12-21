@@ -10116,7 +10116,16 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
    paints if the browser already has it, so its drawing never shows for a frame */
 {const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
   if(ok().has(F)){i.setAttribute('decoding','sync');i.src=F;return}const P=new Image();P.onload=()=>{ok().add(F);if(i.isConnected&&i.getAttribute('src')!==F){i.setAttribute('decoding','sync');i.src=F}};P.src=F},
- up=i=>{full(i);const have=ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth);if(!have)return;
+ /* (JD, Dec 20 video: a card scrolled into a row showed its drawing, then the picture popped in) lazy loading only looks down the
+    page, so cards off to the side of a row never got a head start. A row (or board column) within about a screen of view now loads
+    all its pictures; a picture on the page itself starts about a screen early */
+ LZ=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;LZ.unobserve(e.target);const t=e.target;if(t.tagName!=='IMG')t.__lz=2;
+   (t.tagName==='IMG'?[t]:[...t.querySelectorAll('img.rimg[loading="lazy"]')].slice(0,30)).forEach(x=>x.removeAttribute('loading'))}},{rootMargin:'120% 0px 120% 0px'}),
+ SCR='.bkexsc,.lvcol,.lotrow,.bxsl,.bxsv,.pfscroll,.hlist,.lvls',
+ ahead=i=>{if(i.getAttribute('loading')!=='lazy')return;
+  /* market rows draw their cards only when near (the row within 500px, cards within ~8 across), so a drawn card loads at once */
+  if(i.closest('.mprec')){i.removeAttribute('loading');return}const sc=i.parentElement&&i.parentElement.closest(SCR);if(sc){if(sc.__lz===2)i.removeAttribute('loading');else if(!sc.__lz){sc.__lz=1;LZ.observe(sc)}}else LZ.observe(i)},
+ up=i=>{full(i);ahead(i);const have=ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth);if(!have)return;
   /* a copy of a picture the browser already holds (page copies used for the slide, re-renders) draws in the same frame: async decoding
      left it blank for a frame or two on iPhone, which was the flash when tapping a card or going back */
   if(i.getAttribute('decoding')!=='sync')i.setAttribute('decoding','sync');if(i.getAttribute('loading')==='lazy')i.removeAttribute('loading');
@@ -14005,9 +14014,13 @@ const ICON_SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
    swipe down (or up) to close */
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const h=t.closest('body>#app .ghead>.hasdrw');if(!h||t.closest('a,button,input,select,label'))return;
  const ttl=((app.querySelector('.ghead h1')||{}).textContent||'').trim();let it=null;
- const im=h.querySelector('img.rimg');if(im&&h.classList.contains('rok')&&im.naturalWidth){const F=im.getAttribute('data-full');it={raw:1,ar:im.naturalHeight/im.naturalWidth,mw:F?720:Math.max(320,im.naturalWidth*1.5),html:`<img src="${esc(F||im.getAttribute('src'))}" alt="${esc(ttl)}">`}}
+ const im=h.querySelector('img.rimg');if(im&&h.classList.contains('rok')&&im.naturalWidth){const F=im.getAttribute('data-full');it={raw:1,ar:im.naturalHeight/im.naturalWidth,mw:F?720:Math.max(320,im.naturalWidth*1.5),html:`<img src="${esc(F||im.currentSrc||im.getAttribute('src'))}" alt="${esc(ttl)}">`}}
  else{const sv=h.querySelector('.drwov svg');if(sv){const vb=(sv.getAttribute('viewBox')||'0 0 4 3').split(/[\s,]+/).map(Number);it={raw:1,ar:(vb[3]||3)/(vb[2]||4),html:sv.outerHTML}}}
  if(!it)return;e.preventDefault();it.cap=ttl;openZoom([it],0)});
+/* (JD, Dec 20: the listing's zoom showed the drawing) a slide whose real picture has loaded on the page opens in the viewer as that same
+   picture (the address that actually loaded, or its full-size copy), at its own shape, instead of rebuilding the drawing and asking again */
+function zoomReal(it,box){const im=box&&box.querySelector('.hasdrw.rok>img.rimg');if(!im||!im.naturalWidth)return it;const F=im.getAttribute('data-full');
+ return Object.assign({},it,{raw:1,ar:im.naturalHeight/im.naturalWidth,mw:F?720:Math.max(320,im.naturalWidth*1.5),html:`<img src="${esc(F||im.currentSrc||im.getAttribute('src'))}" alt="">`})}
 function openZoom(SL,start,onClose){
  const prevF=document.activeElement;let i=start,z=1;const N=SL.length;
  const el=document.createElement('div');el.className='zbox';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Photo viewer');
@@ -14197,7 +14210,7 @@ async function viewPost(key){
  tr.addEventListener('scroll',()=>{clearTimeout(tr._t);tr._t=setTimeout(mark,60)},{passive:true});mark();
  app.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(cur()+ +b.dataset.nav));
  app.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>go(+b.dataset.shot));
- app.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>openZoom(SL,+b.dataset.zoom,i=>{tr.scrollTo({left:i*tr.clientWidth});mark()}));
+ app.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>openZoom(SL.map((x,k)=>zoomReal(x,app.querySelector(`[data-zoom="${k}"]`))),+b.dataset.zoom,i=>{tr.scrollTo({left:i*tr.clientWidth});mark()}));
  app.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const a=b.dataset.pa;
   {const mm=b.closest('.pamenu');if(mm){mm.hidden=true;const mb=mm.previousElementSibling;if(mb)mb.setAttribute('aria-expanded','false')}}
   /* (JD, Dec 19) your own post: the ⋯ menu, placed under its button on the screen (the card clips) */
@@ -17913,7 +17926,7 @@ function bindStage(el,S){if(!el)return;const N=S.length;let i=0,t=null;const sl=
  const pos=()=>{sl.forEach((f,k)=>{let d=k-i;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(N===2&&d!==0)d=1;d=Math.max(-3,Math.min(3,d));f.dataset.p=d;f.setAttribute('aria-hidden',d!==0)});dots.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)})};
  const go=k=>{i=(k+N)%N;pos()};
  /* every slide opens in the photo viewer (zoom in and out, swipe between them); drawings too, so a tap never leaves the basket */
- const open=()=>{openZoom(S.map(y=>({bg:'#0b111c',html:y.src?`<img class="ppuph" src="${y.src}" alt="">`:`<div class="ppart">${svgU(y.art)}</div>`,cap:y.cap})),i,k=>{if(k!==i)go(k)})};
+ const open=()=>{openZoom(S.map((y,k)=>{const it={bg:'#0b111c',html:y.src?`<img class="ppuph" src="${y.src}" alt="">`:`<div class="ppart">${svgU(y.art)}</div>`,cap:y.cap};return y.src?it:zoomReal(it,sl[k])}),i,k=>{if(k!==i)go(k)})};
  if(N>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>{if(!el.isConnected){clearInterval(t);return}if(document.hidden||el.matches(':hover')||el.contains(document.activeElement)||document.querySelector('.zbox'))return;go(i+1)},5500);
  el.querySelectorAll('.bkst-nav').forEach(b=>b.onclick=e=>{e.stopPropagation();go(i+(b.classList.contains('next')?1:-1))});
  dots.forEach(b=>b.onclick=e=>{e.stopPropagation();go(+b.dataset.dot)});
@@ -18994,7 +19007,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
     counted as on screen), which tripled the drawings on the page and made every layout slow */
  if(S._art&&S._art.size&&'IntersectionObserver' in window){const pn=el.querySelector('.mppanel');
   const near=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const sc=en.target;near.unobserve(sc);
-   const io=new IntersectionObserver(es2=>es2.forEach(e2=>{if(!e2.isIntersecting)return;const t=e2.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?svgU(x.th()):''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w);if(x)(window.__ckart||(window.__ckart=new Set())).add(x.href)}),{root:sc,rootMargin:'0px 360px 0px 360px'});
+   const io=new IntersectionObserver(es2=>es2.forEach(e2=>{if(!e2.isIntersecting)return;const t=e2.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?svgU(x.th()):''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w);if(x)(window.__ckart||(window.__ckart=new Set())).add(x.href)}),{root:sc,rootMargin:'0px 1000px 0px 1000px'});/* (JD, Dec 20) about 5 cards ahead each way, so a row's pictures are in before you scroll to them (was 360px: they popped in) */
    sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))}),{root:pn||null,rootMargin:'500px 0px 500px 0px'});
   /* started once the panel has pinned (phones), so it measures against the panel's own scrolling area */
   setTimeout(()=>{if(el.isConnected)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>near.observe(sc))},450)}
