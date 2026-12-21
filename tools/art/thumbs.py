@@ -4,19 +4,20 @@
 Why: every card showed the full-size scan (a Magic card is 488x680, about 1.3 MB of memory once shown), and a market page full
 of them ran iPhone Safari out of memory, so the tab reloaded. The app now uses <base>/thumbs/<same path> on cards and rows, and the
 full picture only on the item page, listing slides and the photo viewer. It switches a folder over by itself once the folder's
-marker file thumbs/<folder>/_ok.webp is in the bucket, which this script uploads last.
+marker file thumbs/<folder>/_ok.webp is in the bucket, which this script uploads last for each folder.
 
 Run on the Mac that has the picture zips (Dec 7-10 downloads):
 
   pip3 install pillow
   python3 thumbs.py --zips ~/Downloads                 # makes ~/cobrakind-thumbs/thumbs/... for mtg, pokemon, pinball
-  python3 thumbs.py --zips ~/Downloads --upload        # same, then uploads with the aws command line tool
+  pip3 install boto3
+  python3 thumbs.py --zips ~/Downloads --upload        # same, then uploads (asks for your Spaces key if none is saved)
 
 Options:
   --folders mtg pokemon pinball   which folders (also: games, arcade). Default: mtg pokemon pinball
   --out ~/cobrakind-thumbs        where the small copies go
   --box 360x420                   largest size of a small copy (it keeps its shape and is never made bigger)
-  --profile NAME                  aws profile, if you use one for DigitalOcean
+  --profile NAME                  saved aws profile, if you use one for DigitalOcean
   --bucket cobrakind-img  --endpoint https://nyc3.digitaloceanspaces.com
 
 It reads the zips directly (no unzipping), skips pictures it has already made, and can be run again safely.
@@ -129,28 +130,70 @@ def main():
             os.makedirs(os.path.dirname(mk), exist_ok=True)
             Image.new('RGB', (1, 1), (0, 0, 0)).save(mk, 'WEBP')
 
-    base = ['aws'] + (['--profile', a.profile] if a.profile else []) + ['--endpoint-url', a.endpoint, 's3']
-    common = ['--acl', 'public-read', '--content-type', 'image/webp', '--cache-control', 'public, max-age=31536000']
-    cmds = []
-    for f, c in found.items():
-        if not c:
-            continue
-        src = os.path.join(out, 'thumbs', f)
-        dst = 's3://%s/thumbs/%s' % (a.bucket, f)
-        # pictures first, the marker last, so the app only switches once a folder is complete
-        cmds.append(base + ['sync', src, dst, '--exclude', '_ok.webp'] + common)
-        cmds.append(base + ['cp', os.path.join(src, '_ok.webp'), dst + '/_ok.webp'] + common)
+    folders_up = [f for f, c in found.items() if c]
     if not a.upload:
-        print('\nTo upload, run this script again with --upload, or run:')
-        for c in cmds:
-            print('  ' + ' '.join("'%s'" % x if ' ' in x else x for x in c))
+        print('\nTo upload, run this script again with --upload.')
         return
-    for c in cmds:
-        print('\n$ ' + ' '.join(c[:8]) + ' ...', flush=True)
-        if subprocess.call(c) != 0:
-            sys.exit('Upload stopped with an error (above). Fix it and run again; finished files are skipped.')
-    print('\nUploaded. The app switches cards to the small copies on its own: reload it once.')
+    upload(out, folders_up, a)
 
+
+def upload(out, folders, a):
+    """Upload with boto3 (pip3 install boto3): no aws command line tool or Xcode needed. Uses saved aws/Spaces keys if there are
+    any, otherwise asks for the Spaces key and secret (the secret is not shown or saved)."""
+    try:
+        import boto3
+        from botocore.config import Config
+    except ImportError:
+        sys.exit('boto3 is missing: run  pip3 install boto3  and run this again (the small copies are already made).')
+    import getpass
+    from concurrent.futures import ThreadPoolExecutor
+    sess = boto3.session.Session(profile_name=a.profile) if a.profile else boto3.session.Session()
+    kw = {}
+    if sess.get_credentials() is None:
+        print('\nSpaces key needed (DigitalOcean > API > Spaces Keys).')
+        kw['aws_access_key_id'] = input('Access key: ').strip()
+        kw['aws_secret_access_key'] = getpass.getpass('Secret (not shown as you type): ').strip()
+    s3 = sess.client('s3', region_name='nyc3', endpoint_url=a.endpoint,
+                     config=Config(max_pool_connections=32, retries={'max_attempts': 8, 'mode': 'adaptive'}), **kw)
+    extra = {'ACL': 'public-read', 'ContentType': 'image/webp', 'CacheControl': 'public, max-age=31536000'}
+    for f in folders:
+        root = os.path.join(out, 'thumbs', f)
+        have = set()
+        print('\n%s: checking what is already in the bucket...' % f, flush=True)
+        for page in s3.get_paginator('list_objects_v2').paginate(Bucket=a.bucket, Prefix='thumbs/%s/' % f):
+            for o in page.get('Contents', []):
+                have.add(o['Key'])
+        files = []
+        for r, _, fs in os.walk(root):
+            for n in fs:
+                if n.endswith('.webp') and n != '_ok.webp':
+                    full = os.path.join(r, n)
+                    key = 'thumbs/' + os.path.relpath(full, os.path.join(out, 'thumbs')).replace(os.sep, '/')
+                    if key not in have:
+                        files.append((full, key))
+        print('%s: %s to upload (%s already there)' % (f, format(len(files), ','), format(len(have), ',')), flush=True)
+
+        def put(job):
+            try:
+                s3.upload_file(job[0], a.bucket, job[1], ExtraArgs=extra)
+                return None
+            except Exception as e:
+                return '%s (%s)' % (job[1], e)
+        fails, done = [], 0
+        with ThreadPoolExecutor(24) as ex:
+            for r in ex.map(put, files):
+                done += 1
+                if r:
+                    fails.append(r)
+                if done % 2000 == 0:
+                    print('  %s of %s' % (format(done, ','), format(len(files), ',')), flush=True)
+        if fails:
+            print('%d failed, first: %s' % (len(fails), fails[0]))
+            sys.exit('Run this again to retry; finished files are skipped. The marker for %s was not uploaded yet.' % f)
+        # the marker last, so the app only switches once the folder is complete
+        s3.upload_file(os.path.join(root, '_ok.webp'), a.bucket, 'thumbs/%s/_ok.webp' % f, ExtraArgs=extra)
+        print('%s: done.' % f, flush=True)
+    print('\nUploaded. The app switches cards to the small copies on its own: reload it once.')
 
 if __name__ == '__main__':
     main()
