@@ -3799,3 +3799,4 @@ on an older copy when he recorded it.
 - (47) version 1797895336-65ce: reverted Search rows (back to #18223a, override removed) and Messages rows (back to transparent on the sheet). Holdings and Watchlist rows stay deep navy #141d33.
 - (48) version 1797895560-dbbb: phones (max-width 760) .srbox has no gradient sweep, just page + faint outline. Search field colour is #18223a (same as sheets). Holdings rows now #18223a in dark mode (navy #141d33 tried); Messages rows already that colour (transparent on the #18223a inbox). Watchlist rows stay navy #141d33.
 - (49) version 1797895714-f72c: Holdings rows #1c2741 in dark mode, a step lighter than the #18223a sheet (Lighter A of tools/mock/lay21).
+- (50) version 1797895796-672e: Holdings rows #243150 in dark mode (two steps past #1c2741, which JD found too subtle).
