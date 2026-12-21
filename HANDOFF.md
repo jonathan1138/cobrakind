@@ -3720,3 +3720,7 @@ title/mark and `.hmlede` are gone; `.hmhero` keeps the buttons and the sample ma
 "See what people want and what people have, side by side.<br>Post a want or place a sell, watch the spread close, and make the deal
 when you both agree, using tried and tested tools straight from the stock market." The Markets page keeps its own line.
 Checks: err, err_light, fonts; screenshots phone dark/light, desktop.
+
+### Dec 21 (9) — Markets page line (live 1797867681-7b59)
+JD: the Markets page block now reads "Go to it! For what you want or what you have, find your Market. Each market shows what people want
+on the left and what they have on the right." (`hubHead`, non-aggregator tab; full stop added at the end).
