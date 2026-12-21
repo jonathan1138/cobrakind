@@ -3801,3 +3801,4 @@ on an older copy when he recorded it.
 - (49) version 1797895714-f72c: Holdings rows #1c2741 in dark mode, a step lighter than the #18223a sheet (Lighter A of tools/mock/lay21).
 - (50) version 1797895796-672e: Holdings rows #243150 in dark mode (two steps past #1c2741, which JD found too subtle).
 - (51) version 1797896005-06c1: All my stuff sheet (.pfw>.pfh.mppin>.pfscroll): when scrolled (.scd) the 16px top fade is gone; a grey 1px line (white .22, transparent border kept when not scrolled so nothing shifts) separates the Holdings header from the rows. FYI colours: search field, search rows, market cards (.cat.go) and sheets are all #18223a.
+- (52) version 1797896440-e948: Holdings rows #202c48 in dark mode (one step down from #243150 to compare). FYI item page card (.ghead) is #18223a too.
