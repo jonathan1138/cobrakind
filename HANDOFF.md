@@ -3699,3 +3699,12 @@ B 60/40 wider column for wide pictures + stretched; C picture covers the stretch
   sheet titles 17→16, Pokémon top 17→15.5. Also `-webkit-text-size-adjust:100%` (the page didn't stop iPhone enlarging text; JD's
   screenshots read ~15-20% bigger than Chrome's).
 - Checks: err, err_light, fonts, mgr (flaky sort once, passes on rerun); hero_sweep fails 66 on the old version too (pre-existing).
+
+### Dec 21 (6) — small mark A2 in the browser tab and home-screen icon; intro text A (live 1797865626-c613)
+- JD picked A2 (board only, 3 rows a side with the big logo's light text lines, 4° tilt, no snake). Files in `brand/simple/`
+  (README in `brand/` updated). index.html line 11: favicon = `brand/simple/favicon.svg` embedded; new
+  `<link rel="apple-touch-icon" href="brand/simple/favicon-180.png">` (file also uploaded to the artifact; on JD's site it comes from the
+  repo). The header shows ☰ since Dec 9; its hidden `#hamb svg.ckmark` (the big X2 mark) is kept because the home hero and Markets hub
+  copy it.
+- Home intro (option A): "What people want and what people have, side by side. Post a want or a sell, watch the spread close, and
+  deal when you both agree."

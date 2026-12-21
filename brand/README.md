@@ -1,4 +1,15 @@
-# cobrakind logo: the two finalists
+# cobrakind logo
+
+## Small mark (Dec 21): A2, board with text lines
+
+JD picked A2 for small sizes (browser tab, home-screen icon): the board alone, 3 rows a side, each with the big logo's two light
+"text" lines (short bold, long faint), rows tilted 4°, gold/cyan tabs at the inner ends, no snake (at 16-30px the snake read as a blob).
+Files in `simple/`: `favicon.svg` (the page's tab icon, also embedded in index.html), `favicon-16/32/180.png` (180 is the iPhone
+home-screen icon, linked as `apple-touch-icon`), `app-icon-dark.svg` + 1024 PNG, `mark-for-dark/light-backgrounds.svg` + 512 PNGs.
+Options it was picked from: `tools/mock/mark21/` (mock.png, mock2.png). The big X2 peeking-snake mark stays for large uses (home hero,
+Markets hub), copied from the hidden `#hamb svg.ckmark`.
+
+# The two finalists (large mark)
 
 Picked on Dec 8, 2026 after seven rounds on the canvas "Cobra Kind logo options". Both are winners; the final choice between them is still open. X2 is the one live in the app right now.
 
