@@ -9997,6 +9997,24 @@ html body .cv .ppart:has(>.hasdrw.rok):is(#zz#zz#zz,div){padding:26px 26px 104px
 /* (JD, Dec 21) while a swipe-back picture is up after landing, nothing of the page coming back may draw over it (the market sheet has
    z-index 3): the page is one layer beneath the picture (.ckunder is z-index 1) until the picture goes */
 html body.ckland>#app:is(#zz#zz#zz,main){isolation:isolate!important;z-index:0!important}
+/* (JD, Dec 21) Home: the basket steps look like From want to deal's (outlined number, a card per step, an arrow between), always
+   one column; the old filled number dots and the broken "One lot, one price" line are gone. Title a little smaller */
+html body #app .hmcm ol.hmsteps3:is(#zz,ol){display:grid;grid-template-columns:1fr;gap:0;margin:0 0 16px;padding:0}
+html body #app .hmcm ol.hmsteps3>li:is(#zz,li){display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:16px;border-radius:16px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html body #app .hmcm ol.hmsteps3>li>b:is(#zz,b){font:600 15px/1.3 Inter,sans-serif;color:var(--bone)}
+html body #app .hmcm ol.hmsteps3>li>span:not(.hmn):is(#zz,span){font-size:13.5px;line-height:1.45;color:var(--mist)}
+html body #app .hmcm ol.hmsteps3>.hmarr:is(#zz,i){height:30px}
+html body #app .hmcm ol.hmsteps3>.hmarr svg:is(#zz,svg){transform:rotate(90deg)}
+html body .hmhero h1:is(#zz,h1){font-size:60px}
+@media (max-width:760px){html body .hmhero h1:is(#zz,h1){font-size:38px}}
+/* (JD, Dec 21: "fix the backglass on L2, so much space below the image") phones: a wide picture (backglass, a playfield shot, a
+   console) spans the whole card above the title instead of sitting in a half-width column with empty space under it; tall box art
+   keeps the side-by-side layout. .wide is set when the picture loads (ckWide) */
+@media(max-width:760px){
+html body #app .ghead:has(>.hasdrw.rok.wide):is(#zz#zz#zz#zz,div){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"art" "info" "figs" "seg" "gp"!important;row-gap:14px!important}
+html body #app .ghead>.hasdrw.rok.wide:is(#zz#zz#zz#zz#zz#zz,div){grid-column:1/-1!important;padding:10px!important}
+html body #app .ghead>.hasdrw.rok.wide>img.rimg:is(#zz#zz#zz#zz#zz#zz,img){max-height:300px;margin:0 auto}
+}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -15275,7 +15293,7 @@ function viewMessages(sel,soft){
   <p class="rmwho" data-rm="1"><a class="rmwhol" href="#u-${uslug(w.n)}"><span class="av" style="--ac:${w.ac}" aria-hidden="true">${esc(w.ini)}</span><b>${esc(w.n)}</b></a><span class="rmst">★${w.st||3}</span><i aria-hidden="true">·</i><span>${dd} mi away</span></p></div>
   </div><p class="rmline"><a href="${th.about.itemHref||th.about.href}" title="${esc(th.about.t)}">${esc(th.about.t)}</a><span>· <a class="rmlk" href="${th.about.href}">${esc(th.about.label||'Post')}${th.about.price?', '+money(th.about.price):th.about.open?', open to price':''}</a></span></p>`})():'';
  const keepC=soft&&th&&app.querySelector(`.w.inroom[data-th="${th.id}"] #compose`);
- const MHERO=`<div class="brhd hban msghd"><div><h1>Messages</h1>${TK.length?`<div class="hchips">${[['unread','cw','Unread',unread()],['turn','','Your turn',actionCount()],['act','','Active',TA.length],['arc','cs','Done deals',TX.length]].map(([k,c,l,n])=>{const on=k==='unread'||k==='turn'?amode==='act'&&st.msgF===k:k==='arc'?amode==='arc':amode==='act'&&!st.msgF;return `<button type="button" class="${c}${on?' on':''}" data-hcf="msg:${k}" aria-pressed="${on}"><small>${l}</small><b>${n}</b></button>`}).join('')}</div>`:'<p class="lede">Your conversations with buyers and sellers.</p>'}</div></div>`,DK=!!th&&!PHONE_L();
+ const MHERO=`<div class="brhd hban msghd"><div><h1>Messages</h1>${TK.length?`<div class="hchips">${[['act','','Active',TA.length],['unread','cw','Unread',unread()],['turn','','Your turn',actionCount()],['arc','cs','Done deals',TX.length]]/* (JD, Dec 21) Active first, Unread beside it, the rest below */.map(([k,c,l,n])=>{const on=k==='unread'||k==='turn'?amode==='act'&&st.msgF===k:k==='arc'?amode==='arc':amode==='act'&&!st.msgF;return `<button type="button" class="${c}${on?' on':''}" data-hcf="msg:${k}" aria-pressed="${on}"><small>${l}</small><b>${n}</b></button>`}).join('')}</div>`:'<p class="lede">Your conversations with buyers and sellers.</p>'}</div></div>`,DK=!!th&&!PHONE_L();
  const html=`<div class="w${th?' inroom':''}${DK?' dkm':''}"${th?` data-th="${th.id}"`:''}>${DK?MHERO:th?`<p class="crumb"><button type="button" class="back" data-toinbox="1" aria-label="Back to Messages"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a href="#messages">Messages</a> / <a class="crwho" href="#u-${uslug(th.with.n)}">${esc(th.with.n)}</a><span class="crst" aria-label="Rated ${th.with.st||3} of 5">${'★'.repeat(th.with.st||3)}<i aria-hidden="true">${'★'.repeat(5-(th.with.st||3))}</i></span></p>${room}`:MHERO}
 ${th&&!DK?'':msw}${false/* (JD, Dec 20) Done Deals is the same list, filtered: no separate table */&&!th&&amode==='arc'?arcTable(TX.map(t=>{const e=threadEnd(t);return {href:'#messages-'+t.id,t:t.with.n,sub:t.about.t,why:e[1],price:t.about.price||(t.about.open?'Open':null),created:(t.msgs[0]&&t.msgs[0].ts)||t.id,ended:e[0]}}),`No done deals yet. A conversation moves here once its deal is done or canceled, or after ${ARCDAYS} days with no messages. A new message brings it back.`,'','Conversation'):`<div class="inbox${th?' has':''}"><nav class="thl" aria-label="Conversations">${th&&!DK?`<div class="thlsw">${msw}</div>`:''}${list}</nav>${pane}</div>${LK?`<div class="thout">${LK.join('')}</div>`:''}`}</div>`;
  if(keepC){const tmp=document.createElement('div');tmp.innerHTML=html;
@@ -16177,7 +16195,7 @@ async function viewWelcome(){
  <section class="hmstats" aria-label="What is in the catalog">${stats.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</section>
  <section class="hmsec"><div class="hmsh"><p class="hmkick">First of its Kind Two Sided Marketplace</p><h2>From want to deal</h2><p>One board per item. Wants on the left, offers on the right.</p></div>
   <ol class="hmsteps">${steps.map(([t,d,c],k)=>`${k?AR(k):''}<li class="${c}"><span class="hmn">${k+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol></section>
- <section class="hmcm" aria-label="Basket Management System"><div class="hmcmt"><p class="k">Basket Management System</p><h2>Your collection, managed.</h2><p class="hmcml">Track what you own and what it’s worth with your own Basket Management System. When it’s time to sell or buy, bundle it into a basket and post it, as one lot or piece by piece.</p><ol><li><i>1</i><span><b>Track it</b><small>Everything you own in All my stuff, valued every day from real deals.</small></span></li><li><i>2</i><span><b>Bundle it</b><small>Pick items for a lot to sell, or build a want list of what you’re after.</small></span></li><li><i>3</i><span><b>Post it</b><small><b>One lot, one price</b>, or piece it out: each item its own listing in its own market.</small></span></li></ol><div class="hmcmc"><a class="p" href="#baskets">${BKICO(16)} Open my baskets</a><a href="#baskets" data-hmwant="1">Start a want list</a></div></div><div class="hmcmp" aria-hidden="true"><div class="hd">All my stuff<span>Sample</span></div><div class="all"><div><b>$5,450</b><em>▲ $33 (0.6%) this month</em></div><svg width="120" height="34" viewBox="0 0 120 34" fill="none" aria-hidden="true"><path d="M2 22 L14 20 L22 26 L32 18 L40 24 L52 14 L62 19 L74 10 L84 16 L96 6 L106 12 L118 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><small>5 items · 5 on your profile</small></div><p class="lab">Lots</p><div class="r"><span><b>SNES lot</b><small>2 items · one lot, one price</small></span><span class="t">For sale lot</span><span class="v">$315</span></div><p class="lab">Individual listings</p><div class="r"><span><b>Gorgar</b><small>From Pinball pair · Pinball</small></span><span class="t">Selling</span><span class="v">$3,230</span></div></div></section>
+ <section class="hmcm" aria-label="Basket Management System"><div class="hmcmt"><p class="k">Basket Management System</p><h2>Your collection, managed.</h2><p class="hmcml">Track what you own and what it’s worth with your own Basket Management System. When it’s time to sell or buy, bundle it into a basket and post it, as one lot or piece by piece.</p><ol class="hmsteps hmsteps3">${[['Track it','Everything you own in All my stuff, valued every day from real deals.','a'],['Bundle it','Pick items for a lot to sell, or build a want list of what you’re after.','m'],['Post it','One lot at one price, or piece it out: each item its own listing in its own market.','b']].map(([t,d,c],k)=>`${k?AR('b'+k):''}<li class="${c}"><span class="hmn">${k+1}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol><div class="hmcmc"><a class="p" href="#baskets">${BKICO(16)} Open my baskets</a><a href="#baskets" data-hmwant="1">Start a want list</a></div></div><div class="hmcmp" aria-hidden="true"><div class="hd">All my stuff<span>Sample</span></div><div class="all"><div><b>$5,450</b><em>▲ $33 (0.6%) this month</em></div><svg width="120" height="34" viewBox="0 0 120 34" fill="none" aria-hidden="true"><path d="M2 22 L14 20 L22 26 L32 18 L40 24 L52 14 L62 19 L74 10 L84 16 L96 6 L106 12 L118 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><small>5 items · 5 on your profile</small></div><p class="lab">Lots</p><div class="r"><span><b>SNES lot</b><small>2 items · one lot, one price</small></span><span class="t">For sale lot</span><span class="v">$315</span></div><p class="lab">Individual listings</p><div class="r"><span><b>Gorgar</b><small>From Pinball pair · Pinball</small></span><span class="t">Selling</span><span class="v">$3,230</span></div></div></section>
  <section class="hmsec"><div class="hmsh"><h2>Everything else you need</h2></div>
   <div class="hmgrid">${F.map(([t,d,ic,h])=>`<a class="hmcard" href="${h}"><span class="hmic">${WLI(ic)}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div></section>
  <section class="hmtrust">${[['Nothing is automatic','A deal needs both sides to agree.'],['Distance, never your address','Members see miles away until you choose to meet.'],['Ratings from real deals','Verified members, and ratings left after finished deals.']].map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('')}</section>
@@ -16436,9 +16454,19 @@ function snapPut(h){if(!h||!app.firstElementChild)return;try{const sc=[];app.que
 function shelfHold(sn){if(!sn||!sn.rh||!sn.rh.length)return;app.querySelectorAll('.mprecm').forEach((e,i)=>{const v=sn.rh[i];if(v&&e.dataset.rh!==String(v)){e.dataset.rh=v;e.style.containIntrinsicSize='auto '+v+'px'}})}
 function restoreInner(h,sn){h=String(h).replace(/^#/,'');sn=sn||SNAP.get(h);if(!sn)return;shelfHold(sn);if(!sn.iv||!sn.iv.some(Boolean))return;const t0=Date.now();let stop=false;
  const quit=()=>{stop=true};['touchstart','wheel','keydown'].forEach(t=>addEventListener(t,quit,{once:true,passive:true,capture:true}));
+ /* (JD, Dec 21 video: a docked list jumped 52px ~0.6s after a swipe back) the saved number is set once, as soon as the list is long
+    enough to reach it; from then on what you SEE is held (an element in view keeps its place), every frame for 3s, so a shelf above
+    that changes height afterwards (Safari has no scroll anchoring) no longer moves the view. Holding the number did */
+ const A=new Map();
+ /* the element held is found by layout, not by what is on top at that point (the swipe picture covers the page at first) */
+ const pick=el=>{const R=el.getBoundingClientRect();if(R.height<60)return null;const y=R.top+Math.min(80,R.height/3);let a=el;
+  for(let d=0;d<8;d++){let n=null;for(const c of a.children){const r=c.getBoundingClientRect();if(r.height>0&&r.top<=y&&r.bottom>y){n=c;break}}if(!n)break;a=n;if(a.offsetHeight<160)break}
+  return a===el?null:{a,top:a.getBoundingClientRect().top-R.top}};
  const go=()=>{if(stop||(location.hash||'#home').slice(1)!==h)return;shelfHold(sn);
-  app.querySelectorAll(INNER).forEach((el,i)=>{const y=sn.iv[i]||0;if(y&&Math.abs(el.scrollTop-y)>2&&el.scrollHeight-el.clientHeight>=y-2)el.scrollTop=y});
-  if(Date.now()-t0<1800)setTimeout(go,60)};go()}
+  app.querySelectorAll(INNER).forEach((el,i)=>{const y=sn.iv[i]||0;if(!y)return;const k=A.get(el);
+   if(!k){if(el.scrollHeight-el.clientHeight>=y-2){el.scrollTop=y;A.set(el,pick(el)||{})}return}
+   if(k.a&&k.a.isConnected){const d=k.a.getBoundingClientRect().top-el.getBoundingClientRect().top-k.top;if(Math.abs(d)>.5)el.scrollTop+=d}else if(!k.a&&Math.abs(el.scrollTop-y)>2)el.scrollTop=y});
+  if(Date.now()-t0<3000)requestAnimationFrame(go)};go()}
 const prevHash=()=>{const cur=(location.hash||'#home').slice(1);return stack.length>1?stack[stack.length-2]:parent(cur)};
 
 /* remember sideways scroll of rows across re-renders so they never jump */
@@ -16644,7 +16672,20 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
  /* (JD, Dec 21 video: the flash after every swipe back) the page coming back is drawn under the picture while it settles, but parts of
     it with their own layer (the market sheet, z-index 3) drew OVER the picture: first un-docked, mid-page, then docked. While the
     picture is up the whole page is kept beneath it as one layer (.ckland), and let go in the frame the picture goes */
- const landEnd=u=>{document.body.classList.remove('ckland');try{u.remove()}catch(e){}};
+ /* (JD, Dec 21 video: "a shift when we swipe back") ~0.6s after landing, a docked list jumped 52px on iPhone: Safari has no scroll
+    anchoring, so anything above what you see that changes height afterwards (a shelf drawn late, a picture, a re-measure) moves the
+    view. For 3s after a swipe back, a visible element of each restored list (and of the page) is held where it was, corrected in
+    the same frame; it stops at the first touch, so it never fights your own scrolling */
+ const ckAnchor=sn=>{const S=[];const add=sc=>{const isW=sc===window,R=isW?{top:0,bottom:innerHeight,left:0,width:innerWidth}:sc.getBoundingClientRect();
+   if(!isW&&R.height<60)return;const y=Math.max(R.top,isW?(document.querySelector('body>header')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom:R.top)+24;
+   let a=document.elementFromPoint(R.left+R.width/2,y);if(!a||(isW?a.closest('.ckunder,.modal,body>header,.tabbar,.dock'):!sc.contains(a)))return;
+   while(a.parentElement&&a.parentElement!==sc&&a.offsetHeight<24)a=a.parentElement;
+   S.push({sc,a,isW,top:a.getBoundingClientRect().top-(isW?0:R.top)})};
+  try{if(sn&&sn.sc&&sn.sc.length){const L=app.querySelectorAll(SCRL);sn.sc.forEach(([i,x,y])=>{const el=L[i];if(el&&y>0&&!el.matches(INNER))add(el)})}add(window)}catch(e){}
+  if(!S.length)return;let stop=false,t0=performance.now();const end=()=>{stop=true};addEventListener('touchstart',end,{capture:true,once:true,passive:true});addEventListener('wheel',end,{capture:true,once:true,passive:true});
+  const f=()=>{if(stop||performance.now()-t0>3000)return;for(const s of S){if(!s.a.isConnected)continue;const R=s.isW?0:s.sc.getBoundingClientRect().top,now=s.a.getBoundingClientRect().top-R,d=now-s.top;
+    if(Math.abs(d)>.5){/* something else is holding it elsewhere: give way, never fight */if(s.last&&Math.sign(d)!==Math.sign(s.last)&&++s.flip>1){stop=true;return}s.last=d;if(s.isW)scrollBy(0,d);else s.sc.scrollTop+=d}}requestAnimationFrame(f)};S.forEach(s=>s.flip=0);requestAnimationFrame(f)};
+ const landEnd=u=>{document.body.classList.remove('ckland');try{u.remove()}catch(e){}if(u.__sn&&!u.__anc){u.__anc=1;requestAnimationFrame(()=>{try{ckAnchor(u.__sn)}catch(e){}})}};
  const land=u=>{document.body.classList.add('ckland');setTimeout(()=>{if(!u.isConnected)document.body.classList.remove('ckland')},2600);setTimeout(()=>landEnd(u),4000);const sn=SNAP.get(prevHash()),want=sn?sn.y:0;let gone=false;const clean=()=>{if(gone)return;gone=true;
     /* the page comes back with its tab rows and lists exactly where the picture underneath had them, so nothing shifts */
     try{shelfHold(sn)}catch(e){}
@@ -16657,7 +16698,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     const FX=[];try{if(sn&&sn.fx){const F=app.querySelectorAll(FXB);sn.fx.forEach(([i,t,l,w])=>{const el=F[i];if(!el||el===J)return;FX.push([el,t,l,w,el.getAttribute('style')])})}}catch(e){}
     const pinF=()=>FX.forEach(([el,t,l,w])=>{el.style.setProperty('left',l+'px','important');el.style.setProperty('width',w+'px','important');el.style.setProperty('right','auto','important');pinAt(el,t)});
     const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k));FX.forEach(([el,,,,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)})};pinJ();pinF();
-    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}try{setTbh()}catch(e){}try{window.ckSheetChk&&window.ckSheetChk()}catch(e){}
+    requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}u.__sn=sn;try{setTbh()}catch(e){}try{window.ckSheetChk&&window.ckSheetChk()}catch(e){}
      requestAnimationFrame(()=>{try{window.ckSheetChk&&window.ckSheetChk()}catch(e){}landEnd(u)})})};addEventListener('ck:routed',clean,{once:true});addEventListener('ck:local',clean,{once:true});setTimeout(clean,1800);goBack()};
  /* (JD, Dec 16) the back arrow plays the same glide as a full swipe: picture of the page before underneath, this page slides off */
  window.ckBackGlide=()=>{if(mode||pulling||frozen||document.body.classList.contains('ckdraw'))return false;if(!SNAP.get(prevHash()))return false;
@@ -19370,7 +19411,7 @@ async function viewWatchlist(){
   /* (JD, Dec 20) the header is a spectrum banner: the title and chips with the numbers, no sentence */
   {const sm=hd&&hd.querySelector('p.small');if(sm){const nb=rows.filter(r=>r.youBid).length,na=rows.filter(r=>r.youAsk).length,ci=v=>`<i class="${v>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v).toFixed(1)}%</i>`;
    const c=document.createElement('div');c.className='hchips';const F=st.wlF,cb=(k,cls,inner)=>`<button type="button" class="${cls}${F===k?' on':''}" data-hcf="wl:${k}" aria-pressed="${F===k}">${inner}</button>`;
-   c.innerHTML=`<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span>${cb('all','',`<small>Watching</small><b>${rows.length}</b>`).replace(' on"','"')}${nb?cb('bid','cw',`<small>Your bids</small><b>${nb}</b>`):''}${na?cb('ask','cs',`<small>Your asks</small><b>${na}</b>`):''}${hi&&(hi.chg||0)>0?cb('up','hcn',`<small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}`):''}`;sm.replaceWith(c)}}
+   c.innerHTML=`${cb('all','',`<small>Watching</small><b>${rows.length}</b>`).replace(' on"','"')}<span><small>Worth</small><b>${money(worth)}</b>${ci(avg)}</span>`/* (JD, Dec 21) Watching first, on the left */+`${nb?cb('bid','cw',`<small>Your bids</small><b>${nb}</b>`):''}${na?cb('ask','cs',`<small>Your asks</small><b>${na}</b>`):''}${hi&&(hi.chg||0)>0?cb('up','hcn',`<small>Rising</small><b>${esc(hi.t)}</b>${ci(hi.chg)}`):''}`;sm.replaceWith(c)}}
   puSheet({parent:W0,cls:'puwl',top:[hd],title:'Watching',count:rows.length,right:'',summary:'',
    body:[...W0.children].filter(e=>e!==hd)});
   /* the Sort and Edit buttons ride in the sheet's header */
@@ -20038,6 +20079,11 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
  b.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();b.hidden=true}})();
+/* (JD, Dec 21) the item page's picture is marked .wide when it is clearly wider than tall (backglass), for the phone layout */
+(()=>{const mk=i=>{try{const h=i.closest('.ghead>.hasdrw');if(!h||!i.naturalWidth)return;h.classList.toggle('wide',i.naturalWidth>i.naturalHeight*1.12)}catch(e){}};
+ document.addEventListener('load',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.classList.contains('rimg'))mk(i)},true);
+ const all=()=>document.querySelectorAll('.ghead>.hasdrw>img.rimg').forEach(i=>{if(i.complete)mk(i)});addEventListener('ck:routed',()=>{all();setTimeout(all,300)});
+ window.ckWide=mk})();
 /* KEYBOARD KEEPER (JD, Dec 20 night: "any click to keyboard fields anywhere in app should bring that portion to screen front and
    center above keyboard with some room to spare"). Phones only, every text field in the app (chat's message box has its own).
    - In a pop-up (ticket, sheet, dialog: .modal / .dsbg) the pop-up is fitted into what you can see above the keyboard while you

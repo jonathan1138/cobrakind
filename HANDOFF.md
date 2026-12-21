@@ -3658,3 +3658,17 @@ Result: picture vs real page = 0 changed pixels docked, 5–16 (grab handle anti
 (L=light, IMG=1, V=1 for detail), swipeback, push, liveback, exswipe, rowkeep, dockback, recback, wantart, ticketkb, lightbox, err,
 err_light, swipestart (1×: first move 89ms, biggest step 12px).
 **Gotcha:** anything inside #app with its own z-index can draw over page pictures (`.ckunder`, `.ckpushl`); keep `.ckland` in mind.
+
+### Dec 21 (2) — no shift after a swipe back; wide pictures on phones; home and chip order (live 1797862319-d445)
+- **Shift** (JD video 07:46: a docked list jumped ~52px ~0.65s after landing). `restoreInner` held each inner list at its saved scrollTop
+  every 60ms for 1.8s; anything above the view that changed height in that time (Safari has no scroll anchoring) moved what you see.
+  Now the number is set once (when the list is long enough), then an element in view is held in place every frame for 3s
+  (`pick` by layout, not elementFromPoint: the swipe picture covers the page). `ckAnchor` does the same for the window and other lists
+  after the picture goes (`landEnd`), stops at first touch/wheel and on any tug-of-war. Check `dec21/backshift.py` (Safari-like:
+  overflow-anchor none; INJECT=<ms> inserts 52px above the view; IMG=1 serves stand-in pictures; TRAP=1 logs who sets scrollTop;
+  measures after paint). Old code moves 52px, new 0.
+- **Wide item pictures on phones** (JD: Playboy backglass small with space under it): `.ghead>.hasdrw.wide` (set on load when
+  naturalWidth > 1.12× height) spans the card: grid areas "art" "info" "figs" "seg" "gp", max-height 300. Tall art unchanged.
+- **Home:** hero title 60px desktop / 38px phone; Basket Management steps use the From want to deal style (`.hmsteps.hmsteps3`,
+  outlined numbers, cards, arrows, one column), "Post it" text fixed. Intro text: 4 shorter options sent to JD, waiting for a pick.
+- **Chips:** Watchlist header Watching first; Messages header Active, Unread / Your turn, Done deals.
