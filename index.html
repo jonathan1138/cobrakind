@@ -9970,6 +9970,10 @@ html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz,img){position:stat
 }
 /* (JD, Dec 20 eve) a new real picture fades in on the stage; one already seen shows at once */
 html body .hasdrw.rld>img.rimg:is(#zz#zz#zz,img){opacity:0}
+/* (JD, Dec 20 eve) no tap flash: iPhone's grey highlight on tapped links, cards and buttons is off everywhere */
+html,html body,html body a,html body button,html body [role=button],html body label{-webkit-tap-highlight-color:transparent!important}
+/* (JD, Dec 20 eve) coming back to a page (swipe or back button): the pull-up sheet and its panel take their place without animating */
+html body.ckrest :is(.hotb.mpb,.mppanel,.pfh,.pug,.l2sheet,.mpband .hotb,.lfx,.lfel):is(#zz#zz,*){transition:none!important;animation:none!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10088,8 +10092,12 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
  return h}
 /* (JD, Dec 20 eve) no flash on re-render: a real picture inserted again (cached HTML, back navigation) is marked ready before the screen
    paints if the browser already has it, so its drawing never shows for a frame */
-{const ok=()=>window.__ckok||(window.__ckok=new Set()),up=i=>{const p=i.parentNode;if(!p||!p.classList||!p.classList.contains('rld'))return;if(ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth)){p.classList.remove('rld');p.classList.add('rok')}};
- new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))up(n);else if(n.querySelectorAll)n.querySelectorAll('.hasdrw.rld>img.rimg').forEach(up)}}).observe(document.documentElement,{subtree:true,childList:true})}
+{const ok=()=>window.__ckok||(window.__ckok=new Set()),up=i=>{const have=ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth);if(!have)return;
+  /* a copy of a picture the browser already holds (page copies used for the slide, re-renders) draws in the same frame: async decoding
+     left it blank for a frame or two on iPhone, which was the flash when tapping a card or going back */
+  if(i.getAttribute('decoding')!=='sync')i.setAttribute('decoding','sync');if(i.getAttribute('loading')==='lazy')i.removeAttribute('loading');
+  const p=i.parentNode;if(p&&p.classList&&p.classList.contains('rld')){p.classList.remove('rld');p.classList.add('rok')}};
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))up(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(up)}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
@@ -15248,7 +15256,12 @@ ${th&&!DK?'':msw}${false/* (JD, Dec 20) Done Deals is the same list, filtered: n
    addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;if(app.querySelector('.w.inroom'))requestAnimationFrame(fit)});
    /* when the keyboard goes away the phone can leave the page scrolled: put it back */
    document.addEventListener('focusout',e=>{if(!ph()||!app.querySelector('.w.inroom'))return;if(!/TEXTAREA|INPUT/.test(e.target.tagName))return;setTimeout(()=>{if(!document.activeElement||!/TEXTAREA|INPUT/.test(document.activeElement.tagName))scrollTo(0,0)},60)});
-   if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(ph()&&app.querySelector('.w.inroom')&&visualViewport.height>innerHeight*.85&&scrollY)scrollTo(0,0)})}}}
+   if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(ph()&&app.querySelector('.w.inroom')&&visualViewport.height>innerHeight*.85&&scrollY)scrollTo(0,0)});
+   /* (JD, Dec 20 eve) tapping the message field on a phone: once the keyboard is up, bring the field (and the latest messages) into view */
+   const showField=()=>{const c=$('#compose'),v=window.visualViewport;if(!c||!ph()||!app.querySelector('.w.inroom'))return;const r=c.getBoundingClientRect(),vb=v?v.offsetTop+v.height:innerHeight,vt=v?v.offsetTop:0;
+    if(r.bottom>vb-4)scrollBy(0,Math.round(r.bottom-vb+8));else if(r.top<vt)scrollBy(0,Math.round(r.top-vt-8));const mb=$('#msgs');if(mb)mb.scrollTop=mb.scrollHeight};
+   document.addEventListener('focusin',e=>{if(!ph()||!e.target||e.target.id!=='cmsg')return;[120,320,600].forEach(t=>setTimeout(showField,t))});
+   if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(document.activeElement&&document.activeElement.id==='cmsg')requestAnimationFrame(showField)})}}}
  const box=$('#msgs');{const tp=app.querySelector('.thpane'),fl=tp&&tp.querySelector('.flow');if(tp)tp.style.setProperty('--flh',(fl?fl.offsetHeight:0)+'px')}if(!keepC)box.scrollTop=box.scrollHeight;
  /* swipe left on the messages to see when each was sent (the way phones do it); they slide back when you let go */
  if(!box.dataset.swt){box.dataset.swt=1;let x0=0,y0=0,on=0,lk=0;
@@ -16332,6 +16345,7 @@ function ckBake(src,C){
     sees them during a slide, and drawing them made every slide lay out thousands of hidden drawings */
  try{const S=src.querySelectorAll('.mprecm'),D=C.querySelectorAll('.mprecm'),H=innerHeight;for(let k=0;k<S.length&&k<D.length;k++){const q=S[k].getBoundingClientRect();if(q.height&&(q.bottom<-120||q.top>H+120)){D[k].style.height=q.height+'px';D[k].style.contentVisibility='visible';D[k].replaceChildren()}}}catch(e){}
  ckUniq(C);
+ try{const K=window.__ckok;C.querySelectorAll('img.rimg').forEach(i=>{if(K&&K.has(i.getAttribute('src'))){i.setAttribute('decoding','sync');i.removeAttribute('loading')}})}catch(e){}
  /* (JD, Dec 18 video: the Recent cards jumped ~37px as a page slid in, and came back shifted on swipe back) a shelf that skips
     drawing while off screen stands in at 417px; in the picture every shelf is new, so each one above the screen took 417px instead of
     its real height. Each copy now gets the exact height of the shelf it copies */
@@ -16352,7 +16366,7 @@ function snapPut(h){if(!h||!app.firstElementChild)return;try{const n=ckBake(app,
  /* (JD, Dec 19) each Recent shelf's real height, so the page put back can hold the same place while its shelves draw (Safari
     otherwise counts each shelf not yet drawn at the 417px stand-in, and the list jumped after a swipe back) */
  const rh=[...app.querySelectorAll('.mprecm')].map(e=>e.offsetHeight);
- SNAP.delete(h);SNAP.set(h,{n,sc,iv,fx,rh,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>8)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
+ SNAP.delete(h);SNAP.set(h,{n,sc,iv,fx,rh,y:scrollY,top:app.getBoundingClientRect().top+scrollY,tbh:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tbh'))||0,tbt:tabTop()});while(SNAP.size>3)SNAP.delete(SNAP.keys().next().value)}catch(e){}}
 /* back on a page: put each inner list where it was. Panels can redraw a moment later (their data arrives), so the place is
    held for a short while, and let go the moment you touch or scroll */
 function shelfHold(sn){if(!sn||!sn.rh||!sn.rh.length)return;app.querySelectorAll('.mprecm').forEach((e,i)=>{const v=sn.rh[i];if(v&&e.dataset.rh!==String(v)){e.dataset.rh=v;e.style.containIntrinsicSize='auto '+v+'px'}})}
@@ -16416,7 +16430,9 @@ function freeze(cls){if(frozen){document.body.classList.add(cls);return}
  /* (the room the body's own bottom padding gave, under the tab bar): a spacer at the end of the page, removed when it is let go */
  if(pr){const d=pr.getBoundingClientRect().top-p0;if(d>=.5){const sp=document.createElement('div');sp.className='ckfrzsp';sp.setAttribute('aria-hidden','true');sp.style.cssText='height:'+Math.ceil(d)+'px;flex:none;pointer-events:none';app.appendChild(sp);frozen.sp=sp;app.scrollTop=app.scrollTop+d}}
  pinned=D.map(([el,d,old])=>{Object.assign(el.style,{position:'absolute',top:(d.top-T+S)+'px',left:d.left+'px',width:d.width+'px',bottom:'auto',right:'auto'});return [el,old]})}
-function unfreeze(y){requestAnimationFrame(()=>{try{if(!frozen)lfMeasure()}catch(e){}});pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
+/* (JD, Dec 20 eve) after a swipe back the market sheet goes straight back to where it was: no slide for half a second */
+const ckRest=()=>{document.body.classList.add('ckrest');clearTimeout(ckRest.t);ckRest.t=setTimeout(()=>document.body.classList.remove('ckrest'),600)};
+function unfreeze(y){ckRest();requestAnimationFrame(()=>{try{if(!frozen)lfMeasure()}catch(e){}});pinned.forEach(([el,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)});pinned=[];
  const f=frozen;frozen=null;document.body.classList.remove('ckback','ckdraw');if(!f)return;if(f.sp&&f.sp.isConnected)f.sp.remove();if(f.old==null)app.removeAttribute('style');else app.setAttribute('style',f.old);scrollTo(0,y==null?f.y:y)}
 function setPull(p){curP=p;const t=`translate3d(${p}px,0,0)`;app.style.transform=t;if(document.body.classList.contains('ckdraw')){const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform=t;if(tb)tb.style.transform=t}const sc=document.querySelector('.ckscrim');if(sc)sc.style.left=p+'px'}
 function endPull(y){setPull(0);const h=document.querySelector('header'),tb=document.getElementById('tabbar');if(h)h.style.transform='';if(tb)tb.style.transform='';unfreeze(y)}
@@ -18794,7 +18810,8 @@ function mpRecent(key,D,S,A,E){if(!E&&!S._rbAt)return `<div class="mprec mpwait"
  const card=(x,sd,o={})=>{const k=pk(x,sd),w=byOf(x,k),Wt=sd==='a',lst=o.sold?'':`#post-${k}`,tag=o.tag||(Wt?'Wanted':'For sale');
   const note=o.note!=null?o.note:Wt?'will pay':x.vs!=null&&x.vs<-.005?Math.round(-x.vs*100)+'% under fair value':'asking';
   const A_=`<a class="bkexa n1" href="${x.href}" data-mpmode="market" aria-label="${esc(x.t)} market, ${esc(tag.toLowerCase())}, ${esc(o.price||PX(x))}">`;
-  const AR=(o.i||0)<3?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
+  /* (JD, Dec 20 eve) a card already drawn once draws at once on every later render (it used to blank and fade in again: a flash) */
+  const AR=((o.i||0)<3||(window.__ckart&&window.__ckart.has(x.href)))?art(x):(()=>{const id='l'+(++lz);LZ.set(id,x);return `<i class="mpartl" data-al="${id}"></i>`})();
   return `<div class="bkexc mprc ${o.cls||sd}">${A_}<span>${AR}</span><em class="bkexk">${esc(tag)}</em></a>
    <span class="bkexb"><a class="bkext" href="${x.href}" data-mpmode="market">${esc(x.t)}</a><small class="mprcs">${esc(x.plat||'')}</small><span class="bkexp"><b>${esc(o.price||PX(x))}</b><i>${note}</i></span><span class="bkexo">${o.sold?`Sold ${ago(x.age)}${x.d!=null?` · ${x.d} mi`:''}`:`<i class="bkexav" aria-hidden="true">${esc(w.ini)}</i>${esc(w.n)} · ${x.d} mi · ${ago(x.age)}`}</span>
    <span class="mprcb">${lst?`<a class="mprcl" href="${lst}" aria-label="Go to this listing">Listing</a>`:''}<a class="mprcm" href="${x.href}" data-mpmode="market" aria-label="Go to the ${esc(x.t)} market">Market</a></span></span></div>`};
@@ -18944,7 +18961,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
     counted as on screen), which tripled the drawings on the page and made every layout slow */
  if(S._art&&S._art.size&&'IntersectionObserver' in window){const pn=el.querySelector('.mppanel');
   const near=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const sc=en.target;near.unobserve(sc);
-   const io=new IntersectionObserver(es2=>es2.forEach(e2=>{if(!e2.isIntersecting)return;const t=e2.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?svgU(x.th()):''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w)}),{root:sc,rootMargin:'0px 360px 0px 360px'});
+   const io=new IntersectionObserver(es2=>es2.forEach(e2=>{if(!e2.isIntersecting)return;const t=e2.target,x=S._art.get(t.dataset.al);io.unobserve(t);let a='';try{a=x&&x.th?svgU(x.th()):''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w);if(x)(window.__ckart||(window.__ckart=new Set())).add(x.href)}),{root:sc,rootMargin:'0px 360px 0px 360px'});
    sc.querySelectorAll('[data-al]').forEach(t=>io.observe(t))}),{root:pn||null,rootMargin:'500px 0px 500px 0px'});
   /* started once the panel has pinned (phones), so it measures against the panel's own scrolling area */
   setTimeout(()=>{if(el.isConnected)el.querySelectorAll('.mprec .bkexsc').forEach(sc=>near.observe(sc))},450)}
@@ -19497,7 +19514,7 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
  /* the Join button is part of the page before anything measures or scrolls it (added after, it pushed the page down 54px) */
  try{await addJoinBtn()}catch(e){}
  if(D2WAIT&&D2WAIT.size){const W=[...D2WAIT];D2WAIT=null;await Promise.race([Promise.all(W),new Promise(r=>setTimeout(r,600))])}D2WAIT=null;
- if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null){scrollTo(0,backY);restoreInner(h)}else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
+ if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null){ckRest();scrollTo(0,backY);try{lfMeasure()}catch(e){}restoreInner(h)}else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
 $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});
