@@ -10164,13 +10164,11 @@ html body #intm>.sheet.glv>.sheetft:is(#zz#zz,div){margin-top:auto!important}
    instead of a white pill over the middle of the screen; it never takes taps */
 html body .toast:is(#zz#zz#zz,div){left:0!important;right:0!important;top:var(--ckhd,56px)!important;bottom:auto!important;width:auto!important;max-width:none!important;transform:translateY(-6px)!important;border-radius:0!important;background:#F5B82E!important;color:#14110a!important;padding:11px 16px!important;font:600 14px/1.35 Inter,sans-serif!important;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)!important;z-index:9999!important;pointer-events:none!important}
 html body .toast.on:is(#zz#zz#zz,div){transform:none!important}
-/* (JD, Dec 21) Holdings rows #202c48 in dark mode, lighter than the sheet (one step down from #243150; #1c2741 too subtle of tools/mock/lay21; navy #141d33 and #18223a tried first); Price I Paid on one line, same fixed width as the Public switch */
-html:not([data-theme=light]) body #app .pflist>.pfr:is(#zz#zz#zz#zz#zz,div),html:not([data-theme=light]) body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz#zz#zz,div){background:#202c48!important}
+/* (JD, Dec 21) Holdings rows #243150 in dark mode, lighter than the sheet (#202c48 tried and reverted; #1c2741 too subtle of tools/mock/lay21; navy #141d33 and #18223a tried first); Price I Paid on one line, same fixed width as the Public switch */
+html:not([data-theme=light]) body #app .pflist>.pfr:is(#zz#zz#zz#zz#zz,div),html:not([data-theme=light]) body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz#zz#zz,div){background:#243150!important}
 html body #app .pfrv .pfpdq:is(#zz#zz#zz#zz,button),html body #app .pfrv>button.pfpub:is(#zz#zz#zz#zz,button){box-sizing:border-box!important;width:96px!important;min-width:96px!important;max-width:96px!important;height:26px!important;min-height:26px!important;white-space:nowrap!important;font-size:11.5px!important}
 html body #app .pfrv .pfpdq:is(#zz#zz#zz#zz,button){display:flex!important;align-items:center;justify-content:center;padding:0 6px!important;line-height:1!important;margin-left:auto!important}
 html body #app .pfrv>button.pfpub:is(#zz#zz#zz#zz,button){justify-content:center!important;margin-top:8px!important}
-/* (JD, Dec 21) Watchlist rows deep navy like Holdings (dark mode); Messages tried navy, reverted */
-html:not([data-theme=light]) body #app a.wlrow:is(#zz#zz#zz#zz#zz,a){background:#141d33!important}
 /* (JD, Dec 21) Holdings rows: price and change on one line, then Price I Paid and Public spaced evenly down the row */
 html body #app .pfw:not(.pfwide) .pflist>.pfr .pfrv:is(#zz#zz#zz#zz,span){align-self:stretch!important;justify-content:space-between!important;gap:0!important}
 html body #app .pfw:not(.pfwide) .pflist>.pfr .pfrv>.pfrvv:is(#zz#zz#zz#zz,span){flex-direction:row!important;align-items:baseline!important;gap:8px}
@@ -10180,6 +10178,13 @@ html body #app .pfw:not(.pfwide) .pflist>.pfr .pfrv>:is(.pfpdq,.pfpub):is(#zz#zz
 /* (JD, Dec 21) when the list scrolls under its header, a grey line separates them instead of the top fade (rows looked shadowed) */
 html body .pfw>.pfh.mppin>.pfscroll:is(#zz#zz#zz#zz,div){border-top:1px solid transparent}
 html body .pfw>.pfh.mppin>.pfscroll.scd:is(#zz#zz#zz#zz,div){border-top-color:rgba(255,255,255,.22);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)!important;mask-image:linear-gradient(to bottom,#000 calc(100% - 30px),transparent)!important}
+/* (JD, Dec 21) DARK MODE LAYERS, one standard for the lists (Holdings was the trial): page darkest #0e1524 -> sheet #18223a -> group header band #1b2540 -> rows #243150, a hairline between header and rows. Light mode is the flip and already reads lighter inside. Item page (L2) untouched. */
+html:not([data-theme=light]) body #app a.wlrow:is(#zz#zz#zz#zz#zz#zz,a),html:not([data-theme=light]) body #app .thg a.thr:is(#zz#zz#zz#zz#zz#zz,a){background:#243150!important}
+html:not([data-theme=light]) body #app .wlgh:is(#zz#zz#zz#zz#zz#zz,div),html:not([data-theme=light]) body #app .thg>summary:is(#zz#zz#zz#zz#zz#zz,summary){background:#1b2540!important;border-bottom:1px solid rgba(255,255,255,.12)!important}
+html:not([data-theme=light]) body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz#zz#zz,div){background:#243150!important}
+html:not([data-theme=light]) body #app .blpg details.pcard>.pcb .mkgh:is(#zz#zz#zz#zz#zz#zz,div,summary,button){background:#1b2540!important}
+html:not([data-theme=light]) body #app .bkcol>.bkcb:is(#zz#zz#zz#zz#zz#zz,div){background:#243150!important}
+html:not([data-theme=light]) body #app .bkcol>.bkmh2:is(#zz#zz#zz#zz#zz#zz,div){background:#1b2540!important;border-bottom:1px solid rgba(255,255,255,.12)}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
