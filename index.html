@@ -9943,9 +9943,9 @@ html body #intm .tagsh .tgq input:is(#zz#zz#zz,input){background:transparent!imp
 html body #intm .tagsh .tgq:is(#zz#zz,label){background:var(--pg);padding:10px 16px!important;cursor:text}
 /* (JD, Dec 20 eve) a real picture shows on its own: no dark fill round it, and the drawing under it hides once it has loaded */
 html body .hasdrw>img.rimg:is(#zz#zz,img){background:transparent!important}
-html body .hasdrw.rok:is(#zz#zz,div){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
-html body .hasdrw.rok::before,html body .hasdrw.rok::after{display:none!important}
-html body .hasdrw.rok>:not(img.rimg){visibility:hidden!important}
+html body .hasdrw:is(.rok,.rld):is(#zz#zz,div){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body .hasdrw:is(.rok,.rld)::before,html body .hasdrw:is(.rok,.rld)::after{display:none!important}
+html body .hasdrw:is(.rok,.rld)>:not(img.rimg){visibility:hidden!important}
 /* the item viewer: small stand-ins (phones, Pops, cards, cabinets) grow to fill the stage instead of their list-row size */
 html body .dtgs.art .dtgart>.clfk:is(#zz#zz,div){height:100%!important;width:auto!important;display:flex;align-items:center;justify-content:center}
 html body .dtgs.art .dtgart>.clfk>*:is(#zz#zz#zz,div){max-width:none!important;height:100%!important;width:auto!important;margin:0!important}
@@ -9954,20 +9954,23 @@ html body .dtgart .hasdrw>img.rimg:is(#zz#zz#zz,img){object-position:50% 50%}
 /* (JD, Dec 20 eve) ONE PICTURE STAGE for every market: whatever its shape (tall box, wide SNES box, backglass, card), a real picture
    is fitted inside the same frame and centred both ways, on a soft neutral stage. Item page: a 300px square, top level with the title */
 html body .hasdrw>img.rimg:is(#zz#zz#zz,img){object-fit:contain!important;object-position:50% 50%!important}
-html body .hasdrw.rok:is(#zz#zz#zz,div){background:color-mix(in srgb,var(--bone) 7%,var(--pg))!important}
-html[data-theme=light] body .hasdrw.rok:is(#zz#zz#zz#zz,div){background:#EDEFF3!important}
-html body .dtgart .hasdrw.rok:is(#zz#zz#zz#zz#zz,div){background:transparent!important}
+html body .hasdrw:is(.rok,.rld):is(#zz#zz#zz,div){background:color-mix(in srgb,var(--bone) 7%,var(--pg))!important}
+html[data-theme=light] body .hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz,div){background:#EDEFF3!important}
+html body .dtgart .hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div){background:transparent!important}
 @media(min-width:761px){html body #app .ghead:is(#zz#zz,div){grid-template-columns:300px minmax(0,1fr)}}
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz,div){width:100%!important;max-width:300px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;border-radius:18px!important;overflow:hidden}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz,img){inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;border-radius:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22))}
+html body #app .ghead>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz,div){width:100%!important;max-width:300px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;border-radius:18px!important;overflow:hidden}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz,img){inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;border-radius:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22))}
 /* (JD, Dec 20 eve) phones: the item picture takes about half the card at its own shape (like the set page's Chase cards), text on the right */
 @media(max-width:760px){
-html body #app .ghead:has(>.hasdrw.rok):is(#zz#zz#zz,div){grid-template-columns:47% minmax(0,1fr)!important;column-gap:14px!important}
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz#zz,div){max-width:none!important;width:100%!important;aspect-ratio:auto!important;height:auto!important;border-radius:14px!important;display:block!important;padding:8px!important;box-sizing:border-box;margin:0!important}
-html body #app .ghead:has(>.hasdrw.rok) .gicons:is(#zz#zz#zz,div){flex-wrap:wrap!important;gap:8px!important;row-gap:10px!important}
-html body #app .ghead>.hasdrw.rok>:not(img.rimg){display:none!important}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz,img){position:static!important;display:block;width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important;border-radius:6px;filter:none}
+html body #app .ghead:has(>.hasdrw:is(.rok,.rld)):is(#zz#zz#zz,div){grid-template-columns:47% minmax(0,1fr)!important;column-gap:14px!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div){max-width:none!important;width:100%!important;aspect-ratio:auto!important;height:auto!important;border-radius:14px!important;display:block!important;padding:8px!important;box-sizing:border-box;margin:0!important}
+html body #app .ghead:has(>.hasdrw:is(.rok,.rld)) .gicons:is(#zz#zz#zz,div){flex-wrap:wrap!important;gap:8px!important;row-gap:10px!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>:not(img.rimg){display:none!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz#zz,img){position:static!important;display:block;width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important;border-radius:6px;filter:none}
 }
+/* (JD, Dec 20 eve) a new real picture fades in on the stage; one already seen shows at once */
+html body .hasdrw.rld>img.rimg:is(#zz#zz#zz,img){opacity:0}
+html body .hasdrw>img.rimg:is(#zz#zz,img){transition:opacity .18s ease}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10077,8 +10080,14 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
  d=svgU(d);gen=svgU(gen);
  let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
  if(m==='real'&&url&&!(src&&imgOff(mk,src))){const sf=url.startsWith('sf:')?url.slice(3).split('|'):null;
-  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt="" loading="lazy" decoding="async"${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`)}
+  /* (JD, Dec 20 eve) no flash: a picture already seen draws at once with no drawing under it; a new one loads on the plain stage and fades in */
+  if(!sf){const ok=(window.__ckok||(window.__ckok=new Set())).has(url);h=h.replace('class="hasdrw ',`class="hasdrw ${ok?'rok':'rld'} `)}
+  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt=""${(window.__ckok&&window.__ckok.has(url))?' decoding="sync"':' loading="lazy" decoding="async"'}${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="(window.__ckok||(window.__ckok=new Set())).add(this.getAttribute('src'));var p=this.parentNode;if(p){p.classList.remove('rld');p.classList.add('rok')}" onerror="var p=this.parentNode;if(p)p.classList.remove('rld');this.remove()"></div>`)}
  return h}
+/* (JD, Dec 20 eve) no flash on re-render: a real picture inserted again (cached HTML, back navigation) is marked ready before the screen
+   paints if the browser already has it, so its drawing never shows for a frame */
+{const ok=()=>window.__ckok||(window.__ckok=new Set()),up=i=>{const p=i.parentNode;if(!p||!p.classList||!p.classList.contains('rld'))return;if(ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth)){p.classList.remove('rld');p.classList.add('rok')}};
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))up(n);else if(n.querySelectorAll)n.querySelectorAll('.hasdrw.rld>img.rimg').forEach(up)}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
