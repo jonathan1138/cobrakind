@@ -3760,3 +3760,6 @@ on an older copy when he recorded it.
 - Phones only (≤760px), `.pubk .bkrow3`: sections stacked with 18px gaps; section title (`.bkmh2`, tap to fold) sits above its own outlined box; inside, `.bkr2` (lots/want lots) and `.bkli` (listings) are flush rows with hairlines; `.bklab` labels padded 16px; outlines drawn by `::after` on top.
 - Holdings `.pflist` (any basket's item list): one outlined list, rows flush with hairlines, `.pfrf` radius 0. Touch swipe on a row still opens Sell/Remove (checked with CDP touch).
 - dec15f and portfolio_sheet row-swipe line fail/print the same before and after (stale expectations / mouse drag).
+
+### Dec 21 (17) Baskets switched to option B — version 1797876524-9a9d
+- JD: "go with B instead and make sure to border between items". Each `.pubk .bkrow3>.bkcol` is its own rounded box (#18223a, outline via ::after, 14px gaps), header band `.bkmh2` inside the top with a line under it; rows `.bkr2`/`.bkli` flush with a 1px rgba(255,255,255,.14) line between each (and above each later `.bklab`). Holdings lines raised to .14, outline .2. Fold, reload-fold and row swipe checked.
