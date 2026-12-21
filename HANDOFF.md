@@ -3779,3 +3779,4 @@ on an older copy when he recorded it.
 - (29) version 1797884231-0298: that Add button's border toned down to a soft grey, 1px rgba(255,255,255,.3) (flips to a soft grey in light mode).
 - (30) version 1797884493-5a61: phones: intro text (`p.lede`) under the Baskets header (`.bkhero`) and the Markets "Every market, both sides." block (`.hubhd`, home's copy too) 15px → 13.5px / 1.45.
 - (31) version 1797884758-9ce8: home (#welcome, `.hubhd.hmhub`) intro text back to 15px — the 13.5px rule now uses `.hubhd:not(.hmhub)`; Markets and Baskets keep 13.5px.
+- (32) version 1797884935-4ace: All my stuff cards (Your baskets + page top card), dark mode → graphite #1f2329 (mock colour 3).
