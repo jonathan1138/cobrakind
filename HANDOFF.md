@@ -3769,3 +3769,4 @@ on an older copy when he recorded it.
 - (19) version 1797877273-1b47: JD switched to colour 10, black glass: dark `section.bkall2` background #0c1018.
 - (20) version 1797877746-27f3: JD switched to colour 11, steel blue (linear-gradient(160deg,#2b4460,#1a2a3d)), dark mode only, on both `section.bkall2` (Your baskets) and the All my stuff page top card `.pfw.isall>section.pfb` (phone + desktop). Other baskets' top cards unchanged.
 - (21) version 1797877863-d1e8: JD switched to colour 12, warm bronze (linear-gradient(160deg,#3d2f1c,#221a10)) on the same two cards, dark mode only.
+- (22) version 1797878426-9869: Blotter (`.blpg details.pcard`): border/box-shadow off, one outline drawn by ::after on top (header band no longer hides it), line under the header and between every row/market; row area graphite #262a33, market headers #323743 (dark); light mode #0d0f14 / #1b1e25.
