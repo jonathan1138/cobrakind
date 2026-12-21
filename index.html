@@ -10147,6 +10147,16 @@ html body #app .pubk>.pfh.pug>.pfhh>.bkpunw>.bkpun.w:is(#zz#zz#zz,button){order:
 html body #app .hban:is(#zz#zz#zz#zz,div,section,header){background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
 html body #app .hban::before,html body #app .hban::after{display:none!important}
 }
+/* (JD, Dec 21) phones: the Baskets sheet head is gone (no title, no buttons); Want Lot / Sell Lot ride in the Lots header as pills like
+   Collections' Add (gold and cyan text); Collections' Add has green text in dark mode */
+@media (max-width:760px){
+html body #app .pubk>.pfh.pug>.pfhh.bkhhnone:is(#zz#zz#zz,div){display:none!important}
+html body #app .pubk .bkc2>.bkmh2>.bkpunw.inlots:is(#zz#zz#zz#zz,span){display:flex!important;gap:6px;margin-left:auto!important;flex:none;width:auto!important;justify-content:flex-end!important}
+html body #app .pubk .bkc2>.bkmh2>.bkpunw.inlots>.bkpun:is(#zz#zz#zz#zz,button){order:0!important;display:inline-flex;align-items:center;gap:3px;padding:3px 9px!important;min-height:0!important;height:auto!important;border-radius:999px!important;font:700 12.5px Inter,sans-serif!important;background:rgba(217,217,217,.12)!important;border:1px solid rgba(217,217,217,.55)!important;box-shadow:none!important;white-space:nowrap}
+html body #app .pubk .bkc2>.bkmh2>.bkpunw.inlots>.bkpun.w:is(#zz#zz#zz#zz,button){order:-1!important;color:var(--cobra)!important}
+html body #app .pubk .bkc2>.bkmh2>.bkpunw.inlots>.bkpun.s:is(#zz#zz#zz#zz,button){color:var(--kind)!important}
+}
+html:not([data-theme=light]) body #app .bkmh2 .bknew2[data-stadd]:is(#zz#zz#zz#zz#zz#zz#zz,button){color:#4ADE80!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -17440,9 +17450,11 @@ async function viewCollections(){
  {const W0=app.querySelector('.w.bkw2');if(W0&&(!wide||deskCards())){const sum=L=>L.reduce((t,c)=>t+((CC.get(c.id)||{}).fairLive||0),0);
   puSheet({parent:W0,cls:'pubk',top:[W0.querySelector('.clhead')],icon:ckMarkSm(),title:'Your baskets',count:(A?1:0)+SL.length+WL.length,
    right:'<span class="bkpunw"><button type="button" class="bkpun s" data-newcoll="1">＋ Sell Lot</button><button type="button" class="bkpun w" data-newwant="1">＋ Want Lot</button></span>',summary:'',
-   body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))})}}
- app.querySelectorAll('.pfhh [data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
- app.querySelectorAll('.pfhh [data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
+   body:[...W0.children].filter(e=>!e.classList.contains('pugw')&&!e.classList.contains('clhead'))});
+    /* (JD, Dec 21) phones: Want Lot and Sell Lot leave the sheet's head and sit in the Lots section's header, styled like Collections' Add */
+    if(!wide){const lh=W0.querySelector('.bkc2>.bkmh2'),bw=W0.querySelector('.pubk .pfhh>.bkpunw');if(lh&&bw){bw.classList.add('inlots');lh.appendChild(bw);const hh=W0.querySelector('.pubk .pfhh');if(hh)hh.classList.add('bkhhnone')}}}}
+ app.querySelectorAll('.bkpunw [data-newcoll]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},''));
+ app.querySelectorAll('.bkpunw [data-newwant]').forEach(b=>b.onclick=()=>openNewColl(id=>{NAV.h='basket-'+id},'',{side:'want'}));
 }
 /* a collection card opens the member's Collection tab */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-ucoll]');if(a)st.memTabNext='colls'},true);
