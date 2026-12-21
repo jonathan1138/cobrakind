@@ -3767,3 +3767,4 @@ on an older copy when he recorded it.
 ### Dec 21 (18) All my stuff card colour — version 1797877186-9e7f
 - Mock of 12 dark colours: `tools/mock/col21/` (mock.png, shot.py). JD picked 8: dark mode `section.bkall2` = linear-gradient(160deg,#16402f,#0f2620). Light mode unchanged.
 - (19) version 1797877273-1b47: JD switched to colour 10, black glass: dark `section.bkall2` background #0c1018.
+- (20) version 1797877746-27f3: JD switched to colour 11, steel blue (linear-gradient(160deg,#2b4460,#1a2a3d)), dark mode only, on both `section.bkall2` (Your baskets) and the All my stuff page top card `.pfw.isall>section.pfb` (phone + desktop). Other baskets' top cards unchanged.
