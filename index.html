@@ -10130,9 +10130,11 @@ html body #app .hban .hchips>:is(.hcn,:last-child:nth-child(odd)):is(#zz#zz#zz,s
 @media (min-width:761px){
 html body #app .hban .hchips>*:is(#zz#zz#zz,span,button,a){min-width:150px;justify-content:center}
 }
-/* (JD, Dec 21) dark mode: All my stuff's Add / Add items button is green text on a see-through white, with a white border */
-html:not([data-theme=light]) body #app .pfw.isall>section.pfb .pfadd:is(#zz#zz#zz#zz#zz,button){background:rgba(255,255,255,.1)!important;color:#4ADE80!important;border:1.5px solid rgba(255,255,255,.85)!important;box-shadow:none!important}
-html:not([data-theme=light]) body #app .pfw.isall>section.pfb .pfadd:is(#zz#zz#zz#zz#zz,button) svg{color:#4ADE80!important;stroke:currentColor}
+/* (JD, Dec 21) All my stuff's Add / Add items button: green text on a see-through background with a white border (light mode's
+   colour flip turns them dark green and dark); on phones the empty card's Add items is half width, at the right */
+html body #app .pfw.isall>section.pfb .pfadd:is(#zz#zz#zz#zz#zz,button){background:transparent!important;color:#4ADE80!important;border:1.5px solid rgba(255,255,255,.85)!important;box-shadow:none!important}
+html body #app .pfw.isall>section.pfb .pfadd:is(#zz#zz#zz#zz#zz,button) :is(span,svg){color:#4ADE80!important;background:transparent!important}html body #app .pfw.isall>section.pfb .pfadd:is(#zz#zz#zz#zz#zz,button) svg *{stroke:#4ADE80!important}
+@media (max-width:760px){html body #app .pfw.isall>section.pfb:has(.pfempty0) .pfadd:is(#zz#zz#zz#zz#zz,button){flex:0 0 50%!important;width:50%!important;max-width:50%!important;margin-left:auto!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
