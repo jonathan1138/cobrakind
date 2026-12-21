@@ -10007,6 +10007,20 @@ html body #app .hmcm ol.hmsteps3>.hmarr:is(#zz,i){height:30px}
 html body #app .hmcm ol.hmsteps3>.hmarr svg:is(#zz,svg){transform:rotate(90deg)}
 html body .hmhero h1:is(#zz,h1){font-size:60px}
 @media (max-width:760px){html body .hmhero h1:is(#zz,h1){font-size:38px}}
+/* (JD, Dec 21: "title / game font doesn't need to be that big, go a step or two down everywhere") iPhone never enlarges text on its
+   own, and item names and titles step down 1-2px (banners ~15%) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html body #app .ghead .gi h1:is(#zz#zz#zz#zz,h1){font-size:17px!important}
+@media(min-width:761px){html body #app .ghead .gi h1:is(#zz#zz#zz#zz,h1){font-size:24px!important}}
+html body #app .lbl>b:is(#zz#zz#zz,b){font-size:14px!important}
+html body #app .wli>b:is(#zz#zz#zz,b){font-size:13.5px!important}
+html body #app .wlrow>.wsx>:is(.wsa,.wsb)>b:is(#zz#zz#zz,b){font-size:14px!important}
+html body #app .thl a.thr>span>b:is(#zz#zz#zz,b),html body #app .thl a.thr b:first-of-type:is(#zz#zz#zz,b){font-size:13.5px!important}
+html body #app :is(.hban,.htx)>h1:is(#zz#zz#zz,h1),html body #app .hban>div>h1:is(#zz#zz#zz,h1){font-size:32px!important}
+html body #app .mhl>h1:is(#zz#zz#zz,h1),html body #app .mhl h1:is(#zz#zz#zz,h1){font-size:20px!important}
+html body #app .bkexmt>b:is(#zz#zz#zz,b){font-size:15.5px!important}
+html body #app h2.pfgrab:is(#zz#zz#zz,h2){font-size:16px!important}
+html body #app .tctop>b:is(#zz#zz#zz,b){font-size:15.5px!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10154,7 +10168,7 @@ const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
 function hwObj(p,j,big){return imgShow(hwObjD(p,j,big),'hw',()=>hwDraw(p,j))}
-function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const f=artReady('pinball'),A=IMGART.pinball,a=A&&A[m.i];return artTag(imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])?'vpinmediadb':'vps'):null),f,()=>pinObj(m,big))}
+function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const f=artReady('pinball'),A=IMGART.pinball,a=A&&A[m.i];return artTag(imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}${big&&/c/.test(a[5]||'')?'-cab':''}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])||(big&&/c/.test(a[5]||''))?'vpinmediadb':'vps'):null)/* (JD, Dec 21) the item page shows the machine itself (cabinet render) when there is one; cards keep the backglass */,f,()=>pinObj(m,big))}
 function fkObj(m,big){return imgShow(fkObjD(m,big),'funko',()=>popDraw(m,m.l,fkNum(m)))}
 function fxObj(m,big){return imgShow(fxObjD(m,big),'funko_more',()=>popDraw(m,FXT[m.k]?FXT[m.k].n:m.l,''))}
 function carObj(e,big){const f=artReady('cars'),A=IMGART.cars,a=A&&A[e.s];return artTag(imgShow(carObjD(e,big),'cars',()=>carDraw(e),a&&imgBase()?`${imgBase()}/cars/${e.s}.webp`:null,a?'wikimedia':null),f,()=>carObj(e,big))}

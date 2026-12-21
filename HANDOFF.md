@@ -3687,3 +3687,15 @@ JD: "No, not what we want. Keep image to left of text and use the area to the le
 markets looked good, now they look bad" (N64-style wide boxes were caught too). The `.wide` layout (CSS + ckWide script) is removed.
 Options mocked in `tools/mock/bg21/` (mock.png, shot.py injects CSS): A left panel stretched to the text's height, picture centred;
 B 60/40 wider column for wide pictures + stretched; C picture covers the stretched panel (crops the sides). Waiting for a pick.
+
+### Dec 21 (5) — pinball item page shows the machine; titles a step smaller (live 1797864151-3cf2)
+- JD: "scrape again for images other than backglass, like the machine itself". We already hold cabinet renders for 847 of the 1,239
+  machines with pictures (`pinball/<ipdb>-cab.webp`, flagged `c` in `data/art/pinball.json` field 5). `pinObj(m,true)` (the item page
+  hero) now loads `-cab` when there is one; cards keep the backglass. The other ~5,000 machines still need a source: OPDB API token
+  (free sign-up; images include cabinet/backglass/playfield; check its image terms) or IPDB permission. The workspace can't reach
+  either; a script on JD's Mac like thumbs.py would fetch them.
+- JD: "title / game font doesn't need to be that big, a step or two down everywhere": item page title 19→17 (desktop 24), card names
+  15→14, Watchlist names 14→13.5 and prices 15→14, chat names 14.5→13.5, page banners 37→32, market hero 22.6→20, shelf heads 17→15.5,
+  sheet titles 17→16, Pokémon top 17→15.5. Also `-webkit-text-size-adjust:100%` (the page didn't stop iPhone enlarging text; JD's
+  screenshots read ~15-20% bigger than Chrome's).
+- Checks: err, err_light, fonts, mgr (flaky sort once, passes on rerun); hero_sweep fails 66 on the old version too (pre-existing).
