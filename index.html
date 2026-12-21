@@ -9978,6 +9978,16 @@ html body.ckrest :is(.hotb.mpb,.mppanel,.pfh,.pug,.l2sheet,.mpband .hotb,.lfx,.l
    docked, its edge is a plain soft line */
 html:not([data-theme=light]) body #band.mpband .hotb.mpb.attop{background:linear-gradient(#18223a,#18223a) padding-box,linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)) border-box!important}
 html[data-theme=light] body #band.mpband .hotb.mpb.attop{background:linear-gradient(#000,#000) padding-box,linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)) border-box!important}
+/* (JD, Dec 20) the item page's picture opens in the photo viewer at its own shape */
+html body #app .ghead>.hasdrw{cursor:zoom-in}
+.zin .zraw{position:absolute;inset:0;border-radius:10px;overflow:hidden}
+.zin .zraw>img,.zin .zraw>svg{display:block;width:100%;height:100%;object-fit:contain}
+html[data-theme=light] .zin .zraw>svg{filter:invert(1) hue-rotate(180deg)}
+/* (JD, Dec 20) listing and basket slides: a real picture fills its frame, centred (a listing-photo rule had held it at its own pixel
+   size in the top left corner), on the slide itself with no grey stage behind it */
+html body .ppart .hasdrw>img.rimg:is(#zz#zz#zz#zz,img){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:50% 50%!important}
+html body .ppart .hasdrw.rok:is(#zz#zz#zz,div){background:transparent!important;box-shadow:none!important;width:100%!important;max-width:none!important;height:100%!important;transform:none!important;flex:none!important}
+html body .cv .ppart:has(>.hasdrw.rok):is(#zz#zz#zz,div){padding:26px 26px 104px!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -13981,6 +13991,13 @@ function loadSaved(){try{return new Set(JSON.parse(localStorage.getItem('ck-save
 function saveSaved(){try{localStorage.setItem('ck-saved',JSON.stringify([...st.saved]))}catch(e){}}
 const ICON_SAVE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 H17.5 V20.5 L12 16.5 L6.5 20.5 Z"/></svg>';
 const ICON_SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15 V3.5 M7.5 8 L12 3.5 L16.5 8 M5 12.5 V20 H19 V12.5"/></svg>';
+/* (JD, Dec 20) tap the item page's picture: it opens in the photo viewer at its own shape, to inspect. Pinch or double-tap to zoom,
+   swipe down (or up) to close */
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const h=t.closest('body>#app .ghead>.hasdrw');if(!h||t.closest('a,button,input,select,label'))return;
+ const ttl=((app.querySelector('.ghead h1')||{}).textContent||'').trim();let it=null;
+ const im=h.querySelector('img.rimg');if(im&&h.classList.contains('rok')&&im.naturalWidth)it={raw:1,ar:im.naturalHeight/im.naturalWidth,mw:Math.max(320,im.naturalWidth*1.5),html:`<img src="${esc(im.getAttribute('src'))}" alt="${esc(ttl)}">`};
+ else{const sv=h.querySelector('.drwov svg');if(sv){const vb=(sv.getAttribute('viewBox')||'0 0 4 3').split(/[\s,]+/).map(Number);it={raw:1,ar:(vb[3]||3)/(vb[2]||4),html:sv.outerHTML}}}
+ if(!it)return;e.preventDefault();it.cap=ttl;openZoom([it],0)});
 function openZoom(SL,start,onClose){
  const prevF=document.activeElement;let i=start,z=1;const N=SL.length;
  const el=document.createElement('div');el.className='zbox';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Photo viewer');
@@ -13990,9 +14007,9 @@ function openZoom(SL,start,onClose){
  <div class="zctl"><button type="button" data-zz="-1" aria-label="Zoom out">−</button><span id="zlv">100%</span><button type="button" data-zz="1" aria-label="Zoom in">+</button></div>`;
  document.body.appendChild(el);document.documentElement.classList.add('zopen');
  const stg=el.querySelector('#zst'),zin=el.querySelector('#zin');
- const base=()=>{const cs=getComputedStyle(stg);const w=stg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=stg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);return Math.max(120,Math.min(w,h*4/3))};
- const paint=()=>{zin.innerHTML=`<div class="cvbox zcv" style="--gt:${SL[i].bg}"><div class="cv">${SL[i].html}</div></div>`;size();el.querySelector('#zc').textContent=N>1?`${i+1} / ${N}`:'';el.querySelector('#zcap').textContent=SL[i].cap||'';el.querySelectorAll('[data-zn]').forEach(b=>b.disabled=(+b.dataset.zn<0?i===0:i===N-1))};
- const size=()=>{const W=base()*z;zin.style.width=W+'px';zin.style.height=W*.75+'px';const bx=zin.firstElementChild;if(bx)bx.style.setProperty('--k',W/800);el.querySelector('#zlv').textContent=Math.round(z*100)+'%';el.classList.toggle('zoomed',z>1)};
+ const ar=()=>SL[i].ar||.75;const base=()=>{const cs=getComputedStyle(stg);const w=stg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=stg.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);return Math.max(120,Math.min(w,h/ar(),SL[i].mw||1e9))};
+ const paint=()=>{zin.innerHTML=SL[i].raw?`<div class="zraw">${SL[i].html}</div>`:`<div class="cvbox zcv" style="--gt:${SL[i].bg}"><div class="cv">${SL[i].html}</div></div>`;size();el.querySelector('#zc').textContent=N>1?`${i+1} / ${N}`:'';el.querySelector('#zcap').textContent=SL[i].cap||'';el.querySelectorAll('[data-zn]').forEach(b=>b.disabled=(+b.dataset.zn<0?i===0:i===N-1))};
+ const size=()=>{const W=base()*z;zin.style.width=W+'px';zin.style.height=W*ar()+'px';const bx=zin.firstElementChild;if(bx)bx.style.setProperty('--k',W/800);el.querySelector('#zlv').textContent=Math.round(z*100)+'%';el.classList.toggle('zoomed',z>1)};
  const setZ=(nz,cx,cy)=>{nz=Math.max(1,Math.min(4,nz));if(nz===z)return;const r=stg.getBoundingClientRect();cx=cx??r.left+r.width/2;cy=cy??r.top+r.height/2;
   const zr=zin.getBoundingClientRect();const fx=(cx-zr.left)/zr.width,fy=(cy-zr.top)/zr.height;z=nz;size();
   const nr=zin.getBoundingClientRect();stg.scrollLeft+=(nr.left+fx*nr.width)-cx;stg.scrollTop+=(nr.top+fy*nr.height)-cy};
