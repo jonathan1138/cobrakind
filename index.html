@@ -20084,6 +20084,22 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  document.addEventListener('load',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.classList.contains('rimg'))mk(i)},true);
  const all=()=>document.querySelectorAll('.ghead>.hasdrw>img.rimg').forEach(i=>{if(i.complete)mk(i)});addEventListener('ck:routed',()=>{all();setTimeout(all,300)});
  window.ckWide=mk})();
+/* LANG NET (JD, Dec 21: "just add it everywhere"): every form that calls langBlock itself keeps doing so; this catches any that does
+   not. Before a button that posts, sends or saves (by its words), or Enter in a one-line field, every filled text field of that
+   form/sheet goes through the same check (search boxes, prices, numbers, emails and phones are left alone). Words of the page's or
+   sheet's own titles are allowed (an item's real name) */
+(()=>{const ACT=/^(post|send|save|start|submit|list|publish|add|create|go live|confirm|make|offer|counter|update|rename|request|ask|set|share|reply|review|rate|apply|join|done|ok|place|sell|buy|propose|continue|next|finish|leave|write)\b/i,
+  NO=/^(cancel|close|back|delete|remove|no\b|not now|not yet|archive|decline|search|filter|clear|skip|undo|reset|log ?out|sign out)/i;
+ const TX=e=>e.isConnected&&!e.readOnly&&!e.disabled&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&/^(text|)$/i.test(e.getAttribute('type')||'')))&&!/^(decimal|numeric|tel|email|search|url)$/i.test(e.inputMode||'')&&String(e.value||'').trim()&&e.getClientRects().length&&!e.closest('.ckunder,.ckpushl,.ulapp');
+ const root=b=>{let C=b;while(C&&C!==document.body){if(C.matches('.modal,.dsbg,#app,#compose,.cbar')||[...C.querySelectorAll('input,textarea')].some(TX))return C;C=C.parentElement}return null};
+ const check=(b,verb,ev)=>{if(typeof langBlock!=='function')return;const C=root(b);if(!C)return;const F=[...C.querySelectorAll('input,textarea')].filter(TX);if(!F.length)return;
+  const allow=[...C.querySelectorAll('h1,h2,h3,.sheethd')].map(x=>x.textContent).join(' ')+' '+((document.querySelector('body>#app .ghead h1')||{}).textContent||'');
+  if(langBlock(C,F.map(e=>[e]),{verb,allow})){ev.preventDefault();ev.stopImmediatePropagation()}};
+ const vb=t=>/send|reply|write/i.test(t)?'send':/save|update|rename|set|done|ok|finish/i.test(t)?'save':'post';
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,[role=button],input[type=submit],a[data-act]');if(!b||b.disabled||b.closest('.ckunder,.ulapp'))return;
+  const t=(b.getAttribute('aria-label')||b.textContent||b.value||'').replace(/\s+/g,' ').trim();if(!t||NO.test(t)||!ACT.test(t))return;check(b,vb(t),e)},true);
+ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing)return;const f=e.target;if(!f||f.tagName!=='INPUT'||!TX(f))return;check(f,'save',e)},true);
+})();
 /* KEYBOARD KEEPER (JD, Dec 20 night: "any click to keyboard fields anywhere in app should bring that portion to screen front and
    center above keyboard with some room to spare"). Phones only, every text field in the app (chat's message box has its own).
    - In a pop-up (ticket, sheet, dialog: .modal / .dsbg) the pop-up is fitted into what you can see above the keyboard while you

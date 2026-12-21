@@ -3672,3 +3672,12 @@ err_light, swipestart (1×: first move 89ms, biggest step 12px).
 - **Home:** hero title 60px desktop / 38px phone; Basket Management steps use the From want to deal style (`.hmsteps.hmsteps3`,
   outlined numbers, cards, arrows, one column), "Post it" text fixed. Intro text: 4 shorter options sent to JD, waiting for a pick.
 - **Chips:** Watchlist header Watching first; Messages header Active, Unread / Your turn, Done deals.
+
+### Dec 21 (3) — bad-language check on every form; simpler logo options (live 1797862795-90d8)
+- Item 21 of the open list was out of date: chat (`#cmsg`), new market (`#nmname`…) and catalog additions (`#acn`, `#ncn`) already
+  called `langBlock` (27 call sites). JD: "just add it everywhere": LANG NET (before KEYBOARD KEEPER) runs `langBlock` on every filled
+  text field of the form/sheet before any button whose words post/send/save (ACT list; cancel/close/delete/search… excluded) and on
+  Enter in one-line fields. Skips search, number/price, email, phone, url fields and page copies; allows words of the page's/sheet's
+  own titles. Check `dec21/langnet.py` (chat, sign-up name, rename prompt, new market blocked; search not). Chat/deal flows pass.
+- Logo (item 22): four simplified marks for the header/tab mocked at real sizes in `tools/mock/mark21/` (index.html + mock.png).
+  Waiting for JD's pick; the phone header shows the menu icon + wordmark, the mark is used on desktop, the favicon and home.
