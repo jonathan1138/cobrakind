@@ -10160,6 +10160,10 @@ html:not([data-theme=light]) body #app .bkmh2 .bknew2[data-stadd]:is(#zz#zz#zz#z
 /* (JD, Dec 21) the price sheet keeps the height it took over (or grew to): its buttons stay at the bottom edge */
 html body #intm>.sheet.glv:is(#zz#zz,div){display:flex!important;flex-direction:column}
 html body #intm>.sheet.glv>.sheetft:is(#zz#zz,div){margin-top:auto!important}
+/* (JD, Dec 21: "these toasts block us") the toast is a full-width bar right under the header that stands out (gold, dark text),
+   instead of a white pill over the middle of the screen; it never takes taps */
+html body .toast:is(#zz#zz#zz,div){left:0!important;right:0!important;top:var(--ckhd,56px)!important;bottom:auto!important;width:auto!important;max-width:none!important;transform:translateY(-6px)!important;border-radius:0!important;background:#F5B82E!important;color:#14110a!important;padding:11px 16px!important;font:600 14px/1.35 Inter,sans-serif!important;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)!important;z-index:9999!important;pointer-events:none!important}
+html body .toast.on:is(#zz#zz#zz,div){transform:none!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
