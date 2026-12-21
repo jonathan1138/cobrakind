@@ -3795,3 +3795,4 @@ on an older copy when he recorded it.
 - Search row tone mock: tools/mock/sr21/mock.png (now #18223a, down 1-3, up 1-3; rows = .srres/.srlist background). Awaiting pick.
 - (45) version 1797892219-b00b: Search rows (.srres/.srlist) #1b2640 in dark mode (Up 1 of tools/mock/sr21); light unchanged.
 - (46) version 1797892959-6185: Search rows now Down 1 #161f36 in dark mode (Up 1 tried first).
+- Layering mock (dark mode, rows lighter than sheet #18223a): tools/mock/lay21/mock.png — Now #141d33 vs Lighter A #1c2741 vs Lighter B #202c48 on Holdings, Watchlist, Messages. Light mode already lighter-inside (it is the flip). Awaiting pick.
