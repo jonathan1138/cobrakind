@@ -10007,14 +10007,6 @@ html body #app .hmcm ol.hmsteps3>.hmarr:is(#zz,i){height:30px}
 html body #app .hmcm ol.hmsteps3>.hmarr svg:is(#zz,svg){transform:rotate(90deg)}
 html body .hmhero h1:is(#zz,h1){font-size:60px}
 @media (max-width:760px){html body .hmhero h1:is(#zz,h1){font-size:38px}}
-/* (JD, Dec 21: "fix the backglass on L2, so much space below the image") phones: a wide picture (backglass, a playfield shot, a
-   console) spans the whole card above the title instead of sitting in a half-width column with empty space under it; tall box art
-   keeps the side-by-side layout. .wide is set when the picture loads (ckWide) */
-@media(max-width:760px){
-html body #app .ghead:has(>.hasdrw.rok.wide):is(#zz#zz#zz#zz,div){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"art" "info" "figs" "seg" "gp"!important;row-gap:14px!important}
-html body #app .ghead>.hasdrw.rok.wide:is(#zz#zz#zz#zz#zz#zz,div){grid-column:1/-1!important;padding:10px!important}
-html body #app .ghead>.hasdrw.rok.wide>img.rimg:is(#zz#zz#zz#zz#zz#zz,img){max-height:300px;margin:0 auto}
-}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -20079,11 +20071,6 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
  b.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();b.hidden=true}})();
-/* (JD, Dec 21) the item page's picture is marked .wide when it is clearly wider than tall (backglass), for the phone layout */
-(()=>{const mk=i=>{try{const h=i.closest('.ghead>.hasdrw');if(!h||!i.naturalWidth)return;h.classList.toggle('wide',i.naturalWidth>i.naturalHeight*1.12)}catch(e){}};
- document.addEventListener('load',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.classList.contains('rimg'))mk(i)},true);
- const all=()=>document.querySelectorAll('.ghead>.hasdrw>img.rimg').forEach(i=>{if(i.complete)mk(i)});addEventListener('ck:routed',()=>{all();setTimeout(all,300)});
- window.ckWide=mk})();
 /* LANG NET (JD, Dec 21: "just add it everywhere"): every form that calls langBlock itself keeps doing so; this catches any that does
    not. Before a button that posts, sends or saves (by its words), or Enter in a one-line field, every filled text field of that
    form/sheet goes through the same check (search boxes, prices, numbers, emails and phones are left alone). Words of the page's or

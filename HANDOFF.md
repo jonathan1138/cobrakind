@@ -3681,3 +3681,9 @@ err_light, swipestart (1×: first move 89ms, biggest step 12px).
   own titles. Check `dec21/langnet.py` (chat, sign-up name, rename prompt, new market blocked; search not). Chat/deal flows pass.
 - Logo (item 22): four simplified marks for the header/tab mocked at real sizes in `tools/mock/mark21/` (index.html + mock.png).
   Waiting for JD's pick; the phone header shows the menu icon + wordmark, the mark is used on desktop, the favicon and home.
+
+### Dec 21 (4) — full-width item picture reverted (live 1797862953-1044)
+JD: "No, not what we want. Keep image to left of text and use the area to the left for the image in full. Revert that change: other
+markets looked good, now they look bad" (N64-style wide boxes were caught too). The `.wide` layout (CSS + ckWide script) is removed.
+Options mocked in `tools/mock/bg21/` (mock.png, shot.py injects CSS): A left panel stretched to the text's height, picture centred;
+B 60/40 wider column for wide pictures + stretched; C picture covers the stretched panel (crops the sides). Waiting for a pick.
