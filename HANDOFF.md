@@ -3724,3 +3724,6 @@ Checks: err, err_light, fonts; screenshots phone dark/light, desktop.
 ### Dec 21 (9) — Markets page line (live 1797867681-7b59)
 JD: the Markets page block now reads "Go to it! For what you want or what you have, find your Market. Each market shows what people want
 on the left and what they have on the right." (`hubHead`, non-aggregator tab; full stop added at the end).
+
+### Dec 21 (10) — home block first line centred on phones (live 1797867773-e85a)
+`.hmhub .lede>.hmc1` (block; centred at ≤760px) holds "See what people want…side by side."; the second line stays left-aligned.

@@ -10025,6 +10025,9 @@ html body #app .tctop>b:is(#zz#zz#zz,b){font-size:15.5px!important}
 /* (JD, Dec 21) home opens with the Markets page block (.hmhub); the hero below keeps the buttons and the sample market, close under it */
 html body #app .hmhub+.hm>.hmhero:is(#zz#zz,section){padding-top:14px!important;align-items:start!important}
 html body #app .hmhub+.hm>.hmhero>.hmht:is(#zz#zz,div){align-self:start!important;padding-top:4px}
+/* (JD, Dec 21) home block: the first line on its own line, centred on phones; the second line as it is */
+html body #app .hmhub .lede>.hmc1:is(#zz,span){display:block}
+@media(max-width:760px){html body #app .hmhub .lede>.hmc1:is(#zz,span){text-align:center}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -16198,7 +16201,7 @@ async function viewWelcome(){
  /* (JD, Dec 21) the home page opens with the same block as the Markets page: "Every market, both sides." in its card with the mark,
     and a short line; the buttons and the sample market follow */
  const HMK=(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckw$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
- app.innerHTML=`<div class="w hero solo hubhd hmhub${HMK?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">See what people want and what people have, side by side.<br>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p></div>${HMK}</div>
+ app.innerHTML=`<div class="w hero solo hubhd hmhub${HMK?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede"><span class="hmc1">See what people want and what people have, side by side.</span>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p></div>${HMK}</div>
 <div class="w hm">
  <section class="hmhero">
   <div class="hmht">
