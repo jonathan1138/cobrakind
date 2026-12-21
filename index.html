@@ -10075,6 +10075,13 @@ function pkVendor(c,a,big){const t=PKTD&&PKTD[c.s.id];if(!t||!a||!a[0])return nu
 function mtgVendor(c,big){const id=sfGet(c.s.code,c.cn);if(id==='')return null;if(id)return sfUrl(id,big);return 'sf:'+d2b(c.s.code,32)+'|'+c.s.code+'/'+c.cn+(big?'|1':'')}
 const imgOff=(mk,src)=>!!(IMGP.off[mk+':'+src]||IMGP.off['*:'+src]);
 const imgBase=()=>window.CK_IMG&&CK_IMG.base?String(CK_IMG.base).replace(/\/+$/,''):'';
+/* (JD, Dec 20) small copies for cards and rows: full-size scans on every card ran iPhone Safari out of memory (the tab reloaded). Where
+   <base>/thumbs/<folder>/ exists (tools/art/thumbs.py makes it and puts a marker _ok.webp in each folder) cards use the small copy;
+   the item page picture, listing slides and the photo viewer use the full one. A folder is checked once a visit; the last answer is kept */
+const TH=(()=>{let a=[];try{a=JSON.parse(localStorage.getItem('ck-thumbs')||'[]')}catch(e){}return new Set(Array.isArray(a)?a:[])})();
+{const b=imgBase();if(b)['mtg','pokemon','pinball','games','arcade'].forEach(f=>{const im=new Image();const save=()=>{try{localStorage.setItem('ck-thumbs',JSON.stringify([...TH]))}catch(e){}};
+ im.onload=()=>{if(!TH.has(f)){TH.add(f);save()}};im.onerror=()=>{if(TH.has(f)){TH.delete(f);save()}};im.src=b+'/thumbs/'+f+'/_ok.webp'})}
+const thumbUrl=u=>{const b=imgBase();if(!b||!u||u.indexOf(b+'/')!==0)return u;const r=u.slice(b.length+1);return TH.has(r.split('/')[0])?b+'/thumbs/'+r:u};
 const IMGART={};
 /* Dec 10 (audit): picture lists load in small pieces, only for what a page shows: one file per platform for games
    (data/art/g, gm), 16 and 64 buckets by set for Pokémon and Magic (pk, mt; same sum-of-char-codes rule as d2b), and the
@@ -10100,13 +10107,16 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
  let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
  if(m==='real'&&url&&!(src&&imgOff(mk,src))){const sf=url.startsWith('sf:')?url.slice(3).split('|'):null;
   /* (JD, Dec 20 eve) no flash: a picture already seen draws at once with no drawing under it; a new one loads hidden over its drawing and swaps in when it arrives; one that failed is not asked for again, so its drawing just shows */
+  const fu=url;if(!sf)url=thumbUrl(url);
   if(!sf&&window.__ckbad&&window.__ckbad.has(url))return h;
   if(!sf){const ok=(window.__ckok||(window.__ckok=new Set())).has(url);h=h.replace('class="hasdrw ',`class="hasdrw ${ok?'rok':'rld'} `)}
-  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}" alt=""${(window.__ckok&&window.__ckok.has(url))?' decoding="sync"':' loading="lazy" decoding="async"'}${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="(window.__ckok||(window.__ckok=new Set())).add(this.getAttribute('src'));var p=this.parentNode;if(p){p.classList.remove('rld');p.classList.add('rok')}" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'';if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);var p=this.parentNode;if(p)p.classList.remove('rld');this.remove()"></div>`)}
+  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`:`<img class="rimg" src="${esc(url)}"${fu!==url?` data-full="${esc(fu)}"`:''} alt=""${(window.__ckok&&window.__ckok.has(url))?' decoding="sync"':' loading="lazy" decoding="async"'}${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="(window.__ckok||(window.__ckok=new Set())).add(this.getAttribute('src'));var p=this.parentNode;if(p){p.classList.remove('rld');p.classList.add('rok')}" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'',F=this.dataset.full;if(F&&s!==F&&s.indexOf('/thumbs/')>0){this.src=F;return}if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);var p=this.parentNode;if(p)p.classList.remove('rld');this.remove()"></div>`)}
  return h}
 /* (JD, Dec 20 eve) no flash on re-render: a real picture inserted again (cached HTML, back navigation) is marked ready before the screen
    paints if the browser already has it, so its drawing never shows for a frame */
-{const ok=()=>window.__ckok||(window.__ckok=new Set()),up=i=>{const have=ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth);if(!have)return;
+{const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
+  if(ok().has(F)){i.setAttribute('decoding','sync');i.src=F;return}const P=new Image();P.onload=()=>{ok().add(F);if(i.isConnected&&i.getAttribute('src')!==F){i.setAttribute('decoding','sync');i.src=F}};P.src=F},
+ up=i=>{full(i);const have=ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth);if(!have)return;
   /* a copy of a picture the browser already holds (page copies used for the slide, re-renders) draws in the same frame: async decoding
      left it blank for a frame or two on iPhone, which was the flash when tapping a card or going back */
   if(i.getAttribute('decoding')!=='sync')i.setAttribute('decoding','sync');if(i.getAttribute('loading')==='lazy')i.removeAttribute('loading');
@@ -13995,7 +14005,7 @@ const ICON_SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
    swipe down (or up) to close */
 document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;const h=t.closest('body>#app .ghead>.hasdrw');if(!h||t.closest('a,button,input,select,label'))return;
  const ttl=((app.querySelector('.ghead h1')||{}).textContent||'').trim();let it=null;
- const im=h.querySelector('img.rimg');if(im&&h.classList.contains('rok')&&im.naturalWidth)it={raw:1,ar:im.naturalHeight/im.naturalWidth,mw:Math.max(320,im.naturalWidth*1.5),html:`<img src="${esc(im.getAttribute('src'))}" alt="${esc(ttl)}">`};
+ const im=h.querySelector('img.rimg');if(im&&h.classList.contains('rok')&&im.naturalWidth){const F=im.getAttribute('data-full');it={raw:1,ar:im.naturalHeight/im.naturalWidth,mw:F?720:Math.max(320,im.naturalWidth*1.5),html:`<img src="${esc(F||im.getAttribute('src'))}" alt="${esc(ttl)}">`}}
  else{const sv=h.querySelector('.drwov svg');if(sv){const vb=(sv.getAttribute('viewBox')||'0 0 4 3').split(/[\s,]+/).map(Number);it={raw:1,ar:(vb[3]||3)/(vb[2]||4),html:sv.outerHTML}}}
  if(!it)return;e.preventDefault();it.cap=ttl;openZoom([it],0)});
 function openZoom(SL,start,onClose){

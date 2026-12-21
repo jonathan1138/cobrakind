@@ -20,6 +20,7 @@ Every item picture goes through one policy layer (block "IMAGE DISPLAY POLICY" i
   - A Member photos switch.
   - Saved in `IMGP` (db doc `settings/images`, cached in localStorage `ck-imgp`).
 - **Vendor link** (Pokémon and Magic only), `IMGP.host`: links straight to TCGdex or Scryfall instead of our hosting. **Off by default; nothing links out until JD flips it.** The Claude artifact viewer blocks outside images, so real pictures only show on GitHub Pages or a real domain.
+- **Small copies (Dec 20).** Cards and rows use `<base>/thumbs/<same path>` (fit in 360×420, WebP q74) for a folder once its marker `thumbs/<folder>/_ok.webp` is in the bucket; the item page picture, listing slides and the photo viewer use the full picture (`data-full`). A missing small copy falls back to the full one. Made and uploaded on JD's Mac by `tools/art/thumbs.py` (reads the zips directly; default folders mtg, pokemon, pinball). Why: full-size Magic scans on every card ran iPhone Safari out of memory and the tab reloaded.
 - **Colour data is always loaded.** The drawings use colours taken from the real pictures (`data/art/*`, split into small pieces by `tools/art/split_art.py`), even in Drawn mode. No picture files are in git.
 
 ## 2. Item pictures by market
