@@ -3749,3 +3749,8 @@ on an older copy when he recorded it.
 ### Dec 21 (14) — version 1797871928-d271
 - #me-saved retitled "My Watched Listings" (profile tab, side menu, page heading); its empty card is "Watched listings".
 - Markets page lede: dropped "Go to it!" (now "For what you want or what you have, find your Market. …").
+
+### Dec 21 (15) Board pictures; listing photos actually saved — version 1797872685-63cf
+- Item board (`l2Depth`): seller side shows only a photo the seller posted (`.l2ph.up`); no photo → their initials (`.hmav`), same as wants.
+- Post sheet photos were `URL.createObjectURL` (gone on reload) and the post saved only `photos:<count>`. Now each pick goes through `shrinkImage(fl,900)` (data URL), the post saves `photos:[…]` (max 5), editing restores them, your own board rows carry `photo:photos[0]`, and your listing page slideshow shows them ("Your photo k of n"). Older posts with a number still work.
+- `savePosts()` falls back if storage is full: keep all → archived without photos → main photo only → none (toast once).
