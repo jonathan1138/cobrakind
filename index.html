@@ -9950,13 +9950,16 @@ html body .hasdrw.rok>:not(img.rimg){visibility:hidden!important}
 html body .dtgs.art .dtgart>.clfk:is(#zz#zz,div){height:100%!important;width:auto!important;display:flex;align-items:center;justify-content:center}
 html body .dtgs.art .dtgart>.clfk>*:is(#zz#zz#zz,div){max-width:none!important;height:100%!important;width:auto!important;margin:0!important}
 /* (JD, Dec 20 eve) a real picture sits at the top of its frame, level with the text beside it; the item viewer keeps it centred */
-html body .hasdrw>img.rimg:is(#zz#zz,img){object-position:50% 0}
 html body .dtgart .hasdrw>img.rimg:is(#zz#zz#zz,img){object-position:50% 50%}
-/* (JD, Dec 20 eve) item page: a real picture fills its column at its own shape, centred in the column, top level with the title */
+/* (JD, Dec 20 eve) ONE PICTURE STAGE for every market: whatever its shape (tall box, wide SNES box, backglass, card), a real picture
+   is fitted inside the same frame and centred both ways, on a soft neutral stage. Item page: a 300px square, top level with the title */
+html body .hasdrw>img.rimg:is(#zz#zz#zz,img){object-fit:contain!important;object-position:50% 50%!important}
+html body .hasdrw.rok:is(#zz#zz#zz,div){background:color-mix(in srgb,var(--bone) 7%,var(--pg))!important}
+html[data-theme=light] body .hasdrw.rok:is(#zz#zz#zz#zz,div){background:#EDEFF3!important}
+html body .dtgart .hasdrw.rok:is(#zz#zz#zz#zz#zz,div){background:transparent!important}
 @media(min-width:761px){html body #app .ghead:is(#zz#zz,div){grid-template-columns:300px minmax(0,1fr)}}
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz,div){width:100%!important;max-width:300px!important;height:auto!important;aspect-ratio:auto!important;margin:0 auto!important;justify-self:center;display:flex;justify-content:center}
-html body #app .ghead>.hasdrw.rok>:not(img.rimg){display:none!important}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz,img){position:static!important;display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:380px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz,div){width:100%!important;max-width:300px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;border-radius:18px!important;overflow:hidden}
+html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz,img){inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;border-radius:6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.22))}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
