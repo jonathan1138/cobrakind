@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+@font-face{font-family:Inter;src:local('Inter')}
+body{margin:0;background:#f4f4f4;font-family:Inter,-apple-system,system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,390px);gap:22px;padding:20px}
+.lab{font:700 16px system-ui;color:#111;margin:0 0 8px}
+.ph{width:390px;height:300px;background:#0e1524;overflow:hidden;position:relative}
+.sheet{position:absolute;left:12px;right:12px;top:14px;bottom:-20px;background:#18223a;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin:8px auto 10px}
+.sub{display:flex;white-space:nowrap;overflow:hidden;gap:18px;padding:12px 18px 0;font:500 12.5px Inter,sans-serif;color:#9aa6bd;border-bottom:1px solid rgba(255,255,255,.1);margin:0 12px}
+.sub b{color:#fff;font-weight:600;border-bottom:2px solid #fff;padding-bottom:9px}
+.sub span{padding-bottom:9px}
+.row{margin:10px 12px 0;height:62px;border-radius:12px;background:#121a2e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:flex;align-items:center;padding:0 12px;gap:12px;color:#fff;font:600 13px Inter}
+.row i{font-style:normal;color:#9aa6bd;width:10px}.row .m{flex:1}.row .w{color:#F5B82E;font-size:15px}.row .s{color:#5CD3E8;font-size:15px;margin-left:16px}
+/* centre labels */
+.t2>*,.t3>*,.t5>*{display:flex!important;align-items:center;justify-content:center;line-height:1!important;white-space:nowrap}
+/* 1 now */
+.t1{display:flex;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.12);margin:0 8px}
+.t1 span{font:500 13.5px Inter;color:#c4cbd9;padding:6px 0 11px}
+.t1 b{font:700 13.5px Inter;color:#fff;padding:6px 0 9px;border-bottom:3px solid #fff}
+/* 2 segmented track */
+.t2{display:flex;margin:0 14px;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.t2 span,.t2 b{flex:1;text-align:center;height:30px;line-height:30px;border-radius:9px;font:500 12px Inter;color:#9aa6bd}
+.t2 b{background:#2d3b58;color:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+/* 3 chips */
+.t3{display:flex;gap:7px;padding:0 14px;overflow:hidden}
+.t3 span,.t3 b{flex:none;height:30px;line-height:28px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font:500 12px Inter;color:#c9d1e0}
+.t3 b{background:#F5B82E;border-color:#F5B82E;color:#14110a;font-weight:600}
+/* 4 icons over labels */
+.t4{display:grid;grid-template-columns:repeat(6,1fr);padding:0 8px}
+.t4 span,.t4 b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0 6px;border-radius:10px;font:500 10.5px Inter;color:#8e9ab2}
+.t4 b{color:#F5B82E;background:rgba(245,184,46,.09)}
+.t4 svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 5 white pill */
+.t5{display:flex;margin:0 14px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.t5 span,.t5 b{flex:1;text-align:center;height:28px;line-height:28px;border-radius:999px;font:500 12px Inter;color:#c9d1e0}
+.t5 b{background:#fff;color:#0e1524;font-weight:600}
+/* 6 title picker + dots */
+.t6{display:flex;flex-direction:column;align-items:center;gap:8px}
+.t6 b{font:600 17px Inter;color:#fff;padding:5px 30px 5px 14px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);position:relative}
+.t6 b::after{content:'';position:absolute;right:12px;top:45%;width:7px;height:7px;border-right:2px solid #F5B82E;border-bottom:2px solid #F5B82E;transform:translateY(-50%) rotate(45deg)}
+.t6 .d{display:flex;gap:6px}.t6 .d i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28)}.t6 .d i.on{background:#F5B82E;width:16px;border-radius:3px}
+/* 7 big swipe cards: tab name large, neighbours peeking */
+.t7{display:flex;align-items:baseline;gap:18px;padding:0 0 0 18px;overflow:hidden;white-space:nowrap}
+.t7 b{font:700 22px Inter;color:#fff}.t7 span{font:600 17px Inter;color:rgba(255,255,255,.28)}
+.t7 em{font-style:normal;font:500 11px Inter;color:#F5B82E;margin-left:-12px}
+/* 8 bottom dock inside the sheet */
+.t8{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(14,21,36,.85);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.14)}
+.t8 span,.t8 b{width:38px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#8e9ab2}
+.t8 b{width:auto;padding:0 12px 0 10px;gap:6px;background:#F5B82E;color:#14110a;font:600 12px Inter}
+.t8 svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div class="grid" id="g"></div>
+<script>
+const I={rec:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',act:'<path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/>',st:'<path d="M3.5 16l5-5 4 3.5 7-7.5"/><path d="M15 7h4.5v4.5"/>',lots:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M7 6h10M9.5 3.5h5"/>',rv:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',top:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8.5 20h7M7 6H4.5a2.5 2.5 0 0 0 2.5 3M17 6h2.5a2.5 2.5 0 0 1-2.5 3"/>'};
+const T=[['rec','Recent'],['act','Stats'],['st','Trends'],['lots','Lots'],['rv','Reviews'],['top','Top 100']],ON=2;
+const sv=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const plain=()=>T.map(([k,l],i)=>i===ON?`<b>${l}</b>`:`<span>${l}</span>`).join('');
+const body=`<div class="sub"><b>Most wanted</b><span>Hottest</span><span>Best deals</span><span>Nobody selling</span></div>
+<div class="row"><i>1</i><div class="m">Adventures of Lolo 2</div><span class="w">$168</span><span class="s">$208</span></div>
+<div class="row"><i>2</i><div class="m">Section-Z</div><span class="w">$12</span><span class="s">$13</span></div>
+<div class="row"><i>3</i><div class="m">EarthBound</div><span class="w">$204</span><span class="s">$220</span></div>`;
+const V=[
+['1 Now: underline',`<div class="t1">${plain()}</div>`],
+['2 Segmented track',`<div class="t2">${T.map(([k,l],i)=>i===ON?`<b>${l}</b>`:`<span>${l.replace('Top 100','Top')}</span>`).join('')}</div>`],
+['3 Chips, active gold',`<div class="t3">${plain()}</div>`],
+['4 Icons over labels',`<div class="t4">${T.map(([k,l],i)=>(i===ON?'<b>':'<span>')+sv(k)+l+(i===ON?'</b>':'</span>')).join('')}</div>`],
+['5 White pill like List / Preview',`<div class="t5">${T.map(([k,l],i)=>i===ON?`<b>${l}</b>`:`<span>${l.replace('Top 100','Top')}</span>`).join('')}</div>`],
+['6 Title picker + dots (tap or swipe)',`<div class="t6"><b>Trends</b><div class="d">${T.map((x,i)=>`<i${i===ON?' class="on"':''}></i>`).join('')}</div></div>`],
+['7 Big title, next ones peek (swipe)',`<div class="t7"><b>Trends</b><em>3/6</em><span>Lots</span><span>Reviews</span><span>Top 100</span></div>`],
+['8 Floating icon dock in the sheet',`<div class="t8">${T.map(([k,l],i)=>i===ON?`<b>${sv(k)}${l}</b>`:`<span>${sv(k)}</span>`).join('')}</div>`]];
+document.getElementById('g').innerHTML=V.map(([n,h])=>`<div><p class="lab">${n}</p><div class="ph"><div class="sheet"><div class="grab"></div>${n.startsWith('8')?'':h}<div style="height:12px"></div>${body}${n.startsWith('8')?h:''}</div></div></div>`).join('');
+</script></body></html>
