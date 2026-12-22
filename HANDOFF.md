@@ -3885,3 +3885,9 @@ on an older copy when he recorded it.
 - Empty Holdings picture = CK basket (ckMarkSm()) on an 80px soft tile (radius 20), basket 60px (emp23 option 3, smaller).
 - ckMarkCopy() (cobra mark for future empty states) now drops the long body path that runs behind the board (it peeked through the row gaps and looked messy small). Mock tools/mock/mark22/mock.png (as now / no hidden body [chosen for small] / body only outside board).
 - Candidate places for the cobra-mark-in-circle: tools/mock/cand22/mock.png (empty market card on Trends etc. "This market is brand new" mpEmptyCard icon; empty Watchlist above "Build your watchlist"; "This page did not load" error; Search no results [injection missed in mock]). Awaiting JD's pick.
+
+## Dec 22 — 1797952392-e157
+- Shared empty/error block `.ckempty` (cobra mark via ckMarkCopy() in a 68px `.ckci` circle, title, line, `.ckeacts` pill buttons `.ckeb` / `.ckeb.pri` = bone fill).
+- Search no results: replaces the grey "Nothing matches…" line (summary emptied) with the block: "No matches for “q”" (or "Nothing matches these filters"), a hint, "Search everything" (clears markets+filters, shown when narrowed) and "Clear search" (empties box, focuses it).
+- "Did not load" pages via ckErr(title,line,id,inband,nohome): route error ("This page didn’t load": Try again + Go home), market band ("This market didn’t load": Try again), catalog boot ("The catalog didn’t load": Try again only). Try again = location.reload() (a half-failed first load left PK etc. empty, so the old in-place retry could fail again).
+- Check tools/check/dec21/emptystates.py FAILS 0; screenshot helper tools/check/dec21/rerrshot.py.
