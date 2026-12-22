@@ -4021,3 +4021,13 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797980950-0341 Light-mode pictures FIXED (JD tested on iPhone: Test 2 and 3 showed pictures past the 6th)
 - All element-level flip-backs (img, video, .obj, .pm, .fkob, .tcob, .carob, .hwo, .thumb, .devart, .gbox, .arob, .pnob, .pkbx, .xsw, .zraw svg, .admdrw, .mapcta, .pprib) use filter:url(#ckinv): an SVG feColorMatrix (sRGB) = exact inverse of invert(1)+hue-rotate(180deg), defined in an svg at the start of <body>. With CSS filter functions the iPhone drew only ~6 per list in light mode. The backdrop pane (html::after) stays. Test switcher removed.
+
+## Dec 22 — 1797983301-c023
+- Item board (l2ph): the item drawing is no longer built into every hidden board row; rows get an empty .l2pi[data-l2a]; l2ArtFill(o) fills only boards without the depth card (.dpon). Item pages ~2x faster to draw, pinball item 5.9k -> 0.7k nodes.
+- SEARCH: data/search_idx.json (built by tools/search/build_index.py from srIndex(true); verify with tools/search/verify_index.py, exact match on all 176,115 items). srIndex() reads it first (falls back to the full catalogs); drops the parsed file from the load cache. Search heap 110 -> 59MB. REBUILD the file whenever a catalog in data/ changes. srretry.py now fails both files.
+- Chat bell ring: .abell contain:layout (inrow bells are static; the ring had sized to the row = red ellipses).
+- #ckinv filter region userSpaceOnUse -5000..+5000 (pictures clipped in some scaled boxes).
+- Holdings table (.pftart) pictures fit their 44px frame (box was 44x94, only the middle showed).
+- Desktop home: sample market (.hmbook) moved into the header card upper right with the buttons under the intro (.hmdesk); cobra mark phone-only there.
+- Desktop market tabs (.mptabs) use the phone icon tabs, 600px centred row.
+- New checks: dec22/swipe2.py (two swipes back).
