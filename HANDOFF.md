@@ -3963,3 +3963,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797963925-fced
 - TOP layer #1d2b4e (hsl 223/45/21, a touch darker than #1e2c50).
+
+## Dec 22 — 1797964074-bcb7
+- TOP layer #1a2542 (hsl 223/44/18), darker toward the middle (#131c30, 13%).
