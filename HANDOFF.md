@@ -3990,3 +3990,8 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797969898-af7b Markets page gestures
 - Card sideways drag moves the group ruler one name (the Trends list-drag IIFE now takes RS = ruler selector; .hubcard -> .hubvt).
 - Snap IIFE (end of last script): phone, let go with the header part-scrolled -> glides to the pinned ruler if pushing up, back to 0 if pulling down; free below. Check tools/check/dec22/hubswipe.py.
+
+## Dec 22 — 1797970666-90e0 Markets page = standard pull-up sheet on phones
+- viewHub (phones): puSheet({cls:puhub, top:[hero, ruler], body:[.hubcard]}); sheet header hidden; hero recedes via LF like Baskets/Watchlist/Messages. My snap IIFE removed.
+- LF: lfStick(anc) = height of a :scope>.pustick sibling (the ruler); dock S and --mpcut/pinCut include it, so the sheet docks under the pinned ruler. Hub sheet height = vh - mpcut exactly (no max()).
+- hubRl runs after puSheet (moving the ruler lost its scrollLeft -> settle picked another group on back). go(): phones keep scrollY; soft swap resets .pfscroll to top.

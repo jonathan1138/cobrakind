@@ -9,18 +9,18 @@ with sync_playwright() as pw:
         L='light' if light else 'dark'
         ctx,pg,errs=page(b,True,light,SEED+';'+IMG+W);pg.goto(BASE+'#home');pg.wait_for_timeout(2200)
         pg.screenshot(path=f'/tmp/ks/hr_{L}_0.png')
-        info=pg.evaluate("""()=>({bg:getComputedStyle(document.body).backgroundColor,rw:!!document.querySelector('#app>.hubrw'),tabs:!!document.querySelector('#app .ptabs'),btns:!!document.querySelector('#app .hubbtns'),sechd:document.querySelectorAll('#app .sechd').length,crt:document.querySelectorAll('#app .gnew').length,cen:(document.querySelector('.hubvt .pill.cen')||{}).textContent})""")
+        info=pg.evaluate("""()=>({bg:getComputedStyle(document.body).backgroundColor,rw:!!document.querySelector('#app .hubrw'),tabs:!!document.querySelector('#app .ptabs'),btns:!!document.querySelector('#app .hubbtns'),sechd:document.querySelectorAll('#app .sechd').length,crt:document.querySelectorAll('#app .gnew').length,cen:(document.querySelector('.hubvt .pill.cen')||{}).textContent})""")
         print(L,info)
         ok(info['rw'] and not info['tabs'] and not info['btns'],L+' ruler in, tabs and buttons out');ok(info['sechd']==0,L+' no group header');ok(info['crt']>3,L+' create market in group headers')
         # pull the card up: scroll the page
-        pg.evaluate("scrollTo(0,600)");pg.wait_for_timeout(300)
-        r=pg.evaluate("()=>{const r=document.querySelector('#app>.hubrw').getBoundingClientRect(),h=document.querySelector('body>header').getBoundingClientRect();return [Math.round(r.top),Math.round(h.bottom),Math.round(r.bottom)]}")
+        pg.evaluate("scrollTo(0,document.documentElement.scrollHeight)");pg.wait_for_timeout(300)
+        r=pg.evaluate("()=>{const r=document.querySelector('#app .hubrw').getBoundingClientRect(),h=document.querySelector('body>header').getBoundingClientRect();return [Math.round(r.top),Math.round(h.bottom),Math.round(r.bottom)]}")
         ok(abs(r[0]-r[1])<=1,f'{L} ruler pinned under the bar {r}');pg.screenshot(path=f'/tmp/ks/hr_{L}_1.png')
         # swipe the ruler: scroll it by one name, let it settle
         y0=pg.evaluate("scrollY");h0=pg.evaluate("location.hash")
         pg.evaluate("()=>{const v=document.querySelector('.hubvt');const on=v.querySelector('.pill.on');const nx=on.nextElementSibling;v.scrollLeft+=nx.offsetLeft-on.offsetLeft}");pg.wait_for_timeout(900)
         h1=pg.evaluate("location.hash");y1=pg.evaluate("scrollY")
-        r2=pg.evaluate("()=>{const r=document.querySelector('#app>.hubrw').getBoundingClientRect(),c=document.querySelector('#app>.hubcard').getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(c.top)]}")
+        r2=pg.evaluate("()=>{const r=document.querySelector('#app .hubrw').getBoundingClientRect(),c=(document.querySelector('#app .puhub>.pfh')||document.querySelector('#app .hubcard')).getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),Math.round(c.top)]}")
         ok(h1!=h0,f'{L} swipe opened the next group {h0}->{h1}');ok(r2[0]==r[0],f'{L} ruler did not move {r2}');ok(abs(r2[2]-r2[1])<=8,f'{L} card top right under the ruler {r2}')
         cen=pg.evaluate("()=>{const v=document.querySelector('.hubvt'),c=v.querySelector('.pill.cen'),vr=v.getBoundingClientRect(),cr=c.getBoundingClientRect();return [c.textContent,Math.round(cr.left+cr.width/2-(vr.left+vr.width/2))]}")
         ok(abs(cen[1])<=2,f'{L} chosen centred {cen}');pg.screenshot(path=f'/tmp/ks/hr_{L}_2.png')

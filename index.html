@@ -10411,8 +10411,8 @@ html body .pprice>input:is(#zz#zz#zz,input){background:transparent!important;box
 html body input.ckcaretoff:is(#zz#zz#zz#zz,input){caret-color:transparent!important}
 /* (JD, Dec 22) MARKETS PAGE: the group ruler (same as the Trends ruler) and the list in a card. On phones the ruler stays pinned under
    the top bar while the card slides up under it; its own colour reaches up past it so nothing shows between it and the bar */
-html body #app>.w.hubrw:is(#zz#zz#zz,div){position:sticky;top:calc(var(--ckhd,56px) - 1px);z-index:7;background:#0e1524;padding-top:6px!important;padding-bottom:0!important;margin:0 auto!important;box-shadow:0 -3px 0 #0e1524}
-html[data-theme=light] body #app>.w.hubrw:is(#zz#zz#zz,div){background:rgb(18,19,22);box-shadow:0 -3px 0 rgb(18,19,22)}
+html body #app .w.hubrw:is(#zz#zz#zz,div){position:sticky;top:calc(var(--ckhd,56px) - 1px);z-index:7;background:#0e1524;padding-top:6px!important;padding-bottom:0!important;margin:0 auto!important;box-shadow:0 -3px 0 #0e1524}
+html[data-theme=light] body #app .w.hubrw:is(#zz#zz#zz,div){background:rgb(18,19,22);box-shadow:0 -3px 0 rgb(18,19,22)}
 html body #app .hubvw{position:relative;margin:0 -6px}
 html body #app .hubvt:is(#zz#zz#zz#zz,div){display:flex;gap:2px;margin:0!important;padding:4px 0 8px!important;position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
 html body #app .hubvt .pill:is(#zz#zz#zz#zz,button){flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:0;border-radius:0;background:transparent!important;box-shadow:none;color:var(--smoke);font:500 14px Inter,sans-serif;scroll-snap-align:center;transition:color .15s;cursor:pointer}
@@ -10439,6 +10439,14 @@ html body #app .hubcard .gnew:hover{color:var(--bone)}
  html body #app>.w.hubcard:is(#zz#zz#zz,div){margin:8px max(24px,calc((100% - 1180px)/2 + 24px)) 30px!important;padding:24px 16px 20px!important;border-radius:24px;min-height:0;max-width:none;width:auto}
  html body #app>.w.hubcard::before{display:none}
 }
+/* (JD, Dec 22) phones: the Markets card is the standard pull-up sheet; its own header (title) is left out, the ruler above says it.
+   The list inside drops the card look the sheet already gives it; a docked sheet reaches the tab bar under the ruler */
+html body .pugw.puhub>.pfh.pug>.pfhh{display:none!important}
+html body .pugw.puhub>.pfh.pug{margin-top:4px!important}
+html body .pugw.puhub>.hubhd{margin-left:0;margin-right:0}
+html body .puhub .pfscroll>.w.hubcard:is(#zz#zz#zz#zz,div){margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
+html body .puhub .pfscroll>.w.hubcard::before{display:none!important}
+@media (max-width:760px){html body .pfw.puhub>.pfh.mppin:is(#zz#zz,section,div){height:calc(var(--ckvh,100dvh) - var(--mpcut,120px))!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -13874,9 +13882,11 @@ function hubRuler(tab,liveN,counts){const L=[['live','Live markets',liveN],...TA
    to the one you click. A new group swaps only the card under the ruler (no page change, no jump: see viewHub and HUBY in route) */
 let HUBY=null;
 function hubRl(tab){const v=app.querySelector('.hubvt');if(!v)return;const S={v:tab},L=v.parentElement.querySelector('.mplens');
- const go=k=>{if(!k||k===st.hubTab)return;const r=app.querySelector('#app>.hubrw'),c=app.querySelector('#app>.hubcard'),hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ckhd'))||56;
-  /* where the page is when the card's top meets the pinned ruler: a card already pulled up past that starts there again */
-  const stick=r&&c?Math.max(0,Math.round(c.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(c).marginTop||0)-r.offsetHeight-(hd-1))):0;HUBY=scrollY>=stick-1?stick:scrollY;st._hubSoft=1;navNext={k:'tab',ts:Date.now()};location.hash='#m-'+k};
+ const go=k=>{if(!k||k===st.hubTab)return;
+  /* phones: the page stays where it is (a docked sheet stays docked, its list starts from the top); wider screens: a card pulled
+     up past the ruler starts again just under it */
+  let y=scrollY;if(!app.querySelector('.puhub')){const r=app.querySelector('#app .hubrw'),c=app.querySelector('#app .hubcard'),hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ckhd'))||56;
+   const stick=r&&c?Math.max(0,Math.round(c.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(c).marginTop)||0)-r.offsetHeight-(hd-1))):0;if(y>stick)y=stick}HUBY=y;st._hubSoft=1;navNext={k:'tab',ts:Date.now()};location.hash='#m-'+k};
  const wide=()=>innerWidth>760;
  const place=anim=>{const b=v.querySelector('.pill.on:not(.cp)');if(!b||!L)return;L.style.transition=anim?'':'none';L.style.width=(b.offsetWidth+6)+'px';L.style.left=Math.round(b.offsetLeft+b.offsetWidth/2)+'px';L.style.top=Math.round(b.offsetTop+b.offsetHeight/2)+'px';if(!anim)void L.offsetWidth;L.style.transition=''};
  const phone=()=>{if(L){L.style.removeProperty('left');L.style.removeProperty('top');L.style.removeProperty('transition')}mpRuler(v,S,()=>go(S.v))};
@@ -13885,9 +13895,15 @@ function hubRl(tab){const v=app.querySelector('.hubvt');if(!v)return;const S={v:
  const ro=()=>{if(!v.isConnected){removeEventListener('resize',ro);return}const m=wide()?'d':'p';if(m!==mode){if(m==='p'&&v._rl){v._rl=null}mode=m;m==='d'?desk():phone()}else if(m==='d')place(false)};addEventListener('resize',ro)}
 async function viewHub(tab){
  if(tab!=='live'&&!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
- const head=await hubHead(tab,'',1);const soft=st._hubSoft&&app.querySelector('#app>.hubrw')&&app.querySelector('#app>.hubcard');st._hubSoft=0;
+ const head=await hubHead(tab,'',1);const soft=st._hubSoft&&app.querySelector('#app .hubrw')&&app.querySelector('#app .hubcard');st._hubSoft=0;
  /* a new group from the ruler: only the card is swapped */
- const put=card=>{if(soft){const c=app.querySelector('#app>.hubcard');const t=document.createElement('div');t.innerHTML=card;c.replaceWith(t.firstElementChild)}else{app.innerHTML=head+card;hubRl(tab)}};
+ const put=card=>{if(soft){const c=app.querySelector('#app .hubcard');const t=document.createElement('div');t.innerHTML=card;c.replaceWith(t.firstElementChild);const ps=app.querySelector('.puhub .pfscroll');if(ps)ps.scrollTop=0}
+   else{app.innerHTML=head+card;
+    /* (JD, Dec 22 "look at the other tabs") phones: the card is the same pull-up sheet as Baskets, Watchlist and Messages, so the header
+       recedes the same way as it rises; the ruler stays pinned above it (.pustick) and the sheet docks under the ruler */
+    const he=app.querySelector('#app>.hubhd'),rw=app.querySelector('#app>.hubrw'),cd=app.querySelector('#app>.hubcard');if(rw)rw.classList.add('pustick');
+    puSheet({parent:app,cls:'puhub',top:[he,rw],title:'Markets',body:[cd]});
+    /* the ruler is set up after it moved into the sheet's wrapper (moving a box loses its sideways scroll) */hubRl(tab)}};
  const CRT='<a class="gnew" href="#new-market"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create market</a>';
  const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
  if(tab==='live'){const {top,rest}=await liveCats(),n=top.length+rest.length;
@@ -19131,6 +19147,8 @@ function lfOff(){LF.els.forEach(x=>lfUnstyle(x.el));if(LF.sh)LF.sh.remove();if(L
    (never a gap, never more than 1px under). Layout positions have fractions, so this checks the result and nudges the cut */
 /* (JD, Dec 18 "the app is slow") within half a pixel is docked; and when a cut changes nothing (the card's minimum height to
    reach the tab bar wins) it stops, instead of laying the whole page out four times on every open and every still moment */
+/* (JD, Dec 22) a bar that stays pinned under the header above a sheet (the Markets group ruler, .pustick): the sheet docks under it */
+function lfStick(anc){const p=anc&&anc.parentElement,k=p&&p.querySelector(':scope>.pustick');return k?k.offsetHeight:0}
 function pinCut(bk,hb){let last=null;for(let i=0;i<3;i++){const tD=bk.getBoundingClientRect().top+scrollY,mx=document.documentElement.scrollHeight-innerHeight,t=tD-mx;
  if(t>=hb-.5&&t<hb+1)return;if(last!==null&&Math.abs(t-last)<.01)return;last=t;const d=t<hb?Math.ceil(hb-t):-Math.floor(t-hb);const c=parseFloat(bk.style.getPropertyValue('--mpcut'))||0;bk.style.setProperty('--mpcut',(c+d)+'px')}}
 /* pull-up cards on wider screens are a switch (JD, Dec 15): off by default, phones always have them */
@@ -19163,7 +19181,7 @@ function lfMeasure(){
   {const pn=bk.querySelector(':scope>.mppanel');for(let n=anc.nextElementSibling;n;n=n.nextElementSibling){if(n.classList.contains('dealdocked'))continue;if(!n.classList.contains('mpnoteh')&&n.offsetHeight<1)continue;
     if(pn&&!pn.querySelector(':scope>.mpnotec')){const c=n.cloneNode(true);c.classList.add('mpnotec');c.removeAttribute('id');
      /* buttons in the copy press the original's, which carry the handlers */c.querySelectorAll('button').forEach((b,i)=>{b.onclick=e=>{e.preventDefault();const o=n.querySelectorAll('button')[i];if(o)o.click()}});pn.appendChild(c)}n.classList.add('mpnoteh')}}
-  const hd0=document.querySelector('body>header,header'),hb0=hd0&&getComputedStyle(hd0).position!=='static'?Math.max(0,hd0.getBoundingClientRect().bottom):0;
+  const hd0=document.querySelector('body>header,header'),hb0=(hd0&&getComputedStyle(hd0).position!=='static'?Math.max(0,hd0.getBoundingClientRect().bottom):0)+lfStick(anc);
   const after=Math.max(0,document.documentElement.scrollHeight-(lfPos(bk)[1]+bk.offsetHeight));bk.style.setProperty('--mpcut',Math.round(hb0+after)+'px');bk.classList.add('mppin');pinCut(bk,hb0)}
  const L=[],add=el=>{const cs=getComputedStyle(el);if(cs.display==='contents'){[...el.children].forEach(add);return}
   if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute'||cs.position==='sticky'||el.offsetHeight<1)return;const [l,t]=lfPos(el);L.push({el,l,t})};
@@ -19175,7 +19193,7 @@ function lfMeasure(){
     under on the phone), never under it; an 8px gap for the shadow read as a gap. Measured from the header's real bottom on every
     screen, so it holds on any phone size or header height */
  const DOCKGAP=2;const shGap=bk.classList.contains('gbk')?DOCKGAP:0;
- const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.floor(top-hb-shGap),max);if(S<40){lfOff();return}
+ const top=lfPos(bk)[1],max=document.documentElement.scrollHeight-innerHeight,S=Math.min(Math.floor(top-hb-lfStick(anc)-shGap),max);if(S<40){lfOff();return}
  const css=LFCSS&&!(()=>{try{return localStorage.getItem('ck-lfjs')}catch(e){return null}})();
  const keep=new Set(L.map(x=>x.el));LF.els.forEach(x=>{if(!keep.has(x.el))lfUnstyle(x.el)});
  if(LF.sh&&LF.sh.parentElement!==bk){LF.sh.remove();LF.sh=null}
@@ -20451,7 +20469,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
  addEventListener('touchstart',e=>{on=false;lock=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;
   if(t.clientX<=48||!g.closest)return;
   /* (JD, Dec 22) the Markets page card: a sideways drag moves the group ruler one name, the same way */
-  {const hc=g.closest('body>#app>.hubcard'),hv=document.querySelector('body>#app .hubvt');if(hc){if(!hv||!hv._rl||g.closest('input,select,textarea,[contenteditable]')||sideScroll(g,hc))return;RS='body>#app .hubvt';sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true;return}}
+  {const hc=g.closest('body>#app .hubcard'),hv=document.querySelector('body>#app .hubvt');if(hc){if(!hv||!hv._rl||g.closest('input,select,textarea,[contenteditable]')||sideScroll(g,hc))return;RS='body>#app .hubvt';sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true;return}}
   const pn=g.closest('body>#app .hotb.mpb');if(!pn||!pn.querySelector('.mptabs'))return;
   /* (JD, Dec 21) the top tabs are tap only; a sideways drag works inside Trends, where it flips Trends' own tabs (Most wanted, Hottest…) */
   if(!g.closest('.mppanel.mp-st')||!pn.querySelector('.mppanel.mp-st .mpvt'))return;
@@ -20797,18 +20815,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  document.addEventListener('animationend',e=>{const x=e.target;if(x&&x.matches&&x.matches('#intm>.sheet,.dsheet'))hold(60)},true);
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>hold(260));visualViewport.addEventListener('scroll',()=>hold(260))}})();
 
-/* (JD, Dec 22) Markets page on phones: the card never rests half way. Let go with the header partly scrolled and the card glides the
-   rest of the way: up to the pinned ruler (the header text and mark gone) if you were pushing it up, back down if you were pulling */
-(()=>{let touching=false,y0=0,tm=0,anim=0;
- const zone=()=>{if(innerWidth>760)return null;const r=document.querySelector('body>#app>.hubrw'),c=document.querySelector('body>#app>.hubcard');if(!r||!c)return null;
-  const hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ckhd'))||56;
-  const s=Math.round(c.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(c).marginTop)||0)-r.offsetHeight-(hd-1));return s>4?s:null};
- const glide=to=>{cancelAnimationFrame(anim);const fr=scrollY,t0=performance.now(),D=Math.min(320,170+Math.abs(to-fr)*.45);
-  const st=t=>{if(touching)return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,Math.round(fr+(to-fr)*e));if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
- const settle=()=>{if(touching||document.body.classList.contains('ckpushing'))return;const s=zone();if(s==null)return;const y=scrollY;if(y<=1||y>=s-1)return;glide(y>y0?s:0)};
- addEventListener('touchstart',()=>{touching=true;cancelAnimationFrame(anim);y0=scrollY},{passive:true});
- const up=()=>{touching=false;clearTimeout(tm);tm=setTimeout(settle,140)};addEventListener('touchend',up,{passive:true});addEventListener('touchcancel',up,{passive:true});
- addEventListener('scroll',()=>{if(touching)return;clearTimeout(tm);tm=setTimeout(settle,140)},{passive:true})})();
+
 </script>
 </body>
 </html>
