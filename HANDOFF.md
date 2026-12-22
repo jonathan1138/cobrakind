@@ -3995,3 +3995,7 @@ on an older copy when he recorded it.
 - viewHub (phones): puSheet({cls:puhub, top:[hero, ruler], body:[.hubcard]}); sheet header hidden; hero recedes via LF like Baskets/Watchlist/Messages. My snap IIFE removed.
 - LF: lfStick(anc) = height of a :scope>.pustick sibling (the ruler); dock S and --mpcut/pinCut include it, so the sheet docks under the pinned ruler. Hub sheet height = vh - mpcut exactly (no max()).
 - hubRl runs after puSheet (moving the ruler lost its scrollLeft -> settle picked another group on back). go(): phones keep scrollY; soft swap resets .pfscroll to top.
+
+## Dec 22 — 1797971023-cc01 Markets show-through
+- Ruler ::after (page colour, 34px) reaches behind the sheet top; .puhub>.pfh z-index 8 above it, so the receding header cannot show in the gap.
+- Header contents fade by --hf (scroll IIFE at end of last script): gone by 70% of the rise, so no faint line between the bar and the ruler.

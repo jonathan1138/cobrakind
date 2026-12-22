@@ -10447,6 +10447,11 @@ html body .pugw.puhub>.hubhd{margin-left:0;margin-right:0}
 html body .puhub .pfscroll>.w.hubcard:is(#zz#zz#zz#zz,div){margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}
 html body .puhub .pfscroll>.w.hubcard::before{display:none!important}
 @media (max-width:760px){html body .pfw.puhub>.pfh.mppin:is(#zz#zz,section,div){height:calc(var(--ckvh,100dvh) - var(--mpcut,120px))!important}}
+/* (JD, Dec 22 photo: the header's text showed between the ruler and the card while the card rose) the ruler's page colour reaches
+   down behind the card's top edge and corners, and the card sits above it, so the receding header can't show through the gap */
+html body .pugw.puhub>.w.hubrw::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:inherit;pointer-events:none}
+html body .pugw.puhub>.pfh.pug:is(#zz#zz,section){position:relative;z-index:8}
+html body .pugw.puhub>.hubhd>*,html body .pugw.puhub>.hubhd::before{opacity:var(--hf,1)}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -20816,6 +20821,15 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>hold(260));visualViewport.addEventListener('scroll',()=>hold(260))}})();
 
 
+
+/* (JD, Dec 22 photo) Markets on phones: as the card rises, the header's words and mark fade out well before the card docks, so no
+   half-faded line of them is left peeking between the top bar and the ruler. The sheet's own recede (shrink and fade) still runs */
+(()=>{let raf=0,S0=0,he=null,ps=null;
+ const meas=()=>{he=document.querySelector('body>#app .puhub>.hubhd');const sh=document.querySelector('body>#app .puhub>.pfh'),rw=document.querySelector('body>#app .puhub>.hubrw'),hd=document.querySelector('body>header');
+  if(!he||!sh||!rw){S0=0;return}let t=0;for(let e=sh;e;e=e.offsetParent)t+=e.offsetTop;S0=Math.max(1,t-(hd?hd.getBoundingClientRect().bottom:0)-rw.offsetHeight)};
+ const run=()=>{raf=0;if(!he||!he.isConnected)meas();if(!he||!S0)return;const f=Math.max(0,Math.min(1,1-scrollY/(S0*.7)));const v=f.toFixed(3);if(v!==ps){he.style.setProperty('--hf',v);ps=v}};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(run)},{passive:true});
+ addEventListener('ck:routed',()=>{he=null;ps=null;S0=0;requestAnimationFrame(()=>{meas();run()})});addEventListener('resize',()=>{meas();run()})})();
 </script>
 </body>
 </html>
