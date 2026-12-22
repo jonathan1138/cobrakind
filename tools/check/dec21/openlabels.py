@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         chk(L+' labels never under the bar while opening',all(cov) and len(cov)>5)
         chk(L+' first covers drawn quickly ('+str(thumbs)+'ms)',thumbs is not None and thumbs<=400)
         if light:
-            c=pg.evaluate("getComputedStyle(document.querySelector('body>#app .mpvt .pill.cen')).color");chk('light chosen name is blue css '+c,c=='rgb(64, 136, 248)')
+            c=pg.evaluate("getComputedStyle(document.querySelector('body>#app .mpvt .pill.cen')).color");chk('light chosen name is blue css '+c,c=='rgb(39, 108, 195)')
         pg.screenshot(path=f'/tmp/ks/ol_{L}.png')
         ctx.close()
     b.close()

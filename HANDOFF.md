@@ -3867,3 +3867,7 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797946401-5fbf
 - LIGHT MODE LAYERS block (before FONT GUARD): sheets + market card = page grey (css rgb(18,19,22), shows light grey through the inversion), group header bands a step darker (rgb(30,32,37)), rows/item cards white (css #000). Same selectors as DARK MODE LAYERS plus market (.hotb.mpb, bdock, .mpvw + its cover shadow, .hrow/.lotr/.mprv1/.bkexc/.mprvb2/.mpstat/.mptile/.bkexa, .mph2, dock card). Screens checked: Trends, Recent, Messages, Baskets, All my stuff, Blotter (#me-posts).
+
+## Dec 22 — 1797948281-8bc5
+- Light mode layers now the SOFTER grey (option 3 of tools/mock/lt22): sheets/market card css rgb(10,10,12) (shows #f5f5f7), header bands rgb(18,19,22) (shows #ebecef), rows white.
+- Light mode blue lighter: ruler name css #276cc3 (shows #5fa4fb), lens rgba(39,108,195,.12) + inset .5; chosen market icon tab (.mptabs>.pill.on) same blue + tint in light. Dark stays gold.
