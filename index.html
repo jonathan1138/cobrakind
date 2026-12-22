@@ -10267,8 +10267,15 @@ html body .rthi>.tcob:is(#zz#zz#zz,div){width:152px!important;max-width:152px!im
 /* (JD, Dec 21) market sheet pinned: the last card scrolls clear of the Join bar (it sat behind it) */
 html body #band.mpband .hotb.mpb.mppin.hasdock>.mppanel{padding-bottom:calc(var(--dk,54px) + 12px)!important}
 /* (JD, Dec 21) Trends bar stays at the top of the market card while its list scrolls; the chosen one is gold (shows amber in light) */
-html body #app .mppanel.mp-st>.mpvw{position:sticky;top:-2px;z-index:8;margin:0 -6px;background:#0e1524;box-shadow:0 -30px 0 12px #0e1524}
-html[data-theme=light] body #app .mppanel.mp-st>.mpvw{background:#000;box-shadow:0 -30px 0 12px #000}
+html body #app .mppanel.mp-st>.mpvw{position:sticky;top:-2px;z-index:8;margin:0 -6px;background:#0e1524}
+html[data-theme=light] body #app .mppanel.mp-st>.mpvw{background:#000}
+/* (JD, Dec 22) the cover reaches up only once the card is pinned (its list then scrolls inside it and clips the cover):
+   before that it lay over the tab labels while a market page slid in */
+html body #app .hotb.mpb.mppin>.mppanel.mp-st>.mpvw{box-shadow:0 -30px 0 12px #0e1524}
+html[data-theme=light] body #app .hotb.mpb.mppin>.mppanel.mp-st>.mpvw{box-shadow:0 -30px 0 12px #000}
+/* (JD, Dec 22) light mode: the chosen name and its lens are blue (#4088f8 here shows as #3e86f6 through the light-mode inversion) */
+html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:#4088f8!important}
+html[data-theme=light] body #app .mppanel.mp-st .mplens{background:rgba(64,136,248,.13);box-shadow:inset 0 0 0 1px rgba(64,136,248,.6)}
 /* (JD, Dec 21 pm) on the phone the stuck bar sat a few px low and rows showed above and beside it: the bar's own colour now reaches
    up and out past its box (a shadow with no blur), so nothing of the list can show around it */
 html body #band.mpband .mptabs+.mppanel>.mpvw{margin-top:-10px}
@@ -19513,7 +19520,8 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   /* drawn two a frame, so opening Trends shows the list at once and the covers follow over the next few frames */
   const Q=[];let rq=0;const pump=()=>{rq=0;for(let k=0;k<2&&Q.length;k++){const t=Q.shift();const g=Lr[+t.dataset.lth];if(!g||!t.isConnected)continue;const w=document.createElement('span');w.innerHTML=rowThumb(g);const n=w.querySelector('.rthi');if(n)t.replaceWith(n)}if(Q.length)rq=requestAnimationFrame(pump)};
   const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);Q.push(e.target)}Q.sort((a,b)=>a.dataset.lth-b.dataset.lth);if(!rq&&Q.length)rq=requestAnimationFrame(pump)},{root:pn,rootMargin:'400px 0px'});
-  T.forEach(t=>io.observe(t))}}
+  /* the first covers are drawn on the very next frame, without waiting for the page to settle */
+  [...T].slice(0,4).forEach(t=>Q.push(t));T.forEach((t,i)=>{if(i>=4)io.observe(t)});if(Q.length&&!rq)rq=requestAnimationFrame(pump)}}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
  el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
  el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;re()});

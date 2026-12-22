@@ -3858,3 +3858,9 @@ on an older copy when he recorded it.
 - Trends speed: each row thumbnail is a whole drawn cover (~110 nodes + zoom). Now every thumb starts as a placeholder `.rthi[data-lth=i]` (S._lth = list) and an IntersectionObserver on the panel (400px margin) fills them two per frame; `.mppanel.mp-st .hrow>.rth{contain:strict}`. Stats->Trends at 4x slow CPU: ~600ms -> ~290ms (Stats itself ~200).
 - Ruler geometry cached (geo(): centres/widths/clientWidth; redone on touchstart, list-drag start, ResizeObserver, fonts.ready); lens writes width only when it changes; no layout reads while moving. Bar drag at 4x slow CPU: 17ms every frame (tools/check/dec21/barfps.py). tools/check/dec21/tabperf.py <rate> [nothumb|noruler] times tab switches.
 - Lens vertically centred: .mpvt padding-bottom 12px, lens top 21.5px (20px above and below between the tab line and the bar's line).
+
+## Dec 22 — 1797945994-50a2
+- "Half icon" on opening a market: the Trends bar's upward cover (box-shadow 0 -30px) lay over the tab labels until the card pinned. The cover now applies only under `.hotb.mpb.mppin` (panel then clips it).
+- First 4 Trends covers are queued straight away (drawn next frame), rest via the IntersectionObserver.
+- Light mode: chosen Trends name and lens blue (css #4088f8 shows as #3e86f6 through the inversion; lens rgba(64,136,248,.13) + inset .6).
+- New check tools/check/dec21/openlabels.py (note: box-shadow isn't hit-testable, so the label part is weak; looked at screenshots too).
