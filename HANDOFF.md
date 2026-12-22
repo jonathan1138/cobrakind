@@ -3999,3 +3999,5 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797971023-cc01 Markets show-through
 - Ruler ::after (page colour, 34px) reaches behind the sheet top; .puhub>.pfh z-index 8 above it, so the receding header cannot show in the gap.
 - Header contents fade by --hf (scroll IIFE at end of last script): gone by 70% of the rise, so no faint line between the bar and the ruler.
+
+## Dec 22 — 1797971426-473b Markets sheet: list scrolls to the card top edge (sheet padding-top 0, .pfscroll padding-top 18, no top border, grab bar z 3 over it).
