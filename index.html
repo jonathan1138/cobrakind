@@ -10402,6 +10402,9 @@ html[data-theme=light] body #app .flow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section
 html[data-theme=light] body #app .flow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section) .ngmid>i{background:rgba(255,255,255,.18)!important;-webkit-mask:none!important;mask:none!important}
 html[data-theme=light] body #app .flow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section) .fls .flsx{color:var(--mist)!important}
 html[data-theme=light] body #app .flow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section) .fb.ok{background:#4ADE80!important;border-color:#4ADE80!important;color:#06210f!important}
+/* (JD, Dec 22) copies of a page (swipe back, slides): their lists keep exactly the scroll they were given; the browser's own
+   scroll anchoring nudged them while the copy settled, so the page underneath sat ~25px off and jumped when the real page came back */
+.ulapp,.ulapp *{overflow-anchor:none!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -16892,12 +16895,18 @@ function ckAnimKeep(src,make){const A=[];try{document.getAnimations().forEach(a=
   n.querySelectorAll('[data-ckan]').forEach(el=>{const v=A[+el.getAttribute('data-ckan')];el.removeAttribute('data-ckan');if(!v)return;
    el.style.setProperty('animation','none','important');el.style.setProperty('opacity',v[0],'important');el.style.setProperty('transform',v[1],'important')})}
  return n}
-function snapPut(h){if(!h||!app.firstElementChild)return;try{const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if((el.scrollLeft||el.scrollTop)&&!el.matches('.brquick')){sc.push([i,el.scrollLeft,el.scrollTop]);el.setAttribute('data-cksi',i)}});
+/* (JD, Dec 22 video, swipe back to Baskets flashed) Baskets explore rows skip drawing when off screen (content-visibility); a fresh copy of
+   the page did not know their real heights, so the copy laid out shorter and its scroll landed higher up the page, then jumped when the
+   real page came back. Their measured sizes are written on them before any copy is taken */
+/* the live page is only marked (writing sizes on it changed how it laid out when you came back); the sizes go on the copy */
+function ckCvMark(){const L=[];try{app.querySelectorAll('.bkex .bkexm,.bkex .bkexc').forEach(e=>{const w=e.offsetWidth,h=e.offsetHeight;if(h>1){e.setAttribute('data-ckcv',L.length);L.push(w+'px auto '+h)}})}catch(e){}return L}
+function ckCvCopy(L,c){try{app.querySelectorAll('[data-ckcv]').forEach(e=>e.removeAttribute('data-ckcv'));if(c&&L.length)c.querySelectorAll('[data-ckcv]').forEach(e=>{const v=L[+e.getAttribute('data-ckcv')];e.removeAttribute('data-ckcv');if(v)e.style.containIntrinsicSize='auto '+v+'px'})}catch(e){}}
+function snapPut(h){if(!h||!app.firstElementChild)return;const CV=ckCvMark();try{const sc=[];app.querySelectorAll(SCRL).forEach((el,i)=>{if((el.scrollLeft||el.scrollTop)&&!el.matches('.brquick')){sc.push([i,el.scrollLeft,el.scrollTop]);el.setAttribute('data-cksi',i)}});
  /* (JD, Dec 20) marked before the copy, so the picture finds its scrolled rows after shelves off the screen are emptied */
  /* (JD, Dec 21 video, the blink after every swipe back) the picture keeps what animations show right now: the pull-up effect's
     scroll-linked shade and header (.lfsh, .lfx) and fade-ins. Copies have animations off, so without this the picture showed their
     resting look (the sheet's edge gold, not whitish) and the page changed look the moment the picture was swapped for it */
- const n0=ckAnimKeep(app,()=>app.cloneNode(true));app.querySelectorAll('[data-cksi]').forEach(el=>el.removeAttribute('data-cksi'));const n=ckBake(app,n0);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
+ const n0=ckAnimKeep(app,()=>app.cloneNode(true));app.querySelectorAll('[data-cksi]').forEach(el=>el.removeAttribute('data-cksi'));const n=ckBake(app,n0);ckCvCopy(CV,n);n.removeAttribute('aria-live');n.classList.add('ulapp');n.setAttribute('aria-hidden','true');n.inert=true;
  /* (JD, Dec 19) the page you go back to is the page as it was, not the tap that left it: an Explore link marked when tapped
     loses the mark (only the link for this page keeps it), and the Explore row is kept at its start, as the page draws it */
  n.querySelectorAll('.brquick a.on').forEach(a=>{if(a.getAttribute('href')!=='#'+h){a.classList.remove('on');a.removeAttribute('aria-current')}});
@@ -20308,14 +20317,14 @@ const PHONE_L=()=>matchMedia('(max-width:760px)').matches,RMO=()=>false;
 const TABSEL='.brbar,[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfview,.lmtabs,.modesw,.kindsw,.pside';
 /* a picture of the page: a copy of #app pinned where #app sits (ids kept so its styles apply; the real page comes first in the
    document, so lookups by id still find it), with every scrolled box scrolled the same, clipped between the header and the tab icons */
-function ckPic(id,z){const r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
+function ckPic(id,z){const CV=ckCvMark(),r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
  /* (JD, Dec 18 speed) scroll offsets are read before the picture joins the page, while layout is clean: reading them after,
     for every element, laid out the whole page and its picture again */
  const SO=[];try{const S=app.querySelectorAll('*');for(let k=0;k<S.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft)SO.push([a,a.scrollTop,a.scrollLeft])}}catch(e){}
  /* (JD, Dec 20 video: a row scrolled sideways jumped back to its first cards as a page slid in) the copy empties shelves off the
     screen, which shifted every element after them, so offsets went by position to the wrong boxes. Each scrolled box is marked first */
  SO.forEach((v,k)=>v[0].setAttribute('data-cksc',k));const C0=ckAnimKeep(app,()=>app.cloneNode(true));/* (JD, Dec 21) with what animations show now */SO.forEach(v=>v[0].removeAttribute('data-cksc'));
- const C=ckBake(app,C0);C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
+ const C=ckBake(app,C0);ckCvCopy(CV,C);C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
  const hd=document.querySelector('header'),tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
  const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
