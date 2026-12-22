@@ -3942,3 +3942,5 @@ on an older copy when he recorded it.
 - Trends thumbnails: first 4 drawn next frame; ALL the rest now follow on their own (queued 300ms later, two a frame) instead of waiting for the IntersectionObserver (iPhone delays those during a glide, so rows came in blank and filled late). Rows coming on screen jump the queue. All 25 drawn within ~300ms (tools/check/dec21/thfill.py). Real photos still come via CKLZ.
 - TOP layer #232f4c (was #25314f).
 - Note: Stats->Trends at 4x CPU is ~400ms without thumbs now (was ~300; the row edges/box-shadows cost a little); with thumbs ~450-520. Bar drag still 17ms frames.
+
+## Dec 22 — deal panel (chat .flow) colour mock tools/mock/flow22/mock.png: 1 now, 2 quiet (gold dot only), 3 gold accent only, 4 calm + white button. Awaiting pick.
