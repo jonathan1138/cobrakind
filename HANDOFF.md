@@ -3880,3 +3880,8 @@ on an older copy when he recorded it.
 
 ## Dec 22 — idea on hold (JD: "hold this idea close")
 - The cobra mark in a soft circle (ckMarkCopy(), tools/mock/emp22 option 1) looked nice as an empty-state icon; JD wants it used ELSEWHERE later. Empty Holdings is to use the CK basket picture instead (CKBASKET via ckMarkSm()); options in tools/mock/emp23/mock.png, awaiting pick.
+
+## Dec 22 — 1797950071-bcab
+- Empty Holdings picture = CK basket (ckMarkSm()) on an 80px soft tile (radius 20), basket 60px (emp23 option 3, smaller).
+- ckMarkCopy() (cobra mark for future empty states) now drops the long body path that runs behind the board (it peeked through the row gaps and looked messy small). Mock tools/mock/mark22/mock.png (as now / no hidden body [chosen for small] / body only outside board).
+- Candidate places for the cobra-mark-in-circle: tools/mock/cand22/mock.png (empty market card on Trends etc. "This market is brand new" mpEmptyCard icon; empty Watchlist above "Build your watchlist"; "This page did not load" error; Search no results [injection missed in mock]). Awaiting JD's pick.
