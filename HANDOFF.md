@@ -3900,3 +3900,9 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797954709-344a
 - CORRECTION: "home" = viewWelcome (#welcome, .hmhub). The Markets hub (viewHub, #home) is back to "Every market, both sides." + "For what you want or what you have, find your Market…". Only the welcome home says "Finally. / Both sides." with hmc1 "Wants on the left and sellers on the right, side by side." + "Post a want or place a sell…".
 - Home: buttons closer under the text (52px -> 20px: hero padding-top 6, .hmht padding 0, .hmcta margin 0); hmc1 text-wrap:balance.
+
+## Dec 22 — 1797955289-4b70
+- Collection card (dark): Deep ocean linear-gradient(160deg,#123a63,#0b1d36) (col24 no. 12), replaces Blue hour.
+- Baskets top chips: numbers white (var(--bone)); Lots/Listings were cyan/gold.
+- Phones: All my stuff card on Baskets hides its item pictures (.bkmrc / .bkhcph).
+- TRYING (dark): floating sheet frames + market card #131c30, halfway between page ink #0e1524 and rows #18223a (pug/pfh sections, wllist, inbox, bkcol, .hotb.mpb, its dock ::before, the Trends bar wrapper + cover). Revert = delete the "(JD, Dec 22, trying)" block.
