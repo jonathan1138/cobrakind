@@ -3947,3 +3947,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797961143-1af1
 - Chat deal panel (section.flow), DARK only: option 2 of tools/mock/flow22 with a green confirm button (#4ADE80, dark text): progress white/grey, "Your move" grey (dot stays gold), both prices white, plain grey bars by the spread, warning line grey. Light mode not changed yet: mock tools/mock/flow22/mock2.png (A same rules + green, B deeper green), awaiting pick.
+
+## Dec 22 — 1797961429-c7cd
+- Chat deal panel: dark confirm button now the deep green light mode shows (#006e10, white text). Light mode gets the same toned-down rules (Light A of flow22/mock2): progress/labels/prices neutral, grey bars, grey warning, green button (css #4ADE80 -> shows #006e10). Screenshot helper tools/check/dec21/flowshot.py.
