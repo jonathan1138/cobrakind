@@ -3906,3 +3906,6 @@ on an older copy when he recorded it.
 - Baskets top chips: numbers white (var(--bone)); Lots/Listings were cyan/gold.
 - Phones: All my stuff card on Baskets hides its item pictures (.bkmrc / .bkhcph).
 - TRYING (dark): floating sheet frames + market card #131c30, halfway between page ink #0e1524 and rows #18223a (pug/pfh sections, wllist, inbox, bkcol, .hotb.mpb, its dock ::before, the Trends bar wrapper + cover). Revert = delete the "(JD, Dec 22, trying)" block.
+
+## Dec 22 — 1797955458-69d7
+- Home intro: first line (hmc1) left-aligned full width (no centring/balance), 10px space, then "Post a want…".
