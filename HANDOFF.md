@@ -3928,3 +3928,6 @@ on an older copy when he recorded it.
 - Listing cards (.bkexc: Baskets explore rows, market Recent) in dark: card colour #212d4a, own inset shadow off, the thin edge drawn by ::after ABOVE the pictures (z 5, rgba(255,255,255,.09)); before, the inset shadow sat under the picture grid so the edge showed only round the text half. Note: .bkexc is an <a>, so :is(#zz…,*) not div.
 
 ## Dec 22 — naming (JD): layers are BOTTOM (page ink #0e1524), MIDDLE (floating frame #131c30, group header bands #141d33), TOP (content: cards/rows #212d4a + edge). JD says on his phone top blends into middle; mock tools/mock/top22/mock.png offers top #273453 / #2c3a5c / #313f62.
+
+## Dec 22 — 1797958896-e66a
+- Listing card (.bkexc) edge is now a real border 1px rgba(255,255,255,.10) (the ::after edge still got painted over by pictures on iPhone); ::after hidden.
