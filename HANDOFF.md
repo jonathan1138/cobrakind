@@ -4003,3 +4003,10 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797971426-473b Markets sheet: list scrolls to the card top edge (sheet padding-top 0, .pfscroll padding-top 18, no top border, grab bar z 3 over it).
 
 ## Dec 22 — 1797974778-64dd Sheets with no title row (.pfhh.bkhhnone: Baskets) scroll to the card top edge like Markets (pfh padding-top 0, pfscroll padding-top 18, no top border); .pfpull z 3 on all sheets. Watchlist already did. Sheets with a title row (Chats, Blotter, Holdings) and market panels unchanged: asked JD.
+
+## Dec 22 — 1797977306-0cc7 PERFORMANCE AUDIT (tools/check/dec22/audit.py; baseline /tmp/audit_base.json)
+- LEAK: CKLZ IO and GT were Maps keyed by scroller -> every old page kept alive. Now WeakMaps. Nodes after a tour 168k -> ~45k (live + underlay + 3 SNAP copies, by design).
+- LIGHT MODE: html filter replaced by html::after fixed pane with backdrop-filter invert+hue-rotate (iPhone drew the whole page through one filter; drawings/pictures came in blank, dark was fine). Screens pixel-identical in Chrome.
+- Idle CPU: bell pulse and deal dot pulse were box-shadow animations (repaint every frame); now ::after ring scale/opacity (compositor). Idle main-thread work per 3s ~500-1900ms -> ~30-80ms (4x CPU).
+- CKLZ.watch places pictures in one rAF batch (scOf getComputedStyle per insert forced style recalcs). fkFair memoized (WeakMap).
+- Not done (bigger): pokemon/pinball/item pages draw 2-4s at 4x CPU; search index heap +60MB; mtgNames parsed on non-Magic pages.
