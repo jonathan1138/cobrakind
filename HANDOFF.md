@@ -4015,3 +4015,6 @@ on an older copy when he recorded it.
 - mpRecWarm: warms only mpWarmKeys() = st.mpLast + joined markets (st.interests) + markets opened this visit (st.mpSeen); refreshes (5 min) only the current one; skips while hidden. Was all nine incl. every Magic/Pokemon card on any page. Heap on Markets 56MB -> 15MB; item/market pages ~100MB -> 30-75MB. First open of a never-visited market Recent builds then (as before for a cold app).
 - srIndex: shared frozen mks arrays (mk1/MK_*), interned sub-lines (I_) -> Search heap 125 -> 110MB; results and text identical (compared).
 - Pokemon/Pinball/item draws: remaining cost is style/layout of large pages (scOf style recalc, lfMeasure/pinCut layout); no safe big cut found.
+
+## Dec 22 — 1797980088-7385 TEMPORARY light-mode picture test (JD: light still blank after the backdrop pane)
+- #lmvbar (light mode only, bottom-left) sets html[data-lmv] 1-5, kept in localStorage ck-lmv: 1 current; 2 no flip-back filter on drawings/photos; 3 flip-back via SVG feColorMatrix filter url(#ckinv) (same look); 4 clipping boxes (.rth,.lotart…) isolation + radial mask; 5 clipping boxes overflow visible/contain none. REMOVE bar + rules once JD picks.
