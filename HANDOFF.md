@@ -3840,3 +3840,7 @@ on an older copy when he recorded it.
 
 ## Dec 21 (late) — 1797914047-0a5b
 - What did you pay sheet: Save (#pdgo) is the green filled button, Use Reference Price (.pdref i) is marigold #F5B82E with dark text.
+
+## Dec 21 (late) — 1797914915-df6b
+- Trends picker is a SLIDE RULER (mpRuler(v,S,re), top-level before mpStats): markup .mpvw (sticky wrapper, bg ink / #000 light) > .mpvt (scroll-snap x mandatory, padded so ends centre, wide edge fade) + i.mplens (fixed see-through gold lens, width follows the name under it). Name under the lens has .cen (gold). Scroll settles 160ms after stop -> picks (S.v, re()); tap glides (rAF) then picks. List drag in the swipe IIFE moves the row live, ONE name per swipe (>=35% or flick), then glide+pick. Old .mptind indicator unused. Check tools/check/dec21/ruler.py + trswipe.py FAILS 0.
+- Market icon tabs: Trends first (T order st, rec, act, lots, rv, top); default tab unchanged (Recent).

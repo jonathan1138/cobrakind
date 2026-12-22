@@ -10267,11 +10267,15 @@ html body .rthi>.tcob:is(#zz#zz#zz,div){width:152px!important;max-width:152px!im
 /* (JD, Dec 21) market sheet pinned: the last card scrolls clear of the Join bar (it sat behind it) */
 html body #band.mpband .hotb.mpb.mppin.hasdock>.mppanel{padding-bottom:calc(var(--dk,54px) + 12px)!important}
 /* (JD, Dec 21) Trends bar stays at the top of the market card while its list scrolls; the chosen one is gold (shows amber in light) */
-html body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){position:sticky;top:-2px;z-index:4;background:#0e1524}
-html[data-theme=light] body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){background:#000}
-html body #app .mppanel.mp-st .mpvt .pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:#F5B82E!important}
-html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button)::after{background:#F5B82E}
-html body #app .mppanel.mp-st .mpvt>.mptind:is(#zz#zz#zz#zz#zz#zz#zz#zz,i){background:#F5B82E}
+html body #app .mppanel.mp-st>.mpvw{position:sticky;top:-2px;z-index:4;margin:0 -6px;background:#0e1524}
+html[data-theme=light] body #app .mppanel.mp-st>.mpvw{background:#000}
+html body #band.mpband .mptabs+.mppanel>.mpvw{margin-top:-10px}
+html body #band.mpband .mpvw+.mpmeta{margin-top:12px!important;margin-bottom:12px!important}
+html body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative;margin:2px 0 6px!important;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){scroll-snap-align:center;color:var(--smoke)!important;font-weight:500!important;transition:color .15s}
+html body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:#F5B82E!important}
+html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button)::after{display:none!important}
+html body #app .mppanel.mp-st .mplens{position:absolute;left:50%;top:calc(50% - 2px);height:34px;width:120px;transform:translate(-50%,-50%);border-radius:999px;background:rgba(245,184,46,.12);box-shadow:inset 0 0 0 1px rgba(245,184,46,.5);pointer-events:none;z-index:2}
 /* (JD, Dec 21) Recent tab: tighter gap between its sections (card row to line 16px, line to next heading 12px; was 30/16) */
 html body #app .mprec>section.mprecm+section.mprecm:is(#zz#zz#zz#zz#zz#zz,section){margin-top:10px!important;padding-top:12px!important}
 html body #app .mprec>section.mprecm>.bkexr>.bkexsc:is(#zz#zz#zz#zz#zz#zz,div){padding-bottom:6px!important}
@@ -19371,9 +19375,32 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
  MPTOPREST=L.slice(S.shown).map((x,i)=>row(x,i+S.shown));
  h+=L.length?`<div class="hlist">${L.slice(0,S.shown).map(row).join('')}</div>${MPTOPREST.length?'<div class="mpsent" aria-hidden="true"></div>':''}<p class="small mphint">Tap a ${esc(C.n1||'title')} to see its reviews. ${filt?`${fmt(N)} ${esc(what)} ranked${N>100?', top 100 shown':''}.`:`${fmt(N)} ranked${N>100?', top 100 shown':''}.`}</p>`:`<p class="empty">No ranked ${C.n2} match. Try All for one of the filters.</p>`;
  return h}
+/* (JD, Dec 21) Trends picker is a slide ruler: every name sits on one row, a see-through gold lens stays in the middle, and you
+   move the row under it (drag the row, or drag the list below sideways). Whatever name rests in the lens is the chosen view.
+   Tapping a name glides it into the lens. The lens grows and shrinks to fit the name passing under it. */
+function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.parentElement.querySelector('.mplens');if(!B.length)return;
+ const W=()=>v.clientWidth;
+ if(W()){v.style.setProperty('padding-left',Math.round(W()/2-B[0].offsetWidth/2)+'px','important');v.style.setProperty('padding-right',Math.round(W()/2-B[B.length-1].offsetWidth/2)+'px','important')}
+ const ctr=b=>b.offsetLeft+b.offsetWidth/2-W()/2;
+ const near=x=>{const c=(x==null?v.scrollLeft:x)+W()/2;let best=B[0],d=1e9;for(const b of B){const q=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(q<d){d=q;best=b}}return best};
+ const lens=()=>{const c=v.scrollLeft+W()/2;let i=0;while(i<B.length-1&&B[i+1].offsetLeft+B[i+1].offsetWidth/2<=c)i++;
+  const a=B[i],b=B[i+1]||a,ca=a.offsetLeft+a.offsetWidth/2,cb=b.offsetLeft+b.offsetWidth/2,k=cb>ca?Math.max(0,Math.min(1,(c-ca)/(cb-ca))):0;
+  if(L)L.style.width=Math.round(a.offsetWidth+(b.offsetWidth-a.offsetWidth)*k+6)+'px';
+  const n=k<.5?a:b;if(!n.classList.contains('cen'))B.forEach(x=>x.classList.toggle('cen',x===n))};
+ const pick=b=>{if(!b||b.dataset.mpv===S.v)return;S.v=b.dataset.mpv;S.vshown=25;re()};
+ let anim=0,tm=0,touch=false;
+ const glide=(tg,done)=>{cancelAnimationFrame(anim);clearTimeout(tm);const fr=v.scrollLeft,t0=performance.now(),D=Math.min(360,180+Math.abs(tg-fr)*.4);v._gl=true;v.style.scrollSnapType='none';
+  const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);v.scrollLeft=fr+(tg-fr)*e;lens();if(k<1&&v.isConnected){anim=requestAnimationFrame(st);return}v._gl=false;v.style.scrollSnapType='';done&&done()};anim=requestAnimationFrame(st)};
+ const settle=()=>{if(touch||v._gl||!v.isConnected)return;const b=near();if(Math.abs(ctr(b)-v.scrollLeft)>1)glide(ctr(b),()=>pick(b));else pick(b)};
+ v.scrollLeft=ctr(B.find(b=>b.classList.contains('on'))||B[0]);lens();
+ v.addEventListener('scroll',()=>{lens();clearTimeout(tm);if(!v._gl)tm=setTimeout(settle,160)},{passive:true});
+ v.addEventListener('touchstart',()=>{touch=true;cancelAnimationFrame(anim);v._gl=false;v.style.scrollSnapType=''},{passive:true});
+ const up=()=>{touch=false;clearTimeout(tm);tm=setTimeout(settle,160)};v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
+ B.forEach(b=>b.onclick=()=>glide(ctr(b),()=>pick(b)));
+ v._rl={glide,ctr,near,lens,pick}}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
 function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];
- let h=`<div class="mpvt" role="tablist" aria-label="Trends">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><p class="mpmeta">${v[2]}</p>`;
+ let h=`<div class="mpvw"><div class="mpvt" role="tablist" aria-label="Trends">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on cen':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><i class="mplens" aria-hidden="true"></i></div><p class="mpmeta">${v[2]}</p>`;
  if(E)return h+mpEmptyCard(MPI.bars,'market',{n1:C.n1,n2:C.n2},[['want','Post a want'],['sell','List for sale']])+mpThanks();
  const by={hot:(a,b)=>b.hot-a.hot,want:(a,b)=>b.w-a.w||b.hot-a.hot,sale:(a,b)=>b.o-a.o||b.hot-a.hot,tight:(a,b)=>a.tight-b.tight||b.hot-a.hot,rise:(a,b)=>b.rise-a.rise,value:(a,b)=>b.ref-a.ref,low:(a,b)=>(a.ref||1e12)-(b.ref||1e12),newest:(a,b)=>a.age-b.age||b.hot-a.hot,far:(a,b)=>((b.spread==null?-1:b.tight)-(a.spread==null?-1:a.tight))||b.hot-a.hot,deal:(a,b)=>a.vs-b.vs,none:(a,b)=>b.w-a.w,nowant:(a,b)=>b.o-a.o};
  let L=[...D.G];const k=v[0];if(k==='deal')L=L.filter(g=>g.o&&g.vs<0);if(k==='none')L=L.filter(g=>!g.o&&g.w);if(k==='nowant')L=L.filter(g=>!g.w&&g.o);if(k==='tight'||k==='far')L=L.filter(g=>g.spread!=null);L.sort(by[k]);
@@ -19418,7 +19445,8 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  if(!el.isConnected)return;
  if(!app.querySelector('[data-mpempty]')){const nt=[...app.querySelectorAll('p.note')].pop();if(nt){nt.insertAdjacentHTML('beforeend',' '+mpNote(key));mpBindNote(key)}}
  try{mpExamples(key,D)}catch(e){}
- const T=[['rec','Recent'],['act','Stats'],['st','Trends'],['lots','Lots'],['rv','Reviews'],['top','Top 100']];
+ /* (JD, Dec 21) Trends is first in the icon tabs */
+ const T=[['st','Trends'],['rec','Recent'],['act','Stats'],['lots','Lots'],['rv','Reviews'],['top','Top 100']];
  const LT=S.t==='lots'?await mpLots(key):null;if(!el.isConnected)return;
  /* (JD, Dec 18) Recent opens first and must never hold up a page move: it draws from data loaded in idle moments
     (mpRecWarm). Only on a very first visit is there nothing yet: then a quiet placeholder, filled once nothing is moving */
@@ -19457,13 +19485,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  {const RR=[...el.querySelectorAll('.mprec .bkexr')];const all=()=>{const M=RR.map(r=>{const sc=r.querySelector('.bkexsc');return sc?sc.scrollWidth-sc.clientWidth:0});RR.forEach((r,i)=>{r._m=M[i];r._upd&&r._upd()})};
   if(RR.length){requestAnimationFrame(all);setTimeout(()=>requestAnimationFrame(all),400)}}
  el.querySelectorAll('[data-mpst]').forEach(x=>x.onclick=()=>mpTileOpen(key,S,x.dataset.mpst,go));
- el.querySelectorAll('[data-mpv]').forEach(x=>x.onclick=()=>{S.v=x.dataset.mpv;S.vsl=x.parentElement.scrollLeft;S.vshown=25;re()});
- /* (JD, Dec 21) the chosen Trends tab always sits in the middle: the row is padded so the first and last can centre too,
-    and a new pick glides from where the row was into the middle (by hand, so it moves with Reduce Motion on too) */
- {const o=el.querySelector('.mpvt .on');if(o){const v=o.parentElement,B=v.querySelectorAll('[data-mpv]'),w=v.clientWidth;
-  if(w){v.style.setProperty('padding-left',Math.max(10,Math.round(w/2-B[0].offsetWidth/2))+'px','important');v.style.setProperty('padding-right',Math.max(10,Math.round(w/2-B[B.length-1].offsetWidth/2))+'px','important')}
-  const tg=Math.max(0,o.offsetLeft-w/2+o.offsetWidth/2),fr=S.vsl;S.vsl=null;
-  if(fr==null||Math.abs(fr-tg)<2)v.scrollLeft=tg;else{v.scrollLeft=fr;const t0=performance.now(),D=280;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);v.scrollLeft=fr+(tg-fr)*e;if(k<1&&v.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)}}}
+ {const v=el.querySelector('.mpvt');if(v)mpRuler(v,S,re)}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
  el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
  el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;re()});
@@ -20205,7 +20227,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
 (()=>{let sx=0,sy=0,on=false,lock=null,T=null,C=null,N=null,ind=null,f=0,pts=[];
  const sideScroll=(el,stop)=>{for(let e=el;e&&e!==stop;e=e.parentElement){if(e.scrollWidth>e.clientWidth+16){const c=getComputedStyle(e),x=c.overflowX,y=c.overflowY;if((x==='auto'||x==='scroll')&&y!=='auto'&&y!=='scroll')return true}}return false};
  const place=(k)=>{if(!ind||!C)return;const to=N||C,l=C.offsetLeft+(to.offsetLeft-C.offsetLeft)*k,w=C.offsetWidth+(to.offsetWidth-C.offsetWidth)*k;ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px'};
- const clean=()=>{if(ind)ind.remove();ind=null;if(T)T.classList.remove('mptdrag');T=C=N=null;lock=null;on=false};
+ const clean=()=>{if(ind&&ind.remove)ind.remove();ind=null;if(T)T.classList.remove('mptdrag');T=C=N=null;lock=null;on=false};
  addEventListener('touchstart',e=>{on=false;lock=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;
   if(t.clientX<=48||!g.closest)return;const pn=g.closest('body>#app .hotb.mpb');if(!pn||!pn.querySelector('.mptabs'))return;
   /* (JD, Dec 21) the top tabs are tap only; a sideways drag works inside Trends, where it flips Trends' own tabs (Most wanted, Hottest…) */
@@ -20214,15 +20236,22 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
   sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true},{passive:true});
  addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){on=false;return}
-   lock='x';T=document.querySelector('body>#app .mppanel.mp-st .mpvt');const B=T?[...T.querySelectorAll('[data-mpv]')]:[];C=B.find(b=>b.classList.contains('on'));if(!C){clean();return}
-   ind=document.createElement('i');ind.className='mptind';ind.setAttribute('aria-hidden','true');T.appendChild(ind);T.classList.add('mptdrag')}
+   lock='x';T=document.querySelector('body>#app .mppanel.mp-st .mpvt');if(!T||!T._rl){clean();return}
+   /* (JD, Dec 21) the slide ruler: the list drag moves the Trends row under its lens */
+   /* one swipe moves one name: the row follows the finger up to the next name and no further */
+   C=T;T._s0=T.scrollLeft;T._gl=true;T.style.scrollSnapType='none';ind=1;{const B=[...T.querySelectorAll('[data-mpv]')],c=B.find(b=>b.classList.contains('on'))||B[0],i=B.indexOf(c);T._nb=[B[i-1]||null,B[i+1]||null]}}
   if(e.cancelable)e.preventDefault();
+  pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
+  {const nb=T._nb[dx<0?1:0],gap=nb?Math.abs(T._rl.ctr(nb)-T._s0):0,m=Math.min(1,Math.abs(dx)/150);f=m;N=nb;
+   T.scrollLeft=nb?T._s0+(T._rl.ctr(nb)-T._s0)*m:T._s0-Math.sign(dx)*Math.min(14,Math.abs(dx)*.1);T._rl.lens()}return;
   const B=[...T.querySelectorAll('[data-mpv]')],i=B.indexOf(C);N=B[i+(dx<0?1:-1)]||null;
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
   const dist=N?Math.max(70,Math.abs((N.offsetLeft+N.offsetWidth/2)-(C.offsetLeft+C.offsetWidth/2))):1;
   f=N?Math.min(1,Math.abs(dx)/dist):0;
   if(N)place(f);else{const r=Math.min(14,Math.abs(dx)*.12)*(dx<0?1:-1);ind.style.transform=`translateX(${C.offsetLeft+r}px)`;ind.style.width=C.offsetWidth+'px'}},{passive:false});
  const end=()=>{if(!on)return;on=false;if(lock!=='x'||!ind){clean();return}
+  if(T&&T._rl){const a=pts[0],z=pts[pts.length-1],vx=pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0,R=T._rl,tT=T,cur=tT.querySelector('[data-mpv].on'),b=N&&(f>=.35||(vx>.4&&f>.1))?N:(cur||R.near());
+   tT._gl=false;T=null;ind=null;clean();R.glide(R.ctr(b),()=>R.pick(b));return}
   const a=pts[0],z=pts[pts.length-1],v=pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0;
   const go=N&&(f>=.9||(v>.45&&f>.25));const from=f,to=go?1:0,el=ind,tgt=N,t0=performance.now(),D=go?140:180;
   const step=now=>{const k=Math.min(1,(now-t0)/D),q=1-Math.pow(1-k,3);f=from+(to-from)*q;if(N)place(f);else if(el)el.style.transform=`translateX(${C.offsetLeft}px)`;
