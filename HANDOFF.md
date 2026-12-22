@@ -3874,3 +3874,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797948818-568e
 - Empty Holdings (no items at all) is now .pfempty2: basket icon in a soft circle, "Nothing here yet" (want list: "Your want list is empty"), one line, and a green outlined "+ Add items" (data-additem2, opens the add sheet). The filtered-to-nothing case keeps the small line.
+
+## Dec 22 — 1797949169-9035
+- Empty Holdings icon = the cobra mark: ckMarkCopy() clones #hamb svg.ckmark with its clip ids renamed (-e), class ckmarkc, 38px in the 56px circle. Colours come from the --lg* vars, so light mode matches the header logo. Options mock tools/mock/emp22/mock.png (1 in circle [live], 2 no circle, 3 small board mark, 4 grey).
