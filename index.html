@@ -10191,6 +10191,11 @@ html body #app .pfrv>.pfpdv:is(#zz#zz#zz#zz,button){display:block;margin:0 0 0 a
 html body #app .pfrv>.pfpdv b{font-weight:600}
 html body #app .pfrv>.pfpdv b.up{color:var(--kind)}
 html body #app .pfrv>.pfpdv b.dn{color:var(--dislike)}
+/* (JD, Dec 21 "there is a drag on the app") the Baskets explore carousel draws ~12,000 vector shapes (26 cards x 6 pictures); the phone skips styling
+   and drawing any section or card that is off screen until it scrolls near (content-visibility). Sizes are the measured ones so nothing jumps; auto remembers real sizes */
+html body .bkex .bkexm{content-visibility:auto;contain-intrinsic-size:auto 100% auto 408px}
+html body .bkex .bkexc{content-visibility:auto;contain-intrinsic-size:auto 200px auto 289px}
+@media(min-width:761px){html body .bkex .bkexc{contain-intrinsic-size:auto 232px auto 291px}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -13773,10 +13778,12 @@ async function viewSearch(){
   const cl=bars.querySelector('[data-srclear]');if(cl)cl.onclick=()=>{st.srMk.clear();st.srF={};st.srShown=50;drawAll()}};
  const curSort=()=>st.srSort&&(st.srSort!=='match'||st.q.trim())?st.srSort:(st.q.trim()?'match':'az');
  const draw=()=>{
-  const W=words(),q=X.DA(st.q).trim();const L=base();const so=curSort();
+  const W=words(),q=X.DA(st.q).trim();const so=curSort();
+  /* (JD, Dec 21 drag) filtering and sorting 176,000 items took about a second each visit: the last result is kept until the words, markets, filters or sort change */
+  const ck=JSON.stringify([st.q,so,[...st.srMk].sort(),Object.entries(st.srF).map(([k,S])=>[k,S?[...S].sort():[]]).sort()]);const hit=X.lastL&&X.lastK===ck;const L=hit?X.lastL:base();
   const by={az:(a,b)=>(a.nl-b.nl)||(a.a<b.a?-1:a.a>b.a?1:0),za:(a,b)=>(a.nl-b.nl)||(a.a<b.a?1:a.a>b.a?-1:0),new:(a,b)=>(b.y||0)-(a.y||0)||a.t.localeCompare(b.t),old:(a,b)=>((a.y||9999)-(b.y||9999))||a.t.localeCompare(b.t),pop:(a,b)=>(b.pop-a.pop)||a.t.localeCompare(b.t),
    match:srBest(X,st.q)};
-  L.sort(by[so]);
+  if(!hit){L.sort(by[so]);X.lastL=L;X.lastK=ck}
   const mkW=W.length?W:[];const C=Object.keys(I.catTab).filter(c=>(!st.srMk.size||st.srMk.has(c))&&(!mkW.length||mkW.every(w=>X.DA(I.names[c]).includes(w)))&&(mkW.length||st.srMk.size)&&!LIVE[c]).slice(0,16);
   const LIVEsel=[...st.srMk].filter(m=>LIVE[m]);
   const lim=st.srShown||50;
