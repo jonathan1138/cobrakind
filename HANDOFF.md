@@ -3837,3 +3837,6 @@ on an older copy when he recorded it.
 - Recent tab: sections tighter (margin-top 10, padding-top 12, row padding-bottom 6).
 - Collection card (Baskets All my stuff + All my stuff page top card), dark: Blue hour linear-gradient(150deg,#1f3a5f,#1a2140) (col24 no. 31).
 - Mock tools/mock/lm21/mock.png: light-mode markets with app-grey card + white rows (A plain, B hairline, C soft shadow) vs now; awaiting pick.
+
+## Dec 21 (late) — 1797914047-0a5b
+- What did you pay sheet: Save (#pdgo) is the green filled button, Use Reference Price (.pdref i) is marigold #F5B82E with dark text.
