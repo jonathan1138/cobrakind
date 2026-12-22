@@ -3978,3 +3978,5 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797967385-f3ff
 - Price fields: transparent input (dark "rise" input rule was painting #18223a behind the digits). Caret hidden (.ckcaretoff) while a pop-up rises / keyboard pans, then selection re-set so iOS redraws it at the digits (pop-up inputs only, touch only).
 - CKLZ: pictures removed while loading free their slot at once (sweep in pump; token per load) and MAX 10 (was 6): Trends rows after a few picks no longer wait behind the old list. Check tools/check/dec22/thslow.py (slow host emulation).
+
+## Dec 22 — Markets page mock tools/mock/hub23 (mock.png phone, mock2.png desktop): slide ruler for the market groups (wraps, lens, gold / light blue), no section header, "+ Create market" grey text button in each group header, Aggregator button gone (route kept), list in a pull-up card. A = card covers hero + ruler when up; B = ruler rides on top of the pulled-up card. Not built yet.
