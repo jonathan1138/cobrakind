@@ -3957,3 +3957,6 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797963264-3190
 - Swipe back to Baskets flashed/jumped (JD video): (1) the page copies (snapPut, ckPic) didn't know the real heights of the explore rows (content-visibility:auto), so the copy laid out shorter and its scroll landed higher; live elements are now marked (data-ckcv) and the measured offset sizes are written as contain-intrinsic-size on the COPY only (writing them on the live page changed where the real page came back). (2) scroll anchoring in copies nudged the restored scroll ~25px: .ulapp,.ulapp *{overflow-anchor:none}. Copy now matches the real page within 2px. Check tools/check/dec21/bkback.py (prints real vs copy scroller).
 - Layer colours (HSL): bottom 221/44/10, middle 221/43/13, bands 223/44/14, top #212d4a 222/38/21 (slightly greyer), deep-ocean collection card 210/69/23.
+
+## Dec 22 — 1797963522-adad
+- TOP layer #1e2c50 (hue 223, sat 45%, light 22%: same family as bottom/middle, richer than #212d4a). Previous #212d4a if JD wants it back.
