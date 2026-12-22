@@ -3918,3 +3918,8 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797956594-8400
 - Dark mode, option 4 of tools/mock/frm22: rows/cards on the lifted frames are #1d2843 with inset 1px rgba(255,255,255,.07): Watchlist rows, Messages rows, Blotter pcards (+ .pcb), Baskets bkcb, Holdings rows, market page cards (#band.mpband .hotb.mpb .hrow/.lotr/.mprv1/.bkexc/.bkexa/.mpcard). Item page (L2) market untouched. Layer standard now: page #0e1524 -> frame #131c30 -> header bands #141d33 -> rows/cards #1d2843 + thin edge. Search rows still #18223a (on the page, not a frame).
+
+## Dec 22 — 1797957004-eed9
+- Card colour one shade lighter: #1d2843 -> #212d4a (+ thin edge .07) in the option-4 block.
+- Same look on Markets page (groups .gpanel = frame #131c30, tiles a.cat = card #212d4a + edge) and Search (results list .srres/.aglist #212d4a, edge on .srres; market chips are a.cat). Item page untouched (checked: no #212d4a elements on #g-nes-46).
+- Dark standard now: page #0e1524 -> frame #131c30 -> header bands #141d33 -> cards/rows #212d4a + inset 1px rgba(255,255,255,.07).
