@@ -3849,3 +3849,6 @@ on an older copy when he recorded it.
 - Ruler wraps round: .mpvt holds 3 copies of MPVIT (outer copies .cp, aria-hidden, tabindex -1); rests on the middle copy (home() swaps an outer-copy name for its middle twin by shifting scrollLeft by one copy width). No end padding. List drag neighbours come from the name in the lens (T._cur).
 - No jump on pick: pick sets S._soft=1; mpMount then keeps the pinned .hotb.mpb, tabs and the live .mpvw (never detached, so scrollLeft stays) and swaps only the panel's other children; mpGrip skipped. mpRuler returns early (just marks .on) when v._rl exists.
 - ruler.py now also checks names on both sides of the first and wrap to the last; FAILS 0.
+
+## Dec 21 (late) — 1797916932-1a98
+- Stuck Trends bar on iPhone sat a few px low with rows showing above/beside it: .mpvw now has box-shadow 0 -30px 0 12px in its own bg colour (ink / #000 light) and z-index 8. Could not reproduce in Chromium (no WebKit here); ask JD to confirm.
