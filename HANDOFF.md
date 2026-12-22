@@ -3877,3 +3877,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797949169-9035
 - Empty Holdings icon = the cobra mark: ckMarkCopy() clones #hamb svg.ckmark with its clip ids renamed (-e), class ckmarkc, 38px in the 56px circle. Colours come from the --lg* vars, so light mode matches the header logo. Options mock tools/mock/emp22/mock.png (1 in circle [live], 2 no circle, 3 small board mark, 4 grey).
+
+## Dec 22 — idea on hold (JD: "hold this idea close")
+- The cobra mark in a soft circle (ckMarkCopy(), tools/mock/emp22 option 1) looked nice as an empty-state icon; JD wants it used ELSEWHERE later. Empty Holdings is to use the CK basket picture instead (CKBASKET via ckMarkSm()); options in tools/mock/emp23/mock.png, awaiting pick.
