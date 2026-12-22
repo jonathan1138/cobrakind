@@ -3912,3 +3912,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797955700-2dcd
 - Baskets page only (dark): its floating sheet (.pfw.pubk>section.pfh) #151f34, a subtle step lighter than the other frames (#131c30).
+
+## Dec 22 — 1797955813-16e7
+- Reverted the lighter Baskets sheet: Baskets frame back to #131c30 like the others.
