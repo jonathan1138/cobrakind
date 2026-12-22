@@ -4001,3 +4001,5 @@ on an older copy when he recorded it.
 - Header contents fade by --hf (scroll IIFE at end of last script): gone by 70% of the rise, so no faint line between the bar and the ruler.
 
 ## Dec 22 — 1797971426-473b Markets sheet: list scrolls to the card top edge (sheet padding-top 0, .pfscroll padding-top 18, no top border, grab bar z 3 over it).
+
+## Dec 22 — 1797974778-64dd Sheets with no title row (.pfhh.bkhhnone: Baskets) scroll to the card top edge like Markets (pfh padding-top 0, pfscroll padding-top 18, no top border); .pfpull z 3 on all sheets. Watchlist already did. Sheets with a title row (Chats, Blotter, Holdings) and market panels unchanged: asked JD.
