@@ -3960,3 +3960,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797963522-adad
 - TOP layer #1e2c50 (hue 223, sat 45%, light 22%: same family as bottom/middle, richer than #212d4a). Previous #212d4a if JD wants it back.
+
+## Dec 22 — 1797963925-fced
+- TOP layer #1d2b4e (hsl 223/45/21, a touch darker than #1e2c50).
