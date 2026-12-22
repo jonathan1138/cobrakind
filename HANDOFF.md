@@ -3969,3 +3969,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797964226-4ba0
 - TOP layer #1c2848 (hsl 223/44/19.5): compromise between #1a2542 (too dark) and #1d2b4e (too light).
+
+## Dec 22 — 1797965331-b2f6
+- TOP layer #1d2a4b (hsl 223/44/20.3), a small step lighter than #1c2848.
