@@ -10409,6 +10409,36 @@ html[data-theme=light] body #app .flow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section
    block behind the digits); and the caret is hidden for a moment while a pop-up rises or the keyboard moves the screen (see the script) */
 html body .pprice>input:is(#zz#zz#zz,input){background:transparent!important;box-shadow:none!important}
 html body input.ckcaretoff:is(#zz#zz#zz#zz,input){caret-color:transparent!important}
+/* (JD, Dec 22) MARKETS PAGE: the group ruler (same as the Trends ruler) and the list in a card. On phones the ruler stays pinned under
+   the top bar while the card slides up under it; its own colour reaches up past it so nothing shows between it and the bar */
+html body #app>.w.hubrw:is(#zz#zz#zz,div){position:sticky;top:calc(var(--ckhd,56px) - 1px);z-index:7;background:#0e1524;padding-top:6px!important;padding-bottom:0!important;margin:0 auto!important;box-shadow:0 -3px 0 #0e1524}
+html[data-theme=light] body #app>.w.hubrw:is(#zz#zz#zz,div){background:rgb(18,19,22);box-shadow:0 -3px 0 rgb(18,19,22)}
+html body #app .hubvw{position:relative;margin:0 -6px}
+html body #app .hubvt:is(#zz#zz#zz#zz,div){display:flex;gap:2px;margin:0!important;padding:4px 0 8px!important;position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+html body #app .hubvt .pill:is(#zz#zz#zz#zz,button){flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:0;border-radius:0;background:transparent!important;box-shadow:none;color:var(--smoke);font:500 14px Inter,sans-serif;scroll-snap-align:center;transition:color .15s;cursor:pointer}
+html body #app .hubvt .pill small{font:500 11px Inter,sans-serif;margin-left:5px;opacity:.7}
+html body #app .hubvt .pill.cen:is(#zz#zz#zz#zz,button){color:#F5B82E}
+html[data-theme=light] body #app .hubvt .pill.cen:is(#zz#zz#zz#zz,button){color:#276cc3}
+html body #app .hubvw .mplens{position:absolute;left:50%;top:26px;height:36px;width:120px;transform:translate(-50%,-50%);border-radius:999px;background:rgba(245,184,46,.12);box-shadow:inset 0 0 0 1px rgba(245,184,46,.5);pointer-events:none;z-index:2}
+html[data-theme=light] body #app .hubvw .mplens{background:rgba(39,108,195,.12);box-shadow:inset 0 0 0 1px rgba(39,108,195,.5)}
+html body #app>.w.hubcard:is(#zz#zz#zz,div){position:relative;margin:4px 8px 0!important;padding:26px 6px 18px!important;max-width:none;border-radius:24px 24px 0 0;background:#131c30;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);min-height:calc(100vh - var(--ckhd,56px) - 58px);min-height:calc(100dvh - var(--ckhd,56px) - 58px)}
+html body #app>.w.hubcard::before{content:"";position:absolute;top:9px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.28)}
+html[data-theme=light] body #app>.w.hubcard:is(#zz#zz#zz,div){background:rgb(10,10,12)}
+html body #app>.w.hubcard>.cats-sec{margin-top:0!important;padding-top:0!important}
+html body #app .hubcard h3.gname.gnm:is(#zz#zz#zz,h3){display:flex;align-items:center;gap:10px}
+html body #app .hubcard h3.gname.gnm>span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+html body #app .hubcard h3.gname.gnm>span>b{font:inherit;color:inherit}
+html body #app .hubcard h3.gname.gnm>span>small:is(#zz#zz#zz,small){margin:0!important;display:block}
+html body #app .hubcard .gnew:is(#zz#zz#zz,a){flex:none;display:inline-flex;align-items:center;gap:5px;font:500 12.5px Inter,sans-serif;color:var(--mist);text-decoration:none;padding:6px 2px;background:none;border:0}
+html body #app .hubcard .gnew:hover{color:var(--bone)}
+@media(min-width:761px){
+ html body #app .hubvt:is(#zz#zz#zz#zz,div){overflow:visible;flex-wrap:wrap;justify-content:center;scroll-snap-type:none;-webkit-mask-image:none;mask-image:none}
+ html body #app .hubvt .pill.cp:is(#zz#zz#zz#zz,button){display:none}
+ html body #app .hubvt .pill:is(#zz#zz#zz#zz,button){color:var(--mist)}
+ html body #app .hubvw .mplens{transform:translate(-50%,-50%);transition:left .22s cubic-bezier(.2,.8,.2,1),width .22s cubic-bezier(.2,.8,.2,1)}
+ html body #app>.w.hubcard:is(#zz#zz#zz,div){margin:8px max(24px,calc((100% - 1180px)/2 + 24px)) 30px!important;padding:24px 16px 20px!important;border-radius:24px;min-height:0;max-width:none;width:auto}
+ html body #app>.w.hubcard::before{display:none}
+}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -13828,36 +13858,53 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-bref]')){e.preventDefault();e.stopPropagation();srBkAdd(e.target)}},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wref]');if(!b)return;e.preventDefault();e.stopPropagation();srStarToggle(b)},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-wref]')){e.preventDefault();e.stopPropagation();srStarToggle(e.target)}},true);
-async function hubHead(tab,side){
+async function hubHead(tab,side,rl){
  const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';const LC=await liveCats(),liveN=LC.top.length+LC.rest.length;
  const mk=side?'':(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckh$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
  return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':'For what you want or what you have, find your Market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||mk}</div>
- <div class="w"><nav class="ptabs" aria-label="Markets"><a href="#m-live" class="${tab==='live'?'on':''}"${tab==='live'?' aria-current="page"':''}>Live markets<small>${liveN}</small></a>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>
- <div class="w hubbtns${NOAGG.has(tab)?' noagg':''}">${NOAGG.has(tab)?'':`<div><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg class="aggic" width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l5 7M3 10h10M3 17h5l5-7M13 10h8M18 7l3 3-3 3"/></svg>Aggregator</a></div>`}<div><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>`;
+ ${rl?hubRuler(tab,liveN,counts):`<div class="w"><nav class="ptabs" aria-label="Markets"><a href="#m-live" class="${tab==='live'?'on':''}"${tab==='live'?' aria-current="page"':''}>Live markets<small>${liveN}</small></a>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>
+ <div class="w hubbtns${NOAGG.has(tab)?' noagg':''}">${NOAGG.has(tab)?'':`<div><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg class="aggic" width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l5 7M3 10h10M3 17h5l5-7M13 10h8M18 7l3 3-3 3"/></svg>Aggregator</a></div>`}<div><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>`}`;
 }
+/* (JD, Dec 22) Markets page: the groups (Live markets, Collectibles, Vehicles…) on the slide ruler Trends uses, in place of the tab row
+   and its two buttons (Start a market moved into each group header as "Create market"; the Aggregator button is gone, its page stays).
+   Three copies so the names wrap round; the chosen one rests in the middle under the lens */
+function hubRuler(tab,liveN,counts){const L=[['live','Live markets',liveN],...TABS.map((t,k)=>[t[0],t[1],counts[k]])];
+ return `<div class="w hubrw"><div class="mpvw hubvw"><div class="mpvt hubvt" role="tablist" aria-label="Markets">${[0,1,2].map(c=>L.map(([k,l,n])=>c===1?`<button type="button" role="tab" class="pill${k===tab?' on cen':''}" aria-selected="${k===tab}" data-mpv="${k}">${esc(l)}<small>${n}</small></button>`:`<button type="button" class="pill cp" tabindex="-1" aria-hidden="true" data-mpv="${k}">${esc(l)}<small>${n}</small></button>`).join('')).join('')}</div><i class="mplens" aria-hidden="true"></i></div></div>`}
+/* phones: the Trends ruler (swipe, it settles on a name and opens that group); wider screens: every name shows at once, the lens slides
+   to the one you click. A new group swaps only the card under the ruler (no page change, no jump: see viewHub and HUBY in route) */
+let HUBY=null;
+function hubRl(tab){const v=app.querySelector('.hubvt');if(!v)return;const S={v:tab},L=v.parentElement.querySelector('.mplens');
+ const go=k=>{if(!k||k===st.hubTab)return;const r=app.querySelector('#app>.hubrw'),c=app.querySelector('#app>.hubcard'),hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ckhd'))||56;
+  /* where the page is when the card's top meets the pinned ruler: a card already pulled up past that starts there again */
+  const stick=r&&c?Math.max(0,Math.round(c.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(c).marginTop||0)-r.offsetHeight-(hd-1))):0;HUBY=scrollY>=stick-1?stick:scrollY;st._hubSoft=1;navNext={k:'tab',ts:Date.now()};location.hash='#m-'+k};
+ const wide=()=>innerWidth>760;
+ const place=anim=>{const b=v.querySelector('.pill.on:not(.cp)');if(!b||!L)return;L.style.transition=anim?'':'none';L.style.width=(b.offsetWidth+6)+'px';L.style.left=Math.round(b.offsetLeft+b.offsetWidth/2)+'px';L.style.top=Math.round(b.offsetTop+b.offsetHeight/2)+'px';if(!anim)void L.offsetWidth;L.style.transition=''};
+ const phone=()=>{if(L){L.style.removeProperty('left');L.style.removeProperty('top');L.style.removeProperty('transition')}mpRuler(v,S,()=>go(S.v))};
+ const desk=()=>{v.querySelectorAll('.pill:not(.cp)').forEach(b=>b.onclick=()=>{v.querySelectorAll('.pill').forEach(x=>x.classList.toggle('on',x===b));v.querySelectorAll('.pill').forEach(x=>x.classList.toggle('cen',x===b));place(true);setTimeout(()=>go(b.dataset.mpv),230)});place(false)};
+ let mode=wide()?'d':'p';mode==='d'?desk():phone();
+ const ro=()=>{if(!v.isConnected){removeEventListener('resize',ro);return}const m=wide()?'d':'p';if(m!==mode){if(m==='p'&&v._rl){v._rl=null}mode=m;m==='d'?desk():phone()}else if(m==='d')place(false)};addEventListener('resize',ro)}
 async function viewHub(tab){
  if(tab!=='live'&&!TABS.some(t=>t[0]===tab))tab='items';st.hubTab=tab;
- const head=await hubHead(tab);
+ const head=await hubHead(tab,'',1);const soft=st._hubSoft&&app.querySelector('#app>.hubrw')&&app.querySelector('#app>.hubcard');st._hubSoft=0;
+ /* a new group from the ruler: only the card is swapped */
+ const put=card=>{if(soft){const c=app.querySelector('#app>.hubcard');const t=document.createElement('div');t.innerHTML=card;c.replaceWith(t.firstElementChild)}else{app.innerHTML=head+card;hubRl(tab)}};
+ const CRT='<a class="gnew" href="#new-market"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create market</a>';
  const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
  if(tab==='live'){const {top,rest}=await liveCats(),n=top.length+rest.length;
-  app.innerHTML=`${head}
- <div class="w"><section class="sec cats-sec livesec"><div class="sechd"><h2>Live markets</h2><p class="small">${n} markets</p></div>
- <div class="gpanels"><div class="gpanel glive" style="--gt:color-mix(in srgb,var(--kind) 9%,#141413)"><h3 class="gname"><span class="gld" aria-hidden="true"></span>Open now<small>${n} markets</small></h3>
- <div class="cats">${top.map(catA).join('')}</div>${rest.length?`<div class="livesep" aria-hidden="true"></div><div class="cats">${rest.map(catA).join('')}</div>`:''}</div></div></section></div>`;
-  const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb)tb.scrollLeft=0;return}
+  put(`<div class="w hubcard"><section class="sec cats-sec livesec">
+ <div class="gpanels"><div class="gpanel glive" style="--gt:color-mix(in srgb,var(--kind) 9%,#141413)"><h3 class="gname gnm"><span><b><span class="gld" aria-hidden="true"></span>Open now</b><small>${n} markets</small></span></h3>
+ <div class="cats">${top.map(catA).join('')}</div>${rest.length?`<div class="livesep" aria-hidden="true"></div><div class="cats">${rest.map(catA).join('')}</div>`:''}</div></div></section></div>`);return}
  const doms=await tabDoms(tab);let gi=0;
- app.innerHTML=`${head}
- <div class="w">${tab==='jobs'?`<a class="jobopen" href="#jobs"><span class="jobic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 L21 8 L12 12.5 L3 8 Z"/><path d="M3 12 L12 16.5 L21 12"/><path d="M3 16 L12 20.5 L21 16"/></svg></span><span><b>All jobs on one board</b><small>The ${doms.reduce((t,d)=>t+d.g.reduce((u,g)=>u+g.c.length,0),0)} job markets below in one place: people looking for work on the left, employers hiring on the right.</small></span>${CHEV}</a>`:''}
+ put(`<div class="w hubcard">${tab==='jobs'?`<a class="jobopen" href="#jobs"><span class="jobic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 L21 8 L12 12.5 L3 8 Z"/><path d="M3 12 L12 16.5 L21 12"/><path d="M3 16 L12 20.5 L21 16"/></svg></span><span><b>All jobs on one board</b><small>The ${doms.reduce((t,d)=>t+d.g.reduce((u,g)=>u+g.c.length,0),0)} job markets below in one place: people looking for work on the left, employers hiring on the right.</small></span>${CHEV}</a>`:''}
  ${doms.map((d,di)=>{const n=d.g.reduce((t,g)=>t+g.c.length,0);
   const catA=c=>`<a class="cat go${LIVE[c.s]?' on':''}${c.cm||/^c-/.test(LIVE[c.s]||'')?' cm':''}" href="#${LIVE[c.s]||'cat-'+c.s}">${esc(c.n)}${(()=>{const bb=c.cm?{status:c.bst}:/^c-/.test(LIVE[c.s]||'')?bFind(LIVE[c.s].slice(2)):null;return bb?`<small class="cmtag">${bb.status==='review'?'In review':'Member'}</small>`:''})()}${CHEV}</a>`;
-  const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname">${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}<small>${list.length} market${list.length>1?'s':''}</small></h3>
+  const panel=(key,name,list,cls,tint)=>`<div class="gpanel${cls||''}" style="--gt:${tint}"><h3 class="gname gnm"><span><b>${cls?'<span class="gld" aria-hidden="true"></span>':''}${esc(name)}</b><small>${list.length} market${list.length>1?'s':''}</small></span>${cls?'':CRT}</h3>
  <div class="cats">${list.map(catA).join('')}</div></div>`;
   const PRI=['video-games','modern-video-games','pinball-machines'],pri=c=>{const k=PRI.indexOf(c.s);return k<0?99:k};
   const live=[];/* the Live now panel moved to its own Live markets tab */
-  return `<section class="sec cats-sec"><div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>
+  return `<section class="sec cats-sec">${doms.length>1?`<div class="sechd"><h2>${esc(d.n)}</h2><p class="small">${n} market${n>1?'s':''}</p></div>`:''}
  <div class="gpanels">${live.length?panel(tab+':live','Live now',live,' glive','color-mix(in srgb,var(--kind) 9%,#141413)'):''}${d.g.map(g=>panel(tab+':'+g.n,g.n,g.c.map((c,k)=>[c,k]).sort((a,b)=>(!LIVE[a[0].s])-(!LIVE[b[0].s])||pri(a[0])-pri(b[0])||a[1]-b[1]).map(x=>x[0]),'',GTINT[gi++%GTINT.length])).join('')}</div></section>`}).join('')}
- </div>`;
- const on=app.querySelector('.ptabs a.on'),tb=app.querySelector('.ptabs');if(on&&tb)tabAlign(tb,on);
+ </div>`);
 }
 function aggPanels(sel,doms){let gi=0;return doms.map(d=>`<section class="aggsec">${doms.length>1?`<h3>${esc(d.n)}</h3>`:''}<div class="gpanels">${d.g.map(g=>{const all=g.c.every(c=>sel.has(c.s));return `<div class="gpanel" style="--gt:${GTINT[gi++%GTINT.length]}"><button type="button" class="gname${all?' on':''}" data-grp="${esc(g.c.map(c=>c.s).join(','))}" aria-pressed="${all}">${esc(g.n)}<small>${all?'Selected':'Select all'}</small></button>
  <div class="cats">${g.c.map(c=>`<button type="button" class="cat${sel.has(c.s)?' sel':''}${LIVE[c.s]?' on':''}" data-cat="${c.s}" aria-pressed="${sel.has(c.s)}"${sel.has(c.s)?` aria-label="Remove ${esc(c.n)}"`:''}>${esc(c.n)}${sel.has(c.s)?'<span class="cx" aria-hidden="true">×</span>':''}</button>`).join('')}</div></div>`}).join('')}</div></section>`).join('')}
@@ -20199,7 +20246,7 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
  /* the Join button is part of the page before anything measures or scrolls it (added after, it pushed the page down 54px) */
  try{await addJoinBtn()}catch(e){}
  if(D2WAIT&&D2WAIT.size){const W=[...D2WAIT];D2WAIT=null;await Promise.race([Promise.all(W),new Promise(r=>setTimeout(r,600))])}D2WAIT=null;
- if(last!==h){const bk=jump&&app.querySelector('.book');if(backY!=null){ckRest();scrollTo(0,backY);try{lfMeasure()}catch(e){}restoreInner(h)}else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;last=h;
+ if(last!==h){const bk=jump&&app.querySelector('.book');if(HUBY!=null&&backY==null&&/^m-[a-z-]+$/.test(h)){scrollTo(0,HUBY)}else if(backY!=null){ckRest();scrollTo(0,backY);try{lfMeasure()}catch(e){}restoreInner(h)}else if(bk)scrollTo(0,bk.getBoundingClientRect().top+scrollY-90);else window.scrollTo(0,0)}backY=null;HUBY=null;last=h;
  clearTimeout(route.bt);document.documentElement.classList.remove('ckbusy');dispatchEvent(new Event('ck:routed'));
 }
 $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matches){NAV.h='me-profile';return}openMe()};document.addEventListener('click',e=>{const m=$('#mem');if(m&&!m.hidden&&!e.target.closest('.mew')){m.hidden=true;$('#me').setAttribute('aria-expanded','false')}});
@@ -20457,7 +20504,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(t.closest('#app .crumb a[href^="#"]')){navNext={k:'up',ts:now};return}
  const ctl=t.closest('a,button,[role=link],[role=tab],[data-dpk],label,input');
  /* tabs inside a page: phones swap at once (like a native segmented control); desktop cross-fades */
- if(ctl&&t.closest('#app')&&t.closest(TABSEL)){if(!PHONE_L())tabXfade();navNext={k:'tab',ts:now};return}
+ if(ctl&&t.closest('#app')&&t.closest(TABSEL)){if(t.closest('.hubvt'))return;/* the Markets ruler swaps its card in place */if(!PHONE_L())tabXfade();navNext={k:'tab',ts:now};return}
  if(ctl&&t.closest('#app,#intm,.dsbg'))navNext={k:'fwd',ts:now}},true);
 window.addEventListener('hashchange',ev=>{const n=navNext&&Date.now()-navNext.ts<1500?navNext:null;navNext=null;
  /* (JD, Dec 20) desktop Messages is one page: picking a chat opens it in the centre pane, with no fade or page change */

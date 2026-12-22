@@ -3980,3 +3980,9 @@ on an older copy when he recorded it.
 - CKLZ: pictures removed while loading free their slot at once (sweep in pump; token per load) and MAX 10 (was 6): Trends rows after a few picks no longer wait behind the old list. Check tools/check/dec22/thslow.py (slow host emulation).
 
 ## Dec 22 — Markets page mock tools/mock/hub23 (mock.png phone, mock2.png desktop): slide ruler for the market groups (wraps, lens, gold / light blue), no section header, "+ Create market" grey text button in each group header, Aggregator button gone (route kept), list in a pull-up card. A = card covers hero + ruler when up; B = ruler rides on top of the pulled-up card. Not built yet.
+
+## Dec 22 — 1797969325-2816 Markets page (viewHub)
+- hubHead(tab,side,rl): rl=1 gives hubRuler() (3 copies, .mpvw.hubvw > .mpvt.hubvt + .mplens) in place of .ptabs and .hubbtns (Aggregator button gone, #m-aggregator route kept; Start a market -> grey "+ Create market" .gnew in each group header h3.gname.gnm). No .sechd unless a tab has several sections.
+- List in .w.hubcard (middle layer #131c30 / light rgb(10,10,12), grabber, min-height a screen). Phone: .hubrw sticky under the bar (bg page ink, -3px cover), card scrolls up under it.
+- hubRl(): phone = mpRuler; desktop = all names, no fade, mist text, lens slides (left/top inline). Pick -> st._hubSoft, navNext tab, HUBY: viewHub swaps only .hubcard; route scrolls to HUBY (card top meets the pinned ruler if it was pulled up, else stays). Click capture skips tabXfade for .hubvt.
+- Checks: tools/check/dec22/hubrl.py; dec16/fades.py updated (ruler, no xfade).

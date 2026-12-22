@@ -17,14 +17,14 @@ with sync_playwright() as pw:
         if not phone:pg.set_viewport_size({'width':1280,'height':900})
         tag='phone' if phone else 'desk'
         pg.goto(BASE+'#home');pg.wait_for_timeout(2500)
-        # tab on the markets page: no slide, no fade
-        pg.evaluate(OBS);pg.evaluate("[...document.querySelectorAll('#app .ptabs a')].find(a=>a.offsetParent&&!a.classList.contains('on')).click()")
+        # group on the markets page (ruler since Dec 22): no slide, no fade
+        pg.evaluate(OBS);pg.evaluate("[...document.querySelectorAll('#app .hubvt .pill:not(.cp)')].find(a=>a.offsetParent&&!a.classList.contains('on')).click()")
         mn,sl,h=trace(pg);print(tag,'tab',mn,sl,h)
         if sl:F+=1
         pg.evaluate("window.__X=0;new MutationObserver(()=>{if(document.getElementById('ckxf'))__X=1}).observe(document.body,{childList:true})")
-        pg.evaluate("[...document.querySelectorAll('#app .ptabs a')].find(a=>a.offsetParent&&!a.classList.contains('on')).click()");pg.wait_for_timeout(900)
+        pg.evaluate("[...document.querySelectorAll('#app .hubvt .pill:not(.cp)')].find(a=>a.offsetParent&&!a.classList.contains('on')).click()");pg.wait_for_timeout(900)
         x=pg.evaluate("[__X,!!document.getElementById('ckxf')]");print(tag,'tab xfade',x)
-        if x[0]!=(0 if phone else 1) or x[1]:F+=1
+        if x[0] or x[1]:F+=1  # (Dec 22) the Markets ruler swaps the card in place on both, no cross-fade
         # tool bar: fade
         sel='#tabbar a[href="#watchlist"]' if phone else '#dtabs a[href="#watchlist"]'
         pg.evaluate(OBS);pg.evaluate("s=>{const a=document.querySelector(s);a&&a.click()}",sel)
