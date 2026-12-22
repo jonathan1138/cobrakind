@@ -3871,3 +3871,6 @@ on an older copy when he recorded it.
 ## Dec 22 — 1797948281-8bc5
 - Light mode layers now the SOFTER grey (option 3 of tools/mock/lt22): sheets/market card css rgb(10,10,12) (shows #f5f5f7), header bands rgb(18,19,22) (shows #ebecef), rows white.
 - Light mode blue lighter: ruler name css #276cc3 (shows #5fa4fb), lens rgba(39,108,195,.12) + inset .5; chosen market icon tab (.mptabs>.pill.on) same blue + tint in light. Dark stays gold.
+
+## Dec 22 — 1797948818-568e
+- Empty Holdings (no items at all) is now .pfempty2: basket icon in a soft circle, "Nothing here yet" (want list: "Your want list is empty"), one line, and a green outlined "+ Add items" (data-additem2, opens the add sheet). The filtered-to-nothing case keeps the small line.
