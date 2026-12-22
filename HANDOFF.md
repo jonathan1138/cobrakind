@@ -3864,3 +3864,6 @@ on an older copy when he recorded it.
 - First 4 Trends covers are queued straight away (drawn next frame), rest via the IntersectionObserver.
 - Light mode: chosen Trends name and lens blue (css #4088f8 shows as #3e86f6 through the inversion; lens rgba(64,136,248,.13) + inset .6).
 - New check tools/check/dec21/openlabels.py (note: box-shadow isn't hit-testable, so the label part is weak; looked at screenshots too).
+
+## Dec 22 — 1797946401-5fbf
+- LIGHT MODE LAYERS block (before FONT GUARD): sheets + market card = page grey (css rgb(18,19,22), shows light grey through the inversion), group header bands a step darker (rgb(30,32,37)), rows/item cards white (css #000). Same selectors as DARK MODE LAYERS plus market (.hotb.mpb, bdock, .mpvw + its cover shadow, .hrow/.lotr/.mprv1/.bkexc/.mprvb2/.mpstat/.mptile/.bkexa, .mph2, dock card). Screens checked: Trends, Recent, Messages, Baskets, All my stuff, Blotter (#me-posts).
