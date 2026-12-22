@@ -3944,3 +3944,6 @@ on an older copy when he recorded it.
 - Note: Stats->Trends at 4x CPU is ~400ms without thumbs now (was ~300; the row edges/box-shadows cost a little); with thumbs ~450-520. Bar drag still 17ms frames.
 
 ## Dec 22 — deal panel (chat .flow) colour mock tools/mock/flow22/mock.png: 1 now, 2 quiet (gold dot only), 3 gold accent only, 4 calm + white button. Awaiting pick.
+
+## Dec 22 — 1797961143-1af1
+- Chat deal panel (section.flow), DARK only: option 2 of tools/mock/flow22 with a green confirm button (#4ADE80, dark text): progress white/grey, "Your move" grey (dot stays gold), both prices white, plain grey bars by the spread, warning line grey. Light mode not changed yet: mock tools/mock/flow22/mock2.png (A same rules + green, B deeper green), awaiting pick.
