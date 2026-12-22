@@ -10185,6 +10185,12 @@ html:not([data-theme=light]) body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz#
 html:not([data-theme=light]) body #app .blpg details.pcard>.pcb .mkgh:is(#zz#zz#zz#zz#zz#zz,div,summary,button){background:#1b2540!important}
 html:not([data-theme=light]) body #app .bkcol>.bkcb:is(#zz#zz#zz#zz#zz#zz,div){background:#243150!important}
 html:not([data-theme=light]) body #app .bkcol>.bkmh2:is(#zz#zz#zz#zz#zz#zz,div){background:#1b2540!important;border-bottom:1px solid rgba(255,255,255,.12)}
+/* (JD, Dec 21) Holdings rows: with a paid price set, "Paid $X · +$gain" (coloured by gain, tap to edit) takes the Price I Paid slot so the three lines stay evenly spaced; a row with neither (wants, sold) centres what it has */
+html body #app .pfw:not(.pfwide) .pflist>.pfr .pfrv:not(:has(.pfpdq,.pfpdv)):is(#zz#zz#zz#zz#zz,span){justify-content:center!important;gap:16px!important}
+html body #app .pfrv>.pfpdv:is(#zz#zz#zz#zz,button){display:block;margin:0 0 0 auto;padding:0;border:0;background:none;color:var(--mist);font:500 11.5px Inter,sans-serif;white-space:nowrap;cursor:pointer;text-align:right;font-variant-numeric:tabular-nums}
+html body #app .pfrv>.pfpdv b{font-weight:600}
+html body #app .pfrv>.pfpdv b.up{color:var(--kind)}
+html body #app .pfrv>.pfpdv b.dn{color:var(--dislike)}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -17958,7 +17964,7 @@ async function viewColl(id){
  const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=sw2(x),pd=pdOf(x);
   return `<div class="pfr" data-k="${x.k}"><div class="pfra"><button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-pfrm="${x.k}">${I_DEL}<span>Remove</span></button></div>
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a>${ALLC&&!x.sold?'<div class="pftw">':''}<a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top bid ${money(pfBid(x))} · ${trN((pfMk(x).wants||[]).length,'want')}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>${ALLC&&!x.sold?`<div class="pftgl"><span>Tags</span>${pfTagB(x)}</div></div>`:''}
-  <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}${pd?` · ${dol((x.fair||0)-pd)}`:''}</small></span>${W||x.sold||pd||!ALLC?'':`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Price I Paid</button>`}${pfPubB(x)}</span>
+  <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</small></span>${W||x.sold||!ALLC?'':pd?(g=>`<button type="button" class="pfpdv" data-pfpaid="${x.k}" title="What you paid. Tap to change it">Paid ${money(pd)} · <b class="${g>0?'up':g<0?'dn':''}">${dol(g)}</b></button>`)((x.fair||0)-pd):`<button type="button" class="pfpdq" data-pfpaid="${x.k}">Price I Paid</button>`}${pfPubB(x)}</span>
   <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
  const pfView=(()=>{try{return localStorage.getItem('ck-pfview2')||'list'}catch(e){return 'list'}})()/* (JD, Dec 19) List is the default; a fresh key so earlier Preview picks don't carry over */;
