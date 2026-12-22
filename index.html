@@ -10264,7 +10264,13 @@ const money=n=>'$'+(n>=1000?fmt(Math.round(n/10)*10):fmt(Math.round(n)));
 const cache={};
 const BRC={};
 /* (JD, Dec 21) a failed download is retried twice and never kept, so one bad moment on the phone doesn't break a page until reload */
-const load=u=>cache[u]||(cache[u]=(function get(n){return fetch(u,n?{cache:'reload'}:undefined).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).catch(e=>{if(n<2)return new Promise(ok=>setTimeout(ok,700*(n+1))).then(()=>get(n+1));throw e})})(0).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}).catch(e=>{delete cache[u];throw e}));
+/* (JD, Dec 21 "the app drags everywhere") the catalog is ~20 MB of data files and was downloaded again every time the app opened:
+   on a weak connection every page waited in line behind it. Each file is now kept on the phone (Cache Storage) after its first download
+   and read from there next time. Bump CKDV whenever files under data/ change, so phones fetch the new ones */
+const CKDV='ck-data-1';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
+const ckCacheGet=u=>ckCO().then(c=>c?c.match(u):null).then(r=>r?r.json():undefined).catch(()=>undefined);
+const ckCachePut=(u,r)=>{ckCO().then(c=>c&&c.put(u,r)).catch(()=>{})};
+const load=u=>cache[u]||(cache[u]=ckCacheGet(u).then(j=>j!==undefined?j:(function get(n){return fetch(u,n?{cache:'reload'}:undefined).then(r=>{if(!r.ok)throw new Error(u);try{ckCachePut(u,r.clone())}catch(e){}return r.json()}).catch(e=>{if(n<2)return new Promise(ok=>setTimeout(ok,700*(n+1))).then(()=>get(n+1));throw e})})(0)).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}).catch(e=>{delete cache[u];throw e}));
 const DISC=new Set(['tgcd','cdi','segacd','3do','neogeocd','pcfx','saturn','psx','jaguarcd','dreamcast','ps2','gc','xbox','psp','x360','ps3','wii','wiiu','ps4','xone','ps5','xsx']);
 const MAKERC={Magnavox:'#9BB4E0',Fairchild:'#D29B6C',RCA:'#86A9CF',Atari:'#E07F5A',Bally:'#C9A64C',Interton:'#8FBF93',Mattel:'#CF9E70',VTech:'#7CC3BE',
 Emerson:'#C9A098',Coleco:'#6FA6E3',GCE:'#B3B3B3',Entex:'#C4B66E',Casio:'#6DBBAA',Philips:'#5E9DE6',Sega:'#4E8FF0',Nintendo:'#E8695F',Epoch:'#D98E6E',
