@@ -3852,3 +3852,9 @@ on an older copy when he recorded it.
 
 ## Dec 21 (late) — 1797916932-1a98
 - Stuck Trends bar on iPhone sat a few px low with rows showing above/beside it: .mpvw now has box-shadow 0 -30px 0 12px in its own bg colour (ink / #000 light) and z-index 8. Could not reproduce in Chromium (no WebKit here); ask JD to confirm.
+
+## Dec 22 — 1797945020-8729
+- Markets open on Trends (mpSt default t:'st'; st.mp is in memory only).
+- Trends speed: each row thumbnail is a whole drawn cover (~110 nodes + zoom). Now every thumb starts as a placeholder `.rthi[data-lth=i]` (S._lth = list) and an IntersectionObserver on the panel (400px margin) fills them two per frame; `.mppanel.mp-st .hrow>.rth{contain:strict}`. Stats->Trends at 4x slow CPU: ~600ms -> ~290ms (Stats itself ~200).
+- Ruler geometry cached (geo(): centres/widths/clientWidth; redone on touchstart, list-drag start, ResizeObserver, fonts.ready); lens writes width only when it changes; no layout reads while moving. Bar drag at 4x slow CPU: 17ms every frame (tools/check/dec21/barfps.py). tools/check/dec21/tabperf.py <rate> [nothumb|noruler] times tab switches.
+- Lens vertically centred: .mpvt padding-bottom 12px, lens top 21.5px (20px above and below between the tab line and the bar's line).

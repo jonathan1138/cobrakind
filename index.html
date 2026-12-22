@@ -10273,11 +10273,11 @@ html[data-theme=light] body #app .mppanel.mp-st>.mpvw{background:#000;box-shadow
    up and out past its box (a shadow with no blur), so nothing of the list can show around it */
 html body #band.mpband .mptabs+.mppanel>.mpvw{margin-top:-10px}
 html body #band.mpband .mpvw+.mpmeta{margin-top:12px!important;margin-bottom:12px!important}
-html body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative;margin:2px 0 6px!important;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+html body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative;margin:2px 0 6px!important;padding-bottom:12px!important;/* (JD, Dec 22) lens sits midway between the tab line above and this line below */scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
 html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){scroll-snap-align:center;color:var(--smoke)!important;font-weight:500!important;transition:color .15s}
 html body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:#F5B82E!important}
 html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button)::after{display:none!important}
-html body #app .mppanel.mp-st .mplens{position:absolute;left:50%;top:calc(50% - 2px);height:34px;width:120px;transform:translate(-50%,-50%);border-radius:999px;background:rgba(245,184,46,.12);box-shadow:inset 0 0 0 1px rgba(245,184,46,.5);pointer-events:none;z-index:2}
+html body #app .mppanel.mp-st .mplens{position:absolute;left:50%;top:21.5px;height:34px;width:120px;transform:translate(-50%,-50%);border-radius:999px;background:rgba(245,184,46,.12);box-shadow:inset 0 0 0 1px rgba(245,184,46,.5);pointer-events:none;z-index:2}
 /* (JD, Dec 21) Recent tab: tighter gap between its sections (card row to line 16px, line to next heading 12px; was 30/16) */
 html body #app .mprec>section.mprecm+section.mprecm:is(#zz#zz#zz#zz#zz#zz,section){margin-top:10px!important;padding-top:12px!important}
 html body #app .mprec>section.mprecm>.bkexr>.bkexsc:is(#zz#zz#zz#zz#zz#zz,div){padding-bottom:6px!important}
@@ -10285,6 +10285,8 @@ html body #app .mprec>section.mprecm>.bkexr>.bkexsc:is(#zz#zz#zz#zz#zz#zz,div){p
 html body .pdsheet .pdref i:is(#zz#zz#zz,i){background:#F5B82E!important;color:#1a1204!important}
 html body .pdsheet #pdgo:is(#zz#zz#zz,button){background:var(--up)!important;border-color:var(--up)!important;color:#04110a!important;font-weight:700!important}
 html body .pdsheet #pdgo:disabled:is(#zz#zz#zz,button){opacity:.45}
+/* (JD, Dec 22 speed) a Trends thumbnail is laid out on its own: drawing one never makes the browser lay out the rest of the page */
+html body #app .mppanel.mp-st .hrow>.rth{contain:strict}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -19217,7 +19219,7 @@ async function mpData(key){if(MPD[key])return MPD[key];const C=MPCFG[key],W=mpWe
  const tot={buy:G.reduce((s,g)=>s+g.w,0),sell:G.reduce((s,g)=>s+g.o,0)};tot.deals=Math.max(7,Math.round(G.reduce((s,g)=>s+g.wk,0)*.16));tot.rev=Math.round(I.reduce((s,x)=>s+x.r.n,0)*.011);
  return MPD[key]={W,G,I,opts,tot}}
 let MPTOPREST=[];
-function mpSt(key){const S=st.mp||(st.mp={}),s=S[key]||(S[key]={t:'rec',tf:'7d',v:'want',f:{},shown:25,vshown:25,rshown:12});if(s.t==='wk')s.t='act';if(!s.tf)s.tf='7d';return s}
+function mpSt(key){const S=st.mp||(st.mp={}),s=S[key]||(S[key]={t:'st',tf:'7d',v:'want',f:{},shown:25,vshown:25,rshown:12});if(s.t==='wk')s.t='act';if(!s.tf)s.tf='7d';return s}
 const mpPct=v=>v?`<i class="${v>0?'up':'dn'}">${v>0?'▲':'▼'} ${Math.abs(v)<10?Math.abs(v).toFixed(1):Math.round(Math.abs(v))}%</i>`:'<i>no change</i>';
 const mpMv=x=>x.nw?'<i class="mpnew">New</i>':x.mv?`<i class="${x.mv>0?'up':'dn'}">${x.mv>0?'▲':'▼'} ${Math.abs(x.mv)}</i>`:'';
 const mpGo=(x,mode)=>`href="#${x.k}" data-mpmode="${mode}"`;
@@ -19385,14 +19387,21 @@ function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.paren
  if(v._rl){mark();return}
  /* (JD, Dec 21 pm) the names wrap round: the row holds three copies and always rests on the middle one, so the chosen name starts in the
     middle with names on both sides, and going past the last name brings the first one in */
- const W=()=>v.clientWidth;v.style.setProperty('padding-left','0px','important');v.style.setProperty('padding-right','0px','important');
- const ctr=b=>b.offsetLeft+b.offsetWidth/2-W()/2;
- const span=()=>B[n].offsetLeft-B[0].offsetLeft;
- const near=x=>{const c=(x==null?v.scrollLeft:x)+W()/2;let best=B[n],d=1e9;for(const b of B){const q=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(q<d){d=q;best=b}}return best};
- const lens=()=>{const c=v.scrollLeft+W()/2;let i=0;while(i<B.length-1&&B[i+1].offsetLeft+B[i+1].offsetWidth/2<=c)i++;
-  const a=B[i],b=B[i+1]||a,ca=a.offsetLeft+a.offsetWidth/2,cb=b.offsetLeft+b.offsetWidth/2,k=cb>ca?Math.max(0,Math.min(1,(c-ca)/(cb-ca))):0;
-  if(L)L.style.width=Math.round(a.offsetWidth+(b.offsetWidth-a.offsetWidth)*k+6)+'px';
-  const m=k<.5?a:b;if(!m.classList.contains('cen'))B.forEach(x=>x.classList.toggle('cen',x===m))};
+ v.style.setProperty('padding-left','0px','important');v.style.setProperty('padding-right','0px','important');
+ /* (JD, Dec 22 speed) the names' places are measured once (again on a touch or a resize), never while the row moves:
+    reading them each frame after resizing the lens made the browser lay the page out again on every frame */
+ const I=new Map(B.map((b,i)=>[b,i]));let C=[],Wd=[],Wv=0,lw=-1,ci=-1;
+ const geo=()=>{Wv=v.clientWidth;C=B.map(b=>b.offsetLeft+b.offsetWidth/2);Wd=B.map(b=>b.offsetWidth)};geo();
+ const W=()=>Wv;
+ const ctr=b=>C[I.get(b)]-Wv/2;
+ const span=()=>C[n]-C[0];
+ const near=x=>{const c=(x==null?v.scrollLeft:x)+Wv/2;let best=n,d=1e9;for(let i=0;i<C.length;i++){const q=Math.abs(C[i]-c);if(q<d){d=q;best=i}}return B[best]};
+ const lens=()=>{const c=v.scrollLeft+Wv/2;let i=0;while(i<C.length-1&&C[i+1]<=c)i++;
+  const j=Math.min(i+1,C.length-1),k=C[j]>C[i]?Math.max(0,Math.min(1,(c-C[i])/(C[j]-C[i]))):0,w=Math.round(Wd[i]+(Wd[j]-Wd[i])*k+6);
+  if(L&&w!==lw){lw=w;L.style.width=w+'px'}
+  const m=k<.5?i:j;if(m!==ci){if(ci>=0)B[ci].classList.remove('cen');else B.forEach(x=>x.classList.remove('cen'));B[m].classList.add('cen');ci=m}};
+ try{new ResizeObserver(()=>{if(v.isConnected&&v.clientWidth!==Wv){geo();lens()}}).observe(v)}catch(e){}
+ try{document.fonts&&document.fonts.ready.then(()=>{if(v.isConnected){geo();lens()}})}catch(e){}
  /* a name resting in an outer copy is swapped for the same name in the middle copy (same picture, so nothing moves) */
  const home=b=>{const i=B.indexOf(b);if(i>=n&&i<2*n)return b;const m=B[i<n?i+n:i-n];v.style.scrollSnapType='none';v.scrollLeft+=i<n?span():-span();v.style.scrollSnapType='';lens();return m};
  const pick=b=>{b=home(b);if(!b||b.dataset.mpv===S.v)return;S.v=b.dataset.mpv;S.vshown=25;S._soft=1;mark();re()};
@@ -19402,17 +19411,19 @@ function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.paren
  const settle=()=>{if(touch||v._gl||!v.isConnected)return;const b=near();if(Math.abs(ctr(b)-v.scrollLeft)>1)glide(ctr(b),()=>pick(b));else pick(b)};
  v.scrollLeft=ctr(B.find(b=>b.classList.contains('on'))||B[n]);lens();
  v.addEventListener('scroll',()=>{lens();clearTimeout(tm);if(!v._gl)tm=setTimeout(settle,160)},{passive:true});
- v.addEventListener('touchstart',()=>{touch=true;cancelAnimationFrame(anim);v._gl=false;v.style.scrollSnapType=''},{passive:true});
+ v.addEventListener('touchstart',()=>{touch=true;cancelAnimationFrame(anim);v._gl=false;v.style.scrollSnapType='';geo()},{passive:true});
  const up=()=>{touch=false;clearTimeout(tm);tm=setTimeout(settle,160)};v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
  B.forEach(b=>b.onclick=()=>glide(ctr(b),()=>pick(b)));
- v._rl={glide,ctr,near,lens,pick}}
+ v._rl={glide,ctr,near,lens,pick,geo}}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
 function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];
  let h=`<div class="mpvw"><div class="mpvt" role="tablist" aria-label="Trends">${[0,1,2].map(c=>MPVIT.map(([k,l])=>c===1?`<button type="button" role="tab" class="pill${k===v[0]?' on cen':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`:`<button type="button" class="pill cp" tabindex="-1" aria-hidden="true" data-mpv="${k}">${l}</button>`).join('')).join('')}</div><i class="mplens" aria-hidden="true"></i></div><p class="mpmeta">${v[2]}</p>`;
  if(E)return h+mpEmptyCard(MPI.bars,'market',{n1:C.n1,n2:C.n2},[['want','Post a want'],['sell','List for sale']])+mpThanks();
  const by={hot:(a,b)=>b.hot-a.hot,want:(a,b)=>b.w-a.w||b.hot-a.hot,sale:(a,b)=>b.o-a.o||b.hot-a.hot,tight:(a,b)=>a.tight-b.tight||b.hot-a.hot,rise:(a,b)=>b.rise-a.rise,value:(a,b)=>b.ref-a.ref,low:(a,b)=>(a.ref||1e12)-(b.ref||1e12),newest:(a,b)=>a.age-b.age||b.hot-a.hot,far:(a,b)=>((b.spread==null?-1:b.tight)-(a.spread==null?-1:a.tight))||b.hot-a.hot,deal:(a,b)=>a.vs-b.vs,none:(a,b)=>b.w-a.w,nowant:(a,b)=>b.o-a.o};
  let L=[...D.G];const k=v[0];if(k==='deal')L=L.filter(g=>g.o&&g.vs<0);if(k==='none')L=L.filter(g=>!g.o&&g.w);if(k==='nowant')L=L.filter(g=>!g.w&&g.o);if(k==='tight'||k==='far')L=L.filter(g=>g.spread!=null);L.sort(by[k]);
- const row=(g,i)=>`<a class="hrow" href="${g.href}" data-mpmode="market"><span class="hrk">${i+1}</span>${rowThumb(g)}<span class="hti"><b>${esc(g.t)}</b><small>${esc(g.plat||'')}${k==='deal'?` · <i class="kb">${Math.round(-g.vs*100)}% under fair</i>`:''}</small></span>
+ /* (JD, Dec 22 speed) each thumbnail is a whole drawn cover: only the first five are drawn with the list, the rest as they come near */
+ S._lth=L;
+ const row=(g,i)=>`<a class="hrow" href="${g.href}" data-mpmode="market"><span class="hrk">${i+1}</span>${i<0?rowThumb(g):`<span class="rth" aria-hidden="true"><span class="rthi" data-lth="${i}"></span></span>`}<span class="hti"><b>${esc(g.t)}</b><small>${esc(g.plat||'')}${k==='deal'?` · <i class="kb">${Math.round(-g.vs*100)}% under fair</i>`:''}</small></span>
   ${g.w?`<span class="hsd a"><small>${fmt(g.w)} want${g.w===1?'s':''}</small><b>${g.tw!=null?money(g.tw):'Open'}</b></span>`:`<span class="hsd a hfirst" role="button" tabindex="0" data-hpost="a" data-h="${g.href}" data-t="${esc(g.t)}"><small>No wants yet</small><b><i aria-hidden="true">＋</i> Post a want</b></span>`}
   ${g.o?`<span class="hsd b"><small>${fmt(g.o)} for sale</small><b>${g.la!=null?money(g.la):'Offers'}</b></span>`:`<span class="hsd b hfirst" role="button" tabindex="0" data-hpost="b" data-h="${g.href}" data-t="${esc(g.t)}"><small>None for sale</small><b><i aria-hidden="true">＋</i> Be first to sell</b></span>`}
   <span class="hsp"><small>Spread</small><b>${g.spread==null?'–':g.spread<=0?'<span class="hmatch">Match</span>':money(g.spread)}</b></span>
@@ -19498,6 +19509,11 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   if(RR.length){requestAnimationFrame(all);setTimeout(()=>requestAnimationFrame(all),400)}}
  el.querySelectorAll('[data-mpst]').forEach(x=>x.onclick=()=>mpTileOpen(key,S,x.dataset.mpst,go));
  {const v=el.querySelector('.mpvt');if(v)mpRuler(v,S,re)}
+ {const pn=el.querySelector('.mppanel.mp-st'),T=pn?pn.querySelectorAll('[data-lth]'):[];if(T.length&&S._lth&&'IntersectionObserver' in window){const Lr=S._lth;
+  /* drawn two a frame, so opening Trends shows the list at once and the covers follow over the next few frames */
+  const Q=[];let rq=0;const pump=()=>{rq=0;for(let k=0;k<2&&Q.length;k++){const t=Q.shift();const g=Lr[+t.dataset.lth];if(!g||!t.isConnected)continue;const w=document.createElement('span');w.innerHTML=rowThumb(g);const n=w.querySelector('.rthi');if(n)t.replaceWith(n)}if(Q.length)rq=requestAnimationFrame(pump)};
+  const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;io.unobserve(e.target);Q.push(e.target)}Q.sort((a,b)=>a.dataset.lth-b.dataset.lth);if(!rq&&Q.length)rq=requestAnimationFrame(pump)},{root:pn,rootMargin:'400px 0px'});
+  T.forEach(t=>io.observe(t))}}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
  el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
  el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;re()});
@@ -20251,7 +20267,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
    lock='x';T=document.querySelector('body>#app .mppanel.mp-st .mpvt');if(!T||!T._rl){clean();return}
    /* (JD, Dec 21) the slide ruler: the list drag moves the Trends row under its lens */
    /* one swipe moves one name: the row follows the finger up to the next name and no further */
-   C=T;T._s0=T.scrollLeft;T._gl=true;T.style.scrollSnapType='none';ind=1;{const B=[...T.querySelectorAll('[data-mpv]')],c=T._rl.near(),i=B.indexOf(c);T._nb=[B[i-1]||null,B[i+1]||null];T._cur=c}}
+   C=T;T._rl.geo();T._s0=T.scrollLeft;T._gl=true;T.style.scrollSnapType='none';ind=1;{const B=[...T.querySelectorAll('[data-mpv]')],c=T._rl.near(),i=B.indexOf(c);T._nb=[B[i-1]||null,B[i+1]||null];T._cur=c}}
   if(e.cancelable)e.preventDefault();
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
   {const nb=T._nb[dx<0?1:0],gap=nb?Math.abs(T._rl.ctr(nb)-T._s0):0,m=Math.min(1,Math.abs(dx)/150);f=m;N=nb;
