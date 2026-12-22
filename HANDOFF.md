@@ -3896,3 +3896,7 @@ on an older copy when he recorded it.
 - Trends bar dropped ~6px when the market card pinned: the wrapper's -10px pull-up was only honoured up to ~4px inside the pinned (scrolling) panel. Now margin-top:-4px, same 14px gap pinned or not. Check tools/check/dec21/barshift.py.
 - Messages -> chat slide (iPhone): body.ckpushing used overflow-x:hidden, which with html overflow-x:clip made the body its own scroller during the slide; the incoming page was pictured from the old scroll spot (shifted up, over the header) and jumped. Now overflow-x:clip. Chromium never showed it (tools/check/dec21/msgpush.py traces scroll/picture); needs JD's eye on the phone.
 - Home (markets hub, non-aggregator): title "Finally.<br>Both sides.", lede "Wants on the left and sellers on the right, side by side. Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market." Aggregator view keeps "Every market, both sides." The separate hmhub home template got the same title and first line.
+
+## Dec 22 — 1797954709-344a
+- CORRECTION: "home" = viewWelcome (#welcome, .hmhub). The Markets hub (viewHub, #home) is back to "Every market, both sides." + "For what you want or what you have, find your Market…". Only the welcome home says "Finally. / Both sides." with hmc1 "Wants on the left and sellers on the right, side by side." + "Post a want or place a sell…".
+- Home: buttons closer under the text (52px -> 20px: hero padding-top 6, .hmht padding 0, .hmcta margin 0); hmc1 text-wrap:balance.

@@ -10344,6 +10344,11 @@ html body #app .ckeb{display:inline-flex;align-items:center;justify-content:cent
 html body #app .ckeb.pri{background:var(--bone);border-color:var(--bone);color:var(--bg,#0e1524)}
 html body #app .ckerr{min-height:calc(100svh - 230px);display:grid;place-items:center}
 html body #app #band .ckerr{min-height:260px}
+/* (JD, Dec 22) home: the buttons sit closer under the text (52px -> 20px); the first line wraps evenly */
+html body #app .hmhub+.hm>.hmhero:is(#zz#zz#zz,section){padding-top:6px!important}
+html body #app .hmhub+.hm>.hmhero>.hmht:is(#zz#zz#zz,div){padding-top:0!important}
+html body #app .hmhub+.hm .hmcta:is(#zz#zz#zz,div){margin-top:0!important}
+html body #app .hmhub .lede>.hmc1{text-wrap:balance}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -13762,7 +13767,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 async function hubHead(tab,side){
  const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';const LC=await liveCats(),liveN=LC.top.length+LC.rest.length;
  const mk=side?'':(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckh$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
- return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark hban':''}"><div><h1>${agg?'Every market,<br>both sides.':'Finally.<br>Both sides.'}</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':/* (JD, Dec 22) home retitle */'Wants on the left and sellers on the right, side by side. Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.'}</p></div>${side||mk}</div>
+ return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':'For what you want or what you have, find your Market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||mk}</div>
  <div class="w"><nav class="ptabs" aria-label="Markets"><a href="#m-live" class="${tab==='live'?'on':''}"${tab==='live'?' aria-current="page"':''}>Live markets<small>${liveN}</small></a>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>
  <div class="w hubbtns${NOAGG.has(tab)?' noagg':''}">${NOAGG.has(tab)?'':`<div><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg class="aggic" width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l5 7M3 10h10M3 17h5l5-7M13 10h8M18 7l3 3-3 3"/></svg>Aggregator</a></div>`}<div><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>`;
 }
