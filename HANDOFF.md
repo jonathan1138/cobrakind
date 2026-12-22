@@ -3844,3 +3844,8 @@ on an older copy when he recorded it.
 ## Dec 21 (late) — 1797914915-df6b
 - Trends picker is a SLIDE RULER (mpRuler(v,S,re), top-level before mpStats): markup .mpvw (sticky wrapper, bg ink / #000 light) > .mpvt (scroll-snap x mandatory, padded so ends centre, wide edge fade) + i.mplens (fixed see-through gold lens, width follows the name under it). Name under the lens has .cen (gold). Scroll settles 160ms after stop -> picks (S.v, re()); tap glides (rAF) then picks. List drag in the swipe IIFE moves the row live, ONE name per swipe (>=35% or flick), then glide+pick. Old .mptind indicator unused. Check tools/check/dec21/ruler.py + trswipe.py FAILS 0.
 - Market icon tabs: Trends first (T order st, rec, act, lots, rv, top); default tab unchanged (Recent).
+
+## Dec 21 (late) — 1797915905-96ff
+- Ruler wraps round: .mpvt holds 3 copies of MPVIT (outer copies .cp, aria-hidden, tabindex -1); rests on the middle copy (home() swaps an outer-copy name for its middle twin by shifting scrollLeft by one copy width). No end padding. List drag neighbours come from the name in the lens (T._cur).
+- No jump on pick: pick sets S._soft=1; mpMount then keeps the pinned .hotb.mpb, tabs and the live .mpvw (never detached, so scrollLeft stays) and swaps only the panel's other children; mpGrip skipped. mpRuler returns early (just marks .on) when v._rl exists.
+- ruler.py now also checks names on both sides of the first and wrap to the last; FAILS 0.

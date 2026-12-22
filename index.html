@@ -19378,21 +19378,27 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
 /* (JD, Dec 21) Trends picker is a slide ruler: every name sits on one row, a see-through gold lens stays in the middle, and you
    move the row under it (drag the row, or drag the list below sideways). Whatever name rests in the lens is the chosen view.
    Tapping a name glides it into the lens. The lens grows and shrinks to fit the name passing under it. */
-function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.parentElement.querySelector('.mplens');if(!B.length)return;
- const W=()=>v.clientWidth;
- if(W()){v.style.setProperty('padding-left',Math.round(W()/2-B[0].offsetWidth/2)+'px','important');v.style.setProperty('padding-right',Math.round(W()/2-B[B.length-1].offsetWidth/2)+'px','important')}
+function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.parentElement.querySelector('.mplens'),n=B.length/3;if(!n)return;
+ const mark=()=>B.forEach((b,i)=>{const on=i>=n&&i<2*n&&b.dataset.mpv===S.v;b.classList.toggle('on',on);if(i>=n&&i<2*n)b.setAttribute('aria-selected',on)});
+ if(v._rl){mark();return}
+ /* (JD, Dec 21 pm) the names wrap round: the row holds three copies and always rests on the middle one, so the chosen name starts in the
+    middle with names on both sides, and going past the last name brings the first one in */
+ const W=()=>v.clientWidth;v.style.setProperty('padding-left','0px','important');v.style.setProperty('padding-right','0px','important');
  const ctr=b=>b.offsetLeft+b.offsetWidth/2-W()/2;
- const near=x=>{const c=(x==null?v.scrollLeft:x)+W()/2;let best=B[0],d=1e9;for(const b of B){const q=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(q<d){d=q;best=b}}return best};
+ const span=()=>B[n].offsetLeft-B[0].offsetLeft;
+ const near=x=>{const c=(x==null?v.scrollLeft:x)+W()/2;let best=B[n],d=1e9;for(const b of B){const q=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(q<d){d=q;best=b}}return best};
  const lens=()=>{const c=v.scrollLeft+W()/2;let i=0;while(i<B.length-1&&B[i+1].offsetLeft+B[i+1].offsetWidth/2<=c)i++;
   const a=B[i],b=B[i+1]||a,ca=a.offsetLeft+a.offsetWidth/2,cb=b.offsetLeft+b.offsetWidth/2,k=cb>ca?Math.max(0,Math.min(1,(c-ca)/(cb-ca))):0;
   if(L)L.style.width=Math.round(a.offsetWidth+(b.offsetWidth-a.offsetWidth)*k+6)+'px';
-  const n=k<.5?a:b;if(!n.classList.contains('cen'))B.forEach(x=>x.classList.toggle('cen',x===n))};
- const pick=b=>{if(!b||b.dataset.mpv===S.v)return;S.v=b.dataset.mpv;S.vshown=25;re()};
+  const m=k<.5?a:b;if(!m.classList.contains('cen'))B.forEach(x=>x.classList.toggle('cen',x===m))};
+ /* a name resting in an outer copy is swapped for the same name in the middle copy (same picture, so nothing moves) */
+ const home=b=>{const i=B.indexOf(b);if(i>=n&&i<2*n)return b;const m=B[i<n?i+n:i-n];v.style.scrollSnapType='none';v.scrollLeft+=i<n?span():-span();v.style.scrollSnapType='';lens();return m};
+ const pick=b=>{b=home(b);if(!b||b.dataset.mpv===S.v)return;S.v=b.dataset.mpv;S.vshown=25;S._soft=1;mark();re()};
  let anim=0,tm=0,touch=false;
  const glide=(tg,done)=>{cancelAnimationFrame(anim);clearTimeout(tm);const fr=v.scrollLeft,t0=performance.now(),D=Math.min(360,180+Math.abs(tg-fr)*.4);v._gl=true;v.style.scrollSnapType='none';
   const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);v.scrollLeft=fr+(tg-fr)*e;lens();if(k<1&&v.isConnected){anim=requestAnimationFrame(st);return}v._gl=false;v.style.scrollSnapType='';done&&done()};anim=requestAnimationFrame(st)};
  const settle=()=>{if(touch||v._gl||!v.isConnected)return;const b=near();if(Math.abs(ctr(b)-v.scrollLeft)>1)glide(ctr(b),()=>pick(b));else pick(b)};
- v.scrollLeft=ctr(B.find(b=>b.classList.contains('on'))||B[0]);lens();
+ v.scrollLeft=ctr(B.find(b=>b.classList.contains('on'))||B[n]);lens();
  v.addEventListener('scroll',()=>{lens();clearTimeout(tm);if(!v._gl)tm=setTimeout(settle,160)},{passive:true});
  v.addEventListener('touchstart',()=>{touch=true;cancelAnimationFrame(anim);v._gl=false;v.style.scrollSnapType=''},{passive:true});
  const up=()=>{touch=false;clearTimeout(tm);tm=setTimeout(settle,160)};v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
@@ -19400,7 +19406,7 @@ function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.paren
  v._rl={glide,ctr,near,lens,pick}}
 /* ---- Trends (was Market stats; renamed Dec 11) ---- */
 function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVIT[0];
- let h=`<div class="mpvw"><div class="mpvt" role="tablist" aria-label="Trends">${MPVIT.map(([k,l])=>`<button type="button" role="tab" class="pill${k===v[0]?' on cen':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`).join('')}</div><i class="mplens" aria-hidden="true"></i></div><p class="mpmeta">${v[2]}</p>`;
+ let h=`<div class="mpvw"><div class="mpvt" role="tablist" aria-label="Trends">${[0,1,2].map(c=>MPVIT.map(([k,l])=>c===1?`<button type="button" role="tab" class="pill${k===v[0]?' on cen':''}" aria-selected="${k===v[0]}" data-mpv="${k}">${l}</button>`:`<button type="button" class="pill cp" tabindex="-1" aria-hidden="true" data-mpv="${k}">${l}</button>`).join('')).join('')}</div><i class="mplens" aria-hidden="true"></i></div><p class="mpmeta">${v[2]}</p>`;
  if(E)return h+mpEmptyCard(MPI.bars,'market',{n1:C.n1,n2:C.n2},[['want','Post a want'],['sell','List for sale']])+mpThanks();
  const by={hot:(a,b)=>b.hot-a.hot,want:(a,b)=>b.w-a.w||b.hot-a.hot,sale:(a,b)=>b.o-a.o||b.hot-a.hot,tight:(a,b)=>a.tight-b.tight||b.hot-a.hot,rise:(a,b)=>b.rise-a.rise,value:(a,b)=>b.ref-a.ref,low:(a,b)=>(a.ref||1e12)-(b.ref||1e12),newest:(a,b)=>a.age-b.age||b.hot-a.hot,far:(a,b)=>((b.spread==null?-1:b.tight)-(a.spread==null?-1:a.tight))||b.hot-a.hot,deal:(a,b)=>a.vs-b.vs,none:(a,b)=>b.w-a.w,nowant:(a,b)=>b.o-a.o};
  let L=[...D.G];const k=v[0];if(k==='deal')L=L.filter(g=>g.o&&g.vs<0);if(k==='none')L=L.filter(g=>!g.o&&g.w);if(k==='nowant')L=L.filter(g=>!g.w&&g.o);if(k==='tight'||k==='far')L=L.filter(g=>g.spread!=null);L.sort(by[k]);
@@ -19456,8 +19462,12 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  if(S.t==='rec'&&!E){if(!S._rbAt){mpIdle().then(()=>mpRecLoad(key)).then(()=>mpIdle()).then(()=>{const b=$('#band');if(b&&b.isConnected&&b.dataset.mpk===key&&b.querySelector('.mpwait')&&mpSt(key).t==='rec'){const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))}})}
   else if(Date.now()-S._rbAt>300000)mpIdle().then(()=>mpRecLoad(key))}
  const body=S.t==='rec'?mpAct(key,D,E,S):S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
- el.dataset.mpk=key;el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;
- try{mpGrip()}catch(e){}
+ /* (JD, Dec 21 pm) a new Trends view keeps the pinned card, its tabs and the ruler where they are and swaps only the list under them:
+    a full redraw unpinned the card for a moment and the page jumped */
+ const oldB=S._soft&&S.t==='st'&&el.dataset.mpk===key?el.querySelector(':scope>.w>.hotb.mpb'):null,oldW=oldB&&oldB.querySelector('.mppanel.mp-st>.mpvw');S._soft=0;
+ if(oldW){const pn=oldB.querySelector('.mppanel'),tp=document.createElement('template');tp.innerHTML=body;const nw=tp.content.querySelector('.mpvw');if(nw)nw.remove();[...pn.childNodes].forEach(c=>{if(c!==oldW)c.remove()});pn.appendChild(tp.content);pn.scrollTop=0}else{
+ el.dataset.mpk=key;el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;}
+ try{if(!oldW)mpGrip()}catch(e){}
  /* (JD, Dec 17) changing tab keeps the board where it is: before the redraw the panel is held just tall enough that the page can stay
     at the same scroll position (a shorter tab otherwise shrank the page under a docked board and it jumped) */
  const re=()=>{const y=scrollY,dh=document.documentElement.scrollHeight,need=Math.ceil(y+innerHeight-(dh-el.offsetHeight));el.style.minHeight=need>0?need+'px':'';
@@ -20239,7 +20249,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
    lock='x';T=document.querySelector('body>#app .mppanel.mp-st .mpvt');if(!T||!T._rl){clean();return}
    /* (JD, Dec 21) the slide ruler: the list drag moves the Trends row under its lens */
    /* one swipe moves one name: the row follows the finger up to the next name and no further */
-   C=T;T._s0=T.scrollLeft;T._gl=true;T.style.scrollSnapType='none';ind=1;{const B=[...T.querySelectorAll('[data-mpv]')],c=B.find(b=>b.classList.contains('on'))||B[0],i=B.indexOf(c);T._nb=[B[i-1]||null,B[i+1]||null]}}
+   C=T;T._s0=T.scrollLeft;T._gl=true;T.style.scrollSnapType='none';ind=1;{const B=[...T.querySelectorAll('[data-mpv]')],c=T._rl.near(),i=B.indexOf(c);T._nb=[B[i-1]||null,B[i+1]||null];T._cur=c}}
   if(e.cancelable)e.preventDefault();
   pts.push({x:t.clientX,t:e.timeStamp});if(pts.length>5)pts.shift();
   {const nb=T._nb[dx<0?1:0],gap=nb?Math.abs(T._rl.ctr(nb)-T._s0):0,m=Math.min(1,Math.abs(dx)/150);f=m;N=nb;
@@ -20250,7 +20260,7 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
   f=N?Math.min(1,Math.abs(dx)/dist):0;
   if(N)place(f);else{const r=Math.min(14,Math.abs(dx)*.12)*(dx<0?1:-1);ind.style.transform=`translateX(${C.offsetLeft+r}px)`;ind.style.width=C.offsetWidth+'px'}},{passive:false});
  const end=()=>{if(!on)return;on=false;if(lock!=='x'||!ind){clean();return}
-  if(T&&T._rl){const a=pts[0],z=pts[pts.length-1],vx=pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0,R=T._rl,tT=T,cur=tT.querySelector('[data-mpv].on'),b=N&&(f>=.35||(vx>.4&&f>.1))?N:(cur||R.near());
+  if(T&&T._rl){const a=pts[0],z=pts[pts.length-1],vx=pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0,R=T._rl,tT=T,cur=tT._cur,b=N&&(f>=.35||(vx>.4&&f>.1))?N:(cur||R.near());
    tT._gl=false;T=null;ind=null;clean();R.glide(R.ctr(b),()=>R.pick(b));return}
   const a=pts[0],z=pts[pts.length-1],v=pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0;
   const go=N&&(f>=.9||(v>.45&&f>.25));const from=f,to=go?1:0,el=ind,tgt=N,t0=performance.now(),D=go?140:180;
