@@ -3950,3 +3950,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797961429-c7cd
 - Chat deal panel: dark confirm button now the deep green light mode shows (#006e10, white text). Light mode gets the same toned-down rules (Light A of flow22/mock2): progress/labels/prices neutral, grey bars, grey warning, green button (css #4ADE80 -> shows #006e10). Screenshot helper tools/check/dec21/flowshot.py.
+
+## Dec 22 — 1797961721-412c
+- TOP layer (dark) one step darker: #212d4a (was #232f4c).
