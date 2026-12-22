@@ -10092,7 +10092,8 @@ html body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz,div){border-radius:0!important;pa
 }
 /* (JD, Dec 21, colour 2 of the mock in tools/mock/col23, midnight teal; tried 8, 10, 11, 12, 6, 7, graphite and plum first) dark mode: midnight teal for the All my stuff card in
    Collections and for the top card of the All my stuff page */
-html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb):is(#zz#zz#zz#zz#zz,section){background:linear-gradient(160deg,#0f3b44,#0b2229)!important}
+html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb):is(#zz#zz#zz#zz#zz,section){background:linear-gradient(150deg,#1f3a5f,#1a2140)!important}
+/* (JD, Dec 21 late) now Blue hour, no. 31 of tools/mock/col24 ("the green doesn't work") */
 /* (JD, Dec 21, second pass) Blotter: each section (My wants, My haves, In your baskets) is a heading like the old "My posts" one —
    title, count, its own Collapse all / Expand all for the markets in it, and a chevron that folds the whole section — over its
    own Watchlist-style box: markets as light bands, rows on the sheet colour, a line between every row. The sheet's single
@@ -10265,6 +10266,15 @@ html,html body,html body *{-webkit-tap-highlight-color:transparent!important}
 html body .rthi>.tcob:is(#zz#zz#zz,div){width:152px!important;max-width:152px!important;margin:0!important;flex:none}
 /* (JD, Dec 21) market sheet pinned: the last card scrolls clear of the Join bar (it sat behind it) */
 html body #band.mpband .hotb.mpb.mppin.hasdock>.mppanel{padding-bottom:calc(var(--dk,54px) + 12px)!important}
+/* (JD, Dec 21) Trends bar stays at the top of the market card while its list scrolls; the chosen one is gold (shows amber in light) */
+html body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){position:sticky;top:-2px;z-index:4;background:#0e1524}
+html[data-theme=light] body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){background:#000}
+html body #app .mppanel.mp-st .mpvt .pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:#F5B82E!important}
+html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button)::after{background:#F5B82E}
+html body #app .mppanel.mp-st .mpvt>.mptind:is(#zz#zz#zz#zz#zz#zz#zz#zz,i){background:#F5B82E}
+/* (JD, Dec 21) Recent tab: tighter gap between its sections (card row to line 16px, line to next heading 12px; was 30/16) */
+html body #app .mprec>section.mprecm+section.mprecm:is(#zz#zz#zz#zz#zz#zz,section){margin-top:10px!important;padding-top:12px!important}
+html body #app .mprec>section.mprecm>.bkexr>.bkexsc:is(#zz#zz#zz#zz#zz#zz,div){padding-bottom:6px!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -19443,8 +19453,13 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  {const RR=[...el.querySelectorAll('.mprec .bkexr')];const all=()=>{const M=RR.map(r=>{const sc=r.querySelector('.bkexsc');return sc?sc.scrollWidth-sc.clientWidth:0});RR.forEach((r,i)=>{r._m=M[i];r._upd&&r._upd()})};
   if(RR.length){requestAnimationFrame(all);setTimeout(()=>requestAnimationFrame(all),400)}}
  el.querySelectorAll('[data-mpst]').forEach(x=>x.onclick=()=>mpTileOpen(key,S,x.dataset.mpst,go));
- el.querySelectorAll('[data-mpv]').forEach(x=>x.onclick=()=>{S.v=x.dataset.mpv;S.vshown=25;re()});
- {const o=el.querySelector('.mpvt .on');if(o){const v=o.parentElement;v.scrollLeft=Math.max(0,o.offsetLeft-v.clientWidth/2+o.offsetWidth/2)}}
+ el.querySelectorAll('[data-mpv]').forEach(x=>x.onclick=()=>{S.v=x.dataset.mpv;S.vsl=x.parentElement.scrollLeft;S.vshown=25;re()});
+ /* (JD, Dec 21) the chosen Trends tab always sits in the middle: the row is padded so the first and last can centre too,
+    and a new pick glides from where the row was into the middle (by hand, so it moves with Reduce Motion on too) */
+ {const o=el.querySelector('.mpvt .on');if(o){const v=o.parentElement,B=v.querySelectorAll('[data-mpv]'),w=v.clientWidth;
+  if(w){v.style.setProperty('padding-left',Math.max(10,Math.round(w/2-B[0].offsetWidth/2))+'px','important');v.style.setProperty('padding-right',Math.max(10,Math.round(w/2-B[B.length-1].offsetWidth/2))+'px','important')}
+  const tg=Math.max(0,o.offsetLeft-w/2+o.offsetWidth/2),fr=S.vsl;S.vsl=null;
+  if(fr==null||Math.abs(fr-tg)<2)v.scrollLeft=tg;else{v.scrollLeft=fr;const t0=performance.now(),D=280;const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);v.scrollLeft=fr+(tg-fr)*e;if(k<1&&v.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)}}}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
  el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
  el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;re()});

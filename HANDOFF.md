@@ -3831,3 +3831,9 @@ on an older copy when he recorded it.
 - Market Reviews: "Recommend NN%" removed (row + header). L2 item page untouched.
 - Market sheet pinned + Join dock: panel padding-bottom calc(var(--dk)+12px) so the last card clears the Join bar (was hidden behind it).
 - Mock tools/mock/col24/mock.png: 34 collection card colours (old + 12 new) for JD to pick; current is midnight teal ("green doesn't work").
+
+## Dec 21 (late) — 1797913819-01f0
+- Trends bar (.mppanel.mp-st .mpvt) is sticky at the top of the market card (top:-2px, bg #0e1524 dark / #000 light) and the chosen view is gold (#F5B82E; shows amber in light). Row padded in JS (setProperty important) so first/last can centre; a new pick glides from the old scrollLeft to centre (manual rAF 280ms, works with Reduce Motion); S.vsl carries the old scroll.
+- Recent tab: sections tighter (margin-top 10, padding-top 12, row padding-bottom 6).
+- Collection card (Baskets All my stuff + All my stuff page top card), dark: Blue hour linear-gradient(150deg,#1f3a5f,#1a2140) (col24 no. 31).
+- Mock tools/mock/lm21/mock.png: light-mode markets with app-grey card + white rows (A plain, B hairline, C soft shadow) vs now; awaiting pick.
