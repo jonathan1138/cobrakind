@@ -3974,3 +3974,7 @@ on an older copy when he recorded it.
 - TOP layer #1d2a4b (hsl 223/44/20.3), a small step lighter than #1c2848.
 
 ## Dec 22 — Markets page (hub) as a pull-up card: mock tools/mock/hub22/mock.png (A: tabs + list in the card; B: list only; resting and pinned; light A). Mock only, not built; pinned frames are rough (fixed overlay).
+
+## Dec 22 — 1797967385-f3ff
+- Price fields: transparent input (dark "rise" input rule was painting #18223a behind the digits). Caret hidden (.ckcaretoff) while a pop-up rises / keyboard pans, then selection re-set so iOS redraws it at the digits (pop-up inputs only, touch only).
+- CKLZ: pictures removed while loading free their slot at once (sweep in pump; token per load) and MAX 10 (was 6): Trends rows after a few picks no longer wait behind the old list. Check tools/check/dec22/thslow.py (slow host emulation).

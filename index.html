@@ -10405,6 +10405,10 @@ html[data-theme=light] body #app .flow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section
 /* (JD, Dec 22) copies of a page (swipe back, slides): their lists keep exactly the scroll they were given; the browser's own
    scroll anchoring nudged them while the copy settled, so the page underneath sat ~25px off and jumped when the real page came back */
 .ulapp,.ulapp *{overflow-anchor:none!important}
+/* (JD, Dec 22) price controls: the number sits on the sheet itself, no box behind it (the dark "risen" input colour was showing as a
+   block behind the digits); and the caret is hidden for a moment while a pop-up rises or the keyboard moves the screen (see the script) */
+html body .pprice>input:is(#zz#zz#zz,input){background:transparent!important;box-shadow:none!important}
+html body input.ckcaretoff:is(#zz#zz#zz#zz,input){caret-color:transparent!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10544,11 +10548,15 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
    screen of view, measured inside whatever it scrolls in (a sideways row, a sheet) and that scroller's own nearness to the screen,
    so a row's cards fetch as you swipe it and a sheet's as you scroll it. Fetches go through one queue, six at a time, pictures
    already on screen first; a picture whose page has gone is dropped from the queue. Pictures already seen still draw at once */
-window.CKLZ=(()=>{const MAX=6,Q=[];let busy=0;
+window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
  const vis=r=>r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
- const start=i=>{const s=i.getAttribute('data-src');if(!s)return;i.removeAttribute('data-src');busy++;let d=0;const fin=()=>{if(d)return;d=1;busy--;pump()};
-  i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true});setTimeout(fin,15000);i.src=s};
- const pump=()=>{while(busy<MAX&&Q.length){const i=Q.shift();i.__lzq=0;if(i.isConnected&&i.hasAttribute('data-src'))start(i)}};
+ const start=i=>{const s=i.getAttribute('data-src');if(!s)return;i.removeAttribute('data-src');busy++;const tk={d:0};const fin=()=>{if(tk.d)return;tk.d=1;busy--;F.delete(i);pump()};
+  i.__lztk=tk;F.add(i);i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true});setTimeout(fin,15000);i.src=s};
+ /* (JD, Dec 22 "still an image load problem") a picture taken off the page while it was still loading (a list redrawn for another
+    trend, a page left) gave up its place only when it finished: on a slow connection the new rows waited behind the old list's
+    pictures and came in blank. Such a picture now stops loading and frees its place at once */
+ const sweep=()=>{if(busy<MAX)return;for(const i of [...F])if(!i.isConnected){const tk=i.__lztk;F.delete(i);if(tk&&!tk.d){tk.d=1;busy--}try{i.removeAttribute('src')}catch(e){}}};
+ const pump=()=>{sweep();while(busy<MAX&&Q.length){const i=Q.shift();i.__lzq=0;if(i.isConnected&&i.hasAttribute('data-src'))start(i)}};
  const want=(i,first)=>{if(i.__lzq||!i.hasAttribute('data-src'))return;i.__lzq=1;first?Q.unshift(i):Q.push(i);pump()};
  /* the nearest box that scrolls (sideways row or sheet), remembered per element */
  /* remembered only until the next re-check: a box can start scrolling later (a market sheet once it settles) */
@@ -20723,6 +20731,21 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-mkgt]'))setTimeout(sync,0)});
  let q=0;const later=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}})};
  addEventListener('ck:routed',later);const a0=document.getElementById('app');if(a0)new MutationObserver(later).observe(a0,{childList:true,subtree:true})})();
+
+/* (JD, Dec 22 photo: the caret blinked off to the side of the price in "What did you pay?") on iPhone a field focused while its pop-up
+   is still rising, or while the keyboard comes up and pans the screen, keeps the caret where the field was at that moment. The caret is
+   hidden until things stop moving, then put back at the same place so it is drawn where the digits are. Only fields in pop-ups */
+(()=>{if(!matchMedia('(pointer:coarse)').matches)return;
+ const IN=e=>!!e&&e.tagName==='INPUT'&&!!e.closest&&!!e.closest('#intm .sheet,.dsheet');
+ let t=0;
+ const back=()=>{const a=document.activeElement;document.querySelectorAll('input.ckcaretoff').forEach(i=>{if(i!==a)i.classList.remove('ckcaretoff')});if(!IN(a))return;
+  try{const s=a.selectionStart,e=a.selectionEnd;if(s!=null){a.setSelectionRange(s===0?1:0,s===0?1:0);a.setSelectionRange(s,e)}}catch(_){}
+  a.classList.remove('ckcaretoff')};
+ const hold=ms=>{const a=document.activeElement;if(!IN(a))return;a.classList.add('ckcaretoff');clearTimeout(t);t=setTimeout(back,ms)};
+ document.addEventListener('focusin',e=>{if(IN(e.target))hold(420)},true);
+ document.addEventListener('focusout',e=>{if(e.target&&e.target.classList)e.target.classList.remove('ckcaretoff')},true);
+ document.addEventListener('animationend',e=>{const x=e.target;if(x&&x.matches&&x.matches('#intm>.sheet,.dsheet'))hold(60)},true);
+ if(window.visualViewport){visualViewport.addEventListener('resize',()=>hold(260));visualViewport.addEventListener('scroll',()=>hold(260))}})();
 </script>
 </body>
 </html>
