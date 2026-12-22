@@ -3972,3 +3972,5 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797965331-b2f6
 - TOP layer #1d2a4b (hsl 223/44/20.3), a small step lighter than #1c2848.
+
+## Dec 22 — Markets page (hub) as a pull-up card: mock tools/mock/hub22/mock.png (A: tabs + list in the card; B: list only; resting and pinned; light A). Mock only, not built; pinned frames are rough (fixed overlay).
