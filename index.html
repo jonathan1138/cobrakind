@@ -57,7 +57,9 @@ html[data-theme=light] #ckpushn:not(.ckunderp),html[data-theme=light] #ckpushu.c
 html[data-theme=light] body.ckback #app,html[data-theme=light] body.ckdraw #app{box-shadow:-4px 0 12px rgba(255,255,255,.14)!important}
 #cklive{box-shadow:-4px 0 12px rgba(0,0,0,.28)}html[data-theme=light] #cklive{box-shadow:-4px 0 12px rgba(255,255,255,.14)}
 body.ckpushing>#app{opacity:0}
-body.ckpushing{overflow-x:hidden}
+/* (JD, Dec 22 video, Messages -> a chat) clip, not hidden: with the page's overflow-x:clip, hidden turned the body into its own scrolling box for the
+   slide, and on iPhone the incoming page was pictured from the old scroll spot (shifted up, over the header) and then jumped into place */
+body.ckpushing{overflow-x:clip}
 .hd{display:flex;align-items:center;gap:20px;height:64px}
 .back{flex:none;border:1px solid var(--hair);background:transparent;display:inline-grid;place-items:center;cursor:pointer;padding:0;margin-right:10px;vertical-align:middle;margin-top:-3px}.back:hover{background:var(--s2)}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-.03em;flex:none}
@@ -10280,7 +10282,8 @@ html[data-theme=light] body #app .mppanel.mp-st .mplens{background:rgba(39,108,1
 html[data-theme=light] body .mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:#276cc3!important;background:rgba(39,108,195,.12)!important}
 /* (JD, Dec 21 pm) on the phone the stuck bar sat a few px low and rows showed above and beside it: the bar's own colour now reaches
    up and out past its box (a shadow with no blur), so nothing of the list can show around it */
-html body #band.mpband .mptabs+.mppanel>.mpvw{margin-top:-10px}
+/* (JD, Dec 22) only a small pull-up: a scrolling (pinned) panel honours no more than about 4px of it, so the old -10px made the bar drop 6px the moment the card pinned */
+html body #band.mpband .mptabs+.mppanel>.mpvw{margin-top:-4px}
 html body #band.mpband .mpvw+.mpmeta{margin-top:12px!important;margin-bottom:12px!important}
 html body #app .mppanel.mp-st .mpvt:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative;margin:2px 0 6px!important;padding-bottom:12px!important;/* (JD, Dec 22) lens sits midway between the tab line above and this line below */scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
 html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){scroll-snap-align:center;color:var(--smoke)!important;font-weight:500!important;transition:color .15s}
@@ -13759,7 +13762,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 async function hubHead(tab,side){
  const counts=await Promise.all(TABS.map(tabCount));const agg=tab==='aggregator';const LC=await liveCats(),liveN=LC.top.length+LC.rest.length;
  const mk=side?'':(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckh$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
- return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':'For what you want or what you have, find your Market. Each market shows what people want on the left and what they have on the right.'}</p></div>${side||mk}</div>
+ return `<div class="w hero solo hubhd${side?' hasside':''}${mk?' hasmark hban':''}"><div><h1>${agg?'Every market,<br>both sides.':'Finally.<br>Both sides.'}</h1><p class="lede">${agg?'Combine the markets where people buy and sell, like collectibles, vehicles and electronics, into one view. What people want sits on the left, what they have sits on the right.':/* (JD, Dec 22) home retitle */'Wants on the left and sellers on the right, side by side. Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.'}</p></div>${side||mk}</div>
  <div class="w"><nav class="ptabs" aria-label="Markets"><a href="#m-live" class="${tab==='live'?'on':''}"${tab==='live'?' aria-current="page"':''}>Live markets<small>${liveN}</small></a>${TABS.map((t,k)=>`<a href="#m-${t[0]}" class="${t[0]===tab?'on':''}"${t[0]===tab?' aria-current="page"':''}>${esc(t[1])}<small>${counts[k]}</small></a>`).join('')}</nav></div>
  <div class="w hubbtns${NOAGG.has(tab)?' noagg':''}">${NOAGG.has(tab)?'':`<div><a href="#m-aggregator" class="aggbtn${agg?' on':''}"${agg?' aria-current="page"':''}><svg class="aggic" width="20" height="16" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5l5 7M3 10h10M3 17h5l5-7M13 10h8M18 7l3 3-3 3"/></svg>Aggregator</a></div>`}<div><a class="hubnew" href="#new-market"><b>+</b> Start a market</a></div></div>`;
 }
@@ -16580,7 +16583,7 @@ async function viewWelcome(){
  /* (JD, Dec 21) the home page opens with the same block as the Markets page: "Every market, both sides." in its card with the mark,
     and a short line; the buttons and the sample market follow */
  const HMK=(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckw$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
- app.innerHTML=`<div class="w hero solo hubhd hmhub${HMK?' hasmark hban':''}"><div><h1>Every market,<br>both sides.</h1><p class="lede"><span class="hmc1">See what people want and what people have, side by side.</span>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p></div>${HMK}</div>
+ app.innerHTML=`<div class="w hero solo hubhd hmhub${HMK?' hasmark hban':''}"><div><h1>Finally.<br>Both sides.</h1><p class="lede"><span class="hmc1">Wants on the left and sellers on the right, side by side.</span>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p></div>${HMK}</div>
 <div class="w hm">
  <section class="hmhero">
   <div class="hmht">
