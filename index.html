@@ -10203,6 +10203,13 @@ html body .toast.on:is(#zz#zz#zz#zz#zz,div){opacity:1!important;transform:none!i
 html body .toast:is(#zz#zz#zz#zz#zz,div)::before{content:'';flex:none;width:18px;height:18px;border-radius:50%;background:#06210f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.3L16.5 7.5' fill='none' stroke='%234ADE80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transform:scale(.6);opacity:0;transition:transform .3s cubic-bezier(.3,1.6,.5,1) .12s,opacity .2s .12s}
 html body .toast.on:is(#zz#zz#zz#zz#zz,div)::before{transform:none;opacity:1}
 /* (JD, Dec 21) slides with Reduce Motion on too: JD asked for down in, up out */
+/* (JD, Dec 21) photos: swipe down closes the full-screen viewer (the black fades as it goes); the item sheet's photo strip only scrolls sideways
+   and its pictures can't be picked up and dragged, so on iPhone a downward swipe that starts on a photo reaches the sheet and closes it */
+html body #ckzoom:is(#zz#zz#zz,div){background:rgb(0 0 0/var(--zbg,1))}
+html[data-theme=light] body #ckzoom:is(#zz#zz#zz,div){background:rgb(255 255 255/var(--zbg,1))}
+html body #ckzoom.zdrag .ztop,html body #ckzoom.zdrag .znav,html body #ckzoom.zdrag .zhint{opacity:0;transition:opacity .15s}
+html body .dtgt:is(#zz#zz#zz,div){touch-action:pan-x}
+html body .dtgt img,html body #ckzoom img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -11034,7 +11041,18 @@ function ckZoom(S,i0,name){let z=document.getElementById('ckzoom');if(z)z.remove
   sl.addEventListener('pointerup',end);sl.addEventListener('pointercancel',end)});
  const close=()=>{document.removeEventListener('keydown',kd,true);z.remove();if(prev&&prev.focus)try{prev.focus({preventScroll:true})}catch(_){}};
  const kd=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close()}else if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}};
- document.addEventListener('keydown',kd,true);z.querySelector('.zx').onclick=close;if(bp)bp.onclick=()=>go(cur()-1);if(bn)bn.onclick=()=>go(cur()+1);
+ document.addEventListener('keydown',kd,true);z.querySelector('.zx').onclick=close;
+ /* (JD, Dec 21) swipe down to close: the photo follows the finger and the black fades; past ~110px or a quick flick it closes, else it springs back. Not while zoomed in (then a drag moves around the photo) */
+ {let sw=null;const T0=()=>{t.style.transition='';t.style.transform='';z.style.removeProperty('--zbg');z.classList.remove('zdrag')};
+  z.addEventListener('touchstart',e=>{sw=null;if(e.touches.length!==1||Z[cur()].s>1.01||e.target.closest('.zx,.znav'))return;const p=e.touches[0];sw={x0:p.clientX,y0:p.clientY,dy:0,lock:0,pts:[{y:p.clientY,t:e.timeStamp}]}},{passive:true});
+  z.addEventListener('touchmove',e=>{if(!sw)return;if(e.touches.length!==1||Z[cur()].s>1.01){if(sw.lock)T0();sw=null;return}const p=e.touches[0],dx=p.clientX-sw.x0,dy=p.clientY-sw.y0;
+   if(!sw.lock){if(dy<-4||Math.abs(dx)>Math.abs(dy)+4){sw=null;return}if(dy>3&&e.cancelable)e.preventDefault();if(dy<8)return;sw.lock=1;sw.y0=p.clientY;z.classList.add('zdrag')}
+   if(e.cancelable)e.preventDefault();sw.dy=Math.max(0,p.clientY-sw.y0);sw.pts.push({y:p.clientY,t:e.timeStamp});if(sw.pts.length>5)sw.pts.shift();
+   t.style.transition='none';t.style.transform=`translate3d(0,${sw.dy}px,0) scale(${Math.max(.85,1-sw.dy/2000)})`;z.style.setProperty('--zbg',String(Math.max(.2,1-sw.dy/450)))},{passive:false});
+  const swEnd=()=>{if(!sw)return;const s=sw;sw=null;if(!s.lock)return;const a=s.pts[0],b=s.pts[s.pts.length-1],v=(b.y-a.y)/Math.max(1,b.t-a.t);
+   if(s.dy>110||(v>.45&&s.dy>40)){t.style.transition='transform .2s ease-in';t.style.transform=`translate3d(0,${innerHeight}px,0) scale(.85)`;z.style.setProperty('--zbg','0');setTimeout(close,190)}
+   else{t.style.transition='transform .22s cubic-bezier(.2,.9,.3,1)';t.style.transform='';z.style.removeProperty('--zbg');z.classList.remove('zdrag');setTimeout(()=>{t.style.transition=''},240)}};
+  z.addEventListener('touchend',swEnd,{passive:true});z.addEventListener('touchcancel',swEnd,{passive:true})}if(bp)bp.onclick=()=>go(cur()-1);if(bn)bn.onclick=()=>go(cur()+1);
  requestAnimationFrame(()=>{t.scrollLeft=i0*t.clientWidth;upd();z.querySelector('.zx').focus({preventScroll:true})})}
 /* What you paid (JD, Dec 15): a price control with the number pad, the last market price as a guide until it is set */
 function openPaid({x,paid,ref,refL,fair,save}){const box=$('#intm');const prev=document.activeElement;
