@@ -3826,3 +3826,8 @@ on an older copy when he recorded it.
   · Magic/Pokémon pictures in row thumbnails were 0x0: .rthi>.tcob gets width 152px.
   · CKLZ lazy picture loader (window.CKLZ): pictures not seen before are built with data-src; one IntersectionObserver per scroller (root = nearest overflow auto/scroll box, margin 100%) plus a gate on that scroller's nearness; queue max 6 in flight, on-screen first; recheck on ck:routed/scroll/resize (a box can become a scroller later, e.g. market sheet once pinned). Card scans (sfFill) go through it too; native loading=lazy and the 30-at-once row preload no longer used for new pictures. Downloads: Retro games 63→20, Trends 46→24, Baskets 98→23 (+38 when its explore rows are scrolled to), All my stuff 48→11, Magic 28→10. Check tools/check/dec21/lazyimg.py.
   · JD asked what "Recommend 66%" means (share of the market's reviews that are positive: 132 of 201).
+
+## Dec 21 (late) — 1797913302-4176
+- Market Reviews: "Recommend NN%" removed (row + header). L2 item page untouched.
+- Market sheet pinned + Join dock: panel padding-bottom calc(var(--dk)+12px) so the last card clears the Join bar (was hidden behind it).
+- Mock tools/mock/col24/mock.png: 34 collection card colours (old + 12 new) for JD to pick; current is midnight teal ("green doesn't work").

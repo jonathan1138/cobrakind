@@ -10263,6 +10263,8 @@ html:not([data-theme=light]) body .hotb.mpb .bkexc:is(#zz#zz#zz#zz#zz#zz#zz,div)
 html,html body,html body *{-webkit-tap-highlight-color:transparent!important}
 /* (JD, Dec 21 'images don't show for Magic') trading cards (Magic, Pokemon) drawn in a row's picture slot had no width, so they came out 0x0: card-shaped like the others */
 html body .rthi>.tcob:is(#zz#zz#zz,div){width:152px!important;max-width:152px!important;margin:0!important;flex:none}
+/* (JD, Dec 21) market sheet pinned: the last card scrolls clear of the Join bar (it sat behind it) */
+html body #band.mpband .hotb.mpb.mppin.hasdock>.mppanel{padding-bottom:calc(var(--dk,54px) + 12px)!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -19382,7 +19384,7 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
   const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`,k=sd==='g'?'l':'r';
   const one=(r,j)=>{const {x,e,age}=r;return `<div class="mprv1 ${sd}" data-mprv="${k}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(e.p||0)} agree"><div class="mprv1t">${avm(e)}<b class="rvnm">${esc(e.n)}</b><small>· ${ago(age)}</small><span class="mprv1n">▲ ${fmt(e.p||0)}</span></div><b class="mprv1i">${esc(x.t)}</b><p>${esc(revText(e,sd==='g'))}</p></div>`};
   h=`<div class="mprvsw" role="tablist" aria-label="Which reviews">${[['g','Positive',F.g.length],['u','Negative',F.u.length]].map(([v,l,n])=>`<button type="button" role="tab" class="${v}${sd===v?' on':''}" data-mprvs="${v}" aria-selected="${sd===v}">${l}<small>${fmt(n)}</small></button>`).join('')}</div>
-  <div class="mprv1w"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button><span class="mprv1pc">Recommend <b>${pc}%</b></span></div>`;
+  <div class="mprv1w"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
   if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
   h+=`<div class="mprv1l">${L.slice(0,S.rshown).map(one).join('')||`<p class="mpmeta">No ${sd==='g'?'positive':'negative'} reviews yet.</p>`}</div>`;
   if(L.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
@@ -19392,7 +19394,7 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
   const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`;
   const cell=(s,r,j)=>{if(!r)return `<div class="hmc ${s==='l'?'a':'b'} e"></div>`;const {x,e,age}=r,n=e.p||0,A=s==='l';
    return `<div class="hmc ${A?'a':'b'} dpc rvc" style="--w:${Math.round(12+88*n/mx)}%" data-mprv="${s}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(n)} agree"><span class="rvw"><span class="rvtop">${A?`<small>${avm(e)}<b class="rvnm">${esc(e.n)}</b> · ${ago(age)}</small><b class="rvn">▲ ${fmt(n)}</b>`:`<b class="rvn">▲ ${fmt(n)}</b><small><b class="rvnm">${esc(e.n)}</b> · ${ago(age)}${avm(e)}</small>`}</span><span class="rvit">${esc(x.t)}</span><span class="rvq">${esc(revText(e,A))}</span></span></div>`};
-  h+=`<div class="hmbook dpb rvb mprvb2"><div class="hmobh dph"><span class="a">Positive <small>${fmt(F.g.length)}</small></span><span class="hmsp">Recommend <b>${pc}%</b></span><span class="b"><small>${fmt(F.u.length)}</small> Negative</span></div><div class="hmob dpob">${[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}" style="--d:${Math.min(k,8)}">${cell('l',G[k],k)}${cell('r',U[k],k)}</div>`).join('')}</div><p class="dpkey">Bars show how many people agree with each review. Newest first.</p></div>`}
+  h+=`<div class="hmbook dpb rvb mprvb2"><div class="hmobh dph"><span class="a">Positive <small>${fmt(F.g.length)}</small></span><span class="hmsp"></span><span class="b"><small>${fmt(F.u.length)}</small> Negative</span></div><div class="hmob dpob">${[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}" style="--d:${Math.min(k,8)}">${cell('l',G[k],k)}${cell('r',U[k],k)}</div>`).join('')}</div><p class="dpkey">Bars show how many people agree with each review. Newest first.</p></div>`}
  else h+=`<div class="book bkdon mprvb" style="--mka:var(--like,#4ADE80);--mkb:var(--dislike,#FB7185)"><div class="mprvhd"><span class="ka">Good Stuff<small>${fmt(F.g.length)} reviews</small></span><span class="kb">${esc(neg)}<small>${fmt(F.u.length)} reviews</small></span></div><div class="lvls two"><div class="lvcol ca">${G.map((r,j)=>card('l',r,j)).join('')}</div><div class="lvcol cb">${U.map((r,j)=>card('r',r,j)).join('')}</div></div></div>`;
  if(F.g.length>S.rshown||F.u.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
  return h}
