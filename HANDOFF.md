@@ -3923,3 +3923,6 @@ on an older copy when he recorded it.
 - Card colour one shade lighter: #1d2843 -> #212d4a (+ thin edge .07) in the option-4 block.
 - Same look on Markets page (groups .gpanel = frame #131c30, tiles a.cat = card #212d4a + edge) and Search (results list .srres/.aglist #212d4a, edge on .srres; market chips are a.cat). Item page untouched (checked: no #212d4a elements on #g-nes-46).
 - Dark standard now: page #0e1524 -> frame #131c30 -> header bands #141d33 -> cards/rows #212d4a + inset 1px rgba(255,255,255,.07).
+
+## Dec 22 — 1797958720-11d5
+- Listing cards (.bkexc: Baskets explore rows, market Recent) in dark: card colour #212d4a, own inset shadow off, the thin edge drawn by ::after ABOVE the pictures (z 5, rgba(255,255,255,.09)); before, the inset shadow sat under the picture grid so the edge showed only round the text half. Note: .bkexc is an <a>, so :is(#zz…,*) not div.
