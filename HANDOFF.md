@@ -3934,3 +3934,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797959277-1fe3
 - TOP layer is #273453 (edge .08) everywhere it was #212d4a (rows, market cards, listing cards, Markets tiles, Search results). Standard: bottom #0e1524, middle #131c30 (+ bands #141d33), top #273453. Item page untouched.
+
+## Dec 22 — 1797959683-458e
+- TOP layer a hair darker: #25314f (was #273453).
