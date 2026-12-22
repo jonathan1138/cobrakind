@@ -4018,3 +4018,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797980088-7385 TEMPORARY light-mode picture test (JD: light still blank after the backdrop pane)
 - #lmvbar (light mode only, bottom-left) sets html[data-lmv] 1-5, kept in localStorage ck-lmv: 1 current; 2 no flip-back filter on drawings/photos; 3 flip-back via SVG feColorMatrix filter url(#ckinv) (same look); 4 clipping boxes (.rth,.lotart…) isolation + radial mask; 5 clipping boxes overflow visible/contain none. REMOVE bar + rules once JD picks.
+
+## Dec 22 — 1797980950-0341 Light-mode pictures FIXED (JD tested on iPhone: Test 2 and 3 showed pictures past the 6th)
+- All element-level flip-backs (img, video, .obj, .pm, .fkob, .tcob, .carob, .hwo, .thumb, .devart, .gbox, .arob, .pnob, .pkbx, .xsw, .zraw svg, .admdrw, .mapcta, .pprib) use filter:url(#ckinv): an SVG feColorMatrix (sRGB) = exact inverse of invert(1)+hue-rotate(180deg), defined in an svg at the start of <body>. With CSS filter functions the iPhone drew only ~6 per list in light mode. The backdrop pane (html::after) stays. Test switcher removed.
