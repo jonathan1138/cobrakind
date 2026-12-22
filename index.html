@@ -10210,6 +10210,14 @@ html[data-theme=light] body #ckzoom:is(#zz#zz#zz,div){background:rgb(255 255 255
 html body #ckzoom.zdrag .ztop,html body #ckzoom.zdrag .znav,html body #ckzoom.zdrag .zhint{opacity:0;transition:opacity .15s}
 html body .dtgt:is(#zz#zz#zz,div){touch-action:pan-x}
 html body .dtgt img,html body #ckzoom img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+/* (JD, Dec 21) Messages list on phones: the box hugs its groups (no empty 520px box when all are collapsed), its outline is drawn on top so the
+   group header bands can't hide the sides, and a collapsed group has one line under it, not two (header's + group's); the last has none */
+@media (max-width:760px){
+html body #app .pfscroll>.inbox:is(#zz#zz#zz#zz#zz,div){min-height:0!important;position:relative;box-shadow:none!important}
+html body #app .pfscroll>.inbox:is(#zz#zz#zz#zz#zz,div)::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);pointer-events:none;z-index:6}
+html body #app .inbox .thg:not([open])>summary:is(#zz#zz#zz#zz#zz#zz,summary){border-bottom:0!important}
+html body #app .inbox .thg:last-of-type:not([open]):is(#zz#zz#zz#zz#zz,details){border-bottom:0!important}
+}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
