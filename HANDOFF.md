@@ -3986,3 +3986,7 @@ on an older copy when he recorded it.
 - List in .w.hubcard (middle layer #131c30 / light rgb(10,10,12), grabber, min-height a screen). Phone: .hubrw sticky under the bar (bg page ink, -3px cover), card scrolls up under it.
 - hubRl(): phone = mpRuler; desktop = all names, no fade, mist text, lens slides (left/top inline). Pick -> st._hubSoft, navNext tab, HUBY: viewHub swaps only .hubcard; route scrolls to HUBY (card top meets the pinned ruler if it was pulled up, else stays). Click capture skips tabXfade for .hubvt.
 - Checks: tools/check/dec22/hubrl.py; dec16/fades.py updated (ruler, no xfade).
+
+## Dec 22 — 1797969898-af7b Markets page gestures
+- Card sideways drag moves the group ruler one name (the Trends list-drag IIFE now takes RS = ruler selector; .hubcard -> .hubvt).
+- Snap IIFE (end of last script): phone, let go with the header part-scrolled -> glides to the pinned ruler if pushing up, back to 0 if pulling down; free below. Check tools/check/dec22/hubswipe.py.

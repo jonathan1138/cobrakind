@@ -20444,19 +20444,22 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
 /* (JD, Dec 17) phones: drag left or right on a market's panel to move between its tabs (Activity, Top 100, Trends, Lots, Reviews).
    The underline follows the finger toward the next tab; drag it all the way under that tab (or flick) and the view changes when you let
    go, otherwise it springs back. Starts past the 44px back-swipe edge; not from the range track, menus, inputs or sideways scrollers */
-(()=>{let sx=0,sy=0,on=false,lock=null,T=null,C=null,N=null,ind=null,f=0,pts=[];
+(()=>{let sx=0,sy=0,on=false,lock=null,T=null,C=null,N=null,ind=null,f=0,pts=[],RS='';
  const sideScroll=(el,stop)=>{for(let e=el;e&&e!==stop;e=e.parentElement){if(e.scrollWidth>e.clientWidth+16){const c=getComputedStyle(e),x=c.overflowX,y=c.overflowY;if((x==='auto'||x==='scroll')&&y!=='auto'&&y!=='scroll')return true}}return false};
  const place=(k)=>{if(!ind||!C)return;const to=N||C,l=C.offsetLeft+(to.offsetLeft-C.offsetLeft)*k,w=C.offsetWidth+(to.offsetWidth-C.offsetWidth)*k;ind.style.transform=`translateX(${l}px)`;ind.style.width=w+'px'};
  const clean=()=>{if(ind&&ind.remove)ind.remove();ind=null;if(T)T.classList.remove('mptdrag');T=C=N=null;lock=null;on=false};
  addEventListener('touchstart',e=>{on=false;lock=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;
-  if(t.clientX<=48||!g.closest)return;const pn=g.closest('body>#app .hotb.mpb');if(!pn||!pn.querySelector('.mptabs'))return;
+  if(t.clientX<=48||!g.closest)return;
+  /* (JD, Dec 22) the Markets page card: a sideways drag moves the group ruler one name, the same way */
+  {const hc=g.closest('body>#app>.hubcard'),hv=document.querySelector('body>#app .hubvt');if(hc){if(!hv||!hv._rl||g.closest('input,select,textarea,[contenteditable]')||sideScroll(g,hc))return;RS='body>#app .hubvt';sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true;return}}
+  const pn=g.closest('body>#app .hotb.mpb');if(!pn||!pn.querySelector('.mptabs'))return;
   /* (JD, Dec 21) the top tabs are tap only; a sideways drag works inside Trends, where it flips Trends' own tabs (Most wanted, Hottest…) */
   if(!g.closest('.mppanel.mp-st')||!pn.querySelector('.mppanel.mp-st .mpvt'))return;
   if(g.closest('input,select,textarea,.mptf,.mprec .bkexr,.mplmenus,.mplseg,.mpvt,[contenteditable]')||sideScroll(g,pn))return;
-  sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true},{passive:true});
+  RS='body>#app .mppanel.mp-st .mpvt';sx=t.clientX;sy=t.clientY;pts=[{x:sx,t:e.timeStamp}];on=true},{passive:true});
  addEventListener('touchmove',e=>{if(!on)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){on=false;return}
-   lock='x';T=document.querySelector('body>#app .mppanel.mp-st .mpvt');if(!T||!T._rl){clean();return}
+   lock='x';T=document.querySelector(RS);if(!T||!T._rl){clean();return}
    /* (JD, Dec 21) the slide ruler: the list drag moves the Trends row under its lens */
    /* one swipe moves one name: the row follows the finger up to the next name and no further */
    C=T;T._rl.geo();T._s0=T.scrollLeft;T._gl=true;T.style.scrollSnapType='none';ind=1;{const B=[...T.querySelectorAll('[data-mpv]')],c=T._rl.near(),i=B.indexOf(c);T._nb=[B[i-1]||null,B[i+1]||null];T._cur=c}}
@@ -20793,6 +20796,19 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  document.addEventListener('focusout',e=>{if(e.target&&e.target.classList)e.target.classList.remove('ckcaretoff')},true);
  document.addEventListener('animationend',e=>{const x=e.target;if(x&&x.matches&&x.matches('#intm>.sheet,.dsheet'))hold(60)},true);
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>hold(260));visualViewport.addEventListener('scroll',()=>hold(260))}})();
+
+/* (JD, Dec 22) Markets page on phones: the card never rests half way. Let go with the header partly scrolled and the card glides the
+   rest of the way: up to the pinned ruler (the header text and mark gone) if you were pushing it up, back down if you were pulling */
+(()=>{let touching=false,y0=0,tm=0,anim=0;
+ const zone=()=>{if(innerWidth>760)return null;const r=document.querySelector('body>#app>.hubrw'),c=document.querySelector('body>#app>.hubcard');if(!r||!c)return null;
+  const hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ckhd'))||56;
+  const s=Math.round(c.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(c).marginTop)||0)-r.offsetHeight-(hd-1));return s>4?s:null};
+ const glide=to=>{cancelAnimationFrame(anim);const fr=scrollY,t0=performance.now(),D=Math.min(320,170+Math.abs(to-fr)*.45);
+  const st=t=>{if(touching)return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,Math.round(fr+(to-fr)*e));if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
+ const settle=()=>{if(touching||document.body.classList.contains('ckpushing'))return;const s=zone();if(s==null)return;const y=scrollY;if(y<=1||y>=s-1)return;glide(y>y0?s:0)};
+ addEventListener('touchstart',()=>{touching=true;cancelAnimationFrame(anim);y0=scrollY},{passive:true});
+ const up=()=>{touching=false;clearTimeout(tm);tm=setTimeout(settle,140)};addEventListener('touchend',up,{passive:true});addEventListener('touchcancel',up,{passive:true});
+ addEventListener('scroll',()=>{if(touching)return;clearTimeout(tm);tm=setTimeout(settle,140)},{passive:true})})();
 </script>
 </body>
 </html>
