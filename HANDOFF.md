@@ -3915,3 +3915,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797955813-16e7
 - Reverted the lighter Baskets sheet: Baskets frame back to #131c30 like the others.
+
+## Dec 22 — 1797956594-8400
+- Dark mode, option 4 of tools/mock/frm22: rows/cards on the lifted frames are #1d2843 with inset 1px rgba(255,255,255,.07): Watchlist rows, Messages rows, Blotter pcards (+ .pcb), Baskets bkcb, Holdings rows, market page cards (#band.mpband .hotb.mpb .hrow/.lotr/.mprv1/.bkexc/.bkexa/.mpcard). Item page (L2) market untouched. Layer standard now: page #0e1524 -> frame #131c30 -> header bands #141d33 -> rows/cards #1d2843 + thin edge. Search rows still #18223a (on the page, not a frame).
