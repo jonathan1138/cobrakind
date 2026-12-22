@@ -3931,3 +3931,6 @@ on an older copy when he recorded it.
 
 ## Dec 22 — 1797958896-e66a
 - Listing card (.bkexc) edge is now a real border 1px rgba(255,255,255,.10) (the ::after edge still got painted over by pictures on iPhone); ::after hidden.
+
+## Dec 22 — 1797959277-1fe3
+- TOP layer is #273453 (edge .08) everywhere it was #212d4a (rows, market cards, listing cards, Markets tiles, Search results). Standard: bottom #0e1524, middle #131c30 (+ bands #141d33), top #273453. Item page untouched.
