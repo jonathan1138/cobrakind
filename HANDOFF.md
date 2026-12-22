@@ -4010,3 +4010,8 @@ on an older copy when he recorded it.
 - Idle CPU: bell pulse and deal dot pulse were box-shadow animations (repaint every frame); now ::after ring scale/opacity (compositor). Idle main-thread work per 3s ~500-1900ms -> ~30-80ms (4x CPU).
 - CKLZ.watch places pictures in one rAF batch (scOf getComputedStyle per insert forced style recalcs). fkFair memoized (WeakMap).
 - Not done (bigger): pokemon/pinball/item pages draw 2-4s at 4x CPU; search index heap +60MB; mtgNames parsed on non-Magic pages.
+
+## Dec 22 — 1797979199-62b4 Perf round 2
+- mpRecWarm: warms only mpWarmKeys() = st.mpLast + joined markets (st.interests) + markets opened this visit (st.mpSeen); refreshes (5 min) only the current one; skips while hidden. Was all nine incl. every Magic/Pokemon card on any page. Heap on Markets 56MB -> 15MB; item/market pages ~100MB -> 30-75MB. First open of a never-visited market Recent builds then (as before for a cold app).
+- srIndex: shared frozen mks arrays (mk1/MK_*), interned sub-lines (I_) -> Search heap 125 -> 110MB; results and text identical (compared).
+- Pokemon/Pinball/item draws: remaining cost is style/layout of large pages (scOf style recalc, lfMeasure/pinCut layout); no safe big cut found.

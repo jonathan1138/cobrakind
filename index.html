@@ -14102,21 +14102,22 @@ const srBest=(X,q)=>{const D=X.DA(q).trim();return (a,b)=>((X.DA(b.t).startsWith
 async function srIndex(){
  if(st.srIdx)return st.srIdx;
  const [S,F,PB,CA,FK,FXM,PKD,MTN,ARD,PND]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null),mtgNames().catch(()=>null),arcData().catch(()=>null),pnData().catch(()=>null)]);const PSX=PKD?await pkSealed().catch(()=>null):null;const MSX=MTN?await mtSealed().catch(()=>null):null;
+ const MK_pinball_machines=Object.freeze(['pinball-machines']),MK_funko_pop=Object.freeze(['funko-pop']),MK_pokemon_tcg=Object.freeze(['pokemon-tcg']),MK_magic_the_gathering=Object.freeze(['magic-the-gathering']),MK_cell_phones=Object.freeze(['cell-phones']),MK_arcade_machines=Object.freeze(['arcade-machines']);const IN=new Map(),I_=x=>{const v=IN.get(x);if(v!==undefined)return v;IN.set(x,x);return x};/* repeated sub-lines ("Magic, Creature, 3 printings") are one string, not thousands */const MKC={},mk1=c=>MKC[c]||(MKC[c]=Object.freeze([c])),MK_cars2=Object.freeze(['cars-and-trucks','classic-and-collector-cars']);/* (Dec 22 audit) one shared list per market instead of a new one per item (tens of thousands) */
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const dec=y=>y?Math.floor(y/10)*10+'s':'';const out=[];
  S.forEach((r,j)=>{const p=PK[r[1]];if(!p)return;const fr=F.r[j]||[-1,-1];const g=fr[0]>=0?F.g[fr[0]]:'',pub=fr[1]>=0?F.p[fr[1]]:'';
-  out.push({t:r[0],k:'g',mks:[GMK[gmOf(p)].cat],href:`#g-${r[1]}-${r[2]}`,sub:p.short,y:r[3]||0,pop:r[4]||0,mc:MAKERC[p.maker]||'#999',f:{genre:g,maker:pub,platform:p.short,decade:dec(r[3])},s:DA(r[0]+' '+p.short+' '+pub)})});
- PB.forEach(m=>out.push({t:m.t,k:'p',mks:['pinball-machines'],href:`#pm-${m.i}`,sub:m.mf,y:m.y||0,pop:m.pr?3000-m.pr:0,mc:PINC[hash(m.mf)%PINC.length],f:{maker:m.mf,decade:dec(m.y),era:m.era||''},s:DA(m.t+' '+m.mf+' '+(m.ab||''))}));
- CA.forEach(e=>out.push({t:e.mk+' '+e.md,k:'c',mks:e.col?['cars-and-trucks','classic-and-collector-cars']:['cars-and-trucks'],href:`#car-${e.s}`,sub:carBody(e),y:carY1(e),pop:e.col?50:0,mc:carC(e.mk),yrs:carYears(e),cy:e.y,f:{maker:e.mk,decade:carDecs(e).map(d=>d+'s'),body:carBody(e)},s:DA(e.mk+' '+e.md)}));
- FK.forEach(m=>out.push({t:m.t,k:'f',mks:['funko-pop'],href:`#fk-${m.i}`,sub:'Funko Pop, '+m.l+(m.n?' #'+m.n:''),y:m.y||0,pop:m.x?20:0,mc:fkC(m),f:{series:m.l,decade:dec(m.y)},s:DA(m.t+' '+m.n+' '+m.l+' '+m.s+' funko pop '+(m.x||''))}));
- FXM.forEach(m=>out.push({t:m.t,k:'x',mks:[FXT[m.k].s],href:`#fxi-${m.i}`,sub:FXT[m.k].n+(m.l!=='Other'?', '+m.l:''),y:m.y||0,pop:m.x?10:0,mc:fxC(m),f:{series:FXT[m.k].n,decade:dec(m.y)},s:DA(m.t+' '+m.l+' '+FXT[m.k].n+' funko '+(m.x||''))}));
+  out.push({t:r[0],k:'g',mks:mk1(GMK[gmOf(p)].cat),href:`#g-${r[1]}-${r[2]}`,sub:I_(p.short),y:r[3]||0,pop:r[4]||0,mc:MAKERC[p.maker]||'#999',f:{genre:g,maker:pub,platform:p.short,decade:dec(r[3])},s:DA(r[0]+' '+p.short+' '+pub)})});
+ PB.forEach(m=>out.push({t:m.t,k:'p',mks:MK_pinball_machines,href:`#pm-${m.i}`,sub:I_(m.mf),y:m.y||0,pop:m.pr?3000-m.pr:0,mc:PINC[hash(m.mf)%PINC.length],f:{maker:m.mf,decade:dec(m.y),era:m.era||''},s:DA(m.t+' '+m.mf+' '+(m.ab||''))}));
+ CA.forEach(e=>out.push({t:e.mk+' '+e.md,k:'c',mks:e.col?MK_cars2:mk1('cars-and-trucks'),href:`#car-${e.s}`,sub:I_(carBody(e)),y:carY1(e),pop:e.col?50:0,mc:carC(e.mk),yrs:carYears(e),cy:e.y,f:{maker:e.mk,decade:carDecs(e).map(d=>d+'s'),body:carBody(e)},s:DA(e.mk+' '+e.md)}));
+ FK.forEach(m=>out.push({t:m.t,k:'f',mks:MK_funko_pop,href:`#fk-${m.i}`,sub:I_('Funko Pop, '+m.l+(m.n?' #'+m.n:'')),y:m.y||0,pop:m.x?20:0,mc:fkC(m),f:{series:m.l,decade:dec(m.y)},s:DA(m.t+' '+m.n+' '+m.l+' '+m.s+' funko pop '+(m.x||''))}));
+ FXM.forEach(m=>out.push({t:m.t,k:'x',mks:mk1(FXT[m.k].s),href:`#fxi-${m.i}`,sub:I_(FXT[m.k].n+(m.l!=='Other'?', '+m.l:'')),y:m.y||0,pop:m.x?10:0,mc:fxC(m),f:{series:FXT[m.k].n,decade:dec(m.y)},s:DA(m.t+' '+m.l+' '+FXT[m.k].n+' funko '+(m.x||''))}));
  /* (JD, Dec 18) Pokémon sets and sealed products are searchable too; the What filter tells cards, sealed and sets apart */
- if(PKD)PKD.S.forEach(s=>out.push({t:s.n,k:'k',mks:['pokemon-tcg'],href:'#pkmn-set-'+s.id,sub:`Pokémon set, ${fmt(s.cards.length)} cards${PSX&&PSX.bySet.has(s.id)?', '+fmt(PSX.bySet.get(s.id).length)+' sealed':''}`,y:s.y,pop:12,mc:'#C9A64C',f:{what:'Sets',tset:s.n,decade:dec(s.y)},s:DA(s.n+' '+(s.code||'')+' '+s.id+' '+s.se+' set')}));
- if(PSX)PSX.P.forEach(x=>out.push({t:x.n,k:'k',mks:['pokemon-tcg'],href:'#pkse-'+x.id,sub:'Pokémon sealed, '+(x.s?x.s.n:x.line)+', '+x.k.toLowerCase(),y:x.y,pop:/Booster box|Elite Trainer Box|Premium/.test(x.k)?6:0,mc:'#3FC3E0',f:{what:'Sealed',tset:x.s?x.s.n:x.line,decade:dec(x.y)},s:DA(x.n+' '+(x.s?x.s.n+' '+(x.s.code||''):x.line)+' '+x.k+' sealed')}));
- if(PKD)PKD.C.forEach(c=>out.push({t:c.t,k:'k',mks:['pokemon-tcg'],href:'#pkmn-'+c.id,sub:'Pokémon, '+pkmnSub(c),y:c.s.y,pop:PKCHASE(c.r)?15:0,mc:tcCol(c),f:{what:'Cards',tset:c.s.n,rarity:c.r||'No rarity',ptype:c.sup==='Pokémon'?(c.ty.split(', ')[0]||'Colorless'):c.sup,decade:dec(c.s.y)},s:PKSRCH(c,DA)}));
- if(MSX)MSX.P.forEach(x=>out.push({t:x.n,k:'j',mks:['magic-the-gathering'],href:'#mtse-'+x.id,sub:'Magic sealed, '+(x.s?x.s.n:x.line)+', '+x.k.toLowerCase(),y:x.y,pop:/Booster box|Collector|Commander/.test(x.k)?6:0,mc:'#3FC3E0',f:{what:'Sealed',decade:dec(x.y)},s:DA(x.n+' '+(x.s?x.s.n+' '+x.s.code:x.line)+' '+x.k+' sealed')}));
- if(MTN)MTN.N.forEach(e=>{const ck=!e.col?'C':e.col.length>1?'M':e.col;out.push({t:e.t,k:'j',mks:['magic-the-gathering'],href:'#mtgn-'+e.slug,sub:`Magic, ${e.tyn}, ${e.p.length} printing${e.p.length===1?'':'s'}`,y:e.y,pop:e.v>=20?12:0,mc:MTGCOL[ck],f:{what:'Cards',mcolor:MTGCN[ck],mtype:e.tyn,decade:dec(e.y)},s:e._s||(e._s=DA(e.t))})});
- if(PND)PND.R.forEach(m=>out.push({t:m.n,k:'h',mks:['cell-phones'],href:'#phone-'+m.id,sub:'Phone, '+pnSub(m),y:m.y||0,pop:(PNFAME[m.id]||PNTOP.includes(m.id))?18:m.y>=2015?4:0,mc:pnColor(m),f:{maker:m.b,decade:dec(m.y)},s:PNSRCH(m,DA)}));
- if(ARD)ARD.R.forEach(m=>out.push({t:m.t,k:'a',mks:['arcade-machines'],href:'#arc-'+m.k,sub:'Arcade, '+arcSub(m),y:m.y||0,pop:(m.b||0)/10+(AFAME[m.k]?20:0),mc:arcColor(m),f:{genre:m.g,maker:m.mf,decade:dec(m.y)},s:ARSRCH(m,DA)}));
+ if(PKD)PKD.S.forEach(s=>out.push({t:s.n,k:'k',mks:MK_pokemon_tcg,href:'#pkmn-set-'+s.id,sub:I_(`Pokémon set, ${fmt(s.cards.length)} cards${PSX&&PSX.bySet.has(s.id)?', '+fmt(PSX.bySet.get(s.id).length)+' sealed':''}`),y:s.y,pop:12,mc:'#C9A64C',f:{what:'Sets',tset:s.n,decade:dec(s.y)},s:DA(s.n+' '+(s.code||'')+' '+s.id+' '+s.se+' set')}));
+ if(PSX)PSX.P.forEach(x=>out.push({t:x.n,k:'k',mks:MK_pokemon_tcg,href:'#pkse-'+x.id,sub:I_('Pokémon sealed, '+(x.s?x.s.n:x.line)+', '+x.k.toLowerCase()),y:x.y,pop:/Booster box|Elite Trainer Box|Premium/.test(x.k)?6:0,mc:'#3FC3E0',f:{what:'Sealed',tset:x.s?x.s.n:x.line,decade:dec(x.y)},s:DA(x.n+' '+(x.s?x.s.n+' '+(x.s.code||''):x.line)+' '+x.k+' sealed')}));
+ if(PKD)PKD.C.forEach(c=>out.push({t:c.t,k:'k',mks:MK_pokemon_tcg,href:'#pkmn-'+c.id,sub:I_('Pokémon, '+pkmnSub(c)),y:c.s.y,pop:PKCHASE(c.r)?15:0,mc:tcCol(c),f:{what:'Cards',tset:c.s.n,rarity:c.r||'No rarity',ptype:c.sup==='Pokémon'?(c.ty.split(', ')[0]||'Colorless'):c.sup,decade:dec(c.s.y)},s:PKSRCH(c,DA)}));
+ if(MSX)MSX.P.forEach(x=>out.push({t:x.n,k:'j',mks:MK_magic_the_gathering,href:'#mtse-'+x.id,sub:I_('Magic sealed, '+(x.s?x.s.n:x.line)+', '+x.k.toLowerCase()),y:x.y,pop:/Booster box|Collector|Commander/.test(x.k)?6:0,mc:'#3FC3E0',f:{what:'Sealed',decade:dec(x.y)},s:DA(x.n+' '+(x.s?x.s.n+' '+x.s.code:x.line)+' '+x.k+' sealed')}));
+ if(MTN)MTN.N.forEach(e=>{const ck=!e.col?'C':e.col.length>1?'M':e.col;out.push({t:e.t,k:'j',mks:MK_magic_the_gathering,href:'#mtgn-'+e.slug,sub:I_(`Magic, ${e.tyn}, ${e.p.length} printing${e.p.length===1?'':'s'}`),y:e.y,pop:e.v>=20?12:0,mc:MTGCOL[ck],f:{what:'Cards',mcolor:MTGCN[ck],mtype:e.tyn,decade:dec(e.y)},s:e._s||(e._s=DA(e.t))})});
+ if(PND)PND.R.forEach(m=>out.push({t:m.n,k:'h',mks:MK_cell_phones,href:'#phone-'+m.id,sub:I_('Phone, '+pnSub(m)),y:m.y||0,pop:(PNFAME[m.id]||PNTOP.includes(m.id))?18:m.y>=2015?4:0,mc:pnColor(m),f:{maker:m.b,decade:dec(m.y)},s:PNSRCH(m,DA)}));
+ if(ARD)ARD.R.forEach(m=>out.push({t:m.t,k:'a',mks:MK_arcade_machines,href:'#arc-'+m.k,sub:I_('Arcade, '+arcSub(m)),y:m.y||0,pop:(m.b||0)/10+(AFAME[m.k]?20:0),mc:arcColor(m),f:{genre:m.g,maker:m.mf,decade:dec(m.y)},s:ARSRCH(m,DA)}));
  out.forEach(it=>{it.a=X0(it.t);it.nl=/^[^\p{L}\p{N}]*[\p{Script=Latin}\p{N}]/u.test(it.t)?0:1});return st.srIdx={items:out,DA};
 }
 async function viewSearch(){
@@ -19568,9 +19569,15 @@ let mpTouchT=0,mpScrollT=0;addEventListener('touchstart',()=>{mpTouchT=performan
 function mpIdle(){return new Promise(r=>{const B=document.body.classList,ok=()=>!B.contains('ckpushing')&&!B.contains('ckback')&&!B.contains('ckdraw')&&!B.contains('ckdrag')&&!document.querySelector('.ckclosing')&&performance.now()-mpTouchT>600&&performance.now()-mpScrollT>500;
  const t=()=>{if(!ok()){setTimeout(t,300);return}const go=()=>ok()?r():setTimeout(t,300);if(window.requestIdleCallback)requestIdleCallback(go,{timeout:900});else setTimeout(go,60)};setTimeout(t,120)})}
 async function mpRecLoad(key){const C=MPCFG[key],S=mpSt(key);if(!C||!C.band||S._rbBusy)return;S._rbBusy=1;try{const [rb,lt]=await Promise.all([C.band(),mpLots(key)]);S._rb=rb;S._lt=lt;S._rbAt=Date.now()}catch(e){}S._rbBusy=0}
+/* (Dec 22 audit) only the markets you use are kept warm: the market you were last in, the ones you joined, and any you have opened
+   this visit. Warming all nine loaded every catalog (every Magic card, every Pokémon card) into memory on any page and rebuilt them all
+   every five minutes. A market not warmed loads its Recent the first time you open it, as before; a warm one is refreshed only while
+   it is the one you are in */
+const mpWarmKeys=()=>{const keys=Object.keys(MPCFG),kOf=m=>keys.find(k=>MPCFG[k].mk===m),W=[st.mpLast,...[...(st.interests||[])].map(kOf),...Object.keys(st.mpSeen||{})];
+ return [...new Set(W)].filter(k=>k&&MPCFG[k])};
 (async function mpRecWarm(){const nap=ms=>new Promise(r=>setTimeout(r,ms));await nap(900);
- for(;;){const keys=[st.mpLast,'retro','arcade','pinball','modern','phones','funko','pokemon','mtg','cars'].filter((k,i,a)=>k&&a.indexOf(k)===i&&MPCFG[k]);let did=0;
-  for(const k of keys){const S=mpSt(k);if(S._rbAt&&Date.now()-S._rbAt<300000)continue;await mpIdle();await mpRecLoad(k);did=1;await nap(500)}
+ for(;;){const keys=mpWarmKeys();let did=0;
+  for(const k of keys){const S=mpSt(k);if(S._rbAt&&(k!==st.mpLast||Date.now()-S._rbAt<300000))continue;if(document.hidden)break;await mpIdle();await mpRecLoad(k);did=1;await nap(500)}
   await nap(did?3000:30000)}})();
 /* (JD, Dec 18) Wants and Sellers sit centred over their own column of the board. The Spread pill sits between them,
    so each is moved out to its column's middle, but never closer than 8px to the pill */
@@ -19711,7 +19718,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  const LT=S.t==='lots'?await mpLots(key):null;if(!el.isConnected)return;
  /* (JD, Dec 18) Recent opens first and must never hold up a page move: it draws from data loaded in idle moments
     (mpRecWarm). Only on a very first visit is there nothing yet: then a quiet placeholder, filled once nothing is moving */
- st.mpLast=key;
+ st.mpLast=key;(st.mpSeen||(st.mpSeen={}))[key]=1;
  /* a tab tap is not a page move: load first, then swap once (no placeholder, so nothing pops in afterwards) */
  if(S.t==='rec'&&!E&&!S._rbAt&&S._now){S._now=0;await mpRecLoad(key);if(!el.isConnected)return}S._now=0;
  if(S.t==='rec'&&!E){if(!S._rbAt){mpIdle().then(()=>mpRecLoad(key)).then(()=>mpIdle()).then(()=>{const b=$('#band');if(b&&b.isConnected&&b.dataset.mpk===key&&b.querySelector('.mpwait')&&mpSt(key).t==='rec'){const y=scrollY;mpMount(key).then(()=>scrollTo(0,y))}})}
