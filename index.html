@@ -10917,6 +10917,15 @@ html body #intm .sheet.mkpick div.mkph:is(#zz#zz#zz#zz#zz#zz#zz#zz,div)>span sma
 /* the Search bar keeps Sort on the chips' first line, at the right */
 html body #app .srbar>.mkchips:is(#zz#zz#zz#zz,span){flex:1 1 0;min-width:0}
 html body #app .srbar:has(>.mkchips):is(#zz#zz#zz#zz,div){flex-wrap:nowrap!important;align-items:flex-start!important}
+/* (JD, Dec 23 15:56) the keyboard Done button stands out the same everywhere: white with bold black words (light mode adds a hairline edge) */
+html body #kbdone:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){background:light-dark(#000000,#fff)!important;color:light-dark(#ffffff,#000)!important;border:0!important;font:700 15px Inter,system-ui,sans-serif!important;padding:9px 15px!important;box-shadow:0 4px 16px light-dark(rgb(255 255 255/.35),rgba(0,0,0,.35))!important}
+html[data-theme=light] body #kbdone:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){background:light-dark(#fff,#fff)!important;color:light-dark(#000,#000)!important;box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.14),rgba(0,0,0,.14)),0 4px 14px light-dark(rgba(0,0,0,.18),rgba(0,0,0,.18))!important}
+/* (JD, Dec 23 15:56) the market add chip sits right of its search field (Add sheet and Search), as tall as the field, with room between */
+html body #intm .sheet.mkpick .admkrow{display:flex;align-items:stretch;gap:10px}
+html body #intm .sheet.mkpick .admkrow>label{flex:1 1 auto;min-width:0;margin:0!important}
+html body :is(#app,#intm) :is(.admkrow,#srf)>.mkchip.add:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){height:auto;min-height:0;align-self:stretch;padding:0 16px;border-radius:999px;flex:none}
+html body #app #srf:is(#zz#zz#zz#zz#zz#zz#zz#zz,form){display:flex;align-items:stretch;gap:10px}
+html body #app #srf>label{flex:1 1 auto;min-width:0}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -14924,9 +14933,11 @@ async function mkPick({sel,title='Markets',go,done}){const box=$('#intm'),I=awai
   box.querySelector('[data-go]').onclick=()=>{close();done&&done(new Set(S))}};
  const keep=()=>{const sh=box.querySelector('.srgrp'),y=sh?sh.scrollTop:0;dr();const n=box.querySelector('.srgrp');if(n)n.scrollTop=y};
  box.onclick=e=>{if(e.target===box)close()};dr();box.hidden=false}
-/* (JD, Dec 23 15:46 "chips you can add") the market control: one chip per market ticked, its ✕ takes it off; the last chip (All markets
-   when none are ticked, Markets after that) opens mkPick to add more. mkChipsBind(el,S,changed,pick): changed() after a ✕, pick() for the add chip */
-function mkChipsH(S,I){const L=[...(S||[])];return `<span class="mkchips">${L.map(m=>`<button type="button" class="mkchip on" data-mkx="${esc(m)}" aria-label="Stop searching ${esc(I.names[m]||m)}">${esc(I.names[m]||m)}<b aria-hidden="true">✕</b></button>`).join('')}<button type="button" class="mkchip add" data-mkadd="1">${MKP_IC}${L.length?'Markets':'All markets'}</button></span>`}
+/* (JD, Dec 23 15:46 "chips you can add") the market control: one chip per market ticked, its ✕ takes it off; the add chip (All markets
+   when none are ticked, Markets after that; mkAddH, beside the search field) opens mkPick to add more. mkChipsBind(el,S,changed,pick): changed() after a ✕, pick() for the add chip */
+function mkChipsH(S,I){const L=[...(S||[])];return L.length?`<span class="mkchips">${L.map(m=>`<button type="button" class="mkchip on" data-mkx="${esc(m)}" aria-label="Stop searching ${esc(I.names[m]||m)}">${esc(I.names[m]||m)}<b aria-hidden="true">✕</b></button>`).join('')}</span>`:''}
+/* (JD, Dec 23 15:56) the add chip sits right of its search field, with room between them */
+function mkAddH(S){return `<button type="button" class="mkchip add" data-mkadd="1">${MKP_IC}${S&&S.size?'Markets':'All markets'}</button>`}
 function mkChipsBind(el,S,changed,pick){el.querySelectorAll('[data-mkx]').forEach(b=>b.onclick=()=>{S.delete(b.dataset.mkx);changed()});el.querySelectorAll('[data-mkadd]').forEach(b=>b.onclick=pick)}
 /* the market button's icon and words: All markets, one name, or the first name +N */
 const MKP_IC='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
@@ -14935,7 +14946,7 @@ async function viewSearch(){
  const X=await srIndex();const I=await aggIndex();
  if(!st.srMk)st.srMk=new Set();if(!st.srF)st.srF={};if(typeof st.q!=='string')st.q='';
  const raw0=st.q||'';
- app.innerHTML=`<div class="w srpage"><div class="srbox"><form id="srf" role="search"><label class="favsrch srbig"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search</span><input type="search" id="srq" value="${esc(raw0)}" placeholder="Search everything" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label></form>
+ app.innerHTML=`<div class="w srpage"><div class="srbox"><form id="srf" role="search"><label class="favsrch srbig"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search</span><input type="search" id="srq" value="${esc(raw0)}" placeholder="Search everything" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>${mkAddH(st.srMk)}</form>
  <div id="srbars"></div></div><p class="srsum" id="srsum"></p><div id="srout"></div></div>`;
  const out=$('#srout'),sum=$('#srsum'),bars=$('#srbars'),inp=$('#srq');
  
@@ -14952,7 +14963,8 @@ async function viewSearch(){
    <div class="srsortw"><label class="sr" for="srsort">Sort</label><span class="srselw"><span class="srselv" aria-hidden="true">${esc((SRSORT.find(o=>o[0]===curSort())||SRSORT[0])[1])}</span><select id="srsort" class="srsel">${SRSORT.filter(o=>o[0]!=='match'||st.q.trim()).map(([v,l])=>`<option value="${v}"${v===curSort()?' selected':''}>${l}</option>`).join('')}</select></span></div></div>
    ${FS.length?`<div class="srbar srref"><span class="srlab">Refine</span>${FS.map(([k,l])=>{const n=st.srF[k]&&st.srF[k].size;return `<button type="button" class="srbtn sm${n?' on':''}" data-srf="${k}">${l}${n?` <b>${n}</b>`:''}<i aria-hidden="true">▾</i></button>`}).join('')}</div>`:''}
    ${act.length?`<div class="srchips">${act.flatMap(([k,S])=>[...S].map(v=>`<button type="button" class="fchip" data-rmf="${k}" data-v="${esc(v)}">${esc(v)} <span aria-hidden="true">×</span></button>`)).join('')}<button type="button" class="fclear" data-srclear="1">Clear all</button></div>`:''}`;
-  mkChipsBind(bars,st.srMk,()=>{st.srShown=50;drawAll()},openMk);
+  {const f2=$('#srf'),a0=f2&&f2.querySelector('[data-mkadd]');if(a0)a0.outerHTML=mkAddH(st.srMk)}
+  mkChipsBind(bars,st.srMk,()=>{st.srShown=50;drawAll()},openMk);{const f2=$('#srf');if(f2)mkChipsBind(f2,st.srMk,()=>{},openMk)}
   bars.querySelectorAll('[data-srf]').forEach(b=>b.onclick=()=>openFacet(b.dataset.srf));
   bars.querySelector('#srsort').onchange=e=>{st.srSort=e.target.value;st.srShown=50;const v=e.target.parentNode.querySelector('.srselv');if(v)v.textContent=e.target.selectedOptions[0].textContent;draw()};
   bars.querySelectorAll('[data-rmf]').forEach(b=>b.onclick=()=>{st.srF[b.dataset.rmf].delete(b.dataset.v);st.srShown=50;drawAll()});
@@ -19649,8 +19661,8 @@ async function openCollAddItem(coll,done,fromSess,back){
   ${n&&PH&&st.adbShut?'':`<div class="adbrl">${n?SS.items.map((x,k)=>`<div class="bksr"><span class="bksth">${x.thumb||''}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond&&(W?x.cond+' or better':x.cond),(x.photos||[]).length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Take ${esc(x.t)} off">×</button></div>`).join(''):`<p class="small adbe">Search ${PH?'above':'on the left'}, pick an item, set it and tap Add. It lands here.</p>`}</div>`}</aside>`};
  const draw=()=>{addBackWatch();st.addBack=()=>openCollAddItem(coll,done,1);const n=SS.items.length,SAVE=coll.all?'Save':W?'Save and post wants':'Save and set the price';box.innerHTML=`<div class="sheet post mkpick${TWO?' adb':''}${W?' wbk':''}" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${TWO?'<div class="adbg"><div class="adbl">':''}
-  ${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}
-  <div class="admkbar">${mkChipsH(st.addMk,AG)}</div>
+  <div class="admkrow">${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}${mkAddH(st.addMk)}</div>
+  ${st.addMk.size?`<div class="admkbar">${mkChipsH(st.addMk,AG)}</div>`:''}
   ${!coll.all&&!W&&!coll.onAdd&&stuffLive().some(i=>!(coll.items||[]).some(j=>j.ref===i.ref&&!j.sold))?`<button type="button" class="mkrow stfrom" data-stfrom="1"><span><b>From All my stuff</b><small>Pick items you already listed as yours</small></span>${CHEV}</button>`:''}
   <div class="mkcols one"><section class="mkpane" id="mkright">${right()}</section>${sugg.length?`<details class="mkpane sg mksg"><summary class="mkph"><span>Suggested for this basket <small>${sugg.length}</small></span>${ICHEV(1)}</summary><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">${coll.all?'From what you collect':'From the name '+esc(coll.name)}${inB.size?' and what is already in it':''}.</p></details>`:''}</div>
   <p class="small mkfoot">Not in the catalog? Pick its market, then add it for review from its search.</p>
@@ -19675,7 +19687,7 @@ async function openCollAddItem(coll,done,fromSess,back){
   box.querySelectorAll('[data-srm]').forEach(b=>b.onclick=()=>{SS.items.splice(+b.dataset.srm,1);keepQ()});
   box.querySelectorAll('[data-adbtg]').forEach(b=>b.onclick=()=>{st.adbShut=!st.adbShut;keepQ()});
   box.querySelectorAll('[data-adsave]').forEach(b=>b.onclick=()=>bkSessSave(coll,done));
-  {const bar=box.querySelector('.admkbar');if(bar)mkChipsBind(bar,st.addMk,()=>{f.lim=30;keepQ()},()=>mkPick({sel:st.addMk,title:'Markets to search',go:n=>n?`Show ${n} market${n===1?'':'s'}`:'Show all markets',done:S=>{st.addMk=S;f.lim=30;keepQ()}}))}
+  {const bar=box.querySelector('.sheet');if(bar)mkChipsBind(bar,st.addMk,()=>{f.lim=30;keepQ()},()=>mkPick({sel:st.addMk,title:'Markets to search',go:n=>n?`Show ${n} market${n===1?'':'s'}`:'Show all markets',done:S=>{st.addMk=S;f.lim=30;keepQ()}}))}
   box.querySelectorAll('[data-acancel]').forEach(b=>b.onclick=async()=>{const n=SS.items.length;if(n&&!(await ckAsk({title:'Leave without saving?',body:`The ${n} item${n===1?'':'s'} you added will not be kept.`,ok:'Leave',danger:true})))return;st.bkSess=null;box.hidden=true});bindRows(box.querySelector('.mkpane.sg')||document.createElement('div'));bindRight();
   let tm;const q=$('#mkq');q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{f.q=q.value;st.addQ=q.value;f.lim=30;const r=$('#mkright');r.innerHTML=right();bindRight();r.scrollTop=0},160)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;
@@ -21674,7 +21686,9 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
   if(!isT(a)||!a.isConnected||!a.getClientRects().length){b.hidden=true;return}
   const kb=v&&v.height<innerHeight*.86;
   if(kb){b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';return}
-  if(isT(a)){const r=a.getBoundingClientRect(),hd=document.querySelector('body>header'),top0=(hd?hd.getBoundingClientRect().bottom:0)+6;let t=r.top-h-8;if(t<top0)t=Math.min(r.bottom+8,innerHeight-h-10);b.style.top=Math.round(t)+'px';return}
+  /* (JD, Dec 23 15:56 "closer to the keyboard ... top right of keyboard with some room above it") where the keyboard isn't reported, it sits
+     where the keyboard's top will be: a phone keyboard with its suggestion bar takes about 47% of the screen (347 of 725 on iPhone Air) */
+  if(isT(a)){const kh=Math.round(Math.min(380,Math.max(260,innerHeight*.47)));b.style.top=Math.max(8,innerHeight-kh-h-12)+'px';return}
   if(v)b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';else{b.style.top='auto';b.style.bottom='10px'}};
  const settle=()=>{place();[60,180,350,600].forEach(t=>setTimeout(place,t))};
  /* (JD, Dec 20) not in Messages: the chat box has its own send button and the phone's keyboard bar already closes it */
