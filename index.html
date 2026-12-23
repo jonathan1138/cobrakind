@@ -10727,6 +10727,22 @@ html body #app .wlrow>.wsx.wsx3>.wsl>small i:is(#zz#zz#zz#zz,i){font:600 11px In
 #ckshdn{display:none}
 @media(max-width:760px){html body.ckshdock:not(.ckback):not(.ckdraw) #ckshdn:is(#zz#zz,button){display:grid;place-items:center;position:fixed;right:14px;bottom:calc(var(--tbh,64px) + 12px);z-index:60;width:32px;height:32px;padding:0;border:0;border-radius:50%;
  color:var(--bone);background:light-dark(rgba(255,255,255,.82),rgba(30,38,58,.82));box-shadow:0 1px 4px light-dark(rgba(0,0,0,.18),rgba(0,0,0,.45)),inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));opacity:.85;cursor:pointer;-webkit-tap-highlight-color:transparent}}
+/* (JD, Dec 23 10:47 "variation 1": columns; no uppercase; slightly less spacing; rows edge to edge, no padding to the card edges) phone watchlist */
+.wlch{display:none}
+@media(max-width:760px){
+html body #app .puwl .pfscroll:is(#zz#zz#zz#zz,div){padding-left:0!important;padding-right:0!important;margin-left:-14px!important;margin-right:-14px!important}
+html body #app .puwl .wllist:is(#zz#zz#zz#zz,div){border-radius:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important}
+html body #app .puwl .wlgh:is(#zz#zz#zz#zz,div){padding-left:8px!important;padding-right:14px!important}
+html body #app .puwl .wlrow:is(#zz#zz#zz#zz,a){padding-left:16px!important;padding-right:14px!important}
+html body #app .puwl .wlch:is(#zz#zz#zz#zz,div){display:flex;align-items:flex-end;gap:8px;padding:7px 14px 6px 16px;font:600 12px Inter,sans-serif;color:var(--mist);border-bottom:1px solid var(--hair)}
+html body #app .puwl .wlch>.t{flex:1;min-width:0}
+html body #app .puwl .wlch>.c{display:grid;grid-template-columns:54px 54px 60px;column-gap:4px;flex:none}
+html body #app .puwl .wlch>.c>span{text-align:right}
+html body #app .wlrow>.wsx.wsx3:is(#zz#zz#zz#zz#zz,span){grid-template-columns:54px 54px 60px!important;column-gap:4px!important;align-items:center!important}
+html body #app .wlrow>.wsx.wsx3>.wsa>small:is(#zz#zz#zz#zz#zz,small),html body #app .wlrow>.wsx.wsx3>.wsb>small:is(#zz#zz#zz#zz#zz,small){display:none!important}
+html body #app .wlrow>.wsx.wsx3>.wsl>small:is(#zz#zz#zz#zz#zz,small){margin-top:2px}
+html body #app .wlrow>.wsx.wsx3>.wsl>small:empty{display:none!important}
+}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -20656,7 +20672,7 @@ function wlRow(r,k,n){
  <button type="button" class="wlx" data-wlx="${r.idx}" aria-label="Remove ${esc(r.t)}, ${esc(r.cl)} from your watchlist">×</button></div></div>`;
  return `<div class="wlr"><a class="wlrow" href="${r.href}" data-wlgo="${r.idx}">
  <span class="wli"><b>${esc(r.t)}</b><small>${esc(r.sub)}, ${esc(r.cl)}</small><small class="wlm">Fair value ${money(r.fair)}</small></span>
- <span class="wsx wsx3${r.spread!=null&&r.spread<=0?' met':''}"><span class="wsa${r.bid==null?' none':''}"><b>${r.bid!=null?money(r.bid):'–'}</b><small>${r.youBid?'your want':'want'}</small></span><span class="wsb${r.ask==null?' none':''}"><b>${r.ask!=null?money(r.ask):'–'}</b><small>${r.youAsk?'your ask':'ask'}</small></span><span class="wsl${r.last==null?' none':''}"><b>${r.last!=null?money(r.last):'–'}</b><small>last${r.last!=null?' '+(Math.abs(r.chg)<.5?'<i class="wflat">0%</i>':`<i class="${r.chg>0?'wup':'wdn'}">${r.chg>0?'▲':'▼'}${Math.round(Math.abs(r.chg))}%</i>`):''}</small></span></span>
+ <span class="wsx wsx3${r.spread!=null&&r.spread<=0?' met':''}"><span class="wsa${r.bid==null?' none':''}"><b>${r.bid!=null?money(r.bid):'–'}</b><small>${r.youBid?'your want':'want'}</small></span><span class="wsb${r.ask==null?' none':''}"><b>${r.ask!=null?money(r.ask):'–'}</b><small>${r.youAsk?'your ask':'ask'}</small></span><span class="wsl${r.last==null?' none':''}"><b>${r.last!=null?money(r.last):'–'}</b><small>${r.last!=null?(Math.abs(r.chg)<.5?'<i class="wflat">0%</i>':`<i class="${r.chg>0?'wup':'wdn'}">${r.chg>0?'▲':'▼'}${Math.round(Math.abs(r.chg))}%</i>`):''}</small></span></span>
  <span class="wq a"><small>Top want</small><b>${r.bid!=null?money(r.bid):'None'}</b>${r.youBid?'<em>You</em>':''}</span>
  <span class="wq b"><small>Lowest ask</small><b>${r.ask!=null?money(r.ask):'None'}</b>${r.youAsk?'<em>You</em>':''}</span>
  <span class="wc wsp"><b>${sp}</b><small>${r.spp!=null&&r.spread>0?r.spp.toFixed(1)+'%':''}</small></span>
@@ -20680,11 +20696,13 @@ async function viewWatchlist(){
  const nm=c=>I.names[c]||(c==='video-games'?'Retro video games':c==='modern-video-games'?'Modern video games':c);
  const lab=(WLSORTS.find(s=>s[0]===k)||WLSORTS[0])[1];
  const cols=`<div class="wlcols" aria-hidden="true"><span>Item</span><span class="wha">Top want</span><span class="whb">Lowest ask</span><span class="wsp">Spread</span><span class="wfv">Fair value</span><span class="wld">Last deal</span><span class="wnr">Nearest ask</span><span class="wdp">Wants and listings</span><span></span></div>`;
+ /* (JD, Dec 23 "column approach", variation 1) phone: one header row per market, the rows below show numbers only */
+ const wlch=`<div class="wlch" aria-hidden="true"><span class="t">Item</span><span class="c"><span>Want</span><span>Ask</span><span>Last</span></span></div>`;
  const E=!!st.wlEdit;
  const grp=(c,gi)=>{const L=groups.get(c),closed=st.wlClosed.has(c),lk=WLLINK[c]||['#'+(LIVE[c]||'cat-'+c),'item'];
   const worth=L.reduce((s,r)=>s+r.fair,0),avg=L.length?L.reduce((s,r)=>s+r.chg,0)/L.length:0;
   return `<section class="wlg${closed?'':' open'}" data-g="${c}"><div class="wlgh">${E?`<button type="button" class="wlgrip" aria-label="Drag to reorder ${esc(nm(c))}. Arrow keys move it"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>`:''}<button type="button" class="wlgt" data-wlg="${c}" aria-expanded="${!closed}">${PCHEV}<b>${esc(nm(c))}</b><span class="pcn">${trN(L.length)}</span></button>${E?'':`${L.length?`<span class="wlgs">Worth ${money(worth)} ${wlChg(avg)}</span>`:''}<a class="wlgo" href="${lk[0]}">Go to market${CHEV}</a>`}</div>
-  <div class="wlgb">${E?'':cols}${L.map((r,j)=>wlRow(r,j,L.length)).join('')}</div></section>`};
+  <div class="wlgb">${E?'':cols+wlch}${L.map((r,j)=>wlRow(r,j,L.length)).join('')}</div></section>`};
  app.innerHTML=`<div class="w wlw"><div class="wlhd hban"><div><h1>Watchlist</h1><p class="small">${!rows.length?'Follow prices on the items you care about, in any market. Tap <span class="wlic">'+ICO_STAR+'</span> on an item and it shows up here.':E?'Drag the handles to move markets and items. Tap Done when you are finished.':`${rows.length} item${rows.length===1?'':'s'} in ${order.length} market${order.length===1?'':'s'}. Top wants, lowest asks and recent deals for everything you follow. Tap a row to open its market.`}</p></div>
  ${rows.length?`<div class="wltools">${E?'<span></span>':`<div class="sortw"><button type="button" class="wlsort" aria-haspopup="true" aria-expanded="false">${esc(lab)} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg></button><div class="menu" hidden>${WLSORTS.map(([v,l])=>`<button type="button" data-wls="${v}" aria-selected="${v===k}">${l}</button>`).join('')}</div></div>`}<button type="button" class="wled${E?' on':''}" aria-pressed="${E}">${E?'Done':'Edit'}</button></div>`:''}</div>
  <div class="wllist${E?' editing':''}">${order.length?order.map(grp).join(''):`<div class="wlstart"><h2 class="wlhead">Build your watchlist</h2><a class="wlsearch" href="#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search markets</span></a><p>Use search to browse markets and add items to your watchlist by tapping the <span class="wlic" role="img" aria-label="watchlist star">${ICO_STAR}</span> icon so you can track them here.</p></div>`}</div>
