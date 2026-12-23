@@ -9,5 +9,5 @@
 - Private check by category: `tools/price/check.js`. CSVs stay out of the public repo.
 - Checks: tools/price/tests/formula.js, tests/app.py.
 - Name (JD): "Fair value" is now "Ref price" across the app, "reference price" in explaining sentences. The wiring script renames by pattern at merge, so new UI wording is caught too. Members' sample reviews and messages keep their own words. `tools/check/dec15p.py` accepts both.
-- Monthly update from outside listings: `tools/refupdate/` (README there). Site list, site scores, 3-5 sites per item, stamp, review of big moves, Admin > Ref prices. eBay connector written against its docs and tested on a stand-in only: no key yet. Label: "Based on N listings".
+- Monthly update from outside listings: `tools/refupdate/` (README there). Site list, site scores, 3-5 sites per item, stamp, review of big moves, Admin > Ref prices. eBay is OFF: its API license bars price modelling and competing marketplaces. Permissions so far: docs/SITE_PERMISSIONS.md. Label: "Based on N listings".
 - First real stamps (hand-found Dec 23): Godzilla (Stern 2021) Pro $6,050 from 4 listings, Premium $8,930 from 8.

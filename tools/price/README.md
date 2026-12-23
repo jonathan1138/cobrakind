@@ -47,7 +47,7 @@ the card formulas use facts and anchors only. `check.js <market> --raw` compares
 Private check: `node tools/price/check.js games ~/private/pc.csv --price loose-price`. It prints categories, never items. Put a round factor in
 `ADJ` in `ref.js`, run `build.js` and the tests. Never add an anchor from a price guide. The CSV stays out of this public repo.
 
-eBay: sold prices come only from its Marketplace Insights API (last 90 days), a Limited Release open to developers eBay approves. Not used.
+eBay: not used. Its API license bars price modelling and competing marketplaces (docs/SITE_PERMISSIONS.md).
 
 ## Coins
 `F.coins` is ready (metal, fine ounces, face, number struck, year) and has 14 anchors; there is no coin catalog yet. `SPOT` is the 22 Dec 2026 level: use a live feed.

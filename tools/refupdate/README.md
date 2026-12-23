@@ -7,7 +7,7 @@ Order of prices in the app: Cobra Kind sales (blended in), else the listing aver
 |---|---|
 | `sites.js` | Every known site per market: asks, sales or guide; what its rules allow; how fast we may go; who feeds it |
 | `engine.js` | The rules, no network: clean listings, score sites, pick sites, average |
-| `connectors.js` | eBay's Browse API; hand-filled CSV; `polite` (robots.txt, our own name, stop at the first refusal) for sites added later |
+| `connectors.js` | eBay's Browse API (off: see below); hand-filled CSV; `polite` (robots.txt, our own name, stop at the first refusal) for sites added later |
 | `run.js` | `plan`, `score`, `run`, `approve`, `status`. Stops and carries on by itself |
 | `admin.js` | Admin console > Ref prices (wired in by tools/price/wire.py) |
 
@@ -23,6 +23,9 @@ middle price; sites are averaged by score. Needs 2 sites, or 3 listings on one. 
 
 **Adding a site.** Read its robots.txt and terms (or get its OK), record that in `sites.js` with the date, write one function in `connectors.js`.
 For an 'ask' site add `approved:'date, who'`. Nothing marked 'unchecked' or 'no' is ever contacted. No proxies, no getting round a block.
+
+**Where permission stands (Dec 23).** docs/SITE_PERMISSIONS.md. eBay's connector is written but stays off: its license bars price modelling and
+competing marketplaces. robots.txt alone is not enough: two stores allow crawling there and forbid it in their terms.
 
 **By hand.** `state/import/<market>.csv`: `site,item,title,price,cond,date`. Item = the id in the page address (pinball editions: `6841~Premium`).
 
