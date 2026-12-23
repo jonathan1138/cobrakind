@@ -4175,3 +4175,5 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Sheet drag (JD 09:43): the Dec 9 list-pull handler (`SEL='#band .hlist, #band .half .list, #app .book .lvcol'`) only checked the list's own scrollTop, which is always 0 now that the pinned panel (.mppanel) scrolls the lists, so a drag down mid-list pulled the card down. It now checks every scrolling box between the list and the page (`scAt`). At the very top of the list a drag down still brings the card down.
 - New `#ckshdn`: small round down-arrow, lower right above the tab bar (lifted above a market's join bar when there is one), shown only on phones while a sheet is docked (body.ckshdock, set in the attop check; home/basket .pfh sheets count as docked under their .pustick bar). Tap = smooth scroll to the top, card comes down.
 - Checks: tools/check/dec23/sheetdrag.py ['#games' '#home' '#pokemon'] FAILS 0 (mid drag scrolls list, top drag brings card down, arrow), l2sheet/dock_test same as before, trswipe/noflash/backshift/picflash 0, err clean.
+
+## Dec 23 10:40 — light .xsw = Post a want brown #4E2800 (on-text #F6F5F3), was marigold
