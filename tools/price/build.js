@@ -4,6 +4,7 @@
 // File format: {v, source:'estimate', unit:'USD', n, ids:'<hash of the item ids in order>', p:[price, ...]}, in the catalog's own order
 // (tools/price/catalog.js lists it). ids changes when the catalog changes: build again.
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),C=require('./catalog'),H=C.hand(),R=C.mod(H),OUT=path.join(C.ROOT,'data','ref');
+if(fs.existsSync(path.join(OUT,'live.json')))R.setLive(JSON.parse(fs.readFileSync(path.join(OUT,'live.json'),'utf8')));
 const round=v=>v<10?+v.toFixed(2):+v.toPrecision(3);
 const price=(m,x)=>round(R.est(m,x.f,x.fame,x.id));
 if(require.main===module){fs.mkdirSync(OUT,{recursive:true});let tot=0;

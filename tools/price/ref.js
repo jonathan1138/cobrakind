@@ -1,7 +1,7 @@
 /* ---------- Reference prices (JD, Dec 23): one place for every market's formula ----------
    REFP.est(market, facts, fame)  → dollars for one item in the market's base condition, worked out from catalog facts only.
         Same facts, same answer: nothing here is random. The markets and their facts are listed above each formula (F.<market>).
-   Order: a hand-set price for a well-known item (HAND from tools/price/anchors.txt, or the app's own fame table passed as `fame`),
+   Order: a listing average from the monthly update (setLive), else a hand-set price for a well-known item (HAND from tools/price/anchors.txt, or the app's own fame table passed as `fame`),
         else the formula, times the category factors in ADJ.
    REFP.cats(market, facts)       → the categories an item belongs to ("theme:Star Wars", "state:retired"). ADJ keys and the
         private check (tools/price/check.js) both use them. Factors are set per category, never per item.
@@ -169,9 +169,12 @@ C.coins=f=>['metal:'+f.metal,'age:'+(f.y<1900?'before 1900':f.y<1965?'1900-1964'
 const cats=(m,f)=>C[m]?C[m](f):[];
 const adj=(m,f)=>{const A=ADJ[m];return A?cats(m,f).reduce((v,c)=>A[c]?v*A[c]:v,1):1};
 const formula=(m,f)=>F[m](f)*adj(m,f);
+/* listing averages from the monthly update (data/ref/live.json, tools/refupdate): {market:{id:{p,n:listings,s:sites,d:date}}}. Older than 200 days = no longer used */
+let LIVE={};const setLive=J=>{LIVE=(J&&J.m)||{}};
+const live=(m,id)=>{const l=id!=null&&LIVE[m]&&LIVE[m][id];return l&&l.p>0&&Date.now()-Date.parse(l.d)<200*864e5?l:null};
 /* id: the item's own key in its market (tools/price/README.md lists them) */
-const est=(m,f,fame,id)=>{const h=id!=null&&HAND[m]&&HAND[m][id];return h||fame||formula(m,f)};
+const est=(m,f,fame,id)=>{const l=live(m,id);if(l)return l.p;const h=id!=null&&HAND[m]&&HAND[m][id];return h||fame||formula(m,f)};
 const median=L=>{const s=[...L].sort((a,b)=>a-b),k=s.length>>1;return s.length%2?s[k]:(s[k-1]+s[k])/2};
 const blend=(e,T)=>{const P=(T||[]).filter(x=>x>0),n=P.length;if(!n)return {v:e,n:0,w:0};const w=n/(n+5);return {v:w*median(P)+(1-w)*e,n,w}};
-const label=n=>n?`Based on ${n} Cobra Kind sale${n===1?'':'s'}`:'Estimate';
-return {est,formula,cats,blend,label,gameCM,pinEd,arcEd,pkEd,median,HAND,ADJ,F,markets:Object.keys(F)}})();
+const label=(n,l)=>n?`Based on ${n} Cobra Kind sale${n===1?'':'s'}`:l?`Based on ${l.n} listings`:'Estimate';
+return {est,live,setLive,formula,cats,blend,label,gameCM,pinEd,arcEd,pkEd,median,HAND,ADJ,F,markets:Object.keys(F)}})();

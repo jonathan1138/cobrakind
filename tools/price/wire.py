@@ -33,7 +33,12 @@ let REFT=null;const refTrades=()=>REFT||(REFT=(()=>{const M=new Map();(st.deals|
 const refB=(page,cond,est)=>{const T=refTrades();if(!T.size)return est;const L=T.get(page+'|'+cond);return L?REFP.blend(est,L).v:est};
 /* CARDREF 'market': cards and sealed products still carry TCGplayer's price in the data files; 'estimate': tools/price/build.js --cards has put ours in */
 const CARDREF='market';
-const refLabel=(o)=>{const L=refTrades().get(dealKey(location.hash)+'|'+(o.condLabel||''));return L?REFP.label(L.length):o.tcgp&&CARDREF==='market'?'TCGplayer price':'Estimate'};
+/* the listing average behind an item page, if the monthly update has one: page → market and item key */
+const REFPG=[[/^g-(.+)$/,'games'],[/^hw-(.+)$/,'hw'],[/^pm-(\\d+)$/,'pinball'],[/^arc-(.+)$/,'arcade'],[/^hh-(.+)$/,'handheld'],[/^phone-(.+)$/,'phones'],[/^fk-(\\d+)$/,'funko'],[/^fxi-(\\d+)$/,'funko_more'],[/^pkmn-(.+)$/,'pokemon'],[/^lgs-(.+)$/,'lego'],[/^lgf-(.+)$/,'lego_figs'],[/^car-(.+)$/,'cars']];
+/* these two change monthly, so they skip the phone's saved copy of the catalog (CKDV) */
+const refFile=n=>fetch('data/ref/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const refLive=o=>{const h=dealKey(location.hash);for(const [re,m] of REFPG){const x=re.exec(h);if(x){const e=o.eds&&o.eds.length?o.eds[st.ed]:'';return m==='pinball'&&e&&REFP.live(m,x[1]+'~'+e)||REFP.live(m,m==='cars'?x[1]+':'+parseInt(e):x[1])}}return null};
+const refLabel=(o)=>{const L=refTrades().get(dealKey(location.hash)+'|'+(o.condLabel||'')),W=refLive(o);return L||W?REFP.label(L?L.length:0,W):o.tcgp&&CARDREF==='market'?'TCGplayer price':'Estimate'};
 '''
 rep("/* sample market and ratings, seeded by game id so they stay put */", MOD + BLEND + "/* sample market and ratings, seeded by game id so they stay put */")
 rep("function saveDeals(){", "function saveDeals(){REFT=null;")
@@ -45,6 +50,12 @@ rep("/* ===== FONT GUARD (JD, Dec 20)", """/* (JD, Dec 23) where the reference p
 html body #app .w .figs.f4 .v.rfv:is(#zz#zz#zz,div){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;height:auto!important}
 html body #app .w .figs.f4 .rfsrc:is(#zz#zz#zz,small){display:block!important;margin:1px 0 0!important;font-size:10.5px!important;line-height:12px!important;font-weight:400!important;letter-spacing:0;color:var(--smoke);text-align:center;white-space:nowrap}
 @media(max-width:760px){html body #app .w .figs.f4 .rfsrc:is(#zz#zz#zz,small){font-size:9.5px!important;letter-spacing:-.01em;line-height:11px!important;white-space:normal;margin:1px -5px 0!important}}
+/* (JD, Dec 23) Admin: ref price update. True lists, hairlines, small type */
+html body .rfa .rfrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--smoke) 28%,transparent);font-size:13px;color:inherit}
+html body .rfa .rfrow small{font-size:11.5px;color:var(--smoke);line-height:1.4}
+html body .rfa .rfrow>small{grid-column:1/-1}
+html body .rfa .rfrow>i{font-style:normal;font-size:12px;color:var(--smoke);text-align:right}
+html body .rfa .pchips{margin:14px 0 6px;flex-wrap:wrap}
 /* ===== FONT GUARD (JD, Dec 20)""")
 
 # games
@@ -60,7 +71,7 @@ rep("fair=hwFair(p,j)*HWMULT[ci];", "fair=refB('hw-'+p.key+'-'+j,HWCL[ci],hwFair
 cut("const ERAB={'Mechanical':450", "const PCL=", "")
 cut("function pinEdMult(n){", "function pinMarket(", "")
 cut(" let base=PFAME[m.t+'|'+m.mf]||ERAB", " const tags=['collector','home use'", """ if(m._f==null)m._f=REFP.est('pinball',{t:m.t,mf:m.mf,y:m.y,era:m.era||'Unknown',pr:m.pr,pl:m.pl},PFAME[m.t+'|'+m.mf],m.i);R();
- const eds=m.ed||[],ed=eds[edIdx],fair=refB('pm-'+m.i,(eds.length>1&&ed?ed.n+', ':'')+PCL[condIdx],m._f*(ed?REFP.pinEd(ed.n):1)*PMULT[condIdx]);
+ const eds=m.ed||[],ed=eds[edIdx],fair=refB('pm-'+m.i,(eds.length>1&&ed?ed.n+', ':'')+PCL[condIdx],((ed&&REFP.live('pinball',m.i+'~'+ed.n)||{}).p||m._f*(ed?REFP.pinEd(ed.n):1))*PMULT[condIdx]);
 """)
 # Funko
 cut("/* (Dec 22 audit) worked out once per Pop", "function fkMarket(", "const fkFair=m=>m._f||(m._f=REFP.est('funko',{t:m.t,x:m.x,v:m.v,y:m.y,pk:m.pk?1:0},FFAME[m.t],m.i));\n")
@@ -135,6 +146,12 @@ s = s.replace(OTN, "Card names, numbers, rarities${CARDREF==='market'?', sets an
 rep("['Market price',x.p?money(x.p)+' (TCGplayer)':'']].filter(f=>f[1]),", "['Market price',CARDREF==='market'&&x.p?money(x.p)+' (TCGplayer)':'']].filter(f=>f[1]),")
 rep("['Released',x.s.d],['Market price',x.p?money(x.p)+' (TCGplayer)':'']]\n", "['Released',x.s.d],['Market price',CARDREF==='market'&&x.p?money(x.p)+' (TCGplayer)':'']]\n")
 rep("['Market price',pr?money(pr)+", "['Market price',CARDREF==='market'&&pr?money(pr)+")
+# listing averages load with the catalog; the updater's admin page
+rep("load('data/platforms.json').then(async d=>{P=d;", "load('data/platforms.json').then(async d=>{P=d;await Promise.race([refFile('live').then(REFP.setLive),new Promise(r=>setTimeout(r,1200))]);")
+ADM = open(os.path.join(HERE, '..', 'refupdate', 'admin.js'), encoding='utf-8').read(); assert '</script' not in ADM
+rep("function viewAdminConds(){", ADM + "function viewAdminConds(){")
+rep("  else if(h==='admin-fresh')await viewAdminFresh();", "  else if(h==='admin-fresh')await viewAdminFresh();\n  else if(h==='admin-ref')await viewAdminRef();")
+rep("with Check and Fill</span></a></div>", "with Check and Fill</span></a><a class=\"admtool\" href=\"#admin-ref\"><b>Ref prices</b><span>The monthly update from outside listings: sites and their scores, progress, prices waiting for a look</span></a></div>")
 # the name (JD, Dec 23): "Ref price" everywhere, "reference price" where a sentence explains it. Members' own words (sample reviews and
 # messages) keep "fair value". Done by pattern, not anchors, so wording the UI chat adds is renamed too.
 KEEP = ["Worth the fair value, in my experience", "Will pay fair value.", "way more than fair value", 'Where last was have fair value")']
