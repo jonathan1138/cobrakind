@@ -10101,6 +10101,8 @@ html body #app .pflist>.pfr>.pfrf:is(#zz#zz#zz,div){border-radius:0!important;pa
 /* (JD, Dec 21, colour 2 of the mock in tools/mock/col23, midnight teal; tried 8, 10, 11, 12, 6, 7, graphite and plum first) dark mode: midnight teal for the All my stuff card in
    Collections and for the top card of the All my stuff page */
 html:not([data-theme=light]) body #app :is(section.bkall2,.pfw.isall>section.pfb):is(#zz#zz#zz#zz#zz,section){background:linear-gradient(160deg,#123a63,#0b1d36)!important}
+/* (JD, Dec 22) desktop: the Baskets page's All my stuff card (in My Stuff) the same deep ocean as on phones */
+html:not([data-theme=light]) body #app .bkhubg>div.bkhc:is(#zz#zz#zz#zz#zz,div){background:linear-gradient(160deg,#123a63,#0b1d36)!important}
 /* (JD, Dec 22) now Deep ocean (col24 no. 12); was Blue hour */
 /* (JD, Dec 21, second pass) Blotter: each section (My wants, My haves, In your baskets) is a heading like the old "My posts" one —
    title, count, its own Collapse all / Expand all for the markets in it, and a chevron that folds the whole section — over its
@@ -16794,7 +16796,7 @@ async function viewWelcome(){
  /* (JD, Dec 21) the home page opens with the same block as the Markets page: "Every market, both sides." in its card with the mark,
     and a short line; the buttons and the sample market follow */
  const HMK=(()=>{const m=document.querySelector('#hamb svg.ckmark');return m?`<div class="hubmark" aria-hidden="true">${m.outerHTML.replace('class="ckmark"','class="ckmark ckbig"').replace(/ckl(top|tl|fr)/g,'ckw$1').replace(/ width="\d+" height="\d+"/,'')}</div>`:''})();
- app.innerHTML=`<div class="w hero solo hubhd hmhub${HMK?' hasmark hban':''}"><div><h1>Finally.<br>Both sides.</h1><p class="lede"><span class="hmc1">Wants on the left and sellers on the right, side by side.</span>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p></div>${HMK}</div>
+ app.innerHTML=`<div class="w hero solo hubhd hmhub${HMK?' hasmark hban':''}"><div><h1>Finally.<br>Both sides.</h1><p class="lede"><span class="hmc1">Wants on the left and sellers on the right, side by side. The first of its kind two-sided marketplace for everything you want or have to sell.</span>Post a want or place a sell, watch the spread close, and make the deal when you both agree, using tried and tested tools straight from the stock market.</p></div>${HMK}</div>
 <div class="w hm">
  <section class="hmhero">
   <div class="hmht">

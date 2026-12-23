@@ -4031,3 +4031,9 @@ on an older copy when he recorded it.
 - Desktop home: sample market (.hmbook) moved into the header card upper right with the buttons under the intro (.hmdesk); cobra mark phone-only there.
 - Desktop market tabs (.mptabs) use the phone icon tabs, 600px centred row.
 - New checks: dec22/swipe2.py (two swipes back).
+
+## 1797984455-90a4 (Dec 22, evening)
+- Desktop Baskets page, My Stuff: the All my stuff card (`.bkhubg>div.bkhc`) now uses the phone's deep-ocean gradient in dark mode (was the selling cyan mix). Light mode already matched.
+- Welcome page intro (`.hmc1`): added "The first of its kind two-sided marketplace for everything you want or have to sell."
+- Mock for restyling the desktop market tab-row Post a want / Place a sell (`.bdock.bcorner`): tools/mock/postbtn/ (options A pills, B tinted pills, C tiles, D one pill on the right). Waiting on JD's pick.
+- Still open: Messages→chat page slide on iPhone draws the incoming chat shifted up over the header (JD video Dec 22 17:59). Chromium won't reproduce; the picture is taken when the header's bottom reads ≤0 and app top is about -100 (old docked scroll). Next idea: in routePush, scrollTo(0,0) and measure from the new page's intended scroll before ckPic('ckpushn').

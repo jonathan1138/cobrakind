@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0d1322;font-family:Inter,system-ui,sans-serif;color:#e8ecf4;padding:22px 26px}
+h3{font:600 13px Inter;color:#8b97ad;margin:22px 0 8px;letter-spacing:.02em}h3 b{color:#e8ecf4;font-weight:700;margin-right:6px}
+.card{position:relative;background:#161e33;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 16px 14px;width:1108px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:6px}
+.tab{width:88px;height:54px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12.5px;color:#a3adc0}
+.tab.on{background:#232b3d;color:#F5B82E}
+.tab svg{width:16px;height:16px}
+.sub{display:flex;gap:22px;justify-content:center;margin-top:12px;font-size:13px;color:#c5ccda}
+.sub .on{border:1px solid rgba(245,184,46,.5);background:rgba(245,184,46,.13);color:#F5B82E;border-radius:16px;padding:5px 12px;margin:-6px -12px}
+.sub .f{color:#5d6780}
+.b{border:0;font:600 13px Inter;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.b svg{width:15px;height:15px}
+/* 0 now */
+.o0 .b{width:124px;height:66px;border-radius:8px;color:#0b0a08;margin:-4px 0}.o0 .w{background:#F5B82E}.o0 .s{background:#67E8F9}
+/* A pills */
+.oA .b{height:38px;padding:0 18px;border-radius:19px;color:#0b0a08}.oA .w{background:#F5B82E}.oA .s{background:#67E8F9}
+/* B tinted */
+.oB .b{height:38px;padding:0 16px;border-radius:19px}
+.oB .w{background:rgba(245,184,46,.14);color:#F5B82E;box-shadow:inset 0 0 0 1px rgba(245,184,46,.5)}
+.oB .s{background:rgba(103,232,249,.12);color:#67E8F9;box-shadow:inset 0 0 0 1px rgba(103,232,249,.45)}
+/* C tiles like the tabs, two lines */
+.oC .b{width:176px;height:54px;border-radius:12px;flex-direction:row;justify-content:flex-start;padding:0 14px;gap:10px;text-align:left}
+.oC .b span{display:flex;flex-direction:column;gap:2px}.oC .b small{font:500 11px Inter;opacity:.72}
+.oC .w{background:rgba(245,184,46,.12);color:#F5B82E;box-shadow:inset 0 0 0 1px rgba(245,184,46,.35)}
+.oC .s{background:rgba(103,232,249,.1);color:#67E8F9;box-shadow:inset 0 0 0 1px rgba(103,232,249,.3)}
+.oC .b small{color:#c5ccda}
+.oC i{width:26px;height:26px;border-radius:13px;display:grid;place-items:center;flex:none}
+.oC .w i{background:#F5B82E;color:#0b0a08}.oC .s i{background:#67E8F9;color:#0b0a08}
+/* D one joined control */
+.oD .pair{display:flex;height:38px;border-radius:19px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.oD .b{height:38px;padding:0 15px;background:transparent;color:#e8ecf4}
+.oD .b.w{color:#F5B82E}.oD .b.s{color:#67E8F9;border-left:1px solid rgba(255,255,255,.14)}
+.oD .dot{width:7px;height:7px;border-radius:4px;background:currentColor}
+.oD .row{justify-content:space-between}.oD .spacer{width:250px}
+</style></head><body>
+<script>
+const I={tr:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',rc:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',st:'<path d="M5 20V10M10 20V5M15 20v-8M20 20v-5"/>',lt:'<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M7 6h10M9 3h6"/>',rv:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',tp:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/>',plus:'<path d="M12 5v14M5 12h14"/>',tag:'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>'};
+const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const tabs=`<div class="tabs">${[['tr','Trends',1],['rc','Recent'],['st','Stats'],['lt','Lots'],['rv','Reviews'],['tp','Top 100']].map(([k,l,o])=>`<div class="tab${o?' on':''}">${sv(k)}${l}</div>`).join('')}</div>`;
+const sub=`<div class="sub"><span class="f">Furthest from a deal</span><span>Rising this week</span><span>Highest value</span><span>Lowest value</span><span class="on">Most wanted</span><span>Hottest</span><span>Best deals</span><span>Nobody selling</span><span class="f">Nobody buying</span></div>`;
+const O=[['o0','Now','big flat slabs in the corners'],
+ ['oA','A · Pills','same colours, a round pill the height of a tab label, with an icon; sits level with the tabs'],
+ ['oB','B · Tinted pills','colour in the text and outline, a light wash behind, like the Most wanted chip; quieter so the tabs lead'],
+ ['oC','C · Tiles','the shape and height of a tab, two lines: what it does, then a hint; a small coloured badge'],
+ ['oD','D · One pill, right side','both together in one outlined pill on the right, text in their colours; the left corner freed up']];
+for(const [c,t,d] of O){let L,R;
+ if(c==='oC'){L=`<button class="b w"><i>${sv('plus')}</i><span>Post a want<small>Say what you'll pay</small></span></button>`;R=`<button class="b s"><i>${sv('tag')}</i><span>Place a sell<small>Name your price</small></span></button>`}
+ else if(c==='oD'){L='<div class="spacer"></div>';R=`<div class="pair"><button class="b w"><span class="dot"></span>Post a want</button><button class="b s"><span class="dot"></span>Place a sell</button></div>`}
+ else if(c==='o0'){L='<button class="b w">Post a want</button>';R='<button class="b s">Place a sell</button>'}
+ else{L=`<button class="b w">${sv('plus')}Post a want</button>`;R=`<button class="b s">${sv('tag')}Place a sell</button>`}
+ document.write(`<h3><b>${t}</b>${d}</h3><div class="card ${c}"><div class="row">${L}${tabs}${R}</div>${sub}</div>`)}
+</script></body></html>
