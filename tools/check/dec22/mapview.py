@@ -1,0 +1,13 @@
+exec(open('/tmp/bk/bx.py').read().split('\nT=r"""')[0])
+with sync_playwright() as pw:
+    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    ctx,pg,errs=page(b,False,False,SEED+';'+IMG+W);pg.goto(BASE+'#home');pg.wait_for_timeout(900);go(pg,'#pm-2684',3000)
+    pg.evaluate("(()=>{const m=[...document.querySelectorAll('#app button')].find(x=>/^Map/.test(x.textContent.trim()));m&&m.click()})()");pg.wait_for_timeout(2500)
+    print(pg.evaluate("[...document.querySelectorAll('.mapmi button')].map(b=>b.textContent+(b.classList.contains('on')?'*':''))"))
+    pg.click('.mapmi button[data-mm="100"]');pg.wait_for_timeout(600)
+    print(pg.evaluate("document.querySelectorAll('#mplist .maprows > *').length"))
+    v=pg.query_selector_all('#mplist [data-mv], #mplist .mpview, #mplist button')
+    pg.evaluate("(()=>{const b=[...document.querySelectorAll('#mplist button')].filter(x=>/View/.test(x.textContent)).pop();b&&b.click()})()");pg.wait_for_timeout(2000)
+    print(pg.evaluate("location.hash"),pg.evaluate("(()=>{const t=document.querySelector('.toast,#toast');return t?t.textContent:''})()"))
+    pg.screenshot(path='/tmp/ks/mapv.png')
+    print([e for e in errs if 'ERR_FAILED' not in e][:3]);ctx.close();b.close()
