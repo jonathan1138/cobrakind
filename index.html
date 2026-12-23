@@ -9,7 +9,12 @@
    gives light mode what the old flip made of it (see tools/theme/ld_compile.py) */
 /* (JD, Dec 22 night) a picture that has arrived swaps in over its drawing a few per frame (at most 6), so a burst of arrivals
    while scrolling doesn't land all in one frame */
-var __ckQ=[],__ckQon=0;function __ckOK(im){(window.__ckok||(window.__ckok=new Set())).add(im.getAttribute('src'));if(im.parentNode)__ckQ.push(im.parentNode);if(!__ckQon){__ckQon=1;requestAnimationFrame(__ckQF)}}
+var __ckQ=[],__ckQon=0;/* (JD, Dec 23 "flashing still going on in images in the markets trend lists") a list redrawn on a Trends tab switch builds new pictures; the
+   browser had already let go of some of the old ones, so a picture marked ready was still reloading from disk for a frame or two (an empty
+   box, then the photo). __ckKeep holds the last 160 pictures shown (a hidden Image each, encoded data only, a few MB), so a redraw finds them
+   in memory and draws them in the same frame */
+function __ckKeep(u,rp){if(!u)return;var K=window.__ckK||(window.__ckK=new Map()),x=K.get(u);if(x){K.delete(u);K.set(u,x);return}x=new Image();if(rp)x.referrerPolicy=rp;x.src=u;K.set(u,x);if(K.size>160)K.delete(K.keys().next().value)}
+function __ckOK(im){(window.__ckok||(window.__ckok=new Set())).add(im.getAttribute('src'));__ckKeep(im.getAttribute('src'),im.getAttribute('referrerpolicy'));if(im.parentNode)__ckQ.push(im.parentNode);if(!__ckQon){__ckQon=1;requestAnimationFrame(__ckQF)}}
 function __ckQF(){var n=0;while(__ckQ.length&&n<6){var p=__ckQ.shift();if(p&&p.isConnected){p.classList.remove('rld');p.classList.add('rok');n++}}if(__ckQ.length)requestAnimationFrame(__ckQF);else __ckQon=0}
 /* (JD, Dec 22 night) while the page itself is being scrolled with a mouse wheel or trackpad, the page doesn't react to the pointer:
    otherwise every step checked what was now under the pointer and redrew hover looks as cards slid under it. Only the page's own
@@ -10297,10 +10302,10 @@ html[data-theme=light] body #app .mppanel.mp-st>.mpvw{background:light-dark(#fff
 html body #app .hotb.mpb.mppin>.mppanel.mp-st>.mpvw{box-shadow:0 -30px 0 12px light-dark(#e4ebfa,#0e1524)}
 html[data-theme=light] body #app .hotb.mpb.mppin>.mppanel.mp-st>.mpvw{box-shadow:0 -30px 0 12px light-dark(#ffffff,#000)}
 /* (JD, Dec 22) light mode: the chosen name and its lens are blue (#4088f8 here shows as #3e86f6 through the light-mode inversion) */
-html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#185A86,#185A86)!important}
+html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#0A4A8C,#0A4A8C)!important}
 html[data-theme=light] body #app .mppanel.mp-st .mplens{background:light-dark(rgb(95 164 251/.12),rgba(39,108,195,.12));box-shadow:inset 0 0 0 1px light-dark(rgb(95 164 251/.5),rgba(39,108,195,.5))}
 /* (JD, Dec 22) light mode: a lighter blue (css #276cc3 shows as #5fa4fb), and the chosen market tab icon matches it */
-html[data-theme=light] body .mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#185A86,#185A86)!important;background:light-dark(rgba(24,90,134,.12),rgba(24,90,134,.12))!important}
+html[data-theme=light] body .mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#0A4A8C,#0A4A8C)!important;background:light-dark(rgba(10,74,140,.12),rgba(10,74,140,.12))!important}
 /* (JD, Dec 21 pm) on the phone the stuck bar sat a few px low and rows showed above and beside it: the bar's own colour now reaches
    up and out past its box (a shadow with no blur), so nothing of the list can show around it */
 /* (JD, Dec 22) only a small pull-up: a scrolling (pinned) panel honours no more than about 4px of it, so the old -10px made the bar drop 6px the moment the card pinned */
@@ -10438,7 +10443,7 @@ html body #app .hubvt:is(#zz#zz#zz#zz,div){display:flex;gap:2px;margin:0!importa
 html body #app .hubvt .pill:is(#zz#zz#zz#zz,button){flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:0;border-radius:0;background:transparent!important;box-shadow:none;color:var(--smoke);font:500 14px Inter,sans-serif;scroll-snap-align:center;transition:color .15s;cursor:pointer}
 html body #app .hubvt .pill small{font:500 11px Inter,sans-serif;margin-left:5px;opacity:.7}
 html body #app .hubvt .pill.cen:is(#zz#zz#zz#zz,button){color:light-dark(#7e4100,#F5B82E)}
-html[data-theme=light] body #app .hubvt .pill.cen:is(#zz#zz#zz#zz,button){color:light-dark(#185A86,#185A86)}
+html[data-theme=light] body #app .hubvt .pill.cen:is(#zz#zz#zz#zz,button){color:light-dark(#0A4A8C,#0A4A8C)}
 html body #app .hubvw .mplens{position:absolute;left:50%;top:26px;height:36px;width:120px;transform:translate(-50%,-50%);border-radius:999px;background:light-dark(rgb(126 65 0/.12),rgba(245,184,46,.12));box-shadow:inset 0 0 0 1px light-dark(rgb(126 65 0/.5),rgba(245,184,46,.5));pointer-events:none;z-index:2}
 html[data-theme=light] body #app .hubvw .mplens{background:light-dark(rgb(95 164 251/.12),rgba(39,108,195,.12));box-shadow:inset 0 0 0 1px light-dark(rgb(95 164 251/.5),rgba(39,108,195,.5))}
 html body #app>.w.hubcard:is(#zz#zz#zz,div){position:relative;margin:4px 8px 0!important;padding:26px 6px 18px!important;max-width:none;border-radius:24px 24px 0 0;background:light-dark(#dbe4f8,#131c30);box-shadow:inset 0 0 0 1px light-dark(rgb(0 0 0/.10),rgba(255,255,255,.10));min-height:calc(100vh - var(--ckhd,56px) - 58px);min-height:calc(100dvh - var(--ckhd,56px) - 58px)}
@@ -10668,11 +10673,11 @@ html[data-theme=light] body #app .hmcmp2 .all .bt .sl:is(#zz#zz#zz#zz#zz#zz,i){b
 html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz,span){background:light-dark(rgb(220 80 85/.1),rgba(255,115,120,.1))!important;box-shadow:inset 0 0 0 1px light-dark(rgb(220 80 85/.55),rgba(255,115,120,.55))!important}
 html[data-theme=light] body .xsw button:is(#zz#zz#zz#zz#zz,button){color:light-dark(#ff6b71,#E8545A)!important}
 html[data-theme=light] body .xsw button.on:is(#zz#zz#zz#zz#zz,button){background:light-dark(#dc5055,#FF7378)!important;color:light-dark(#ffe0e3,#3a0b0e)!important;box-shadow:0 1px 3px light-dark(rgb(255 255 255/.2),rgba(0,0,0,.2))!important}
-/* (JD, Dec 22) light mode ruler colour = the big cobra in the cobrakind mark, #185A86 in light mode (JD, Dec 23; was Royal blue, then the wordmark orange):
+/* (JD, Dec 22) light mode ruler colour = the big cobra in the cobrakind mark, #0A4A8C in light mode (JD, Dec 23; was Royal blue, then the wordmark orange):
    the chosen market tab, the chosen Trends / view chip and its lens */
-html[data-theme=light] body .mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color-scheme:dark;filter:none;color:light-dark(#185A86,#185A86)!important;background:light-dark(rgba(24,90,134,.1),rgba(24,90,134,.1))!important}
-html[data-theme=light] body .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button),html[data-theme=light] body .hubvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color-scheme:dark;filter:none;color:light-dark(#185A86,#185A86)!important;font-weight:600}
-html[data-theme=light] body .mpvw .mplens:is(#zz#zz#zz#zz#zz,i),html[data-theme=light] body .hubvw .mplens:is(#zz#zz#zz#zz#zz,i){color-scheme:dark;filter:none;background:light-dark(rgba(24,90,134,.09),rgba(24,90,134,.09))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(24,90,134,.5),rgba(24,90,134,.5))!important}
+html[data-theme=light] body .mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color-scheme:dark;filter:none;color:light-dark(#0A4A8C,#0A4A8C)!important;background:light-dark(rgba(10,74,140,.1),rgba(10,74,140,.1))!important}
+html[data-theme=light] body .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button),html[data-theme=light] body .hubvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color-scheme:dark;filter:none;color:light-dark(#0A4A8C,#0A4A8C)!important;font-weight:600}
+html[data-theme=light] body .mpvw .mplens:is(#zz#zz#zz#zz#zz,i),html[data-theme=light] body .hubvw .mplens:is(#zz#zz#zz#zz#zz,i){color-scheme:dark;filter:none;background:light-dark(rgba(10,74,140,.09),rgba(10,74,140,.09))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(10,74,140,.5),rgba(10,74,140,.5))!important}
 /* (JD, Dec 22) desktop home: one line of space (the intro's line height) under "Finally. Both sides." (was 10px); phones unchanged */
 @media (min-width:761px){html body #app .hmhub .lede:is(#zz#zz#zz#zz#zz#zz,p){margin-top:1lh!important}}
 html body .mprc .mpartf.nf{animation:none}
@@ -10704,6 +10709,10 @@ html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz#zz,img){filt
 /* (JD, Dec 23 "on home page and main markets page mobile, the header and text is not padded to edges like the content below")
    phone header lines up with the page content's 16px edges: the menu icon's left edge and the account circle's right edge sit 16px in, the same as the sheet, the buttons and the text below. Same header on every page, so it does not jump on a slide */
 @media(max-width:760px){html body header .hd:is(#zz#zz#zz#zz,div){padding-left:6px!important;padding-right:16px!important}}
+/* (JD, Dec 23 "Cobra teal and R3") light mode: the Explore switch (Cards / Sets / All, Games / Hardware / All) is cobra teal; the slide ruler blue is the deeper #0A4A8C (was #185A86) */
+html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span){background:light-dark(rgba(15,118,110,.12),rgba(15,118,110,.12))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(15,118,110,.6),rgba(15,118,110,.6))!important}
+html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span) button{color:light-dark(#0F766E,#0F766E)!important}
+html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span) button.on{background:light-dark(#0F766E,#0F766E)!important;color:light-dark(#fff,#fff)!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10913,7 +10922,7 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
  up=i=>{if(i.hasAttribute('data-src')){CKLZ.watch(i);return}full(i);ahead(i);const have=ok().has(i.getAttribute('src'))||(i.complete&&i.naturalWidth);if(!have)return;
   /* a copy of a picture the browser already holds (page copies used for the slide, re-renders) draws in the same frame: async decoding
      left it blank for a frame or two on iPhone, which was the flash when tapping a card or going back */
-  if(i.getAttribute('decoding')!=='sync')i.setAttribute('decoding','sync');if(i.getAttribute('loading')==='lazy')i.removeAttribute('loading');
+  if(i.getAttribute('decoding')!=='sync')i.setAttribute('decoding','sync');if(i.getAttribute('loading')==='lazy')i.removeAttribute('loading');__ckKeep(i.getAttribute('src'),i.getAttribute('referrerpolicy'));
   const p=i.parentNode;if(p&&p.classList&&p.classList.contains('rld')){p.classList.remove('rld');p.classList.add('rok')}};
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))up(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(up)}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
