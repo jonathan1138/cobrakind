@@ -4298,3 +4298,8 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 ## Dec 23 16:24 — What did you pay? built as option B
 - `.pdsheet` only: lifted sheet (dark #1B2540 / light #FFFFFF, 1px edge, darker dim + 3px blur behind via `#intm:has(>.sheet.pdsheet)`), footer on the same colour with a hairline, reference row dark #232F50 / light #F7F4EC, and the minus / price / plus in one rounded field (dark #0E1524 / light #F2F3F6, radius 18) with the old underline gone. Offered to JD: the same lift for the other pop-up sheets.
 - Test dec23/paidsheet.py (shot paidsheet-built.png). Artifact 1798064647-2002.
+
+## Dec 23 16:55 — Choose Market; blank price when not set
+- The market add chip beside the search fields (`mkAddH`) always reads "Choose Market" (was All markets / Markets), 12px with a 13px icon. Shot choose-market.png.
+- What did you pay? (`openPaid`): with no price set the box is blank (placeholder was the reference price in grey, which read as a price). Use Reference Price and the ± still start from it.
+- Artifact 1798066487-8330.

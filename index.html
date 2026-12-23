@@ -10943,6 +10943,9 @@ html[data-theme=light] body #intm .sheet.pdsheet:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#
 html[data-theme=light] body #intm .sheet.pdsheet:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div) .pdref{background:light-dark(#F7F4EC,#F7F4EC)!important}
 html[data-theme=light] body #intm .sheet.pdsheet:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div) .pdrow{background:light-dark(#F2F3F6,#F2F3F6)!important;border:1px solid light-dark(rgba(0,0,0,.14),rgba(0,0,0,.14))!important;border-radius:18px!important;padding:8px!important;margin:14px 0 12px!important}
 html[data-theme=light] body #intm .sheet.pdsheet:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div) .pdrow .pprice,html[data-theme=light] body #intm .sheet.pdsheet:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div) .pdrow .pprice *{border-bottom-color:transparent!important;box-shadow:none!important}
+/* (JD, Dec 23 16:50) Choose Market beside the search fields: smaller type */
+html body :is(#app,#intm) :is(.admkrow,#srf)>.mkchip.add:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font-size:12px;gap:6px;padding:0 13px}
+html body :is(#app,#intm) :is(.admkrow,#srf)>.mkchip.add:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button)>svg{width:13px;height:13px}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -11879,9 +11882,10 @@ function ckZoom(S,i0,name){let z=document.getElementById('ckzoom');if(z)z.remove
  requestAnimationFrame(()=>{t.scrollLeft=i0*t.clientWidth;upd();z.querySelector('.zx').focus({preventScroll:true})})}
 /* What you paid (JD, Dec 15): a price control with the number pad, the last market price as a guide until it is set */
 function openPaid({x,paid,ref,refL,fair,save}){const box=$('#intm');const prev=document.activeElement;
+ /* (JD, Dec 23 16:52) not set yet: the price box is blank (it used to show the reference price in grey, which read as a price) */
  box.innerHTML=`<div class="sheet post pdsheet" role="dialog" aria-modal="true" aria-labelledby="pd-h"><div class="sheethd"><h2 id="pd-h">What did you pay?</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
  <div class="pditem"><span class="pdart" aria-hidden="true">${x.art||''}</span><span><b>${esc(x.t)}</b><small>Fair value today ${money(fair)}</small></span></div>
- <div class="pprow pdrow"><button type="button" class="pstep" data-pdst="-1" aria-label="Lower">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="pdin" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${paid?paid:''}" placeholder="${ref?fmt(ref):'0'}" aria-labelledby="pd-h" aria-describedby="pdhint"></div><button type="button" class="pstep" data-pdst="1" aria-label="Raise">+</button></div>
+ <div class="pprow pdrow"><button type="button" class="pstep" data-pdst="-1" aria-label="Lower">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="pdin" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${paid?paid:''}" placeholder="" aria-labelledby="pd-h" aria-describedby="pdhint"></div><button type="button" class="pstep" data-pdst="1" aria-label="Raise">+</button></div>
  ${ref?`<button type="button" class="pdref" data-pduse="1"><span>${esc(refL)}</span><b>${money(ref)}</b><i>Use Reference Price</i></button>`:''}
  <p class="pdhint small" id="pdhint"></p>
  <div class="sheetft">${paid?'<button type="button" class="fclear" data-pdclr="1">Clear</button>':''}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Cancel</button><button type="button" class="pgo a" id="pdgo">Save</button></div></div>`;
@@ -14950,11 +14954,11 @@ async function mkPick({sel,title='Markets',go,done}){const box=$('#intm'),I=awai
   box.querySelector('[data-go]').onclick=()=>{close();done&&done(new Set(S))}};
  const keep=()=>{const sh=box.querySelector('.srgrp'),y=sh?sh.scrollTop:0;dr();const n=box.querySelector('.srgrp');if(n)n.scrollTop=y};
  box.onclick=e=>{if(e.target===box)close()};dr();box.hidden=false}
-/* (JD, Dec 23 15:46 "chips you can add") the market control: one chip per market ticked, its ✕ takes it off; the add chip (All markets
-   when none are ticked, Markets after that; mkAddH, beside the search field) opens mkPick to add more. mkChipsBind(el,S,changed,pick): changed() after a ✕, pick() for the add chip */
+/* (JD, Dec 23 15:46 "chips you can add") the market control: one chip per market ticked, its ✕ takes it off; the add chip (Choose Market;
+   mkAddH, beside the search field) opens mkPick to add more. mkChipsBind(el,S,changed,pick): changed() after a ✕, pick() for the add chip */
 function mkChipsH(S,I){const L=[...(S||[])];return L.length?`<span class="mkchips">${L.map(m=>`<button type="button" class="mkchip on" data-mkx="${esc(m)}" aria-label="Stop searching ${esc(I.names[m]||m)}">${esc(I.names[m]||m)}<b aria-hidden="true">✕</b></button>`).join('')}</span>`:''}
-/* (JD, Dec 23 15:56) the add chip sits right of its search field, with room between them */
-function mkAddH(S){return `<button type="button" class="mkchip add" data-mkadd="1">${MKP_IC}${S&&S.size?'Markets':'All markets'}</button>`}
+/* (JD, Dec 23 15:56) the add chip sits right of its search field, with room between them; (16:50) it reads Choose Market, in smaller type */
+function mkAddH(S){return `<button type="button" class="mkchip add" data-mkadd="1">${MKP_IC}Choose Market</button>`}
 function mkChipsBind(el,S,changed,pick){el.querySelectorAll('[data-mkx]').forEach(b=>b.onclick=()=>{S.delete(b.dataset.mkx);changed()});el.querySelectorAll('[data-mkadd]').forEach(b=>b.onclick=pick)}
 /* the market button's icon and words: All markets, one name, or the first name +N */
 const MKP_IC='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
