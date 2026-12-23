@@ -10844,6 +10844,15 @@ html[data-theme=light] body #app .hotb.mpb>.mppanel>:is(.mptf,.mprvsw):is(#zz#zz
 html:not([data-theme=light]) body #app .hotb.mpb>.mppanel>:is(.mptf,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::after,html:not([data-theme=light]) body #app .hotb.mpb>.mppanel>.mplots>.mplbar:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::after{background:light-dark(rgb(0 0 0/.08),rgba(255,255,255,.08))}
 }
 html body #app .hotb.mpb>.mppanel:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div),html body #app .pfw>.pfh>.pfscroll:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){overscroll-behavior-y:none}
+/* (JD, Dec 23 13:45 "highlight the write a review button better, make it stand out", text the same size as the bars' text) a filled
+   darker-marigold button with a pen, 13px semibold like the tab bars: light #A35A00 with white, dark #E9A320 with near-black */
+html body #app .pbtn.mprvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 15px!important;border-radius:999px;border:0!important;font:600 13px/1 Inter,sans-serif!important;box-shadow:0 1px 3px light-dark(rgb(255 255 255/.18),rgba(0,0,0,.18))}
+html[data-theme=light] body #app .pbtn.mprvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){background:light-dark(#A35A00,#A35A00)!important;color:light-dark(#fff,#fff)!important}
+html:not([data-theme=light]) body #app .pbtn.mprvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){background:light-dark(#975100,#E9A320)!important;color:light-dark(#f3ebde,#1A1205)!important}
+/* (JD, Dec 23 13:49 "toast alerts don't override the phone title bar, just the ck header bar") the toast lives in a clipped box over the header bar
+   and slides down inside it */
+html body header>.cktw{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none;z-index:50}
+html body header>.cktw>.toast:is(#zz#zz#zz#zz#zz#zz,div){position:absolute!important;top:0!important;height:100%!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10913,7 +10922,10 @@ let P=[],PK={};
 
 function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
 function rng(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function toast(m){const t=$('#toast');try{const hd=document.querySelector('body>header'),b=hd&&Math.round(hd.getBoundingClientRect().bottom);if(b>20)t.style.setProperty('--tth',b+'px')}catch(e){}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(m){const t=$('#toast');/* (JD, Dec 23) the toast sits inside the Cobrakind header bar, so it never reaches over the phone's own status bar; if something covers the header it shows on top as before */
+try{const hd=document.querySelector('body>header'),r=hd&&hd.getBoundingClientRect(),x=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),inH=!!(r&&r.bottom>20&&x&&hd.contains(x));
+let w=hd&&hd.querySelector(':scope>.cktw');if(inH&&!w){w=document.createElement('div');w.className='cktw';hd.appendChild(w)}
+if(inH){if(t.parentNode!==w){w.appendChild(t);void t.offsetWidth}t.style.removeProperty('--tth')}else{if(t.parentNode!==document.body)document.body.appendChild(t);if(r&&r.bottom>20)t.style.setProperty('--tth',Math.round(r.bottom)+'px')}}catch(e){}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
 const REG={NA:'North America',PAL:'Europe',JP:'Japan',ASIA:'Asia',OTHER:'Other'};
 
 const TINT=['#ffffff 0%','#000 22%','#F5B82E 32%','#67E8F9 30%','#6FB4F2 30%','#88A8D2 30%','#ffffff 25%','#F2845C 28%'];
@@ -11063,10 +11075,9 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
  reuse=n=>{if(n.__ckx)return n;if(n.__ckre){n.__ckre=0;return n}const u=n.getAttribute('src');if(!u)return n;const o=PK.get(u);
   if(!o||o===n||o.isConnected||!n.parentNode)return n;PK.delete(u);
   for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);for(const at of n.attributes)if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
-  n.__ckx=1;o.__ckre=1;o.__mv='parked';n.replaceWith(o);return o};
+  n.__ckx=1;o.__ckre=1;n.replaceWith(o);return o};
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))park(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(park)}
-  const tN=performance.now(),mk=i=>{i.__ins=tN;return i};
-  for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.isConnected)continue;if(n.matches&&n.matches('img.rimg'))up(mk(reuse(n)));else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(i=>up(mk(reuse(i))))}}).observe(document.documentElement,{subtree:true,childList:true})}
+  for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.isConnected)continue;if(n.matches&&n.matches('img.rimg'))up(reuse(n));else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(i=>up(reuse(i)))}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
@@ -18001,7 +18012,7 @@ function underPos(U,p){const W=innerWidth,f=Math.max(0,Math.min(1,p/W));setPull(
     const FX=[];try{if(sn&&sn.fx){const F=app.querySelectorAll(FXB);sn.fx.forEach(([i,t,l,w])=>{const el=F[i];if(!el||el===J)return;FX.push([el,t,l,w,el.getAttribute('style')])})}}catch(e){}
     const pinF=()=>FX.forEach(([el,t,l,w])=>{el.style.setProperty('left',l+'px','important');el.style.setProperty('width',w+'px','important');el.style.setProperty('right','auto','important');pinAt(el,t)});
     const freeJ=()=>{if(J)['position','bottom','top'].forEach(k=>J.style.removeProperty(k));FX.forEach(([el,,,,old])=>{if(old==null)el.removeAttribute('style');else el.setAttribute('style',old)})};pinJ();pinF();
-    /* (JD, Dec 23 flash, iPhone recorder: "swipe back and see image flash on thumbnail") Safari can paint a picture that was just put on the page
+    /* (JD, Dec 23 flash: "swipe back and see image flash on thumbnail") Safari can paint a picture that was just put on the page
        empty for a few frames even when it is loaded. The page coming back stays hidden over the picture of it underneath (the same view,
        already painted) until its pictures on screen are decoded, at most 160 ms, and only then is shown and the picture underneath dropped */
     const fin=()=>requestAnimationFrame(()=>{try{dockDeal()}catch(e){}try{pinJ();pinF();endPull(want);settleNow(sn,want)}catch(e){}finally{freeJ()}u.__sn=sn;try{setTbh()}catch(e){}try{window.ckSheetChk&&window.ckSheetChk()}catch(e){}
@@ -20434,7 +20445,7 @@ function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVI
 /* ---- Reviews: the item board's review layout, both sides at once ---- */
 function mpRevList(key,D){if(D.F)return D.F;const F={g:[],u:[]};D.I.slice(0,120).forEach(x=>{const R=rng('mprv'+D.W.key+x.k);[['g',x.r.likes],['u',x.r.dis]].forEach(([s,L])=>{L.slice(0,s==='g'?2:1).forEach(e=>{if(R()<(s==='g'?.55:.6))F[s].push({x,e,age:Math.floor(R()*R()*300)+1})})})});F.g.sort((a,b)=>a.age-b.age);F.u.sort((a,b)=>a.age-b.age);return D.F=F}
 function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
- let h=`<p class="mpmeta">What collectors are saying across the markets, newest first. Tap a review to read all of it.</p><div class="mpacts mpacts1"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
+ let h=`<p class="mpmeta">What collectors are saying across the markets, newest first. Tap a review to read all of it.</p><div class="mpacts mpacts1"><button type="button" class="pbtn mprvw" data-mpgo="rate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Write a review</button></div>`;
  if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
  const F=mpRevList(key,D),ago=a=>a<24?a+'h':Math.floor(a/24)+'d';
  const card=(s,{x,e,age},j)=>{const like=s==='l',w=`<span class="who w${s}">${av(e)}<span class="tx"><span class="mprvm">${esc(x.t)}</span><b class="txt">${esc(revText(e,like))}</b><small>${esc(e.n)} · ${ago(age)}</small></span></span>`,ag=`<span class="agree"><b>▲ ${fmt(e.p||0)}</b><small>agree</small></span>`;
@@ -20445,7 +20456,7 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
   const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`,k=sd==='g'?'l':'r';
   const one=(r,j)=>{const {x,e,age}=r;return `<div class="mprv1 ${sd}" data-mprv="${k}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(e.p||0)} agree"><div class="mprv1t">${avm(e)}<b class="rvnm">${esc(e.n)}</b><small>· ${ago(age)}</small><span class="mprv1n">▲ ${fmt(e.p||0)}</span></div><b class="mprv1i">${esc(x.t)}</b><p>${esc(revText(e,sd==='g'))}</p></div>`};
   h=`<div class="mprvsw" role="tablist" aria-label="Which reviews">${[['g','Positive Reviews',F.g.length],['u','Negative Reviews',F.u.length]].map(([v,l,n])=>`<button type="button" role="tab" class="${v}${sd===v?' on':''}" data-mprvs="${v}" aria-selected="${sd===v}">${l}<small>${fmt(n)}</small></button>`).join('')}</div>
-  <div class="mprv1w"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
+  <div class="mprv1w"><button type="button" class="pbtn mprvw" data-mpgo="rate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Write a review</button></div>`;
   if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
   h+=`<div class="mprv1l">${L.slice(0,S.rshown).map(one).join('')||`<p class="mpmeta">No ${sd==='g'?'positive':'negative'} reviews yet.</p>`}</div>`;
   if(L.length>S.rshown)h+=`<button type="button" class="btn ghost more" data-mpmore="rshown">Show more reviews</button>`;
@@ -20478,15 +20489,19 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  const body=S.t==='rec'?mpAct(key,D,E,S):S.t==='lots'?mpLotsTab(key,LT,E,S):S.t==='top'?mpTop(key,D,E,S):S.t==='st'?mpStats(key,D,E,S):S.t==='rv'?mpRev(key,D,E,S):mpAct(key,D,E,S);
  /* (JD, Dec 21 pm) a new Trends view keeps the pinned card, its tabs and the ruler where they are and swaps only the list under them:
     a full redraw unpinned the card for a moment and the page jumped */
+ /* (JD, Dec 23 "fix this reset behavior when no rows, just keep card where it is") the same goes for a change inside any other tab (Lots' For
+    sale / Wanted / Collections, Reviews' Positive / Negative, Recent and Stats' time frame): only the panel's content is swapped, so the card
+    stays pinned where it is even when the new view is short or empty (a full redraw unpinned it, and the page dropped to its top) */
+ const oldP=S._soft&&S.t!=='st'&&el.dataset.mpk===key?el.querySelector(':scope>.w>.hotb.mpb>.mppanel.mp-'+S.t):null;
  const oldB=S._soft&&S.t==='st'&&el.dataset.mpk===key?el.querySelector(':scope>.w>.hotb.mpb'):null,oldW=oldB&&oldB.querySelector('.mppanel.mp-st>.mpvw');S._soft=0;
- if(oldW){const pn=oldB.querySelector('.mppanel'),tp=document.createElement('div');tp.innerHTML=body;const nw=tp.querySelector('.mpvw');if(nw)nw.remove();
+ if(oldP){oldP.innerHTML=body;oldP.scrollTop=0}else if(oldW){const pn=oldB.querySelector('.mppanel'),tp=document.createElement('div');tp.innerHTML=body;const nw=tp.querySelector('.mpvw');if(nw)nw.remove();
   /* (JD, Dec 23 flash, safety net) the new Trends list is built off the page first and its first pictures already seen are decoded
      before it replaces the old one (at most 120 ms; the old list stays on screen meanwhile), so a picture can't paint empty */
   {const tok=el._mpTok=(el._mpTok||0)+1,ok0=window.__ckok,P=[...tp.querySelectorAll('img.rimg[src]')].filter(i=>ok0&&ok0.has(i.getAttribute('src'))).slice(0,14).map(i=>i.decode?i.decode().catch(()=>{}):0);
    if(P.length){await Promise.race([Promise.all(P),new Promise(r=>setTimeout(r,120))]);if(!el.isConnected||el._mpTok!==tok||!oldB.isConnected||!oldW.isConnected)return}}
   const fr=document.createDocumentFragment();while(tp.firstChild)fr.appendChild(tp.firstChild);[...pn.childNodes].forEach(c=>{if(c!==oldW)c.remove()});pn.appendChild(fr);pn.scrollTop=0}else{
  el.dataset.mpk=key;el.innerHTML=`<div class="w hotw${S.t==='rv'?' rt':''}"><div class="hotb mpb"><div class="lmtabs inband mptabs" role="tablist" aria-label="Market page">${T.map(([k,l])=>`<button type="button" role="tab" class="pill${S.t===k?' on':''}" aria-selected="${S.t===k}" data-mpt="${k}">${l}</button>`).join('')}</div><div class="mppanel mp-${S.t}">${body}</div></div></div>`;}
- try{if(!oldW)mpGrip()}catch(e){}
+ try{if(!oldW&&!oldP)mpGrip()}catch(e){}
  /* (JD, Dec 17) changing tab keeps the board where it is: before the redraw the panel is held just tall enough that the page can stay
     at the same scroll position (a shorter tab otherwise shrank the page under a docked board and it jumped) */
  const re=()=>{const y=scrollY,dh=document.documentElement.scrollHeight,need=Math.ceil(y+innerHeight-(dh-el.offsetHeight));el.style.minHeight=need>0?need+'px':'';
@@ -20494,7 +20509,7 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  const go=(t,k)=>{if(k){const p={t:S.t,v:S.v,vshown:S.vshown};ckStop({run:()=>{Object.assign(S,p);return mpMount(key)},after:()=>mpTileOpen(key,S,k,go)})}
   const [tt,v]=t.split(':');S.t=tt;if(v){S.v=v;S.vshown=25}re()};
  el.querySelectorAll('[data-mpt]').forEach(x=>x.onclick=()=>{if(S.t===x.dataset.mpt)return;S.t=x.dataset.mpt;S._now=1;re()});
- el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;S._now=1;re()});
+ el.querySelectorAll('[data-mptf]').forEach(x=>x.onclick=()=>{if(S.tf===x.dataset.mptf)return;S.tf=x.dataset.mptf;S._now=1;S._soft=1;mpMount(key)});
  /* (JD, Dec 18 speed) pictures past the first three of a shelf are drawn only when their shelf comes near the screen, and then
     only the cards near the shelf's visible part: before, every shelf drew its next cards straight away (each shelf scroller
     counted as on screen), which tripled the drawings on the page and made every layout slow */
@@ -20538,15 +20553,12 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
   setTimeout(()=>{[...T].slice(4).forEach(t=>{if(t.isConnected&&t.hasAttribute('data-lth')&&!Q.includes(t))Q.push(t)});if(Q.length&&!rq)rq=requestAnimationFrame(pump)},300)}}
  el.querySelectorAll('[data-mpf]').forEach(x=>x.onchange=()=>{S.f[x.dataset.mpf]=x.value;S.shown=25;re()});
  el.querySelectorAll('[data-mpmore]').forEach(x=>x.onclick=()=>{S[x.dataset.mpmore]+=x.dataset.mpmore==='rshown'?12:25;re()});
- el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;re()});
+ el.querySelectorAll('[data-mprvs]').forEach(x=>x.onclick=()=>{if(S.rvs===x.dataset.mprvs)return;S.rvs=x.dataset.mprvs;S.rshown=12;S._soft=1;mpMount(key)});
  {const sn=el.querySelector('.mpsent'),hl=el.querySelector('.hlist');if(sn&&hl&&window.IntersectionObserver){const io=new IntersectionObserver(E=>{if(!E.some(e=>e.isIntersecting))return;
    const nx=MPTOPREST.splice(0,25);if(nx.length){hl.insertAdjacentHTML('beforeend',nx.join(''));S.shown+=nx.length}
    if(!MPTOPREST.length||!sn.isConnected){io.disconnect();sn.remove()}},{rootMargin:'900px 0px'});io.observe(sn)}}
- /* (JD, Dec 17) For sale / Wanted keeps your place: the lots area stays at least as tall as before (Wanted is often one lot), so
-    the page does not shrink under you and the scroll position holds */
- el.querySelectorAll('[data-mpls]').forEach(x=>x.onclick=()=>{if(S.ls===x.dataset.mpls)return;const lp=el.querySelector('.mplots'),H=lp?lp.offsetHeight:0,y=scrollY;
-  S.ls=x.dataset.mpls;S.lg='';S.lshown=10;el.style.minHeight=el.offsetHeight+'px';
-  mpMount(key).then(()=>{const n=el.querySelector('.mplots');if(n&&H)n.style.minHeight=H+'px';el.style.minHeight='';scrollTo(0,y);try{if(LF.on)lfApply()}catch(e){}})});
+ /* For sale / Wanted / Collections swaps only the panel's content (see oldP in mpMount): the card stays where it is */
+ el.querySelectorAll('[data-mpls]').forEach(x=>x.onclick=()=>{if(S.ls===x.dataset.mpls)return;S.ls=x.dataset.mpls;S.lg='';S.lshown=10;S._soft=1;mpMount(key)});
  el.querySelectorAll('[data-mplg]').forEach(x=>x.onchange=()=>{S.lg=x.value;S.lshown=10;re()});
  el.querySelectorAll('[data-mplsort]').forEach(x=>x.onchange=()=>{S.lsort=x.value;re()});
  el.querySelectorAll('[data-mplmore]').forEach(x=>x.onclick=()=>{S.lshown=(S.lshown||10)+10;re()});
@@ -20856,57 +20868,6 @@ function tabPad(el){if(innerWidth>760){el.style.removeProperty('--tabpad');retur
 function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=el.scrollWidth-W;if(max<=2)return;const L=el.getBoundingClientRect().left-el.scrollLeft,a=cur.getBoundingClientRect().left-L,b=a+cur.offsetWidth,mid=a-(W-cur.offsetWidth)/2;
  const ok=S.filter(x=>x<=a+1&&x+W>=b-1);let t=ok.length?ok.reduce((p,x)=>Math.abs(x-mid)<Math.abs(p-mid)?x:p,ok[0]):a;el.scrollLeft=Math.max(0,Math.min(max,t))}
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
-/* (JD, Dec 23 "build ... the diagnostic version for flash") FLASH RECORDER, for iPhone Safari where the flash can't be reproduced here.
-   Off unless switched on: tap the cobrakind logo 5 times quickly (again to switch off). While on, for 1.5 s after every touch, tap,
-   swipe or page change it looks at every picture on screen each frame and notes:
-   - empty: marked ready but the picture isn't loaded (an empty box shows)
-   - drawing: a picture already loaded once showing its drawing instead
-   - new el: a picture slot that got a different picture element (fresh = built new; copy/parked = reused, loaded)
-   - slow: a frame that took longer than 40 ms
-   A small REC badge (lower left) counts notes; tap it for the list, Copy (to paste into chat), Clear and Off. Costs nothing when off */
-(()=>{const K='ck-flashrec';let on=false;try{on=localStorage.getItem(K)==='1'}catch(e){}
- const LOG=[],seen=new Map(),dec=new WeakSet();let until=0,raf=0,act='start',t0=0,lastT=0,badge=null,lgb=null,panel=null,nOut=0,ok0=new Set(),nd=0;
- const ok=()=>window.__ckok||new Set();
- const note=(kind,key,det)=>{const t=Math.round(performance.now()-t0),k=act+'|'+kind+'|'+key;const L=LOG[LOG.length-1];if(L&&L.k===k&&t-L.t2<120){L.n++;L.t2=t;return}
-  LOG.push({k,act,kind,key,det,t,t2:t,n:1});if(LOG.length>400)LOG.shift();nOut++;paint()};
- const paint=()=>{if(!badge)return;badge.textContent='REC '+nOut+' · tap when it flashes'};
- const slotKey=b=>{const a=b.closest('a[href]'),u=b.closest('.ckunder')?'copy ':'';const im=b.querySelector('img.rimg');const s=im&&(im.getAttribute('src')||im.getAttribute('data-src')||'');return u+(a?a.getAttribute('href'):'?')+' '+s.split('/').slice(-2).join('/')};
- const frame=ts=>{raf=0;const now=performance.now();if(lastT&&now-lastT>40)note('slow',Math.round(now-lastT)+' ms','');lastT=now;
-  const H=innerHeight,W=innerWidth,O=ok(),cnt=new Map();
-  for(const b of document.querySelectorAll('.hasdrw')){const im=b.querySelector(':scope>img.rimg');if(!im)continue;const r=b.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>H||r.right<0||r.left>W)continue;
-   const cs=getComputedStyle(b);if(cs.visibility==='hidden')continue;
-   let key=slotKey(b);{const c=(cnt.get(key)||0)+1;cnt.set(key,c);if(c>1)key+=' #'+c}const src=im.getAttribute('src');
-   if(b.classList.contains('rok')&&(!im.complete||!im.naturalWidth))note('empty',key,'complete '+im.complete+' w '+im.naturalWidth);
-   else if(b.classList.contains('rld')&&src&&ok0.has(src))note('drawing',key,'loaded before this step');
-   const pv=seen.get(key);if(pv&&pv!==im)note('new el',key,(im.__mv||'fresh')+(im.__ins?' '+Math.round(now-im.__ins)+' ms ago':''));seen.set(key,im);
-   /* v2: how long Safari takes to have each newly shown picture ready to paint. A picture that needs more than a frame was most likely
-      painted empty until then, which JS can't see directly */
-   if(src&&im.complete&&im.naturalWidth&&!dec.has(im)&&nd<40&&im.decode&&im.__ins&&now-im.__ins<1500){dec.add(im);nd++;const d0=performance.now(),k2=key,org=im.__mv||'fresh';im.decode().then(()=>{const ms=Math.round(performance.now()-d0);if(ms>12)note('decode',k2,ms+' ms ('+org+')')},()=>note('decode failed',k2,org))}}
-  if(now<until)raf=requestAnimationFrame(frame);else{lastT=0;seen.clear()}};
- const go=label=>{if(!on)return;act=label;t0=performance.now();until=t0+1500;ok0=new Set(ok());nd=0;if(!raf)raf=requestAnimationFrame(frame)};
- const lab=e=>{const t=e.target&&e.target.closest?e.target.closest('button,a,[data-mpv]'):null;return t?(t.getAttribute('aria-label')||t.textContent||'').trim().replace(/\s+/g,' ').slice(0,30):''};
- let tx=0,ty=0;
- const L={ts:e=>{const t=e.touches&&e.touches[0];if(t){tx=t.clientX;ty=t.clientY}go('touch '+lab(e))},
-  te:e=>{const t=e.changedTouches&&e.changedTouches[0];let d='tap';if(t){const dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy))d=dx>0?(tx<30?'swipe back':'swipe right'):'swipe left';else if(Math.abs(dy)>30)d=dy>0?'drag down':'drag up'}go(d+' '+lab(e))},
-  hc:()=>go('page '+location.hash),rt:()=>go('drawn '+location.hash)};
- const bind=v=>{const f=v?addEventListener:removeEventListener;f('touchstart',L.ts,{passive:true,capture:true});f('touchend',L.te,{passive:true,capture:true});f('hashchange',L.hc);f('ck:routed',L.rt)};
- const report=()=>{const h=['Cobrakind flash recorder','when '+new Date().toLocaleString(),navigator.userAgent,'theme '+(document.documentElement.dataset.theme||'dark')+', '+innerWidth+'x'+innerHeight,'recorder v2 (Dec 23)',''];
-  for(const x of LOG)h.push(`${x.act} | +${x.t}${x.n>1?'-'+x.t2:''}ms | ${x.kind}${x.n>1?' ×'+x.n:''} | ${x.key}${x.det?' | '+x.det:''}`);return h.join('\n')};
- const mkUI=()=>{if(badge||!on)return;badge=document.createElement('button');badge.type='button';badge.id='ckrecb';badge.style.cssText='position:fixed;left:8px;bottom:calc(var(--tbh,64px) + 10px);z-index:2147483000;font:700 11px/1 Inter,sans-serif;padding:6px 8px;border-radius:999px;border:0;background:#C62828;color:#fff;opacity:.9';paint();
-  badge.onclick=()=>{const t=Math.round(performance.now()-t0);LOG.push({k:'mark'+Date.now(),act:'*** I SAW A FLASH ***',kind:'mark',key:'',det:'',t,t2:t,n:1});nOut++;paint();badge.style.background='#1B5E20';setTimeout(()=>{if(badge)badge.style.background='#C62828'},400)};
-  lgb=document.createElement('button');lgb.type='button';lgb.textContent='log';lgb.style.cssText='position:fixed;left:8px;bottom:calc(var(--tbh,64px) + 44px);z-index:2147483000;font:700 11px/1 Inter,sans-serif;padding:6px 8px;border-radius:999px;border:0;background:#333;color:#fff;opacity:.9';document.body.appendChild(lgb);
-  lgb.onclick=()=>{if(panel){panel.remove();panel=null;return}panel=document.createElement('div');panel.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(var(--tbh,64px) + 78px);max-height:55vh;z-index:2147483000;background:#111;color:#eee;border-radius:12px;padding:10px;font:11px/1.35 ui-monospace,Menlo,monospace;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)';
-   const pre=document.createElement('pre');pre.style.cssText='margin:0;overflow:auto;white-space:pre-wrap;flex:1;max-height:42vh';pre.textContent=LOG.length?report():'Nothing noted yet. Use the app; anything that may flash shows up here.';
-   const row=document.createElement('div');row.style.cssText='display:flex;gap:8px';const B=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='flex:1;padding:8px;border-radius:8px;border:0;font:600 13px Inter,sans-serif;background:#333;color:#fff';b.onclick=f;row.appendChild(b);return b};
-   const cp=B('Copy',()=>{const t=report();const done=()=>{cp.textContent='Copied'};try{navigator.clipboard.writeText(t).then(done,()=>{sel()})}catch(e){sel()}function sel(){const r=document.createRange();r.selectNodeContents(pre);const S=getSelection();S.removeAllRanges();S.addRange(r);cp.textContent='Selected: tap Copy in the menu'}});
-   B('Clear',()=>{LOG.length=0;nOut=0;paint();pre.textContent='Cleared.'});B('Off',()=>set(false));B('Close',()=>{panel.remove();panel=null});
-   panel.appendChild(pre);panel.appendChild(row);document.body.appendChild(panel)};document.body.appendChild(badge)};
- const set=v=>{on=v;try{localStorage.setItem(K,v?'1':'0')}catch(e){}bind(v);if(v){mkUI();toast('Flash recorder on')}else{if(badge)badge.remove();if(lgb)lgb.remove();if(panel)panel.remove();badge=lgb=panel=null;toast('Flash recorder off')}};
- const toast=t=>{try{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:2147483000;background:#111;color:#fff;font:600 13px Inter,sans-serif;padding:8px 12px;border-radius:999px';document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}catch(e){}};
- /* five taps on the logo within 2.5 s */
- let taps=[];document.addEventListener('click',e=>{const lg=e.target.closest&&e.target.closest('header .logo');if(!lg)return;const n=performance.now();taps=taps.filter(x=>n-x<2500);taps.push(n);if(taps.length>=5){taps=[];set(!on)}},true);
- if(on){bind(true);if(document.body)mkUI();else addEventListener('DOMContentLoaded',mkUI)}
-})();
 /* (JD, Dec 23 "a very small arrow button in lower right to also help pull card down") while a sheet is docked under the header (phones),
    a small round arrow sits at its lower right, above the tab bar; a tap glides the page back to its top, so the card comes down */
 function ckShDn(){let b=document.getElementById('ckshdn');if(!b){if(!document.body.classList.contains('ckshdock'))return;b=document.createElement('button');b.type='button';b.id='ckshdn';b.setAttribute('aria-label','Bring the card down');

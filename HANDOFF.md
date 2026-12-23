@@ -4247,3 +4247,10 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23 13:35 — space under each bar line
 - Write a review (and every tab first block) sat on the new hairline. Phones: .mptf/.mprvsw margin-bottom 28px (line still at 16px), .mplbar 22px (line at 10px, collapses with the next margin): content starts 12px under the line in all five tabs (tools/check/dec23/afterbar.py).
+
+## Dec 23 14:10 — card stays put on tab switches, Write a review button, toast inside header, flash recorder removed
+- Same-tab changes (Lots For sale/Wanted/Collections, Reviews Positive/Negative, Recent time frames) now set `S._soft=1` and `mpMount` swaps only the panel's insides (`oldP`), so the pinned card never drops, even when a view is empty. Test tools/check/dec23/lotreset.py.
+- Write a review (`.pbtn.mprvw`, both phone and desktop Reviews): filled darker marigold with a pen icon, 600 13px like the tab bars (light #A35A00 / white, dark #E9A320 / #1A1205). Shot tools/mock/dec23/write-review-built.png.
+- Toast (JD: "don't override the phone title bar, just the ck header bar"): `toast()` moves #toast into a clipped `header>.cktw` box and it slides down inside the header bar only. If something covers the header it falls back to the old fixed spot. Test tools/check/dec23/toastbar.py.
+- JD: flash is gone → recorder removed cleanly (IIFE, logo 5-tap switch, REC badge/panel, the image observer's `__ins`/`__mv` stamps, tools/check/dec23/recorder.py). The park/reuse, decode hold and inline covers stay.
+- Checks: tabswipe, ruler, trswipe, emptyrows, sheetdrag, afterbar, picflash, trflash, swipehold, noflash, backshift, toastbar, err — all pass. Artifact 1798056669-11fc.
