@@ -4103,3 +4103,7 @@ on an older copy when he recorded it.
 
 ## 1797991180-cdc8 (Dec 22, evening)
 - Light mode, Home Basket Management System sample: the All my stuff card uses the real cards light colours (warm marigold tint, orange Performance, dark teal Sell some) and the panel around it is neutral light grey (was lavender).
+
+## 1797991321-093d (Dec 22, evening)
+- Light mode Explore switch (.xsw): the Messages bell colour as it shows in light mode (#FF7378; selected = that fill with dark text, others coral text, coral edge), was red #C62828.
+- Mock of blues for the light-mode ruler (selected tab and selected Trends chip): tools/mock/rulerblue (now sky #6DA2EA, A cobalt #2563EB, B royal #1D4ED8, C ocean #1769AA, D navy #1E3A8A, E steel #3D6A9C, F deep teal #0E6B8A). Waiting on JD. Note: in light mode those colours are set pre-flip (dark #276CC3 shows as the sky blue); to show a chosen colour as is, use filter:url(#ckinv) or set its pre-flip value.
