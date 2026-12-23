@@ -10621,6 +10621,16 @@ html:not([data-theme=light]) body #app section.wlg:is(#zz#zz#zz#zz#zz#zz#zz#zz#z
 @media(min-width:761px){
  html body #app .ghead .rels a:is(#zz#zz#zz#zz#zz#zz,a){color:#4ADE80!important;font-weight:700!important;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)!important}
  html[data-theme=light] body #app .ghead .rels a:is(#zz#zz#zz#zz#zz#zz,a){color:#E8590C!important;filter:url(#ckinv)}}
+/* (JD, Dec 22 "easily missed and cramped") Holdings: when items are picked, the action bar gets its own full-width row under the header,
+   tinted in the selling cyan with a cyan edge, the count bold on the left and Sell, Add to basket and Clear on the right */
+html body .pfhh:has(>.pftsel):is(#zz#zz#zz#zz#zz#zz,div,section){flex-wrap:wrap!important;row-gap:0!important}
+html body .pfhh>.pftsel:is(#zz#zz#zz#zz#zz#zz,div){flex:1 0 100%!important;order:9;box-sizing:border-box;width:100%;margin:12px 0 4px!important;padding:8px 8px 8px 16px!important;border-radius:14px!important;gap:10px!important;
+ background:color-mix(in srgb,var(--kind) 16%,var(--pg))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--kind) 65%,transparent),0 8px 22px -12px color-mix(in srgb,var(--kind) 60%,transparent)!important}
+html body .pfhh>.pftsel>b:is(#zz#zz#zz#zz#zz#zz,b){font:700 15px/1 Inter,sans-serif!important;color:var(--kind)!important;margin-right:auto!important;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+html body .pfhh>.pftsel>b::before{content:"";width:18px;height:18px;border-radius:5px;flex:none;background:var(--kind) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306232b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5 L10 17.5 L19 7'/%3E%3C/svg%3E") center/13px no-repeat}
+html body .pfhh>.pftsel>button:is(#zz#zz#zz#zz#zz#zz,button){height:38px!important;padding:0 18px!important;font:600 14px Inter,sans-serif!important;white-space:nowrap;flex:none}
+html body .pfhh>.pftsel>button:is(#zz#zz#zz#zz#zz#zz,button){width:auto!important;min-width:0!important}
+html body .pfhh>.pftsel>button.x:is(#zz#zz#zz#zz#zz#zz,button){padding:0 14px!important;color:var(--bone)!important;border:1px solid var(--hair)!important;background:transparent!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}

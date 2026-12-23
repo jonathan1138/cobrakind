@@ -4087,3 +4087,6 @@ on an older copy when he recorded it.
 - Stutter, part 2 (JD: still there). Desktop had three blocking (passive:false) wheel listeners on window/document, so every wheel scroll waited for the main thread. Now none on desktop when nothing is open: SCROLL LOCK wheel (SLW) is added only while a panel is open (watching body children and hidden attributes); the sheet wheel (SHW) is only listened for where sheets are on (phone widths, SHMQ change); the list-top wheel (LW) sits on each list (#band .hlist etc.) once the pointer has been over it. Check: tools/check/dec22/wheel_listeners.py (lists wheel listeners closed / with the post form open / after close).
 - Home "Everything else you need": Archive replaced by Search everything (#search); Trends and Top 100 added (#home). 8 cards, two full rows.
 - dec15u.py fails: it is for the old desktop pull-up sheets switch (deskCards() is false now); stale.
+
+## 1797989659-c527 (Dec 22, evening)
+- Desktop Holdings: the picked bar (`.pfhh>.pftsel`) is its own full-width row under the search/filters (pfhh wraps), tinted cyan with a cyan edge and glow, a check box mark and the count in cyan, 38px Sell / Add to basket / Clear (Clear was fixed at 32px wide and spilled out; now auto width, outlined).
