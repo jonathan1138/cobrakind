@@ -17529,7 +17529,9 @@ sheetDrag(document.getElementById('intm'));
   if(Math.abs(t.clientX-x0)>Math.abs(t.clientY-y0))return;
   if(e.target.closest&&e.target.closest('input[type=range],.leaflet-container'))return;
   if(!o.contains(e.target)||!room(e.target,o,dy<0))e.preventDefault()},{passive:false,capture:true});
- addEventListener('wheel',e=>{const o=top();if(!o||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ /* (JD, Dec 22) the open-panel lookup is kept for a gesture (150 ms) instead of a whole-page query on every wheel event, which held up desktop scrolling */
+ let WO=null,WT=0;const wtop=()=>{const n=performance.now();if(n-WT>150)WO=top();WT=n;return WO};
+ addEventListener('wheel',e=>{const o=wtop();if(!o||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(!o.isConnected){WT=0;return}
   if(e.target.closest&&e.target.closest('.leaflet-container'))return;
   if(!o.contains(e.target)||!room(e.target,o,e.deltaY>0))e.preventDefault()},{passive:false,capture:true});
 })();
@@ -20858,7 +20860,11 @@ function dockDeal(){const band=$('#band');if(!band)return;const f=band.querySele
  f.style.setProperty('--dk',Math.round(d.offsetHeight)+'px')}
 /* the pre-hide runs straight away (before the page paints); the docking itself waits a frame */
 function preDock(){const band=$('#band');if(!band||band.children.length)return;let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');if(!src)return;const w=src.closest('.w');(w&&w!==app?w:src).classList.add('dealdocked')}
-new MutationObserver(()=>{try{preDock()}catch(e){}requestAnimationFrame(()=>{try{dockDeal()}catch(e){}})}).observe(app,{childList:true,subtree:true});
+/* (JD, Dec 22 "stutter when scrolling desktop markets") pictures loading or failing (an img added or removed inside a picture frame) don't
+   re-dock the buttons: that read the board's layout on every such change while scrolling. Only other changes do, at most once a frame */
+{let DQ=0;const pic=n=>n.nodeType!==1||n.tagName==='IMG'||(n.classList&&n.classList.contains('rimg'));
+ new MutationObserver(ms=>{let rel=false;for(const m of ms){const t=m.target;if(t.nodeType===1&&t.closest&&t.closest('.hasdrw,.pkbxw'))continue;if([...m.addedNodes].some(n=>!pic(n))||[...m.removedNodes].some(n=>!pic(n))){rel=true;break}}
+  if(!rel)return;try{preDock()}catch(e){}if(!DQ)DQ=requestAnimationFrame(()=>{DQ=0;try{dockDeal()}catch(e){}})}).observe(app,{childList:true,subtree:true})}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{fitChips()}catch(e){}});
 addEventListener('resize',()=>{clearTimeout(fitChips.t);fitChips.t=setTimeout(()=>{try{fitChips()}catch(e){}try{dockDeal()}catch(e){}},120)});
 st.interests=loadInterests();st.tabsOn=loadTabs();st.aggSel=loadAgg();st.prof=loadProf();initRev();loadConds();loadDeals();loadColls();loadCollPosts();loadJobs();st.saved=loadSaved();st.mkCol=loadMkCol();st.watch=loadWatch();st.wlClosed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('ck-wlclosed')||'[]'))}catch(e){return new Set()}})();st.posts=loadPosts('ck-posts');st.postsArc=loadPosts('ck-postsarc');st.rates=loadPosts('ck-rates');sweepPosts();updMe();updAdmin();updMsg();

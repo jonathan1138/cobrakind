@@ -4076,3 +4076,6 @@ on an older copy when he recorded it.
 ## 1797988235-7998 (Dec 22, evening)
 - Desktop Messages box: min height 200 (was 520), so it always ends 20px above the window bottom and follows the window as it is resized; the chat pane scrolls inside when short (thpane overflow-y:auto), #msgs min 60.
 - Shared header (Watchlist, Messages, Blotter): no min-height, 22px under the chips, so the table/tabs start close under the header.
+
+## 1797988753-1635 (Dec 22, evening)
+- Desktop market scroll stutter (JD). Profiling a wheel scroll on #games: 58ms of forced layout from dockDeal, run by the app MutationObserver every time a picture img was added/removed while scrolling (lazy loads, failed loads), plus a whole-page querySelectorAll in the non-passive SCROLL LOCK wheel listener on every wheel event. Now: the observer ignores changes that are only imgs / inside .hasdrw/.pkbxw and runs dockDeal at most once a frame; the wheel listener caches the open-panel lookup for 150ms. JS during a wheel scroll dropped from ~85ms to ~6ms. Check: tools/check/dec22/scrollprof.py <hash> [css].
