@@ -8408,7 +8408,7 @@ html body .w .ghead .gsegrow{border-top:0!important}
 /* Recent stays light (a swipe back lays out a picture of the whole page): shelves and cards off the screen are not drawn until near */
 html body .mprec .bkexm.mprecm{content-visibility:auto;contain-intrinsic-size:auto 417px}
 html body .mprc .mpartl{display:block;width:100%;height:100%;background:transparent}
-html body .mprc .mpartf{display:grid;place-items:center;width:100%;height:100%;animation:mpartIn .22s ease-out both}
+html body .mprc .mpartf{display:grid;place-items:center;width:100%;height:100%;animation:mpartIn .22s ease-out backwards}/* (JD, Dec 22 stutter) backwards, not both: a finished fade kept every card's picture as a live animation layer, which made scrolling Recent repaint them all */
 @keyframes mpartIn{from{opacity:0}to{opacity:1}}
 .mprsk{display:flex;gap:12px;overflow:hidden}
 .mprsk>i{flex:none;width:200px;height:330px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
@@ -10631,6 +10631,21 @@ html body .pfhh>.pftsel>b::before{content:"";width:18px;height:18px;border-radiu
 html body .pfhh>.pftsel>button:is(#zz#zz#zz#zz#zz#zz,button){height:38px!important;padding:0 18px!important;font:600 14px Inter,sans-serif!important;white-space:nowrap;flex:none}
 html body .pfhh>.pftsel>button:is(#zz#zz#zz#zz#zz#zz,button){width:auto!important;min-width:0!important}
 html body .pfhh>.pftsel>button.x:is(#zz#zz#zz#zz#zz#zz,button){padding:0 14px!important;color:var(--bone)!important;border:1px solid var(--hair)!important;background:transparent!important}
+html.ckbp *,html.ckbp *::before,html.ckbp *::after{animation:none!important;transition:none!important}
+/* (JD, Dec 22) Explore's Games / Hardware / All switch sits just after the word Explore, a little gap between, not at the far right */
+html body #app .xsw:is(#zz#zz#zz#zz#zz#zz,span){margin-left:14px!important}
+/* (JD, Dec 22 Recent stutter) a market's Recent shelves are drawn only when near the screen; off screen each keeps its last size
+   (341px desktop, 321px phones before it has been seen) so the page height does not jump */
+html body #app .mprec .bkexr:is(#zz#zz#zz#zz#zz#zz,div){content-visibility:auto;contain-intrinsic-size:auto 341px}
+@media(max-width:760px){html body #app .mprec .bkexr:is(#zz#zz#zz#zz#zz#zz,div){contain-intrinsic-size:auto 321px}}
+/* (JD, Dec 22 Recent stutter) each Recent shelf is skipped by the browser until it is near the screen (it keeps its size: 341px desktop,
+   321px phones, remembered once drawn), so scrolling repaints only the shelves in view */
+html body #app .mprec .bkexr{content-visibility:auto;contain-intrinsic-size:auto 341px}
+@media(max-width:760px){html body #app .mprec .bkexr{contain-intrinsic-size:auto 321px}}
+/* (JD, Dec 22) Explore panel: the yellow Games / Hardware / All switch sits just after the word Explore (not pushed to the far right),
+   and the header has room above the buttons */
+html body #app .brgrp>.brlab:has(.xsw):is(#zz#zz#zz#zz#zz#zz,p){justify-content:flex-start!important;margin-bottom:14px!important;padding-top:2px}
+html body #app .brgrp>.brlab>.xsw:is(#zz#zz#zz#zz#zz#zz,span){margin-left:14px!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10809,6 +10824,9 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
  /* pictures already in the page when this starts */
  const scan=()=>document.querySelectorAll('img.rimg[data-src]').forEach(watch);
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',scan);else setTimeout(scan,0);
+ /* (JD, Dec 22) a Recent shelf the browser skips until it is near (content-visibility) gets no picture callbacks while skipped: when it
+    starts being drawn, its waiting pictures are queued directly */
+ document.addEventListener('contentvisibilityautostatechange',e=>{if(e.skipped||!e.target||!e.target.querySelectorAll)return;e.target.querySelectorAll('img.rimg[data-src]').forEach(i=>{if(!i.__lzw)watch(i);want(i,false)})},true);
  return {watch,scan,recheck,stats:()=>({queued:Q.length,busy})}})();
 {const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart,.trbig',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
   if(ok().has(F)){i.setAttribute('decoding','sync');i.src=F;return}const P=new Image();P.onload=()=>{ok().add(F);if(i.isConnected&&i.getAttribute('src')!==F){i.setAttribute('decoding','sync');i.src=F}};P.src=F},
@@ -19383,7 +19401,7 @@ function pinCut(bk,hb){let last=null;for(let i=0;i<3;i++){const tD=bk.getBoundin
 /* (JD, Dec 17 pm) the desktop pull-up cards option is gone: desktop always uses its own layout, phones keep the pull-up sheets */
 function deskCards(){return false}
 /* (JD, Dec 19 late) a page laid out for phones keeps that layout if the window widens (and the other way); crossing 760px redraws it */
-{let ph0=matchMedia('(max-width:760px)').matches;addEventListener('resize',()=>{const n=matchMedia('(max-width:760px)').matches;if(n===ph0)return;ph0=n;clearTimeout(window.__bpT);window.__bpT=setTimeout(()=>{try{const y=scrollY;Promise.resolve(route()).then(()=>scrollTo(0,y))}catch(e){}},150)})}
+{let ph0=matchMedia('(max-width:760px)').matches;addEventListener('resize',()=>{const n=matchMedia('(max-width:760px)').matches;if(n===ph0)return;ph0=n;clearTimeout(window.__bpT);window.__bpT=setTimeout(()=>{try{const y=scrollY,H=document.documentElement;/* (JD, Dec 22 "mean flashing when resizing") the redraw for the other layout runs with no entrance animations or fades */H.classList.add('ckbp');Promise.resolve(route()).then(()=>{scrollTo(0,y);setTimeout(()=>H.classList.remove('ckbp'),450)})}catch(e){}},150)})}
 try{localStorage.removeItem('ck-deskcards')}catch(e){}
 /* (JD, Dec 18 speed) asked of a media query: reading innerWidth right after the page changed laid the whole page out each time */
 const SHMQ=matchMedia('(max-width:760px)');

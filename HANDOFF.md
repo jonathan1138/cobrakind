@@ -4090,3 +4090,8 @@ on an older copy when he recorded it.
 
 ## 1797989659-c527 (Dec 22, evening)
 - Desktop Holdings: the picked bar (`.pfhh>.pftsel`) is its own full-width row under the search/filters (pfhh wraps), tinted cyan with a cyan edge and glow, a check box mark and the count in cyan, 38px Sell / Add to basket / Clear (Clear was fixed at 32px wide and spilled out; now auto width, outlined).
+
+## 1797990395-ea74 (Dec 22, evening)
+- Recent tab stutter (JD): rendering during scroll was ~6.5s per test scroll. Causes: every Recent card picture had a finished fade (mpartIn, fill both) still applied as a live animation; fixed with fill backwards (~2.7s). Each Recent shelf (`.mprec .bkexr`) now has content-visibility:auto with contain-intrinsic-size auto 341px (321 phones) (~1.7s, long frames 95 -> 22). Skipped shelves got no lazy-load callbacks, so CKLZ now listens for contentvisibilityautostatechange and queues a shelfs waiting pictures when it starts being drawn (check tools/check/dec22/reclz.py; scroll profile dec22/scrollrec.py).
+- Window resize flashing (JD): the redraw when crossing 760px now runs with html.ckbp (no animations/transitions for 450ms). Within desktop widths a resize changes almost nothing in the DOM (tested); if JD still sees flashing, ask which page and light/dark.
+- Explore panel: the yellow Games/Hardware/All switch sits 14px after the word Explore (was pushed right), 14px under the header before the buttons.
