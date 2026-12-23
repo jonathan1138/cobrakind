@@ -4229,3 +4229,6 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23 12:58 — sticky tab bars built
 - `.mppanel>.mptf/.mprvsw/.mpvw` and `.mplots>.mplbar`: position sticky top 0, z 6. Solid: .mptf/.mprvsw background = track gradient over the card colour (light #F5F5F7, dark #131C30); .mpvw/.mplbar card colour; a card-colour band via `box-shadow:0 0 0 100vmax` clipped with `clip-path:inset(-12px -100vmax)` so nothing shows beside or 12px above/below. Desktop (page scrolls, not the card): top = var(--ckhd) - 1px, band clipped to inset(-12px -6px) so it stays inside the card. Screens tools/mock/dec23/sticky-bars.png. All swipe/flash/sheet checks 0, err clean.
+
+## Dec 23 13:05 — market page selection in darker marigold
+- On a market's own page (`.hotb.mpb`): chosen top tab (.mptabs>.pill.on, icon + label), Trends lens + chosen name, and every tab bar's chosen option + .segind are darker marigold: light #A35A00 on rgba(217,138,0,.16), dark #E9A320 on rgba(233,163,32,.16). Main Markets page ruler (.hubvw) unchanged (blue/teal). ruler.py expectation updated. Screens tools/mock/dec23/tabbars-built.png.
