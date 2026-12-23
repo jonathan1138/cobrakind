@@ -4265,3 +4265,10 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Remove (`[data-rmit]`) always asks now: "Remove <name>?" Keep it / Remove (All my stuff with no other baskets, and plain baskets); the existing other-baskets and last-item prompts stay. Test tools/check/dec23/rowrm.py (also shoots swipe2x2-dark/light.png); rowacts still passes.
 - Mocks waiting on JD (tools/mock/dec23/cleaner.py → collcard/card-simple.png, rows-simple.png): card without "N of N on your profile", ⋯ beside the gear, bottom Stats / Manage / Add in the Add style (two colourings); rows without ⋯, plain white Public switch, quiet "+ Price paid"/Paid, no "· N wants" (Rows 2 also drops "sold …" and the switch).
 - Artifact 1798059673-cb5d.
+
+## Dec 23 15:13 — All my stuff card and rows simplified, swipe tip
+- Card (All my stuff only, phone and desktop): status line is just "N items · N markets" (no "N of N on your profile"); the ⋯ (Photos, Share; `PFMORE`) sits beside the gear and its menu drops down to the right; the Photos/Share icon buttons on desktop are hidden for it. Bottom row: Stats (`data-pfperf`, chart icon `I_PFST`, opens performance) / Manage (`data-bkcm2`, sliders `I_PFMG`, the old Sell some: copy or move into baskets) / Add, equal widths, all in Add's outline, white words, green only on Add. The "Collections performance ›" link is gone for All my stuff.
+- Rows (All my stuff, phones, `.pfr.pfr3`): no ⋯ (swipe has every action); grid: art | title lines | value + smaller change (11.5px) / Price I Paid (gold text, no box) or Paid (quiet); bottom line Tags across the row, centred with a plain Public switch (white track and words). "· N wants" removed after Top bid everywhere.
+- Swipe Remove now carries `data-rmit` itself (the old `data-pfrm` relay to the ⋯ menu's Remove is gone, since that menu is gone).
+- One-time tip over the holdings on phones: "← Swipe left on an item for its actions ✕" (`pfSwTip`, localStorage ck-swtip).
+- Tests: tools/check/dec23/collnew.py (shot collnew-built.png), rowrm.py, dec21/rowacts.py, err. Artifact 1798060428-9ec0.
