@@ -4239,3 +4239,8 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23 13:15 — Trends ruler padding
 - .mppanel.mp-st>.mpvw>.mpvt padding-bottom 12px → 5px: ruler 52px tall (was 59), list cut ~10px under the names.
+
+## Dec 23 13:30 — tab bars centred, a hairline under every bar, no rubber band
+- Trends ruler: margin-top -6.5px, sticky top -4.5px, .mpvt padding-bottom 7.5px → track 16px under the tabs' divider and 16px over its hairline (was 20 / 13), and it sticks exactly where it sits.
+- Phones: Recent/Stats/Reviews bars margin-bottom 16px with a hairline ::after at -16px (band clipped there); Lots .mplbar hairline 10px under its menus, sticky top 2px (it sat 2px lower, so no jump). Hairline light rgba(0,0,0,.08), dark rgba(255,255,255,.08). tools/check/dec23/stuckpos.py: bar position the same at rest and scrolled in every tab.
+- `.hotb.mpb>.mppanel` and `.pfw>.pfh>.pfscroll`: overscroll-behavior-y none, so iPhone's rubber band can't pull the list (and the sticky bar) down past its top (JD screenshot 13:18). The card pull-down at the top is JS, unaffected (sheetdrag 0).
