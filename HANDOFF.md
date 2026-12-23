@@ -4060,3 +4060,7 @@ on an older copy when he recorded it.
 
 ## 1797986567-be70 (Dec 22, evening)
 - Desktop Home: no banner (from da10) and the sample market (.hmbook) lost its wide glow (::before off, small shadow), so nothing draws a box across the hero.
+
+## 1797986723-e905 (Dec 22, evening)
+- Desktop Messages list view (no chat open) now fills the window like the chat view: viewMessages adds `.dkfit` to the page wrapper on desktop and calls dkMsgFit (CSS keys on `.w.dkfit>.inbox`, was `.w.dkm` which is only set with a chat open).
+- Mock for row/header contrast (Blotter, Messages list): tools/mock/rows (A light market headers + dark rows, B one surface with hairlines, C a card per market). Waiting on JD.

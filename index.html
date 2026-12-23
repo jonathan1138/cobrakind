@@ -10558,11 +10558,11 @@ html body #app .hmcmp2 .ft{margin:auto 2px 0;padding-top:8px;font-size:11.5px;co
 /* (JD, Dec 22) desktop Messages: the box (chat list and chat) fills the window down to 20px above its bottom; --dkh is measured
    from where the box starts (dkMsgFit). The list scrolls inside its column, the chat's messages take the room left by the deal panel */
 @media(min-width:761px){
- html body #app .w.dkm>.inbox:is(#zz#zz#zz#zz,div){height:max(520px,var(--dkh,calc(100vh - 340px)));min-height:0;margin-bottom:20px!important}
- html body #app .w.dkm>.inbox>nav.thl:is(#zz#zz#zz#zz,nav){max-height:none!important;height:100%;overflow-y:auto}
- html body #app .w.dkm>.inbox>.thpane:is(#zz#zz#zz#zz,div){display:flex!important;flex-direction:column;height:100%;min-height:0}
- html body #app .w.dkm>.inbox>.thpane>#msgs:is(#zz#zz#zz#zz,div){flex:1 1 auto!important;height:auto!important;max-height:none!important;min-height:120px!important}
- html body #app .w.dkm>.inbox>.thpane>:not(#msgs){flex:none}}
+ html body #app .w.dkfit>.inbox:is(#zz#zz#zz#zz,div){height:max(520px,var(--dkh,calc(100vh - 340px)));min-height:0;margin-bottom:20px!important}
+ html body #app .w.dkfit>.inbox>nav.thl:is(#zz#zz#zz#zz,nav){max-height:none!important;height:100%;overflow-y:auto}
+ html body #app .w.dkfit>.inbox>.thpane:is(#zz#zz#zz#zz,div){display:flex!important;flex-direction:column;height:100%;min-height:0}
+ html body #app .w.dkfit>.inbox>.thpane>#msgs:is(#zz#zz#zz#zz,div){flex:1 1 auto!important;height:auto!important;max-height:none!important;min-height:120px!important}
+ html body #app .w.dkfit>.inbox>.thpane>:not(#msgs){flex:none}}
 /* (JD, Dec 22, mock tools/mock/dkhead) ONE DESKTOP HEADER for Watchlist, Messages and Blotter (Home, Markets and Baskets keep their own layout, with no banner behind it, JD Dec 22): the title starts on the
    content's left edge 36px under the top bar, Inter 700 on one line (44px; 38px for Watchlist, Messages, Blotter), a 15px intro line,
    34px chips, the mark 150px on the right, Watchlist's Sort and Edit on the right of the title row. Every header is at least 132px tall */
@@ -16002,7 +16002,7 @@ ${th&&!DK?'':msw}${false/* (JD, Dec 20) Done Deals is the same list, filtered: n
  {const tb=app.querySelector('[data-toinbox]');if(tb)tb.onclick=()=>backTo('messages')}
  bindArc(()=>{if(th)backTo('messages');else viewMessages()});
  /* (JD, Dec 22) desktop: the messages box runs to the bottom of the window (no cap), so there is more room to work */
- if(DK)dkMsgFit();
+ if(!PHONE_L()){const w=app.querySelector('#app>.w');if(w&&w.querySelector(':scope>.inbox')){w.classList.add('dkfit');dkMsgFit()}}
  app.querySelectorAll('.thg').forEach(d=>d.addEventListener('toggle',()=>{d.open?st.thgClosed.delete(d.dataset.thg):st.thgClosed.add(d.dataset.thg)}));
  /* (JD, Dec 20) phones: the chats in a pull-up sheet under the header, like Watchlist and Baskets; Collapse all rides in the sheet's header */
  if(!th&&!keepC){const W0=app.querySelector('.w'),hd=W0&&W0.querySelector('.brhd');if(W0&&hd)puSheet({parent:W0,cls:'pumsg',top:[hd],title:'Chats',count:TL.length,right:'',summary:'',body:[...W0.children].filter(e=>e!==hd)})}
@@ -20584,7 +20584,7 @@ function ckPic(id,z){const CV=ckCvMark(),r=app.getBoundingClientRect(),U=documen
     instead (JD, Dec 17: this test was the wrong way round, so the price bar was cut out of the slide and popped in on landing) */
  const dk=C.querySelector('.dock:not(.jdock)');if(dk){const q=dk.getBoundingClientRect();if(q.height&&q.bottom>t&&innerHeight-q.bottom<b)U.style.clipPath=`inset(${t}px 0 ${Math.max(0,Math.round(innerHeight-q.bottom))}px 0)`}
  return U}
-function dkMsgFit(){const f=()=>{const w=app.querySelector('.w.dkm'),ib=w&&w.querySelector(':scope>.inbox');if(!ib||!matchMedia('(min-width:761px)').matches)return;const top=Math.round(ib.getBoundingClientRect().top+scrollY);w.style.setProperty('--dkh',`calc(100dvh - ${top}px - 20px)`);const ov=document.documentElement.scrollHeight-innerHeight;if(ov>0&&ov<120)w.style.setProperty('--dkh',`calc(100dvh - ${top+ov}px - 20px)`)};f();if(!window.__dkmf){window.__dkmf=1;addEventListener('resize',()=>requestAnimationFrame(f))}}
+function dkMsgFit(){const f=()=>{const w=app.querySelector('.w.dkfit'),ib=w&&w.querySelector(':scope>.inbox');if(!ib||!matchMedia('(min-width:761px)').matches)return;const top=Math.round(ib.getBoundingClientRect().top+scrollY);w.style.setProperty('--dkh',`calc(100dvh - ${top}px - 20px)`);const ov=document.documentElement.scrollHeight-innerHeight;if(ov>0&&ov<120)w.style.setProperty('--dkh',`calc(100dvh - ${top+ov}px - 20px)`)};f();if(!window.__dkmf){window.__dkmf=1;addEventListener('resize',()=>requestAnimationFrame(f))}}
 const twoFrames=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 /* cross-fade: the picture of the old page sits on top and dissolves into the new one */
 function xfadeOut(P,ms){if(!P||!P.isConnected)return;let gone=0;const rm=()=>{if(gone)return;gone=1;P.remove()};
