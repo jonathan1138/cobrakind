@@ -4040,3 +4040,10 @@ on an older copy when he recorded it.
 
 ## 1797984759-686f (Dec 22, evening)
 - Desktop market boards: Post a want / Place a sell in the tab row corners are now option B of tools/mock/postbtn — tinted pills (colour in text and outline, 14% wash, + and tag icons via mask), 38px, level with the tabs, 16px in from the board edge. Corner mode now needs 170px of room (was 140); narrower falls back to the bottom strip as before. Light mode: overrode the `.hotb.mpb>.bdock>div{background:#000}` light rule for the corner boxes.
+
+## 1797985239-8ed2 (Dec 22, evening)
+- Sealed product photos: `tcPhoto(x)` + `tcBox` add `img.rimg` (box-art pattern: hasdrw pkphoto rld→rok, __ckok/__ckbad, CK_IMG alt fallback, removed on error so the drawn box stays) from `<base>/pokemon-sealed/<id>.webp` / `<base>/mtg-sealed/<id>.webp`. Skips complete sets. White behind the photo (`.pkbxw.pkphoto>img.rimg`). Admin → Market images has Pokémon sealed (pksealed) and Magic sealed (mtsealed), Drawn/Real only (`draw2`), both default Real (IMGREAL). Counts: totals from the data files, hosted 2,885 / 3,713. TCGS notes updated. Tested with stand-in photos (missing ones keep the drawing).
+- Tickets (post form): no Listing title / Description / Note anywhere. Item posts save ltitle=autoTitle(), note=''; general posts keep only "What are you selling/looking for". loadPosts clears any saved note. Edits no longer carry a custom title (ptEdited:false).
+- Home (welcome) Basket Management System sample panel rebuilt (`.hmcmp2`): deep-ocean All my stuff card with Performance / Sell some, two Lots rows (sell lot, want list), two Individual listings, footer; stacked from the top, no stretched gaps.
+- Desktop: no spectrum banner behind header/title rows anywhere (.hban, Markets ::before, Search box). Phones unchanged.
+- Desktop Messages: box fills the window to 20px above the bottom (`dkMsgFit` sets --dkh from the box's top, trims any page overflow; on resize). List scrolls in its column; #msgs flexes.
