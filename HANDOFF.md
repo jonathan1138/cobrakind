@@ -4064,3 +4064,11 @@ on an older copy when he recorded it.
 ## 1797986723-e905 (Dec 22, evening)
 - Desktop Messages list view (no chat open) now fills the window like the chat view: viewMessages adds `.dkfit` to the page wrapper on desktop and calls dkMsgFit (CSS keys on `.w.dkfit>.inbox`, was `.w.dkm` which is only set with a chat open).
 - Mock for row/header contrast (Blotter, Messages list): tools/mock/rows (A light market headers + dark rows, B one surface with hairlines, C a card per market). Waiting on JD.
+
+## 1797988022-09e3 (Dec 22, evening)
+- Rows option A (tools/mock/rows), phones and desktop, dark mode: Blotter (.mkgh), Messages chat list (.thg>summary) and Watchlist (.wlgh) market headers are the light band #232e4c; rows (.mypost, a.thr, a.wlrow) on the dark sheet #121a2e with hairlines rgba(255,255,255,.07); Blotter section titles (pcard summary, pcard itself) have no band. Light mode unchanged (already white rows, grey headers).
+- Baskets header (desktop) mirrors the Markets header, which is untouched: `.w.bkw3>.clhead.hhero.bkhero` is a grid like `.w.hero.hubhd.hasmark` (margin 22px -24px 0, padding 26px 54px, columns minmax(0,max-content) auto, gap clamp(28px,4.5vw,88px), align center), text column max 640 with lede 16px/60ch, the mark clamp(170px,19vw,196px) in column 2 (keeps its -8deg tilt). Measured equal to Markets at 800–1440 (title x, column widths, mark x within a few px).
+- Baskets header chips: the picked one (.on) looks like the others.
+- Phones, Markets page: title/intro/group ruler 16px from the edges (title left, mark right), the sheet a card 16px in from each side (radius 22) with groups 12px inside — same edges as a market page. hubrl/hubswipe/swipe2 pass.
+- Listings: no Listing title or description section on the listing page; the draft/listing editor no longer has Listing title / Description fields and saves them empty. Basket "About this basket" left as is.
+- Open: JD says "image ribbons on pics in listings are gone" — the listing page ribbon (For Sale / They Want This / Your …) and the Recent shelf tags (For sale / Wanted) both show in tests; asked JD which one.

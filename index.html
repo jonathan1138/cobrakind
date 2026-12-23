@@ -10579,6 +10579,43 @@ html body #app .hmcmp2 .ft{margin:auto 2px 0;padding-top:8px;font-size:11.5px;co
  html body #app .wlhd.hban>.wltools:is(#zz#zz#zz#zz#zz#zz,div){position:absolute!important;right:0;top:0;margin:0!important}}
 /* (JD, Dec 22 "remove transparent header from home") desktop Home: the sample market's wide glow drew a faint box across the hero; a small shadow only */
 @media(min-width:761px){html body #app .w.hero.hmhub.hmdesk>.hmbook:is(#zz#zz#zz#zz#zz,a){box-shadow:0 12px 30px -14px rgba(0,0,0,.6)!important}html body #app .w.hero.hmhub.hmdesk>.hmbook::before{content:none!important}}
+/* (JD, Dec 22) Baskets header on desktop lined up with the Markets header, which is unchanged: the same box (the page's full width,
+   26px 54px padding), the same two columns (text up to 640px, the mark after a gap that grows with the window, clamp(28px,4.5vw,88px)),
+   centred on the mark, the mark the same size (clamp(170px,19vw,196px)) so it moves and shrinks the same way. The chips stay under the
+   intro. The basket mark keeps its tilt */
+@media(min-width:761px){
+ html body #app .w.bkw3>.clhead.hhero.bkhero:is(#zz#zz#zz#zz#zz#zz,div){display:grid!important;grid-template-columns:minmax(0,max-content) auto!important;justify-content:start!important;align-items:center!important;column-gap:clamp(28px,4.5vw,88px);margin:22px -24px 0!important;padding:26px 54px!important;min-height:0!important;box-sizing:border-box}
+ html body #app .w.bkw3>.clhead.hhero.bkhero>.htx:is(#zz#zz#zz#zz#zz#zz,div){grid-column:1;grid-row:1;max-width:640px!important;min-width:0}
+ html body #app .w.bkw3>.clhead.hhero.bkhero>.hmk:is(#zz#zz#zz#zz#zz#zz,span){grid-column:2;grid-row:1;position:static!important;left:auto!important;top:auto!important;right:auto!important;width:clamp(170px,19vw,196px)!important;height:clamp(170px,19vw,196px)!important;margin:0!important;transform:rotate(-8deg)!important}
+ html body #app .w.bkw3>.clhead.hhero.bkhero .lede:is(#zz#zz#zz#zz#zz#zz,p){font-size:16px!important;max-width:60ch!important}}
+/* (JD, Dec 22) Baskets header chips: the picked one (Lots, say) looks the same as the others */
+html body #app .hban.bkhero .hchips>button.on:is(#zz#zz#zz#zz#zz#zz,button){box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important;background:rgba(255,255,255,.06)!important}
+/* (JD, Dec 22) phones: the Markets page keeps the same edges as a market page after it: the title, intro and group ruler start 16px
+   in from the screen edge, the title on the left with the mark on the right; the sheet is a card 16px in from each side (rounded 22px,
+   like a market's board) and its groups sit 12px inside it */
+@media(max-width:760px){
+ html body #app .w.hero.hubhd.hasmark.hban:is(#zz#zz#zz#zz#zz#zz,div){padding:14px 16px 14px!important;justify-content:space-between!important;column-gap:12px!important}
+ html body #app .w.hero.hubhd.hasmark.hban h1:is(#zz#zz#zz#zz#zz#zz,h1){text-align:left!important;margin:0!important}
+ html body #app .w.hero.hubhd.hasmark.hban>div>.lede:is(#zz#zz#zz#zz#zz#zz,p){text-align:left!important;margin-left:0!important;margin-right:0!important;padding:0!important}
+ html body #app .pugw.puhub>.w.hubrw .hubvw:is(#zz#zz#zz#zz#zz#zz,div){margin-left:0!important;margin-right:0!important}
+ html body #app .pugw.puhub>.pfh.pug:is(#zz#zz#zz#zz#zz#zz,section){margin-left:16px!important;margin-right:16px!important;border-radius:22px 22px 0 0!important}
+ html body #app .pugw.puhub>.pfh.pug>.pfscroll:is(#zz#zz#zz#zz#zz#zz,div){padding-left:12px!important;padding-right:12px!important}}
+/* (JD, Dec 22, option A of tools/mock/rows) Blotter, Messages chat list and Watchlist, phones and desktop, dark mode: the market headers
+   are the light band (#232e4c) and the rows sit on the dark sheet (#121a2e) with a hairline between them; the section title (My wants,
+   My haves, In your baskets) sits on the page with no band. Light mode already reads this way (white rows, grey headers) */
+html:not([data-theme=light]) body #app .blpg details.pcard:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,details){background:transparent!important;box-shadow:none!important}
+html:not([data-theme=light]) body #app .blpg details.pcard>summary:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,summary){background:transparent!important}
+html:not([data-theme=light]) body #app .blpg details.pcard>.pcb:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background-color:#121a2e!important;box-shadow:none!important}
+html:not([data-theme=light]) body #app .blpg details.pcard .mkgh:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background:#232e4c!important;border-bottom:0!important}
+html:not([data-theme=light]) body #app .blpg details.pcard .mypost:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div,a){background:transparent!important;border-top:1px solid rgba(255,255,255,.07)!important}
+html:not([data-theme=light]) body #app .blpg details.pcard .mkgh+.mypost:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div,a){border-top:0!important}
+html:not([data-theme=light]) body #app .thg>summary:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,summary){background:#232e4c!important;border-bottom:0!important}
+html:not([data-theme=light]) body #app .thg a.thr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,a){background-color:#121a2e!important;box-shadow:none!important;border-top:1px solid rgba(255,255,255,.07)!important}
+html:not([data-theme=light]) body #app .thg>summary+a.thr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,a),html:not([data-theme=light]) body #app .thg>summary+*>a.thr:first-child:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,a){border-top:0!important}
+html:not([data-theme=light]) body #app :is(nav.thl,.inbox):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,nav,div){background-color:#121a2e!important}
+html:not([data-theme=light]) body #app .wlgh:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background:#232e4c!important;border-bottom:0!important}
+html:not([data-theme=light]) body #app a.wlrow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,a){background-color:#121a2e!important;box-shadow:none!important;border-top:1px solid rgba(255,255,255,.07)!important}
+html:not([data-theme=light]) body #app section.wlg:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section){background-color:#121a2e!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -14433,14 +14470,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
 /* (JD, Dec 19) edit a draft listing (or the live one): condition, title, description, photos */
 async function openDraftEdit(key){await bkIdxP();const e=POSTREG[key];if(!e||!e.bk)return;const c=st.colls.find(x=>String(x.id)===String(e.bk.id)),k=e.bk.k,mi=c&&c.items[k];if(!mi)return;
  let conds=null;try{const x=await mpCtx(e.href);conds=x&&x.conds}catch(_){}if(!conds||!conds.length)conds=['Like new','Excellent','Good','Fair','Poor'];if(mi.cond&&!conds.includes(mi.cond))conds=[mi.cond,...conds];
- const box=$('#intm'),f={cond:mi.cond||'',tt:mi.ltitle||'',nt:mi.note||''},dflt=((document.querySelector('#app .ppltitle p')||{}).textContent||'').trim();
+ const box=$('#intm'),f={cond:mi.cond||'',tt:'',nt:''}/* (JD, Dec 22) listings carry no title or description */,dflt=((document.querySelector('#app .ppltitle p')||{}).textContent||'').trim();
  const keep=()=>{const a=$('#dret'),b=$('#dren');if(a)f.tt=a.value;if(b)f.nt=b.value};
  const draw=()=>{const np=itPhotos(mi).length;box.innerHTML=`<div class="sheet post drsheet" role="dialog" aria-modal="true" aria-labelledby="dre-h"><div class="sheethd"><h2 id="dre-h">${e.bk.priv?'Edit draft listing':'Edit listing'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop"><div><b>${esc(e.t)}</b><span class="small">${esc(e.plat||'')}</span></div></div>
   ${e.bk.priv?'<p class="drnote">Only you can see this draft. It’s what goes on the market when you sell it.</p>':''}
   <div class="pblk"><p class="plab">Condition</p><div class="pchips">${conds.map(v=>`<button type="button" class="pill${f.cond===v?' on':''}" data-drc="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>
-  <label class="pblk"><span class="plab">Listing title</span><input type="text" class="pin" id="dret" maxlength="90" value="${esc(f.tt)}" placeholder="${esc(dflt||'A short line about yours')}"></label>
-  <label class="pblk"><span class="plab">Description</span><textarea class="pin" id="dren" rows="3" maxlength="400" placeholder="Anything a buyer should know">${esc(f.nt)}</textarea></label>
   <div class="pblk"><button type="button" class="pbtn drph" data-drph="1">${np?'Photos ('+np+')':'＋ Add photos'}</button></div>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" data-drgo="1">Save</button></div></div>`;
   box.hidden=false;box.onclick=ev=>{if(ev.target===box)box.hidden=true};
@@ -14901,8 +14936,7 @@ async function viewPost(key){
   </div>
  </div>
    ${whoCard}
-   <section class="ppc ppdesc ppltitle ppwide"><h3>Listing title</h3><p>${esc(ltitle)}</p></section>
-   ${desc?`<section class="ppc ppdesc ppwide"><h3>${me?(want?'Your note to sellers':'Your description'):want?'What they are looking for':'About this item'}</h3><p>${esc(desc)}</p></section>`:''}
+   ${''/* (JD, Dec 22) no Listing title or description on a listing: the item and its facts say it */}
  ${mkt}
  ${sim.length?`<section class="ppsim"><h3>More like this nearby</h3><div class="simgrid">${sim.map(simRow).join('')}</div></section>`:''}
  <p class="small ppsafe">Meet somewhere public, check it before you pay, and never pay by gift card or wire.</p>
