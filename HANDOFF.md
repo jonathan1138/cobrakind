@@ -4100,3 +4100,6 @@ on an older copy when he recorded it.
 - Recent stutter, part 3: a Chrome trace of a wheel scroll (tools/check/dec22/trace.py) showed style recalcs every frame from card pictures being inserted as shelves came near (`[data-al]` placeholders drawn by an IntersectionObserver). The drawing is now `drawAl(t)` and, besides the observer, an idle fill draws the remaining placeholders 6 at a time (requestIdleCallback, starts 900ms after the tab mounts), so scrolling rarely inserts drawings. recalcStyle per test scroll 620 -> ~390ms. Remaining cost is the huge stylesheet per recalc (CSS clean-up, item 5) and raster (software in tests).
 - Item page map "That post is hidden by the filters on this page": the map listed M.wants/M.offers by index while the board rows (data-lk) are built from L/Rt, which leave sold posts out, so indexes drifted and some had no row. The map now lists L/Rt. Check dec22/mapview.py.
 - Map distance steps: Any, 10, 50, 100, 200 mi (MAPRAD); a remembered value not in the list moves to the next step up.
+
+## 1797991180-cdc8 (Dec 22, evening)
+- Light mode, Home Basket Management System sample: the All my stuff card uses the real cards light colours (warm marigold tint, orange Performance, dark teal Sell some) and the panel around it is neutral light grey (was lavender).
