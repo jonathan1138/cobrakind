@@ -10761,10 +10761,13 @@ html body #app .mppanel.mp-st .mpvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,d
 html body #app .mppanel.mp-st .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){height:28px!important;border-radius:8px!important;box-shadow:none!important;border:0!important;z-index:2}
 html[data-theme=light] body #app .mppanel.mp-st .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:light-dark(rgba(10,74,140,.12),rgba(10,74,140,.12))!important}
 html:not([data-theme=light]) body #app .mppanel.mp-st .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:light-dark(rgb(0 117 96/.16),rgba(45,212,191,.16))!important}
-html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font:400 13px Inter,sans-serif!important}
+html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font:500 13px Inter,sans-serif!important}
 html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#262626,#262626)!important}
 html:not([data-theme=light]) body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#262626,#d9d9d9)!important}
-html body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font-weight:700!important}
+/* (JD, Dec 23 video "fix the sway on trends tab bar") the chosen name was bold, which made it wider, which moved the centre the ruler settles on, so on
+   iPhone it kept re-centring by a pixel or two (a sway, every third of a second). Every name keeps the same width now: the chosen one is
+   thickened with a hairline stroke, not a heavier font */
+html body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font-weight:500!important;-webkit-text-stroke:.45px currentColor}
 html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#0A4A8C,#0A4A8C)!important}
 html:not([data-theme=light]) body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#007560,#2DD4BF)!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
@@ -21310,6 +21313,28 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
    if(k<1){requestAnimationFrame(step);return}if(go&&tgt){tgt.click()}clean()};
   requestAnimationFrame(step)};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{clean()},{passive:true})})();
+/* (JD, Dec 23 "please have swipe to change in each tab") phones: inside Recent, Stats, Lots and Reviews a sideways swipe moves that tab's own
+   bar one step (1D, 1W, 1M...; For sale, Wanted, Collections; Positive, Negative Reviews), the way Trends moves its ruler. Swipe left for the next,
+   right for the one before. The panel leans a little with the finger; a swipe past a third of the way, or a flick, changes it. Not from the
+   back-swipe edge, the bar itself, menus, inputs, or anything that scrolls sideways (Recent's shelves) */
+(()=>{let S=null;const BAR='.mptf,.mplseg,.mprvsw';
+ /* a box that scrolls sideways (overflow-x auto makes overflow-y auto too, so that can't be the test: it is one that doesn't scroll down) */
+ const side=(el,stop)=>{for(let e=el;e&&e!==stop;e=e.parentElement){if(e.scrollWidth>e.clientWidth+16&&e.scrollHeight<=e.clientHeight+2){const x=getComputedStyle(e).overflowX;if(x==='auto'||x==='scroll')return true}}return false};
+ const lean=(pn,x,anim)=>{pn.style.transition=anim?'transform .2s cubic-bezier(.2,.8,.2,1)':'none';pn.style.transform=x?`translate3d(${x}px,0,0)`:''};
+ addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;if(t.clientX<=48||!g.closest)return;
+  const pn=g.closest('body>#app .hotb.mpb>.mppanel');if(!pn||pn.classList.contains('mp-st'))return;const bar=pn.querySelector(BAR);if(!bar)return;
+  if(g.closest(BAR+',input,select,textarea,[contenteditable],.mplmenus,.mpsel,.mprec .bkexr,.bkexsc')||side(g,pn))return;
+  S={x0:t.clientX,y0:t.clientY,pn,bar,lock:0,pts:[{x:t.clientX,t:e.timeStamp}],f:0,N:null}},{passive:true});
+ addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],dx=t.clientX-S.x0,dy=t.clientY-S.y0;
+  if(!S.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){S=null;return}S.lock=1;const B=[...S.bar.querySelectorAll('button')];S.B=B;S.c=B.findIndex(b=>b.classList.contains('on'))}
+  if(e.cancelable)e.preventDefault();S.pts.push({x:t.clientX,t:e.timeStamp});if(S.pts.length>5)S.pts.shift();
+  S.N=S.B[S.c+(dx<0?1:-1)]||null;S.f=Math.min(1,Math.abs(dx)/120);
+  /* leans with the finger, less where there is nothing further that way */
+  lean(S.pn,Math.sign(dx)*Math.min(S.N?40:14,Math.abs(dx)*(S.N?.3:.1)),false)},{passive:false});
+ const end=()=>{const o=S;S=null;if(!o||!o.lock)return;const a=o.pts[0],z=o.pts[o.pts.length-1],v=o.pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0;
+  lean(o.pn,0,true);setTimeout(()=>{if(o.pn.isConnected){o.pn.style.transition='';o.pn.style.transform=''}},260);
+  if(o.N&&(o.f>=.35||(v>.4&&o.f>.1)))o.N.click()};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(S&&S.pn){S.pn.style.transform=''}S=null},{passive:true})})();
 /* (JD, Dec 17 pm) the Join bar and bottom docks are only ever pinned (absolute, so they ride with the page) during a swipe back. If a pin
    is ever left behind, the bar scrolls up the page and floats above the tab bar: free it as soon as no page move is running */
 (()=>{let t=0;const busy=()=>{const B=document.body.classList;return pushing||B.contains('ckback')||B.contains('cklanding')||B.contains('ckpushing')||B.contains('ckdraw')};
