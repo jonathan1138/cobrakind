@@ -4133,3 +4133,6 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Module from tools/handheld/handheld.js, wired by tools/handheld/wire.py (54 anchored hooks; refuses to run twice). Routes #handheld, #handheld-all, #hhmakers, #hhmk-<slug>, #hhgenres, #hheras, #hhseries, #hh-<set>, #admin-handheld; refs hh:<set>; item ids hh<set>.
 - Pictures: 18 front scans at <CK_IMG.base>/handheld/<set>.webp (data/art/handheld.json); the rest show a drawn device (hhShape: Simon disc, watch, tabletop, Game & Watch, clamshell, pocket LCD, LED/VFD). Wikimedia Commons round for more photos is in progress on JD's Mac (hh_candidates.py).
 - CKDV ck-data-2, search_idx rebuilt. Checks: err/err_light ERR [], tools/handheld/tests/func.py 14/14, smoke (only CDN image loads fail here), dec16/swipeback + push FAILS 0.
+
+## Dec 23: light-mode ruler in the cobra orange
+- Selected ruler tab, Trends/view chip and lens (pinned, hub and normal) use the logo cobra colour as it shows in light mode, #A44C08 (light-dark(#A44C08,#A44C08), tints rgba(164,76,8,a)). Replaced Royal blue and the older #276cc3 rules.
