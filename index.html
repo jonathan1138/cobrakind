@@ -10924,7 +10924,16 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
      left it blank for a frame or two on iPhone, which was the flash when tapping a card or going back */
   if(i.getAttribute('decoding')!=='sync')i.setAttribute('decoding','sync');if(i.getAttribute('loading')==='lazy')i.removeAttribute('loading');__ckKeep(i.getAttribute('src'),i.getAttribute('referrerpolicy'));
   const p=i.parentNode;if(p&&p.classList&&p.classList.contains('rld')){p.classList.remove('rld');p.classList.add('rok')}};
- new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))up(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(up)}}).observe(document.documentElement,{subtree:true,childList:true})}
+ /* (JD, Dec 23 "still flashes mobile") a list redrawn (Trends tab, swipe back) used to get brand new <img>s even for pictures on screen a
+    moment ago; iPhone Safari can paint a new one empty for a frame while it attaches the picture. A picture taken off the page is now
+    parked (up to 120, newest kept), and a new one with the same address takes the parked element's place, already loaded and decoded,
+    so it paints in the same frame. Removals are handled before additions, so a redraw reuses the pictures it just replaced */
+ PK=new Map(),park=i=>{if(i.__ckx||i.isConnected)return;const u=i.getAttribute('src');if(!u||!i.complete||!i.naturalWidth)return;PK.delete(u);PK.set(u,i);if(PK.size>120)PK.delete(PK.keys().next().value)},
+ reuse=n=>{if(n.__ckre){n.__ckre=0;return n}const u=n.getAttribute('src');if(!u)return n;const o=PK.get(u);if(!o||o===n||o.isConnected||!n.parentNode)return n;PK.delete(u);
+  for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);for(const at of n.attributes)if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
+  n.__ckx=1;o.__ckre=1;n.replaceWith(o);return o};
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))park(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(park)}
+  for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.isConnected)continue;if(n.matches&&n.matches('img.rimg'))up(reuse(n));else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(i=>up(reuse(i)))}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
