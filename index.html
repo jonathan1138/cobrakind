@@ -10551,9 +10551,8 @@ html body #app .hmcmp2 .ft{margin:auto 2px 0;padding-top:8px;font-size:11.5px;co
 /* (JD, Dec 22) desktop: no spectrum backglass behind the header / title rows anywhere (Home, Markets, Baskets, Watchlist, Messages,
    Search). The title sits on the page; phones keep their toned-down banner */
 @media(min-width:761px){
- html body #app .hban:is(#zz#zz#zz#zz,div){--hbg:transparent}
+ html body #app .hban:not(.hubhd):is(#zz#zz#zz#zz,div){--hbg:transparent}
  html body #app :is(.hhero,.wlhd,.brhd).hban:is(#zz#zz#zz#zz,div){background:transparent!important;box-shadow:none!important}
- html body #app .w.hero.hubhd.hasmark.hban::before{content:none!important}
  html body #app .srpage>.srbox:is(#zz#zz#zz#zz,div){background:transparent!important;box-shadow:none!important}}
 /* (JD, Dec 22) desktop Messages: the box (chat list and chat) fills the window down to 20px above its bottom; --dkh is measured
    from where the box starts (dkMsgFit). The list scrolls inside its column, the chat's messages take the room left by the deal panel */
@@ -10563,21 +10562,19 @@ html body #app .hmcmp2 .ft{margin:auto 2px 0;padding-top:8px;font-size:11.5px;co
  html body #app .w.dkm>.inbox>.thpane:is(#zz#zz#zz#zz,div){display:flex!important;flex-direction:column;height:100%;min-height:0}
  html body #app .w.dkm>.inbox>.thpane>#msgs:is(#zz#zz#zz#zz,div){flex:1 1 auto!important;height:auto!important;max-height:none!important;min-height:120px!important}
  html body #app .w.dkm>.inbox>.thpane>:not(#msgs){flex:none}}
-/* (JD, Dec 22, mock tools/mock/dkhead) ONE DESKTOP HEADER for Markets, Baskets, Watchlist, Messages and Blotter: the title starts on the
+/* (JD, Dec 22, mock tools/mock/dkhead) ONE DESKTOP HEADER for Baskets, Watchlist, Messages and Blotter (Home and Markets keep their own banner, JD Dec 22: revert those two): the title starts on the
    content's left edge 36px under the top bar, Inter 700 on one line (44px; 38px for Watchlist, Messages, Blotter), a 15px intro line,
    34px chips, the mark 150px on the right, Watchlist's Sort and Edit on the right of the title row. Every header is at least 132px tall */
 @media(max-width:760px){html body #app .hban p.lede.dko{display:none!important}}
 @media(min-width:761px){
  html body #app :is(.wlhd,.brhd,.hhero).hban:is(#zz#zz#zz#zz#zz#zz,div){margin:36px 0 28px!important;padding:0!important;min-height:150px!important;border-radius:0!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:40px;position:relative}
- html body #app .w.hero.hubhd.hasmark.hban:is(#zz#zz#zz#zz#zz#zz,div){margin:0 auto 28px!important;padding:36px 24px 0!important;min-height:150px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:40px}
- html body #app :is(.wlhd,.brhd,.hhero,.w.hero.hubhd.hasmark).hban>:is(div,.htx):not(.wltools):is(#zz#zz#zz#zz#zz#zz,div){flex:0 1 640px;max-width:640px!important;min-width:0;margin:0!important;padding:0!important}
- html body #app :is(.wlhd,.brhd,.hhero,.w.hero.hubhd.hasmark).hban h1:is(#zz#zz#zz#zz#zz#zz,h1){font:700 44px/1.05 Inter,sans-serif!important;letter-spacing:-.025em!important;margin:0!important;white-space:nowrap!important;max-width:none!important}
+ html body #app :is(.wlhd,.brhd,.hhero).hban>:is(div,.htx):not(.wltools):is(#zz#zz#zz#zz#zz#zz,div){flex:0 1 640px;max-width:640px!important;min-width:0;margin:0!important;padding:0!important}
+ html body #app :is(.wlhd,.brhd,.hhero).hban h1:is(#zz#zz#zz#zz#zz#zz,h1){font:700 44px/1.05 Inter,sans-serif!important;letter-spacing:-.025em!important;margin:0!important;white-space:nowrap!important;max-width:none!important}
  html body #app :is(.wlhd.hban,.brhd.hban):is(.hban.hban.hban) h1:is(#zz#zz#zz#zz#zz#zz,h1){font-size:38px!important}
- html body #app :is(.wlhd,.brhd,.hhero,.w.hero.hubhd.hasmark).hban h1 br{display:none}
- html body #app :is(.wlhd,.brhd,.hhero,.w.hero.hubhd.hasmark).hban :is(p.lede,p.small):is(#zz#zz#zz#zz#zz#zz,p){font:400 15px/1.5 Inter,sans-serif!important;color:var(--mist)!important;margin:10px 0 0!important;max-width:62ch!important;text-align:left!important}
- html body #app :is(.wlhd,.brhd,.hhero,.w.hero.hubhd.hasmark).hban .hchips:is(#zz#zz#zz#zz#zz#zz,div){margin:16px 0 0!important;gap:8px!important;flex-wrap:wrap}
- html body #app :is(.wlhd,.brhd,.hhero,.w.hero.hubhd.hasmark).hban .hchips>*:is(#zz#zz#zz#zz#zz#zz,span,a,button){flex:none!important;width:auto!important;min-width:0!important;height:34px!important;box-sizing:border-box;padding:0 14px!important;align-items:center!important;border-radius:17px!important}
- html body #app .w.hero.hubhd.hasmark.hban>.hubmark:is(#zz#zz#zz#zz#zz#zz,div){flex:none!important;width:150px!important;height:150px!important;margin:0 60px 0 0!important;position:static!important;transform:none!important;align-self:center}
+ html body #app :is(.wlhd,.brhd,.hhero).hban h1 br{display:none}
+ html body #app :is(.wlhd,.brhd,.hhero).hban :is(p.lede,p.small):is(#zz#zz#zz#zz#zz#zz,p){font:400 15px/1.5 Inter,sans-serif!important;color:var(--mist)!important;margin:10px 0 0!important;max-width:62ch!important;text-align:left!important}
+ html body #app :is(.wlhd,.brhd,.hhero).hban .hchips:is(#zz#zz#zz#zz#zz#zz,div){margin:16px 0 0!important;gap:8px!important;flex-wrap:wrap}
+ html body #app :is(.wlhd,.brhd,.hhero).hban .hchips>*:is(#zz#zz#zz#zz#zz#zz,span,a,button){flex:none!important;width:auto!important;min-width:0!important;height:34px!important;box-sizing:border-box;padding:0 14px!important;align-items:center!important;border-radius:17px!important}
  html body #app .hhero.hban>.hmk:is(#zz#zz#zz#zz#zz#zz,span){order:2;flex:none;position:static!important;width:150px!important;height:150px!important;margin:0 60px 0 0!important;transform:rotate(-8deg)!important;align-self:center}
  html body #app .wlhd.hban>.wltools:is(#zz#zz#zz#zz#zz#zz,div){position:absolute!important;right:0;top:0;margin:0!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
