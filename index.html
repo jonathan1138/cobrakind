@@ -10763,7 +10763,7 @@ const IMSRC={retro:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']]
  cars:[['wikimedia','Wikimedia Commons photos (free licences, credited)']]};
 let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};IMGP.host=IMGP.host||{};
 /* (JD, Dec 20 eve) markets whose pictures are in the bucket show them by default; an admin's saved choice still wins */
-const IMGREAL=new Set(['retro','modern','pinball','pokemon','magic','pksealed','mtsealed']);
+const IMGREAL=new Set(['retro','modern','pinball','pokemon','magic','pksealed','mtsealed','hw']);
 const imgMode=mk=>IMGP.mode[mk]||(IMGREAL.has(mk)&&window.CK_IMG&&CK_IMG.base?'real':'drawn');
 /* VENDOR LINKS (Dec 9, JD): Pokémon and Magic can take their Real pictures straight from the card databases instead of our
    hosting: TCGdex (assets.tcgdex.net) and Scryfall's image CDN (cards.scryfall.io, no rate limit). Admin → Market images,
@@ -10793,10 +10793,10 @@ const IMGART={};
    (data/art/g, gm), 16 and 64 buckets by set for Pokémon and Magic (pk, mt; same sum-of-char-codes rule as d2b), and the
    whole small file for pinball and cars. A picture drawn before its piece arrives is tagged and redrawn in place when it
    lands, so the page is not rebuilt. The full files stay for the admin pages. tools/art/split_art.py rebuilds the pieces. */
-const ARTF=(mk,g)=>mk==='retro'?'g/'+g:mk==='modern'?'gm/'+g:mk==='pokemon'?'pk/'+d2b(g,16):mk==='magic'?'mt/'+d2b(g,64):mk;
+const ARTF=(mk,g)=>mk==='hw'?'hardware':mk==='retro'?'g/'+g:mk==='modern'?'gm/'+g:mk==='pokemon'?'pk/'+d2b(g,16):mk==='magic'?'mt/'+d2b(g,64):mk;
 const ARTL={},ARTP={},ARTR=new Map();let ARTI=0;
 function artReady(mk,g){if(!(imgMode(mk)==='drawn'||imgLive(mk)))return '';const f=ARTF(mk,g);if(ARTL[f])return '';
- if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
+ if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones'||mk==='hw')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
  return f}
 function artTag(h,f,fn){if(!f)return h;if(ARTR.size>6000)ARTR.delete(ARTR.keys().next().value);const k=f+'|'+(++ARTI);ARTR.set(k,fn);return h.replace(/^<([a-z0-9]+)/i,'<$1 data-art="'+k+'"')}
 function artRedraw(f){document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);ARTR.delete(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
@@ -10889,7 +10889,13 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
-function hwObj(p,j,big){return imgShow(hwObjD(p,j,big),'hw',()=>hwDraw(p,j))}
+/* (JD, Dec 22) hosted hardware photos (Wikimedia Commons, credited): <base>/hardware/<console>/<n>.webp for the 306 pieces listed in
+   data/art/hardware.json {"console:n": [author, licence, page]}; the rest keep the drawing, and a photo that fails drops back to it */
+function hwObj(p,j,big){const f=artReady('hw'),A=IMGART.hw,a=A&&A[p.key+':'+j];return artTag(imgShow(hwObjD(p,j,big),'hw',()=>hwDraw(p,j),a&&imgBase()?`${imgBase()}/hardware/${p.key}/${j}.webp`:null,a?'wikimedia':null),f,()=>hwObj(p,j,big))}
+/* under the photo on the item page, when its licence asks for credit (anything but public domain or CC0) */
+function hwCredit(p,j){const A=IMGART.hw,a=A&&A[p.key+':'+j];if(!a||/^(Public domain|CC0)$/i.test(a[1]||'')||imgMode('hw')!=='real'||!imgBase()||imgOff('hw','wikimedia'))return '';
+ const who=String(a[0]||'').replace(/^No machine-readable author provided\.\s*/i,'').replace(/\s*assumed \(based on copyright claims\)\.?/i,'').replace(/\s+,/g,',').trim();
+ return ` <span class="phcr"><a href="${esc(a[2])}" target="_blank" rel="noopener">Photo: ${who?esc(who)+', ':''}${esc(a[1])}</a></span>`}
 function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const f=artReady('pinball'),A=IMGART.pinball,a=A&&A[m.i];return artTag(imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}${big&&/c/.test(a[5]||'')?'-cab':''}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])||(big&&/c/.test(a[5]||''))?'vpinmediadb':'vps'):null)/* (JD, Dec 21) the item page shows the machine itself (cabinet render) when there is one; cards keep the backglass */,f,()=>pinObj(m,big))}
 function fkObj(m,big){return imgShow(fkObjD(m,big),'funko',()=>popDraw(m,m.l,fkNum(m)))}
 function fxObj(m,big){return imgShow(fxObjD(m,big),'funko_more',()=>popDraw(m,FXT[m.k]?FXT[m.k].n:m.l,''))}
@@ -12150,7 +12156,7 @@ async function viewAdminPinball(){
 const IMGM=[
  {k:'retro',n:'Retro video games',page:'#admin-games',kind:'Box art',src:'libretro box-art scans, then TheGamesDB',next:'The rest need IGDB (Twitch developer keys) or member photos.'},
  {k:'modern',n:'Modern video games',page:'#admin-modern',kind:'Box art',src:'libretro box-art scans, then TheGamesDB',next:'Recent Switch, Switch 2, Xbox and PS5 releases need IGDB (Twitch developer keys).'},
- {k:'hw',n:'Game hardware',page:'',kind:'Product photos',src:'none yet',next:'Consoles, controllers and add-ons have drawings only. No source chosen yet.'},
+ {k:'hw',n:'Game hardware',page:'',kind:'Product photos',src:'Wikimedia Commons (hosted, credited)',next:'306 consoles, controllers and add-ons have a photo; the rest keep their drawing. Photos that need credit show it on the item page.'},
  {k:'pinball',n:'Pinball',page:'#admin-pinball',kind:'Backglass, flyer or render',src:'virtual pinball community (vpinmediadb, VPS)',next:'The rest need an OPDB API token, or IPDB permission.'},
  {k:'arcade',n:'Arcade machines',page:'#admin-arcade',kind:'Flyer or title screen',src:'libretro-thumbnails MAME',next:'Stored, not hosted yet. Mostly obscure Japanese games are missing; member photos can fill them.'},
  {k:'phones',n:'Phones',page:'#admin-phones',kind:'Phone photos',src:'Wikimedia Commons (credited)',next:'Matched from Wikipedia articles; downloads are throttled here, so tools/art/phone_commons.py dl finishes them elsewhere. Most budget and regional models have no free photo.'},
@@ -12168,7 +12174,7 @@ async function viewAdminImages(){
  const [PND0,PNA]=await Promise.all([load('data/phones.json'),load('data/art/phones.json').catch(()=>({}))]);
  /* (JD, Dec 22) sealed photos hosted per the image pass: Pokémon 2,885, Magic 3,713 */
  const [PKS0,MTS0]=await Promise.all([load('data/pokemon_sealed.json').catch(()=>null),load('data/mtg_sealed.json').catch(()=>null)]),nP=PKS0&&PKS0.P?PKS0.P.length:0,nM=MTS0&&MTS0.P?MTS0.P.length:0;
- const T={pksealed:[nP,Math.min(nP,2885)],mtsealed:[nM,Math.min(nM,3713)],phones:[PND0.r.length,Object.keys(PNA).length],arcade:[ARD0.r.length,Object.keys(AAR).length],retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),0],pinball:[PB.length,Object.keys(P).length],
+ const T={pksealed:[nP,Math.min(nP,2885)],mtsealed:[nM,Math.min(nM,3713)],phones:[PND0.r.length,Object.keys(PNA).length],arcade:[ARD0.r.length,Object.keys(AAR).length],retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),306],pinball:[PB.length,Object.keys(P).length],
   funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,c(APK)],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),c(AMT)],cars:[CA.length,Object.keys(ACA).length]};
  const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
  const Q=st.imgq||(st.imgq={});
@@ -12327,7 +12333,7 @@ async function viewHw(key,j){
  const sib=p.hw.map((x,k)=>[x,k]).filter(([x,k])=>k!==j&&hwIsCon(x.k)===hwIsCon(h.k)).slice(0,6);
  itemPage({cat:gmCat(key),sub:hwSub(p,h),id:'hw'+key+j,crumb:`<a href="#${X.home}">${X.short}</a> / <a href="#p-${p.key}">${esc(p.name)}</a> / <a href="#p-${p.key}-hw">Hardware</a>`,
   art:uph?photoFig(uph,h.n,'Member photo'):hwObj(p,j,true),th:()=>hwObj(p,j),title:h.n,
-  lede:`${HWK[h.k]} for the ${esc(p.name)}${h.y?', '+h.y:''}.`,
+  lede:`${HWK[h.k]} for the ${esc(p.name)}${h.y?', '+h.y:''}.${uph?'':hwCredit(p,j)}`,
   facts:[['Type',HWK[h.k]],['System',p.name],['Maker',p.maker],['Released',h.y||'']].filter(x=>x[1]),
   rels:`<div class="rels"><span><b>Plays</b> <a href="#p-${p.key}">${fmt(p.games)} ${esc(p.short)} games</a></span>${sib.map(([x,k])=>`<span><a href="#hw-${p.key}-${k}">${esc(x.n)}</a></span>`).join('')}${uph?'':photoChip({id:'hw'+key+j,title:h.n,sub:hwSub(p,h),kind:'games',href:'#hw-'+key+'-'+j})}</div>`,
   CL:HWCL,condLabel:HWCL[st.cond],M:hwMarket(p,j,st.cond),Rr:hwRatings(p,j),tc:MAKERC[p.maker]||'#999',thumbKind:'gen',kindLabel:'Video game hardware',aboutLabel:HWK[h.k].toLowerCase(),
