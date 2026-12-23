@@ -4079,3 +4079,6 @@ on an older copy when he recorded it.
 
 ## 1797988753-1635 (Dec 22, evening)
 - Desktop market scroll stutter (JD). Profiling a wheel scroll on #games: 58ms of forced layout from dockDeal, run by the app MutationObserver every time a picture img was added/removed while scrolling (lazy loads, failed loads), plus a whole-page querySelectorAll in the non-passive SCROLL LOCK wheel listener on every wheel event. Now: the observer ignores changes that are only imgs / inside .hasdrw/.pkbxw and runs dockDeal at most once a frame; the wheel listener caches the open-panel lookup for 150ms. JS during a wheel scroll dropped from ~85ms to ~6ms. Check: tools/check/dec22/scrollprof.py <hash> [css].
+
+## 1797988855-d752 (Dec 22, evening)
+- Desktop item page: the links under the facts (`.ghead .rels a`: Plays … games, sibling hardware, IPDB…) are bold, green #4ADE80 in dark mode, true orange #E8590C in light mode (filter:url(#ckinv) so the flip does not change it).
