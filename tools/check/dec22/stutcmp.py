@@ -2,6 +2,7 @@
 exec(open('/tmp/bk/bx.py').read().split('\nT=r"""')[0])
 import sys,statistics
 V={'now':('',''),
+   'nopev':('#app,#band{pointer-events:none!important}',''),
    'nopane':('html[data-theme=light]::after{display:none!important}',''),
    'nofilt':('html[data-theme=light] body *{filter:none!important}',''),
    'neither':('html[data-theme=light]::after{display:none!important}html[data-theme=light] body *{filter:none!important}',''),

@@ -17,5 +17,5 @@ with sync_playwright() as pw:
     for e in ev:
         if e.get('ph')=='X' and 'dur' in e:
             tot[e['name']]+=e['dur'];cnt[e['name']]+=1
-    for k,v in tot.most_common(28):print(round(v/1000,1),'ms',cnt[k],k)
+    for k,v in tot.most_common(400):print(round(v/1000,1),'ms',cnt[k],k)
     ctx.close();b.close()

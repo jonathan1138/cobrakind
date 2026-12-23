@@ -30,7 +30,8 @@ with sync_playwright() as pw:
 '''
 open('/tmp/ldshot.py','w').write(SHOT)
 sc=[x for x in SC if flt in x[0]]
-for root,out in (('/tmp/old','/tmp/ldd/old'),('/home/claude/cobrakind','/tmp/ldd/new')):
+REF=os.environ.get('REF','/tmp/old')
+for root,out in ((REF,'/tmp/ldd/old'),('/home/claude/cobrakind','/tmp/ldd/new')):
     os.makedirs(out,exist_ok=True)
     env=dict(os.environ,CKROOT=root)
     r=subprocess.run(['python3','/tmp/ldshot.py',mode,dev,out,json.dumps(sc)],env=env,capture_output=True,text=True)

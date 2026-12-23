@@ -79,8 +79,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 **Colours and themes**
 - Navy page `--pg #0E1524`; risen cards `#18223a` dark / white light.
-- **Light mode = the dark theme inverted** (`html[data-theme=light]{filter:invert(1) hue-rotate(180deg)}`), so CSS is written in dark values. Images, `.obj`, `.pm`, `.tcob`, `.carob`, `.thumb`, `.gbox` etc. are double-inverted to keep true colours. A real-picture wrapper `.hasdrw` is double-inverted too, so its stage colour in light mode is written as the real colour (`#EDEFF3`).
-- Light-only tweaks under `html[data-theme=light]`. Light mode can't show a bright yellow (invert caps saturation).
+- **Light mode (since Dec 22 night) has no page flip.** Every colour in the CSS is `light-dark(LIGHT, DARK)`: `tools/theme/ld_compile.py` makes LIGHT exactly what the old full-page invert + hue-rotate made of DARK. CSS is still written in dark values: **after any CSS edit run `python3 tools/theme/ld_compile.py index.html`** (it only wraps colours not yet wrapped). A light-only rule under `html[data-theme=light]` can be written the old way (a pre-flip value, compiled like the rest) or as `light-dark(TRUE,TRUE)` to give an exact colour. Colours set from scripts as styles go through `LD(c)`; script-set colour variables (`--mc --gt --ac --c --tc --s1 --s2 --g1 --g2 --bd --ec`) stay plain and CSS wraps them where used (JSRAW in the compiler).
+- Pictures, drawings and a few true-colour controls are `color-scheme:dark;filter:none` in light mode (they used to be turned back with `#ckinv`), so their colours are used as written. Hero art, the map canvas and map tiles keep the old flipped look with `filter:url(#ckinv)` (the filter itself is the flip; its region is box-relative, the old 10000px region failed on phones). CSS pictures with colours inside use `var(--lduN)` with a flipped copy for light mode. `brightness()` filters are `var(--ldinv,) brightness(k) var(--ldinv,)` (inverted in light mode). Checks: `tools/theme/lddiff.py light|dark` (screenshots against a reference build, REF=dir) and `tools/style/cssdiff.py REFDIR` (computed styles).
 
 **Pictures (Dec 20)**
 - Every real picture (`.hasdrw.rok > img.rimg`) is object-fit contain, centred, on one soft neutral stage. Item page hero: 300px square stage on desktop; phones: art column 47%, picture at its own shape (like Chase cards).
@@ -174,7 +174,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 **Pictures, open**
 7. Arcade, phones and cars pictures aren't hosted (arcade zip not on JD's Mac; can be rebuilt). Drawn-mode colours still come from the old (non-USA) scans; TheGamesDB rows not checked for region.
-8. Light mode makes real pictures look a bit washed out (page invert).
+8. (fixed Dec 22 night: light mode shows real pictures and drawings in their true colours now; no page invert.)
 9. Games box art (400px wide) has no small copies (little gain); add `--folders games` if memory is still tight.
 
 **Offered, not started**
