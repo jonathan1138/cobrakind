@@ -4151,3 +4151,6 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Cost: one Set lookup per picture drawn; decode happens anyway. No change to loading or scrolling.
 - Check: tools/check/dec23/picflash.py (every frame, dark + light, open item and swipe back; run with some testimg/thumbs missing). Before: hero drawing→photo, two rows flashed on swipe back in light. After: none.
 - Not reproducible here: WebKit-only effects (Chrome can't show them). If JD still sees flashes on iPhone for items that do have small copies, next idea is holding the last list's pictures in memory while on the item page (memory cost, ask JD first).
+
+## Dec 23 08:40 — phone header on the 16px content edges
+- JD: home and main markets page, header not padded to edges like the content below. Header row was 10px left / 12px right (menu icon drawn at 20px, account circle 12px from the right). Now `@media(max-width:760px)` `header .hd` padding 6px left / 16px right: menu icon's left edge and account circle's right edge both 16px in, same as text, buttons and sheet. Whole phone header (same on every page, so nothing jumps on a slide). Desktop unchanged.
