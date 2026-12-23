@@ -4303,3 +4303,14 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - The market add chip beside the search fields (`mkAddH`) always reads "Choose Market" (was All markets / Markets), 12px with a 13px icon. Shot choose-market.png.
 - What did you pay? (`openPaid`): with no price set the box is blank (placeholder was the reference price in grey, which read as a price). Use Reference Price and the ± still start from it.
 - Artifact 1798066487-8330.
+
+## Dec 23 17:16 — batch: own listing buttons, review before selling, plurals, Tags sheet, row tag button, toast status bar, market shelves, range size
+- Your own listing page (`primary` in the listing view): Edit / Cancel (red, takes it off the market) / Manage, one row, equal widths (draft: Edit / Sell it / Manage). Test dec23/ownacts.py.
+- Selling from All my stuff (JD 16:57): the swipe has Photo, Price, Listing (`data-dredit`, edit the draft) / Sell (Unlist once up), Remove — three columns, Sell across two. An item goes on the market only from a reviewed draft: `openDraftEdit(key,next)` saving sets `mi.drOk`; `bkPubSheet` opens "Review your listing" (Save and continue → the Sell sheet) when `!mi.drOk`; the Sell sheet has an Edit listing button. Once reviewed, Sell goes straight to the Sell sheet. Tests dec23/draftsell.py; dec19b/draft.py brought up to date (swipe instead of the gone ⋯ menu, no title/description since Dec 22, phones only).
+- Plurals (JD 16:59): Trends/hot rows "1 want / 3 wants" (was inverted) and "1 sell / 3 sells" (was "N for sale"); replies, reviews, items, deals, markets, wants counts are singular at 1 across the app (25 template spots + the review counts).
+- Tags sheet (`.tagsh`) gets the same lift as What did you pay? (selectors now `:is(.pdsheet,.tagsh)`), its search a boxed field.
+- Rows: the TAGS word is gone (and its CSS); the tag button is 28px, ≥96px wide, outlined as a whole, right edge lined with the price and Public.
+- Toast and the iPhone status bar (JD 17:04 "still green"): the toast's background-color is the header's and the green is a gradient from 2px down (the status bar takes the colour at the very top); when a sheet covers the header the toast is placed absolute on the page at the header's spot instead of fixed. dec23/toastdock.py. Not verifiable here — waiting on JD's phone.
+- Market panel shelves (phones): the panel reaches the card's inner edges (margin -12 / padding 16) and each sideways shelf (`.bkexm`, `.bkexr` — both content-visibility clip — and `.bkexsc`) runs edge to edge with its first item where it was. Shot shelf-bleed.png. tabswipe, sheetdrag, stuckpos, trswipe, emptyrows, afterbar pass.
+- Collection card range (1W…All) 11px on phones.
+- Artifact 1798067812-6f05.
