@@ -4272,3 +4272,10 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Swipe Remove now carries `data-rmit` itself (the old `data-pfrm` relay to the ⋯ menu's Remove is gone, since that menu is gone).
 - One-time tip over the holdings on phones: "← Swipe left on an item for its actions ✕" (`pfSwTip`, localStorage ck-swtip).
 - Tests: tools/check/dec23/collnew.py (shot collnew-built.png), rowrm.py, dec21/rowacts.py, err. Artifact 1798060428-9ec0.
+
+## Dec 23 15:27 — one market picker, dark teal market tabs, white Join, post buttons beside Join off
+- `mkPick({sel,title,go,done})` (before viewSearch) is THE market picker: every market by kind (open ones first), Find a market box, ticks, All markets / Clear, Done. It opens over whatever sheet is in #intm: that sheet's nodes, click handler and scroll are set aside and put back on close or Done. `mkPickLabel(S,I)` gives the button words, `MKP_IC` its icon. Search's "Markets to search" now uses it (its old inline copy removed).
+- Add to <basket> sheet: an "All markets ▾" button under its search (`data-admk`, `st.addMk`, reset on a fresh Add) narrows the items to the ticked markets (`it.mks`). Test tools/check/dec23/mkpick.py (Pik: 594 → 309 Pokémon only; Search Pinball still works); baskets/add_search.py passes.
+- Dark mode, a market's own page: chosen top tab, Trends lens/centre name and every tab bar's chosen option + drag pill are the Markets page teal #2DD4BF on rgba(45,212,191,.14/.16) (the 7 dark marigold rules edited in place; light stays marigold). Explore Games/Hardware/All switch dark: teal outline, light-teal words, All filled teal. Join market (not joined) dark: white outline, white words. dec21/ruler.py expects dark rgb(45, 212, 191) now. Shot dark-teal-market.png.
+- JD 15:23 "remove, but keep closeby / commented out": the Post a want / Place a sell buttons beside Join are commented out in place (marked Dec 23 15:23), not deleted — JD's explicit exception to the clean-removal rule.
+- Artifact 1798061273-a758.
