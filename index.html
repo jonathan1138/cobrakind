@@ -10746,6 +10746,27 @@ html body #app .wlrow>.wsx.wsx3>.wsl>small:empty{display:none!important}
 /* (JD, Dec 23 "fix this blue element next to open now") the live dot before "Open now" sat inline, so its size was ignored and only its ring
    showed, as a thin bar. It is a 7px dot again, centred on the title's first line */
 html body .gpanel.glive .gld:is(#zz#zz,span){display:inline-block;width:8px;height:8px;margin:0 9px 0 2px;vertical-align:middle;position:relative;top:-2px}
+/* (JD, Dec 23 "build that tab bar change") a market's own bars match Recent / Stats (.mptf): grey track, the chosen one a raised white pill.
+   Lots (For sale / Wanted / Collections) and Reviews ("Positive Reviews" / "Negative Reviews", the green fill dropped). Trends keeps its slide ruler
+   on the same grey track; its highlight is the Trends tab's own colour (light #0A4A8C blue, dark #2DD4BF teal), a soft fill with no ring */
+html body #app :is(.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){display:flex!important;width:fit-content!important;max-width:100%;margin:0 auto 12px!important;padding:3px!important;gap:0!important;border-radius:11px!important;border:0!important;box-shadow:none!important;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))!important}
+html body #app :is(.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button{flex:none!important;width:auto!important;min-width:0!important;height:28px!important;min-height:0!important;padding:0 14px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 13px Inter,sans-serif!important;color:light-dark(#262626,#d9d9d9)!important;display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap}
+html body #app :is(.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button small{font:500 11px Inter,sans-serif!important;color:light-dark(#6b6b6b,#a8a8a8)!important;margin:0 0 0 2px!important}
+html body #app :is(.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button.on{background:light-dark(#fff,rgba(255,255,255,.16))!important;color:light-dark(#000,#fff)!important;font-weight:700!important;box-shadow:0 1px 3px light-dark(rgba(0,0,0,.22),rgba(0,0,0,.4)),0 0 0 .5px light-dark(rgba(0,0,0,.1),transparent)!important}
+html body #app .mppanel.mp-st .mpvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative}
+html body #app .mppanel.mp-st .mpvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{content:'';position:absolute;left:6px;right:6px;top:4.5px;height:34px;border-radius:11px;pointer-events:none;z-index:0}
+html[data-theme=light] body #app .mppanel.mp-st .mpvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{background:light-dark(rgba(0,0,0,.08),rgba(0,0,0,.08))}
+html:not([data-theme=light]) body #app .mppanel.mp-st .mpvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{background:light-dark(rgb(0 0 0/.08),rgba(255,255,255,.08))}
+html body #app .mppanel.mp-st .mpvw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>.mpvt{position:relative;z-index:1}
+html body #app .mppanel.mp-st .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){height:28px!important;border-radius:8px!important;box-shadow:none!important;border:0!important;z-index:2}
+html[data-theme=light] body #app .mppanel.mp-st .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:light-dark(rgba(10,74,140,.12),rgba(10,74,140,.12))!important}
+html:not([data-theme=light]) body #app .mppanel.mp-st .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:light-dark(rgb(0 117 96/.16),rgba(45,212,191,.16))!important}
+html body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font:400 13px Inter,sans-serif!important}
+html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#262626,#262626)!important}
+html:not([data-theme=light]) body #app .mppanel.mp-st .mpvt .pill:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#262626,#d9d9d9)!important}
+html body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){font-weight:700!important}
+html[data-theme=light] body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#0A4A8C,#0A4A8C)!important}
+html:not([data-theme=light]) body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#007560,#2DD4BF)!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -20342,7 +20363,7 @@ function mpRev(key,D,E,S){const C=MPCFG[key],neg=negWord(C.mk);
  if(L2DEPTH&&matchMedia('(max-width:760px)').matches){const sd=S.rvs==='u'?'u':'g',L=sd==='g'?F.g:F.u,pc=Math.round(100*F.g.length/Math.max(1,F.g.length+F.u.length));
   const avm=e=>`<i class="hmav" style="--ac:${e.ac||'#888'}" aria-hidden="true">${esc(e.ini||'')}</i>`,k=sd==='g'?'l':'r';
   const one=(r,j)=>{const {x,e,age}=r;return `<div class="mprv1 ${sd}" data-mprv="${k}${j}" role="button" tabindex="0" aria-label="Read the review of ${esc(x.t)} by ${esc(e.n)}, ${fmt(e.p||0)} agree"><div class="mprv1t">${avm(e)}<b class="rvnm">${esc(e.n)}</b><small>· ${ago(age)}</small><span class="mprv1n">▲ ${fmt(e.p||0)}</span></div><b class="mprv1i">${esc(x.t)}</b><p>${esc(revText(e,sd==='g'))}</p></div>`};
-  h=`<div class="mprvsw" role="tablist" aria-label="Which reviews">${[['g','Positive',F.g.length],['u','Negative',F.u.length]].map(([v,l,n])=>`<button type="button" role="tab" class="${v}${sd===v?' on':''}" data-mprvs="${v}" aria-selected="${sd===v}">${l}<small>${fmt(n)}</small></button>`).join('')}</div>
+  h=`<div class="mprvsw" role="tablist" aria-label="Which reviews">${[['g','Positive Reviews',F.g.length],['u','Negative Reviews',F.u.length]].map(([v,l,n])=>`<button type="button" role="tab" class="${v}${sd===v?' on':''}" data-mprvs="${v}" aria-selected="${sd===v}">${l}<small>${fmt(n)}</small></button>`).join('')}</div>
   <div class="mprv1w"><button type="button" class="pbtn" data-mpgo="rate">Write a review</button></div>`;
   if(E)return h+mpEmptyCard(MPI.talk,'review',{n1:C.n1,n2:C.n2,min:MPMIN},[['rate','Write the first review']])+mpThanks();
   h+=`<div class="mprv1l">${L.slice(0,S.rshown).map(one).join('')||`<p class="mpmeta">No ${sd==='g'?'positive':'negative'} reviews yet.</p>`}</div>`;

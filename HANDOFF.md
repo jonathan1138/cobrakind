@@ -4198,3 +4198,9 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23 11:25 — "Open now" live dot
 - `.gpanel.glive .gld` was an inline span, so its 7px size was ignored and only its 3px ring showed as a thin bar beside the title (both modes). Now inline-block 8px, vertically centred, 9px gap.
+
+## Dec 23 11:35 — market tab bars matched to Recent (built)
+- Lots `.mplseg` and Reviews `.mprvsw` now look like Recent/Stats `.mptf`: grey track r11 p3, buttons 28px 13px, chosen = white raised pill bold (dark: white .16). Reviews labels are "Positive Reviews" / "Negative Reviews" (JD's words), green fill gone.
+- Trends ruler: same grey track (mpvw::before, top 4.5px h34 r11, behind .mpvt z1), lens is a soft fill r8 h28 with no ring in the Trends tab colour (light rgba(10,74,140,.12), dark rgba(45,212,191,.16)); names 13px #262626/#d9d9d9, chosen bold #0A4A8C / #2DD4BF. Hub ruler on the home page unchanged.
+- Gotcha: ld_compile treats plain colours as dark values and derives light ones; a rule only for light mode must write light-dark(V,V) or it gets the flipped colour (fixed here).
+- tools/check/dec21/ruler.py colour expectation updated to today's ruler colours (it was stale: failed on the previous build too). ruler/trswipe/noflash 0, err clean.
