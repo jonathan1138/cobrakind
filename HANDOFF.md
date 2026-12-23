@@ -4107,3 +4107,9 @@ on an older copy when he recorded it.
 ## 1797991321-093d (Dec 22, evening)
 - Light mode Explore switch (.xsw): the Messages bell colour as it shows in light mode (#FF7378; selected = that fill with dark text, others coral text, coral edge), was red #C62828.
 - Mock of blues for the light-mode ruler (selected tab and selected Trends chip): tools/mock/rulerblue (now sky #6DA2EA, A cobalt #2563EB, B royal #1D4ED8, C ocean #1769AA, D navy #1E3A8A, E steel #3D6A9C, F deep teal #0E6B8A). Waiting on JD. Note: in light mode those colours are set pre-flip (dark #276CC3 shows as the sky blue); to show a chosen colour as is, use filter:url(#ckinv) or set its pre-flip value.
+
+## 1797992371-036f (Dec 22, evening)
+- Light mode ruler blue = B Royal #1D4ED8, shown as is with filter:url(#ckinv): .mptabs>.pill.on, :is(.mpvt,.hubvt) .pill.cen, :is(.mpvw,.hubvw) .mplens (the lens is an <i>; #band is outside #app).
+- Welcome page (#welcome) Basket Management System sample panel white in light mode (pre-flip #000).
+- Desktop welcome hero: .lede margin-top 1lh under "Finally. Both sides." (was 10px); phones unchanged.
+- Recent stutter: the idle art fill now waits while anything scrolls (window.__ckScrT from one capture scroll listener). Early-scroll long frames 45 -> 25 (tools/check/dec22/stutcmp.py; light mode with the arg light). Light mode is about 1.5x the cost of dark (full-page backdrop-filter pane). Removing html:has rules or all :has rules showed no clear gain in headless; invalidation trace (tools/check/dec22/inval.py) shows image error/fallback class changes and SVG drawing as the main style/layout churn; layers.py shows the page is one big root layer.

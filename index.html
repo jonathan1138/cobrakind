@@ -10647,7 +10647,7 @@ html body #app .mprec .bkexr{content-visibility:auto;contain-intrinsic-size:auto
 html body #app .brgrp>.brlab:has(.xsw):is(#zz#zz#zz#zz#zz#zz,p){justify-content:flex-start!important;margin-bottom:14px!important;padding-top:2px}
 html body #app .brgrp>.brlab>.xsw:is(#zz#zz#zz#zz#zz#zz,span){margin-left:14px!important}
 /* (JD, Dec 22) light mode: the Basket Management System sample card uses the real All my stuff card's light-mode colours */
-html[data-theme=light] body #app .hmcmp.hmcmp2:is(#zz#zz#zz#zz#zz#zz,div){background:#1a1b1f!important}
+html[data-theme=light] body #app .hmcmp.hmcmp2:is(#zz#zz#zz#zz#zz#zz,div){background:#000!important}
 html[data-theme=light] body #app .hmcmp2 .all:is(#zz#zz#zz#zz#zz#zz,div){background:color-mix(in srgb,var(--ckm) 15%,var(--pg))!important;border-color:color-mix(in srgb,var(--ckm) 30%,transparent)!important}
 html[data-theme=light] body #app .hmcmp2 .all .bt .pf:is(#zz#zz#zz#zz#zz#zz,i){background:rgb(239,151,83)!important;color:#0b0a08!important}
 html[data-theme=light] body #app .hmcmp2 .all .bt .sl:is(#zz#zz#zz#zz#zz#zz,i){background:rgb(161,241,251)!important;color:#0b0a08!important}
@@ -10656,6 +10656,13 @@ html[data-theme=light] body #app .hmcmp2 .all .bt .sl:is(#zz#zz#zz#zz#zz#zz,i){b
 html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz,span){background:rgba(255,115,120,.1)!important;box-shadow:inset 0 0 0 1px rgba(255,115,120,.55)!important}
 html[data-theme=light] body .xsw button:is(#zz#zz#zz#zz#zz,button){color:#E8545A!important}
 html[data-theme=light] body .xsw button.on:is(#zz#zz#zz#zz#zz,button){background:#FF7378!important;color:#3a0b0e!important;box-shadow:0 1px 3px rgba(0,0,0,.2)!important}
+/* (JD, Dec 22) light mode ruler blue = B Royal #1D4ED8, shown as is (turned back from the light-mode flip with #ckinv):
+   the chosen market tab, the chosen Trends / view chip and its lens */
+html[data-theme=light] body .mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){filter:url(#ckinv);color:#1D4ED8!important;background:rgba(29,78,216,.1)!important}
+html[data-theme=light] body :is(.mpvt,.hubvt) .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){filter:url(#ckinv);color:#1D4ED8!important;font-weight:600}
+html[data-theme=light] body :is(.mpvw,.hubvw) .mplens:is(#zz#zz#zz#zz#zz,i){filter:url(#ckinv);background:rgba(29,78,216,.09)!important;box-shadow:inset 0 0 0 1px rgba(29,78,216,.5)!important}
+/* (JD, Dec 22) desktop home: one line of space (the intro's line height) under "Finally. Both sides." (was 10px); phones unchanged */
+@media (min-width:761px){html body #app .hmhub .lede:is(#zz#zz#zz#zz#zz#zz,p){margin-top:1lh!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -19962,11 +19969,13 @@ async function mpMount(key){const el=$('#band');if(!el)return;BAND=null;const C=
  /* (JD, Dec 18 speed) pictures past the first three of a shelf are drawn only when their shelf comes near the screen, and then
     only the cards near the shelf's visible part: before, every shelf drew its next cards straight away (each shelf scroller
     counted as on screen), which tripled the drawings on the page and made every layout slow */
+ /* (JD, Dec 22 pm) the idle drawing waits while the page or a shelf is scrolling (it made early scrolls worse) */
+ if(!window.__ckScrL){window.__ckScrL=1;addEventListener('scroll',()=>{window.__ckScrT=performance.now()},{passive:true,capture:true})}
  /* (JD, Dec 22 stutter) one card's picture drawn in place of its placeholder; besides the drawing as shelves come near, the rest are
     drawn in idle moments after the tab opens (a few at a time), so scrolling Recent doesn't keep adding drawings while it moves */
  const drawAl=t=>{if(!t.isConnected||!t.dataset||!t.dataset.al)return;const x=S._art&&S._art.get(t.dataset.al);let a='';try{a=x&&x.th?svgU(x.th()):''}catch(e){}if(!a&&x)a=`<span class="rgen" style="--gt:${GTINT[hash(x.t||'')%GTINT.length]}">${esc((x.t||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`;const w=document.createElement('span');w.className='mpartf';w.innerHTML=a;t.replaceWith(w);if(x)(window.__ckart||(window.__ckart=new Set())).add(x.href)};
  if(S._art&&S._art.size){const RIC=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60));
-  const fill=dl=>{if(!el.isConnected)return;const L=el.querySelectorAll('.mprec [data-al]');let n=0;for(const t of L){if(n>=6||dl.timeRemaining()<3)break;drawAl(t);n++}if(L.length>n)RIC(fill,{timeout:1500})};
+  const fill=dl=>{if(!el.isConnected)return;if(performance.now()-(window.__ckScrT||0)<450){setTimeout(()=>RIC(fill,{timeout:1500}),450);return}const L=el.querySelectorAll('.mprec [data-al]');let n=0;for(const t of L){if(n>=6||dl.timeRemaining()<3)break;drawAl(t);n++}if(L.length>n)RIC(fill,{timeout:1500})};
   setTimeout(()=>RIC(fill,{timeout:1500}),900)}
  if(S._art&&S._art.size&&'IntersectionObserver' in window){const pn=el.querySelector('.mppanel');
   const near=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const sc=en.target;near.unobserve(sc);
