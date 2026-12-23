@@ -4259,3 +4259,9 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Dark mode market cards (Stats lists like Top risers/fallers, charts): card outline raised to rgba(255,255,255,.12); the first `.mph2` title strip is #18233F with radius 14 14 0 0 and draws the outline round its top and sides (its fill used to hide the card's outline and matched the page). Light mode unchanged. Test tools/check/dec23/cardhead.py, shot tools/mock/dec23/dark-card-headers.png.
 - Send button on every bid / sell sheet (`#intm .sheet.isbid/.issell .pgo[data-send]`, basket offer included): full colour instead of the page-mixed --mbuy/--msell. Dark: gold #F5B82E / dark text, cyan #67E8F9 / dark text. Light: #A35A00 / white, #00687F / white. Disabled keeps the old dim look. Test tools/check/dec23/offerbtn.py (#coll-b1 buy, #coll-l3 sell), shot offer-buttons-built.png.
 - Artifact 1798057629-8938.
+
+## Dec 23 15:01 — holdings swipe 2x2, Remove always asks; mocks for calmer rows and card
+- All my stuff rows with four swipe actions show them two over two (`.pfra:has(>.pfx:nth-child(4))` grid 78px×2): Photo / Price on top, Sell (says Listing once the item is up) / Remove below. Covers everything in the row ⋯ menu (Price paid, Photos, Listing/Sell, Remove) so ⋯ can go if JD picks the row mock.
+- Remove (`[data-rmit]`) always asks now: "Remove <name>?" Keep it / Remove (All my stuff with no other baskets, and plain baskets); the existing other-baskets and last-item prompts stay. Test tools/check/dec23/rowrm.py (also shoots swipe2x2-dark/light.png); rowacts still passes.
+- Mocks waiting on JD (tools/mock/dec23/cleaner.py → collcard/card-simple.png, rows-simple.png): card without "N of N on your profile", ⋯ beside the gear, bottom Stats / Manage / Add in the Add style (two colourings); rows without ⋯, plain white Public switch, quiet "+ Price paid"/Paid, no "· N wants" (Rows 2 also drops "sold …" and the switch).
+- Artifact 1798059673-cb5d.
