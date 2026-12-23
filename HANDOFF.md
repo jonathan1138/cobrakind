@@ -4195,3 +4195,6 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - So Safari's flash is invisible to JS state (elements are complete). v2 measures how long img.decode() takes for each newly shown picture (>12 ms logged as "decode N ms (fresh|parked|copy)") — in Chrome fresh elements take 33–53 ms, i.e. a few blank frames in Safari is plausible — and the REC badge now marks "*** I SAW A FLASH ***" on tap; the log opens from a small "log" button above it. Drawing notes now only count pictures loaded before the step.
 - Next: JD records again, tapping REC the moment it flashes.
 - 11:25 mock tools/mock/dec23/tabbars-matched.png (tabbars.py): Lots (.mplseg), Reviews (.mprvsw, green dropped) and Trends ruler (.mpvt, lens hidden, chosen name = white pill) restyled like Recent/Stats .mptf (grey track rgba(0,0,0,.08) r11 p3, white pill r8 h28 700 13px). Top 100 has no bar (filters). Waiting on JD.
+
+## Dec 23 11:25 — "Open now" live dot
+- `.gpanel.glive .gld` was an inline span, so its 7px size was ignored and only its 3px ring showed as a thin bar beside the title (both modes). Now inline-block 8px, vertically centred, 9px gap.
