@@ -10774,6 +10774,11 @@ html:not([data-theme=light]) body #app .mppanel.mp-st .mpvt .pill.cen:is(#zz#zz#
    the sheet pinned (a moment after the page opens), then the pinned rule's -14px / 14px; the cards jumped 14px wider. The list has the
    pinned sides from the start */
 @media(max-width:760px){html body .pfw>.pfh:not(.mppin)>.pfscroll{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}}
+/* (JD, Dec 23) the pill that follows the finger in a tab's own bar (Stats, Lots, Reviews), the same look as the chosen one */
+html body #app :is(.mptf,.mplseg,.mprvsw).segdrag:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative}
+html body #app :is(.mptf,.mplseg,.mprvsw).segdrag>.segind{position:absolute;left:0;top:3px;bottom:3px;border-radius:8px;pointer-events:none;z-index:0;background:light-dark(#fff,rgba(255,255,255,.16));box-shadow:0 1px 3px light-dark(rgba(0,0,0,.22),rgba(0,0,0,.4)),0 0 0 .5px light-dark(rgba(0,0,0,.1),transparent);will-change:transform}
+html body #app :is(.mptf,.mplseg,.mprvsw).segdrag>button:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){position:relative;z-index:1}
+html body #app :is(.mptf,.mplseg,.mprvsw).segdrag>button.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){background:transparent!important;box-shadow:none!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -10990,19 +10995,11 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
     parked (up to 120, newest kept), and a new one with the same address takes the parked element's place, already loaded and decoded,
     so it paints in the same frame. Removals are handled before additions, so a redraw reuses the pictures it just replaced */
  PK=new Map(),park=i=>{if(i.__ckx||i.isConnected)return;const u=i.getAttribute('src');if(!u||!i.complete||!i.naturalWidth)return;PK.delete(u);PK.set(u,i);if(PK.size>120)PK.delete(PK.keys().next().value)},
- /* (JD, Dec 23 video: after a swipe back a few thumbnails were empty for one frame) the page coming back is drawn while the picture of
-    it underneath (.ckunder, decoded ahead of time) is still there for two frames, so its pictures are still on the page and not parked.
-    The new page takes those: the loaded element moves up into the new page and the new, empty one goes into the picture underneath,
-    which is covered and about to be removed */
- UQ=u=>{if(!UM){UM=new Map();const U=document.querySelector('.ckunder');if(U)for(const i of U.querySelectorAll('img.rimg')){const s=i.getAttribute('src');if(s&&i.complete&&i.naturalWidth&&!UM.has(s))UM.set(s,i)}}const x=UM.get(u);if(x)UM.delete(u);return x&&x.isConnected?x:null},
- reuse=n=>{if(n.__ckx)return n;if(n.__ckre){n.__ckre=0;return n}const u=n.getAttribute('src');if(!u)return n;let o=PK.get(u);
-  if(false&&(!o||o.isConnected)&&n.parentNode&&!n.closest('.ckunder,.ckpushl')){const x=UQ(u);if(x&&x!==n){const p=x.parentNode,nx=x.nextSibling;
-   for(const at of [...x.attributes])if(!n.hasAttribute(at.name))x.removeAttribute(at.name);for(const at of n.attributes)if(x.getAttribute(at.name)!==at.value)x.setAttribute(at.name,at.value);
-   n.__ckx=1;x.__ckre=1;x.__mv='copy';n.replaceWith(x);if(p)p.insertBefore(n,nx);return x}}
+ reuse=n=>{if(n.__ckx)return n;if(n.__ckre){n.__ckre=0;return n}const u=n.getAttribute('src');if(!u)return n;const o=PK.get(u);
   if(!o||o===n||o.isConnected||!n.parentNode)return n;PK.delete(u);
   for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);for(const at of n.attributes)if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
   n.__ckx=1;o.__ckre=1;o.__mv='parked';n.replaceWith(o);return o};
- let UM=null;new MutationObserver(ms=>{UM=null;for(const m of ms)for(const n of m.removedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))park(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(park)}
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))park(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(park)}
   const tN=performance.now(),mk=i=>{i.__ins=tN;return i};
   for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.isConnected)continue;if(n.matches&&n.matches('img.rimg'))up(mk(reuse(n)));else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(i=>up(mk(reuse(i))))}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
@@ -21330,26 +21327,35 @@ async function routePush(back){const B=document.body;pushing=1;pushT=performance
    if(k<1){requestAnimationFrame(step);return}if(go&&tgt){tgt.click()}clean()};
   requestAnimationFrame(step)};
  addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{clean()},{passive:true})})();
-/* (JD, Dec 23 "please have swipe to change in each tab") phones: inside Recent, Stats, Lots and Reviews a sideways swipe moves that tab's own
-   bar one step (1D, 1W, 1M...; For sale, Wanted, Collections; Positive, Negative Reviews), the way Trends moves its ruler. Swipe left for the next,
-   right for the one before. The panel itself stays still; a swipe past a third of the way, or a flick, changes it. Not from the
-   back-swipe edge, the bar itself, menus, inputs, or anything that scrolls sideways (Recent's shelves) */
+/* (JD, Dec 23 "swipe to change in each tab", then "have the drag contextual and move with swipe until user locks it in with let go") phones:
+   inside Stats, Lots and Reviews a sideways swipe moves that tab's own bar one step (1D, 1W, 1M...; For sale, Wanted, Collections; Positive,
+   Negative Reviews), the way Trends moves its ruler. While the finger is down the bar's white pill slides from the chosen one toward the next
+   with the finger (the page itself stays still); let go once it has gone far enough (44px, and a third of the way), or flick, and it settles there and the view changes,
+   otherwise it slides back. Swipe left for the next, right for the one before. Recent has none: its sideways shelves need the swipe.
+   Not from the back-swipe edge, the bar itself, menus or inputs */
 (()=>{let S=null;const BAR='.mptf,.mplseg,.mprvsw';
- /* a box that scrolls sideways (overflow-x auto makes overflow-y auto too, so that can't be the test: it is one that doesn't scroll down) */
- const side=(el,stop)=>{for(let e=el;e&&e!==stop;e=e.parentElement){if(e.scrollWidth>e.clientWidth+16&&e.scrollHeight<=e.clientHeight+2){const x=getComputedStyle(e).overflowX;if(x==='auto'||x==='scroll')return true}}return false};
- const lean=(pn,x,anim)=>{pn.style.transition=anim?'transform .2s cubic-bezier(.2,.8,.2,1)':'none';pn.style.transform=x?`translate3d(${x}px,0,0)`:''};
+ /* the moving pill: drawn in the bar's own white-pill look, under the names; the chosen name's own pill is hidden while it moves */
+ const box=(bar,b)=>{const r=bar.getBoundingClientRect(),q=b.getBoundingClientRect();return [q.left-r.left,q.width]};
+ const put=(o,f)=>{const a=o.ca,z=o.N?o.na:o.ca;o.ind.style.transform=`translate3d(${a[0]+(z[0]-a[0])*f}px,0,0)`;o.ind.style.width=(a[1]+(z[1]-a[1])*f)+'px'};
+ const stop=o=>{if(o.ind)o.ind.remove();o.bar.classList.remove('segdrag')};
  addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1||innerWidth>760||drawerOn||pushing)return;const t=e.touches[0],g=e.target;if(t.clientX<=48||!g.closest)return;
-  const pn=g.closest('body>#app .hotb.mpb>.mppanel');if(!pn||pn.classList.contains('mp-st'))return;const bar=pn.querySelector(BAR);if(!bar)return;
-  if(g.closest(BAR+',input,select,textarea,[contenteditable],.mplmenus,.mpsel,.mprec .bkexr,.bkexsc')||side(g,pn))return;
-  S={x0:t.clientX,y0:t.clientY,pn,bar,lock:0,pts:[{x:t.clientX,t:e.timeStamp}],f:0,N:null}},{passive:true});
+  const pn=g.closest('body>#app .hotb.mpb>.mppanel');if(!pn||!pn.matches('.mp-act,.mp-lots,.mp-rv'))return;const bar=pn.querySelector(BAR);if(!bar)return;
+  if(g.closest(BAR+',input,select,textarea,[contenteditable],.mplmenus,.mpsel'))return;
+  S={x0:t.clientX,y0:t.clientY,bar,lock:0,pts:[{x:t.clientX,t:e.timeStamp}],f:0,N:null}},{passive:true});
  addEventListener('touchmove',e=>{if(!S)return;const t=e.touches[0],dx=t.clientX-S.x0,dy=t.clientY-S.y0;
-  if(!S.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){S=null;return}S.lock=1;const B=[...S.bar.querySelectorAll('button')];S.B=B;S.c=B.findIndex(b=>b.classList.contains('on'))}
+  if(!S.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>=Math.abs(dx)*.9){S=null;return}
+   const B=[...S.bar.querySelectorAll('button')],c=B.findIndex(b=>b.classList.contains('on'));if(c<0){S=null;return}
+   S.lock=1;S.B=B;S.c=c;S.ca=box(S.bar,B[c]);S.ind=document.createElement('i');S.ind.className='segind';S.ind.setAttribute('aria-hidden','true');S.bar.appendChild(S.ind);S.bar.classList.add('segdrag')}
   if(e.cancelable)e.preventDefault();S.pts.push({x:t.clientX,t:e.timeStamp});if(S.pts.length>5)S.pts.shift();
-  S.N=S.B[S.c+(dx<0?1:-1)]||null;S.f=Math.min(1,Math.abs(dx)/120);
-  /* (JD, Dec 23 11:56 "do not allow page to move ... when swiping") the panel stays still under the finger: no lean */},{passive:false});
+  const N=S.B[S.c+(dx<0?1:-1)]||null;if(N!==S.N){S.N=N;S.na=N?box(S.bar,N):null}
+  S.dx=Math.abs(dx);if(N){const d=Math.max(40,Math.abs(S.na[0]+S.na[1]/2-(S.ca[0]+S.ca[1]/2)));S.f=Math.min(1,S.dx/d);put(S,S.f)}
+  else{S.f=0;S.ind.style.transform=`translate3d(${S.ca[0]-Math.sign(dx)*Math.min(6,Math.abs(dx)*.05)}px,0,0)`;S.ind.style.width=S.ca[1]+'px'}},{passive:false});
  const end=()=>{const o=S;S=null;if(!o||!o.lock)return;const a=o.pts[0],z=o.pts[o.pts.length-1],v=o.pts.length>1?Math.abs(z.x-a.x)/Math.max(1,z.t-a.t):0;
-  if(o.N&&(o.f>=.35||(v>.4&&o.f>.1)))o.N.click()};
- addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(S&&S.pn){S.pn.style.transform=''}S=null},{passive:true})})();
+  /* a step counts once the finger has gone far enough to mean it (at least 44px, and a third of the way on a wide bar), or flicked */
+  const go=!!o.N&&((o.f>=.35&&o.dx>=44)||(v>.4&&o.dx>=24)),from=o.f,to=go?1:0,t0=performance.now(),D=160;
+  const step=now=>{const k=Math.min(1,(now-t0)/D),q=1-Math.pow(1-k,3);if(o.N)put(o,from+(to-from)*q);else put(o,0);
+   if(k<1){requestAnimationFrame(step);return}if(go)o.N.click();stop(o)};requestAnimationFrame(step)};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(S&&S.lock)stop(S);S=null},{passive:true})})();
 /* (JD, Dec 17 pm) the Join bar and bottom docks are only ever pinned (absolute, so they ride with the page) during a swipe back. If a pin
    is ever left behind, the bar scrolls up the page and floats above the tab bar: free it as soon as no page move is running */
 (()=>{let t=0;const busy=()=>{const B=document.body.classList;return pushing||B.contains('ckback')||B.contains('cklanding')||B.contains('ckpushing')||B.contains('ckdraw')};
