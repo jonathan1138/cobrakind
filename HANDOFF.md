@@ -4037,3 +4037,6 @@ on an older copy when he recorded it.
 - Welcome page intro (`.hmc1`): added "The first of its kind two-sided marketplace for everything you want or have to sell."
 - Mock for restyling the desktop market tab-row Post a want / Place a sell (`.bdock.bcorner`): tools/mock/postbtn/ (options A pills, B tinted pills, C tiles, D one pill on the right). Waiting on JD's pick.
 - Still open: Messages→chat page slide on iPhone draws the incoming chat shifted up over the header (JD video Dec 22 17:59). Chromium won't reproduce; the picture is taken when the header's bottom reads ≤0 and app top is about -100 (old docked scroll). Next idea: in routePush, scrollTo(0,0) and measure from the new page's intended scroll before ckPic('ckpushn').
+
+## 1797984759-686f (Dec 22, evening)
+- Desktop market boards: Post a want / Place a sell in the tab row corners are now option B of tools/mock/postbtn — tinted pills (colour in text and outline, 14% wash, + and tag icons via mask), 38px, level with the tabs, 16px in from the board edge. Corner mode now needs 170px of room (was 140); narrower falls back to the bottom strip as before. Light mode: overrode the `.hotb.mpb>.bdock>div{background:#000}` light rule for the corner boxes.

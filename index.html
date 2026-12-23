@@ -10507,6 +10507,25 @@ html body #app .mptabs>.pill[data-mpt=top]:is(#zz#zz#zz#zz#zz#zz#zz,button)::bef
 html body .mptabs:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){grid-template-columns:repeat(6,minmax(84px,1fr))!important;width:min(600px,100%)!important;max-width:600px;margin-left:auto!important;margin-right:auto!important}
 html body .mptabs>.pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){font-size:12.5px!important;padding:8px 0 7px!important}
 }
+/* (JD, Dec 22, mock tools/mock/postbtn option B) desktop market boards: Post a want / Place a sell in the tab row's corners are tinted
+   pills, colour in the text and outline with a light wash behind (like the Most wanted chip), level with the tabs, with a + and a tag icon */
+html body #band .hascorner>.bcorner>div:is(#zz#zz#zz#zz#zz,div){width:auto;align-items:center}
+html body #app #band .hotb.mpb.hascorner>.bdock.bcorner>div:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background:transparent!important}
+html body #band .hascorner>.bcorner>div:first-child:is(#zz#zz#zz#zz#zz,div){left:16px}
+html body #band .hascorner>.bcorner>div:last-child:is(#zz#zz#zz#zz#zz,div){right:16px}
+html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button){--pc:#F5B82E;width:auto!important;height:38px!important;min-height:38px!important;padding:0 16px 0 14px!important;border-radius:19px!important;border:0!important;
+ background:color-mix(in srgb,var(--pc) 14%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 50%,transparent)!important;color:var(--pc)!important;
+ display:inline-flex!important;align-items:center;justify-content:center;gap:7px;flex-direction:row!important;white-space:nowrap;transition:background-color .15s}
+html body #band .hascorner>.bcorner button.b:is(#zz#zz#zz#zz#zz,button){--pc:#67E8F9}
+html body #band .hascorner>.bcorner.rt button.a:is(#zz#zz#zz#zz#zz,button){--pc:var(--like,#F5B82E)}
+html body #band .hascorner>.bcorner.rt button.b:is(#zz#zz#zz#zz#zz,button){--pc:var(--dislike,#67E8F9)}
+html body #band .hascorner>.bcorner button:hover:is(#zz#zz#zz#zz#zz,button){background:color-mix(in srgb,var(--pc) 22%,transparent)!important}
+html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button) b{font:600 13px/1 Inter,sans-serif!important;color:inherit!important;white-space:nowrap}
+html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button) :not(b){display:none!important}
+html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button)::before{content:"";flex:none;width:15px;height:15px;background:currentColor;
+ -webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat;
+ --pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+html body #band .hascorner>.bcorner button.b:is(#zz#zz#zz#zz#zz,button)::before{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12V4h8l9 9-8 8z'/%3E%3Ccircle cx='7.5' cy='8.5' r='1.3'/%3E%3C/svg%3E")}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app :is(.bkw2,.pfw,.bkx) :not(svg):not(svg *):not(.hasdrw):not(.hasdrw *):not(.clhead h1):is(#zz#zz#zz#zz#zz#zz,*){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -20724,7 +20743,7 @@ function dockDeal(){const band=$('#band');if(!band)return;const f=band.querySele
  if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock','hascorner')}return}
  /* desktop with room beside the centred tabs: the two buttons sit in the board's top corners instead of a bottom strip */
  const tb=f.querySelector(':scope>.lmtabs');let room=0;if(tb&&matchMedia('(min-width:761px)').matches){room=Math.round(tb.getBoundingClientRect().left-f.getBoundingClientRect().left)}
- const corner=room>=140,cw=Math.min(124,room-40);
+ const corner=room>=170/* (JD, Dec 22) the tinted pills need about 150px */,cw=Math.min(124,room-40);
  const key=src.innerHTML+(corner?'|c'+cw+'|'+tb.offsetTop:'')+(matchMedia('(max-width:760px)').matches?'|j':'');let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
  d=document.createElement('div');d.className='bdock'+(corner?' bcorner':'')+(src.classList.contains('rt')?' rt':'');d.dataset.k=key;
  if(!corner&&matchMedia('(max-width:760px)').matches){const rt=src.classList.contains('rt'),cr=app.querySelector('.crumb'),cat=cr?cr.textContent.split('/').pop().trim():'';d.classList.add('bjoin');const w=document.createElement('div'),c=document.createElement('button');c.type='button';c.className='joinrow'+(rt?' rt':'');
