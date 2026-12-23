@@ -10733,7 +10733,7 @@ const BRC={};
 /* (JD, Dec 21 "the app drags everywhere") the catalog is ~20 MB of data files and was downloaded again every time the app opened:
    on a weak connection every page waited in line behind it. Each file is now kept on the phone (Cache Storage) after its first download
    and read from there next time. Bump CKDV whenever files under data/ change, so phones fetch the new ones */
-const CKDV='ck-data-1';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
+const CKDV='ck-data-2';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
 const ckCacheGet=u=>ckCO().then(c=>c?c.match(u):null).then(r=>r?r.json():undefined).catch(()=>undefined);
 const ckCachePut=(u,r)=>{ckCO().then(c=>c&&c.put(u,r)).catch(()=>{})};
 const load=u=>cache[u]||(cache[u]=ckCacheGet(u).then(j=>j!==undefined?j:(function get(n){return fetch(u,n?{cache:'reload'}:undefined).then(r=>{if(!r.ok)throw new Error(u);try{ckCachePut(u,r.clone())}catch(e){}return r.json()}).catch(e=>{if(n<2)return new Promise(ok=>setTimeout(ok,700*(n+1))).then(()=>get(n+1));throw e})})(0)).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}).catch(e=>{delete cache[u];throw e}));
@@ -10758,12 +10758,13 @@ const CODE={odyssey:'ODY',channel_f:'CHF',studio2:'ST2',atari2600:'A2600',astroc
 const IMSRC={retro:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']],modern:[['libretro','libretro box-art scans'],['tgdb','TheGamesDB']],
  pinball:[['vpinmediadb','vpinmediadb: backglass, flyer and cabinet'],['vps','Virtual Pinball Spreadsheet: B2S screens and playfield renders']],
  arcade:[['libretro','libretro-thumbnails MAME: flyers and title screens']],
+ handheld:[['libretro','libretro-thumbnails Handheld Electronic Game: front scans']],
  phones:[['wikimedia','Wikimedia Commons photos (free licences, credited)']],
  pokemon:[['tcgdex','TCGdex card scans']],magic:[['scryfall','Scryfall card scans'],['scryfall-standin','Scryfall English stand-ins for foreign printings']],
  cars:[['wikimedia','Wikimedia Commons photos (free licences, credited)']]};
 let IMGP=(()=>{try{return JSON.parse(localStorage.getItem('ck-imgp'))||{}}catch(e){return {}}})();IMGP.mode=IMGP.mode||{};IMGP.off=IMGP.off||{};IMGP.host=IMGP.host||{};
 /* (JD, Dec 20 eve) markets whose pictures are in the bucket show them by default; an admin's saved choice still wins */
-const IMGREAL=new Set(['retro','modern','pinball','pokemon','magic','pksealed','mtsealed','hw']);
+const IMGREAL=new Set(['handheld','retro','modern','pinball','pokemon','magic','pksealed','mtsealed','hw']);
 const imgMode=mk=>IMGP.mode[mk]||(IMGREAL.has(mk)&&window.CK_IMG&&CK_IMG.base?'real':'drawn');
 /* VENDOR LINKS (Dec 9, JD): Pokémon and Magic can take their Real pictures straight from the card databases instead of our
    hosting: TCGdex (assets.tcgdex.net) and Scryfall's image CDN (cards.scryfall.io, no rate limit). Admin → Market images,
@@ -10796,7 +10797,7 @@ const IMGART={};
 const ARTF=(mk,g)=>mk==='hw'?'hardware':mk==='retro'?'g/'+g:mk==='modern'?'gm/'+g:mk==='pokemon'?'pk/'+d2b(g,16):mk==='magic'?'mt/'+d2b(g,64):mk;
 const ARTL={},ARTP={},ARTR=new Map();let ARTI=0;
 function artReady(mk,g){if(!(imgMode(mk)==='drawn'||imgLive(mk)))return '';const f=ARTF(mk,g);if(ARTL[f])return '';
- if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones'||mk==='hw')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
+ if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones'||mk==='handheld'||mk==='hw')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
  return f}
 function artTag(h,f,fn){if(!f)return h;if(ARTR.size>6000)ARTR.delete(ARTR.keys().next().value);const k=f+'|'+(++ARTI);ARTR.set(k,fn);return h.replace(/^<([a-z0-9]+)/i,'<$1 data-art="'+k+'"')}
 function artRedraw(f){if(f==='hardware')document.querySelectorAll('[data-hwcr]').forEach(el=>{const [k,j]=el.getAttribute('data-hwcr').split(':');const p=window.PK&&PK[k]||(typeof PK!=='undefined'?PK[k]:null);if(!p){el.remove();return}const h=hwCredit(p,+j);if(h)el.outerHTML=h.trim();else el.remove()});document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);ARTR.delete(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
@@ -12158,6 +12159,7 @@ const IMGM=[
  {k:'modern',n:'Modern video games',page:'#admin-modern',kind:'Box art',src:'libretro box-art scans, then TheGamesDB',next:'Recent Switch, Switch 2, Xbox and PS5 releases need IGDB (Twitch developer keys).'},
  {k:'hw',n:'Game hardware',page:'',kind:'Product photos',src:'Wikimedia Commons (hosted, credited)',next:'306 consoles, controllers and add-ons have a photo; the rest keep their drawing. Photos that need credit show it on the item page.'},
  {k:'pinball',n:'Pinball',page:'#admin-pinball',kind:'Backglass, flyer or render',src:'virtual pinball community (vpinmediadb, VPS)',next:'The rest need an OPDB API token, or IPDB permission.'},
+ {k:'handheld',n:'Handheld electronic games',page:'#admin-handheld',kind:'Front scan',src:'libretro-thumbnails Handheld Electronic Game',next:'18 front scans; the rest use the drawn device. Member photos can fill them.'},
  {k:'arcade',n:'Arcade machines',page:'#admin-arcade',kind:'Flyer or title screen',src:'libretro-thumbnails MAME',next:'Stored, not hosted yet. Mostly obscure Japanese games are missing; member photos can fill them.'},
  {k:'phones',n:'Phones',page:'#admin-phones',kind:'Phone photos',src:'Wikimedia Commons (credited)',next:'Matched from Wikipedia articles; downloads are throttled here, so tools/art/phone_commons.py dl finishes them elsewhere. Most budget and regional models have no free photo.'},
  {k:'funko',n:'Funko Pop! Vinyl',page:'#admin-funko',kind:'Box photos',src:'none yet',next:'Needs a hobbyDB licence; the Funko affiliate feed would cover new releases.'},
@@ -12171,10 +12173,11 @@ async function viewAdminImages(){
  const [S,PB,R,M,P,FK,FX,PKD,MS,CA,APK,AMT,ACA]=await Promise.all([load('data/search.json'),load('data/pinball.json'),admArt('retro'),admArt('modern'),load('data/art/pinball.json'),load('data/funko.json'),load('data/funko_more.json'),load('data/pokemon.json'),load('data/mtg/sets.json'),load('data/cars.json'),load('data/art/pokemon.json').catch(()=>({})),load('data/art/mtg.json').catch(()=>({})),load('data/art/cars.json').catch(()=>({}))]);
  const n=gm=>{const K=new Set(PM(gm).map(p=>p.key));return S.filter(r=>K.has(r[1])).length},c=A=>Object.values(A).reduce((t,x)=>t+Object.keys(x).length,0);
  const [ARD0,AAR]=await Promise.all([load('data/arcade.json'),load('data/art/arcade.json').catch(()=>({}))]);
+ const [HHD0,HHA]=await Promise.all([load('data/handheld.json'),load('data/art/handheld.json').catch(()=>({}))]);
  const [PND0,PNA]=await Promise.all([load('data/phones.json'),load('data/art/phones.json').catch(()=>({}))]);
  /* (JD, Dec 22) sealed photos hosted per the image pass: Pokémon 2,885, Magic 3,713 */
  const [PKS0,MTS0]=await Promise.all([load('data/pokemon_sealed.json').catch(()=>null),load('data/mtg_sealed.json').catch(()=>null)]),nP=PKS0&&PKS0.P?PKS0.P.length:0,nM=MTS0&&MTS0.P?MTS0.P.length:0;
- const T={pksealed:[nP,Math.min(nP,2885)],mtsealed:[nM,Math.min(nM,3713)],phones:[PND0.r.length,Object.keys(PNA).length],arcade:[ARD0.r.length,Object.keys(AAR).length],retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),306],pinball:[PB.length,Object.keys(P).length],
+ const T={pksealed:[nP,Math.min(nP,2885)],mtsealed:[nM,Math.min(nM,3713)],phones:[PND0.r.length,Object.keys(PNA).length],arcade:[ARD0.r.length,Object.keys(AAR).length],handheld:[HHD0.r.length,Object.keys(HHA).length],retro:[n('retro'),c(R)],modern:[n('modern'),c(M)],hw:[PM('retro').concat(PM('modern')).reduce((t,p)=>t+p.hw.length,0),306],pinball:[PB.length,Object.keys(P).length],
   funko:[FK.length,0],funko_more:[FX.length,0],pokemon:[PKD.cards.length,c(APK)],magic:[MS.sets.reduce((t,x)=>t+(x[4]||0),0),c(AMT)],cars:[CA.length,Object.keys(ACA).length]};
  const tot=IMGM.reduce((t,m)=>t+T[m.k][0],0),has=IMGM.reduce((t,m)=>t+T[m.k][1],0),pc=(a,b)=>b?Math.round(a*100/b):0;
  const Q=st.imgq||(st.imgq={});
@@ -13101,6 +13104,282 @@ async function viewAdminArcade(){
  document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
  $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
   admCsv('arcade-images-'+(A.f==='all'?'all':A.f==='n'?'missing':A.f==='s'?'title-screen-only':'real')+'.csv',[['MAME set','Game','Maker','Year','Genre','Real picture','Source file','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.k];return [m.k,qq(m.t),qq(m.mf),m.y||'',qq(m.g),qq(a?ARC_K[a[0]][0]:'Missing'),qq(a?a[5]:''),qq(a?'arcade/'+m.k+'.webp':''),qq('#arc-'+m.k)].join(',')})))};
+ draw()}
+/* ---------- Handheld electronic games (JD, Dec 22): every dedicated handheld and tabletop game, one market per game ----------
+   Data: data/handheld.json, built by tools/handheld/build.py from MAME's handheld driver source (src/mame/handheld: year,
+   maker, title, display type, model number from each driver's notes) and progetto-SNAPS catver.ini. Games only: Game & Watch,
+   Tiger LCD, Mattel and Coleco LED sports, VFD tabletops, Simon-style games, electronic board games, LCD game watches.
+   Virtual pets, toy gadgets and learning toys are held back for their own market (tools/handheld/handheld_other.json).
+   Routes: #handheld (home), #handheld-all, #hhmakers, #hhmk-<maker>, #hhgenres, #hheras, #hhseries, #hh-<set>.
+   Refs (baskets, watchlist): hh:<set>. Item id: 'hh'+<set>. Conditions HCL (no editions). Pictures: generic device (hhObjD),
+   drawn device (hhDraw: the game's own shape, screen and buttons) and the real picture (libretro-thumbnails
+   Handheld_Electronic_Game front scans, hosted at <CK_IMG.base>/handheld/<set>.webp). Reuses arcade's card/list CSS. */
+LIVE['handheld-electronic-games']='handheld';
+const HCL=['Sealed','Complete in box','Loose, working','Loose, needs work','For parts'],HCM=[2.6,1.6,1,.5,.22],HCW=2;
+const HERAS=[['LED and lamps','The first handhelds, red LEDs and blinking lamps, to 1979',0,1979],['LCD boom','Game & Watch, VFD tabletops and pocket LCDs, 1980 to 1985',1980,1985],['Licensed LCD','Tiger and Konami movie and arcade tie-ins, 1986 to 1999',1986,1999],['Reissues','Mini replicas and new handhelds, 2000 on',2000,9999]];
+const hEra=m=>!m.y?'':(HERAS.find(e=>m.y>=e[2]&&m.y<=e[3])||HERAS[3])[0];
+const HERAC={'LED and lamps':'#B5574A','LCD boom':'#8A9A6E','Licensed LCD':'#6F93B8','Reissues':'#9B8E7A'};
+const HHCC=['#C9A64C','#6F93B8','#B57B6F','#6FA78A','#88A8D2','#B5A46F','#6FA5AD','#C27A3E','#7E9E4E','#5E6FB0'];
+const hhColor=m=>HHCC[hash(m.mf)%HHCC.length];
+const HFORM=['Handheld','Tabletop','Game watch'];
+const hhDisp=m=>m.disp==='LCD'?'LCD screen':m.disp==='VFD'?'VFD screen':m.disp==='LED'?'LED display':'';
+/* well-known games: fair value for a loose working one (sample prices, set by hand so the famous ones read true) */
+const HFAME={gnw_ball:260,gnw_fires:180,gnw_flagman:200,gnw_vermin:170,gnw_judge:190,gnw_manholeg:170,gnw_helmet:140,gnw_lion:150,gnw_octopus:150,gnw_pchute:130,
+ gnw_chef:120,gnw_mmouse:120,gnw_egg:150,gnw_fire:110,gnw_tbridge:120,gnw_fireatk:130,gnw_stennis:150,gnw_opanic:110,gnw_dkong:140,gnw_mickdon:110,gnw_ghouse:110,
+ gnw_dkjr:120,gnw_dkong2:120,gnw_mario:130,gnw_lboat:150,gnw_pinball:130,gnw_mariocm:110,gnw_mariocmt:260,gnw_snoopyp:220,gnw_popeyep:240,gnw_dkjrp:230,gnw_mbaway:230,
+ gnw_mmousep:220,gnw_dkcirc:240,gnw_zelda:190,gnw_smb:90,gnw_climber:110,gnw_bfight:110,gnw_squish:120,gnw_bsweep:120,gnw_sbuster:110,gnw_gcliff:150,gnw_mariotj:140,
+ gnw_boxing:120,gnw_dkhockey:140,gnw_dkong3:150,gnw_tfish:150,gnw_rshower:150,gnw_bjack:180,gnw_cgrab:130,gnw_ssparky:130,
+ cpacman:190,cmspacmn:200,cdkong:180,cgalaxn:170,cfrogger:190,alnattck:110,h2hfootb:60,h2hbaskb:55,h2hbaseb:70,h2hhockey:60,cqback:50,amaztron:90,
+ mfootb:60,mfootb2:55,mbaseb:45,mbaskb:45,mhockey:40,msoccer:40,autorace:80,misatk:55,msthawk:70,mdndclab:120,
+ simon:35,bigtrak:120,comp4:45,mbdtower:180,bship:40,mmerlin:70,lostreas:60,stopthief:70,splitsec:40,bankshot:45,cnsector:110,pbqbert:120,pbmastm:30,
+ tmpacman:130,tmtron:170,tmscramb:120,tcaveman:110,tccombat:90,kingman:100,bombman:100,alnchase:110,
+ egalaxn2:130,epacman2:120,estargte:150,efootb4:90,ebball:45,ebball2:45,ebball3:50,einvader:60,esbattle:55,ebknight:80,
+ galaxy2:120,astrocmd:110,edracula:100,efball:60,einspace:90,bbtime:140,bcclimbr:130,bpengo:110,bgalaxn:90,machiman:90,packmon:100,
+ gckong:120,gdefender:130,gdigdug:140,gscobra:120,ginv1000:110,ghalien:100,gjungler:110,
+ kgradius:45,kblades:35,kdribble:35,ktopgun:40,kst25:40,kbucky:45,kskatedie:35,kgarfld:35,knfl:30,kbottom9:30,kchqflag:30,knascar:30,
+ tsonic2:35,tddragon2:30,tsf2010:28,tsjam:30,tskelwarr:28,rztoshden:25,dxfootb:35};
+const HBASE=m=>m.disp==='VFD'?(m.form===1?110:80):m.disp==='LED'?(m.y&&m.y<=1979?45:38):/^gnw_/.test(m.k)?110:m.y>=2000?14:m.mf==='Tiger Electronics'?22:m.mf==='Konami'?28:m.mf==='Elektronika'?32:30;
+function hhFair(m){if(m._f!=null)return m._f;const R=rng('hhf'+m.k);let v=HFAME[m.k]||HFAME[m.par];
+ if(!v){v=HBASE(m)*(.75+R()*.6);if(m.form===1)v*=1.25;if(m.pr)v*=2.2}
+ return m._f=Math.max(6,v)}
+function hhMarket(m,ci){ci=Math.min(Math.max(0,ci),HCL.length-1);const R=rng('hhm'+m.k+'-'+ci);const fair=hhFair(m)*HCM[ci];
+ const tags=['collector','retro handheld fan','reseller','completist','new member'];const P=shop=>{const x=person(R,tags,shop,HSHOPS);x.dl=R()<.25;return x};
+ const nw=2+Math.floor(R()*3),nk=1+Math.floor(R()*3);
+ const wants=[...Array(nw)].map(()=>({p:fair*(.66+R()*.26),d:3+Math.floor(R()*160),...P('buy list')})).sort((a,b)=>b.p-a.p);
+ const wmax=wants[0].p;const offers=[...Array(nk)].map(()=>{let p=fair*(.92+R()*.42);if(p<=wmax)p=wmax*(1.04+R()*.08);return {p,d:3+Math.floor(R()*160),...P('store')}}).sort((a,b)=>a.p-b.p);
+ const days=['Dec 18','Dec 9','Nov 27','Nov 12','Oct 30'];const prints=[0,1,2].map(k=>({p:fair*(.86+R()*.24),w:days[k+Math.floor(R()*2)],d:4+Math.floor(R()*140)}));
+ const r=x=>x>100?Math.round(x/5)*5:Math.max(1,Math.round(x));[...wants,...offers,...prints].forEach(o=>o.p=r(o.p));
+ const bw=wants[0].p;offers.forEach(o=>{if(o.p<=bw)o.p=bw+(bw>100?5:1)});
+ return {fair:r(fair),wants,offers,prints,sales:1+Math.floor(R()*14)}}
+const HSHOPS=[['Pocket Pixel Retro','PP'],['LCD Lounge','LC'],['Batteries Not Included MKE','BN']];
+const HLIKES=['Still plays great after all these years.','The sounds take me right back.','Fits in a pocket, perfect for a quick game.','The box art alone is worth it.','Simple, but I keep coming back to it.','A real piece of game history.','Easy to find working ones.','The screen is crisp and clear.'];
+const HDISLIKES=['Battery doors and contacts corrode, check before you buy.','Screens fade or bleed with age.','Boxed copies cost a lot more.','Buttons get sticky on used ones.','Gets repetitive after a while.','Reproduction boxes are around, check what you buy.'];
+function hhRatings(m){const R=rng('hhr'+m.k),fm=!!HFAME[m.k],like=fm?84+Math.floor(R()*13):56+Math.floor(R()*34),n=(fm?80:6)+Math.floor(R()*(fm?360:110));
+ const tags=['owns it','owns 2','played it','collector','grew up with it'],TG=RATE_TAGS['handheld-electronic-games']||RATE_TAGS._,[P,Q]=revSplit(like,n);
+ return {like,n,likes:pickMore(HLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(HDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
+const hhSub=m=>[m.mf,m.y?String(m.ys||m.y):''].filter(Boolean).join(' ');
+async function hhData(){if(hhData.c)return hhData.c;const D=await load('data/handheld.json');
+ const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',form:r[5],disp:r[6],g:D.g[r[7]],se:r[8]>=0?D.s[r[8]]:'',model:r[9],pr:r[10]&1,nw:r[10]&2?1:0,full:r[11],par:r[12],aka:r[13]}));
+ const MK=new Map();R.forEach(m=>{let x=MK.get(m.mf);if(!x)MK.set(m.mf,x={n:m.mf,c:0,y0:9999,y1:0,L:[]});x.c++;x.L.push(m);if(m.y){x.y0=Math.min(x.y0,m.y);x.y1=Math.max(x.y1,m.y)}});
+ const makers=[...MK.values()].sort((a,b)=>b.c-a.c);makers.forEach(x=>{if(x.y0===9999)x.y0=0});
+ const SE=new Map();R.forEach(m=>{if(!m.se)return;let x=SE.get(m.se);if(!x)SE.set(m.se,x={n:m.se,L:[]});x.L.push(m)});
+ return hhData.c={R,byK:new Map(R.map(m=>[m.k,m])),makers,series:[...SE.values()].filter(x=>x.L.length>1).sort((a,b)=>a.n.localeCompare(b.n)),G:D.g,src:D.src,ver:D.v}}
+/* ---- pictures ----
+   One drawing for every device, in a 100 x 136 frame like the arcade cabinets (so arcade's card and list styles fit):
+   Game & Watch style (landscape, metal face plate, two buttons), pocket LCD (portrait, title band, pad and buttons), LED and
+   VFD handhelds (dark screen with red LEDs or cyan/pink VFD glow), tabletop mini-arcade (small cabinet), game watch, and a
+   Simon-style disc for the round memory games. Generic = the same shape in plain maker colours; Drawn = the game's own colours
+   and screen. */
+const hhPal=m=>{const [q0,q1,q2]=dpal(m.t+m.mf);return {a:q0,b:q1,c:q2}};
+const hhLcdFigs=(x,y,w,h,seed,ink)=>{const R=rng('hhs'+seed);let s='';const n=3+Math.floor(R()*3);
+ for(let i=0;i<n;i++){const fx=x+4+R()*(w-12),fy=y+4+R()*(h-12),fs=3+R()*4;s+=`<g fill="${ink}" opacity="${(.55+R()*.4).toFixed(2)}"><circle cx="${(fx+fs/2).toFixed(1)}" cy="${fy.toFixed(1)}" r="${(fs/3.2).toFixed(1)}"/><rect x="${fx.toFixed(1)}" y="${(fy+fs/3).toFixed(1)}" width="${fs.toFixed(1)}" height="${(fs*.9).toFixed(1)}" rx="${(fs/4).toFixed(1)}"/></g>`}
+ s+=`<text x="${x+w-3}" y="${y+6}" text-anchor="end" font-family="'Press Start 2P',monospace" font-size="2.6" fill="${ink}" opacity=".75">12:00</text>`;return s};
+const hhDots=(x,y,w,h,seed,cols)=>{const R=rng('hhd'+seed);let s='';const cx=Math.floor(w/5),cy=Math.floor(h/5);
+ for(let i=0;i<cx;i++)for(let j=0;j<cy;j++){if(R()<.18){const c=cols[Math.floor(R()*cols.length)];s+=`<rect x="${(x+2+i*5).toFixed(1)}" y="${(y+2+j*5).toFixed(1)}" width="${R()<.5?2.6:1.6}" height="1.6" rx=".6" fill="${c}"/>`}}return s};
+const hhTxt=(x,y,t,fs,col,max)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${fs}" fill="${col}"${String(t).length*fs*.6>max?` textLength="${max}" lengthAdjust="spacingAndGlyphs"`:''}>${esc(String(t))}</text>`;
+const hhShort=t=>String(t).replace(/^Game & Watch: /,'').replace(/^Micro Vs\. System: /,'').replace(/\s*\(.*\)$/,'').slice(0,28);
+function hhShape(m,o){ // o.body, o.trim, o.plain, o.id
+ const k=m.k,t=hhShort(m.t),P=o.plain?null:hhPal(m),body=o.body,trim=o.trim,ink='#2E3A2A',id=o.id;
+ const sh=`<ellipse cx="50" cy="128" rx="40" ry="2" fill="#000" opacity=".35"/>`;
+ /* Simon and other round memory games */
+ if(/^(simon|ssimon|psimon|mmerlin)$/.test(k)||/simon/i.test(m.t)){const C=['#3DAE6B','#E0463A','#E9C46A','#3D7BD9'];
+  return `${sh}<circle cx="50" cy="66" r="38" fill="#1A1B20"/>${C.map((c,j)=>`<path d="M50 66 L${50+36*Math.cos((j*90-90)*Math.PI/180)} ${66+36*Math.sin((j*90-90)*Math.PI/180)} A36 36 0 0 1 ${50+36*Math.cos((j*90)*Math.PI/180)} ${66+36*Math.sin((j*90)*Math.PI/180)}Z" fill="${o.plain?gbMix(c,'#1A1B20',.35):c}" stroke="#1A1B20" stroke-width="2.4"/>`).join('')}<circle cx="50" cy="66" r="13" fill="#1A1B20"/>${hhTxt(50,68,t.toUpperCase(),3.6,'#F6F3EA',22)}`}
+ /* game watch */
+ if(m.form===2){return `${sh}<rect x="38" y="6" width="24" height="124" rx="6" fill="${trim}"/><rect x="24" y="38" width="52" height="58" rx="12" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="31" y="47" width="38" height="30" rx="3" fill="#B9C3A4"/>${o.plain?'':hhLcdFigs(31,47,38,30,k,ink)}${hhTxt(50,88,t,3.4,'#F6F3EA',40)}<circle cx="78" cy="56" r="2" fill="${trim}"/><circle cx="78" cy="78" r="2" fill="${trim}"/>`}
+ /* tabletop mini-arcade */
+ if(m.form===1){const scr=m.disp==='LCD'?`<rect x="30" y="38" width="40" height="34" fill="#B9C3A4"/>${o.plain?'':hhLcdFigs(30,38,40,34,k,ink)}`:`<rect x="30" y="38" width="40" height="34" fill="#07080C"/>${o.plain?'':hhDots(30,38,40,34,k,['#7FE8FF','#FF7AB0','#FFE27A','#8AF08A'])}`;
+  return `${sh}<path d="M24 12 H76 L80 118 H20 Z" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="26" y="14" width="48" height="16" rx="1.4" fill="${trim}"/>${hhTxt(50,25,t,5.2,'#17181B',44)}
+  <rect x="27" y="35" width="46" height="40" rx="3" fill="#0B0C10"/>${scr}<path d="M22 80 H78 L80 92 H20Z" fill="${gbMix(body,'#0B0C10',.35)}"/><circle cx="36" cy="86" r="3.2" fill="#17181B"/><circle cx="36" cy="84.4" r="2.2" fill="#E0463A"/><circle cx="62" cy="86" r="2.4" fill="#F6F3EA"/><circle cx="69" cy="86" r="2.4" fill="#F6F3EA"/>
+  <text x="50" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-size="3.4" font-weight="800" fill="#C9CBD1" letter-spacing=".5">${esc(m.mf.toUpperCase().slice(0,24))}</text>`}
+ /* Game & Watch style: landscape, face plate, two big buttons */
+ if(/^gnw_/.test(k)&&!/^gnw_(dkong|dkong2|mario|lboat|opanic|ghouse|mickdon|gcliff|zelda|smb|sbuster|bsweep|squish|climber|bfight|tfish|rshower|dkcirc|dkjrp|mbaway|mmousep|snoopyp|popeyep|boxing|dkhockey|dkong3)$/.test(k)||(m.disp==='LCD'&&m.se==='Elektronika')){
+  return `${sh}<rect x="6" y="38" width="88" height="58" rx="4" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="10" y="42" width="80" height="50" rx="2.4" fill="${trim}"/>
+  <rect x="26" y="47" width="48" height="36" rx="2" fill="#0B0C10"/><rect x="28" y="49" width="44" height="32" fill="#B9C3A4"/>${o.plain?'':hhLcdFigs(28,49,44,32,k,ink)}
+  <circle cx="17" cy="80" r="4.4" fill="#17181B"/><circle cx="17" cy="79" r="3.6" fill="#D2403A"/><circle cx="83" cy="80" r="4.4" fill="#17181B"/><circle cx="83" cy="79" r="3.6" fill="#D2403A"/>
+  ${[0,1,2].map(j=>`<rect x="78" y="${49+j*5}" width="8" height="2.6" rx="1.3" fill="#9A9DA4"/>`).join('')}${hhTxt(50,90,t,3.4,'#2A2C31',44)}
+  <text x="17" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.6" font-weight="800" fill="#2A2C31">${esc(m.se==='Game & Watch'?'GAME&WATCH':m.mf.toUpperCase().slice(0,10))}</text>`}
+ /* dual-screen clamshell (Game & Watch Multi Screen and friends) */
+ if(/^gnw_(dkong|dkong2|mario|lboat|opanic|ghouse|mickdon|gcliff|zelda|sbuster|bsweep|squish|climber|bfight|tfish|rshower)$/.test(k)){
+  return `${sh}<rect x="14" y="8" width="72" height="56" rx="3" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="24" y="14" width="52" height="40" rx="2" fill="#0B0C10"/><rect x="26" y="16" width="48" height="36" fill="#B9C3A4"/>${o.plain?'':hhLcdFigs(26,16,48,36,k+'u',ink)}
+  <rect x="14" y="66" width="72" height="56" rx="3" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="24" y="70" width="52" height="38" rx="2" fill="#0B0C10"/><rect x="26" y="72" width="48" height="34" fill="#B9C3A4"/>${o.plain?'':hhLcdFigs(26,72,48,34,k+'d',ink)}
+  <path d="M17 88h6v-3h3v6h-3v3h-6v-3h-3v-6h3z" fill="#17181B" transform="translate(-3 2)"/><circle cx="81" cy="92" r="3.6" fill="#D2403A" stroke="#17181B" stroke-width=".8"/>${hhTxt(50,118,t,3.4,'#2A2C31',60)}`}
+ /* tall pocket LCD (Tiger, Konami, Panorama Game & Watch...) */
+ if(m.disp==='LCD'){const dark=o.plain?gbMix(body,'#0B0C10',.25):gbMix(P.b,'#0B0C10',.2);
+  return `${sh}<rect x="18" y="6" width="64" height="118" rx="7" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="22" y="10" width="56" height="18" rx="3" fill="${dark}"/>${hhTxt(50,22,t,5.2,'#F6F3EA',52)}
+  <rect x="24" y="32" width="52" height="42" rx="3" fill="#0B0C10"/><rect x="26" y="34" width="48" height="38" fill="#B9C3A4"/>${o.plain?'':hhLcdFigs(26,34,48,38,k,ink)}
+  <path d="M32 88h6v-5h5v6h-5v5h-5v-5h-6v-6h5z" fill="#17181B" transform="translate(-2 2)"/><circle cx="62" cy="94" r="4" fill="${trim}" stroke="#17181B" stroke-width=".8"/><circle cx="71" cy="87" r="4" fill="${trim}" stroke="#17181B" stroke-width=".8"/>
+  ${[0,1,2,3].map(j=>`<rect x="${31+j*10}" y="108" width="7" height="2.4" rx="1.2" fill="#5B5E66"/>`).join('')}<text x="50" y="119" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.8" font-weight="800" fill="#C9CBD1" letter-spacing=".4">${esc(m.mf.toUpperCase().slice(0,22))}</text>`}
+ /* LED and VFD handhelds (Mattel football, Entex, Coleco) and unknown */
+ const vfd=m.disp==='VFD',cols=vfd?['#7FE8FF','#FF7AB0','#FFE27A','#8AF08A']:['#FF3B30','#FF5A4F'];
+ return `${sh}<path d="M22 6 H78 Q86 6 86 16 V112 Q86 124 74 124 H26 Q14 124 14 112 V16 Q14 6 22 6Z" fill="${body}" stroke="#0B0C10" stroke-width=".8"/><rect x="20" y="10" width="60" height="16" rx="2.4" fill="${trim}"/>${hhTxt(50,21.4,t,5,'#17181B',56)}
+ <rect x="22" y="30" width="56" height="44" rx="3" fill="#07080C"/>${o.plain?'':hhDots(22,30,56,44,k,cols)}<rect x="22" y="30" width="56" height="44" rx="3" fill="#fff" opacity=".04"/>
+ ${[0,1,2,3].map(j=>`<rect x="${26+j*13}" y="84" width="9" height="9" rx="2" fill="${j===3?'#E0463A':'#2A2C31'}" stroke="#0B0C10" stroke-width=".5"/>`).join('')}
+ <circle cx="36" cy="104" r="4.4" fill="#2A2C31" stroke="#0B0C10" stroke-width=".5"/><circle cx="64" cy="104" r="4.4" fill="#2A2C31" stroke="#0B0C10" stroke-width=".5"/><text x="50" y="119" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.8" font-weight="800" fill="${gbMix(body,'#F6F3EA',.7)}" letter-spacing=".4">${esc(m.mf.toUpperCase().slice(0,22))}</text>`}
+/* Generic: one plain device in the maker's colour */
+function hhObjD(m,big){const c=hhColor(m),id='hg'+(++arcObjD.n);
+ const svg=`<svg viewBox="0 0 100 136" aria-hidden="true">${hhShape(m,{id,plain:true,body:`color-mix(in srgb,${c} 40%,#2A2C31)`,trim:`color-mix(in srgb,${c} 70%,#F6F3EA)`})}</svg>`;
+ return `<div class="arob hhob${big?' big':''}" style="--mc:${c}" role="img" aria-label="${esc(m.t)}, ${esc(hhSub(m))} handheld game">${svg}</div>`}
+/* Drawn: the game's own device in its own colours, with its screen lit */
+function hhDraw(m){const id='hd'+(++arcObjD.n),P=hhPal(m),gw=/^gnw_/.test(m.k);
+ const body=gw?['#9AA0A8','#B08A52','#C9CED6','#7A2E2E','#2F4E8C','#D9A43A'][hash(m.k)%6]:gbMix(P.a,'#1A1B20',.35),trim=gw?'#DCDFE3':gbMix(P.c,'#F6F3EA',.35);
+ return `<svg class="gbox" viewBox="0 0 100 136" role="img" aria-label="${esc(m.t)} (drawn)"><rect width="100" height="136" fill="#141311"/>${hhShape(m,{id,body,trim})}</svg>`}
+function hhObj(m,big){const f=artReady('handheld'),A=IMGART.handheld,a=A&&A[m.k];return artTag(imgShow(hhObjD(m,big),'handheld',()=>hhDraw(m),a&&imgBase()?`${imgBase()}/handheld/${m.k}.webp`:null,a?'libretro':null),f,()=>hhObj(m,big))}
+const hhCard=m=>`<a class="fkcard arcardl" href="#hh-${m.k}" aria-label="${esc(m.t)}, ${esc(hhSub(m))}">${hhObj(m)}<small>${esc(hhSub(m))}, ${money(hhMarket(m,HCW).fair)}</small></a>`;
+function hhCtx(m){return {finder:'handheld',item:'hh'+m.k,href:'#hh-'+m.k,title:m.t,sub:hhSub(m),cat:'handheld-electronic-games',conds:HCL,cond:HCW,eds:null,edName:'',thumb:thumb(hhColor(m),'hh'),mk:(ci)=>hhMarket(m,ci)}}
+function hhRows(m){const k=hhMarket(m,HCW),R=rng('bandh'+m.k),w=k.wants[0],o=k.offers[0],gapAbs=o.p-w.p,base={t:m.t,plat:hhSub(m),href:`#hh-${m.k}-market`,gap:gapAbs/k.fair,gapAbs,tags:[m.mf,m.g],th:()=>hhObj(m)};
+ return {a:{...base,price:w.p,d:w.d,age:1+Math.floor(R()*240),n:k.wants.length,stars:w.st,vs:0,dl:w.dl?1:0},b:{...base,price:o.p,d:o.d,age:1+Math.floor(R()*240),n:k.offers.length,stars:o.st,vs:(o.p-k.fair)/k.fair,dl:o.dl?1:0}}}
+async function hhBand(){const D=await hhData();const top=D.R.filter(m=>HFAME[m.k]);const spread=D.R.filter((m,k)=>k%9===0).slice(0,40);
+ const A=[],B=[];[...new Set([...top,...spread])].forEach(m=>{const x=hhRows(m),e=emptySide('hh-'+m.k);if(!e.includes('a'))A.push(x.a);if(!e.includes('b'))B.push(x.b)});return {a:A,b:B}}
+async function hhRated(){const D=await hhData();const C=D.R.filter((m,k)=>HFAME[m.k]||k%13===0).map(m=>ratedRow('hh'+m.k,'#hh-'+m.k+'-reviews',m.t,hhSub(m),hhRatings(m),[m.mf,m.g],()=>hhObj(m))).filter(x=>x.n>=30).sort((a,b)=>b.n-a.n).slice(0,200);return {a:C,b:C}}
+const HHSRCH=(m,DA)=>m._s||(m._s=(x=>x+' '+DA(m.t).replace(/[^a-z0-9]+/g,''))(DA(m.t+' '+m.mf+' '+(m.full||'')+' '+m.k+' '+m.g+' '+(m.se||'')+' '+(m.disp||'')+' '+HFORM[m.form]+' '+(m.model||'')+' '+(m.aka||'')+' '+(m.y||''))));
+const hhLinks=cur=>brPanel('Browse handheld games',cur,[['handheld-all','All games',BRC.hh?'Search '+fmt(BRC.hh):'Search them all','#9BB4E0'],['hhmakers','By maker',BRC.hmk?fmt(BRC.hmk)+' companies':'Every company','#C9A64C'],['hhgenres','By genre','Sports, space, arcade ports','#8FBF93'],['hheras','By era','LEDs to reissues','#E07F5A'],['hhseries','By series','Game & Watch, Tiger and more','#88A8D2']]);
+const HHQUICK=D=>`<div class="brbar brtop"><a class="brbrowse" href="#handheld"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><div class="brquick b5"><a href="#handheld-all" style="--mc:#9BB4E0"><b>All games</b><small>Search ${fmt(D.R.length)}</small></a><a href="#hhmakers" style="--mc:#C9A64C"><b>By maker</b><small>${fmt(D.makers.length)} companies</small></a><a href="#hhgenres" style="--mc:#8FBF93"><b>By genre</b><small>Sports, space, arcade ports</small></a><a href="#hheras" style="--mc:#E07F5A"><b>By era</b><small>LEDs to reissues</small></a><a href="#hhseries" style="--mc:#88A8D2"><b>By series</b><small>Game & Watch, Tiger and more</small></a></div></div></div>`;
+const HHGRAILS=['gnw_ball','gnw_dkong','cpacman','mfootb','simon','tmtron','gnw_zelda','cdkong','mbdtower','gnw_octopus','egalaxn2','tmpacman'];
+/* hero: a Game & Watch style handheld whose screen shows the order book, wants in gold and sellers in jade */
+function hhScene(){
+ const rows=[0,1,2,3,4].map(j=>`<rect x="${206-j*9}" y="${150+j*16}" width="${44+j*9}" height="9" rx="2" fill="#C9A64C" opacity="${(.95-j*.14).toFixed(2)}"/><rect x="262" y="${150+j*16}" width="${40+j*11}" height="9" rx="2" fill="#5FB49C" opacity="${(.95-j*.14).toFixed(2)}"/>`).join('');
+ return `<svg viewBox="0 0 520 430" role="img" aria-label="A Game & Watch style handheld whose screen shows a gold and jade order book">${DEFS}${SCGLOW(260,215,230,165,400,170)}
+ <rect x="70" y="100" width="380" height="250" rx="18" fill="#8E949C"/><rect x="84" y="114" width="352" height="222" rx="10" fill="#DCDFE3"/>
+ <rect x="150" y="130" width="220" height="150" rx="8" fill="#0B0C10"/><rect x="160" y="138" width="200" height="134" fill="#B9C3A4"/>${rows}
+ <text x="352" y="160" text-anchor="end" font-family="'Press Start 2P',monospace" font-size="10" fill="#2E3A2A" opacity=".75">12:00</text>
+ <circle cx="116" cy="290" r="22" fill="#17181B"/><circle cx="116" cy="286" r="18" fill="#D2403A"/><circle cx="404" cy="290" r="22" fill="#17181B"/><circle cx="404" cy="286" r="18" fill="#D2403A"/>
+ ${[0,1,2].map(j=>`<rect x="384" y="${134+j*20}" width="40" height="10" rx="5" fill="#9A9DA4"/>`).join('')}
+ <text x="110" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#2A2C31">GAME</text><text x="110" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="800" fill="#2A2C31">MARKET</text>
+ <text x="260" y="318" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="800" fill="#2A2C31" letter-spacing="2">WANTS · SELLERS</text></svg>`}
+async function viewHandheld(){
+ const D=await hhData();BRC.hh=D.R.length;BRC.hmk=D.makers.length;const grails=HHGRAILS.map(k=>D.byK.get(k)).filter(Boolean);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#home">Markets</a> / <a href="#m-items">Collectibles</a> / Handheld electronic games</p></div>
+ <div class="w hero" style="padding-top:14px"><div>${HHQUICK(D).replace('class="brbrowse"','class="brbrowse on" aria-current="page"')}<h1>Handheld games, every one.</h1><p class="lede">${fmt(D.R.length)} games from ${fmt(D.makers.length)} makers<span class="ldx">, from Mattel's red-LED football to Game &amp; Watch, Tiger LCDs and the tabletop mini-arcades. Each game has its own market for sealed, boxed and loose copies, with condition and price</span>.</p>
+ </div><div class="heroart">${hhScene()}</div></div>
+ <div id="band"></div>
+ <div class="w">${dealBar()}
+ <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The handhelds people hunt for</p></div><div class="fkshelf arshelf">${grails.map(hhCard).join('')}</div></section>
+ <p class="note">Game titles, makers, years, screen types and model numbers come from MAME's handheld driver list. Prices, people and distances are sample data.</p></div>`;
+ bindDeal('handheld');vwMarket('handheld-electronic-games');await mpMount('handheld');
+}
+async function viewHhAll(preset){
+ const D=await hhData();BRC.hh=D.R.length;BRC.hmk=D.makers.length;const f=st.hha=Object.assign({q:'',g:'all',mk:'all',era:'all',dp:'all',fm:'all',se:'all',sort:'az',shown:100},st.hha||{});if(preset){Object.assign(f,{g:'all',mk:'all',era:'all',dp:'all',fm:'all',se:'all',sort:'az'},preset,{shown:100})}
+ const MKS=D.makers.filter(x=>x.c>=4).map(x=>x.n).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'})),SES=D.series.map(x=>x.n);
+ const title=f.g!=='all'?f.g:f.era!=='all'?f.era:f.se!=='all'?f.se:'All games';
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#handheld">Handheld electronic games</a> / ${esc(title)}</p>${hhLinks('handheld-all')}${BHEAD('handheld',esc(title),`Search ${fmt(D.R.length)} handheld and tabletop games by name, maker, year or series. Pick one to open its market.`,BSRCH('hhaq','Name, maker or year, like donkey kong or tiger 1991',f.q,'Search handheld games'))}
+ <div class="agbar nos ag3"><select id="hhag" aria-label="Genre"><option value="all">All genres</option>${D.G.map(g=>`<option${f.g===g?' selected':''}>${esc(g)}</option>`).join('')}</select>
+ <select id="hhamk" aria-label="Maker"><option value="all">All makers</option>${MKS.map(n=>`<option${f.mk===n?' selected':''}>${esc(n)}</option>`).join('')}</select>
+ <select id="hhaera" aria-label="Era"><option value="all">All eras</option>${HERAS.map(([e])=>`<option${f.era===e?' selected':''}>${esc(e)}</option>`).join('')}</select>
+ <select id="hhadp" aria-label="Screen"><option value="all">Any screen</option>${['LCD','VFD','LED'].map(d=>`<option value="${d}"${f.dp===d?' selected':''}>${d==='LED'?'LED display':d+' screen'}</option>`).join('')}</select>
+ <select id="hhafm" aria-label="Type"><option value="all">Any type</option>${HFORM.map((n,j)=>`<option value="${j}"${f.fm===String(j)?' selected':''}>${n}</option>`).join('')}</select>
+ <select id="hhase" aria-label="Series"><option value="all">Any series</option>${SES.map(n=>`<option${f.se===n?' selected':''}>${esc(n)}</option>`).join('')}</select>
+ <select id="hhasort" aria-label="Sort"><option value="az"${f.sort==='az'?' selected':''}>A to Z</option><option value="best"${f.sort==='best'?' selected':''}>Best known first</option><option value="new"${f.sort==='new'?' selected':''}>Newest first</option><option value="old"${f.sort==='old'?' selected':''}>Oldest first</option><option value="val"${f.sort==='val'?' selected':''}>Highest value</option></select></div>
+ <div id="hhares"></div></div>`;
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const draw=()=>{const W=DA(f.q).split(/\s+/).filter(Boolean);
+  let L=D.R.filter(m=>(f.g==='all'||m.g===f.g)&&(f.mk==='all'||m.mf===f.mk)&&(f.era==='all'||hEra(m)===f.era)&&(f.dp==='all'||m.disp===f.dp)&&(f.fm==='all'||String(m.form)===f.fm)&&(f.se==='all'||m.se===f.se)&&(!W.length||W.every(w=>HHSRCH(m,DA).includes(w))));
+  const by={best:(a,b)=>(HFAME[b.k]||0)-(HFAME[a.k]||0)||a.t.localeCompare(b.t),az:(a,b)=>a.t.replace(/^[^A-Za-z0-9]+/,'').localeCompare(b.t.replace(/^[^A-Za-z0-9]+/,'')),new:(a,b)=>(b.y||0)-(a.y||0)||a.t.localeCompare(b.t),old:(a,b)=>(a.y||9999)-(b.y||9999)||a.t.localeCompare(b.t),val:(a,b)=>hhFair(b)-hhFair(a)};L=[...L].sort(by[f.sort]||by.az);
+  const CC=[{k:'t',l:'Game',v:m=>m.t},{k:'s',l:'Maker, year',v:m=>m.mf+' '+(m.y||'')},{k:'v',l:'Market',v:m=>hhMarket(m,HCW).fair,d:'d'}];L=colSort(L,f,CC);
+  $('#hhares').innerHTML=`<p class="small agn">${fmt(L.length)} game${L.length===1?'':'s'}${L.length>f.shown?`, showing ${fmt(f.shown)}`:''}</p>${L.length?`<div class="aglist arl">${colHead(CC,f)}${L.slice(0,f.shown).map(m=>`<a href="#hh-${m.k}" style="--mc:${hhColor(m)}"><b>${esc(m.t)}</b><span class="agc">${esc(m.mf)}${m.y?', '+(m.ys||m.y):''}${m.disp?', '+esc(m.disp):''}</span><span class="agy">${money(hhMarket(m,HCW).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div>${L.length>f.shown?`<button type="button" class="btn ghost more" id="hhamore">Show ${fmt(Math.min(100,L.length-f.shown))} more</button>`:''}`:'<p class="empty">No games match. Try fewer words or clear a filter.</p>'}`;
+  bindCols($('#hhares'),f,CC,draw);const mo=$('#hhamore');if(mo)mo.onclick=()=>{f.shown+=100;draw()}};
+ const q=$('#hhaq');q.oninput=()=>{f.q=q.value;f.shown=100;draw()};
+ [['hhag','g'],['hhamk','mk'],['hhaera','era'],['hhadp','dp'],['hhafm','fm'],['hhase','se'],['hhasort','sort']].forEach(([id,k])=>{$('#'+id).onchange=e=>{f[k]=e.target.value;f.shown=100;draw()}});
+ draw();
+}
+async function viewHhMakers(){
+ const D=await hhData();BRC.hh=D.R.length;BRC.hmk=D.makers.length;const L=D.makers.filter(x=>x.n!=='Unknown');
+ const srt=st.hmSort||'az';const card=x=>`<a class="mkcard" href="#hhmk-${slug(x.n)}" style="--gt:color-mix(in srgb,${HHCC[hash(x.n)%HHCC.length]} 16%,#121110);--mc:${HHCC[hash(x.n)%HHCC.length]}"><b>${esc(x.n)}</b><span class="small">${fmt(x.c)} game${x.c>1?'s':''}${x.y1?`, ${x.y0===x.y1?x.y0:x.y0+' to '+x.y1}`:''}</span></a>`;
+ const draw=v=>azGrid(srt==='big'?L.slice(0,v?300:150):L,card,v,srt);
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#handheld">Handheld electronic games</a> / By maker</p>${hhLinks('hhmakers')}${BHEAD('handheld','Makers',`${fmt(L.length)} companies, from Mattel and Coleco to Nintendo, Tiger and Konami.`,'')}${BSRCH('hmq','Find a maker','','Find a maker')}
+ ${azSeg(srt)}<div id="hmgrid">${draw('')}</div></div>`;bindAz();
+ app.querySelectorAll('[data-azs]').forEach(b=>b.onclick=()=>{st.hmSort=b.dataset.azs;viewHhMakers()});
+ const i=$('#hmq');i.oninput=()=>{$('#hmgrid').innerHTML=draw(i.value.trim().toLowerCase());bindAz()};
+}
+async function viewHhMaker(s){
+ const D=await hhData();const mk=D.makers.find(x=>slug(x.n)===s);if(!mk)return notFound();
+ const L=[...mk.L].sort((a,b)=>(a.y||9999)-(b.y||9999)||a.t.localeCompare(b.t));
+ const card=m=>`<a class="fkcard arcardl armkc" href="#hh-${m.k}" aria-label="${esc(m.t)}${m.y?', '+(m.ys||m.y):''}">${hhObj(m)}<small><b>${esc(hhShort(m.t))}</b>${m.y?(m.ys||m.y)+', ':''}${money(hhMarket(m,HCW).fair)}</small></a>`;
+ const few=L.length<=8,top=[...mk.L].sort((a,b)=>(HFAME[b.k]||0)-(HFAME[a.k]||0)||a.t.localeCompare(b.t)).slice(0,8);
+ const n=`${fmt(mk.c)} game${mk.c>1?'s':''}`;
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#handheld">Handheld electronic games</a> / <a href="#hhmakers">Makers</a> / ${esc(mk.n)}</p>${hhLinks('hhmakers')}${BHEAD('hhmakers',esc(mk.n),`${n}${mk.y1?`, made ${mk.y0===mk.y1?'in '+mk.y0:`from ${mk.y0} to ${mk.y1}`}`:''}.`,'')}
+ ${few?`<section class="sec"><div class="sechd"><h2>${mk.c>1?`All ${n}, oldest first`:'Its one game'}</h2></div><div class="fkshelf arshelf armkgrid">${L.map(card).join('')}</div></section>`
+ :`<section class="sec"><div class="sechd"><h2>Best known</h2></div><div class="fkshelf arshelf">${top.map(card).join('')}</div></section>
+ <section class="sec"><div class="sechd"><h2>All ${n}, oldest first</h2></div>
+ <div class="aglist arl">${L.map(m=>`<a href="#hh-${m.k}" style="--mc:${hhColor(m)}"><b>${esc(m.t)}</b><span class="agc">${m.y?(m.ys||m.y)+', ':''}${esc(m.g.toLowerCase())}</span><span class="agy">${money(hhMarket(m,HCW).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></section>`}</div>`;
+}
+async function viewHhGroups(kind){
+ const D=await hhData(),isG=kind==='g';const by={};D.R.forEach(m=>{const k=isG?m.g:hEra(m);if(k)(by[k]=by[k]||[]).push(m)});
+ const G=isG?Object.keys(by).sort((a,b)=>azKey(a).localeCompare(azKey(b))):HERAS.map(e=>e[0]).filter(e=>by[e]);
+ const desc=e=>isG?'':(HERAS.find(x=>x[0]===e)||[])[1]||'';
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#handheld">Handheld electronic games</a> / ${isG?'By genre':'By era'}</p>${hhLinks(isG?'hhgenres':'hheras')}${BHEAD('handheld',isG?'Genres':'Eras',isG?'Handheld games grouped by what you play: sports, space shooters, arcade ports and memory games.':'From red LEDs and blinking lamps to Game & Watch, Tiger LCDs and today’s mini replicas. Open one to browse its games.','')}${BSRCH('hgq','Search all handheld games','','Search handheld games')}
+ <div class="eragrid${isG?' gengrid':''}">${G.map((g,ix)=>{const L=by[g];const top=[...L].sort((a,b)=>(HFAME[b.k]||0)-(HFAME[a.k]||0)||a.t.localeCompare(b.t)).slice(0,5);const ys=L.map(m=>m.y).filter(Boolean),nm=new Set(L.map(m=>m.mf)).size;const c=isG?HHCC[ix%HHCC.length]:HERAC[g];
+  return `<section class="mgrp" style="--gt:color-mix(in srgb,${c} 18%,#121110);--mc:${c}"><div class="mgh"><h2>${esc(g)}</h2><span class="small">${fmt(L.length)} games</span></div><p class="erad">${desc(g)?esc(desc(g)):`${ys.length?`${Math.min(...ys)} to ${Math.max(...ys)}, `:''}${fmt(nm)} maker${nm===1?'':'s'}`}</p>
+  <div class="eratop">${top.map(m=>`<a href="#hh-${m.k}"><b>${esc(m.t)}</b><small>${esc(hhSub(m))}</small></a>`).join('')}</div>
+  <a class="pbtn" href="#handheld-all" data-hgo="${esc(g)}">Browse all ${fmt(L.length)}${CHEV}</a></section>`}).join('')}</div></div>`;
+ app.querySelectorAll('[data-hgo]').forEach(a=>a.onclick=()=>{st.hha={...(st.hha||{}),q:'',g:isG?a.dataset.hgo:'all',era:isG?'all':a.dataset.hgo,mk:'all',se:'all',shown:100}});
+ const q=$('#hgq');if(q)q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st.hha={...(st.hha||{}),q:q.value,g:'all',era:'all',mk:'all',se:'all',shown:100};NAV.h='handheld-all'}};
+}
+async function viewHhSeries(){
+ const D=await hhData();const v=st.hsQ||'';
+ app.innerHTML=`<div class="w"><p class="crumb"><a href="#handheld">Handheld electronic games</a> / By series</p>${hhLinks('hhseries')}${BHEAD('handheld','Series',`${fmt(D.series.length)} series and lines, A to Z: Game & Watch, Tiger LCD, Coleco Mini-Arcade and more.`,'')}
+ ${SLBAR('hsq','Find a series, like game & watch',v)}<div id="hsg"></div></div>`;
+ const draw=()=>{const q=(st.hsQ||'').toLowerCase().trim();const G=new Map();
+  D.series.filter(x=>!q||x.n.toLowerCase().includes(q)||x.L.some(m=>m.t.toLowerCase().includes(q))).forEach(x=>{const k=/^[A-Za-z]/.test(x.n)?x.n[0].toUpperCase():'#';if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+  const keys=[...G.keys()].sort((a,b)=>a==='#'?-1:b==='#'?1:a.localeCompare(b));
+  setLists($('#hsg'),$('#hsqall'),'hsOpen',keys.map(k=>({key:k,title:k==='#'?'0 to 9':k,sub:`${G.get(k).length} series`,items:G.get(k).flatMap(x=>{const L=[...x.L].sort((a,b)=>(a.y||9999)-(b.y||9999));return L.map(m=>({href:'#hh-'+m.k,n:m.t,meta:`${x.n}, ${hhSub(m)}`}))})})),!!q)};
+ $('#hsq').oninput=e=>{st.hsQ=e.target.value;draw()};draw()}
+async function viewHh(k){
+ const D=await hhData();const m=D.byK.get(k);if(!m)return notFound();const CL=HCL;if(st.cond>=CL.length)st.cond=HCW;
+ const M=hhMarket(m,st.cond),uph=userPhoto('hh'+k);
+ const facts=[['Maker',m.mf],['Year',m.ys||(m.y?String(m.y):'')],['Genre',m.g],['Type',HFORM[m.form]],['Screen',hhDisp(m)],['Series',m.se],['Model no.',m.model],['Era',hEra(m)],['Also sold as',m.aka],['Note',m.pr?'Prototype':'']].filter(x=>x[1]);
+ itemPage({cat:'handheld-electronic-games',sub:hhSub(m),id:'hh'+k,crumb:`<a href="#handheld">Handheld electronic games</a> / <a href="#hhmk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):hhObj(m,true),th:()=>hhObj(m),title:m.t,
+  lede:`${esc(m.mf)}${m.y?', '+esc(m.ys||m.y):''}. ${esc(m.g)}, ${esc(HFORM[m.form].toLowerCase())}${m.disp?' with '+(m.disp==='LED'?'an LED display':'a'+(m.disp==='LCD'?'n':'')+' '+m.disp+' screen'):''}.`,
+  facts,rels:`<div class="rels"><span><b>MAME</b> ${esc(m.k)}${m.full?' ('+esc(m.full)+')':''}</span>${uph?'':photoChip({id:'hh'+k,title:m.t,sub:hhSub(m),kind:'handheld',href:'#hh-'+k})}</div>`,
+  CL,condLabel:CL[st.cond],eds:null,edName:'',M,Rr:hhRatings(m),tc:hhColor(m),thumbKind:'hh',kindLabel:'Handheld electronic games',aboutLabel:'game',
+  note:'Title, maker, year, screen type and model number come from MAME’s handheld driver list. Prices, people, distances and comments are sample data.',rerender:()=>viewHh(k)});bindPhotoChip();
+}
+async function openHhFinder(side,then,opts){
+ const box=$('#intm');const D=await hhData();const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
+ const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ box.innerHTML=`<div class="sheet post find" role="dialog" aria-modal="true" aria-labelledby="fd-h"><div class="sheethd"><h2 id="fd-h">Find the handheld game ${verb}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <p class="small">Search ${fmt(D.R.length)} handheld and tabletop games by name, maker or year, like "donkey kong" or "tiger 1991".</p>${BSRCH('fdq','Name, maker or year','','Search handheld games')}<div class="fdres" id="fdres" role="list"></div>
+ <div class="fdadd"><button type="button" class="fclear" data-gen="1"${opts&&opts.noGen?' hidden':''}>Or post it in the handheld games category without picking a game</button></div></div>`;
+ const res=box.querySelector('#fdres'),q=box.querySelector('#fdq');
+ const show=()=>{const v=DA(q.value.trim());const W=v.split(/\s+/).filter(Boolean);
+  let L=W.length?D.R.filter(m=>W.every(w=>HHSRCH(m,DA).includes(w))):D.R.filter(m=>HFAME[m.k]).sort((a,b)=>HFAME[b.k]-HFAME[a.k]).slice(0,10);
+  if(W.length){const sc=m=>W.reduce((t,w)=>t+(DA(m.t)===w?6:DA(m.t).startsWith(w)?3:DA(m.t).split(/[^a-z0-9]+/).includes(w)?2:0),0)+(HFAME[m.k]?2:0);L.forEach(m=>m._sc=sc(m));L=[...L].sort((a,b)=>b._sc-a._sc)}
+  L=L.slice(0,30);
+  if(!W.length)L=popAZ(L);res.innerHTML=(W.length?'':'<p class="plab">Popular</p>')+(L.length?L.map(m=>`<button type="button" role="listitem" data-hhk="${esc(m.k)}"><b>${esc(m.t)}</b><span>${esc(hhSub(m))}, ${esc(m.g.toLowerCase())}</span>${CHEV}</button>`).join(''):'<p class="small">Nothing matches. Try fewer words.</p>');
+  res.querySelectorAll('[data-hhk]').forEach(b=>b.onclick=()=>then(hhCtx(D.byK.get(b.dataset.hhk))))};
+ q.oninput=show;show();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)q.focus({preventScroll:true});
+ box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
+ box.querySelector('[data-gen]').onclick=()=>{if(side==='like'||side==='dislike')openRate({side,cat:'handheld-electronic-games'});else openPost({side:side==='want'?'bid':'sell',cat:'handheld-electronic-games'})};
+}
+/* Admin → Market images → Handheld: every game with its drawn device and its real picture (front scan) */
+function admHhReal(k,a){if(!a)return `<div class="admnone"><span>No real image yet</span></div>`;
+ const b=window.CK_IMG&&CK_IMG.base;return b?`<img src="${esc(b)}/handheld/${esc(k)}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admnone',innerHTML:'<span>Not found at the hosted address</span>'}))">`:`<div class="admnone stored"><span>Stored, not hosted yet</span></div>`}
+async function viewAdminHandheld(){
+ const SA=st.adm||(st.adm={}),A=SA.hh||(SA.hh={q:'',g:'all',f:'all',n:60});
+ const [D,ART]=await Promise.all([hhData(),load('data/art/handheld.json').catch(()=>({}))]);IMGART.handheld=IMGART.handheld||ART;
+ const stat=m=>ART[m.k]?'real':'n';const cnt={all:D.R.length,real:0,n:0};D.R.forEach(m=>cnt[stat(m)]++);const pct=x=>Math.round(x*100/(cnt.all||1));
+ app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#me">Profile</a> / <a href="#admin" data-goadm="catalog">Admin console</a> / <a href="#admin-images">Market images</a> / Handheld</p>${admNav('images')}
+ <h1>Images: Handheld electronic games</h1>
+ <p class="lede">Every game with its two pictures: the drawn device, made by the app from the game's facts (shape, screen type, maker), and the real picture, a front scan of the actual unit where there is one.</p>
+ <div class="admstats"><div><b>${fmt(cnt.all)}</b><span>games</span></div><div><b>${fmt(cnt.real)}</b><span>with a real picture (${pct(cnt.real)}%)</span></div><div><b>${fmt(cnt.n)}</b><span>missing a real picture (${pct(cnt.n)}%)</span></div></div>
+ <div class="admbar">${BSRCH('admq','Find a game',A.q,'Find a game')}
+  <select id="admpk" aria-label="Genre"><option value="all">All genres</option>${D.G.map(g=>`<option${A.g===g?' selected':''}>${esc(g)}</option>`).join('')}</select>
+  <div class="admf" role="group" aria-label="Show">${[['all','All'],['real','Has real picture'],['n','Missing real picture']].map(([k,l])=>`<button type="button" data-af="${k}" aria-pressed="${A.f===k}" class="${A.f===k?'on':''}">${l}</button>`).join('')}</div>
+  <button type="button" class="pbtn sm" id="admcsv">Download this list (CSV)</button></div>
+ <p class="small" id="admcount"></p><div class="admlist arcl" id="admlist"></div><div class="admmore" id="admmore"></div>
+ <p class="small admnote">${window.CK_IMG&&CK_IMG.base?`Real images load from ${esc(CK_IMG.base)}.`:'Real pictures are stored with the project but not hosted yet.'} Front scans come from the libretro-thumbnails Handheld Electronic Game collection.</p></div>`;
+ const pick=()=>{const q=A.q.trim().toLowerCase();return D.R.filter(m=>(A.g==='all'||m.g===A.g)&&(!q||m.t.toLowerCase().includes(q)||m.mf.toLowerCase().includes(q)||m.k===q)&&(A.f==='all'||stat(m)===A.f))};
+ const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} game${L.length===1?'':'s'}`;
+  $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(m=>{const a=ART[m.k];
+   return `<div class="admrow"><div class="admpics"><figure><div class="admdrw">${hhDraw(m)}</div><figcaption>Drawn</figcaption></figure><figure>${admHhReal(m.k,a)}<figcaption>Real</figcaption></figure></div>
+   <div class="admtx"><a href="#hh-${m.k}"><b>${esc(m.t)}</b></a><span>${esc(hhSub(m))} · MAME ${esc(m.k)}</span><i class="admtag ${a?'ok':'none'}">${a?'Front scan':'No real picture'}</i></div></div>`}).join(''):'<p class="empty">No games match.</p>';
+  $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
+  const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
+ const re=()=>{A.n=60;draw()};
+ let t;$('#admq').oninput=e=>{A.q=e.target.value;clearTimeout(t);t=setTimeout(re,200)};
+ $('#admpk').onchange=e=>{A.g=e.target.value;re()};
+ document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{A.f=b.dataset.af;document.querySelectorAll('[data-af]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});re()});
+ $('#admcsv').onclick=()=>{const L=pick(),qq=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  admCsv('handheld-images-'+(A.f==='all'?'all':A.f==='n'?'missing':'real')+'.csv',[['MAME set','Game','Maker','Year','Genre','Real picture','Upload path','App route'].join(',')].concat(L.map(m=>{const a=ART[m.k];return [m.k,qq(m.t),qq(m.mf),m.y||'',qq(m.g),a?'Front scan':'Missing',qq(a?'handheld/'+m.k+'.webp':''),qq('#hh-'+m.k)].join(',')})))};
  draw()}
 /* ---------- Phones (Dec 10): every phone, one market per model, in Electronics ----------
    Data: data/phones.json, built by tools/art/build_phones.py: the GSMArena listing from github.com/ilyasozkurt/
@@ -14104,10 +14383,10 @@ function rowsFrom(list,seed){
  return {a:A,b:B};
 }
 async function itemsBand(){
- const g=await gameBand(),gm=await gameBand('modern'),p=await pinBand(),ab=await arcBand(),fb=await fkBand(),pb=await pkmnBand(),mb=await mtgBand(),o=rowsFrom(ROWS.items,'it');
+ const g=await gameBand(),gm=await gameBand('modern'),p=await pinBand(),ab=await arcBand(),hb=await hhBand(),fb=await fkBand(),pb=await pkmnBand(),mb=await mtgBand(),o=rowsFrom(ROWS.items,'it');
  const pick=(L,f,n)=>L.filter(f).slice(0,n);const tg=(L,t)=>L.map(x=>({...x,tags:[...x.tags,t]}));
  const gf=x=>CLASSICS.has(x.t),mf=x=>MCLASSICS.has(x.t),pf=x=>x.href.startsWith('#pm-')&&/^(Williams|Bally|Stern)/.test(x.plat)&&x.price>5000,ff=x=>x.price>60,kf=x=>x.price>40;
- return {a:[...o.a,...tg(pick(g.a,gf,10),'video-games'),...tg(pick(gm.a,mf,8),'modern-video-games'),...tg(pick(p.a,pf,8),'pinball-machines'),...tg(pick(ab.a,x=>x.price>1200,8),'arcade-machines'),...tg(pick(fb.a,ff,8),'funko-pop'),...tg(pick(pb.a,kf,8),'pokemon-tcg'),...tg(pick(mb.a,kf,8),'magic-the-gathering')],b:[...o.b,...tg(pick(fb.b,ff,8),'funko-pop'),...tg(pick(pb.b,kf,8),'pokemon-tcg'),...tg(pick(mb.b,kf,8),'magic-the-gathering'),...tg(pick(g.b,gf,10),'video-games'),...tg(pick(gm.b,mf,8),'modern-video-games'),...tg(pick(p.b,pf,8),'pinball-machines'),...tg(pick(ab.b,x=>x.price>1200,8),'arcade-machines')]};
+ return {a:[...o.a,...tg(pick(g.a,gf,10),'video-games'),...tg(pick(gm.a,mf,8),'modern-video-games'),...tg(pick(p.a,pf,8),'pinball-machines'),...tg(pick(ab.a,x=>x.price>1200,8),'arcade-machines'),...tg(pick(hb.a,x=>x.price>60,6),'handheld-electronic-games'),...tg(pick(fb.a,ff,8),'funko-pop'),...tg(pick(pb.a,kf,8),'pokemon-tcg'),...tg(pick(mb.a,kf,8),'magic-the-gathering')],b:[...o.b,...tg(pick(fb.b,ff,8),'funko-pop'),...tg(pick(pb.b,kf,8),'pokemon-tcg'),...tg(pick(mb.b,kf,8),'magic-the-gathering'),...tg(pick(g.b,gf,10),'video-games'),...tg(pick(gm.b,mf,8),'modern-video-games'),...tg(pick(p.b,pf,8),'pinball-machines'),...tg(pick(ab.b,x=>x.price>1200,8),'arcade-machines'),...tg(pick(hb.b,x=>x.price>60,6),'handheld-electronic-games')]};
 }
 async function tabDoms(tab){const D=await load('data/markets.json');const T=TABS.find(t=>t[0]===tab);boardsInit();return withBoards(tab==='community'?[COMMD]:tab==='jobs'?[JOBSD]:D.filter(d=>T[2].includes(d.s)))}
 async function tabCount(t){return (await tabDoms(t[0])).reduce((s,d)=>s+d.g.reduce((x,g)=>x+g.c.length,0),0)}
@@ -14116,7 +14395,7 @@ function loadTabs(){try{const v=JSON.parse(localStorage.getItem('ck-tabs')||'nul
 const FILTER_SVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7 H20 M4 17 H20"/><circle cx="9" cy="7" r="2.4" fill="#141312"/><circle cx="15" cy="17" r="2.4" fill="#141312"/></svg>';
 const CHEV='<svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg>';
 /* Live markets tab: every market that is open now; pinball, both video games, cars and Funko Pop first */
-const LIVE_TOP=['pinball-machines','arcade-machines','cell-phones','video-games','modern-video-games','cars-and-trucks','funko-pop','pokemon-tcg','magic-the-gathering'];
+const LIVE_TOP=['pinball-machines','arcade-machines','handheld-electronic-games','cell-phones','video-games','modern-video-games','cars-and-trucks','funko-pop','pokemon-tcg','magic-the-gathering'];
 async function liveCats(){const all=(await Promise.all(TABS.map(t=>tabDoms(t[0])))).flat().flatMap(d=>d.g.flatMap(g=>g.c)).filter(c=>LIVE[c.s]);
  const seen=new Set(),top=[];LIVE_TOP.forEach(k=>{const c=all.find(x=>x.s===k);if(c&&!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);top.push(c)}});
  const rest=[];all.forEach(c=>{if(!seen.has(LIVE[c.s])){seen.add(LIVE[c.s]);rest.push(c)}});rest.sort((a,b)=>a.n.localeCompare(b.n,undefined,{sensitivity:'base'}));return {top,rest}}
@@ -14199,9 +14478,9 @@ async function tabRated(t){
  if(t==='jobs')return jobRated();
  if(t==='electronics'){const L=fromRows(ROWS[t],t),P=await phnRated(),tg=X=>X.map(x=>({...x,tags:[...x.tags,'cell-phones']}));return {a:[...L,...tg(P.a.slice(0,24))],b:[...L,...tg(P.b.slice(0,24))]}}
  if(t!=='items'){const L=fromRows(ROWS[t],t);return {a:L,b:L}}
- const [g,gm,p,fr,pr,mr,ar]=await Promise.all([gameRated(),gameRated('modern'),pinRated(),fkRated(),pkmnRated(),mtgRated(),arcRated()]);
+ const [g,gm,p,fr,pr,mr,ar,hr]=await Promise.all([gameRated(),gameRated('modern'),pinRated(),fkRated(),pkmnRated(),mtgRated(),arcRated(),hhRated()]);
  const pick=(L,n,tag)=>[...L].sort((a,b)=>b.n-a.n).slice(0,n).map(x=>({...x,tags:[...x.tags,tag]}));
- const L=[...fromRows(ROWS.items,'it'),...pick(g.a,40,'video-games'),...pick(gm.a,24,'modern-video-games'),...pick(p.a,30,'pinball-machines'),...pick(ar.a,24,'arcade-machines'),...pick(fr.a,20,'funko-pop'),...pick(pr.a,20,'pokemon-tcg'),...pick(mr.a,20,'magic-the-gathering')];
+ const L=[...fromRows(ROWS.items,'it'),...pick(g.a,40,'video-games'),...pick(gm.a,24,'modern-video-games'),...pick(p.a,30,'pinball-machines'),...pick(ar.a,24,'arcade-machines'),...pick(hr.a,16,'handheld-electronic-games'),...pick(fr.a,20,'funko-pop'),...pick(pr.a,20,'pokemon-tcg'),...pick(mr.a,20,'magic-the-gathering')];
  return {a:L,b:L};
 }
 function loadAgg(){try{const v=JSON.parse(localStorage.getItem('ck-agg')||'null');return new Set(Array.isArray(v)?v:[])}catch(e){return new Set(['m:items'])}}
@@ -14345,8 +14624,8 @@ async function srIndex(full){
      /* the sort key, as X0 makes it, from the same folded title */const k0=d.replace(/^[^a-z0-9]+/,'');it.a=(/^[0-9]/.test(k0)?'~':'')+k0;it.nl=NL.test(t)?0:1;out[i]=it}
    /* the packed file is not kept once unpacked (the phone's own data cache still has it for next time) */try{delete cache['data/search_idx.json']}catch(e){}
    return st.srIdx={items:out,DA}}}catch(e){}}
- const [S,F,PB,CA,FK,FXM,PKD,MTN,ARD,PND]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null),mtgNames().catch(()=>null),arcData().catch(()=>null),pnData().catch(()=>null)]);const PSX=PKD?await pkSealed().catch(()=>null):null;const MSX=MTN?await mtSealed().catch(()=>null):null;
- const MK_pinball_machines=Object.freeze(['pinball-machines']),MK_funko_pop=Object.freeze(['funko-pop']),MK_pokemon_tcg=Object.freeze(['pokemon-tcg']),MK_magic_the_gathering=Object.freeze(['magic-the-gathering']),MK_cell_phones=Object.freeze(['cell-phones']),MK_arcade_machines=Object.freeze(['arcade-machines']);const IN=new Map(),I_=x=>{const v=IN.get(x);if(v!==undefined)return v;IN.set(x,x);return x};/* repeated sub-lines ("Magic, Creature, 3 printings") are one string, not thousands */const MKC={},mk1=c=>MKC[c]||(MKC[c]=Object.freeze([c])),MK_cars2=Object.freeze(['cars-and-trucks','classic-and-collector-cars']);/* (Dec 22 audit) one shared list per market instead of a new one per item (tens of thousands) */
+ const [S,F,PB,CA,FK,FXM,PKD,MTN,ARD,PND,HHD]=await Promise.all([load('data/search.json'),load('data/search_facets.json').catch(()=>({g:[],p:[],r:[]})),load('data/pinball.json'),load('data/cars.json'),load('data/funko.json').catch(()=>[]),load('data/funko_more.json').catch(()=>[]),pkmnData().catch(()=>null),mtgNames().catch(()=>null),arcData().catch(()=>null),pnData().catch(()=>null),hhData().catch(()=>null)]);const PSX=PKD?await pkSealed().catch(()=>null):null;const MSX=MTN?await mtSealed().catch(()=>null):null;
+ const MK_pinball_machines=Object.freeze(['pinball-machines']),MK_funko_pop=Object.freeze(['funko-pop']),MK_pokemon_tcg=Object.freeze(['pokemon-tcg']),MK_magic_the_gathering=Object.freeze(['magic-the-gathering']),MK_cell_phones=Object.freeze(['cell-phones']),MK_arcade_machines=Object.freeze(['arcade-machines']),MK_handheld=Object.freeze(['handheld-electronic-games']);const IN=new Map(),I_=x=>{const v=IN.get(x);if(v!==undefined)return v;IN.set(x,x);return x};/* repeated sub-lines ("Magic, Creature, 3 printings") are one string, not thousands */const MKC={},mk1=c=>MKC[c]||(MKC[c]=Object.freeze([c])),MK_cars2=Object.freeze(['cars-and-trucks','classic-and-collector-cars']);/* (Dec 22 audit) one shared list per market instead of a new one per item (tens of thousands) */
  const DA=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const dec=y=>y?Math.floor(y/10)*10+'s':'';const out=[];
  S.forEach((r,j)=>{const p=PK[r[1]];if(!p)return;const fr=F.r[j]||[-1,-1];const g=fr[0]>=0?F.g[fr[0]]:'',pub=fr[1]>=0?F.p[fr[1]]:'';
   out.push({t:r[0],k:'g',mks:mk1(GMK[gmOf(p)].cat),href:`#g-${r[1]}-${r[2]}`,sub:I_(p.short),y:r[3]||0,pop:r[4]||0,mc:MAKERC[p.maker]||'#999',f:{genre:g,maker:pub,platform:p.short,decade:dec(r[3])},s:DA(r[0]+' '+p.short+' '+pub)})});
@@ -14361,6 +14640,7 @@ async function srIndex(full){
  if(MSX)MSX.P.forEach(x=>out.push({t:x.n,k:'j',mks:MK_magic_the_gathering,href:'#mtse-'+x.id,sub:I_('Magic sealed, '+(x.s?x.s.n:x.line)+', '+x.k.toLowerCase()),y:x.y,pop:/Booster box|Collector|Commander/.test(x.k)?6:0,mc:'#3FC3E0',f:{what:'Sealed',decade:dec(x.y)},s:DA(x.n+' '+(x.s?x.s.n+' '+x.s.code:x.line)+' '+x.k+' sealed')}));
  if(MTN)MTN.N.forEach(e=>{const ck=!e.col?'C':e.col.length>1?'M':e.col;out.push({t:e.t,k:'j',mks:MK_magic_the_gathering,href:'#mtgn-'+e.slug,sub:I_(`Magic, ${e.tyn}, ${e.p.length} printing${e.p.length===1?'':'s'}`),y:e.y,pop:e.v>=20?12:0,mc:MTGCOL[ck],f:{what:'Cards',mcolor:MTGCN[ck],mtype:e.tyn,decade:dec(e.y)},s:e._s||(e._s=DA(e.t))})});
  if(PND)PND.R.forEach(m=>out.push({t:m.n,k:'h',mks:MK_cell_phones,href:'#phone-'+m.id,sub:I_('Phone, '+pnSub(m)),y:m.y||0,pop:(PNFAME[m.id]||PNTOP.includes(m.id))?18:m.y>=2015?4:0,mc:pnColor(m),f:{maker:m.b,decade:dec(m.y)},s:PNSRCH(m,DA)}));
+ if(HHD)HHD.R.forEach(m=>out.push({t:m.t,k:'a',mks:MK_handheld,href:'#hh-'+m.k,sub:I_('Handheld, '+hhSub(m)),y:m.y||0,pop:HFAME[m.k]?14:0,mc:hhColor(m),f:{genre:m.g,maker:m.mf,decade:dec(m.y)},s:HHSRCH(m,DA)}));
  if(ARD)ARD.R.forEach(m=>out.push({t:m.t,k:'a',mks:MK_arcade_machines,href:'#arc-'+m.k,sub:I_('Arcade, '+arcSub(m)),y:m.y||0,pop:(m.b||0)/10+(AFAME[m.k]?20:0),mc:arcColor(m),f:{genre:m.g,maker:m.mf,decade:dec(m.y)},s:ARSRCH(m,DA)}));
  out.forEach(it=>{it.a=X0(it.t);it.nl=/^[^\p{L}\p{N}]*[\p{Script=Latin}\p{N}]/u.test(it.t)?0:1});return st.srIdx={items:out,DA};
 }
@@ -14377,7 +14657,7 @@ async function viewSearch(){
  const qOn=srQOn;
  const fOn=(it,skip)=>Object.entries(st.srF).every(([k,S])=>{if(k===skip||!S||!S.size)return true;const v=it.f[k];return Array.isArray(v)?v.some(x=>S.has(x)):S.has(v)});
  const base=skip=>{const W=words();return X.items.filter(it=>mkOn(it)&&qOn(it,W)&&fOn(it,skip))};
- const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),ar=has('arcade-machines'),ph=has('cell-phones'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s)),pk=!!L&&L.includes('pokemon-tcg'),mt=!!L&&L.includes('magic-the-gathering');
+ const facetsShown=()=>{const L=st.srMk.size?[...st.srMk]:null;const has=m=>!L||L.includes(m);const g=has('video-games')||has('modern-video-games'),ar=has('arcade-machines')||has('handheld-electronic-games'),ph=has('cell-phones'),p=has('pinball-machines'),c=has('cars-and-trucks')||has('classic-and-collector-cars'),fk=has('funko-pop')||FXK.some(k=>has(FXT[k].s)),pk=!!L&&L.includes('pokemon-tcg'),mt=!!L&&L.includes('magic-the-gathering');
   return SRF.filter(([k])=>k==='mcolor'||k==='mtype'?mt:k==='what'?(pk||mt):k==='tset'||k==='rarity'||k==='ptype'?pk:k==='genre'?(g||ar):k==='platform'?g:k==='era'?p:k==='body'?c:k==='series'?fk:k==='maker'?(g||p||c||ar||ph):(g||p||c||fk||pk||mt))};
  const mkLabel=()=>{const L=[...st.srMk];return !L.length?'All markets':L.length===1?(I.names[L[0]]||L[0]):`${I.names[L[0]]||L[0]} +${L.length-1}`};
  const drawBars=()=>{const FS=facetsShown();const act=Object.entries(st.srF).filter(([k,S])=>S&&S.size&&FS.some(f=>f[0]===k));
@@ -14502,7 +14782,7 @@ function mergeMine(o){
    plain catalogue items. */
 const LOCK_I='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V8 a4 4 0 0 1 8 0 V11"/></svg>';
 const bkPKey=(c,k)=>'bk'+String(c.id).toLowerCase().replace(/[^a-z0-9]/g,'')+'x'+k;
-const HREFCAT=[[/^#pm-/,'pinball-machines'],[/^#(fk|fxi)-/,'funko-pop'],[/^#arc-/,'arcade-machines'],[/^#pkmn-/,'pokemon-tcg'],[/^#pkse-/,'pokemon-tcg'],[/^#mtse-/,'magic-the-gathering'],[/^#mtgc-/,'magic-the-gathering'],[/^#phone-/,'cell-phones'],[/^#car-/,'cars-and-trucks']];
+const HREFCAT=[[/^#pm-/,'pinball-machines'],[/^#(fk|fxi)-/,'funko-pop'],[/^#arc-/,'arcade-machines'],[/^#hh-/,'handheld-electronic-games'],[/^#pkmn-/,'pokemon-tcg'],[/^#pkse-/,'pokemon-tcg'],[/^#mtse-/,'magic-the-gathering'],[/^#mtgc-/,'magic-the-gathering'],[/^#phone-/,'cell-phones'],[/^#car-/,'cars-and-trucks']];
 const hrefCat=h=>{const g=/^#(?:g|hw)-([a-z0-9_]+)-/.exec(h||'');if(g)return gmCat(g[1]);const m=HREFCAT.find(([r])=>r.test(h||''));return m?m[1]:''};
 /* a piece's own price: whole-only baskets have none; a have basket's piece is its single-piece price, a want basket's its share of the bid */
 const bkPiecePrice=(c,cc,x)=>!bkOnMkt(c)?x.ask:!cc.pieces?(cc.ask?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):null):bkWant(c)&&bkMode(c)!=='pieces'?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask;
@@ -14608,6 +14888,7 @@ const CARTAGS={like:['Fun to drive','Comfortable ride','Reliable','Good on gas',
 const RATE_TAGS={
  'magic-the-gathering':{like:['Great art','Format staple','Holds its value','Iconic card','Fun to play'],dis:['Reprinted too often','Banned or restricted','Prone to curling','Overpriced','Lots of fakes'],pl:['Every Commander deck wants one','The foil curls if you look at it']},
  'cell-phones':{like:['Great battery life','Great camera','Built to last','Beautiful design','Fast and smooth','Holds its value'],dis:['Weak battery','Slow updates','Fragile screen','Hinge or button wear','Gets hot','Overpriced'],pl:['Still my favourite phone design','The battery needed replacing']},
+ 'handheld-electronic-games':{like:['Fun to play','Great sounds','Fits in a pocket','Nostalgic','Great box art','Holds its value'],dis:['Gets repetitive','Battery corrosion','Screen fading','Hard to find boxed','Sticky buttons','Overpriced'],pl:['I played this one to death as a kid','The battery contacts needed cleaning']},
  'arcade-machines':{like:['Fun to play','Classic cabinet','Great art','Great with friends','Easy to keep running','Holds its value'],dis:['Gets repetitive','Monitor trouble','Hard to find parts','Converted cabinets everywhere','Too heavy to move','Overpriced'],pl:['Still the best two-player game I own','The monitor needed a rebuild']},
  'pokemon-tcg':{like:['Beautiful art','Iconic card','Holds its value','Great in a deck','Hard to pull'],dis:['Centering is often off','Easy to find','Prone to whitening','Overpriced','Lots of fakes'],pl:['The holo looks amazing in person','Every copy I pulled was off-center']},
  'video-games':{like:['Fun gameplay','Great music','Great graphics','Lots of replay value','Just the right challenge','Worth the price'],dis:['Clunky controls','Too hard','Too short','Slowdown or glitches','Dated graphics','Overpriced'],pl:['The music still gets stuck in my head','The last level is unfair']},
@@ -15387,6 +15668,7 @@ async function mpCtx(h){h=String(h||'').replace(/^#/,'').replace(/-(market|ratin
  if((m=h.match(/^pm-(\d+)$/)))return itemCtx('pinball',+m[1]);
  if((m=h.match(/^g-([a-z0-9_]+)-(\d+)$/)))return itemCtx('games',[m[1],+m[2]]);
  if((m=h.match(/^arc-(.+)$/))){const D=await arcData(),x=D.byK.get(m[1]);return x?arcCtx(x):null}
+ if((m=h.match(/^hh-(.+)$/))){const D=await hhData(),x=D.byK.get(m[1]);return x?hhCtx(x):null}
  if((m=h.match(/^phone-(.+)$/))){const D=await pnData(),x=D.byId.get(m[1]);return x?pnCtx(x):null}
  if((m=h.match(/^pkmn-(.+)$/))){const D=await pkmnData(),x=D.byId.get(m[1]);return x?pkmnCtx(x):null}
  if((m=h.match(/^pkse-(.+)$/))){const D=await pkSealed(),x=D.byId.get(m[1]);return x?pkseCtx(x):null}
@@ -15410,7 +15692,7 @@ async function itemCtx(kind,ref){
   mk:(c,e)=>pinMarket(m,modern?c:c+1,e||0)};
 }
 /* which catalog search (finder) serves a category, if any */
-function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='arcade-machines')return 'arcade';if(c==='cell-phones')return 'phones';if(c==='funko-pop')return 'funko';if(c==='pokemon-tcg')return 'pokemon';if(c==='magic-the-gathering')return 'mtg';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
+function catFinder(c){if(!c)return '';if(c==='video-games'||c==='modern-video-games')return 'games';if(c==='pinball-machines')return 'pinball';if(c==='arcade-machines')return 'arcade';if(c==='handheld-electronic-games')return 'handheld';if(c==='cell-phones')return 'phones';if(c==='funko-pop')return 'funko';if(c==='pokemon-tcg')return 'pokemon';if(c==='magic-the-gathering')return 'mtg';if(c==='cars-and-trucks'||c==='classic-and-collector-cars')return 'cars';
  const k=typeof FXT!=='undefined'&&Object.keys(FXT).find(k=>FXT[k].s===c);return k?'fx:'+k:''}
 async function findPrefilled(kind,side,then,q){await openFinder(kind,side,then,{noGen:true});const inp=document.querySelector('#intm #fdq');if(inp&&q){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));if(inp.oninput)inp.oninput()}}
 const hwFirst=W=>W.some(w=>/^(console|system|controller|pad|accessor|add-?on|gun|zapper|adapter|cable|pak|hardware)/.test(w));
@@ -15419,6 +15701,7 @@ async function openFinder(kind,side,then,opts){
  if(kind==='funko')return openFunkoFinder(side,then,opts);
  if(kind==='pokemon')return openPkmnFinder(side,then,opts);
  if(kind==='arcade')return openArcFinder(side,then,opts);
+ if(kind==='handheld')return openHhFinder(side,then,opts);
  if(kind==='phones')return openPhnFinder(side,then,opts);
  if(kind==='mtg')return openMtgFinder(side,then,opts);
  if(String(kind).startsWith('fx:'))return openFxFinder(kind.slice(3),side,then,opts);
@@ -15512,8 +15795,8 @@ function openAddCatalog(kind,title,onSent){
  draw();box.hidden=false;if(!matchMedia('(max-width:760px)').matches)(box.querySelector('[data-cf="title"]')).focus({preventScroll:true});
 }
 function openAddPhoto(it){
- const box=$('#intm');let photo='',label=it.kind==='pokemon'||it.kind==='mtg'?'Card front':it.kind==='pinball'?'Whole machine':it.kind==='arcade'?'Whole cabinet':it.kind==='phones'?'Front':'Box front',own=false;
- const labels=it.kind==='pokemon'||it.kind==='mtg'?['Card front','Card back','Graded slab','Other']:it.kind==='pinball'?['Whole machine','Backglass','Playfield','Cabinet art','Other']:it.kind==='arcade'?['Whole cabinet','Marquee','Control panel','Board','Other']:it.kind==='phones'?['Front','Back','Box','Accessories','Other']:['Box front','Box back','Cartridge or disc','Manual','Other'];
+ const box=$('#intm');let photo='',label=it.kind==='pokemon'||it.kind==='mtg'?'Card front':it.kind==='pinball'?'Whole machine':it.kind==='arcade'?'Whole cabinet':it.kind==='handheld'?'Front':it.kind==='phones'?'Front':'Box front',own=false;
+ const labels=it.kind==='pokemon'||it.kind==='mtg'?['Card front','Card back','Graded slab','Other']:it.kind==='pinball'?['Whole machine','Backglass','Playfield','Cabinet art','Other']:it.kind==='arcade'?['Whole cabinet','Marquee','Control panel','Board','Other']:it.kind==='handheld'?['Front','Back','Box','Instructions','Other']:it.kind==='phones'?['Front','Back','Box','Accessories','Other']:['Box front','Box back','Cartridge or disc','Manual','Other'];
  const draw=()=>{box.innerHTML=`<div class="sheet post addcat" role="dialog" aria-modal="true" aria-labelledby="ap-h"><div class="sheethd"><h2 id="ap-h">Add a Stock Photo for this Market</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem"><div><b>${esc(it.title)}</b><span class="small">${esc(it.sub)}</span></div></div>
   <div class="pexp n"><b>Thank you for helping out!</b><span>This market doesn't have a photo yet, so yours could be the first. Every stock photo is reviewed before it shows. Once it's approved, it becomes the picture for ${esc(it.title)} across Cobra Kind.</span></div>
@@ -15622,7 +15905,7 @@ const mtint=m=>`color-mix(in srgb,${MAKERC[m]||'#8F8A80'} 20%,#121110)`;
 const BKMK=h=>`<a class="btmk" href="#${h}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>Browse</a>`;
 const BSRCH=(id,ph,val,label)=>`<label class="favsrch bsr"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">${label}</span><input type="search" id="${id}" placeholder="${esc(ph)}" value="${esc(val||'')}" autocomplete="off" enterkeyhint="search"></label>`;
 const BHEAD=(back,title,lede,srch)=>`<div class="bhd"><div class="bhtop"><h1>${title}</h1>${BKMK(back)}</div><p class="lede">${lede}</p>${srch}</div>`;
-const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','arcade-all':'arcade','phones-all':'phones','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
+const brPanel=(label,cur,items)=>`<div class="brbar brsub"><a class="brbrowse" href="#${({'all-games':'games','mall-games':'modern','pinball-all':'pinball','arcade-all':'arcade','handheld-all':'handheld','phones-all':'phones','cars-all':'cars'})[items[0][0]]}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><b>Market</b></a><div class="brgrp"><p class="brlab"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</p><nav class="brquick${items.length===3?' b3':items.length===5?' b5':''}" aria-label="${label}">${items.map(([k,t,s,c])=>`<a href="#${k}" style="--mc:${c}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}><b>${t}</b><small>${s}</small></a>`).join('')}</nav></div></div>`;
 const gameLinks=(cur,gm='retro')=>xsBar(gm,1),gameLinksOld=(cur,gm='retro')=>{const PL=PM(gm),X=GMK[gm];return brPanel(gm==='modern'?'Browse modern games':'Browse retro games',cur,[[X.all,'All games','Search '+fmt(PL.reduce((s,p)=>s+p.games,0)),'#9BB4E0'],[X.fr,'By series',gm==='modern'?'Mario, Halo and more':'Mario, Sonic and more','#7CC3BE'],[X.con,'By console',PL.length+' systems','#E07F5A'],[X.yr,'By year','Consoles by launch year','#8FBF93'],...(gm==='modern'?[['mgenres','By genre','Action, RPG, racing','#8BB0D9'],['mpublishers','By publisher','Nintendo, Sony, Capcom','#C9A64C']]:[['makers','By maker',new Set(PL.map(p=>p.maker)).size+' companies','#C9A64C']])])};
 /* a console card opens the market for the console itself; its page links on to the games */
 const conIdx=p=>{let j=p.hw.findIndex(h=>hwIsCon(h.k));if(j<0)j=p.hw.findIndex(h=>h.k==='add-on');return j};
@@ -15862,7 +16145,7 @@ function startContact(x,who,mode,text,price,photos){
 function settleThread(th){}
 /* price steps (JD, Dec 13): each market has a tick size set at the master level (data/markets.json "tk", or the Start a market form).
    Prices move in that step: $1 for games and cards, $100 for pinball, $1,000 for homes. Until a market has one, it is guessed from the price */
-const TICK_SLUG={games:'video-games',mgames:'modern-video-games',pinball:'pinball-machines',arcade:'arcade-machines',cars:'cars-and-trucks',pokemon:'pokemon-tcg',mtg:'magic-the-gathering',phones:'cell-phones'};
+const TICK_SLUG={games:'video-games',mgames:'modern-video-games',pinball:'pinball-machines',arcade:'arcade-machines',handheld:'handheld-electronic-games',cars:'cars-and-trucks',pokemon:'pokemon-tcg',mtg:'magic-the-gathering',phones:'cell-phones'};
 const TICKS=[1,5,10,25,50,100,250,500,1000,5000];
 const tickGuess=p=>{p=+p||0;return p<50?1:p<250?5:p<1000?10:p<5000?50:p<25000?100:p<100000?500:1000};
 function tickOf(x){x=x||{};let slug=x.cat;if(!slug||!(CATS_FLAT&&CATS_FLAT[slug])){const m=mktOf(x.itemHref||x.href);slug=m&&TICK_SLUG[m.k]||slug}const c=slug&&CATS_FLAT&&CATS_FLAT[slug];return (c&&+c.tk)||tickGuess(x.price)}
@@ -15909,6 +16192,7 @@ function mktOf(href){const s=String(href||'');let m;
  if(/^#pm-/.test(s)||/^#pinball/.test(s))return {k:'pinball',n:'Pinball',href:'#pinball'};
  if(/^#phone-/.test(s)||/^#phones/.test(s))return {k:'phones',n:'Phones',href:'#phones'};
  if(/^#arc-/.test(s)||/^#arcade/.test(s)||/^#ar(mk-|makers|genres|eras|series)/.test(s))return {k:'arcade',n:'Arcade machines',href:'#arcade'};
+ if(/^#hh-/.test(s)||/^#handheld/.test(s)||/^#hh(mk-|makers|genres|eras|series)/.test(s))return {k:'handheld',n:'Handheld games',href:'#handheld'};
  if(/^#car-/.test(s)||/^#cars/.test(s))return {k:'cars',n:'Cars and trucks',href:'#cars'};
  if(/^#pkmn-/.test(s)||/^#pkse-/.test(s)||/^#pokemon/.test(s))return {k:'pokemon',n:'Pokémon cards',href:'#pokemon'};
  if(/^#mtg/.test(s)||/^#mtse-/.test(s))return {k:'mtg',n:'Magic cards',href:'#mtg'};
@@ -16891,7 +17175,7 @@ const onbDone=()=>{try{return !!localStorage.getItem('ck-onb')}catch(e){return t
 const onbSet=v=>{try{localStorage.setItem('ck-onb',v)}catch(e){}};
 const onbStep=v=>{try{if(v==null)return +(localStorage.getItem('ck-onb-step')||0)||0;localStorage.setItem('ck-onb-step',v)}catch(e){return 0}};
 const ONB_GOAL=5;
-const ONB_KINDS=['video-games','modern-video-games','consoles-and-hardware','pinball-machines','arcade-machines','pokemon-tcg','magic-the-gathering','sports-cards','comic-books','funko-pop','lego-sets-and-minifigures','action-figures','model-trains','vinyl-records','watches','sneakers','coins','classic-and-collector-cars'];
+const ONB_KINDS=['video-games','modern-video-games','consoles-and-hardware','pinball-machines','arcade-machines','handheld-electronic-games','pokemon-tcg','magic-the-gathering','sports-cards','comic-books','funko-pop','lego-sets-and-minifigures','action-figures','model-trains','vinyl-records','watches','sneakers','coins','classic-and-collector-cars'];
 async function viewStart(at){
  let step=at!=null?at:Math.min(3,onbStep());onbStep(step);
  const MK=await load('data/markets.json').catch(()=>[]),NM={};MK.forEach(t=>(t.g||[]).forEach(g=>(g.c||[]).forEach(c=>NM[c.s]=c.n)));
@@ -17168,7 +17452,7 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey
     the row, from the market page too, swaps the page in place, so Back always leaves the market for the page before it */
  exSib={from:cur,to};
  if(!TOUCHNAV){e.preventDefault();location.replace('#'+to)}},true);
-function parent(h){let m;if(/^trade-/.test(h))return 'me-deals';if(/^baskets-/.test(h))return 'baskets';if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
+function parent(h){let m;if(/^trade-/.test(h))return 'me-deals';if(/^baskets-/.test(h))return 'baskets';if((m=h.match(/^g-([a-z0-9_]+)-\d+/)))return 'p-'+m[1];if((m=h.match(/^p-([a-z0-9_]+)$/)))return GMK[gmOf(PK[m[1]])].home;if(h==='makers'||h==='franchises'||h==='consoles'||h==='all-games'||h==='years')return 'games';if(h==='mfranchises'||h==='mconsoles'||h==='mall-games'||h==='mgenres'||h==='mpublishers'||h==='myears')return 'modern';if(h==='games'||h==='modern'||h==='pinball')return 'm-items';if(/^maker-/.test(h))return 'makers';if(/^fr-/.test(h))return 'franchises';if(/^mfr-/.test(h))return 'mfranchises';if(/^messages-/.test(h))return 'messages';if(/^deal-/.test(h))return 'me-deals';if(/^pm/.test(h)||h==='peras'||h==='pgenres'||h==='pdesigners')return 'pinball';if(/^(car-|cmk-|cars-all|cmakes|cdecades)/.test(h))return /^car-/.test(h)?'cars-all':'cars';if(h==='cars')return 'm-vehicles';if(h==='phones')return 'm-electronics';if(/^phones-brand-/.test(h))return 'phones-brands';if(/^(phone-|phones-)/.test(h))return 'phones';if(h==='handheld')return 'm-items';if(/^hhmk-/.test(h))return 'hhmakers';if(/^(hh-|handheld-all|hhmakers|hhgenres|hheras|hhseries)/.test(h))return 'handheld';if(h==='arcade')return 'm-items';if(/^armk-/.test(h))return 'armakers';if(/^(arc-|arcade-all|armakers|argenres|areras|arseries)/.test(h))return 'arcade';return 'home'}
 const goBack=()=>{const cur=(location.hash||'#home').slice(1);stack.pop();let prev=stack.length?stack[stack.length-1]:parent(cur);
  /* the step before is a place on a page (see ckStop): put that page back the way it was */
  const stop=STOPS.get(prev);if(stop){const sn=SNAP.get(prev),base=prev.split('~')[0];STOPS.delete(prev);stack[stack.length-1]=base;
@@ -17742,7 +18026,7 @@ const stuffLive=()=>myStuff().items.filter(i=>!i.sold);
 function stuffSync(){if(bkTidy())saveColls();const S=myStuff();let n=0;(st.colls||[]).filter(c=>!c.all&&c.side!=='want').forEach(c=>(c.items||[]).forEach(i=>{if(i&&i.ref&&!i.sold&&!S.items.some(j=>j.ref===i.ref&&!j.sold)){S.items.push({...i,from:'basket'});n++}}));if(n)saveColls()}
 function stuffRemove(ref){(st.colls||[]).filter(c=>c.side!=='want').forEach(c=>{const j=(c.items||[]).findIndex(i=>i&&i.ref===ref&&!i.sold);if(j>=0)c.items.splice(j,1)})}
 /* "#g-snes-1674" → "g:snes:1674": the catalog item a page is about, so a deal can put it in your stuff */
-function refFromHref(h){h=String(h||'').replace(/-(market|reviews)$/,'');let m;const P=[[/^#g-(.+)-(\d+)$/,'g'],[/^#mtgc-([^-]+)-(.+)$/,'mtg'],[/^#hw-(.+)-(\d+)$/,'hw'],[/^#c-(.+)-i(\d+)$/,'cb'],[/^#phone-(.+)$/,'phn'],[/^#arc-(.+)$/,'arc'],[/^#pkmn-(.+)$/,'pkmn'],[/^#fxi-(\d+)$/,'fx'],[/^#fk-(\d+)$/,'fk'],[/^#pm-(.+)$/,'pm'],[/^#car-(.+)$/,'car'],[/^#cx-(.+)$/,'cx']];
+function refFromHref(h){h=String(h||'').replace(/-(market|reviews)$/,'');let m;const P=[[/^#g-(.+)-(\d+)$/,'g'],[/^#mtgc-([^-]+)-(.+)$/,'mtg'],[/^#hw-(.+)-(\d+)$/,'hw'],[/^#c-(.+)-i(\d+)$/,'cb'],[/^#phone-(.+)$/,'phn'],[/^#arc-(.+)$/,'arc'],[/^#hh-(.+)$/,'hh'],[/^#pkmn-(.+)$/,'pkmn'],[/^#fxi-(\d+)$/,'fx'],[/^#fk-(\d+)$/,'fk'],[/^#pm-(.+)$/,'pm'],[/^#car-(.+)$/,'car'],[/^#cx-(.+)$/,'cx']];
  for(const [re,k] of P)if((m=re.exec(h)))return [k,...m.slice(1)].join(':');return null}
 function stuffAdd(ref,o){if(!ref)return;const c=myStuff();c.items.push({ref,cond:o&&o.cond||'',note:o&&o.note||'',photos:o&&o.photos||[],added:Date.now(),t:o&&o.t||'',from:o&&o.from||'',...(o&&o.paid?{paid:o.paid}:{})});return c.items.length-1}
 function loadColls(){st.colls=loadJ('ck-colls',[]).filter(c=>!(c.fresh&&c.vis!=='sale'&&c.vis!=='want'));(st.colls||[]).forEach(c=>{if(!c.vis||c.vis==='show')c.vis='private';if(c.sale&&c.sale.prev==='show')c.sale.prev='private'});(st.colls||[]).forEach(c=>{if(!c.all&&c.side==='want'){c.items=(c.items||[]).filter(i=>!i.sold);if(c.sale){delete c.sale.hist;delete c.sale.done}}});bkTidy();st.collLikes=new Set(loadJ('ck-colllikes',[]));st.collDis=new Set(loadJ('ck-colldis',[]));st.bkSaved=new Set(loadJ('ck-bksaved',[]));st.follows=loadJ('ck-follows',[]);myStuff();stuffSync()}
@@ -17774,15 +18058,16 @@ const COMMC=[
  {id:'w1',owner:'Dana K.',side:'want',vis:'want',sale:{pieces:true},sold:[0],name:'Every Zelda, boxed',desc:'Finishing the shelf. Happy to buy them one at a time.',likes:37,days:4,refs:['g:nes:1849','g:nes:2092','g:snes:1887','g:n64:429','g:n64:428','g:gameboy:1196','g:gba:1906']},
  {id:'w2',owner:'Luis G.',side:'want',vis:'want',sale:{pieces:false},name:'Castlevania, the 8 and 16-bit years',desc:'Looking for a collection in one go. Loose is fine if it works.',likes:22,days:8,refs:['g:nes:264','g:nes:265','g:nes:266','g:snes:1562','g:snes:216','g:gameboy:158','g:gameboy:159','g:genesis:157']},
  {id:'w3',owner:'Noah P.',side:'want',vis:'show',name:'Next machines for the garage',desc:'Saving up. Tell me if you are selling one of these.',likes:48,days:11,refs:['pm:4445','pm:6263','pm:6571','pm:6841','pm:90018']}];
-const hrefRef=h=>{let m;if((m=h.match(/^#?phone-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'phn:'+m[1];if((m=h.match(/^#?arc-([a-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'arc:'+m[1];if((m=h.match(/^#?mtgc-([a-z0-9]+)-([A-Za-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'mtg:'+m[1]+':'+m[2];if((m=h.match(/^#?pkmn-(?!set-)(.+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkmn:'+m[1];if((m=h.match(/^#?pkse-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkse:'+m[1];if((m=h.match(/^#?mtse-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'mtse:'+m[1];if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];if((m=h.match(/^#?hw-([a-z0-9_]+)-(\d+)/)))return 'hw:'+m[1]+':'+m[2];return ''};
+const hrefRef=h=>{let m;if((m=h.match(/^#?phone-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'phn:'+m[1];if((m=h.match(/^#?arc-([a-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'arc:'+m[1];if((m=h.match(/^#?hh-([a-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'hh:'+m[1];if((m=h.match(/^#?mtgc-([a-z0-9]+)-([A-Za-z0-9_]+?)(?:-(?:reviews|ratings|market))?$/)))return 'mtg:'+m[1]+':'+m[2];if((m=h.match(/^#?pkmn-(?!set-)(.+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkmn:'+m[1];if((m=h.match(/^#?pkse-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'pkse:'+m[1];if((m=h.match(/^#?mtse-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'mtse:'+m[1];if((m=h.match(/^#?fxi-(\d+)/)))return 'fx:'+m[1];if((m=h.match(/^#?c-([a-z0-9-]+?)-i(\d+)/)))return 'cb:'+m[1]+':'+m[2];if((m=h.match(/^#?fk-(\d+)/)))return 'fk:'+m[1];if((m=h.match(/^#?car-([a-z0-9-]+?)(?:-(?:reviews|ratings|market))?$/)))return 'car:'+m[1];if((m=h.match(/^#?cx-(\d+)/)))return 'cx:'+m[1];if((m=h.match(/^#?pm-(\d+)/)))return 'pm:'+m[1];if((m=h.match(/^#?g-([a-z0-9_]+)-(\d+)/)))return 'g:'+m[1]+':'+m[2];if((m=h.match(/^#?hw-([a-z0-9_]+)-(\d+)/)))return 'hw:'+m[1]+':'+m[2];return ''};
 async function collInfo(refs){
  const out={};const gk=[...new Set(refs.filter(r=>r[0]==='g').map(r=>r.split(':')[1]))];
- const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;const PKD=refs.some(r=>r.startsWith('pkmn:'))?await pkmnData():null;const PSD=refs.some(r=>r.startsWith('pkse:'))?await pkSealed():null;const MSD=refs.some(r=>r.startsWith('mtse:'))?await mtSealed():null;const MTD=await mtgCardsFor(refs);const ARD=refs.some(r=>r.startsWith('arc:'))?await arcData():null;const PND=refs.some(r=>r.startsWith('phn:'))?await pnData():null;
+ const CA=refs.some(r=>r.startsWith('car:'))?await load('data/cars.json'):null;const FK=refs.some(r=>r.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=refs.some(r=>r.startsWith('fx:'))?await fxData():null;const PKD=refs.some(r=>r.startsWith('pkmn:'))?await pkmnData():null;const PSD=refs.some(r=>r.startsWith('pkse:'))?await pkSealed():null;const MSD=refs.some(r=>r.startsWith('mtse:'))?await mtSealed():null;const MTD=await mtgCardsFor(refs);const ARD=refs.some(r=>r.startsWith('arc:'))?await arcData():null;const HHD=refs.some(r=>r.startsWith('hh:'))?await hhData():null;const PND=refs.some(r=>r.startsWith('phn:'))?await pnData():null;
  const [PB,...GD]=await Promise.all([refs.some(r=>r.startsWith('pm:'))?load('data/pinball.json'):null,...gk.map(k=>load('data/p/'+k+'.json'))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
  refs.forEach(r=>{const a=r.split(':');let M=null;
   if(a[0]==='mtg'){const c=MTD.get(a[1]+':'+a[2]);if(!c)return;out[r]={t:c.t,sub:mtgSub(c),grp:c.s.n,href:'#mtgc-'+a[1]+'-'+a[2],kind:'Magic cards',art:`<div class="clfk">${mtgObj(c)}</div>`,fair:(M=mtgMarket(c,TCNM,0)).fair,mkt:M};return}
   if(a[0]==='phn'){const m=PND&&PND.byId.get(a[1]);if(!m)return;out[r]={t:m.n,sub:pnSub(m),grp:m.b,href:'#phone-'+m.id,kind:'Phones',art:`<div class="clfk">${phnObj(m)}</div>`,fair:(M=pnMarket(m,PNW,0)).fair,mkt:M};return}
+  if(a[0]==='hh'){const m=HHD&&HHD.byK.get(a[1]);if(!m)return;out[r]={t:m.t,sub:hhSub(m),grp:m.mf,href:'#hh-'+m.k,kind:'Handheld games',art:`<div class="clfk">${hhObj(m)}</div>`,fair:(M=hhMarket(m,HCW)).fair,mkt:M};return}
   if(a[0]==='arc'){const m=ARD&&ARD.byK.get(a[1]);if(!m)return;out[r]={t:m.t,sub:arcSub(m),grp:m.mf,href:'#arc-'+m.k,kind:'Arcade machines',art:`<div class="clfk">${arcObj(m)}</div>`,fair:(M=arcMarket(m,ACW,0)).fair,mkt:M};return}
   if(a[0]==='mtse'){const x=MSD&&MSD.byId.get(a[1]);if(!x)return;out[r]={t:tcseTitle(x),sub:tcseSub(x),grp:x.s?x.s.n:x.line,href:'#mtse-'+x.id,kind:'Magic sealed',art:`<div class="clfk">${tcBox(x)}</div>`,fair:(M=tcseMarket(x,0)).fair,mkt:M};return}
   if(a[0]==='pkse'){const x=PSD&&PSD.byId.get(a[1]);if(!x)return;out[r]={t:pkseTitle(x),sub:pkseSub(x),grp:x.s?x.s.n:x.line,href:'#pkse-'+x.id,kind:'Pokémon sealed',art:`<div class="clfk">${pkBox(x)}</div>`,fair:(M=pkseMarket(x,0)).fair,mkt:M};return}
@@ -17800,7 +18085,7 @@ async function collInfo(refs){
   if(a[0]==='pm'){const m=PB&&PB.find(x=>x.i===+a[1]);if(!m)return;const ph=PHOTOS[m.i];out[r]={t:m.t,sub:m.mf+(m.y?' '+m.y:''),grp:m.mf+' pinball',href:'#pm-'+m.i,kind:'Pinball',ph:ph||'',draw:pinObj(m),art:ph?`<div class="clph"><img src="${ph}" alt="${esc(m.t)}" loading="lazy"></div>`:pinObj(m),fair:(M=pinMarket(m,2,0)).fair,mkt:M}}
   else{const d=G[a[1]],p=PK[a[1]],i=+a[2],g=d&&d.games[i];if(!g||!p)return;out[r]={t:g.t,sub:p.short+(g.y?' '+g.y:''),grp:p.name,href:'#g-'+p.key+'-'+i,kind:'Video games',art:obj(g,p,false,i),fair:(M=market(p,i,g,1)).fair,mkt:M}}});
  /* each item's market (JD, Dec 14): the market object (bids, asks, recent sales) and which Cobra Kind market it trades in */
- Object.keys(out).forEach(r=>{const x=out[r],a=r.split(':'),p=(a[0]==='g'||a[0]==='hw')&&PK[a[1]];x.ms=p?((GMK[gmOf(p)]||{}).cat||''):({pm:'pinball-machines',fk:'funko-pop',pkmn:'pokemon-tcg',pkse:'pokemon-tcg',mtse:'magic-the-gathering',mtg:'magic-the-gathering',phn:'cell-phones',arc:'arcade-machines',car:'cars-and-trucks'})[a[0]]||x.fxs||''});
+ Object.keys(out).forEach(r=>{const x=out[r],a=r.split(':'),p=(a[0]==='g'||a[0]==='hw')&&PK[a[1]];x.ms=p?((GMK[gmOf(p)]||{}).cat||''):({pm:'pinball-machines',fk:'funko-pop',pkmn:'pokemon-tcg',pkse:'pokemon-tcg',mtse:'magic-the-gathering',mtg:'magic-the-gathering',phn:'cell-phones',arc:'arcade-machines',hh:'handheld-electronic-games',car:'cars-and-trucks'})[a[0]]||x.fxs||''});
  return out}
 const collOwner=n=>{const w=n.replace('.','').split(' ').filter(Boolean);return {n,ini:(w.length>1?w.map(c=>c[0]).join(''):n).slice(0,2).toUpperCase(),ac:AVC[hash(n)%AVC.length]}};
 const BKMAXPH=8,ITMAXPH=6;
@@ -17928,7 +18213,7 @@ const bkMkts=its=>[...new Set(its.map(x=>x.grp||x.kind||'Other'))];
 /* (JD, Dec 19) the main market an item is in: games split Retro / Modern video games, everything else its kind. A lot needs one of these */
 const bkMainOf=x=>{const m=/^(?:g|hw):([^:]+)/.exec(String(x.r||x.ref||''));if(m&&PK[m[1]])return GMK[gmOf(PK[m[1]])].n;return x.kind||x.grp||'Other'};
 const bkMain=its=>[...new Set(its.map(bkMainOf))];
-const LOTN={'Video games':'games','Funko Pop':'Funko Pops','Cars':'cars','Phones':'phones','Arcade machines':'arcade machines','Magic cards':'cards','Pokémon cards':'cards','Pinball':'machines'};
+const LOTN={'Video games':'games','Funko Pop':'Funko Pops','Cars':'cars','Phones':'phones','Arcade machines':'arcade machines','Handheld games':'handheld games','Magic cards':'cards','Pokémon cards':'cards','Pinball':'machines'};
 function lotAuto(its){const M=bkMkts(its);if(M.length!==1){const B=bkMain(its);return B.length===1?'Lot of '+B[0].toLowerCase():''}const m=M[0],K=[...new Set(its.map(x=>x.kind))];let n=K.length===1?(LOTN[K[0]]||'items'):'items';
  if(K.length===1&&K[0]==='Video games'){const h=its.filter(x=>x.hw).length;n=!h?'games':h===its.length?'consoles and accessories':'games and a console'}
  if(/pinball$/i.test(m))n='machines';if(/Pops$/.test(m))n='';return ('Lot of '+m+(n?' '+n:'')).trim()}
@@ -18463,8 +18748,8 @@ async function marketLots(mkt,refOk){const B=[...myBaskets(),...commBaskets()].f
  return B.map(c=>({c,cc:bkCalc(c,I)})).filter(({c,cc})=>bkIsLot(c,cc)&&bkMkts(cc.live).includes(mkt)).sort((a,b)=>(bkWant(a.c)-bkWant(b.c))||(b.cc.save-a.cc.save)||((b.c.likes||0)-(a.c.likes||0)))}
 /* LOTS ON THE MARKET PAGE (JD, Dec 13): every market page has a Lots tab beside Activity / Top 100 / Trends / Reviews. A lot is a
    live basket sold, or wanted, as one, everything in it from this market, so a buyer after a bundle looks in the market, not in Baskets */
-const MPLOT={retro:r=>/^(g|hw):/.test(r)&&gmOf(PK[r.split(':')[1]])==='retro',modern:r=>/^(g|hw):/.test(r)&&gmOf(PK[r.split(':')[1]])==='modern',pinball:r=>r.startsWith('pm:'),arcade:r=>r.startsWith('arc:'),phones:r=>r.startsWith('phn:'),funko:r=>r.startsWith('fk:'),pokemon:r=>r.startsWith('pkmn:'),mtg:r=>r.startsWith('mtg:'),cars:r=>r.startsWith('car:')};
-const MPLOTG={retro:'Every console',modern:'Every console',pinball:'Every maker',arcade:'Every maker',phones:'Every brand',funko:'Every line',pokemon:'Every set',mtg:'Every set',cars:'Every make'};
+const MPLOT={retro:r=>/^(g|hw):/.test(r)&&gmOf(PK[r.split(':')[1]])==='retro',modern:r=>/^(g|hw):/.test(r)&&gmOf(PK[r.split(':')[1]])==='modern',pinball:r=>r.startsWith('pm:'),arcade:r=>r.startsWith('arc:'),handheld:r=>r.startsWith('hh:'),phones:r=>r.startsWith('phn:'),funko:r=>r.startsWith('fk:'),pokemon:r=>r.startsWith('pkmn:'),mtg:r=>r.startsWith('mtg:'),cars:r=>r.startsWith('car:')};
+const MPLOTG={retro:'Every console',modern:'Every console',pinball:'Every maker',arcade:'Every maker',handheld:'Every maker',phones:'Every brand',funko:'Every line',pokemon:'Every set',mtg:'Every set',cars:'Every make'};
 async function mpLots(key){const fx=key.startsWith('fx-')&&FXT[key.slice(3)],ok=MPLOT[key]||(fx?r=>r.startsWith('fx:'):null);if(!ok)return [];
  const B=[...myBaskets(),...commBaskets()].filter(c=>bkOnMkt(c)&&bkMode(c)!=='pieces'&&c.refs.length&&c.refs.every(ok));
  const I=await collInfo([...new Set(B.flatMap(c=>c.refs))]);
@@ -18979,14 +19264,15 @@ async function mkIndex(){if(mkIndex.c)return mkIndex.c;
  P.forEach(p=>L.push({k:'games',id:'p:'+p.key,n:p.name,sub:`${p.maker}${p.year?', '+p.year:''}. ${fmt(p.games)} games${p.hw.length?`, ${p.hw.length} hardware`:''}`,q:p.short,grp:p.maker,pop:p.games,words:mkToks([p.name,p.short,p.maker,p.key,MKALIAS[p.key]||''].join(' ')),pk:p.key,yr:p.year||0}));
  (PM&&PM.makers||[]).filter(m=>m.n&&m.n!=='Unknown').forEach(m=>L.push({k:'pinball',id:'m:'+m.n,n:m.n+' pinball',sub:`${fmt(m.c)} machine${m.c===1?'':'s'}`,q:m.n,grp:'Pinball makers',pop:m.c,words:mkToks(m.n)}));
  {const PD=await pnData().catch(()=>null);if(PD)PD.brands.filter(x=>x.c>=5).forEach(x=>L.push({k:'phones',id:'h:'+x.n,n:x.n+' phones',sub:`${fmt(x.c)} phone${x.c===1?'':'s'}`,q:x.n,grp:'Phone brands',pop:x.c,words:mkToks(x.n+' phone phones mobile cell')}))}
+ {const HD=await hhData().catch(()=>null);if(HD)HD.makers.filter(x=>x.n!=='Unknown').forEach(x=>L.push({k:'handheld',id:'h:'+x.n,n:x.n+' handheld games',sub:`${fmt(x.c)} game${x.c===1?'':'s'}`,q:x.n,grp:'Handheld game makers',pop:x.c,words:mkToks(x.n+' handheld lcd')}))}
  {const AD=await arcData().catch(()=>null);if(AD)AD.makers.filter(x=>x.n!=='Unknown').forEach(x=>L.push({k:'arcade',id:'a:'+x.n,n:x.n+' arcade games',sub:`${fmt(x.c)} game${x.c===1?'':'s'}`,q:x.n,grp:'Arcade makers',pop:x.c,words:mkToks(x.n+' arcade')}))}
  const cm=new Map();CA.forEach(c=>cm.set(c.mk,(cm.get(c.mk)||0)+1));[...cm].forEach(([n,c])=>L.push({k:'cars',id:'c:'+n,n,sub:`${fmt(c)} model${c===1?'':'s'}`,q:n,grp:'Makes',pop:c,words:mkToks(n)}));
  const fm=new Map();FK.forEach(f=>fm.set(f.l,(fm.get(f.l)||0)+1));[...fm].forEach(([n,c])=>L.push({k:'funko',id:'f:'+n,n:n+' Pops',sub:`${fmt(c)} Pops`,q:n,grp:'Lines',pop:c,words:mkToks(n)}));
  const PKD=await pkmnData().catch(()=>null);const MSS=await mtgSets().catch(()=>null);if(MSS)MSS.S.forEach(s=>L.push({k:'mtg',id:'m:'+s.code,n:s.n,sub:`Magic, ${fmt(s.cnt)} cards, ${s.y}`,q:s.n,grp:MTGTYN[s.ty]||s.ty,pop:s.k,words:mkToks(s.n+' magic mtg '+s.code)}));
  if(PKD)PKD.S.forEach(s=>L.push({k:'pokemon',id:'k:'+s.id,n:s.n,sub:`Pokémon, ${fmt(s.cards.length)} cards, ${s.y}`,q:s.n,grp:s.se,pop:s.k,words:mkToks(s.n+' pokemon cards '+s.se)}));
  return mkIndex.c=L}
-const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['arcade','Arcade machines','Every arcade game: cabinets, conversions and boards'],['phones','Phones','Every phone, from bricks to foldables'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog'],['pokemon','Pokémon cards','Every card from every set'],['mtg','Magic cards','Every printing from every set']];
-function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),arcade:t.some(w=>/^(arcade|arcades|cabinets?|jamma|pcbs?|coin-?op|cocktail)$/.test(w)),phones:t.some(w=>/^(phones?|iphones?|cell|cellphones?|mobiles?|smartphones?|androids?|galaxy|pixel|razr|nokia|blackberry)$/.test(w)),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w)),pokemon:t.some(w=>/^(pokemon|pkmn|tcg|charizard|pikachu|holos?)$/.test(w)),mtg:t.some(w=>/^(magic|mtg|mana|commander|edh)$/.test(w))}}
+const MKKINDS=[['games','Video games','Games for every system'],['hw','Consoles and accessories','Consoles, handhelds, controllers and add-ons'],['pinball','Pinball machines','Machines from every maker and era'],['arcade','Arcade machines','Every arcade game: cabinets, conversions and boards'],['handheld','Handheld games','Game & Watch, Tiger LCDs, LED sports and tabletops'],['phones','Phones','Every phone, from bricks to foldables'],['cars','Cars and trucks','Every make and model'],['funko','Funko Pop','Every Pop in the catalog'],['pokemon','Pokémon cards','Every card from every set'],['mtg','Magic cards','Every printing from every set']];
+function mkHints(text){const t=mkToks(text);return {games:t.some(w=>/^(games?|carts?|cartridges?|video|retro)$/.test(w)),hw:t.some(w=>/^(consoles?|controllers?|accessor(y|ies)|hardware|handhelds?|systems?|pads?|joysticks?)$/.test(w)),pinball:t.includes('pinball')||t.includes('machines'),arcade:t.some(w=>/^(arcade|arcades|cabinets?|jamma|pcbs?|coin-?op|cocktail)$/.test(w)),handheld:t.some(w=>/^(lcd|led|vfd|tabletops?|tiger|watch)$/.test(w))||/game ?& ?watch|handheld game/.test(t.join(' ')),phones:t.some(w=>/^(phones?|iphones?|cell|cellphones?|mobiles?|smartphones?|androids?|galaxy|pixel|razr|nokia|blackberry)$/.test(w)),cars:t.some(w=>/^(cars?|trucks?|vehicles?|garage)$/.test(w)),funko:t.some(w=>/^(funko|pops?)$/.test(w)),pokemon:t.some(w=>/^(pokemon|pkmn|tcg|charizard|pikachu|holos?)$/.test(w)),mtg:t.some(w=>/^(magic|mtg|mana|commander|edh)$/.test(w))}}
 function mkScore(c,T,H,boost){let s=0;T.forEach(t=>{let b=0;c.words.forEach(w=>{const v=mkSim(t,w);if(v>b)b=v});s+=b});if(!s&&!boost)return 0;const anyH=Object.values(H).some(Boolean);if(anyH)s=H[c.k]?s+.5:s*.5;return s+(boost||0)}
 /* adding to one basket: pick, set condition, note and photos, Add, then a list of what is ready with Add another and Save basket */
 function bkSess(coll){if(!st.bkSess||st.bkSess.id!==coll.id)st.bkSess={id:coll.id,items:[]};return st.bkSess}
@@ -19046,7 +19332,7 @@ async function openCollAddItem(coll,done,fromSess,back){
  let FI=[],FIq=null;
  const findItems=v=>{if(!XS)return null;if(FIq===v)return FI;const W=XS.DA(v).split(/\s+/).filter(Boolean);FIq=v;FI=XS.items.filter(it=>it.k!=='c'&&srQOn(it,W)).sort(srBest(XS,v));return FI};
  const row=(c,tag)=>`<button type="button" class="mkrow" data-mk="${esc(c.id)}"><span><b>${esc(c.n)}</b><small>${esc(c.sub)}</small></span>${tag?`<i class="mkk">${esc(tag)}</i>`:''}${CHEV}</button>`;
- const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',arcade:'Arcade',phones:'Phones',cars:'Cars',funko:'Funko',pokemon:'Pokémon',mtg:'Magic'};
+ const KL={games:'Video games',hw:'Hardware',pinball:'Pinball',arcade:'Arcade',handheld:'Handheld',phones:'Phones',cars:'Cars',funko:'Funko',pokemon:'Pokémon',mtg:'Magic'};
  const right=()=>{const v=f.q.trim();
   if(v){const FI=findItems(v),lim=f.lim;
    const items=`<div class="mkph"><span>${FI?`${fmt(FI.length)} item${FI.length===1?'':'s'} for “${esc(v)}”`:'Finding items…'}</span></div><div class="mklist">${FI?(FI.length?FI.slice(0,lim).map((it,k)=>`<button type="button" class="mkrow" data-fi="${k}"><span><b>${esc(it.t)}</b><small>${esc(it.sub)}${it.y&&!String(it.sub).includes(it.y)?', '+it.y:''}</small></span>${IK[it.k]?`<i class="mkk">${IK[it.k]}</i>`:''}${CHEV}</button>`).join('')+(FI.length>lim?`<button type="button" class="mkrow all" data-fimore="1"><span><b>Show ${fmt(Math.min(30,FI.length-lim))} more</b></span></button>`:''):'<p class="small mknone">No items match. Try fewer words.</p>'):''}</div>`;
@@ -19058,7 +19344,7 @@ async function openCollAddItem(coll,done,fromSess,back){
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
   let groups;if(f.view==='games'||f.view==='hw'||f.view==='pokemon'||f.view==='mtg'){const G=new Map();[...L].sort((a,b)=>AZ(a.n,b.n)).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>AZ(a[0],b[0]))}
   /* every maker, brand or line big enough to browse, A to Z (JD, Dec 15: Apple was missing because only the 30 with the most models showed) */
-  else groups=[[{pinball:'Makers',arcade:'Makers',phones:'Brands',cars:'Makes'}[f.view]||'Lines',L.filter(c=>f.view==='cars'||f.view==='funko'||c.pop>=(f.view==='phones'?10:8)).sort((a,b)=>AZ(a.n,b.n)).slice(0,300)]];
+  else groups=[[{pinball:'Makers',arcade:'Makers',handheld:'Makers',phones:'Brands',cars:'Makes'}[f.view]||'Lines',L.filter(c=>f.view==='cars'||f.view==='funko'||c.pop>=(f.view==='phones'?10:8)).sort((a,b)=>AZ(a.n,b.n)).slice(0,300)]];
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const SS=bkSess(coll),TWO=!coll.onAdd,PH=matchMedia('(max-width:760px)').matches;
  const tray=()=>{const n=SS.items.length;return `<aside class="adbr" aria-label="Added to ${esc(coll.name)}"><div class="adbrh"><b>${n?`${n} ${n===1?'Item':'Items'} Added to Basket`:'Nothing added yet'}</b>${n&&PH?`<button type="button" class="adbtg" data-adbtg="1" aria-expanded="${!st.adbShut}">${st.adbShut?'Show':'Hide'}</button>`:''}</div>
@@ -19643,6 +19929,9 @@ const mpGameItems=async gm=>{const KS=gm==='modern'?GKEYSM:GKEYS,ds=await Promis
 Object.assign(MPCFG,{
  retro:{mk:'video-games',finder:'games',n1:'game',n2:'games',band:()=>gameBand('retro'),items:()=>mpGameItems('retro'),fil:[['pl','All consoles',null],['ge','All genres',null],['dec','All decades',null]]},
  modern:{mk:'modern-video-games',finder:'games',n1:'game',n2:'games',band:()=>gameBand('modern'),items:()=>mpGameItems('modern'),fil:[['pl','All consoles',null],['ge','All genres',null],['dec','All decades',null]]},
+ handheld:{mk:'handheld-electronic-games',finder:'handheld',n1:'game',n2:'games',band:()=>hhBand(),
+  items:async()=>{const D=await hhData();return D.R.map(m=>mpI('hh-'+m.k,m.t,hhSub(m),{g:m.g||'',dec:mpDec(m.y),mf:m.mf||''},hhRatings(m),()=>hhMarket(m,HCW),()=>hhObj(m),[m.g,m.disp,m.se]))},
+  fil:[['g','All genres',null],['dec','All decades',null],['mf','All makers',null]]},
  arcade:{mk:'arcade-machines',finder:'arcade',n1:'game',n2:'games',band:()=>arcBand(),
   items:async()=>{const D=await arcData();return D.R.filter((m,k)=>AFAME[m.k]||(m.b||0)>=80||k%41===0).map(m=>mpI('arc-'+m.k,m.t,arcSub(m),{g:m.g||'',dec:mpDec(m.y),mf:m.mf||''},arcRatings(m),()=>arcMarket(m,ACW,0),()=>arcObj(m),[m.g,m.sg,m.pl?m.pl+(/^\d+$/.test(String(m.pl))?(+m.pl===1?' player':' players'):''):'',m.se]))},
   fil:[['g','All genres',null],['dec','All decades',null],['mf','All makers',null]]},
@@ -20210,8 +20499,8 @@ function saveWlClosed(){try{localStorage.setItem('ck-wlclosed',JSON.stringify([.
 const wlKey=(r,c,e)=>r+'|'+c+'|'+(e||0);
 const wlFind=(r,c,e)=>st.watch.findIndex(x=>wlKey(x.ref,x.c,x.e)===wlKey(r,c,e));
 const WLSORTS=[['mine','My order'],['added','Recently added'],['move','Biggest move'],['tight','Closest to a deal'],['value','Highest value'],['wanted','Most wanted'],['name','Name, A to Z']];
-const WLORDER=['video-games','modern-video-games','pinball-machines','arcade-machines','cell-phones','funko-pop','pokemon-tcg','magic-the-gathering','cars-and-trucks','classic-and-collector-cars'];
-const WLLINK={'funko-pop':['#funko','Pop'],'pokemon-tcg':['#pokemon','card'],'magic-the-gathering':['#mtg','card'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'arcade-machines':['#arcade','arcade game'],'cell-phones':['#phones','phone'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
+const WLORDER=['video-games','modern-video-games','pinball-machines','arcade-machines','handheld-electronic-games','cell-phones','funko-pop','pokemon-tcg','magic-the-gathering','cars-and-trucks','classic-and-collector-cars'];
+const WLLINK={'funko-pop':['#funko','Pop'],'pokemon-tcg':['#pokemon','card'],'magic-the-gathering':['#mtg','card'],'video-games':['#games','game'],'modern-video-games':['#modern','game'],'pinball-machines':['#pinball','pinball machine'],'arcade-machines':['#arcade','arcade game'],'handheld-electronic-games':['#handheld','handheld game'],'cell-phones':['#phones','phone'],'cars-and-trucks':['#cars','car'],'classic-and-collector-cars':['#cars','classic car']};
 function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(market|ratings|reviews)$/,'')!==g.h)return;st.cond=g.c;st.ed=g.e;st.mode='market'}
 /* WHERE THIS PRICE SITS (JD, Dec 15): on a listing or a want for a catalogued item, one strip under the price: the best price on
    the other side, the spread, and this post's place in its own side. Same numbers as the Watchlist and the item board */
@@ -20233,10 +20522,10 @@ async function ppSpread(key){let x=POSTREG[key]||st.savedPosts[key];if(!x){try{c
 {const base=viewPost;viewPost=async function(key){const r=await base(key);try{await ppSpread(key)}catch(e){}return r}}
 async function wlData(W0){
  const W=W0||st.watch;const gk=[...new Set(W.filter(x=>x.ref[0]==='g').map(x=>x.ref.split(':')[1]))];
- const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;const PKD=W.some(x=>x.ref.startsWith('pkmn:'))?await pkmnData():null;const PSD=W.some(x=>x.ref.startsWith('pkse:'))?await pkSealed():null;const MSD=W.some(x=>x.ref.startsWith('mtse:'))?await mtSealed():null;const MTD=await mtgCardsFor(W.map(x=>x.ref));const ARD=W.some(x=>x.ref.startsWith('arc:'))?await arcData():null;const PND=W.some(x=>x.ref.startsWith('phn:'))?await pnData():null;
+ const FK=W.some(x=>x.ref.startsWith('fk:'))?await load('data/funko.json'):null;const FXD=W.some(x=>x.ref.startsWith('fx:'))?await fxData():null;const PKD=W.some(x=>x.ref.startsWith('pkmn:'))?await pkmnData():null;const PSD=W.some(x=>x.ref.startsWith('pkse:'))?await pkSealed():null;const MSD=W.some(x=>x.ref.startsWith('mtse:'))?await mtSealed():null;const MTD=await mtgCardsFor(W.map(x=>x.ref));const ARD=W.some(x=>x.ref.startsWith('arc:'))?await arcData():null;const HHD=W.some(x=>x.ref.startsWith('hh:'))?await hhData():null;const PND=W.some(x=>x.ref.startsWith('phn:'))?await pnData():null;
  const [PB,CA,...GD]=await Promise.all([W.some(x=>x.ref.startsWith('pm:'))?load('data/pinball.json'):null,W.some(x=>x.ref.startsWith('car:'))?load('data/cars.json'):null,...gk.map(k=>load('data/p/'+k+'.json').catch(()=>null))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
- return W.map((x,idx)=>{try{return wlCalc(x,idx,{PB,CA,G,FK,FXD,PKD,PSD,MSD,MTD,ARD,PND})}catch(e){return null}}).filter(Boolean);
+ return W.map((x,idx)=>{try{return wlCalc(x,idx,{PB,CA,G,FK,FXD,PKD,PSD,MSD,MTD,ARD,PND,HHD})}catch(e){return null}}).filter(Boolean);
 }
 function wlCalc(x,idx,D){
  const a=x.ref.split(':');let M0,id,cat,t,sub,href,CL,c,e=0,eds=null,edl='';
@@ -20249,6 +20538,7 @@ function wlCalc(x,idx,D){
   if(eds.length>1)edl=eds[e];id='pm'+m.i;cat='pinball-machines';t=m.t;sub=m.mf+(m.y?' '+m.y:'');href='#pm-'+m.i}
  else if(a[0]==='mtg'){const cc=D.MTD&&D.MTD.get(a[1]+':'+a[2]);if(!cc)return null;CL=TCL;c=Math.min(x.c,CL.length-1);eds=mtgEds(cc);const ne=eds?eds.length:0;e=x.e<Math.max(1,ne)?x.e:0;M0=mtgMarket(cc,c,e);if(ne>1)edl=eds[e];id='mtgc'+a[1]+'-'+a[2];cat='magic-the-gathering';t=cc.t;sub=mtgSub(cc);href='#mtgc-'+a[1]+'-'+a[2]}
  else if(a[0]==='phn'){const m=D.PND&&D.PND.byId.get(a[1]);if(!m)return null;CL=PNCL;c=Math.min(x.c,CL.length-1);eds=pnEds(m);const ne=eds?eds.length:0;e=x.e<Math.max(1,ne)?x.e:0;M0=pnMarket(m,c,e);if(ne>1)edl=eds[e];id='phn'+m.id;cat='cell-phones';t=m.n;sub=pnSub(m);href='#phone-'+m.id}
+ else if(a[0]==='hh'){const m=D.HHD&&D.HHD.byK.get(a[1]);if(!m)return null;CL=HCL;c=Math.min(x.c,CL.length-1);M0=hhMarket(m,c);id='hh'+m.k;cat='handheld-electronic-games';t=m.t;sub=hhSub(m);href='#hh-'+m.k}
  else if(a[0]==='arc'){const m=D.ARD&&D.ARD.byK.get(a[1]);if(!m)return null;CL=ACL;c=Math.min(x.c,CL.length-1);eds=arcEds(m);e=x.e<eds.length?x.e:0;M0=arcMarket(m,c,e);edl=eds[e];id='arc'+m.k;cat='arcade-machines';t=m.t;sub=arcSub(m);href='#arc-'+m.k}
  else if(a[0]==='mtse'){const xx=D.MSD&&D.MSD.byId.get(a[1]);if(!xx)return null;CL=PKSCL;c=Math.min(x.c,CL.length-1);eds=null;e=0;M0=tcseMarket(xx,c);id='mtse'+xx.id;cat='magic-the-gathering';t=tcseTitle(xx);sub=tcseSub(xx);href='#mtse-'+xx.id}
  else if(a[0]==='pkse'){const xx=D.PSD&&D.PSD.byId.get(a[1]);if(!xx)return null;CL=xx.cs?PKCSCL:PKSCL;c=Math.min(x.c,CL.length-1);eds=null;e=0;M0=pkseMarket(xx,c);id='pkse'+xx.id;cat='pokemon-tcg';t=pkseTitle(xx);sub=pkseSub(xx);href='#pkse-'+xx.id}
@@ -20416,7 +20706,7 @@ const hexRgb=h=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(x
 const L2BASE=[20,20,19],L2END=[9,9,8],L2K=.18,L2TIERS=5;
 const l2Start=hex=>hexRgb(hex).map((v,i)=>Math.round(L2BASE[i]+(v-L2BASE[i])*L2K));
 function l2Swatch(hex,n=6){const a=l2Start(hex);return [...Array(n)].map((_,k)=>{const t=k/(n-1);return `rgb(${a.map((v,i)=>Math.round(v+(L2END[i]-v)*t)).join(',')})`})}
-function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^phn([a-z0-9-]+)$/)))return '#phone-'+m[1];if((m=it.match(/^arc([a-z0-9_]+)$/)))return '#arc-'+m[1];if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^pkmn(.+)$/)))return '#pkmn-'+m[1];if((m=it.match(/^mtgc([a-z0-9]+)-(.+)$/)))return '#mtgc-'+m[1]+'-'+m[2];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
+function rateHref(x){if(x.href)return x.href;const it=String(x.item||'');if(!it)return '';let m;if((m=it.match(/^phn([a-z0-9-]+)$/)))return '#phone-'+m[1];if((m=it.match(/^arc([a-z0-9_]+)$/)))return '#arc-'+m[1];if((m=it.match(/^hh([a-z0-9_]+)$/)))return '#hh-'+m[1];if((m=it.match(/^pm(\d+)$/)))return '#pm-'+m[1];if((m=it.match(/^cx(\d+)$/)))return '#cx-'+m[1];if((m=it.match(/^car(.+)$/)))return '#car-'+m[1];if((m=it.match(/^pkmn(.+)$/)))return '#pkmn-'+m[1];if((m=it.match(/^mtgc([a-z0-9]+)-(.+)$/)))return '#mtgc-'+m[1]+'-'+m[2];if((m=it.match(/^fk(\d+)$/)))return '#fk-'+m[1];const k=Object.keys(PK).filter(k=>it.startsWith(k)&&/^\d+$/.test(it.slice(k.length))).sort((a,b)=>b.length-a.length)[0];return k?'#g-'+k+'-'+it.slice(k.length):''}
 function editRate(id){const r=st.rates.find(x=>x.id===+id);if(!r)return;const h=rateHref(r);
  if(r.item&&h){st.editRate=r.id;st.mode='ratings';st.autoPost={h:h.replace(/^#/,''),side:r.side==='like'?'a':'b'};const to=h.replace(/^#/,'')+'-reviews';if(location.hash==='#'+to)route();else NAV.h=to}
  else openRate({side:r.side,edit:r})}
@@ -20487,6 +20777,7 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
   else if(h==='admin-modern')await viewAdminGames('modern');
   else if(h==='admin-pinball')await viewAdminPinball();
   else if(h==='admin-arcade')await viewAdminArcade();
+  else if(h==='admin-handheld')await viewAdminHandheld();
   else if(h==='admin-phones')await viewAdminPhones();
   else if(h==='admin-images')await viewAdminImages();
   else if(h==='admin-funko')await viewAdminFunko();
@@ -20530,6 +20821,14 @@ async function route(){try{sweepPosts()}catch(e){}D2WAIT=new Set();
    else if(h==='phones-types')await viewPhGroups('types');
    else if((m=h.match(/^phones-brand-([a-z0-9-]+)$/)))await viewPhBrand(m[1]);
    else if((m=h.match(/^phone-([a-z0-9-]+?)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=PNW;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewPhone(m[1])}
+   else if(h==='handheld')await viewHandheld();
+   else if(h==='handheld-all')await viewHhAll(last!==h&&!/^hh-/.test(last.replace(/^#/,''))?{}:null);
+   else if(h==='hhmakers')await viewHhMakers();
+   else if(h==='hhgenres')await viewHhGroups('g');
+   else if(h==='hheras')await viewHhGroups('e');
+   else if(h==='hhseries')await viewHhSeries();
+   else if((m=h.match(/^hhmk-([a-z0-9-]+)$/)))await viewHhMaker(m[1]);
+   else if((m=h.match(/^hh-([a-z0-9_]+?)(?:-(reviews|ratings|market))?$/))){if(last!==h){st.cond=HCW;st.ed=0}if(m[2])st.mode=m[2]==='market'?'market':'ratings';wlApply(h);await viewHh(m[1])}
    else if(h==='arcade')await viewArcade();
    else if(h==='arcade-all')await viewArcAll(last!==h&&!/^arc-/.test(last.replace(/^#/,''))?{}:null);
    else if(h==='armakers')await viewArcMakers();
@@ -20647,7 +20946,7 @@ $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matc
    pinned markets. "You're in" comes from the page: its own market, the board it shows, or the market in its crumb trail. */
 const MKP={k:'ck.rmk',cur:null};
 const mkpHref=s=>'#'+(LIVE[s]||'cat-'+s);
-const MKP_SEC=[[/^(games|p-|g-|hw-|maker|makers|fr-|franchises|consoles|all-games|years)/,'games'],[/^(modern|mall-games|mgenres|mpublishers|myears|mconsoles|mfranchises|mfr-)/,'modern'],[/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/,'pinball'],[/^(arcade|arc-|armk-|armakers|argenres|areras|arseries)/,'arcade'],[/^(phones|phone-)/,'phones'],[/^(funko|fk-|fs-|fseries)/,'funko'],[/^(cars|car-|cmk-|cmakes|cdecades)/,'cars'],[/^(pokemon|pkmn-)/,'pokemon'],[/^mtg/,'mtg']];
+const MKP_SEC=[[/^(games|p-|g-|hw-|maker|makers|fr-|franchises|consoles|all-games|years)/,'games'],[/^(modern|mall-games|mgenres|mpublishers|myears|mconsoles|mfranchises|mfr-)/,'modern'],[/^(pinball|pm-|pmk-|pmakers|peras|pgenres|pdesigners)/,'pinball'],[/^(arcade|arc-|armk-|armakers|argenres|areras|arseries)/,'arcade'],[/^(handheld|hh-|hhmk-|hhmakers|hhgenres|hheras|hhseries)/,'handheld'],[/^(phones|phone-)/,'phones'],[/^(funko|fk-|fs-|fseries)/,'funko'],[/^(cars|car-|cmk-|cmakes|cdecades)/,'cars'],[/^(pokemon|pkmn-)/,'pokemon'],[/^mtg/,'mtg']];
 async function mkpCurrent(){const I=await aggIndex();const by={};Object.keys(I.catTab).forEach(s=>{const k=mkpHref(s);if(!by[k])by[k]=s;if(!by['#cat-'+s])by['#cat-'+s]=s});
  const h=location.hash||'#home';if(by[h])return by[h];
  try{if(BAND&&BAND.mk&&I.names[BAND.mk]&&$('#band')&&$('#band').children.length)return BAND.mk}catch(e){}

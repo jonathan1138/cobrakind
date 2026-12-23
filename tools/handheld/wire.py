@@ -23,7 +23,7 @@ rep("/* ---------- Phones (Dec 10): every phone, one market per model, in Electr
 # 2. image policy: source, art file loads whole, real by default, small-copy folder check
 rep(" arcade:[['libretro','libretro-thumbnails MAME: flyers and title screens']],",
     " arcade:[['libretro','libretro-thumbnails MAME: flyers and title screens']],\n handheld:[['libretro','libretro-thumbnails Handheld Electronic Game: front scans']],")
-rep("else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones')IMGART[mk]=d;", "else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones'||mk==='handheld')IMGART[mk]=d;")
+rep("mk==='cars'||mk==='arcade'||mk==='phones'", "mk==='cars'||mk==='arcade'||mk==='phones'||mk==='handheld'")
 rep("const IMGREAL=new Set(['retro','modern','pinball','pokemon','magic',", "const IMGREAL=new Set(['handheld','retro','modern','pinball','pokemon','magic',")
 # 3. admin: images report row, counts, route
 rep(" {k:'arcade',n:'Arcade machines',page:'#admin-arcade',",

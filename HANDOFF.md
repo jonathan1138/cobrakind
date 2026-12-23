@@ -4127,3 +4127,9 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - hwObj shows <CK_IMG.base>/hardware/<console>/<n>.webp over hwDraw for the 306 keys in data/art/hardware.json ({"console:n":[author,licence,page]}, loaded via artReady(hw) -> ARTF hw = hardware). Falls back to the drawing on error. hw is in IMGREAL (Real by default); Admin -> Market images entry updated (306 with photos).
 - hwCredit(p,j) on the hardware item page lede: "Photo: <author>, <licence>" linked to the Commons page, unless Public domain or CC0, hidden when a member photo is shown. If the credits file is not loaded yet a hidden placeholder [data-hwcr] is filled by artRedraw(hardware).
 - Sealed photos (tcPhoto/tcBox, pksealed/mtsealed) were already wired on Dec 22 (1797985239-8ed2). Checked live on GitHub Pages: sealed shelves, SNES hardware list, Satellaview page with credit.
+
+## Dec 23 (morning): Handheld electronic games market
+- New market `handheld-electronic-games` under Collectibles: 399 games from MAME's handheld drivers (data/handheld.json, built by tools/handheld/build.py; 36 learning toys / digital pets held back in tools/handheld/handheld_other.json for a later market).
+- Module from tools/handheld/handheld.js, wired by tools/handheld/wire.py (54 anchored hooks; refuses to run twice). Routes #handheld, #handheld-all, #hhmakers, #hhmk-<slug>, #hhgenres, #hheras, #hhseries, #hh-<set>, #admin-handheld; refs hh:<set>; item ids hh<set>.
+- Pictures: 18 front scans at <CK_IMG.base>/handheld/<set>.webp (data/art/handheld.json); the rest show a drawn device (hhShape: Simon disc, watch, tabletop, Game & Watch, clamshell, pocket LCD, LED/VFD). Wikimedia Commons round for more photos is in progress on JD's Mac (hh_candidates.py).
+- CKDV ck-data-2, search_idx rebuilt. Checks: err/err_light ERR [], tools/handheld/tests/func.py 14/14, smoke (only CDN image loads fail here), dec16/swipeback + push FAILS 0.
