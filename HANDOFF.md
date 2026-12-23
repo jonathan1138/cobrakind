@@ -4236,3 +4236,6 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 ## Dec 23 13:10 — Trends rows tighter; ruler band cut at its hairline
 - Trends rows (.mppanel.mp-st a.hrow) padding 9→5px top and bottom: 9px from cover to border (was 13), rows 101px (was 109).
 - The sticky Trends ruler's band now ends exactly at its hairline (.mpvt border-bottom = .mpvw bottom): clip-path bottom 0 (phone and desktop); the list is cut there, no card colour below. Other bars keep their 12px band.
+
+## Dec 23 13:15 — Trends ruler padding
+- .mppanel.mp-st>.mpvw>.mpvt padding-bottom 12px → 5px: ruler 52px tall (was 59), list cut ~10px under the names.
