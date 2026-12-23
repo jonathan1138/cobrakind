@@ -1,4 +1,4 @@
-# Cobrakind Classifieds: start here (new chat handoff, updated Dec 20 2026, 21:45)
+# Cobrakind Classifieds: start here (new chat handoff, updated Dec 23 2026, 08:05)
 
 Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
@@ -43,6 +43,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 2. **Edit** with small Python scripts: replace an exact anchor and **assert the count is 1**. If an anchor finds 0, re-grep and re-anchor; never loosen the assertion.
    - **New CSS goes just before the `/* ===== FONT GUARD (JD, Dec 20)` block.** The FONT GUARD must stay the last rules before `</style>`.
    - Comment every block `/* (JD, Dec 20) why */`. Give the rightmost part of a selector an id, class or tag (CSS speed).
+   - **After any CSS edit run `python3 tools/theme/ld_compile.py index.html`** (wraps new colours as light-dark(); safe to re-run). Colours set from scripts as styles go through `LD(c)`.
+   - Don't put a multi-argument `:is(a,b)` as the only class/tag in a selector's last part (Chrome then tries it on every element): write `.x:is(#zz#zz,div)` with a real class, or one-argument `:where(.x)`. `tools/style/sel_bucket.py` did this for the whole sheet once (don't re-run it blindly; see HANDOFF Dec 22 night).
    - Grep before using a class or function name: many short names are taken (`.pftr`, `.pft2`, `.bkhub`, `.mrow`, `.lv`, `card`, `home`, `PH`…). Collisions have bitten several times.
 3. **Syntax check (all scripts):**
    `mkdir -p /tmp/bk && python3 -c "import re;s=open('index.html').read();open('/tmp/bk/all.js','w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))" && node --check /tmp/bk/all.js`
@@ -82,8 +84,11 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **Light mode (since Dec 22 night) has no page flip.** Every colour in the CSS is `light-dark(LIGHT, DARK)`: `tools/theme/ld_compile.py` makes LIGHT exactly what the old full-page invert + hue-rotate made of DARK. CSS is still written in dark values: **after any CSS edit run `python3 tools/theme/ld_compile.py index.html`** (it only wraps colours not yet wrapped). A light-only rule under `html[data-theme=light]` can be written the old way (a pre-flip value, compiled like the rest) or as `light-dark(TRUE,TRUE)` to give an exact colour. Colours set from scripts as styles go through `LD(c)`; script-set colour variables (`--mc --gt --ac --c --tc --s1 --s2 --g1 --g2 --bd --ec`) stay plain and CSS wraps them where used (JSRAW in the compiler).
 - Pictures, drawings and a few true-colour controls are `color-scheme:dark;filter:none` in light mode (they used to be turned back with `#ckinv`), so their colours are used as written. Hero art, the map canvas and map tiles keep the old flipped look with `filter:url(#ckinv)` (the filter itself is the flip; its region is box-relative, the old 10000px region failed on phones). CSS pictures with colours inside use `var(--lduN)` with a flipped copy for light mode. `brightness()` filters are `var(--ldinv,) brightness(k) var(--ldinv,)` (inverted in light mode). Checks: `tools/theme/lddiff.py light|dark` (screenshots against a reference build, REF=dir) and `tools/style/cssdiff.py REFDIR` (computed styles).
 
-**Pictures (Dec 20)**
-- Every real picture (`.hasdrw.rok > img.rimg`) is object-fit contain, centred, on one soft neutral stage. Item page hero: 300px square stage on desktop; phones: art column 47%, picture at its own shape (like Chase cards).
+**Pictures (Dec 20, updated Dec 23)**
+- Every real picture (`.hasdrw.rok > img.rimg`) is object-fit contain, centred, never cropped.
+- **Item pages (every market): picture on the left, text and icons on the right, always.** A real photo's box runs the full height of the text beside it (a little taller if the text is short); the stage behind real photos is white fading softly at its edges in both modes (JD picked option D, `tools/mock/hwphoto`). Drawings keep their own shape.
+- **Row thumbnails** (`.rth`, boards / Trends / cards): a real photo fills the thumbnail box whatever its pixel size. Drawings keep their scaled layout (some drawn boxes, e.g. Game Boy, are smaller on purpose; JD may ask to stretch them).
+- Hosted now: games, pinball, Pokémon, Magic, **sealed** (`pokemon-sealed/<id>.webp`, `mtg-sealed/<id>.webp`, over `tcBox`) and **hardware** (`hardware/<console>/<n>.webp`, 306 pieces listed in `data/art/hardware.json` [author, licence, page]; `hwObj`; credit line "Photo: author, licence" on the item page unless Public domain/CC0). Admin → Market images has Pokémon sealed, Magic sealed, Game hardware (all Real by default).
 - Tapping the item page picture, a listing photo or a basket slide opens the zoom viewer (`openZoom`): pinch / double-tap zoom, swipe up/down to close.
 
 **Motion**
@@ -105,7 +110,25 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
-## 5. What changed Dec 19–20 (newest first; details in HANDOFF.md)
+## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 23 (morning)**
+- Maker pages (`#maker-*`): Systems are a picture grid like a series list (`conItem`: console photo or drawing, name, "1972 · 28 games · About $385"); header figures in one row.
+- Item photos: full height beside the text; white soft-edge stage (option D). Row thumbnails: photos fill the box.
+- **Ruler colour** (selected tab + icon, selected chip, lens): matches the big cobra in the cobrakind mark: light mode **#185A86**, dark mode brightened teal **#2DD4BF** (cobra is #14897A). Light rules near "light mode ruler colour" (color-scheme:dark ones); dark rules `html:not([data-theme=light])` just before the FONT GUARD.
+- Another chat added the **Handheld electronic games** market (399 games); pull before editing and check `get_artifact`'s version before publishing (other chats publish too).
+
+**Dec 22 (night): performance pass**
+1. **Light mode without the page flip.** No full-screen backdrop-filter pane any more: every CSS colour is `light-dark(LIGHT,DARK)` (`tools/theme/ld_compile.py`, LIGHT = what the old flip made), `html[data-theme=light]:root{color-scheme:light}`. Former `#ckinv` turn-backs are `color-scheme:dark;filter:none`; hero art, Leaflet canvas, map tiles and cvshot keep the flipped look with `filter:url(#ckinv)` (box-relative filter region; the old 10000px region failed at DPR 2). CSS data-URL pictures: `var(--lduN)`; brightness() filters invert in light via `--ldinv`. Dark mode is pixel-identical; light matches except real pictures now show true colours. Compare tools: `tools/theme/lddiff.py light|dark` (REF=dir), `tools/style/cssdiff.py REFDIR`.
+2. **Selector cost:** multi-arg `:is()` split into one-arg `:where()` + never-matching `:not(#zzp)` padding (same specificity), `:not(svg|*)` via `@namespace svg`. One rule kept as written (`#zzsel x4` brbrowse rule).
+3. Picture arrivals swap in at most 6 per frame (`__ckOK`); Recent cards drawn ahead skip the fade (`.mpartf.nf`); idle art drawing waits while scrolling (`__ckScrT`).
+4. Swipe-back copies: far-off parts copied as empty boxes (`ckTrimMark/ckTrimCopy`).
+5. Wheel-scrolling the page turns off hover (`body.ckwh`), never on touch.
+Result (headless): Recent scroll slow-frame time roughly halved, light mode now same as dark. JD: light mode "bad", dark "ok" before; ask how it feels now.
+
+**Dec 22 (day):** sealed photos, ticket title/description removed, BMS sample panel, desktop shared header (Watchlist/Messages/Blotter), rows option A, Baskets header like Markets, Holdings picked bar, Explore switch in the bell coral (light), map radius steps 10/50/100/200/any, map item index fix, home "Search everything" and "Trends and Top 100" cards.
+
+## 5b. What changed Dec 19–20 (newest first; details in HANDOFF.md)
 
 **Dec 21: the back-swipe flash, root cause** (HANDOFF Dec 21 (1)): the returning page's market sheet (z-index 3) drew over the swipe picture while it settled; now the page is held beneath it (`body.ckland`) until the picture goes, `attop` is set before, drawn art is deterministic, pictures keep animated looks. Picture vs real page: 0 changed pixels (`dec21/swapdiff.py`).
 
@@ -164,6 +187,12 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **JD is in the middle of (Dec 20 night)**
 1. **Uploading the small copies.** thumbs.py made 137,325 copies in `~/cobrakind-thumbs` (mtg, pokemon, pinball). `aws` couldn't install (Homebrew wants Xcode Command Line Tools on Ventura), so the script now uploads itself: `pip3 install boto3` then `python3 ~/Downloads/thumbs.py --zips ~/Downloads --upload` (asks for the Spaces key + secret; skips what's already uploaded; marker last per folder). Afterwards: reload the app; if cards don't switch within an hour, purge the CDN cache for `thumbs` only (bucket → Settings → CDN → Edit → Change → Purge CDN Cache → tick `thumbs`). Then confirm the Magic market stops resetting on his iPhone.
 2. **USA box fixes zip:** upload to `games/` (same paths) and purge `games/*` on the CDN.
+
+**Asked Dec 23, not answered yet**
+- Whether wide console photos may crop slightly to fill (offered), whether drawn thumbnails should stretch to fill like photos, whether the light-mode ruler blue should go darker.
+- Fair value: all sample formulas except Magic (Scryfall USD) and sealed (TCGplayer market price). JD asked where it comes from; PriceCharting (paid) was suggested for games/consoles. Nothing decided.
+- Ribbons (For sale / Wanted) on the listing's big photo: JD said they were missing; tags show on shelves and the listing card corner. Asked whether he wants one on the big seller photo.
+- iPhone Messages → chat slide draws the chat shifted up over the header (open, WebKit only).
 
 **Waiting on JD's iPhone (can't reproduce here)**
 0. Check the back swipe (no jump) and keyboard on every field on his iPhone.
