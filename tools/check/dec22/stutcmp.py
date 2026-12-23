@@ -2,6 +2,10 @@
 exec(open('/tmp/bk/bx.py').read().split('\nT=r"""')[0])
 import sys,statistics
 V={'now':('',''),
+   'nopane':('html[data-theme=light]::after{display:none!important}',''),
+   'nofilt':('html[data-theme=light] body *{filter:none!important}',''),
+   'neither':('html[data-theme=light]::after{display:none!important}html[data-theme=light] body *{filter:none!important}',''),
+   'htmlflt':('html[data-theme=light]::after{display:none!important}html[data-theme=light]{filter:invert(1) hue-rotate(180deg)}',''),
    'nohtmlhas':('JS:for(const sh of document.styleSheets){let r;try{r=sh.cssRules}catch(e){continue}for(let i=r.length-1;i>=0;i--){if(/html:has\(/.test(r[i].selectorText||""))sh.deleteRule(i)}}',''),
    'noallhas':('JS:for(const sh of document.styleSheets){let r;try{r=sh.cssRules}catch(e){continue}for(let i=r.length-1;i>=0;i--){if(/:has\(/.test(r[i].selectorText||""))sh.deleteRule(i)}}',''),
    'nocv':('html body #app .mprec .bkexr{content-visibility:visible!important}',''),
