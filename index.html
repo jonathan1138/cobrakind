@@ -10799,7 +10799,7 @@ function artReady(mk,g){if(!(imgMode(mk)==='drawn'||imgLive(mk)))return '';const
  if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones'||mk==='hw')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
  return f}
 function artTag(h,f,fn){if(!f)return h;if(ARTR.size>6000)ARTR.delete(ARTR.keys().next().value);const k=f+'|'+(++ARTI);ARTR.set(k,fn);return h.replace(/^<([a-z0-9]+)/i,'<$1 data-art="'+k+'"')}
-function artRedraw(f){document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);ARTR.delete(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
+function artRedraw(f){if(f==='hardware')document.querySelectorAll('[data-hwcr]').forEach(el=>{const [k,j]=el.getAttribute('data-hwcr').split(':');const p=window.PK&&PK[k]||(typeof PK!=='undefined'?PK[k]:null);if(!p){el.remove();return}const h=hwCredit(p,+j);if(h)el.outerHTML=h.trim();else el.remove()});document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);ARTR.delete(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
 async function imgPrep(){
  if(imgLive('pokemon')&&imgHost('pokemon')==='vendor'&&!PKTD){try{PKTD=await load('data/art/pk_tcgdex.json')}catch(e){PKTD={}}}}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
@@ -10893,7 +10893,7 @@ function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGAR
    data/art/hardware.json {"console:n": [author, licence, page]}; the rest keep the drawing, and a photo that fails drops back to it */
 function hwObj(p,j,big){const f=artReady('hw'),A=IMGART.hw,a=A&&A[p.key+':'+j];return artTag(imgShow(hwObjD(p,j,big),'hw',()=>hwDraw(p,j),a&&imgBase()?`${imgBase()}/hardware/${p.key}/${j}.webp`:null,a?'wikimedia':null),f,()=>hwObj(p,j,big))}
 /* under the photo on the item page, when its licence asks for credit (anything but public domain or CC0) */
-function hwCredit(p,j){const A=IMGART.hw,a=A&&A[p.key+':'+j];if(!a||/^(Public domain|CC0)$/i.test(a[1]||'')||imgMode('hw')!=='real'||!imgBase()||imgOff('hw','wikimedia'))return '';
+function hwCredit(p,j){const A=IMGART.hw;if(!A)return ` <span class="phcr" data-hwcr="${p.key}:${j}" hidden></span>`;const a=A[p.key+':'+j];if(!a||/^(Public domain|CC0)$/i.test(a[1]||'')||imgMode('hw')!=='real'||!imgBase()||imgOff('hw','wikimedia'))return '';
  const who=String(a[0]||'').replace(/^No machine-readable author provided\.\s*/i,'').replace(/\s*assumed \(based on copyright claims\)\.?/i,'').replace(/\s+,/g,',').trim();
  return ` <span class="phcr"><a href="${esc(a[2])}" target="_blank" rel="noopener">Photo: ${who?esc(who)+', ':''}${esc(a[1])}</a></span>`}
 function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const f=artReady('pinball'),A=IMGART.pinball,a=A&&A[m.i];return artTag(imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}${big&&/c/.test(a[5]||'')?'-cab':''}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])||(big&&/c/.test(a[5]||''))?'vpinmediadb':'vps'):null)/* (JD, Dec 21) the item page shows the machine itself (cabinet render) when there is one; cards keep the backglass */,f,()=>pinObj(m,big))}
