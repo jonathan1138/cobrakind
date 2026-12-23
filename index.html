@@ -10902,6 +10902,21 @@ html:not([data-theme=light]) body #app .xsw:is(#zz#zz#zz#zz#zz#zz#zz#zz,span) bu
 html:not([data-theme=light]) body #app .xsw:is(#zz#zz#zz#zz#zz#zz#zz#zz,span) button.on{background:light-dark(#007560,#2DD4BF)!important;color:light-dark(#d0ece8,#04201C)!important}
 html:not([data-theme=light]) body #app .mjoin:not(.on):is(#zz#zz#zz#zz#zz#zz#zz#zz,button,a){color:light-dark(#000000,#fff)!important;border-color:light-dark(rgb(0 0 0/.85),rgba(255,255,255,.85))!important;background:transparent!important}
 html:not([data-theme=light]) body #app .mjoin:not(.on):is(#zz#zz#zz#zz#zz#zz#zz#zz,button,a) svg{color:light-dark(#000000,#fff)!important;stroke:currentColor}
+/* (JD, Dec 23 15:46) market chips (Search and the Add sheet): teal chips for the markets ticked with a ✕, then an outlined chip that adds;
+   the Add sheet's list headers are a quiet small label on a hairline, not a grey block */
+html body #app .mkchips,html body #intm .mkchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+html body :is(#app,#intm) .mkchip:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){display:inline-flex;align-items:center;gap:7px;height:34px;min-height:34px;padding:0 14px;border-radius:17px;border:1px solid light-dark(rgb(0 0 0/.22),rgba(255,255,255,.22));background:light-dark(rgb(0 0 0/.04),rgba(255,255,255,.04));color:var(--bone);font:600 13px Inter,sans-serif;white-space:nowrap;cursor:pointer;flex:none}
+html body :is(#app,#intm) .mkchip.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){padding:0 10px 0 14px;border-color:light-dark(rgb(0 117 96/.55),rgba(45,212,191,.55));background:light-dark(rgb(0 117 96/.10),rgba(45,212,191,.10));color:light-dark(#00261e,#BDEFE7)}
+html body :is(#app,#intm) .mkchip.on>b{font-weight:600;opacity:.75}
+html[data-theme=light] body :is(#app,#intm) .mkchip:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){border-color:light-dark(rgba(0,0,0,.2),rgba(0,0,0,.2));background:light-dark(#fff,#fff);color:light-dark(#1a1d24,#1a1d24)}
+html[data-theme=light] body :is(#app,#intm) .mkchip.on:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){border-color:light-dark(rgba(0,104,127,.45),rgba(0,104,127,.45));background:light-dark(rgba(0,104,127,.08),rgba(0,104,127,.08));color:light-dark(#00687F,#00687F)}
+html body #intm .sheet.mkpick .admkbar{margin:10px 0 4px}
+html body #intm .sheet.mkpick div.mkph:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){background:transparent!important;border:0!important;border-bottom:1px solid light-dark(rgb(0 0 0/.08),rgba(255,255,255,.08))!important;border-radius:0!important;padding:14px 2px 8px!important;min-height:0!important}
+html body #intm .sheet.mkpick div.mkph:is(#zz#zz#zz#zz#zz#zz#zz#zz,div)>span{font:600 11px Inter,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)!important}
+html body #intm .sheet.mkpick div.mkph:is(#zz#zz#zz#zz#zz#zz#zz#zz,div)>span small{letter-spacing:0}
+/* the Search bar keeps Sort on the chips' first line, at the right */
+html body #app .srbar>.mkchips:is(#zz#zz#zz#zz,span){flex:1 1 0;min-width:0}
+html body #app .srbar:has(>.mkchips):is(#zz#zz#zz#zz,div){flex-wrap:nowrap!important;align-items:flex-start!important}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -14909,6 +14924,10 @@ async function mkPick({sel,title='Markets',go,done}){const box=$('#intm'),I=awai
   box.querySelector('[data-go]').onclick=()=>{close();done&&done(new Set(S))}};
  const keep=()=>{const sh=box.querySelector('.srgrp'),y=sh?sh.scrollTop:0;dr();const n=box.querySelector('.srgrp');if(n)n.scrollTop=y};
  box.onclick=e=>{if(e.target===box)close()};dr();box.hidden=false}
+/* (JD, Dec 23 15:46 "chips you can add") the market control: one chip per market ticked, its ✕ takes it off; the last chip (All markets
+   when none are ticked, Markets after that) opens mkPick to add more. mkChipsBind(el,S,changed,pick): changed() after a ✕, pick() for the add chip */
+function mkChipsH(S,I){const L=[...(S||[])];return `<span class="mkchips">${L.map(m=>`<button type="button" class="mkchip on" data-mkx="${esc(m)}" aria-label="Stop searching ${esc(I.names[m]||m)}">${esc(I.names[m]||m)}<b aria-hidden="true">✕</b></button>`).join('')}<button type="button" class="mkchip add" data-mkadd="1">${MKP_IC}${L.length?'Markets':'All markets'}</button></span>`}
+function mkChipsBind(el,S,changed,pick){el.querySelectorAll('[data-mkx]').forEach(b=>b.onclick=()=>{S.delete(b.dataset.mkx);changed()});el.querySelectorAll('[data-mkadd]').forEach(b=>b.onclick=pick)}
 /* the market button's icon and words: All markets, one name, or the first name +N */
 const MKP_IC='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
 function mkPickLabel(S,I){const L=[...(S||[])];return !L.length?'All markets':L.length===1?(I.names[L[0]]||L[0]):`${I.names[L[0]]||L[0]} +${L.length-1}`}
@@ -14929,14 +14948,13 @@ async function viewSearch(){
   return SRF.filter(([k])=>k==='mcolor'||k==='mtype'?mt:k==='what'?(pk||mt):k==='tset'||k==='rarity'||k==='ptype'?pk:k==='genre'?(g||ar):k==='platform'?g:k==='era'?p:k==='body'?c:k==='series'?fk:k==='maker'?(g||p||c||ar||ph):(g||p||c||fk||pk||mt))};
  const mkLabel=()=>mkPickLabel(st.srMk,I);
  const drawBars=()=>{const FS=facetsShown();const act=Object.entries(st.srF).filter(([k,S])=>S&&S.size&&FS.some(f=>f[0]===k));
-  bars.innerHTML=`<div class="srbar"><button type="button" class="srbtn${st.srMk.size?' on':''}" data-srmk="1">${MKP_IC}${esc(mkLabel())}<i aria-hidden="true">▾</i></button>
+  bars.innerHTML=`<div class="srbar">${mkChipsH(st.srMk,I)}
    <div class="srsortw"><label class="sr" for="srsort">Sort</label><span class="srselw"><span class="srselv" aria-hidden="true">${esc((SRSORT.find(o=>o[0]===curSort())||SRSORT[0])[1])}</span><select id="srsort" class="srsel">${SRSORT.filter(o=>o[0]!=='match'||st.q.trim()).map(([v,l])=>`<option value="${v}"${v===curSort()?' selected':''}>${l}</option>`).join('')}</select></span></div></div>
    ${FS.length?`<div class="srbar srref"><span class="srlab">Refine</span>${FS.map(([k,l])=>{const n=st.srF[k]&&st.srF[k].size;return `<button type="button" class="srbtn sm${n?' on':''}" data-srf="${k}">${l}${n?` <b>${n}</b>`:''}<i aria-hidden="true">▾</i></button>`}).join('')}</div>`:''}
-   ${act.length||st.srMk.size?`<div class="srchips">${[...st.srMk].map(m=>`<button type="button" class="fchip" data-rmmk="${m}">${esc(I.names[m]||m)} <span aria-hidden="true">×</span></button>`).join('')}${act.flatMap(([k,S])=>[...S].map(v=>`<button type="button" class="fchip" data-rmf="${k}" data-v="${esc(v)}">${esc(v)} <span aria-hidden="true">×</span></button>`)).join('')}<button type="button" class="fclear" data-srclear="1">Clear all</button></div>`:''}`;
-  bars.querySelector('[data-srmk]').onclick=openMk;
+   ${act.length?`<div class="srchips">${act.flatMap(([k,S])=>[...S].map(v=>`<button type="button" class="fchip" data-rmf="${k}" data-v="${esc(v)}">${esc(v)} <span aria-hidden="true">×</span></button>`)).join('')}<button type="button" class="fclear" data-srclear="1">Clear all</button></div>`:''}`;
+  mkChipsBind(bars,st.srMk,()=>{st.srShown=50;drawAll()},openMk);
   bars.querySelectorAll('[data-srf]').forEach(b=>b.onclick=()=>openFacet(b.dataset.srf));
   bars.querySelector('#srsort').onchange=e=>{st.srSort=e.target.value;st.srShown=50;const v=e.target.parentNode.querySelector('.srselv');if(v)v.textContent=e.target.selectedOptions[0].textContent;draw()};
-  bars.querySelectorAll('[data-rmmk]').forEach(b=>b.onclick=()=>{st.srMk.delete(b.dataset.rmmk);st.srShown=50;drawAll()});
   bars.querySelectorAll('[data-rmf]').forEach(b=>b.onclick=()=>{st.srF[b.dataset.rmf].delete(b.dataset.v);st.srShown=50;drawAll()});
   const cl=bars.querySelector('[data-srclear]');if(cl)cl.onclick=()=>{st.srMk.clear();st.srF={};st.srShown=50;drawAll()}};
  const curSort=()=>st.srSort&&(st.srSort!=='match'||st.q.trim())?st.srSort:(st.q.trim()?'match':'az');
@@ -19617,7 +19635,10 @@ async function openCollAddItem(coll,done,fromSess,back){
    return items+(R.length?`<div class="mkph mkph2"><span>Markets matching “${esc(v)}”</span></div><div class="mklist">${R.map(x=>row(x.c,KL[x.c.k])).join('')}</div>`:'')}
   /* every list in this picker runs A to Z, ignoring capitals (JD, Dec 15) */
   const AZ=(a,b)=>String(a).localeCompare(String(b),undefined,{sensitivity:'base',numeric:true});
-  if(f.view==='kinds')return `<div class="mkph"><span>All markets</span></div><div class="mklist">${[...MKKINDS].sort((a,b)=>AZ(a[1],b[1])).map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
+  /* (JD, Dec 23) with markets ticked, only their kinds show */
+  const KM={games:['video-games','modern-video-games'],hw:['video-games'],pinball:['pinball-machines'],arcade:['arcade-machines'],handheld:['handheld-electronic-games'],phones:['cell-phones'],cars:['cars-and-trucks','classic-and-collector-cars'],pokemon:['pokemon-tcg'],mtg:['magic-the-gathering']};
+  const kOn=k=>!st.addMk.size||(k==='funko'?[...st.addMk].some(m=>/^funko-/.test(m)):(KM[k]||[]).some(m=>st.addMk.has(m)));const KK=MKKINDS.filter(([k])=>kOn(k)).length?MKKINDS.filter(([k])=>kOn(k)):MKKINDS;
+  if(f.view==='kinds')return `<div class="mkph"><span>${st.addMk.size&&KK!==MKKINDS?`In ${st.addMk.size} market${st.addMk.size===1?'':'s'}`:'All markets'}</span></div><div class="mklist">${[...KK].sort((a,b)=>AZ(a[1],b[1])).map(([k,l,d])=>`<button type="button" class="mkrow" data-kind="${k}"><span><b>${l}</b><small>${d}</small></span>${CHEV}</button>`).join('')}</div>`;
   const K=MKKINDS.find(x=>x[0]===f.view);let L=I.filter(c=>c.k===f.view);
   let groups;if(f.view==='games'||f.view==='hw'||f.view==='pokemon'||f.view==='mtg'){const G=new Map();[...L].sort((a,b)=>AZ(a.n,b.n)).forEach(c=>{if(!G.has(c.grp))G.set(c.grp,[]);G.get(c.grp).push(c)});groups=[...G].sort((a,b)=>AZ(a[0],b[0]))}
   /* every maker, brand or line big enough to browse, A to Z (JD, Dec 15: Apple was missing because only the 30 with the most models showed) */
@@ -19629,7 +19650,7 @@ async function openCollAddItem(coll,done,fromSess,back){
  const draw=()=>{addBackWatch();st.addBack=()=>openCollAddItem(coll,done,1);const n=SS.items.length,SAVE=coll.all?'Save':W?'Save and post wants':'Save and set the price';box.innerHTML=`<div class="sheet post mkpick${TWO?' adb':''}${W?' wbk':''}" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${TWO?'<div class="adbg"><div class="adbl">':''}
   ${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}
-  <div class="srbar admkbar"><button type="button" class="srbtn${st.addMk.size?' on':''}" data-admk="1">${MKP_IC}${esc(mkPickLabel(st.addMk,AG))}<i aria-hidden="true">▾</i></button></div>
+  <div class="admkbar">${mkChipsH(st.addMk,AG)}</div>
   ${!coll.all&&!W&&!coll.onAdd&&stuffLive().some(i=>!(coll.items||[]).some(j=>j.ref===i.ref&&!j.sold))?`<button type="button" class="mkrow stfrom" data-stfrom="1"><span><b>From All my stuff</b><small>Pick items you already listed as yours</small></span>${CHEV}</button>`:''}
   <div class="mkcols one"><section class="mkpane" id="mkright">${right()}</section>${sugg.length?`<details class="mkpane sg mksg"><summary class="mkph"><span>Suggested for this basket <small>${sugg.length}</small></span>${ICHEV(1)}</summary><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">${coll.all?'From what you collect':'From the name '+esc(coll.name)}${inB.size?' and what is already in it':''}.</p></details>`:''}</div>
   <p class="small mkfoot">Not in the catalog? Pick its market, then add it for review from its search.</p>
@@ -19654,7 +19675,7 @@ async function openCollAddItem(coll,done,fromSess,back){
   box.querySelectorAll('[data-srm]').forEach(b=>b.onclick=()=>{SS.items.splice(+b.dataset.srm,1);keepQ()});
   box.querySelectorAll('[data-adbtg]').forEach(b=>b.onclick=()=>{st.adbShut=!st.adbShut;keepQ()});
   box.querySelectorAll('[data-adsave]').forEach(b=>b.onclick=()=>bkSessSave(coll,done));
-  box.querySelectorAll('[data-admk]').forEach(b=>b.onclick=()=>mkPick({sel:st.addMk,title:'Markets to search',go:n=>n?`Show ${n} market${n===1?'':'s'}`:'Show all markets',done:S=>{st.addMk=S;f.lim=30;keepQ()}}));
+  {const bar=box.querySelector('.admkbar');if(bar)mkChipsBind(bar,st.addMk,()=>{f.lim=30;keepQ()},()=>mkPick({sel:st.addMk,title:'Markets to search',go:n=>n?`Show ${n} market${n===1?'':'s'}`:'Show all markets',done:S=>{st.addMk=S;f.lim=30;keepQ()}}))}
   box.querySelectorAll('[data-acancel]').forEach(b=>b.onclick=async()=>{const n=SS.items.length;if(n&&!(await ckAsk({title:'Leave without saving?',body:`The ${n} item${n===1?'':'s'} you added will not be kept.`,ok:'Leave',danger:true})))return;st.bkSess=null;box.hidden=true});bindRows(box.querySelector('.mkpane.sg')||document.createElement('div'));bindRight();
   let tm;const q=$('#mkq');q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{f.q=q.value;st.addQ=q.value;f.lim=30;const r=$('#mkright');r.innerHTML=right();bindRight();r.scrollTop=0},160)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false;

@@ -4279,3 +4279,8 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Dark mode, a market's own page: chosen top tab, Trends lens/centre name and every tab bar's chosen option + drag pill are the Markets page teal #2DD4BF on rgba(45,212,191,.14/.16) (the 7 dark marigold rules edited in place; light stays marigold). Explore Games/Hardware/All switch dark: teal outline, light-teal words, All filled teal. Join market (not joined) dark: white outline, white words. dec21/ruler.py expects dark rgb(45, 212, 191) now. Shot dark-teal-market.png.
 - JD 15:23 "remove, but keep closeby / commented out": the Post a want / Place a sell buttons beside Join are commented out in place (marked Dec 23 15:23), not deleted — JD's explicit exception to the clean-removal rule.
 - Artifact 1798061273-a758.
+
+## Dec 23 15:52 — market chips (JD picked "B chips you can ✕")
+- `mkChipsH(S,I)` / `mkChipsBind(el,S,changed,pick)`: one teal chip per market ticked with ✕, then an outlined add chip (All markets when none, Markets after) that opens mkPick. Used on Search (replaces the "Arcade +1 ▾" button and the market chips in the filter-chip row; facet chips stay there; Sort sits right of the chips' first line) and in the Add sheet (`.admkbar`).
+- Add sheet: with markets ticked the kinds list shows only their kinds ("IN 2 MARKETS"; map KM in openCollAddItem, funko-* for Funko); list headers are a quiet uppercase label on a hairline, not the grey block (`.sheet.mkpick div.mkph`; the gold Suggested summary is untouched).
+- Tests: dec23/mkchips.py (shot mkchips-built.png), dec23/mkpick.py (updated selectors), baskets/add_search.py. Artifact 1798062742-b100.
