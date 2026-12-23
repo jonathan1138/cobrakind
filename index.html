@@ -3467,17 +3467,6 @@ html body .pfind span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .pfind span b{font-weight:600}
 html body .pfind small{grid-column:2;color:var(--smoke);font-size:11.5px}
 
-/* desktop: want / sell buttons in the board's top corners when there is room beside the tabs */
-html body #band .hascorner>.bcorner{position:absolute;left:0;right:0;top:0;height:0;z-index:6;display:block;padding:0}
-html body #band .bcorner>div{position:absolute;top:var(--ct);height:var(--ch);width:var(--cw);display:flex}
-html body #band .bcorner>div:first-child{left:9px}html body #band .bcorner>div:last-child{right:9px}
-html body #band .bcorner button{width:100%!important;height:100%!important;border:1px solid light-dark(rgb(0 0 0/.22),rgba(255,255,255,.22))!important;border-radius:8px}
-html body #band .bcorner button b{white-space:nowrap}
-
-/* desktop corner post buttons: tighter, navy ink */
-html body #band .bcorner button{background:var(--pg,light-dark(#e4ebfa,#0E1524))!important;padding:0 8px!important;font-size:13px!important}
-html body #band .bcorner button b{font-size:13px!important}
-html body #band .bcorner button:hover{background:light-dark(#d6e0f5,#162035)!important}
 /* main page: the Cobra Kind mark in a glass panel beside the title (desktop) */
 @media(min-width:761px){
  html body #app .w.hero.hubhd:has(>.herologo){align-items:stretch!important}
@@ -7456,10 +7445,7 @@ html body :where(.bkcob):where(.bkcob):not(#zzp):not(#zzp){background:color-mix(
 html body :where(.bkcob>span):where(span):not(#zzp):not(#zzp){width:78%!important;height:78%!important;display:block;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
 .ckcobra .cbh{fill:color-mix(in srgb,var(--cobra) 88%,light-dark(#000000,#fff))}.ckcobra .cbm{fill:light-dark(#f6f5f3,#0B0A08);opacity:.45}
 html[data-theme=light] .ckcobra :where(.cbe):is(.cbe),html[data-theme=light] .ckcobra :where(.cbm):is(.cbm){fill:light-dark(#0b0b0b,#F4F4F4)}
-/* All my stuff: a marigold Performance button beside Sell some (JD, Dec 14) */
 html body .bkall2 .bka2b{display:flex;gap:8px}
-html body :where(.bka2p):where(.bka2p):not(#zzp):not(#zzp){flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--ckm);color:light-dark(#f6f5f3,#0B0A08);font:700 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-html body :where(.bka2p:hover):not(#zzp):not(#zzp){filter:var(--ldinv,) brightness(1.06) var(--ldinv,)}
 html body .bkall2 .bka2b .bka2s{flex:1;min-width:0}
 /* performance sheet: rises from the bottom, 90% of the screen, the page blurred behind */
 html body #intm:has(>.sheet.pfpsh){-webkit-backdrop-filter:blur(10px) saturate(120%)!important;backdrop-filter:blur(10px) saturate(120%)!important;background:light-dark(rgb(228 235 250/.34),rgba(14,21,36,.34))!important;align-items:flex-end!important}
@@ -7538,7 +7524,6 @@ html body :where(.bkexar):where(.bkexar):not(#zzp):not(#zzp){position:absolute;t
 @media(max-width:760px){.bkexc{width:200px}.bkexa{height:136px}.bkexh h2{font-size:20px}.bkexf{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bkexf::-webkit-scrollbar{display:none}.bkexf .pill{flex:none}}
 html body #intm:has(>.sheet.pfpsh){padding:0!important}
 html body #intm>.sheet.pfpsh{border-bottom:0!important}
-html body :where(.bka2b .bka2p):where(.bka2p):not(#zzp):not(#zzp):not(#zzp):not(#zzp){flex:none!important;background:var(--ckm)!important;color:light-dark(#f6f5f3,#0B0A08)!important;border-color:transparent!important;font-weight:700!important;padding:0 16px!important;display:inline-flex;align-items:center;gap:7px}
 .bkexk,.bkexn{z-index:3}.bkexa>span{position:relative;z-index:1}
 .bkexf .pill{white-space:nowrap}.bkexf .pill small{display:inline!important}
 @media(max-width:760px){.bkexg2{display:none}.bkexmh{gap:12px}}
@@ -10524,25 +10509,7 @@ html body #app .mptabs>.pill[data-mpt=top]:is(#zz#zz#zz#zz#zz#zz#zz,button)::bef
 html body .mptabs:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){grid-template-columns:repeat(6,minmax(84px,1fr))!important;width:min(600px,100%)!important;max-width:600px;margin-left:auto!important;margin-right:auto!important}
 html body .mptabs>.pill:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){font-size:12.5px!important;padding:8px 0 7px!important}
 }
-/* (JD, Dec 22, mock tools/mock/postbtn option B) desktop market boards: Post a want / Place a sell in the tab row's corners are tinted
-   pills, colour in the text and outline with a light wash behind (like the Most wanted chip), level with the tabs, with a + and a tag icon */
-html body #band .hascorner>.bcorner>div:is(#zz#zz#zz#zz#zz,div){width:auto;align-items:center}
-html body #app #band .hotb.mpb.hascorner>.bdock.bcorner>div:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background:transparent!important}
-html body #band .hascorner>.bcorner>div:first-child:is(#zz#zz#zz#zz#zz,div){left:16px}
-html body #band .hascorner>.bcorner>div:last-child:is(#zz#zz#zz#zz#zz,div){right:16px}
-html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button){--pc:light-dark(#7e4100,#F5B82E);width:auto!important;height:38px!important;min-height:38px!important;padding:0 16px 0 14px!important;border-radius:19px!important;border:0!important;
- background:color-mix(in srgb,var(--pc) 14%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 50%,transparent)!important;color:var(--pc)!important;
- display:inline-flex!important;align-items:center;justify-content:center;gap:7px;flex-direction:row!important;white-space:nowrap;transition:background-color .15s}
-html body #band .hascorner>.bcorner button.b:is(#zz#zz#zz#zz#zz,button){--pc:light-dark(#004c5d,#67E8F9)}
-html body #band .hascorner>.bcorner.rt button.a:is(#zz#zz#zz#zz#zz,button){--pc:var(--like,light-dark(#7e4100,#F5B82E))}
-html body #band .hascorner>.bcorner.rt button.b:is(#zz#zz#zz#zz#zz,button){--pc:var(--dislike,light-dark(#004c5d,#67E8F9))}
-html body #band .hascorner>.bcorner button:hover:is(#zz#zz#zz#zz#zz,button){background:color-mix(in srgb,var(--pc) 22%,transparent)!important}
-html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button) b{font:600 13px/1 Inter,sans-serif!important;color:inherit!important;white-space:nowrap}
-html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button) :not(b){display:none!important}
-html body #band .hascorner>.bcorner button:is(#zz#zz#zz#zz#zz,button)::before{content:"";flex:none;width:15px;height:15px;background:currentColor;
- -webkit-mask:var(--pi) center/contain no-repeat;mask:var(--pi) center/contain no-repeat;
- --pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
-html body #band .hascorner>.bcorner button.b:is(#zz#zz#zz#zz#zz,button)::before{--pi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12V4h8l9 9-8 8z'/%3E%3Ccircle cx='7.5' cy='8.5' r='1.3'/%3E%3C/svg%3E")}
+
 /* (JD, Dec 22) sealed product photos: shot on white, so the space around them is white too, with the tile's rounded corners */
 html body .pkbxw.pkphoto>img.rimg:is(#zz#zz#zz,img){background:light-dark(#000000,#fff);border-radius:inherit;object-fit:contain}
 /* (JD, Dec 22 "fix this ugly control example") Home, Basket Management System: the sample panel is a tidy copy of the real thing — the
@@ -10982,6 +10949,28 @@ html body #intm .sheet.tagsh:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div) 
 }
 /* (JD, Dec 23 17:11) phones, the collection card's range (1W 1M 3M 1Y All): smaller words */
 @media(max-width:760px){html body #app .pfb .pfrg>button:is(#zz#zz#zz#zz,button){font-size:11px!important;height:24px!important;min-height:24px!important;padding:0 7px!important}}
+/* (JD, Dec 23 17:17) the main Markets page and every market: the slide ruler's chosen name and lens, the chosen top tab (icon and label)
+   and every tab bar's chosen option are white in dark mode and a dark navy in light mode (were teal / marigold / blue) */
+html:not([data-theme=light]) body #app :is(.mpvt,.hubvt) .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#FFFFFF,#FFFFFF)!important}
+html:not([data-theme=light]) body #app :is(.mpvw,.hubvw) .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:light-dark(rgba(255,255,255,.12),rgba(255,255,255,.12))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(255,255,255,.55),rgba(255,255,255,.55))!important;border-color:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.55))!important}
+html:not([data-theme=light]) body #app .hotb.mpb>.mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#FFFFFF,#FFFFFF)!important;background:light-dark(rgba(255,255,255,.12),rgba(255,255,255,.12))!important;box-shadow:none!important}
+html:not([data-theme=light]) body #app .hotb.mpb>.mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button) svg{color:light-dark(#FFFFFF,#FFFFFF)!important;stroke:currentColor}
+html:not([data-theme=light]) body #app .hotb.mpb>.mppanel :is(.mptf,.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button.on{color:light-dark(#FFFFFF,#FFFFFF)!important;background:light-dark(rgba(255,255,255,.12),rgba(255,255,255,.12))!important}
+html:not([data-theme=light]) body #app .hotb.mpb>.mppanel :is(.mptf,.mplseg,.mprvsw).segdrag:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>.segind{background:light-dark(rgba(255,255,255,.12),rgba(255,255,255,.12))!important}
+html:not([data-theme=light]) body #app .hotb.mpb>.mppanel :is(.mptf,.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button.on small{color:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.7))!important}
+html[data-theme=light] body #app :is(.mpvt,.hubvt) .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#16284A,#16284A)!important}
+html[data-theme=light] body #app :is(.mpvw,.hubvw) .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:light-dark(rgba(22,40,74,.10),rgba(22,40,74,.10))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(22,40,74,.45),rgba(22,40,74,.45))!important;border-color:light-dark(rgba(22,40,74,.45),rgba(22,40,74,.45))!important}
+html[data-theme=light] body #app .hotb.mpb>.mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){color:light-dark(#16284A,#16284A)!important;background:light-dark(rgba(22,40,74,.10),rgba(22,40,74,.10))!important;box-shadow:none!important}
+html[data-theme=light] body #app .hotb.mpb>.mptabs>.pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button) svg{color:light-dark(#16284A,#16284A)!important;stroke:currentColor}
+html[data-theme=light] body #app .hotb.mpb>.mppanel :is(.mptf,.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button.on{color:light-dark(#16284A,#16284A)!important;background:light-dark(rgba(22,40,74,.10),rgba(22,40,74,.10))!important}
+html[data-theme=light] body #app .hotb.mpb>.mppanel :is(.mptf,.mplseg,.mprvsw).segdrag:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>.segind{background:light-dark(rgba(22,40,74,.10),rgba(22,40,74,.10))!important}
+html[data-theme=light] body #app .hotb.mpb>.mppanel :is(.mptf,.mplseg,.mprvsw):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)>button.on small{color:light-dark(rgba(22,40,74,.7),rgba(22,40,74,.7))!important}
+/* (JD, Dec 23 17:09) the Baskets page's collection cards (phone and desktop) have the inner card's buttons: Stats / Manage / Add, equal
+   widths, Add's outline, white words, green only on Add */
+html body #app .bka2b>.bka2o:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){flex:1 1 0!important;min-width:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;height:44px!important;padding:0 10px!important;border-radius:22px!important;background:transparent!important;border:1px solid light-dark(rgb(0 0 0/.22),rgba(255,255,255,.26))!important;color:var(--bone)!important;font:600 14px Inter,sans-serif!important;white-space:nowrap}
+html body #app .bka2b>.bka2o.add:is(#zz#zz#zz#zz#zz#zz#zz#zz,button){color:var(--upc,light-dark(#006e10,#4ADE80))!important}
+html body #app .bka2b>.bka2o:is(#zz#zz#zz#zz#zz#zz#zz#zz,button) svg{width:17px;height:17px;flex:none}
+html body #app .bkall2 .bka2v small>i:is(#zz#zz#zz#zz,i){font-style:normal;color:var(--bone)}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -14198,7 +14187,7 @@ function xsQuick(key){const cur=location.hash.replace(/^#/,'');
  const onOf=l=>{if(l[0]!==cur)return false;if(!l[4])return !xsLinks(key).some(m=>m[0]===cur&&m[4]&&xsPreOn(m[4]));return xsPreOn(l[4])};
  return xsLinks(key).map(l=>`<a href="#${l[0]}" style="--mc:${l[3]}"${l[4]?` data-xpre="${esc(l[4])}"`:''} class="${onOf(l)?'on':''}"${onOf(l)?' aria-current="page"':''}><b>${esc(l[1])}</b><small>${esc(l[2])}</small></a>`).join('')}
 const xsPreOn=p=>{const [s,f,v]=p.split(':');const o=st[s]||{};return (o[f]||(f==='kind'&&(s==='ag'||s==='agm')?'games':'all'))===v};
-const xsSw=key=>{const S=XSCOPE[key];if(!S)return '';const v=(st.xs||{})[key]||'all';return `<span class="xsw" role="tablist" aria-label="Explore what">${[['item',S.item],['box',S.box],['all','All']].map(([k,l])=>`<button type="button" role="tab" data-xs="${key}:${k}" class="${v===k?'on':''}" aria-selected="${v===k}">${esc(l)}</button>`).join('')}</span>`};
+const xsSw=key=>{const S=XSCOPE[key];if(!S)return '';const v=(st.xs||{})[key]||'all';return `<span class="xsw" role="tablist" aria-label="Explore what">${/* (JD, Dec 23 17:18) All first (and chosen by default), then games / cards / items, then the rest */[['all','All'],['item',S.item],['box',S.box]].map(([k,l])=>`<button type="button" role="tab" data-xs="${key}:${k}" class="${v===k?'on':''}" aria-selected="${v===k}">${esc(l)}</button>`).join('')}</span>`};
 /* (JD, Dec 18) Safari keeps the old blurred backdrop of a glass box (Market button, Explore panel) when the box changes height,
    leaving stripes; dropping the blur for two frames makes it draw the backdrop again at the new size */
 function glassKick(bar){if(!bar)return;bar.querySelectorAll('.brbrowse,.brgrp').forEach(x=>{x.style.backdropFilter=x.style.webkitBackdropFilter='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.backdropFilter=x.style.webkitBackdropFilter=''}))})}
@@ -18762,8 +18751,8 @@ async function viewCollections(){
   </div>
  ${wide?bkMgrShell(A,ac,n,sp,up,chg,pct):` <div class="bkrow3"><section class="bkcol bkc1${bkFold('c1')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c1" aria-expanded="${!bkFold('c1')}"><h2>Collections <span>· ${trN(n)}</span></h2>${ICHEV(1)}</button><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <section class="bkall2" aria-label="All my stuff">${bkAllHd(esc(A?A.id:'mystuff'),ac,n,A)}
-  <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
-  ${n?`<div class="bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:''}</section></section>
+  <a class="bka2v" href="#basket-${esc(A?A.id:'mystuff')}" tabindex="-1"><span><b class="bka2n">${money(ac.fairLive)}</b>${sp?`<small class="${up?'up':'dn'}">${up?'+':'−'}${money(Math.abs(Math.round(chg)))} (${up?'+':'−'}${Math.abs(pct*100).toFixed(1)}%) <i>past month</i></small>`:'<small>Add what you own to see what it’s worth</small>'}</span>${sp?`<span class="bka2sp ${up?'up':'dn'}">${sp.svg}</span>`:''}</a>
+  ${n?`<div class="bka2b"><button type="button" class="bka2o" data-stperf="1">${I_PFST}Stats</button><button type="button" class="bka2o" data-stsell="1">${I_PFMG}Manage</button><button type="button" class="bka2o add" data-stadd="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>`:''}</section></section>
  <section class="bkcol bkc2 sl${bkFold('c2')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c2" aria-expanded="${!bkFold('c2')}"><h2>Lots <span>· ${nLots}</span></h2>${ICHEV(1)}</button></div>
  <div class="bkcb">${nLots?`<p class="bklab">For sale lots · ${LS.length}</p>${LS.map(c=>bkRow2(c,CC.get(c.id))).join('')||'<p class="bklnone">None yet.</p>'}<p class="bklab">Want list lots · ${LW.length}</p>${LW.map(c=>bkRow2(c,CC.get(c.id))).join('')||'<p class="bklnone">None yet.</p>'}`:emp(0)}</div></section>
  <section class="bkcol bkc3 wt${bkFold('c3')?' fold':''}"><div class="bkmh2"><button type="button" class="bkfold" data-bkfold="c3" aria-expanded="${!bkFold('c3')}"><h2>Individual listings <span>· ${nLst}</span></h2>${ICHEV(1)}</button></div>
@@ -18814,7 +18803,8 @@ function bkLst(SL,WL,CC,I){const cc=c=>CC.get(c.id)||{live:[],sold:[],fairLive:0
 /* (JD, Dec 20 pm) what you paid for an item: set in My collection, read from there by any basket it's in */
 const bkPaidOf=x=>(x&&x.mi&&x.mi.paid>0?x.mi.paid:0)||((((st.colls||[]).find(c=>c.all)||{items:[]}).items.find(i=>i.ref===(x&&x.r)&&!i.sold&&i.paid>0)||{}).paid||0);
 const bkLotNm=n=>/\blot$/i.test(String(n).trim())?String(n).trim():String(n).trim()+' lot';
-const bkAllHd=(id,ac,n,A)=>`<a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')} · ${(A?A.items:[]).filter(i=>!i.sold&&!i.priv).length} on your profile</small></span>${ICHEV(1)}</a>`;
+/* (JD, Dec 23 17:09) the Baskets page's collection card reads like the card inside: items and markets, no "on your profile" */
+const bkAllHd=(id,ac,n,A)=>{const nk=ac&&ac.its?bkKinds(ac.its).length:0;return `<a class="bka2t" href="#basket-${id}">${bkCol(ac,n)}<span class="bkmrt"><b>All my stuff</b><small>${trN(n,'item')}${nk>1?` · ${nk} markets`:''}</small></span>${ICHEV(1)}</a>`};
 /* (JD, Dec 20 pm) TAGS AND SUB-COLLECTIONS. A tag is yours alone: put any number on items in All my stuff to sort them. Make a tag a
    sub-collection and it gets photos, a line about it, its own message board, and can show on your profile (Private until you say) */
 const bkSubs=()=>st.subs||(st.subs=loadJ('ck-subs',{}));
@@ -18879,13 +18869,13 @@ function openSubColl(tag,redraw,its){const box=$('#intm'),S=bkSubs(),sc=S[tag];i
 /* BASKETS PAGE (desktop, JD Dec 20 eve): My Stuff on top (the collection card in the middle, its totals in grey wings either side,
    You vs your markets under them; the card opens the full collection page), then Your Baskets (Lots) and Listings: the four cards
    on the left, the manager on the right. The manager is for lots and listings only. Phones keep the pull-up sheet */
-function bkMgrShell(A,ac,n,sp,up,chg,pct){const sl=h=>String(svgU(h)||'').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),id=esc(A?A.id:'mystuff'),L=ac.live||[],ph=L.slice(0,4),strip=L.slice(0,8),MK=new Set(L.map(x=>mktOf(x.href).n)).size,pub=L.filter(x=>!(x.mi&&x.mi.priv)).length;
+function bkMgrShell(A,ac,n,sp,up,chg,pct){const sl=h=>String(svgU(h)||'').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" '),id=esc(A?A.id:'mystuff'),L=ac.live||[],ph=L.slice(0,4),strip=L.slice(0,8),MK=new Set(L.map(x=>mktOf(x.href).n)).size;
  return `<section class="bkmys" aria-label="My Stuff"><div class="bkmh2 bkhubh"><h2>My Stuff <small>past month</small></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <div class="bkhubg"><div class="bkwing l" data-wing="l"><p class="bkwh">What it’s worth</p>${n?'<p class="bkwq">Working it out…</p>':'<p class="bkwq">Add what you own and what it’s worth shows here.</p>'}</div>
   <div class="bkhc" data-hcgo="${id}" role="link" tabindex="0" aria-label="Open All my stuff">
-   <div class="bkhct"><span class="bkhcph n${ph.length}" aria-hidden="true">${ph.map(x=>`<span>${sl(x.art)}</span>`).join('')||`<span>${ckMarkSm()}</span>`}</span><span class="bkhcn"><b>All my stuff</b><small>${trN(n,'item')}${MK?` · ${trN(MK,'market')}`:''}${n?` · ${pub} on your profile`:''}</small></span><a class="bkhco" href="#basket-${id}">Open collection ›</a></div>
-   <div class="bkhcm"><span class="bkhcv"><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'▲':'▼'} ${money(Math.abs(Math.round(chg)))} (${Math.abs(pct*100).toFixed(1)}%) this month</i>`:'<i>Add what you own to see what it’s worth</i>'}</span>${sp?`<span class="bkhcsp ${up?'up':'dn'}">${sp.svg}</span>`:''}</div>
-   ${n?`<div class="bkhcb bka2b"><button type="button" class="bka2p" data-stperf="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Performance</button><button type="button" class="bka2s" data-stsell="1">Sell some</button></div>`:`<div class="bkhcb bka2b"><button type="button" class="bka2s" data-stadd="1">＋ Add what you own</button></div>`}</div>
+   <div class="bkhct"><span class="bkhcph n${ph.length}" aria-hidden="true">${ph.map(x=>`<span>${sl(x.art)}</span>`).join('')||`<span>${ckMarkSm()}</span>`}</span><span class="bkhcn"><b>All my stuff</b><small>${trN(n,'item')}${MK?` · ${trN(MK,'market')}`:''}</small></span><a class="bkhco" href="#basket-${id}">Open collection ›</a></div>
+   <div class="bkhcm"><span class="bkhcv"><b>${money(ac.fairLive)}</b>${sp?`<i class="${up?'up':'dn'}">${up?'+':'−'}${money(Math.abs(Math.round(chg)))} (${up?'+':'−'}${Math.abs(pct*100).toFixed(1)}%) past month</i>`:'<i>Add what you own to see what it’s worth</i>'}</span>${sp?`<span class="bkhcsp ${up?'up':'dn'}">${sp.svg}</span>`:''}</div>
+   ${n?`<div class="bkhcb bka2b"><button type="button" class="bka2o" data-stperf="1">${I_PFST}Stats</button><button type="button" class="bka2o" data-stsell="1">${I_PFMG}Manage</button><button type="button" class="bka2o add" data-stadd="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>`:`<div class="bkhcb bka2b"><button type="button" class="bka2s" data-stadd="1">＋ Add what you own</button></div>`}</div>
   <div class="bkwing r" data-wing="r"><p class="bkwh">Who wants it</p>${n?'<p class="bkwq">Working it out…</p>':'<p class="bkwq">Buyers, demand and recent sales for your things show here.</p>'}</div>
   <div class="bkhvs" data-wing="vs" hidden></div></div></section>
  <section class="bkll" aria-label="My Baskets and Listings"><div class="bkmh2 bkllh"><h2>My Baskets and Listings</h2><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New Sell Lot</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New Want Lot</button></span></div>
@@ -20613,8 +20603,8 @@ function mpStats(key,D,E,S){const C=MPCFG[key],v=MPVIT.find(x=>x[0]===S.v)||MPVI
     eight plus however far the list was scrolled, are drawn with the list; the rest still follow two a frame */
  const NI=8+Math.ceil((S._sy||0)/100);
  const row=(g,i)=>`<a class="hrow" href="${g.href}" data-mpmode="market"><span class="hrk">${i+1}</span>${i<NI?rowThumb(g):`<span class="rth" aria-hidden="true"><span class="rthi" data-lth="${i}"></span></span>`}<span class="hti"><b>${esc(g.t)}</b><small>${esc(g.plat||'')}${k==='deal'?` · <i class="kb">${Math.round(-g.vs*100)}% under fair</i>`:''}</small></span>
-  ${g.w?`<span class="hsd a"><small>${fmt(g.w)} want${g.w===1?'s':''}</small><b>${g.tw!=null?money(g.tw):'Open'}</b></span>`:`<span class="hsd a hfirst" role="button" tabindex="0" data-hpost="a" data-h="${g.href}" data-t="${esc(g.t)}"><small>No wants yet</small><b><i aria-hidden="true">＋</i> Post a want</b></span>`}
-  ${g.o?`<span class="hsd b"><small>${fmt(g.o)} for sale</small><b>${g.la!=null?money(g.la):'Offers'}</b></span>`:`<span class="hsd b hfirst" role="button" tabindex="0" data-hpost="b" data-h="${g.href}" data-t="${esc(g.t)}"><small>None for sale</small><b><i aria-hidden="true">＋</i> Be first to sell</b></span>`}
+  ${g.w?`<span class="hsd a"><small>${fmt(g.w)} want${g.w===1?'':'s'}</small><b>${g.tw!=null?money(g.tw):'Open'}</b></span>`:`<span class="hsd a hfirst" role="button" tabindex="0" data-hpost="a" data-h="${g.href}" data-t="${esc(g.t)}"><small>No wants yet</small><b><i aria-hidden="true">＋</i> Post a want</b></span>`}
+  ${g.o?`<span class="hsd b"><small>${fmt(g.o)} sell${g.o===1?'':'s'}</small><b>${g.la!=null?money(g.la):'Offers'}</b></span>`:`<span class="hsd b hfirst" role="button" tabindex="0" data-hpost="b" data-h="${g.href}" data-t="${esc(g.t)}"><small>None for sale</small><b><i aria-hidden="true">＋</i> Be first to sell</b></span>`}
   <span class="hsp"><small>Spread</small><b>${g.spread==null?'–':g.spread<=0?'<span class="hmatch">Match</span>':money(g.spread)}</b></span>
   <span class="hwk"><small>This week</small><b>${fmt(g.wk)} new</b>${g.rise?`<i class="${g.rise>0?'up':'dn'}">${g.rise>0?'▲':'▼'} ${Math.abs(g.rise)}%</i>`:''}</span>${CHEV}</a>`;
  h+=L.length?`<div class="hlist">${L.slice(0,S.vshown).map(row).join('')}</div>${L.length>S.vshown?`<button type="button" class="btn ghost more" data-mpmore="vshown">Show more markets</button>`:''}`:`<p class="empty">Nothing here this week.</p>`;
@@ -21687,21 +21677,18 @@ function dockDeal(){const band=$('#band');if(!band)return;const f=band.querySele
  let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');
  /* the board is still loading: hide the bar's block now, as it will be once the bar docks, so nothing flashes below the empty board (JD, Dec 8) */
  if(!f&&src){const w=src.closest('.w'),h=w&&w!==app?w:src;if(!band.children.length){h.classList.add('dealdocked');return}h.classList.remove('dealdocked')}
- if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock','hascorner')}return}
- /* desktop with room beside the centred tabs: the two buttons sit in the board's top corners instead of a bottom strip */
- const tb=f.querySelector(':scope>.lmtabs');let room=0;if(tb&&matchMedia('(min-width:761px)').matches){room=Math.round(tb.getBoundingClientRect().left-f.getBoundingClientRect().left)}
- const corner=room>=170/* (JD, Dec 22) the tinted pills need about 150px */,cw=Math.min(124,room-40);
- const key=src.innerHTML+(corner?'|c'+cw+'|'+tb.offsetTop:'')+(matchMedia('(max-width:760px)').matches?'|j':'');let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
- d=document.createElement('div');d.className='bdock'+(corner?' bcorner':'')+(src.classList.contains('rt')?' rt':'');d.dataset.k=key;
- if(!corner&&matchMedia('(max-width:760px)').matches){const rt=src.classList.contains('rt'),cr=app.querySelector('.crumb'),cat=cr?cr.textContent.split('/').pop().trim():'';d.classList.add('bjoin');const w=document.createElement('div'),c=document.createElement('button');c.type='button';c.className='joinrow'+(rt?' rt':'');
+ if(!f||!src){if(f){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock')}return}
+ /* (JD, Dec 23 17:19) desktop: no Post a want / Place a sell on a market's page; the page's own bar stays hidden */
+ const hide=()=>{const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked')};
+ if(!matchMedia('(max-width:760px)').matches){const o=f.querySelector(':scope>.bdock');if(o)o.remove();f.classList.remove('hasdock');f.style.removeProperty('--dk');
+  {const mo=f.querySelector(':scope>.hlist>.more.inlist');if(mo){f.querySelector(':scope>.hlist').after(mo);mo.classList.remove('inlist')}}hide();return}
+ /* phones: one Join the market row at the bottom of the board */
+ const rt=src.classList.contains('rt'),key=src.innerHTML+'|j';let d=f.querySelector(':scope>.bdock');if(d&&d.dataset.k===key)return;if(d)d.remove();
+ d=document.createElement('div');d.className='bdock bjoin'+(rt?' rt':'');d.dataset.k=key;
+ {const cr=app.querySelector('.crumb'),cat=cr?cr.textContent.split('/').pop().trim():'';const w=document.createElement('div'),c=document.createElement('button');c.type='button';c.className='joinrow'+(rt?' rt':'');
   c.innerHTML=`<span class="jt"><b>${rt?'Review in the '+esc(cat||'this')+' market':'Join the '+esc(cat||'this')+' market'}</b><small>${rt?'Find it, then say what you like or what bugs you':'Find your item, then post a bid or offer'}</small></span><i aria-hidden="true">＋</i>`;
   const B=[...src.querySelectorAll('button')];c.addEventListener('click',e=>{e.preventDefault();openJoin({title:rt?'Review in the '+(cat||'this')+' market':'Join the '+(cat||'this')+' market',lead:rt?'Pick the item, then say what you like or what bugs you.':'Search for the item, then post your bid or your offer.',rt,a:B[0],b:B[1]})});w.appendChild(c);d.appendChild(w)}
- else src.querySelectorAll('button').forEach(b=>{const w=document.createElement('div');const c=document.createElement('button');c.type='button';c.className=b.className;c.innerHTML=b.innerHTML;c.addEventListener('click',e=>{e.preventDefault();b.click()});w.appendChild(c);d.appendChild(w)});
- if(corner){d.style.setProperty('--ct',tb.offsetTop+'px');d.style.setProperty('--ch',tb.offsetHeight+'px');d.style.setProperty('--cw',cw+'px');f.appendChild(d);f.classList.remove('hasdock');f.classList.add('hascorner');
-  {const mo=f.querySelector(':scope>.hlist>.more.inlist');if(mo){f.querySelector(':scope>.hlist').after(mo);mo.classList.remove('inlist')}}
-  const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');f.style.setProperty('--dk','0px');return}
- f.classList.remove('hascorner');
- f.appendChild(d);f.classList.add('hasdock');{const mo=f.querySelector(':scope>.more'),hl=f.querySelector(':scope>.hlist');if(mo&&hl){hl.appendChild(mo);mo.classList.add('inlist')}}const w=src.closest('.w');if(w&&w!==app)w.classList.add('dealdocked');else src.classList.add('dealdocked');
+ f.appendChild(d);f.classList.add('hasdock');{const mo=f.querySelector(':scope>.more'),hl=f.querySelector(':scope>.hlist');if(mo&&hl){hl.appendChild(mo);mo.classList.add('inlist')}}hide();
  f.style.setProperty('--dk',Math.round(d.offsetHeight)+'px')}
 /* the pre-hide runs straight away (before the page paints); the docking itself waits a frame */
 function preDock(){const band=$('#band');if(!band||band.children.length)return;let src=null;for(let n=band.nextElementSibling;n&&!src;n=n.nextElementSibling)src=n.querySelector&&n.querySelector('.deal.aggdeal');if(!src)return;const w=src.closest('.w');(w&&w!==app?w:src).classList.add('dealdocked')}

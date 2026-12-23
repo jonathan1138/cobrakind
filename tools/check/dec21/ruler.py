@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         pg.evaluate("document.querySelector('.mptabs').scrollIntoView({block:'start'})");pg.wait_for_timeout(400)
         pg.evaluate("[...document.querySelectorAll('.mptabs .pill')].find(x=>x.textContent.trim()==='Trends').click()");pg.wait_for_timeout(1500)
         L='light' if light else 'dark';s=pg.evaluate(ST);print(L,s)
-        chk(L+' start centred',abs(s['off'])<=2 and abs(s['lensOff'])<=2 and s['on']==s['cen'] and s['col']==('rgb(163, 90, 0)' if light else 'rgb(45, 212, 191)'))  # (Dec 23 15:20) market page ruler: light darker marigold #A35A00, dark the Markets page teal #2DD4BF
+        chk(L+' start centred',abs(s['off'])<=2 and abs(s['lensOff'])<=2 and s['on']==s['cen'] and s['col']==('rgb(22, 40, 74)' if light else 'rgb(255, 255, 255)'))  # (Dec 23 17:17) market page ruler: dark white, light navy #16284A
         chk(L+' lens hugs name',0<s['lensW']-s['cenW']<=12 and abs(s['lensDy'])<=3)
         pg.screenshot(path=f'/tmp/ks/rl_{L}0.png')
         # scroll the bar by hand to the next name

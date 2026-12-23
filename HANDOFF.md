@@ -4314,3 +4314,11 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Market panel shelves (phones): the panel reaches the card's inner edges (margin -12 / padding 16) and each sideways shelf (`.bkexm`, `.bkexr` — both content-visibility clip — and `.bkexsc`) runs edge to edge with its first item where it was. Shot shelf-bleed.png. tabswipe, sheetdrag, stuckpos, trswipe, emptyrows, afterbar pass.
 - Collection card range (1W…All) 11px on phones.
 - Artifact 1798067812-6f05.
+
+## Dec 23 17:27 — white / navy selectors; Baskets collection cards like the inner one; Explore All first; no desktop post corners
+- Main Markets page and every market (JD 17:17): ruler's chosen name + lens, chosen top tab (icon and label), every tab bar's chosen option and drag pill: dark #FFFFFF on rgba(255,255,255,.12) (lens edge .55), light navy #16284A on rgba(22,40,74,.10). Market-page Trends cards "1 want / N wants", "1 sell / N sells" (the second copy of the row template). dec21/ruler.py expects white / navy. Shot selectors-white-navy.png.
+- Baskets page collection cards (phone `.bkall2`, desktop `.bkhc`): "N items · N markets" (no "on your profile"), "+$X (+Y%) past month", buttons Stats / Manage / Add (`.bka2o`, Add green) like the inner card. Old Performance (`.bka2p`) styles removed; `.bka2s` stays for the empty card's "＋ Add what you own". Shot baskets-card.png.
+- Explore switch: All first and chosen by default, then games / cards / items, then the rest.
+- Desktop market boards (JD 17:19 "remove"): no Post a want / Place a sell. `dockDeal` on desktop now only hides the page's own bar (and puts the More button back); phones keep the Join row. The corner code and all `.bcorner` / `.hascorner` styles are gone. dec22/wheel_listeners.py clicks the page's own hidden button instead.
+- Next (JD 17:20): mock a better desktop way to post a want / post a sell on an item page (not I want this / Sell Mine) — several options. JD 17:24: the "past month" text should be a dropdown of time frames.
+- Artifact 1798068423-134b.

@@ -8,7 +8,7 @@ with sync_playwright() as pw:
         d2=cdp.send('Runtime.evaluate',{'expression':'document'})['result']['objectId'];L2=cdp.send('DOMDebugger.getEventListeners',{'objectId':d2})['listeners']
         return [(x['type'],x['passive']) for x in L+L2 if x['type'] in ('wheel','mousewheel','touchmove')]
     print('closed',wl())
-    pg.click('#band .bcorner button.a');pg.wait_for_timeout(600)
+    pg.evaluate("document.querySelector('.deal.aggdeal button.a').click()");pg.wait_for_timeout(600)  # (Dec 23) desktop boards have no corner post buttons now: the page's own (hidden) one opens the same sheet
     print('after share click',wl(),pg.evaluate("(()=>{const m=document.getElementById('intm');return m&&!m.hidden})()"))
     pg.mouse.move(20,450);pg.mouse.wheel(0,300);pg.wait_for_timeout(400);print('scrollY with panel',pg.evaluate('scrollY'))
     pg.keyboard.press('Escape');pg.wait_for_timeout(600);print('after close',wl())
