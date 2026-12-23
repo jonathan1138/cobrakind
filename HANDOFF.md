@@ -4254,3 +4254,8 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Toast (JD: "don't override the phone title bar, just the ck header bar"): `toast()` moves #toast into a clipped `header>.cktw` box and it slides down inside the header bar only. If something covers the header it falls back to the old fixed spot. Test tools/check/dec23/toastbar.py.
 - JD: flash is gone → recorder removed cleanly (IIFE, logo 5-tap switch, REC badge/panel, the image observer's `__ins`/`__mv` stamps, tools/check/dec23/recorder.py). The park/reuse, decode hold and inline covers stay.
 - Checks: tabswipe, ruler, trswipe, emptyrows, sheetdrag, afterbar, picflash, trflash, swipehold, noflash, backshift, toastbar, err — all pass. Artifact 1798056669-11fc.
+
+## Dec 23 14:27 — dark market card headers bordered, offer send buttons full colour
+- Dark mode market cards (Stats lists like Top risers/fallers, charts): card outline raised to rgba(255,255,255,.12); the first `.mph2` title strip is #18233F with radius 14 14 0 0 and draws the outline round its top and sides (its fill used to hide the card's outline and matched the page). Light mode unchanged. Test tools/check/dec23/cardhead.py, shot tools/mock/dec23/dark-card-headers.png.
+- Send button on every bid / sell sheet (`#intm .sheet.isbid/.issell .pgo[data-send]`, basket offer included): full colour instead of the page-mixed --mbuy/--msell. Dark: gold #F5B82E / dark text, cyan #67E8F9 / dark text. Light: #A35A00 / white, #00687F / white. Disabled keeps the old dim look. Test tools/check/dec23/offerbtn.py (#coll-b1 buy, #coll-l3 sell), shot offer-buttons-built.png.
+- Artifact 1798057629-8938.
