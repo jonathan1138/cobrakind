@@ -52,6 +52,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
    - Always `tools/check/err.py` and `err_light.py` → each prints `ERR []`.
    - Plus the area's checks (section 9). For page structure / routing / pictures in slides: `dec16/swipeback.py`, `dec16/push.py`, `dec19/exswipe.py`, `dec20/rowkeep.py`. For Baskets / All my stuff pages: `dec20/fonts.py`, `dec20/mgr.py`, `dec20/tags.py`.
    - **Never break swiping.**
+   - **"Remove" means back the change out cleanly**: no legacy code left behind (no disabled branches, unused helpers, leftover flags or comments about it).
 5. **Look at it:** Playwright + Chrome at `/usr/bin/google-chrome` through the harness:
    - `sys.path` add `tools/check/l2sheet` and `tools/check`; `from harness import *`; `ctx,pg,errs=page(browser, phone, light, extra_init)`; `pg.goto(BASE+'#route')`; `go(pg,'#hash',wait)`.
    - BASE is `http://ck.test/index.html` (served by route; any other host is aborted). Phone 390×844 touch; desktop 1280×900. Check JD's desktop width (~1150–1290) too, and very wide (2576) when changing page containers.
