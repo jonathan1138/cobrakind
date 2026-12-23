@@ -4057,3 +4057,6 @@ on an older copy when he recorded it.
 
 ## 1797986473-da10 (Dec 22, evening)
 - JD: no banner anywhere on desktop, and Baskets back to its own layout too. Desktop: `.hban{--hbg:transparent}` for all (Home and Markets included, Markets ::before off). The shared header (`:is(.wlhd,.brhd).hban`) now covers only Watchlist, Messages and Blotter (38px). Home, Markets and Baskets have their pre-mock layout, without the banner box.
+
+## 1797986567-be70 (Dec 22, evening)
+- Desktop Home: no banner (from da10) and the sample market (.hmbook) lost its wide glow (::before off, small shadow), so nothing draws a box across the hero.
