@@ -4139,3 +4139,4 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23: ruler in the big cobra colour
 - The ruler (chosen tab + icon, chosen chip, lens) matches the big cobra in the cobrakind mark (.ckmark.ckbig snake body): light mode #185A86, dark mode #14897A (was gold in dark, orange/Royal in light). Light rules are the color-scheme:dark ones near "light mode ruler colour"; dark rules are html:not([data-theme=light]) with 12 #zz just before the FONT GUARD.
+- Dec 23: dark-mode ruler teal brightened to #2DD4BF (same family as the cobra #14897A).
