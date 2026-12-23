@@ -10,7 +10,7 @@ with sync_playwright() as pw:
         i=pg.evaluate("""()=>({pfk:(document.querySelector('.pfk')||{}).textContent,top:!!document.querySelector('.pftr>.pfmore'),btm:[...document.querySelectorAll('.pfacts>*')].filter(e=>e.offsetParent).map(e=>e.textContent.trim()),
           rowdots:document.querySelectorAll('.pfr.pfr3 .pfm').length,rows:document.querySelectorAll('.pfr.pfr3').length,tip:!!(document.querySelector('.pfswtip')&&document.querySelector('.pfswtip').offsetParent),
           wants:[...document.querySelectorAll('.pfmx')].some(e=>/want/.test(e.textContent)),
-          tg:(()=>{const r=document.querySelector('.pfr.pfr3');if(!r)return null;const a=r.querySelector('.pftgl').getBoundingClientRect(),p=r.querySelector('.pfpub').getBoundingClientRect();return [Math.round(a.top+a.height/2),Math.round(p.top+p.height/2),Math.round(a.width)]})()})""")
+          tg:(()=>{const r=document.querySelector('.pfr.pfr3');if(!r)return null;const a=r.querySelector('.pfpdq,.pfpdv').getBoundingClientRect(),p=r.querySelector('.pfpub').getBoundingClientRect();return [Math.round(a.top+a.height/2),Math.round(p.top+p.height/2),Math.round(a.width)]})()})""")
         print('phone' if phone else 'desk','light' if light else 'dark',i,errs[:1])
         if 'on your profile' in (i['pfk'] or ''):F.append('pfk')
         if i['wants']:F.append('wants')
@@ -18,7 +18,7 @@ with sync_playwright() as pw:
             if not i['top']:F.append('no top dots')
             if i['rowdots']:F.append('row dots')
             if not i['tip']:F.append('no tip')
-            if i['tg'] and abs(i['tg'][0]-i['tg'][1])>3:F.append(('tags not centred',i['tg']))
+            if i['tg'] and abs(i['tg'][0]-i['tg'][1])>3:F.append(('paid not centred with Public',i['tg']))
         pg.screenshot(path='/tmp/cn.png');S.append(Image.open('/tmp/cn.png').copy())
         if phone and not light:
             pg.evaluate("document.querySelector('.pftr>.pfmore>summary').click()");pg.wait_for_timeout(300)
