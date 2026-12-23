@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;padding:20px;background:#d9dce2;font-family:Inter,system-ui,sans-serif}
+.row{display:flex;gap:22px;margin-bottom:26px;align-items:flex-start}
+.lab{font:600 15px Inter;margin:0 0 8px;color:#111}.sub{font:400 12.5px Inter;color:#555;margin:-4px 0 10px;max-width:390px}
+.ph{width:390px;border-radius:26px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.L{--pg:#ECEDF0;--card:#F6F7F9;--ink:#0B0B0C;--mist:#4a4f59;--line:rgba(0,0,0,.1);--btn:#fff}
+.D{--pg:#0E1524;--card:#141d31;--ink:#F4F4F4;--mist:#aab2bf;--line:rgba(255,255,255,.12);--btn:#121a2e}
+.ph{background:var(--pg);color:var(--ink);padding:14px 16px 18px}
+.crumb{font-size:13px;color:var(--mist);margin:0 0 12px}
+.card{background:var(--card);border-radius:20px;padding:14px}
+.head{display:grid;grid-template-columns:44% 1fr;gap:14px}
+.pic{border-radius:14px;overflow:hidden;position:relative;min-height:170px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+h1{font:700 21px/1.12 Inter;margin:2px 0 6px}.v{font-size:12.5px;color:var(--mist);margin:0 0 6px}.lede{font-size:14px;line-height:1.4;margin:0 0 10px}
+.ic{display:flex;gap:8px}.ic i{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--btn);display:block}
+.pill{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px;text-align:center;font-size:11px;color:var(--mist)}.figs b{display:block;font-size:16px;color:var(--ink)}
+/* option A: white card stage */
+.A .pic{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.A .pic img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+/* option B: fill (crop) */
+.B .pic img{object-fit:cover}
+/* option C: wide on top */
+.C .head{grid-template-columns:1fr}
+.C .pic{min-height:0;aspect-ratio:16/9;background:#fff}
+.C .pic img{inset:6px 12px;width:calc(100% - 24px);height:calc(100% - 12px)}
+.C .txt{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+/* option D: blend - stage is the photo's white blending into card with soft fade */
+.Dd .pic{background:radial-gradient(120% 90% at 50% 50%,#fff 62%,color-mix(in srgb,#fff 70%,var(--card)) 100%)}
+</style></head><body>
+<p class="lab">Item photo on a phone: four ways to show wide product photos (photos are shot on white)</p>
+<div id="rows"></div>
+<script>
+const opts=[['A','A · White stage','The box behind the photo is white, like the photo, with a hairline edge. No grey or navy band; the photo looks like it fills the box.'],
+['B','B · Fill the box (crop)','The photo is scaled to fill the full box; the sides of wide photos are trimmed. No background shows at all.'],
+['C','C · Wide photos on top','Wide photos run the full width above the title (16:9, white). Tall pictures like box art keep the side-by-side layout.'],
+['Dd','D · White stage, soft edge','Like A, but the white fades softly into the card at the edges instead of a hard box.']];
+const card=k=>`<div class="ph ${k[1]} ${k[0]}"><p class="crumb">Retro games / Atari 2600 / Hardware</p><div class="card"><div class="head"><div class="pic"><img src="console.png"></div><div class="txt"><div><h1>Atari VCS 'Light Sixer'</h1><p class="v">Viewed once</p><p class="lede">Console for the Atari 2600, 1978.</p></div><div><div class="ic"><i></i><i></i><i></i></div><span class="pill">Games ⌄</span></div></div></div><div class="figs"><div>Last price<b>$185</b></div><div>Change<b>▲5.7%</b></div><div>Fair value<b>$175</b></div><div>Volume<b>32</b></div></div></div></div>`;
+document.getElementById('rows').innerHTML=opts.map(([k,t,d])=>`<p class="lab">${t}</p><p class="sub">${d}</p><div class="row">${card([k,'L'])}${card([k,'D'])}</div>`).join('');
+</script></body></html>
