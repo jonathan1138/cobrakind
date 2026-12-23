@@ -4054,3 +4054,6 @@ on an older copy when he recorded it.
 
 ## 1797986262-3a67 (Dec 22, evening)
 - JD: revert the home page and Markets page. Home (#welcome, .hmhub) and Markets (#home, .w.hero.hubhd.hasmark.hban) are back to their spectrum banner and old header layout on desktop: the no-spectrum rule is `.hban:not(.hubhd)` and the shared header rules no longer list `.w.hero.hubhd.hasmark`. Baskets, Watchlist, Messages and Blotter keep the shared header and no banner. Home's intro line and the Basket Management System panel are unchanged.
+
+## 1797986473-da10 (Dec 22, evening)
+- JD: no banner anywhere on desktop, and Baskets back to its own layout too. Desktop: `.hban{--hbg:transparent}` for all (Home and Markets included, Markets ::before off). The shared header (`:is(.wlhd,.brhd).hban`) now covers only Watchlist, Messages and Blotter (38px). Home, Markets and Baskets have their pre-mock layout, without the banner box.
