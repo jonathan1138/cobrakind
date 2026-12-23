@@ -4189,3 +4189,8 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Safety net: Trends soft swap in mpMount builds the new list in a detached div (not a <template>: template images never load), decodes up to 14 of its already-seen pictures (cap 120 ms, token so a newer tap wins) before replacing the old list. Tab switch timing unchanged (~410 ms both builds). Swipe-back landing NOT gated: the returning page already takes the copy's loaded elements, and hiding it would show the copy with the swapped-in empty ones.
 - Checks: trflash/picflash/noflash/trswipe/backshift/sheetdrag 0, err clean.
 - Next: JD sends a recorder report from his iPhone → real cause.
+
+## Dec 23 11:20 — first iPhone recorder report (tools/check/dec23/reports/iphone-1116.txt) and recorder v2
+- Report (iOS 18.7 Safari webview, light, 420 wide): NO "empty" anywhere; after swipe back the live list logged nothing. "drawing loaded before" only on first opening Retro games (likely first load, v1 couldn't tell). Pattern seen: item pages take the list's parked <img>s (their related rows show the same pictures), so the swipe-back copy then gets FRESH clones for those (e.g. nes/46, nes/1528), and at landing the live list takes the copy's elements.
+- So Safari's flash is invisible to JS state (elements are complete). v2 measures how long img.decode() takes for each newly shown picture (>12 ms logged as "decode N ms (fresh|parked|copy)") — in Chrome fresh elements take 33–53 ms, i.e. a few blank frames in Safari is plausible — and the REC badge now marks "*** I SAW A FLASH ***" on tap; the log opens from a small "log" button above it. Drawing notes now only count pictures loaded before the step.
+- Next: JD records again, tapping REC the moment it flashes.
