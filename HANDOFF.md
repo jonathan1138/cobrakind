@@ -4232,3 +4232,7 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23 13:05 — market page selection in darker marigold
 - On a market's own page (`.hotb.mpb`): chosen top tab (.mptabs>.pill.on, icon + label), Trends lens + chosen name, and every tab bar's chosen option + .segind are darker marigold: light #A35A00 on rgba(217,138,0,.16), dark #E9A320 on rgba(233,163,32,.16). Main Markets page ruler (.hubvw) unchanged (blue/teal). ruler.py expectation updated. Screens tools/mock/dec23/tabbars-built.png.
+
+## Dec 23 13:10 — Trends rows tighter; ruler band cut at its hairline
+- Trends rows (.mppanel.mp-st a.hrow) padding 9→5px top and bottom: 9px from cover to border (was 13), rows 101px (was 109).
+- The sticky Trends ruler's band now ends exactly at its hairline (.mpvt border-bottom = .mpvw bottom): clip-path bottom 0 (phone and desktop); the list is cut there, no card colour below. Other bars keep their 12px band.
