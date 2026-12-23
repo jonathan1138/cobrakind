@@ -4144,3 +4144,10 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Dec 23: maker pages (#maker-*): Systems are tiles like a series list (conItem: console photo via hwObj of its first console piece, else drawing; name; year · games · About $), .shelf.mksysg. Header figures in one row, "hardware" label, years shortened (1972–78).
 - Dec 23: row thumbnails (.rth>.rthi) with a real photo (.hasdrw.rok): the photo box fills the thumbnail (zoom 1, absolute inset), img contain inset 3px, so small scans (Starfield) are as big as the rest. Drawings keep their zoomed layout.
 - Dec 23: item page photo stage option D (JD picked from tools/mock/hwphoto): white stage fading softly at the edges behind real photos (.ghead>.hasdrw.rok), both modes.
+
+## Dec 23 morning — picture flash Trends → item page and on swipe back
+- Cause found: an item with no small copy on the CDN (thumbs/…) fell back to full size, but the app only remembered the full one as seen. The next time it was drawn (item page, list rebuilt on swipe back) it asked for the small copy again, showed its drawing, failed, then showed the photo = flash.
+- Fix: `__ckfb` set remembers small copies that failed; imgShow asks for the full one straight away for those. The item page's full-size swap now waits for `decode()` of the preload (off the main thread) before replacing the small picture.
+- Cost: one Set lookup per picture drawn; decode happens anyway. No change to loading or scrolling.
+- Check: tools/check/dec23/picflash.py (every frame, dark + light, open item and swipe back; run with some testimg/thumbs missing). Before: hero drawing→photo, two rows flashed on swipe back in light. After: none.
+- Not reproducible here: WebKit-only effects (Chrome can't show them). If JD still sees flashes on iPhone for items that do have small copies, next idea is holding the last list's pictures in memory while on the item page (memory cost, ask JD first).
