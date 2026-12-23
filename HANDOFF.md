@@ -4047,3 +4047,7 @@ on an older copy when he recorded it.
 - Home (welcome) Basket Management System sample panel rebuilt (`.hmcmp2`): deep-ocean All my stuff card with Performance / Sell some, two Lots rows (sell lot, want list), two Individual listings, footer; stacked from the top, no stretched gaps.
 - Desktop: no spectrum banner behind header/title rows anywhere (.hban, Markets ::before, Search box). Phones unchanged.
 - Desktop Messages: box fills the window to 20px above the bottom (`dkMsgFit` sets --dkh from the box's top, trims any page overflow; on resize). List scrolls in its column; #msgs flexes.
+
+## 1797986012-329a (Dec 22, evening)
+- ONE DESKTOP HEADER (mock tools/mock/dkhead): Markets (.w.hero.hubhd.hasmark.hban), Baskets (.hhero), Watchlist (.wlhd), Messages and Blotter (.brhd). Desktop only: title on the content's left edge (x=74 at 1280), top at the same y on every page (101), Inter 700 one line (44px; 38px for Watchlist, Messages, Blotter; the <br> in the two taglines is hidden, a space added before it), 15px intro, 34px content-width chips, marks 150px on the right (align-self:center, 60px in), Watchlist's Sort/Edit absolute top-right. Header min-height 150 so what follows starts at the same y (~279). Messages and Blotter got a desktop-only intro line (`p.lede.dko`, hidden on phones).
+- Markets' group row under the header is still centred (desktop lens ruler); not changed.
