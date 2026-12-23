@@ -135,5 +135,20 @@ s = s.replace(OTN, "Card names, numbers, rarities${CARDREF==='market'?', sets an
 rep("['Market price',x.p?money(x.p)+' (TCGplayer)':'']].filter(f=>f[1]),", "['Market price',CARDREF==='market'&&x.p?money(x.p)+' (TCGplayer)':'']].filter(f=>f[1]),")
 rep("['Released',x.s.d],['Market price',x.p?money(x.p)+' (TCGplayer)':'']]\n", "['Released',x.s.d],['Market price',CARDREF==='market'&&x.p?money(x.p)+' (TCGplayer)':'']]\n")
 rep("['Market price',pr?money(pr)+", "['Market price',CARDREF==='market'&&pr?money(pr)+")
+# the name (JD, Dec 23): "Ref price" everywhere, "reference price" where a sentence explains it. Members' own words (sample reviews and
+# messages) keep "fair value". Done by pattern, not anchors, so wording the UI chat adds is renamed too.
+KEEP = ["Worth the fair value, in my experience", "Will pay fair value.", "way more than fair value", 'Where last was have fair value")']
+for i, k in enumerate(KEEP): s = s.replace(k, k.replace('fair value', f'@@FV{i}@@'))
+before = len(re.findall('fair value', s, re.I))
+for a in ["each item's ", "each item\\'s ", "a ", "average ", "today’s ", "today's ", "Starting ", "sets how ", "100 means ", "share of the ", "% of the ", "priced at ", "shared out by "]:
+    s = s.replace(a + 'fair value', a + 'reference price')
+for a, b in [('sets how reference', 'sets how the reference'), ('100 means reference', '100 means the reference'), ('priced at reference', 'priced at their reference')]: s = s.replace(a, b)
+s = s.replace('Fair value of all', 'Reference price of all').replace('Fair value of ${W?', 'Reference price of ${W?')
+s = s.replace('Fair value', 'Ref price').replace('fair value', 'ref price')
+for i, k in enumerate(KEEP): s = s.replace(k.replace('fair value', f'@@FV{i}@@'), k)
+rep('<i class="qk">Fair</i>', '<i class="qk">Ref</i>')
+rep('` · fair ${money(x.fair)}`', '` · ref ${money(x.fair)}`')
+rep('<small>Under fair</small>', '<small>Under ref</small>')
+rep('% under fair</i>', '% under ref</i>')
 open(P, 'w', encoding='utf-8').write(s)
-print('wired', len(done), 'hooks')
+print('wired', len(done), 'hooks; renamed', before, 'fair value to ref price')

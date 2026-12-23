@@ -6,7 +6,7 @@ Merge only when JD gives the all-clear. How it all works: `tools/price/README.md
 ## Merge steps
 Follow `docs/QUEUE_markets2.md`, with `prices` instead of `markets2` in the merge, and add after `tools/lego/wire.py`:
 ```
-python3 tools/price/wire.py                      # prints "wired 52 hooks" (needs otcg, funko and lego wired first)
+python3 tools/price/wire.py                      # prints "wired 56 hooks; renamed ~94 fair value to ref price" (needs otcg, funko and lego wired first)
 python3 tools/theme/ld_compile.py index.html
 node tools/price/build.js                        # only matters if a catalog changed since
 node tools/price/tests/formula.js                # FAILS 0

@@ -1,6 +1,6 @@
 # JD Dec 15: What I paid first in ⋯, a price control with the number pad, Please set on every card with the last market price as a guide;
 # the details card is bigger, shows every photo, tap to zoom (pinch/drag), add photos from it.
-import sys,json,io,base64;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
+import sys,re,json,io,base64;sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet');sys.path.insert(0,'/home/claude/cobrakind/tools/check')
 from harness import *
 import gfonts
 from PIL import Image,ImageDraw
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         pg.goto(BASE+'#basket-mystuff');pg.wait_for_timeout(3000)
         pg.evaluate("scrollTo(0,document.documentElement.scrollHeight)");pg.wait_for_timeout(1200)
         C=pg.evaluate("[...document.querySelectorAll('.pfsplit .bxpv .pfpdb')].map(b=>b.className.split(' ').pop()+':'+b.innerText.replace(/\\n/g,' '))")
-        chk(len(C)==4 and sum(c.startswith('need') for c in C)==3 and any(c.startswith('set') and '$1,500' in c for c in C) and all(('Last sold' in c or 'Fair value' in c) for c in C if c.startswith('need')),f'{tag}: every preview card asks for what you paid, with a guide price {C}')
+        chk(len(C)==4 and sum(c.startswith('need') for c in C)==3 and any(c.startswith('set') and '$1,500' in c for c in C) and all(('Last sold' in c or 'Ref price' in c or 'Fair value' in c) for c in C if c.startswith('need')),f'{tag}: every preview card asks for what you paid, with a guide price {C}')
         if SH:pg.screenshot(path=f'/tmp/ks/d15p_card_{tag}.png')
         RB=pg.evaluate("[...document.querySelectorAll('.pfsplit .bxli')].map(b=>(b.querySelector('b').textContent)+':'+!!b.querySelector('.bxpdr'))")
         chk(sorted(RB)==sorted(['Gorgar:true','Fathom:false','Contra:true','Super Mario World:true']),f'{tag}: red Set what you paid reminder on the left for unpriced items only {RB}')
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
         if SH:pg.screenshot(path=f'/tmp/ks/d15p_menu_{tag}.png')
         pg.evaluate("document.querySelector('#intm .pfmsb [data-pfpaid]').click()");pg.wait_for_timeout(600)
         S=pg.evaluate("(()=>{const i=document.getElementById('pdin');return i&&[document.activeElement===i,i.inputMode,i.placeholder,!!document.querySelector('.pdsheet .pstep'),(document.querySelector('.pdsheet .pdref')||{}).innerText,document.getElementById('pdgo').disabled]})()")
-        chk(S and S[0] and S[1]=='decimal' and S[3] and S[5] and 'Last market price' in (S[4] or '')+'' or (S and 'Fair value' in (S[4] or '')),f'{tag}: the price control opens focused on the number pad, guide price shown, Save waits for a price {S}')
+        chk(S and S[0] and S[1]=='decimal' and S[3] and S[5] and 'Last market price' in (S[4] or '')+'' or (S and re.search('Ref price|Fair value',S[4] or '')),f'{tag}: the price control opens focused on the number pad, guide price shown, Save waits for a price {S}')
         if SH:pg.screenshot(path=f'/tmp/ks/d15p_sheet_{tag}.png')
         pg.click('.pdsheet [data-pduse]');pg.wait_for_timeout(200);v0=pg.input_value('#pdin')
         pg.click('.pdsheet [data-pdst="1"]');pg.wait_for_timeout(200);v1=pg.input_value('#pdin')
