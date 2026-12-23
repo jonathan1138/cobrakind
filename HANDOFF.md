@@ -4072,3 +4072,7 @@ on an older copy when he recorded it.
 - Phones, Markets page: title/intro/group ruler 16px from the edges (title left, mark right), the sheet a card 16px in from each side (radius 22) with groups 12px inside — same edges as a market page. hubrl/hubswipe/swipe2 pass.
 - Listings: no Listing title or description section on the listing page; the draft/listing editor no longer has Listing title / Description fields and saves them empty. Basket "About this basket" left as is.
 - Open: JD says "image ribbons on pics in listings are gone" — the listing page ribbon (For Sale / They Want This / Your …) and the Recent shelf tags (For sale / Wanted) both show in tests; asked JD which one.
+
+## 1797988235-7998 (Dec 22, evening)
+- Desktop Messages box: min height 200 (was 520), so it always ends 20px above the window bottom and follows the window as it is resized; the chat pane scrolls inside when short (thpane overflow-y:auto), #msgs min 60.
+- Shared header (Watchlist, Messages, Blotter): no min-height, 22px under the chips, so the table/tabs start close under the header.
