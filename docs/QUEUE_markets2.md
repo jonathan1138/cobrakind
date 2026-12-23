@@ -35,3 +35,10 @@ Then update the artifact with publish_files: `index.html`, `data/markets.json`, 
 `data/otcg/games.json`, every `data/otcg/<game>.json`, `data/lego.json`, `data/lego_figs.json`. Add a HANDOFF.md note.
 
 If a wiring script stops with `ANCHOR xN`, the UI chat changed that line: read the line in `index.html`, fix the anchor in the script, run it again (each script refuses to run twice, so start from a clean `index.html`: `git checkout index.html data/markets.json`).
+
+## Before launch: prices (JD, Dec 23)
+- Other TCGs and the Pokémon/Magic sealed products show TCGplayer market prices (via tcgcsv.com). Before launch: license them, or use them
+  only to tune a card-price formula, and show our own estimate per item.
+- PriceCharting data is "internal use only" (their API terms): fine for privately checking our formulas by category, never shown in the app.
+- Plan agreed: a reference price per item from a per-market formula (estimate), checked privately against PriceCharting by category,
+  then blended with Cobra Kind's own completed trades as they come in. Being built in a separate chat (reference-price layer).
