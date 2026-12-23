@@ -4294,3 +4294,7 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Rows (`.pfr.pfr3`, phones): Tags (label + chips) now sit under the price on the right (grid col 3, row 2); the bottom line is Price Paid as a round-ended 28px button (gold outline + gold words while unset, renamed from "Price I Paid" on these rows; a quiet outline "Paid $X · gain" once set) centred with the Public switch. dec23/collnew.py now checks Paid vs Public centring. Shot rows-pricepaid.png.
 - Mock waiting on JD (tools/mock/dec23/paidsheet.py → paidsheet.png): the What did you pay? sheet (`.pdsheet`) blends into the page in dark (sheet #0E1524 = page). Options: A lifted sheet (#1B2540, edge, darker dim), B + the price in a boxed field, C + a gold top edge and header band; light versions alongside.
 - Artifact 1798064496-5c0c.
+
+## Dec 23 16:24 — What did you pay? built as option B
+- `.pdsheet` only: lifted sheet (dark #1B2540 / light #FFFFFF, 1px edge, darker dim + 3px blur behind via `#intm:has(>.sheet.pdsheet)`), footer on the same colour with a hairline, reference row dark #232F50 / light #F7F4EC, and the minus / price / plus in one rounded field (dark #0E1524 / light #F2F3F6, radius 18) with the old underline gone. Offered to JD: the same lift for the other pop-up sheets.
+- Test dec23/paidsheet.py (shot paidsheet-built.png). Artifact 1798064647-2002.
