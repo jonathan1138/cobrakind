@@ -4177,3 +4177,5 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Checks: tools/check/dec23/sheetdrag.py ['#games' '#home' '#pokemon'] FAILS 0 (mid drag scrolls list, top drag brings card down, arrow), l2sheet/dock_test same as before, trswipe/noflash/backshift/picflash 0, err clean.
 
 ## Dec 23 10:40 — light .xsw = Post a want brown #4E2800 (on-text #F6F5F3), was marigold
+- 10:45 mock tools/mock/dec23/watchlist-last-options.png (wlrows.py): A change on its own line, B change chip beside last price, C arrow only, D % replaces the "last" label. Waiting on JD's pick.
+- Flash plan sent to JD (waiting on go-ahead): 1) on-phone flash recorder (hidden switch) to get real Safari data; 2) hold the old view until the new pictures are decoded (decode(), capped ~120 ms); 3) if needed, keep the list's real page element on leave/return and keep each Trends tab's list built, so pictures are never recreated.
