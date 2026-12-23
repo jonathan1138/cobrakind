@@ -16914,7 +16914,9 @@ async function viewWelcome(){
   ['Ratings and reviews','Honest notes on items and on people: Good Stuff, or Not Great.','<path d="M4 18.5 V6 H20 V15.5 H8 Z M8 9.5 H16 M8 12.5 H13"/>','#me-reputation'],
   ['Start a market','Anything the catalog does not have yet gets its own market, with its own board.','<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5 V15.5 M8.5 12 H15.5"/>','#new-market'],
   ['Community','Jobs, local services, leagues, swap meets, rides and free stuff. Looking on one side, offering on the other.','<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 19 C2 15 5 13 8 13 C11 13 14 15 14 19 M14 13 C17 13 22 14 22 19"/>','#m-community'],
-  ['Archive','Every deal, post and chat is kept, with the day it was made and the day it ended.','<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5 V19.5 H19 V8.5 M10 12.5 H14"/>','#me-deals']];
+  /* (JD, Dec 22) Archive swapped for Search everything, and Trends and Top 100 added */
+  ['Search everything','Every item in every market in one search, narrowed by maker, platform, decade and more.','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L20.5 20.5"/>','#search'],
+  ['Trends and Top 100','What is most wanted, rising this week, the best deals, and where nobody is selling yet.','<path d="M8 4 H16 V10 A4 4 0 0 1 8 10 Z M6 5 H3.5 V7 A3 3 0 0 0 6.5 10 M18 5 H20.5 V7 A3 3 0 0 1 17.5 10 M12 14 V18 M8.5 20.5 H15.5"/>','#home']];
  const stats=[[fmt(nMk),'markets'],[fmt(nG),`games on ${nSys} systems`],[nPin?fmt(nPin):'','pinball machines'],['1,557','car models'],['23,186','Funko items']].filter(x=>x[0]);
  /* (JD, Dec 21) the home page opens with the same block as the Markets page: "Every market, both sides." in its card with the mark,
     and a short line; the buttons and the sample market follow */
@@ -17536,9 +17538,15 @@ sheetDrag(document.getElementById('intm'));
   if(!o.contains(e.target)||!room(e.target,o,dy<0))e.preventDefault()},{passive:false,capture:true});
  /* (JD, Dec 22) the open-panel lookup is kept for a gesture (150 ms) instead of a whole-page query on every wheel event, which held up desktop scrolling */
  let WO=null,WT=0;const wtop=()=>{const n=performance.now();if(n-WT>150)WO=top();WT=n;return WO};
- addEventListener('wheel',e=>{const o=wtop();if(!o||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(!o.isConnected){WT=0;return}
+ const SLW=e=>{const o=wtop();if(!o||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(!o.isConnected){WT=0;return}
   if(e.target.closest&&e.target.closest('.leaflet-container'))return;
-  if(!o.contains(e.target)||!room(e.target,o,e.deltaY>0))e.preventDefault()},{passive:false,capture:true});
+  if(!o.contains(e.target)||!room(e.target,o,e.deltaY>0))e.preventDefault()};
+ /* (JD, Dec 22 stutter) the blocking wheel listener is only there while a panel is open: panels come and go as children of the page body
+    or by their hidden attribute, so those two changes are watched and the listener added or removed to match */
+ {let on=false,q=0;const sync=()=>{q=0;const o=top();if(o&&!on){addEventListener('wheel',SLW,{passive:false,capture:true});on=true}else if(!o&&on){removeEventListener('wheel',SLW,{capture:true});on=false}};
+  const ask=()=>{if(!q)q=requestAnimationFrame(sync)};
+  const go=()=>{new MutationObserver(ask).observe(document.body,{childList:true});new MutationObserver(ask).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});ask()};
+  if(document.body)go();else addEventListener('DOMContentLoaded',go)}
 })();
 /* desktop market heroes: if the browse panel would cover more than 30% of the picture's width, the picture
    panel starts just below the browse panel instead (same width, same bottom edge), so nothing overlaps */
@@ -19500,14 +19508,16 @@ let lfT=0;function lfRe(){clearTimeout(lfT);lfT=setTimeout(()=>{if(LF.touch||LF.
  /* desktop (JD, Dec 15): the mouse wheel or trackpad lifts the sheet the same way. Until it docks the page moves first, whatever
     is under the pointer; docked, the sheet's own lists scroll; scrolling up at the top of a list lowers the sheet again */
  const wh={t:0};
- document.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey||!sheetsOn())return;const g=e.target;if(!g||!g.closest||!app.contains(g)||g.closest('#l2m,input,textarea,select,[contenteditable]'))return;
+ /* (JD, Dec 22 stutter) only listened for where sheets are on (phone widths), so desktop wheel scrolling never waits on it */
+ const SHW=e=>{if(e.ctrlKey||e.metaKey||!sheetsOn())return;const g=e.target;if(!g||!g.closest||!app.contains(g)||g.closest('#l2m,input,textarea,select,[contenteditable]'))return;
   /* the sheet, also when the recede effect is off (a card that starts far down the page): a pinned sheet still ends the page at its dock */
   const bk=LF.on&&LF.bk?LF.bk:app.querySelector('.pfw>.pfh.mppin,#band.mpband .hotb.mpb.mppin');if(!bk)return;
   const dy=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);if(!dy||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   const S=LF.on?lfS():Math.max(1,document.documentElement.scrollHeight-innerHeight),y=scrollY;
   if(dy>0){if(y>=S-1)return}else{if(y<=0||y>S+1)return;const sc=lfScroller(g);if(sc&&bk.contains(sc)&&sc.scrollTop>0)return}
   e.preventDefault();stopMom();if(LF.anim){cancelAnimationFrame(LF.anim);LF.anim=0}LF.dir=dy>0?1:-1;window.scrollTo(0,Math.max(0,Math.min(S,y+dy)));
-  if(LF.on){lfApply();clearTimeout(wh.t);wh.t=setTimeout(()=>{if(!LF.touch)settle()},180)}},{passive:false});
+  if(LF.on){lfApply();clearTimeout(wh.t);wh.t=setTimeout(()=>{if(!LF.touch)settle()},180)}};
+ {const tw=()=>{if(sheetsOn())document.addEventListener('wheel',SHW,{passive:false});else document.removeEventListener('wheel',SHW)};tw();try{SHMQ.addEventListener('change',tw)}catch(e){}}
 })();
 
 /* ---------- MARKET PAGE (JD, Dec 10; reworked the same night after JD's review) ----------
@@ -20513,9 +20523,12 @@ $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matc
     starts upward on a list already at its top scrolls the page; one that starts inside the list stays in the list,
     even when it reaches the top part-way. */
  let WG=null,wt=0;
- document.addEventListener('wheel',e=>{const now=performance.now(),l=e.target.closest&&e.target.closest(SEL);const fresh=now-wt>160;wt=now;
+ /* (JD, Dec 22 stutter) a blocking wheel listener on the whole page made every desktop scroll wait for the page's script; it now sits on
+    each of these lists only (added the first time the pointer is over one), so the page itself scrolls without waiting */
+ const LW=e=>{const now=performance.now(),l=e.currentTarget;const fresh=now-wt>160;wt=now;
   if(fresh)WG=(l&&!l.closest('#l2m')&&e.deltaY<0&&l.scrollTop<=1&&scrollY>0&&!e.ctrlKey&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))?l:null;
-  if(!WG||l!==WG)return;e.preventDefault();const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;window.scrollBy(0,e.deltaY*k)},{passive:false});
+  if(!WG||l!==WG)return;e.preventDefault();const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;window.scrollBy(0,e.deltaY*k)};
+ document.addEventListener('mouseover',e=>{const l=e.target.closest&&e.target.closest(SEL);if(l&&!l.__ckwl){l.__ckwl=1;l.addEventListener('wheel',LW,{passive:false})}},{passive:true});
 })();
 /* back to top: shows when the page is well down, or a market list is deep and on screen; sits above the tab bar and the join bar */
 (()=>{const b=document.getElementById('totop');if(!b)return;let tk=0,on=false,deep=false,pt=0;

@@ -4082,3 +4082,8 @@ on an older copy when he recorded it.
 
 ## 1797988855-d752 (Dec 22, evening)
 - Desktop item page: the links under the facts (`.ghead .rels a`: Plays … games, sibling hardware, IPDB…) are bold, green #4ADE80 in dark mode, true orange #E8590C in light mode (filter:url(#ckinv) so the flip does not change it).
+
+## 1797989414-e323 (Dec 22, evening)
+- Stutter, part 2 (JD: still there). Desktop had three blocking (passive:false) wheel listeners on window/document, so every wheel scroll waited for the main thread. Now none on desktop when nothing is open: SCROLL LOCK wheel (SLW) is added only while a panel is open (watching body children and hidden attributes); the sheet wheel (SHW) is only listened for where sheets are on (phone widths, SHMQ change); the list-top wheel (LW) sits on each list (#band .hlist etc.) once the pointer has been over it. Check: tools/check/dec22/wheel_listeners.py (lists wheel listeners closed / with the post form open / after close).
+- Home "Everything else you need": Archive replaced by Search everything (#search); Trends and Top 100 added (#home). 8 cards, two full rows.
+- dec15u.py fails: it is for the old desktop pull-up sheets switch (deskCards() is false now); stale.
