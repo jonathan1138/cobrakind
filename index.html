@@ -10713,6 +10713,20 @@ html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz#zz,img){filt
 html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span){background:light-dark(rgba(234,162,33,.12),rgba(234,162,33,.12))!important;box-shadow:inset 0 0 0 1px light-dark(rgba(234,162,33,.6),rgba(234,162,33,.6))!important}
 html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span) button{color:light-dark(#B87400,#B87400)!important}
 html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span) button.on{background:light-dark(#EAA221,#EAA221)!important;color:light-dark(#2B1A00,#2B1A00)!important}
+/* (JD, Dec 23 "Watch list right side is a mess ... want, ask and last (remove spread). Where last was have fair value") phone watchlist rows:
+   three even columns on the right, want / ask / last, each a number over a small label, right aligned so the numbers line up row to row;
+   the last deal shows its change beside its label. The row's third line on the left is the fair value */
+html body #app .wlrow>.wsx.wsx3:is(#zz#zz#zz#zz,span){display:grid!important;grid-template-columns:repeat(3,56px)!important;column-gap:8px!important;margin-right:0!important;align-items:start!important}
+html body #app .wlrow>.wsx.wsx3>span:is(#zz#zz#zz#zz,span){display:flex!important;flex-direction:column!important;align-items:flex-end!important;text-align:right!important;min-width:0!important;line-height:1.15}
+html body #app .wlrow>.wsx.wsx3>span>b:is(#zz#zz#zz#zz,b){font:600 15px Inter,sans-serif!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #app .wlrow>.wsx.wsx3>span>small:is(#zz#zz#zz#zz,small){font:500 11px Inter,sans-serif!important;margin-top:3px;white-space:nowrap;color:var(--mist)}
+html body #app .wlrow>.wsx.wsx3>.wsl>b:is(#zz#zz#zz#zz,b){color:var(--bone)}
+html body #app .wlrow>.wsx.wsx3>.none>b:is(#zz#zz#zz#zz,b){color:var(--smoke)}
+html body #app .wlrow>.wsx.wsx3>.wsl>small i:is(#zz#zz#zz#zz,i){font:600 11px Inter,sans-serif!important;font-style:normal}
+/* (JD, Dec 23) the small pull-down arrow for a docked sheet (phones only, only while docked) */
+#ckshdn{display:none}
+@media(max-width:760px){html body.ckshdock:not(.ckback):not(.ckdraw) #ckshdn:is(#zz#zz,button){display:grid;place-items:center;position:fixed;right:14px;bottom:calc(var(--tbh,64px) + 12px);z-index:60;width:32px;height:32px;padding:0;border:0;border-radius:50%;
+ color:var(--bone);background:light-dark(rgba(255,255,255,.82),rgba(30,38,58,.82));box-shadow:0 1px 4px light-dark(rgba(0,0,0,.18),rgba(0,0,0,.45)),inset 0 0 0 1px light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));opacity:.85;cursor:pointer;-webkit-tap-highlight-color:transparent}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -20641,8 +20655,8 @@ function wlRow(r,k,n){
  if(st.wlEdit)return `<div class="wlr wled-row" data-i="${r.idx}"><div class="wlrow"><button type="button" class="wlgrip" aria-label="Drag to reorder ${esc(r.t)}. Arrow keys move it"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button><span class="wli"><b>${esc(r.t)}</b><small>${esc(r.sub)}, ${esc(r.cl)}</small></span>
  <button type="button" class="wlx" data-wlx="${r.idx}" aria-label="Remove ${esc(r.t)}, ${esc(r.cl)} from your watchlist">×</button></div></div>`;
  return `<div class="wlr"><a class="wlrow" href="${r.href}" data-wlgo="${r.idx}">
- <span class="wli"><b>${esc(r.t)}</b><small>${esc(r.sub)}, ${esc(r.cl)}</small><small class="wlm">${r.last!=null?`Last deal ${money(r.last)} ${wlChg(r.chg)}`:'No deals yet'}</small></span>
- <span class="wsx${r.spread!=null&&r.spread<=0?' met':''}"><span class="wsa${r.bid==null?' none':''}"><b>${r.bid!=null?money(r.bid):'–'}</b><small>${r.youBid?'your want':'want'}</small></span><span class="wsp2">${r.spread==null?'No spread':r.spread<=0?'Ready to deal':money(r.spread)}</span><span class="wsb${r.ask==null?' none':''}"><b>${r.ask!=null?money(r.ask):'–'}</b><small>${r.youAsk?'your ask':'ask'}</small></span></span>
+ <span class="wli"><b>${esc(r.t)}</b><small>${esc(r.sub)}, ${esc(r.cl)}</small><small class="wlm">Fair value ${money(r.fair)}</small></span>
+ <span class="wsx wsx3${r.spread!=null&&r.spread<=0?' met':''}"><span class="wsa${r.bid==null?' none':''}"><b>${r.bid!=null?money(r.bid):'–'}</b><small>${r.youBid?'your want':'want'}</small></span><span class="wsb${r.ask==null?' none':''}"><b>${r.ask!=null?money(r.ask):'–'}</b><small>${r.youAsk?'your ask':'ask'}</small></span><span class="wsl${r.last==null?' none':''}"><b>${r.last!=null?money(r.last):'–'}</b><small>last${r.last!=null?' '+(Math.abs(r.chg)<.5?'<i class="wflat">0%</i>':`<i class="${r.chg>0?'wup':'wdn'}">${r.chg>0?'▲':'▼'}${Math.round(Math.abs(r.chg))}%</i>`):''}</small></span></span>
  <span class="wq a"><small>Top want</small><b>${r.bid!=null?money(r.bid):'None'}</b>${r.youBid?'<em>You</em>':''}</span>
  <span class="wq b"><small>Lowest ask</small><b>${r.ask!=null?money(r.ask):'None'}</b>${r.youAsk?'<em>You</em>':''}</span>
  <span class="wc wsp"><b>${sp}</b><small>${r.spp!=null&&r.spread>0?r.spp.toFixed(1)+'%':''}</small></span>
@@ -20712,12 +20726,19 @@ function tabPad(el){if(innerWidth>760){el.style.removeProperty('--tabpad');retur
 function tabAlign(el,cur){tabPad(el);const S=tabStarts(el),W=el.clientWidth,max=el.scrollWidth-W;if(max<=2)return;const L=el.getBoundingClientRect().left-el.scrollLeft,a=cur.getBoundingClientRect().left-L,b=a+cur.offsetWidth,mid=a-(W-cur.offsetWidth)/2;
  const ok=S.filter(x=>x<=a+1&&x+W>=b-1);let t=ok.length?ok.reduce((p,x)=>Math.abs(x-mid)<Math.abs(p-mid)?x:p,ok[0]):a;el.scrollLeft=Math.max(0,Math.min(max,t))}
 function tabStep(el,dir){tabPad(el);const S=tabStarts(el),x=el.scrollLeft,max=el.scrollWidth-el.clientWidth;let t=dir>0?S.find(v=>v>x+2):[...S].reverse().find(v=>v<x-2);if(t==null)t=dir>0?max:0;el.scrollTo({left:Math.max(0,Math.min(max,t)),behavior:'smooth'})}
+/* (JD, Dec 23 "a very small arrow button in lower right to also help pull card down") while a sheet is docked under the header (phones),
+   a small round arrow sits at its lower right, above the tab bar; a tap glides the page back to its top, so the card comes down */
+function ckShDn(){let b=document.getElementById('ckshdn');if(!b){if(!document.body.classList.contains('ckshdock'))return;b=document.createElement('button');b.type='button';b.id='ckshdn';b.setAttribute('aria-label','Bring the card down');
+ b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+ b.addEventListener('click',()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}});document.body.appendChild(b)}
+ /* it sits just above a market's join bar when there is one, so it never covers the bar's + button */
+ if(document.body.classList.contains('ckshdock')){let top=innerHeight;for(const j of document.querySelectorAll('#app .joinrow')){const r=j.getBoundingClientRect();if(r.height&&r.top>innerHeight*.5&&r.top<top)top=r.top}b.style.bottom=top<innerHeight?Math.round(innerHeight-top+10)+'px':''}}
 /* the holdings panel squares off only when it has reached the top bar (JD, Dec 14); on its way up it keeps its rounded, bordered top */
 {let q=0;const hd=()=>{const h=document.querySelector('body>header,header.top,header');return h?h.getBoundingClientRect().bottom:0};
  const chk=()=>{q=0;const p=$('.pfw>.pfh,.book.gbk,#band.mpband .hotb.mpb');if(!p)return;const h=hd(),t=p.getBoundingClientRect().top,ph=sheetsOn()/* phones, or wider screens with the switch on (JD, Dec 15) */;
   /* corners square off smoothly over the last 28px of the way up, not in one flip */
   const k=1,kv=k.toFixed(3);if(p.style.getPropertyValue('--sq')!==kv)p.style.setProperty('--sq',kv);
-  {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+1.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
+  {const sc=p.querySelector(':scope>.pfscroll');if(sc){const v=sc.scrollTop>2;if(v!==sc.classList.contains('scd'))sc.classList.toggle('scd',v)}}const on=ph&&t<=h+1.5;if(on!==p.classList.contains('attop'))p.classList.toggle('attop',on);{const dk=ph&&(on||(p.classList.contains('pfh')&&p.classList.contains('mppin')&&t<=h+lfStick(p)+1.5));if(dk!==document.body.classList.contains('ckshdock')){document.body.classList.toggle('ckshdock',dk);ckShDn()}}if(on){const hb=document.querySelector('body>header');if(hb){const bg=getComputedStyle(hb).backgroundColor;if(p.style.getPropertyValue('--hdbg')!==bg)p.style.setProperty('--hdbg',bg)}}
   /* a pinned sheet docks at the end of the page: its top must end within the header's last pixel (never a gap, never more than 1px under); if a size change left it off, correct the cut once */
   /* never while a finger is down or the page or a list is still moving (JD, Dec 15): re-cutting resizes the docked list, and on
      iPhone a list resized mid-scroll drops the gesture, so it looked stuck. Wait for a still moment, and at most every 1.5s */
@@ -20964,10 +20985,14 @@ $('#me').onclick=e=>{e.stopPropagation();if(matchMedia('(max-width:760px)').matc
     so iPhone isn't re-blurring two glass panes every frame */
  let B=null;const band=on=>{if(on){B=L&&L.closest('#band,.book')}if(B)B.classList.toggle('bpull',on);if(!on)B=null};
  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0;band(false)}};
- document.addEventListener('touchstart',e=>{stop();mode=0;L=null;if(e.touches.length!==1)return;const l=e.target.closest&&e.target.closest(SEL);if(!l||l.closest('#l2m')||l.scrollTop>1||scrollY<=0)return;
+ /* (JD, Dec 23 "when scrolling card list, and in middle ... drag down should scroll list and not move the card down") a market's lists no longer
+    scroll themselves once the panel is pinned: the panel (.mppanel) scrolls them. This only took over when the list itself was at its top,
+    which it always was, so every drag down mid-list pulled the card down. It now checks every box that scrolls between the list and the page */
+ const scAt=l=>{for(let n=l;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement)if(n.scrollTop>1)return true;return false};
+ document.addEventListener('touchstart',e=>{stop();mode=0;L=null;if(e.touches.length!==1)return;const l=e.target.closest&&e.target.closest(SEL);if(!l||l.closest('#l2m')||scAt(l)||scrollY<=0)return;
   L=l;x0=e.touches[0].clientX;y0=ly=e.touches[0].clientY;V=[]},{passive:true});
  document.addEventListener('touchmove',e=>{if(!L)return;const t=e.touches[0];
-  if(!mode){const dx=t.clientX-x0,dy=t.clientY-y0;if(!dx&&!dy)return;if(dy>0&&dy>=Math.abs(dx)&&L.scrollTop<=1){mode=1;band(true)}else{L=null;return}}
+  if(!mode){const dx=t.clientX-x0,dy=t.clientY-y0;if(!dx&&!dy)return;if(dy>0&&dy>=Math.abs(dx)&&!scAt(L)){mode=1;band(true)}else{L=null;return}}
   if(e.cancelable)e.preventDefault();const d=t.clientY-ly;ly=t.clientY;pend+=d;if(!pr)pr=requestAnimationFrame(flush);V.push([performance.now(),d]);if(V.length>8)V.shift()},{passive:false});
  const end=()=>{if(mode!==1){L=null;mode=0;return}L=null;mode=0;if(pr){cancelAnimationFrame(pr);pr=0}flush();const now=performance.now(),R=V.filter(v=>now-v[0]<100);if(R.length<2){band(false);return}
   let v=R.reduce((a,b)=>a+b[1],0)/Math.max(16,now-R[0][0]);let last=now;
