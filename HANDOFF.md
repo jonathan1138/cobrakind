@@ -4122,3 +4122,8 @@ on an older copy when he recorded it.
 5. **Hover while wheel-scrolling:** `body.ckwh #app,body.ckwh #band{pointer-events:none}` while the document itself scrolls right after a wheel event (never touch, never inner lists or the map); off 180ms after.
 
 Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 2250 to 2000; light early 5700 to 2400, late 4300 to 2250. Tools: tools/check/dec22/stutcmp.py, selstats.py, layers.py, inval.py.
+
+## 1798001492-48b0 (Dec 22, late): hardware photos
+- hwObj shows <CK_IMG.base>/hardware/<console>/<n>.webp over hwDraw for the 306 keys in data/art/hardware.json ({"console:n":[author,licence,page]}, loaded via artReady(hw) -> ARTF hw = hardware). Falls back to the drawing on error. hw is in IMGREAL (Real by default); Admin -> Market images entry updated (306 with photos).
+- hwCredit(p,j) on the hardware item page lede: "Photo: <author>, <licence>" linked to the Commons page, unless Public domain or CC0, hidden when a member photo is shown. If the credits file is not loaded yet a hidden placeholder [data-hwcr] is filled by artRedraw(hardware).
+- Sealed photos (tcPhoto/tcBox, pksealed/mtsealed) were already wired on Dec 22 (1797985239-8ed2). Checked live on GitHub Pages: sealed shelves, SNES hardware list, Satellaview page with credit.
