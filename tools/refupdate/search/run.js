@@ -2,7 +2,7 @@
 //   node tools/refupdate/search/run.js setup                          type in the service's login (stays on this computer)
 //   node tools/refupdate/search/run.js test [--fresh] [--with brave]  200 items, $0.50 at most; --fresh takes 200 others
 //   node tools/refupdate/search/run.js plan                           items, time and cost per market
-//   node tools/refupdate/search/run.js run <markets|nocards|all> --budget 50 [--top 10000] [--rate 5]
+//   node tools/refupdate/search/run.js run <best|nocards|all|markets> --budget 45 [--top 10000] [--rate 5]
 //   node tools/refupdate/search/run.js report <run>                   rebuild the report and the master list
 //   node tools/refupdate/search/run.js publish <run>                  master list → data/ref/live.json (big moves and odd first prices wait for approval), then `clean`
 //   node tools/refupdate/search/run.js clean <run>                    delete the raw listings; the averages stay
@@ -89,17 +89,22 @@ function report(r){const A=master(r),noE=new Map(list(r,{skip:s=>I.store(s)==='e
 
 /* ---- into the app's file, only when told to ---- */
 function publish(r){const L=list(r).filter(o=>o.state==='ok'),live=rd(path.join(OUT,'live.json'),{v:'',m:{}});let n=0,w=0;const S={},d=r.meta.made;L.forEach(o=>{const M=live.m[o.m]=live.m[o.m]||{},was=M[o.id],b=o[o.base],e={p:b.p,n:b.n,s:b.s,d,...(o.used?{u:o.used.p}:{}),...(o.new?{nw:o.new.p}:{})};
-  /* a first price is held against our estimate, wider: over 3 times apart means a wrong match or a wrong estimate, and a person should say which */
-  if(was?(e.p/was.p>1.4||was.p/e.p>1.4):(e.p/o.ours>3||o.ours/e.p>3)){const s=S[o.m]=S[o.m]||R.load(o.m);s.review[o.id]={t:o.t,p:e.p,was:was?was.p:+(+o.ours).toPrecision(3),n:e.n,s:e.s,d};w++}else{M[o.id]=e;n++}});live.v=today();wr(path.join(OUT,'live.json'),live);const base=process.env.REF_STATE||path.join(__dirname,'..','state');Object.entries(S).forEach(([m,s])=>wr(path.join(base,m+'.json'),s));return {written:n,waiting:w}}
+  /* a first price is held against our estimate, wider: over 3 times apart means a wrong match or a wrong estimate, and a person should say which.
+     Five listings in two stores settle it: in the tests those were our estimates being wrong */
+  if(was?(e.p/was.p>1.4||was.p/e.p>1.4):(e.p/o.ours>3||o.ours/e.p>3)&&!(b.n>=5&&b.s>=2)){const s=S[o.m]=S[o.m]||R.load(o.m);s.review[o.id]={t:o.t,p:e.p,was:was?was.p:+(+o.ours).toPrecision(3),n:e.n,s:e.s,d};w++}else{M[o.id]=e;n++}});live.v=today();wr(path.join(OUT,'live.json'),live);const base=process.env.REF_STATE||path.join(__dirname,'..','state');Object.entries(S).forEach(([m,s])=>wr(path.join(base,m+'.json'),s));return {written:n,waiting:w}}
 /* the raw listings go once the averages exist. The log keeps only what was searched */
 function clean(r){report(r);const f=path.join(r.D,'log.jsonl');fs.rmSync(f,{force:true});wr(path.join(r.D,'cleaned.json'),{d:today()});return true}
 
-function plan(rate=5){const T=MK.map(m=>({market:NM[m]||m,items:R.count?R.count(m):ranked(m).all.length,m})),row=(n,c)=>({group:n,items:c.toLocaleString('en-US'),'least $':Math.round(c*.001),'most $ (every item needs both searches)':Math.round(c*.0022),'hours at 1 a second':+(c/3600).toFixed(1),['hours at '+rate+' a second']:+(c/3600/rate).toFixed(1)});const s=f=>T.filter(f).reduce((a,x)=>a+x.items,0);return [...T.map(x=>row(x.market,x.items)),row('Everything but cards',s(x=>!CARDS.includes(x.m))),row('Everything',s(()=>1))]}
+function plan(rate=5){const B=chosen(Object.keys(BEST),0,1).length,T=MK.map(m=>({market:NM[m]||m,items:R.count?R.count(m):ranked(m).all.length,m})),row=(n,c)=>({group:n,items:c.toLocaleString('en-US'),'least $':Math.round(c*.001),'most $ (every item needs both searches)':Math.round(c*.0022),'hours at 1 a second':+(c/3600).toFixed(1),['hours at '+rate+' a second']:+(c/3600/rate).toFixed(1)});const s=f=>T.filter(f).reduce((a,x)=>a+x.items,0);return [...T.map(x=>row(x.market,x.items)),row('Best (what the tests found prices for)',B),row('Everything but cards',s(x=>!CARDS.includes(x.m))),row('Everything',s(()=>1))]}
 /* a run that is not finished goes on under its own name, also into the next month */
 const runName=t=>{const L=fs.existsSync(ST)?fs.readdirSync(ST).filter(d=>/^\d{4}-\d\d-/.test(d)&&d.slice(8)===t).sort():[],last=L[L.length-1],m=last&&rd(path.join(ST,last,'meta.json'),{});return last&&!m.finished&&Date.parse(today())-Date.parse(m.made)<60*864e5?last:today().slice(0,7)+'-'+t};
-const names=a=>a==='all'?MK:a==='nocards'?MK.filter(m=>!CARDS.includes(m)):a.split(',').filter(m=>MK.includes(m));
-function chosen(ms,top){let L=ms.flatMap(m=>ranked(m).all.map(x=>({k:m+'|'+x.id,rank:x.rank,share:x.rank/ranked(m).all.length})));if(top)L=L.sort((a,b)=>a.rank-b.rank).slice(0,top);else L.sort((a,b)=>a.rank-b.rank);return L.map(x=>({k:x.k}))}
-module.exports={SHARE2,runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};
+/* `best`: the kinds of item the two tests (400 items, Dec 24) found prices for. Left out: what mostly came back empty
+   games sold in the US on older systems 39 of 60 (Japan-only 5 of 30, current systems 7 of 30) · LEGO from 2010 20 of 29 (before 2 of 13) · Funko Pop 30 of 45
+   phones from 2018 7 of 10 (before 6 of 25) · pinball from 1977 7 of 24 (before 0 of 21) */
+const BEST={games:x=>x.f.mk==='retro'&&(x.f.rc||[]).includes('NA')&&!x.f.unl,hw:()=>1,handheld:()=>1,pinball:x=>x.f.y>=1977&&/Stern|Williams|Bally|Gottlieb|Data East|Sega|Jersey|Chicago Gaming|Spooky|American|Midway|Barrels|Multimorphic|Capcom|Premier/.test(x.where),phones:x=>x.f.y>=2018&&/Apple|Samsung|Google|OnePlus|Motorola|Sony|LG|Nothing|Xiaomi|Asus|Huawei/i.test(x.where),lego:x=>x.f.y>=2010,funko:()=>1};
+const names=a=>a==='best'?Object.keys(BEST):a==='all'?MK:a==='nocards'?MK.filter(m=>!CARDS.includes(m)):a.split(',').filter(m=>MK.includes(m));
+function chosen(ms,top,best){let L=ms.flatMap(m=>ranked(m).all.filter(x=>!best||BEST[m](x)&&!ranked(m).ready(x).id_.vague).map(x=>({k:m+'|'+x.id,rank:x.rank,share:x.rank/ranked(m).all.length})));if(top)L=L.sort((a,b)=>a.rank-b.rank).slice(0,top);else L.sort((a,b)=>a.rank-b.rank);return L.map(x=>({k:x.k}))}
+module.exports={BEST,SHARE2,runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};
 
 async function ask(q,hide){const rl=require('readline').createInterface({input:process.stdin,output:process.stdout,terminal:true});return new Promise(r=>{rl.question(q,a=>{rl.close();if(hide)console.log();r(a.trim())});if(hide)rl._writeToOutput=()=>{}})}
 if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all=[a,...z],opt=(n,d)=>{const i=all.indexOf('--'+n);return i<0?d:all[i+1]},has=n=>all.includes('--'+n);
@@ -112,6 +117,6 @@ if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all
  if(cmd!=='test'&&cmd!=='run')return console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,11).map(l=>l.slice(3)).join('\n'));
  const which=opt('with','dfs');if(!SV.by[which])return console.error('--with dfs or brave');const sv=SV.by[which]({sandbox:has('sandbox')});let r,budget=+opt('budget',cmd==='test'?(which==='brave'?1.05:.5):0);
  if(cmd==='test')r=has('fresh')?create(`test2-${which}`,sample(SHARE2,'t2',new Set(sample().map(x=>x.k))),{with:which,all:1}):create(`test-${which}${has('sandbox')?'-sandbox':''}`,sample(),{with:which,all:1});
- else{const ms=names(a||'');if(!ms.length)return console.error('markets: '+MK.join(' ')+' | nocards | all');if(!(budget>0))return console.error('Say the most it may spend, for example --budget 50');r=create(runName(`${which}-${a.replace(/,/g,'_')}${opt('top')?'-top'+opt('top'):''}`),chosen(ms,+opt('top',0)),{with:which})}
+ else{const ms=names(a||'');if(!ms.length)return console.error('markets: '+MK.join(' ')+' | nocards | all');if(!(budget>0))return console.error('Say the most it may spend, for example --budget 50');r=create(runName(`${which}-${a.replace(/,/g,'_')}${opt('top')?'-top'+opt('top'):''}`),chosen(ms,+opt('top',0),a==='best'),{with:which})}
  if(fs.existsSync(path.join(r.D,'cleaned.json')))return console.error(`${r.name} is finished.`);
  console.log(`${r.name}: ${r.items.length} items, at most $${budget}`);const o=await work(r,sv,{budget,rate:+opt('rate',5)});const p=report(r);console.table(p.T);console.log(`Report: ${p.file}\nMaster list: ${p.csv}${o.full?'\nStopped at the budget. Same command with a higher --budget goes on.':''}`)})().catch(e=>{console.error(e.stop?e.message:e);process.exit(1)});
