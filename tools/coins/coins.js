@@ -11,9 +11,9 @@ const CNCL=['MS-65 or better','MS-63','About Uncirculated','Extremely Fine','Ver
 const CNPCL=['PR-69 or better','PR-65','Proof, impaired'],CNPCM=[2.2,1,.55];
 const BUCL=['Mint state, in capsule','Handled or circulated'],BUCM=[1,.96];
 const CNMINT={P:'Philadelphia',D:'Denver',S:'San Francisco',O:'New Orleans',CC:'Carson City',W:'West Point',C:'Charlotte'};
-const CNMET={Gold:'#D4AF37',Silver:'#C9CDD2','40% silver':'#BFC3C8',Copper:'#B87333',Bronze:'#A97142','Copper-plated zinc':'#B8794A','Copper-nickel':'#B9B6AE','Copper-nickel clad':'#BDBAB2',Platinum:'#D8D8D4',Palladium:'#C7C4BC'};
+const CNMET={Gold:'#D4AF37',Silver:'#C9CDD2','40% silver':'#BFC3C8',Copper:'#B87333',Bronze:'#A97142','Copper-plated zinc':'#B8794A','Copper-nickel':'#B9B6AE','Copper-nickel clad':'#BDBAB2','Manganese brass':'#C9A44C',Platinum:'#D8D8D4',Palladium:'#C7C4BC'};
 /* silver or gold content in troy oz, by series face and metal (90% silver unless noted) */
-const cnMeltOz=c=>{const s=c.s;if(s.metal==='Silver'){return {10:.0723,25:.1808,50:.3617,100:.7734}[s.face]||0}if(s.metal==='40% silver')return .1479;if(s.metal==='Gold')return {25:.25,100:.04837,1000:.48375}[s.face]||0;
+const cnMeltOz=c=>{const s=c.s;if(s.metal==='Silver'){return {10:.0723,25:.1808,50:.3617,100:.7734}[s.face]||0}if(s.metal==='40% silver')return s.face===100?.3161:.1479;if(s.metal==='Gold')return {25:.25,100:.04837,1000:.48375}[s.face]||0;
  if(s.n==='Jefferson nickel'&&/Wartime/.test(c.v))return .0563;return 0};
 const cnMelt=c=>{const oz=cnMeltOz(c);return oz?oz*CNSPOT[/Gold/.test(c.s.metal)?'Gold':'Silver']:0};
 /* sample collector value in Very Fine for the series' common dates, before rarity */
@@ -102,7 +102,7 @@ async function viewCoins(){
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Key dates</h2><p class="small">The coins every collector hunts</p></div><div class="fkshelf">${keys.map(cnCard).join('')}</div></section>
  ${D.fams.map(f=>`<section class="sec"><div class="sechd"><h2>${esc(f)}</h2></div><div class="tiles">${D.S.filter(s=>s.fam===f).map(s=>`<a href="#coinser-${s.i}" style="--mc:${CNMET[s.metal]||'#B9B6AE'}"><b>${esc(s.n)}</b><span>${s.y0}${s.y1>s.y0?' to '+s.y1:''}, ${esc(s.metal.toLowerCase())}, ${fmt(s.c.length)} coins</span></a>`).join('')}</div></section>`).join('')}
- <p class="note">Series, dates, mint marks, varieties and mintages are from Wikipedia's mintage tables (CC BY-SA), which come from US Mint records. Not yet listed: dimes before 1946, and Seated Liberty, Trade, Eisenhower, Susan B. Anthony, Sacagawea and Presidential dollars, and most gold. Prices are sample values: a collector value from series, age and mintage, never below melt value at a sample spot price (${CNSPOTD}). People and distances are sample data.</p></div>`;
+ <p class="note">Series, dates, mint marks, varieties and mintages are from Wikipedia's mintage tables (CC BY-SA), which come from US Mint records. Not yet listed: dimes before 1946, Seated Liberty, Trade and Susan B. Anthony dollars, and most gold before 1907. Prices are sample values: a collector value from series, age and mintage, never below melt value at a sample spot price (${CNSPOTD}). People and distances are sample data.</p></div>`;
  bindDeal('coins');vwMarket('coins');await mpMount('coins');
 }
 async function viewCoinsAll(preset){

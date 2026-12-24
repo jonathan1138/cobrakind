@@ -8,8 +8,9 @@ data/coins.json: {v, src, s:[[series, denomination, face cents, metal, first yea
   Mint 'P' with no mint mark is kept as P. Families: Cents, Nickels, Dimes, Quarters, Half dollars, Dollars, Gold.
 data/bullion.json: {v, src, p:[[program, metal, country, mint, [[size in troy oz, first year of that size]], first year, last year or 0 (ongoing), family]],
                     b:[[program#, year, mintage or 0]]}
-Not covered yet (no mintage table on Wikipedia): dimes before 1946, Seated Liberty, Trade, Eisenhower, Susan B. Anthony,
-Sacagawea and Presidential dollars, quarter and half eagles, $3 and $5 gold, American Women quarters."""
+Eisenhower, Sacagawea and Presidential dollars and American Women quarters come from the lists parse_extra.py reads.
+Not covered yet (no year-by-year list on Wikipedia): dimes before 1946, Seated Liberty and Trade dollars, Susan B. Anthony
+dollars, quarter and half eagles, $3, $5 and $20 gold before 1907."""
 import json, os, re, sys, collections
 W = sys.argv[1]
 R = json.load(open(os.path.join(W, 'rows.json')))
@@ -59,6 +60,11 @@ RULES = [
  ('Peace dollar', r'.', 'Peace dollar', 100, 'Silver'),
  ('Gold dollar', r'.', 'Gold dollar', 100, 'Gold'),
  ('Indian Head eagle', r'.', 'Indian Head eagle ($10)', 1000, 'Gold'),
+ # lists read by parse_extra.py
+ ('Eisenhower dollar', r'^Extra:', 'Eisenhower dollar', 100, 'Copper-nickel clad'),
+ ('Sacagawea dollar', r'^Extra:', 'Sacagawea dollar', 100, 'Manganese brass'),
+ ('Presidential dollar coin', r'^Extra:', 'Presidential dollar', 100, 'Manganese brass'),
+ ('American Women quarters', r'^Extra:', 'American Women quarter', 25, 'Copper-nickel clad'),
 ]
 def rule(page, sec, cap):
     for p, rx, ser, face, metal in RULES:
@@ -67,6 +73,7 @@ def rule(page, sec, cap):
 def variety(page, sec, cap, ser, comment, rest):
     v = ''
     c = cap or ''
+    if str(sec).startswith('Extra:'): return (comment or '')[:70]
     if page == 'Lincoln cent mintage figures':
         v = 'VDB on reverse' if c.startswith('VDB on reverse') else 'Steel (wartime)' if 'Steel' in c else ('Shell-case brass (wartime)' if c.startswith('Wartime cent, 1944') else '')
         m = re.match(r'^Lincoln Bicentennial cent "(.*?)"', c)
@@ -93,6 +100,7 @@ for page, sec, cap, year, mint, q, co, rest in R:
     r = rule(page, sec, cap)
     if not r: continue
     ser, face, metal = r
+    if ser == 'Eisenhower dollar' and re.search(r'40% silver', co or ''): metal = '40% silver'
     if ser == 'Kennedy half dollar': metal = 'Silver' if year == 1964 else ('40% silver' if year <= 1970 else 'Copper-nickel clad')
     if page == 'Gold dollar' and 'Proof' in (cap or ''): continue
     mint = (mint or 'P').strip('() ').upper() or 'P'

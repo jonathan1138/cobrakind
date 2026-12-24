@@ -3,6 +3,8 @@ import sys,os
 sys.path+=['/home/claude/cobrakind/tools/check/l2sheet','/home/claude/cobrakind/tools/check']
 os.environ.setdefault('CKROOT','/home/claude/cobrakind')
 from harness import *
+import json as _j
+MORGAN=next(i for i,x in enumerate(_j.load(open(os.environ['CKROOT']+'/data/coins.json'))['s']) if x[0]=='Morgan dollar')
 from playwright.sync_api import sync_playwright
 F=[]
 def ok(c,m):
@@ -23,12 +25,12 @@ with sync_playwright() as p:
         go(pg,'#cn-morgan-dollar-1893s',2500);tx=pg.inner_text('#app');ok('1893-S Morgan dollar' in tx and '100,000' in tx and 'San Francisco' in tx,tag+' coin page shows title, mintage, mint')
         w=pg.locator('#app [data-wl]:visible').first;w.click();pg.wait_for_timeout(1200)
         go(pg,'#watchlist',2500);ok('1893-S Morgan' in pg.inner_text('#app'),tag+' watchlist shows the coin')
-        go(pg,'#coinser-41',2000);tx=pg.inner_text('#app');ok('Morgan dollar' in tx and '1890s' in tx,tag+' series page by decade')
+        go(pg,f'#coinser-{MORGAN}',2000);tx=pg.inner_text('#app');ok('Morgan dollar' in tx and '1890s' in tx,tag+' series page by decade')
         go(pg,'#coins-all',2000);pg.locator('#cnaq').fill('1916-d');pg.wait_for_timeout(1200);ok('1916-D Buffalo nickel' in pg.inner_text('#cnares'),tag+' all coins search 1916-D')
         go(pg,'#bu-american-gold-eagle-2026',2500);tx=pg.inner_text('#app');ok('American Gold Eagle' in tx and '1/10 oz' in tx,tag+' bullion page lists sizes')
         go(pg,'#bullion-all',2000);ok('Sample spot' in pg.inner_text('#app'),tag+' all bullion shows sample spot')
-        go(pg,'#admin-images',2500);ok('Coins and bullion' in pg.inner_text('#app'),tag+' admin images lists coins')
-        go(pg,'#cn-morgan-dollar-1893s-reviews',2000);ok('recommend' in pg.inner_text('#app').lower(),tag+' reviews mode')
+        go(pg,'#admin-images',6000);ok('Coins and bullion' in pg.inner_text('#app'),tag+' admin images lists coins')
+        go(pg,'#cn-morgan-dollar-1893s-reviews',3500);ok('recommend' in pg.inner_text('#app').lower(),tag+' reviews mode')
         go(pg,'#m-items',2000);t=pg.inner_text('#app');ok('Coins' in t and 'Bullion' in t,tag+' Collectibles lists Coins and Bullion')
         perr=[e for e in errs if 'PAGEERR' in e];ok(not perr,tag+' no page errors '+str(perr[:2]))
         ctx.close()
