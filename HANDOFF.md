@@ -4361,3 +4361,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 21:21-21:22: All my stuff desktop: Collection / Show everything clears tag + search + Filters (PT.q/f/mk); Showing bar (.pfcarsel, PFCARSEL) moved out of the carousel into its own full-width grid row 3, centred (card no longer grows); pfset/pfh/pfperf/pfbelow rows shifted to 4/5/6/7.
 - 21:41: the chosen sub-collection card (.pfcc.on) carries data-pfcar="" so tapping it again shows everything (clears tag/search/filters).
 - 21:46: dark want card = between options 2 and 8: midnight navy #1C2850 -> #0F162C, honey-gold glow rgba(248,196,70,.42) top right, faint bottom-left. Dark sell card unchanged (JD likes it).
+- 21:50: light post cards (want + sell) = option C: light grey #F2F3F5 -> #E3E5E9, side glow .40 upper right only (no bottom-left glow in light).
