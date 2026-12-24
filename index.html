@@ -11572,6 +11572,8 @@ html body :is(.pside,.bkside,.bmcards)>button.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#
 /* (JD, Dec 24) chips in a sheet start at the left */
 html body .sheet .pchips:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){justify-content:flex-start!important}
 html body :is(.mapsd,.mapmi)>button:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){border-radius:999px!important}
+/* (JD, Dec 24) phones have no spread pill on the board, so its header is three columns: Wants at the left edge, Map in the middle, Sellers at the right edge */
+@media(max-width:760px){html body #app .hmbook.dpb:not(.rvb)>.dph:has(>.spine):not(#zz){grid-template-columns:1fr auto 1fr}}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -19685,7 +19687,8 @@ sheetDrag(document.getElementById('intm'));
    else (the backdrop, the panel's ends, a list already at its end) is held still, so nothing behind it changes. Sideways drags
    (chip rows, photo strips, the map) are left alone. Works the same on iPhone, where overflow:hidden on the page does not. */
 (()=>{const OVL='.modal:not([hidden]),.shov,.dsbg,.celebg,.zbox,#ckdrawer:not([hidden])';
- const top=()=>{const L=[...document.querySelectorAll(OVL)].filter(e=>e.id!=='ckdrawer'||innerWidth<=760);return L.length?L[L.length-1]:null};
+ /* (JD, Dec 24 "came from a map item and it doesn't scroll") an inert one is only a picture (the map kept under the page for the swipe back) */
+ const top=()=>{const L=[...document.querySelectorAll(OVL)].filter(e=>!e.inert&&(e.id!=='ckdrawer'||innerWidth<=760));return L.length?L[L.length-1]:null};
  const room=(el,o,down)=>{for(let e=el;e&&e!==o.parentNode;e=e.parentElement){if(e.nodeType!==1)continue;const c=getComputedStyle(e);
    if(/(auto|scroll)/.test(c.overflowY)&&e.scrollHeight>e.clientHeight+1){if(down?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0)return true}}return false};
  /* what is open is looked up once when the finger lands, not on every move (a whole-page query per move held up scrolling) */
@@ -22955,16 +22958,19 @@ const PHONE_L=()=>matchMedia('(max-width:760px)').matches,RMO=()=>false;
 const TABSEL='.brbar,[role=tablist],[role=tab],.ptabs,.stabs,.bdtabs,.seg,.pfchips,.pfview,.lmtabs,.modesw,.kindsw,.pside';
 /* a picture of the page: a copy of #app pinned where #app sits (ids kept so its styles apply; the real page comes first in the
    document, so lookups by id still find it), with every scrolled box scrolled the same, clipped between the header and the tab icons */
-function ckPic(id,z){const CV=ckCvMark(),r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
+function ckPic(id,z){const CV=ckCvMark(),hd=document.querySelector('header'),
+ /* (JD, Dec 24 video: a chat slid in 157px too high, over the header) just after a scrolled list gives way to a page with no scroll, iPhone
+    Safari still measures everything from the old scroll. The header always sits at the very top, so whatever it reads is the error: take it off */
+ off=hd&&PHONE_L()?hd.getBoundingClientRect().top:0,r=app.getBoundingClientRect(),U=document.createElement('div');U.id=id;U.className='ckpushl';U.style.zIndex=z;U.setAttribute('aria-hidden','true');
  /* (JD, Dec 18 speed) scroll offsets are read before the picture joins the page, while layout is clean: reading them after,
     for every element, laid out the whole page and its picture again */
  const SO=[];try{const S=app.querySelectorAll('*');for(let k=0;k<S.length;k++){const a=S[k];if(a.scrollTop||a.scrollLeft)SO.push([a,a.scrollTop,a.scrollLeft])}}catch(e){}
  /* (JD, Dec 20 video: a row scrolled sideways jumped back to its first cards as a page slid in) the copy empties shelves off the
     screen, which shifted every element after them, so offsets went by position to the wrong boxes. Each scrolled box is marked first */
  SO.forEach((v,k)=>v[0].setAttribute('data-cksc',k));const C0=ckAnimKeep(app,()=>app.cloneNode(true));/* (JD, Dec 21) with what animations show now */SO.forEach(v=>v[0].removeAttribute('data-cksc'));
- const C=ckBake(app,C0);ckCvCopy(CV,C);C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0`;U.appendChild(C);
- const hd=document.querySelector('header'),tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
- const t=hd?Math.max(0,hd.getBoundingClientRect().bottom):0,b=tr&&tr.height?Math.max(0,innerHeight-tr.top):0;
+ const C=ckBake(app,C0);ckCvCopy(CV,C);C.classList.add('ulapp');C.inert=true;C.style.cssText=`position:absolute;left:${r.left}px;top:${r.top-off}px;width:${r.width}px;margin:0`;U.appendChild(C);
+ const tb=document.getElementById('tabbar'),tr=tb&&tb.getClientRects().length&&getComputedStyle(tb).display!=='none'?tb.getBoundingClientRect():null;
+ const t=hd?Math.max(0,hd.getBoundingClientRect().bottom-off):0,b=tr&&tr.height?Math.max(0,off?tr.height:innerHeight-tr.top):0;
  U.style.clipPath=`inset(${t}px 0 ${b}px 0)`;document.body.appendChild(U);
  try{if(SO.length)C.querySelectorAll('[data-cksc]').forEach(d=>{const v=SO[+d.getAttribute('data-cksc')];d.removeAttribute('data-cksc');if(v){d.scrollTop=v[1];d.scrollLeft=v[2]}})}catch(e){}
  /* a bottom dock (a listing's price bar) sits over the tab bar's raised top: keep it in the picture by clipping at the dock's bottom
