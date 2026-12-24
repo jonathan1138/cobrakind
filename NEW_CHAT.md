@@ -1,4 +1,4 @@
-# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 07:45 CT)
+# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 14:10 CT)
 
 Paste this file into a new chat, or attach it. **Two chats work on this at once** (a UI chat and a markets chat): run `git pull origin main` before editing, and check `get_artifact`'s version right before every publish. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
@@ -10,7 +10,7 @@ Paste this file into a new chat, or attach it. **Two chats work on this at once*
 ## 1. What it is
 
 Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's two-sided marketplace prototype, "Reddit for markets". Every item has its own market:
-- **Wants (bids)** on the **left** in **marigold** (`--buy #F5B82E`, `--cobra`).
+- **Wants** on the **left** in **marigold** (never "bid" in anything a user sees, Dec 24) (`--buy #F5B82E`, `--cobra`).
 - **Sellers (offers)** on the **right** in **cyan** (`--sell #67E8F9`, `--kind`).
 - **Reviews** mode: Good Stuff / Ugh, "Positive N" / "N Negative" (green / rose).
 - Members post wants and sells, message, offer, counter, trade, agree a deal, meet, pay, rate. **Cobrakind never takes or holds money.**
@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798142736-4cf3** (Dec 24 12:20, UI chat: Any condition, Want wording, basket cards, Map B). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798142736-4cf3** (Dec 24 14:05, UI chat: green Send buttons). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -113,11 +113,25 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **A LOT = one basket, one price, sells only whole.** "Piece it out" = each item its own listing in its own market. A lot has one main market.
 - Tags and sub-collections on All my stuff items.
 
-**Superseded Dec 24:** the Dec 23 card colours (Deep Teal All my stuff, blue lots, listing glows, bright green arrow/buttons, white/ink Explore switch) were replaced by the colour list: All my stuff is s2 on an s1 card; lots/listing cards s1; `#ckshdn` neutral (s2, t1 chevron); Explore switch s2/s3. Mocks JD approved: `tools/mock/dec24/` (home, market, item, listing, baskets).
+**Superseded Dec 24:** the Dec 23 card colours (Deep Teal All my stuff, blue lots, listing glows, bright green arrow/buttons, white/ink Explore switch) were replaced by the colour list: (Dec 24 afternoon: every basket card is the lot blue in dark / sky blue in light, see section 5); `#ckshdn` neutral (s2, t1 chevron); Explore switch s2/s3. Mocks JD approved: `tools/mock/dec24/` (home, market, item, listing, baskets).
 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
-## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
+## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 24 afternoon (UI chat), after the colour revamp** (versions 1798136448-766f … 1798142736-4cf3; HANDOFF.md "Dec 24 afternoon")
+- **Any condition** on every item board (desktop + phone): `Any` pill first (`data-c="-1"`). `anyCollect(o)` re-renders the viewer once per condition into `ANYC.ms`; `anyMerge` merges (rows tagged `x.cl`, wants price-desc, offers asc, open-price last; fair = mean, sales = sum); `anyPrints` puts the viewed condition's prints first. Phone rows show the condition line (`.dpcd`, ends in …). Ticket from Any starts with no condition ("Pick a condition", disabled). Phone condition chips are one sideways row (`.gpcond`, skipped by `wrapChips`).
+- **Bid → Want** in every visible word. Internal keys (`side:'bid'`) unchanged; where "bid" meant an amount it reads "price".
+- **Basket cards** (bkall2, desktop bkhc, `.bmcards>.bmc`, every `.pfw>.pfb` head, basket listing `.bxhero`): dark = the lot blue #123A63 → #0B1D36 (160deg); light = sky #EEF5FD → #CFE1F6, round buttons / range chip / outlines tinted blue. (Teal, marigold, honey and cornflower were tried and dropped.)
+- **Item page upper card** (`.ghead`, option D of `tools/mock/dec24/upper`): s2 in dark, hairline edge + soft shadow both modes; its tab track sinks to bg, chosen condition chip s3.
+- **Map button** option B (`tools/mock/dec24/map`): raised s3, 1.5px ring, bold, inverse count.
+- **Every dialog Send is solid green** (`.pgo.sendgo`: trade offer, counter, request to buy / offer to sell, basket offer, job reply, Send for review); disabled = faded green. Post a want / Place a sell keep their side colours.
+- **Cash / trade switch** (`.kindsw`): the pill is cyan when selling, gold when buying, under either choice.
+- **Search (phone):** field alone on line 1 (one box, no inner frame), Choose Market + sort on line 2, chosen markets their own sliding line, then Refine. Choose Market sits left of the field everywhere (search page, Add sheet).
+- **Toast** placement decided a frame later (rAF) so it lands in the header after a sheet closes.
+- Smaller: messages group headers say "N needs you" in red words (no header bells; row bells kept); chat deal box smaller type; swipe Remove tile red; Recent cards' tags follow their side (`--kc` stays contextual in tokens.py); reviews board up/down colours; phone listing crumb one line; sticky market toolbars solid; home sample glow toned, light logo eyes filled; desktop All my stuff card click clears the sub-collection.
+- **Rule for the theme pipeline:** `tools/theme/revamp.sh` rewrites index.html from the pre-revamp commit; if it is ever re-run, splice only its `<style>` into the current file (the JS has moved on). New styling goes in `tools/theme/standard.css` + `apply_standard.py`, as before.
+
 
 **Dec 24 (UI chat): colour revamp, whole app** (version 1798134044-8801)
 - Every page, route, dialog and menu on the colour list (tokens at the top of the `<style>`). Light-only rules removed (479 declarations: light mode is now the same page with the tokens' light values), 109 backdrop blurs, 89 shadows, 28 glows, 72 surface gradients gone; 286 dead rules (classes used nowhere) and 197 always-overridden declarations removed. CSS 1.31 MB → 1.19 MB (with the 68 KB standard block).
@@ -224,15 +238,16 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 
 ## 8. Outstanding items
 
-**Approved by JD, not built yet (UI chat, Dec 23 20:06 "yes to your changes")**
+**Approved by JD, not built yet (UI chat, Dec 23 20:06 "yes to your changes"; Any condition was built Dec 24)**
 - **Condition stands out on the L2 board** (style A, `tools/mock/dec23/cond`): its own bold line. Desktop `who()`: name/title, then the bold condition, then "dist · ★". Phone `stack()`: price, bold condition ("or better" → "+"), name · dist. Own rows need it too (emit `.l2c`).
-- **Any condition = a view filter only**: an Any pill first in the condition pills (`data-c="-1"`) and the phone picker; on Any the board merges every condition's `mergeMine(o)`, tags rows with their condition and shows it per row; figures and fair value from the merged data. Tickets: opened from Any, the condition starts unset and must be picked (button reads "Pick a condition"); no Any chip on item tickets; opened from a condition, it defaults to that one and can change. Crossing check uses that condition's rows.
 - **Holdings Filters popover** cleanup (`tools/mock/dec23/hfilt`): Showing All/Public/Private, Basket All/In a basket/Not in one, Price paid All/Set/Not set (independent filters, replacing the single `PT.f`), Markets two-column checklist with counts, footer Clear all + "Show N items". Code near `PFB` (All my stuff) and `FB` (manager).
 - JD 17:24: the "past month" text on the collection card should be a dropdown of time frames.
 
 **Open from the markets chat**
 - Group "By rarity" for Other TCGs by game (~250 rarities in one list).
 - Sneakers market: waiting on JD (open version vs licensed data). Next markets: vinyl/CDs, learning toys, digital pets.
+
+**Offered Dec 24, not answered:** desktop Search still has A to Z alone on its own row (phone fixed); Post a want / Place a sell could go green like Send.
 
 **Known check failures (not caused by recent work):** `dec23/ownacts.py` and `dec16/more.py` (FAILS 2) fail the same way on older commits.
 
