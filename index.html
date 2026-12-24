@@ -11222,7 +11222,7 @@ const BRC={};
 /* (JD, Dec 21 "the app drags everywhere") the catalog is ~20 MB of data files and was downloaded again every time the app opened:
    on a weak connection every page waited in line behind it. Each file is now kept on the phone (Cache Storage) after its first download
    and read from there next time. Bump CKDV whenever files under data/ change, so phones fetch the new ones */
-const CKDV='ck-data-7';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
+const CKDV='ck-data-8';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
 const ckCacheGet=u=>ckCO().then(c=>c?c.match(u):null).then(r=>r?r.json():undefined).catch(()=>undefined);
 const ckCachePut=(u,r)=>{ckCO().then(c=>c&&c.put(u,r)).catch(()=>{})};
 const load=u=>cache[u]||(cache[u]=ckCacheGet(u).then(j=>j!==undefined?j:(function get(n){return fetch(u,n?{cache:'reload'}:undefined).then(r=>{if(!r.ok)throw new Error(u);try{ckCachePut(u,r.clone())}catch(e){}return r.json()}).catch(e=>{if(n<2)return new Promise(ok=>setTimeout(ok,700*(n+1))).then(()=>get(n+1));throw e})})(0)).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}).catch(e=>{delete cache[u];throw e}));
@@ -11410,7 +11410,8 @@ function hwCredit(p,j){const A=IMGART.hw;if(!A)return ` <span class="phcr" data-
  const who=String(a[0]||'').replace(/^No machine-readable author provided\.\s*/i,'').replace(/\s*assumed \(based on copyright claims\)\.?/i,'').replace(/\s+,/g,',').trim();
  return ` <span class="phcr"><a href="${esc(a[2])}" target="_blank" rel="noopener">Photo: ${who?esc(who)+', ':''}${esc(a[1])}</a></span>`}
 function pinObj(m,big,pal){if(pal)return pinObjD(m,big,pal);const f=artReady('pinball'),A=IMGART.pinball,a=A&&A[m.i];return artTag(imgShow(pinObjD(m,big),'pinball',()=>pinDraw(m,a),a&&imgBase()?`${imgBase()}/pinball/${m.i}${big&&/c/.test(a[5]||'')?'-cab':''}.webp`:null,a?(/^(bg|flyer|cab)$/.test(a[0])||(big&&/c/.test(a[5]||''))?'vpinmediadb':'vps'):null)/* (JD, Dec 21) the item page shows the machine itself (cabinet render) when there is one; cards keep the backglass */,f,()=>pinObj(m,big))}
-function fkObj(m,big){const f=artReady('funko'),A=IMGART.funko,a=A&&A[m.i];return artTag(imgShow(fkObjD(m,big),'funko',()=>popDraw(m,m.l,fkNum(m)),a&&imgBase()?`${imgBase()}/funko/${m.i}.webp`:null,a?'fandom':null),f,()=>fkObj(m,big))}
+function fkObj(m,big){const f=artReady('funko'),A=IMGART.funko,a=A&&A[m.i];return artTag(imgShow(fkObjD(m,big),'funko',()=>popDraw(m,m.l,fkNum(m)),a&&imgBase()?`${imgBase()}/funko/${a===1?m.i:a}.webp`:null,a?'fandom':null),f,()=>fkObj(m,big))}
+/* (Dec 24) data/art/funko.json: 1 = the photo under this Pop's own id; a number = the id whose file it shares (duplicates folded together, tools/funko/merge_dups.py) */
 function fxObj(m,big){return imgShow(fxObjD(m,big),'funko_more',()=>popDraw(m,FXT[m.k]?FXT[m.k].n:m.l,''))}
 function carObj(e,big){const f=artReady('cars'),A=IMGART.cars,a=A&&A[e.s];return artTag(imgShow(carObjD(e,big),'cars',()=>carDraw(e),a&&imgBase()?`${imgBase()}/cars/${e.s}.webp`:null,a?'wikimedia':null),f,()=>carObj(e,big))}
 /* Commons photos need their credit: shown under the car's name on its page whenever the real photo is what people see */
