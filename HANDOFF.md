@@ -4329,3 +4329,10 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 18:22 JD: dropped "I checked", more space around reasons and Your want row, one-sentence header. Picked option C buttons (Post a want / Post a sell under the facts, only as wide as the words); mocked phone + desktop in tools/mock/dec23/postc/ (old I want this / Map / Sell Mine row hidden). Waiting on go to build both.
 - 18:28 JD: "This one" -> "Inquire". Phone buttons remocked smaller: A (small, with line) and B (slim pills, no line) in tools/mock/dec23/postc/phone.png.
 - 18:32 JD: phone B pills moved above the Last price bar (own grid row "post" in .ghead): tools/mock/dec23/postc/phone-above.png.
+
+## Dec 23 18:50 — built: Post a want / Post a sell + check the board first (artifact 1798073467-27f0)
+- Item header (market mode only): GPOST pills (.ghead>.gpost, grid-area post). Phone: slim 36px pills above the price bar ("art info" "post post" "figs figs" ...). Desktop: under the facts in the right column ("art info" "art post" ...), with a second line. Both use data-act so openPost runs as before.
+- Board (l2Depth market card): no .dpact row (I want this / Sell Mine gone); .spine (Map) sits in .dph beside Spread.
+- openPost: crossAll = the board's own rows (mergeMine when the condition on screen). If any cross and not an edit -> openCross({np,rows,art,post:fin}) instead of posting. "Just post my want" -> fin({n,why}) (NP.passed/why; no heads-up to those passed). Board row of yours says "passed on N lower" (phone "passed N").
+- Inquire -> startContact msg at their price, hold saved in ck-holds (np, rows left, art); sent sheet; chat shows .thhold (Post it now / See the other N / Cancel). 24h text after HOLDH.
+- Check: tools/check/dec23/crossing.py. Also passed: offerbtn afterbar tabswipe sheetdrag stuckpos toastdock draftsell l2live qty ticketkb err.
