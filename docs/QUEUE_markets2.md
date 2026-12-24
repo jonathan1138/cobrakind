@@ -8,10 +8,10 @@ Every market comes as data files, a module file and a wiring script that adds th
 | Market | Data | Module and wiring | Pictures (bucket folder) |
 |---|---|---|---|
 | Other TCGs (18 card games) | `data/otcg/games.json`, `data/otcg/<game>.json` | `tools/otcg/otcg.js`, `tools/otcg/wire.py` | `tcg/<TCGplayer product id>.webp`, small copies `thumbs/tcg/` |
-| Handheld games: 77 more photos (Wikimedia Commons, credited) | `data/art/handheld.json` (now 95 games) | `tools/handheld/wire_commons.py` | `handheld/<game>.webp` (JD's Mac: hh_photos.py) |
+| Handheld games: 77 more photos (Wikimedia Commons, credited) | `data/art/handheld.json` (now 95 games) | `tools/handheld/wire_commons.py` | `handheld/<game>.webp` (uploaded Dec 23, hh_photos.py) |
 | Funko Pop! photos | `data/art/funko.json` | `tools/funko/wire_pics.py` | `funko/<Pop id>.webp`, small copies `thumbs/funko/` |
 | LEGO sets and minifigures | `data/lego.json`, `data/lego_figs.json` (tools/lego/build.py) | `tools/lego/lego.js`, `tools/lego/wire.py` (after otcg) | `lego/<set number>.webp`, `lego/fig/<fig number>.webp`, small copies `thumbs/lego/` |
-| Bullion, US coins | waiting on `coins_data.zip` from JD's Mac (`coins_fetch.py`) | | |
+| US coins (2,798 coins, 45 series) and Bullion (18 programs, 607 coin-years) | `data/coins.json`, `data/bullion.json` (tools/coins/parse_wiki.py, build.py) | `tools/coins/coins.js`, `tools/coins/wire.py` (after lego) | drawn coins for now; a photo per series later (US designs are public domain) |
 
 The ranked list of the remaining Collectibles markets is in `docs/MARKETS_LIST.md` ("markets list").
 
@@ -23,20 +23,28 @@ git merge --no-edit markets2          # (or origin/markets2)
 python3 tools/otcg/wire.py            # prints "wired 53 hooks"
 python3 tools/funko/wire_pics.py      # prints "wired 9 hooks"
 python3 tools/lego/wire.py            # prints "wired 52 hooks" (needs otcg wired first)
+python3 tools/coins/wire.py           # prints "wired 48 hooks" (needs lego wired first)
 python3 tools/handheld/wire_commons.py # prints "wired 5 hooks"
 mkdir -p /tmp/bk && python3 -c "import re;s=open('index.html').read();open('/tmp/bk/all.js','w').write('\n;\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))" && node --check /tmp/bk/all.js
-python3 tools/search/build_index.py   # search list gets the card games (about 279,000 items)
+python3 tools/search/build_index.py   # search list gets the new markets (about 282,500 items)
 python3 -m http.server 8765 &         # then:
 python3 tools/check/err.py; python3 tools/check/err_light.py
 python3 tools/otcg/tests/func.py; python3 tools/otcg/tests/smoke.py
 python3 tools/lego/tests/func.py; python3 tools/lego/tests/smoke.py
+python3 tools/coins/tests/func.py; python3 tools/coins/tests/smoke.py
 python3 tools/check/dec16/swipeback.py; python3 tools/check/dec16/push.py
-git add -A && git commit -qm "Other TCGs and LEGO markets, Funko Pop! photos" && git -c push.negotiate=true push -q
+git add -A && git commit -qm "Other TCGs, LEGO, US coins and Bullion markets; Funko and handheld photos" && git -c push.negotiate=true push -q
 ```
 Then update the artifact with publish_files: `index.html`, `data/markets.json`, `data/search_idx.json`, `data/art/funko.json`, `data/art/handheld.json`,
-`data/otcg/games.json`, every `data/otcg/<game>.json`, `data/lego.json`, `data/lego_figs.json`. Add a HANDOFF.md note.
+`data/otcg/games.json`, every `data/otcg/<game>.json`, `data/lego.json`, `data/lego_figs.json`, `data/coins.json`, `data/bullion.json`. Add a HANDOFF.md note.
 
 If a wiring script stops with `ANCHOR xN`, the UI chat changed that line: read the line in `index.html`, fix the anchor in the script, run it again (each script refuses to run twice, so start from a clean `index.html`: `git checkout index.html data/markets.json`).
+
+## Coins and Bullion: known gaps (Dec 23)
+- US coins not listed yet: dimes before 1946 (Barber, Mercury), Seated Liberty, Trade, Eisenhower, Susan B. Anthony, Sacagawea and
+  Presidential dollars, quarter and half eagles, $3, $5 and $20 gold, American Women quarters. Source tables: Wikipedia mintage pages.
+- Spot prices are a SAMPLE table in coins.js (`CNSPOT`, Dec 23): needs a live metals feed before launch.
+- Coin values are sample: hand-set key dates (`CNFAME`), else series base x mintage rarity, never below melt.
 
 ## Before launch: prices (JD, Dec 23)
 - Other TCGs and the Pokémon/Magic sealed products show TCGplayer market prices (via tcgcsv.com). Before launch: license them, or use them
