@@ -113,6 +113,10 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
 
+**Dec 24 (07:40): Explore by tag** (version 1798119543-ce95)
+- `BYX` (just before the search section) lists, per market slug, the item tags that get a "By X" link in that market's Explore bar. One shared page `viewBy` (route `#by-<market slug>-<tag>`) lists the values with counts; a value opens search filtered to that market and value (`#by-<slug>-<tag>=<value>` jumps straight there; `#in-<slug>` = search inside a market). New tags in the search index: game, tset, rarity, year (Other TCGs); denom, cser, mint, strike, metal (coins); metal, country, year (bullion); fran, year (Funko); year (LEGO). With a market chosen, search's Refine chips show exactly the tags that market's items carry (`srKeys`).
+- Other TCGs' main page now has an Explore bar.
+
 **Dec 24 (morning): new markets merged** (another chat; version 1798117040-44cc)
 - Live now: **Other TCGs** (`#otcg`, 18 games, 198k cards, refs `ot:`), **LEGO** (`#lego`, 18,468 sets and 17,435 minifigures, refs `lgs:`/`lgf:`), **US coins** (`#coins`, 3,037 coins in 50 series, refs `cn:`) and **Bullion** (`#bullion`, 18 programs, refs `bu:`). **Funko** grew to 19,187 Pops (series like "Metallica" now searchable) with 14,412 photos; handheld has 77 more photos with a credit line.
 - Code for each market lives in `tools/<market>/*.js` and is spliced in by `tools/<market>/wire.py` (already run; don't run again). Tests: `tools/{otcg,lego,coins,handheld}/tests/func.py` and `smoke.py`.
