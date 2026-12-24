@@ -1,4 +1,4 @@
-# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 14:10 CT)
+# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 14:30 CT)
 
 Paste this file into a new chat, or attach it. **Two chats work on this at once** (a UI chat and a markets chat): run `git pull origin main` before editing, and check `get_artifact`'s version right before every publish. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798142736-4cf3** (Dec 24 14:05, UI chat: green Send buttons). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798144189-ece9** (Dec 24 14:29, UI chat: condition line, Holdings filters, time frames). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,8 +119,14 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
 
+**Dec 24 14:29 (UI chat)** (version 1798144189-ece9; check `dec24/condfilt.py`)
+- **Condition line** on every board row, own rows too, any condition picked (`cd()` in `l2Depth`, `.dpcd`): desktop "Complete in box or better", phone "Complete in box+"; distance and stars under it.
+- **Holdings Filters**: Showing, Basket and Price paid each filter on their own and work together (`PFF` / `PFON`, `PT.sh`, `PT.lot`, `PT.pd`; the single `PT.f` is gone), Markets is a two-column checklist. The active-filter chips have their own row, so the pop-up no longer moves.
+- **Collection card time frame** (`bkRngH` / `bkRngOn`, `PFRL` labels): "past month" on the Baskets page card is a drop-down (week, month, 3 months, year, since 2023), shared with All my stuff's range (`st.pfRange`); the change, line, heading, side figures and You vs your markets follow.
+- Drop-downs whose words are drawn separately: wrap the select in `.srselw` (tap opens the app's list; `smallSelects` leaves it alone).
+
 **Dec 24 afternoon (UI chat), after the colour revamp** (versions 1798136448-766f … 1798142736-4cf3; HANDOFF.md "Dec 24 afternoon")
-- **Any condition** on every item board (desktop + phone): `Any` pill first (`data-c="-1"`). `anyCollect(o)` re-renders the viewer once per condition into `ANYC.ms`; `anyMerge` merges (rows tagged `x.cl`, wants price-desc, offers asc, open-price last; fair = mean, sales = sum); `anyPrints` puts the viewed condition's prints first. Phone rows show the condition line (`.dpcd`, ends in …). Ticket from Any starts with no condition ("Pick a condition", disabled). Phone condition chips are one sideways row (`.gpcond`, skipped by `wrapChips`).
+- **Any condition** on every item board (desktop + phone): `Any` pill first (`data-c="-1"`). `anyCollect(o)` re-renders the viewer once per condition into `ANYC.ms`; `anyMerge` merges (rows tagged `x.cl`, wants price-desc, offers asc, open-price last; fair = mean, sales = sum); `anyPrints` puts the viewed condition's prints first. Every board row shows the condition line (`.dpcd`, see 14:29). Ticket from Any starts with no condition ("Pick a condition", disabled). Phone condition chips are one sideways row (`.gpcond`, skipped by `wrapChips`).
 - **Bid → Want** in every visible word. Internal keys (`side:'bid'`) unchanged; where "bid" meant an amount it reads "price".
 - **Basket cards** (bkall2, desktop bkhc, `.bmcards>.bmc`, every `.pfw>.pfb` head, basket listing `.bxhero`): dark = the lot blue #123A63 → #0B1D36 (160deg); light = sky #EEF5FD → #CFE1F6, round buttons / range chip / outlines tinted blue. (Teal, marigold, honey and cornflower were tried and dropped.)
 - **Item page upper card** (`.ghead`, option D of `tools/mock/dec24/upper`): s2 in dark, hairline edge + soft shadow both modes; its tab track sinks to bg, chosen condition chip s3.
@@ -238,18 +244,13 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 
 ## 8. Outstanding items
 
-**Approved by JD, not built yet (UI chat, Dec 23 20:06 "yes to your changes"; Any condition was built Dec 24)**
-- **Condition stands out on the L2 board** (style A, `tools/mock/dec23/cond`): its own bold line. Desktop `who()`: name/title, then the bold condition, then "dist · ★". Phone `stack()`: price, bold condition ("or better" → "+"), name · dist. Own rows need it too (emit `.l2c`).
-- **Holdings Filters popover** cleanup (`tools/mock/dec23/hfilt`): Showing All/Public/Private, Basket All/In a basket/Not in one, Price paid All/Set/Not set (independent filters, replacing the single `PT.f`), Markets two-column checklist with counts, footer Clear all + "Show N items". Code near `PFB` (All my stuff) and `FB` (manager).
-- JD 17:24: the "past month" text on the collection card should be a dropdown of time frames.
-
 **Open from the markets chat**
 - Group "By rarity" for Other TCGs by game (~250 rarities in one list).
 - Sneakers market: waiting on JD (open version vs licensed data). Next markets: vinyl/CDs, learning toys, digital pets.
 
 **Offered Dec 24, not answered:** desktop Search still has A to Z alone on its own row (phone fixed); Post a want / Place a sell could go green like Send.
 
-**Known check failures (not caused by recent work):** `dec23/ownacts.py` and `dec16/more.py` (FAILS 2) fail the same way on older commits.
+**Known check failures (not caused by recent work):** `dec20/mgr.py` (2), `dec20/tags.py` (4) and `dec19/mineshow.py` (3) expect older layouts; `dec23/crossing.py` needs `/tmp/bk/bx.py`, which isn't in the repo. `dec23/ownacts.py` and `dec16/more.py` (FAILS 2) fail the same way on older commits.
 
 **JD is in the middle of (Dec 20 night)**
 1. **Uploading the small copies.** thumbs.py made 137,325 copies in `~/cobrakind-thumbs` (mtg, pokemon, pinball). `aws` couldn't install (Homebrew wants Xcode Command Line Tools on Ventura), so the script now uploads itself: `pip3 install boto3` then `python3 ~/Downloads/thumbs.py --zips ~/Downloads --upload` (asks for the Spaces key + secret; skips what's already uploaded; marker last per folder). Afterwards: reload the app; if cards don't switch within an hour, purge the CDN cache for `thumbs` only (bucket → Settings → CDN → Edit → Change → Purge CDN Cache → tick `thumbs`). Then confirm the Magic market stops resetting on his iPhone.

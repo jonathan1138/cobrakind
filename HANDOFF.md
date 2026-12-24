@@ -4405,3 +4405,10 @@ JD: "We have enough now to just go and build in full - every page / route / dial
 - Board rows under Any: the condition line (.dpst>.dpcd) gets min-width:0;max-width:100% so it ends in … instead of running over the avatar. (13:52, artifact 1798141929-3964)
 - Ticket cash/trade switch (.kindsw): the sliding pill is x-sell when selling (wside), x-want when buying, under either choice; chosen words n-on. It was s3 grey under white words in light. (13:57, artifact 1798142264-d562)
 - Every dialog Send (.pgo.sendgo: trade offer/changes, Send counter, request to buy/offer to sell, basket offer data-send, job reply #jcgo, Send for review ×2) is solid x-up green with n-on words; disabled fades to .45 but stays green. The trade send was enabled but drawn grey (trgo mapped to s3 on the sell side). Trade cash field now re-checks Send on input, not only on blur. Post want / Place sell keep their side colours. (14:05, artifact 1798142736-4cf3)
+
+### Dec 24 14:29 (UI chat) — condition line, Holdings filters, collection time frames (artifact 1798144189-ece9)
+JD: "Go to it on those" (the three approved Dec 23, not built).
+- Board rows: condition on its own bold line (option A of tools/mock/dec23/cond), phone and desktop, own rows too (l2card now emits .l2c for them), whichever condition is picked. "or better" shortens to + on phones. aria labels say it too.
+- Holdings Filters (tools/mock/dec23/hfilt): Showing / Basket / Price paid are separate and combine; Markets checklist; Clear all + Show N items (t1 fill). Active chips on their own row (they used to squeeze the search and move the open pop-up sideways).
+- "past month" on the Baskets page collection card is a drop-down (JD Dec 23 17:24); updates in place, no page redraw. Phone card is now a div with a stretched link (.bka2a) under the drop-down.
+- Checks: err, err_light, dec20/fonts, dec16/swipeback, dec16/l2live, new dec24/condfilt all pass. dec20/mgr (2), dec20/tags (4), dec19/mineshow (3) fail the same on 3ac8c93. dec23/crossing could not run (/tmp/bk/bx.py missing).
