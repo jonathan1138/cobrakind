@@ -4337,3 +4337,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - Inquire -> startContact msg at their price, hold saved in ck-holds (np, rows left, art); sent sheet; chat shows .thhold (Post it now / See the other N / Cancel). 24h text after HOLDH.
 - Check: tools/check/dec23/crossing.py. Also passed: offerbtn afterbar tabswipe sheetdrag stuckpos toastdock draftsell l2live qty ticketkb err.
 - 19:04 JD: desktop post buttons moved to the upper right corner of the item card, level with the picture (share the info cell, title padded 390px) from 1024px; 761-1023px they sit under the facts. Artifact 1798074398-db7e.
+- 19:06 JD: desktop market tab bars taller, words not wrapping, tapping an item transitions there. Mocked all six tabs (tools/mock/dec23/mktabs/): bars 38px buttons in 44px tracks, Trends This week on one line, titles nowrap+ellipsis, slide-in transition. Waiting on go.
