@@ -1,6 +1,6 @@
 // Prices by web search: search each item, keep price, condition, store, title and date, average them, build the master list.
 //   node tools/refupdate/search/run.js setup                          type in the service's login (stays on this computer)
-//   node tools/refupdate/search/run.js test [--with brave]            200 items across every market, about $0.45 at most
+//   node tools/refupdate/search/run.js test [--fresh] [--with brave]  200 items, $0.50 at most; --fresh takes 200 others
 //   node tools/refupdate/search/run.js plan                           items, time and cost per market
 //   node tools/refupdate/search/run.js run <markets|nocards|all> --budget 50 [--top 10000] [--rate 5]
 //   node tools/refupdate/search/run.js report <run>                   rebuild the report and the master list
@@ -20,9 +20,11 @@ const item=k=>{const i=k.indexOf('|'),m=k.slice(0,i),o=ranked(m),x=o.by.get(k.sl
 /* ---- the 200 test items: 13 we already looked at by hand, then for each market its best known, its dearer half and a blind draw ---- */
 const SHARE={games:50,hw:10,pinball:20,arcade:12,handheld:8,phones:15,cars:5,funko:20,funko_more:8,lego:20,lego_figs:6,sealed:8,pokemon:8,magic:5,tcg:5};
 const MUST={games:[['atari2600','Combat'],['colecovision','Donkey Kong Junior'],['nds','Advance Wars - Dual Strike']],hw:['intellivision-0','n64-0'],pinball:['6841~Pro','6841~Premium',/^6028~Premium/,'5134','3072','728'],phones:['apple-iphone-13'],lego:['10179-1']};
-function sample(share=SHARE){const L=[];Object.entries(share).forEach(([m,n])=>{const A=ranked(m).all,got=new Set(),add=(x,why)=>{if(x&&!got.has(x.id)&&got.size<n&&!ranked(m).ready(x).id_.vague){got.add(x.id);L.push({k:m+'|'+x.id,why})}};
-  (MUST[m]||[]).forEach(w=>add(A.find(x=>Array.isArray(w)?x.where===w[0]&&x.t===w[1]:w instanceof RegExp?w.test(x.id):x.id===w),'known'));
-  const rest=n-got.size,a=Math.round(rest*.4),b=Math.round(rest*.3),V=[...A].sort((p,q)=>q.val-p.val),draw=(P,c,why)=>{const Q=P.map(p=>[R.E.hash('t1'+m+p.id),p]).sort((p,q)=>p[0]-q[0]);for(let j=0,end=Math.min(got.size+c,n);j<Q.length&&got.size<end;j++)add(Q[j][1],why)};
+/* the second test: other items, half of them a blind draw, only markets the search can price. It checks the rules on titles they were not written from */
+const SHARE2={games:70,hw:15,pinball:25,arcade:8,handheld:10,phones:20,funko:25,lego:22,sealed:5};
+function sample(share=SHARE,seed='t1',skip=new Set()){const L=[];Object.entries(share).forEach(([m,n])=>{const A=ranked(m).all,got=new Set(),add=(x,why)=>{if(x&&!got.has(x.id)&&!skip.has(m+'|'+x.id)&&got.size<n&&!ranked(m).ready(x).id_.vague){got.add(x.id);L.push({k:m+'|'+x.id,why})}};
+  (seed==='t1'?MUST[m]||[]:[]).forEach(w=>add(A.find(x=>Array.isArray(w)?x.where===w[0]&&x.t===w[1]:w instanceof RegExp?w.test(x.id):x.id===w),'known'));
+  const rest=n-got.size,a=Math.round(rest*(seed==='t1'?.4:.3)),b=Math.round(rest*(seed==='t1'?.3:.2)),V=[...A].sort((p,q)=>q.val-p.val),draw=(P,c,why)=>{const Q=P.map(p=>[R.E.hash(seed+m+p.id),p]).sort((p,q)=>p[0]-q[0]);for(let j=0,end=Math.min(got.size+c,n);j<Q.length&&got.size<end;j++)add(Q[j][1],why)};
   draw(A.slice(0,Math.min(150,Math.ceil(A.length/4))),a,'well known');draw(V.slice(0,V.length>>1).slice(0,20000),b,'dearer half');draw(A.filter((_,i)=>A.length<30000||i%Math.ceil(A.length/30000)===0),n-got.size,'blind draw')});return L}
 
 /* ---- the log of a run: one line per event, so a stop at any point loses nothing ---- */
@@ -97,7 +99,7 @@ function plan(rate=5){const T=MK.map(m=>({market:NM[m]||m,items:R.count?R.count(
 const runName=t=>{const L=fs.existsSync(ST)?fs.readdirSync(ST).filter(d=>/^\d{4}-\d\d-/.test(d)&&d.slice(8)===t).sort():[],last=L[L.length-1],m=last&&rd(path.join(ST,last,'meta.json'),{});return last&&!m.finished&&Date.parse(today())-Date.parse(m.made)<60*864e5?last:today().slice(0,7)+'-'+t};
 const names=a=>a==='all'?MK:a==='nocards'?MK.filter(m=>!CARDS.includes(m)):a.split(',').filter(m=>MK.includes(m));
 function chosen(ms,top){let L=ms.flatMap(m=>ranked(m).all.map(x=>({k:m+'|'+x.id,rank:x.rank,share:x.rank/ranked(m).all.length})));if(top)L=L.sort((a,b)=>a.rank-b.rank).slice(0,top);else L.sort((a,b)=>a.rank-b.rank);return L.map(x=>({k:x.k}))}
-module.exports={runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};
+module.exports={SHARE2,runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};
 
 async function ask(q,hide){const rl=require('readline').createInterface({input:process.stdin,output:process.stdout,terminal:true});return new Promise(r=>{rl.question(q,a=>{rl.close();if(hide)console.log();r(a.trim())});if(hide)rl._writeToOutput=()=>{}})}
 if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all=[a,...z],opt=(n,d)=>{const i=all.indexOf('--'+n);return i<0?d:all[i+1]},has=n=>all.includes('--'+n);
@@ -109,7 +111,7 @@ if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all
  if(['report','publish','clean'].includes(cmd)){const r=open(a||'');if(!a||!r.items)return console.error('runs: '+(fs.existsSync(ST)?fs.readdirSync(ST).filter(x=>fs.existsSync(path.join(ST,x,'items.json'))).join(' '):'none'));if(fs.existsSync(path.join(r.D,'cleaned.json')))return console.error('Its raw listings are deleted; report.html and master.csv are final.');if(cmd==='report'){const o=report(r);console.table(o.T);return console.log(o.file+'\n'+o.csv)}if(cmd==='publish')console.log(publish(r));clean(r);return console.log('Raw listings deleted, averages kept.')}
  if(cmd!=='test'&&cmd!=='run')return console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,11).map(l=>l.slice(3)).join('\n'));
  const which=opt('with','dfs');if(!SV.by[which])return console.error('--with dfs or brave');const sv=SV.by[which]({sandbox:has('sandbox')});let r,budget=+opt('budget',cmd==='test'?(which==='brave'?1.05:.5):0);
- if(cmd==='test')r=create(`test-${which}${has('sandbox')?'-sandbox':''}`,sample(),{with:which,all:1});
+ if(cmd==='test')r=has('fresh')?create(`test2-${which}`,sample(SHARE2,'t2',new Set(sample().map(x=>x.k))),{with:which,all:1}):create(`test-${which}${has('sandbox')?'-sandbox':''}`,sample(),{with:which,all:1});
  else{const ms=names(a||'');if(!ms.length)return console.error('markets: '+MK.join(' ')+' | nocards | all');if(!(budget>0))return console.error('Say the most it may spend, for example --budget 50');r=create(runName(`${which}-${a.replace(/,/g,'_')}${opt('top')?'-top'+opt('top'):''}`),chosen(ms,+opt('top',0)),{with:which})}
  if(fs.existsSync(path.join(r.D,'cleaned.json')))return console.error(`${r.name} is finished.`);
  console.log(`${r.name}: ${r.items.length} items, at most $${budget}`);const o=await work(r,sv,{budget,rate:+opt('rate',5)});const p=report(r);console.table(p.T);console.log(`Report: ${p.file}\nMaster list: ${p.csv}${o.full?'\nStopped at the budget. Same command with a higher --budget goes on.':''}`)})().catch(e=>{console.error(e.stop?e.message:e);process.exit(1)});
