@@ -4372,3 +4372,9 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - Pictures on the CDN: `tcg/<pid>.webp` (197,208), `lego/<set or fig>.webp` (33,563), `funko/<id>.webp` (14,412), `handheld/<k>.webp` (95), `coins/<series key>.webp` (50, Wikimedia Commons, credits in `data/art/coins.json`).
 - Checks: err, err_light, swipeback, push, and the otcg, lego, coins and handheld func and smoke tests all pass.
 - Before launch: TCGplayer data needs a licence or must only tune a formula; coin and bullion prices use a sample spot table (`CNSPOT` in the coins code); see `docs/QUEUE_markets2.md`.
+
+## Dec 24 07:47 (UI chat) — search Market column; search dark middle layer; basket tiles blue (artifact 1798120457-0334)
+- Search rows (`row` in the search view) carry `.agmk` = I.names[it.mks[0]]. Desktop columns: name, platform/set, Market, year, icons; each cell nowrap + ellipsis (the set names ran over the year and icons). Phones: name line 1, platform/set line 2, icons right (long set names had pushed the name out); Market hidden.
+- Dark: .srres/.srlist on #18223a (middle layer) instead of the rows blue #1d2a4b.
+- Baskets page dark: the .bmcards>.bmc tiles (For sale lots, Want list lots, Selling, Wants) take the lot blue #123a63 -> #0b1d36.
+- Checks: err, err_light, dec16/swipeback.
