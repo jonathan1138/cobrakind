@@ -4395,3 +4395,4 @@ JD: "We have enough now to just go and build in full - every page / route / dial
 - Chat deal box smaller (title 12, strip names 13, price 14).
 - **Basket cards** (bkall2, desktop bkhc, `.bmcards>.bmc` tiles, every `.pfw>.pfb` head, basket listing `.bxhero`): dark = the earlier lot blue #123A63 → #0B1D36 (160deg); light = cream #FAF1DD → honey #EFD9A9 (160deg, option 4 of tools/mock/dec24/bklight), its round buttons and range chip honey-tinted, outlines a honey line; dark controls stay s3. (12:36, artifact 1798137400-7dea; teal and flat #E0D4CC tried first and dropped.)
 - **Map button** option B (tools/mock/dec24/map): raised s3, 1.5px t3 ring, bold, inverse count.
+- Choose Market now sits left of its search field (search page #srf and the Add sheet's .admkrow); markup order swapped, gap layout unchanged. (12:40, artifact 1798137594-d43c)

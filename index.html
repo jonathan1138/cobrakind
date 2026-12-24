@@ -16308,7 +16308,7 @@ async function mkPick({sel,title='Markets',go,done}){const box=$('#intm'),I=awai
 /* (JD, Dec 23 15:46 "chips you can add") the market control: one chip per market ticked, its ✕ takes it off; the add chip (Choose Market;
    mkAddH, beside the search field) opens mkPick to add more. mkChipsBind(el,S,changed,pick): changed() after a ✕, pick() for the add chip */
 function mkChipsH(S,I){const L=[...(S||[])];return L.length?`<span class="mkchips">${L.map(m=>`<button type="button" class="mkchip on" data-mkx="${esc(m)}" aria-label="Stop searching ${esc(I.names[m]||m)}">${esc(I.names[m]||m)}<b aria-hidden="true">✕</b></button>`).join('')}</span>`:''}
-/* (JD, Dec 23 15:56) the add chip sits right of its search field, with room between them; (16:50) it reads Choose Market, in smaller type */
+/* (JD, Dec 23 15:56) the add chip sits beside its search field, with room between them; (16:50) it reads Choose Market, in smaller type; (Dec 24) on the field's left */
 function mkAddH(S){return `<button type="button" class="mkchip add" data-mkadd="1">${MKP_IC}Choose Market</button>`}
 function mkChipsBind(el,S,changed,pick){el.querySelectorAll('[data-mkx]').forEach(b=>b.onclick=()=>{S.delete(b.dataset.mkx);changed()});el.querySelectorAll('[data-mkadd]').forEach(b=>b.onclick=pick)}
 /* the market button's icon and words: All markets, one name, or the first name +N */
@@ -16318,7 +16318,7 @@ async function viewSearch(){
  const X=await srIndex();const I=await aggIndex();
  if(!st.srMk)st.srMk=new Set();if(!st.srF)st.srF={};if(typeof st.q!=='string')st.q='';
  const raw0=st.q||'';
- app.innerHTML=`<div class="w srpage"><div class="srbox"><form id="srf" role="search"><label class="favsrch srbig"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search</span><input type="search" id="srq" value="${esc(raw0)}" placeholder="Search everything" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>${mkAddH(st.srMk)}</form>
+ app.innerHTML=`<div class="w srpage"><div class="srbox"><form id="srf" role="search">${mkAddH(st.srMk)}<label class="favsrch srbig"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr">Search</span><input type="search" id="srq" value="${esc(raw0)}" placeholder="Search everything" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label></form>
  <div id="srbars"></div></div><p class="srsum" id="srsum"></p><div id="srout"></div></div>`;
  const out=$('#srout'),sum=$('#srsum'),bars=$('#srbars'),inp=$('#srq');
  
@@ -21080,7 +21080,7 @@ async function openCollAddItem(coll,done,fromSess,back){
   ${n&&PH&&st.adbShut?'':`<div class="adbrl">${n?SS.items.map((x,k)=>`<div class="bksr"><span class="bksth">${x.thumb||''}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond&&(W?x.cond+' or better':x.cond),(x.photos||[]).length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Take ${esc(x.t)} off">×</button></div>`).join(''):`<p class="small adbe">Search ${PH?'above':'on the left'}, pick an item, set it and tap Add. It lands here.</p>`}</div>`}</aside>`};
  const draw=()=>{addBackWatch();st.addBack=()=>openCollAddItem(coll,done,1);const n=SS.items.length,SAVE=coll.all?'Save':W?'Save and post wants':'Save and set the price';box.innerHTML=`<div class="sheet post mkpick${TWO?' adb':''}${W?' wbk':''}" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${TWO?'<div class="adbg"><div class="adbl">':''}
-  <div class="admkrow">${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}${mkAddH(st.addMk)}</div>
+  <div class="admkrow">${mkAddH(st.addMk)}${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}</div>
   ${st.addMk.size?`<div class="admkbar">${mkChipsH(st.addMk,AG)}</div>`:''}
   ${!coll.all&&!W&&!coll.onAdd&&stuffLive().some(i=>!(coll.items||[]).some(j=>j.ref===i.ref&&!j.sold))?`<button type="button" class="mkrow stfrom" data-stfrom="1"><span><b>From All my stuff</b><small>Pick items you already listed as yours</small></span>${CHEV}</button>`:''}
   <div class="mkcols one"><section class="mkpane" id="mkright">${right()}</section>${sugg.length?`<details class="mkpane sg mksg"><summary class="mkph"><span>Suggested for this basket <small>${sugg.length}</small></span>${ICHEV(1)}</summary><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">${coll.all?'From what you collect':'From the name '+esc(coll.name)}${inB.size?' and what is already in it':''}.</p></details>`:''}</div>
