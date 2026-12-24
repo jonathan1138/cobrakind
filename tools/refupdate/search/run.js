@@ -37,6 +37,8 @@ function open(name){const D=path.join(ST,name),LF=path.join(D,'log.jsonl'),r={na
  r.log=E=>{E=[].concat(E);if(!E.length)return;fs.mkdirSync(D,{recursive:true});fs.appendFileSync(LF,E.map(e=>JSON.stringify(e)+'\n').join(''));E.forEach(apply)};return r}
 function create(name,items,meta){const r=open(name);if(!r.items){wr(path.join(r.D,'items.json'),items);wr(path.join(r.D,'meta.json'),{...meta,made:today()});return open(name)}return r}
 
+/* items added to a list after its run began (say `best` grew) go on the end, so nothing already paid for moves */
+function extend(r,items){const have=new Set(r.items.map(x=>x.k)),add=items.filter(x=>!have.has(x.k));if(!add.length)return r;wr(path.join(r.D,'items.json'),[...r.items,...add]);const {finished,...m}=r.meta;wr(path.join(r.D,'meta.json'),m);return open(r.name)}
 /* enough = 3 usable prices in the condition our own price stands for. Else ordinary results are asked too */
 const priceOf=(r,i,opt)=>{const x=item(r.items[i].k);return x?I.price(r.rows.get(i)||[],x,{off:rd(OFFF,[]),...opt}):null};
 const enough=(r,i)=>{const P=priceOf(r,i),x=item(r.items[i].k),b=P&&P[I.base(x.m)];return !!b&&b.n>=3};
@@ -100,11 +102,12 @@ function plan(rate=5){const B=chosen(Object.keys(BEST),0,1).length,T=MK.map(m=>(
 const runName=t=>{const L=fs.existsSync(ST)?fs.readdirSync(ST).filter(d=>/^\d{4}-\d\d-/.test(d)&&d.slice(8)===t).sort():[],last=L[L.length-1],m=last&&rd(path.join(ST,last,'meta.json'),{});return last&&!m.finished&&Date.parse(today())-Date.parse(m.made)<60*864e5?last:today().slice(0,7)+'-'+t};
 /* `best`: the kinds of item the two tests (400 items, Dec 24) found prices for. Left out: what mostly came back empty
    games sold in the US on older systems 39 of 60 (Japan-only 5 of 30, current systems 7 of 30) · LEGO from 2010 20 of 29 (before 2 of 13) · Funko Pop 30 of 45
+   · the other Funko lines 2 of 8, in because JD wants every Funko looked up
    phones from 2018 7 of 10 (before 6 of 25) · pinball from 1977 7 of 24 (before 0 of 21) */
-const BEST={games:x=>x.f.mk==='retro'&&(x.f.rc||[]).includes('NA')&&!x.f.unl,hw:()=>1,handheld:()=>1,pinball:x=>x.f.y>=1977&&/Stern|Williams|Bally|Gottlieb|Data East|Sega|Jersey|Chicago Gaming|Spooky|American|Midway|Barrels|Multimorphic|Capcom|Premier/.test(x.where),phones:x=>x.f.y>=2018&&/Apple|Samsung|Google|OnePlus|Motorola|Sony|LG|Nothing|Xiaomi|Asus|Huawei/i.test(x.where),lego:x=>x.f.y>=2010,funko:()=>1};
+const BEST={games:x=>x.f.mk==='retro'&&(x.f.rc||[]).includes('NA')&&!x.f.unl,hw:()=>1,handheld:()=>1,pinball:x=>x.f.y>=1977&&/Stern|Williams|Bally|Gottlieb|Data East|Sega|Jersey|Chicago Gaming|Spooky|American|Midway|Barrels|Multimorphic|Capcom|Premier/.test(x.where),phones:x=>x.f.y>=2018&&/Apple|Samsung|Google|OnePlus|Motorola|Sony|LG|Nothing|Xiaomi|Asus|Huawei/i.test(x.where),lego:x=>x.f.y>=2010,funko:()=>1,funko_more:()=>1};
 const names=a=>a==='best'?Object.keys(BEST):a==='all'?MK:a==='nocards'?MK.filter(m=>!CARDS.includes(m)):a.split(',').filter(m=>MK.includes(m));
 function chosen(ms,top,best){let L=ms.flatMap(m=>ranked(m).all.filter(x=>!best||BEST[m](x)&&!ranked(m).ready(x).id_.vague).map(x=>({k:m+'|'+x.id,rank:x.rank,share:x.rank/ranked(m).all.length})));if(top)L=L.sort((a,b)=>a.rank-b.rank).slice(0,top);else L.sort((a,b)=>a.rank-b.rank);return L.map(x=>({k:x.k}))}
-module.exports={BEST,SHARE2,runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};
+module.exports={extend,BEST,SHARE2,runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};
 
 async function ask(q,hide){const rl=require('readline').createInterface({input:process.stdin,output:process.stdout,terminal:true});return new Promise(r=>{rl.question(q,a=>{rl.close();if(hide)console.log();r(a.trim())});if(hide)rl._writeToOutput=()=>{}})}
 if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all=[a,...z],opt=(n,d)=>{const i=all.indexOf('--'+n);return i<0?d:all[i+1]},has=n=>all.includes('--'+n);
@@ -117,6 +120,6 @@ if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all
  if(cmd!=='test'&&cmd!=='run')return console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,11).map(l=>l.slice(3)).join('\n'));
  const which=opt('with','dfs');if(!SV.by[which])return console.error('--with dfs or brave');const sv=SV.by[which]({sandbox:has('sandbox')});let r,budget=+opt('budget',cmd==='test'?(which==='brave'?1.05:.5):0);
  if(cmd==='test')r=has('fresh')?create(`test2-${which}`,sample(SHARE2,'t2',new Set(sample().map(x=>x.k))),{with:which,all:1}):create(`test-${which}${has('sandbox')?'-sandbox':''}`,sample(),{with:which,all:1});
- else{const ms=names(a||'');if(!ms.length)return console.error('markets: '+MK.join(' ')+' | nocards | all');if(!(budget>0))return console.error('Say the most it may spend, for example --budget 50');r=create(runName(`${which}-${a.replace(/,/g,'_')}${opt('top')?'-top'+opt('top'):''}`),chosen(ms,+opt('top',0),a==='best'),{with:which})}
+ else{const ms=names(a||'');if(!ms.length)return console.error('markets: '+MK.join(' ')+' | nocards | all');if(!(budget>0))return console.error('Say the most it may spend, for example --budget 50');const L=chosen(ms,+opt('top',0),a==='best');r=create(runName(`${which}-${a.replace(/,/g,'_')}${opt('top')?'-top'+opt('top'):''}`),L,{with:which});if(!fs.existsSync(path.join(r.D,'cleaned.json')))r=extend(r,L)}
  if(fs.existsSync(path.join(r.D,'cleaned.json')))return console.error(`${r.name} is finished.`);
  console.log(`${r.name}: ${r.items.length} items, at most $${budget}`);const o=await work(r,sv,{budget,rate:+opt('rate',5)});const p=report(r);console.table(p.T);console.log(`Report: ${p.file}\nMaster list: ${p.csv}${o.full?'\nStopped at the budget. Same command with a higher --budget goes on.':''}`)})().catch(e=>{console.error(e.stop?e.message:e);process.exit(1)});
