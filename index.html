@@ -9794,7 +9794,7 @@ html body #app #bkmgr .bmmore{margin:8px 2px 0;font:500 12.5px Inter,sans-serif;
 html body #app #bkmgr .bmv:is(#zz,b){font:600 14.5px Inter,sans-serif!important;font-variant-numeric:tabular-nums}
 @media(max-width:1100px){html body #app .bkhubg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html body #app .bkhc{grid-column:1/-1;order:-1;margin-bottom:10px}html body #app .bkll .bkrow3.bkmgrw:is(#zz#zz,div){grid-template-columns:300px minmax(0,1fr)!important}}
 /* (JD, Dec 20 eve) ALL MY STUFF, desktop: card + sub-collection carousel on top, Holdings as a table, Totals in a row, then Performance */
-html body .pfw.pfwide.pfall2:is(#zz#zz#zz,div){grid-template-columns:minmax(380px,1fr) minmax(0,2fr);grid-template-rows:none;column-gap:18px;row-gap:0}
+html body .pfw.pfwide.pfall2:is(#zz#zz#zz,div){grid-template-columns:minmax(420px,2fr) minmax(0,3fr);grid-template-rows:none;column-gap:18px;row-gap:0}
 html body .pfw.pfwide.pfall2>.crumb:is(#zz#zz#zz,p){grid-column:1/-1;grid-row:1}
 html body .pfw.pfwide.pfall2>.pfb:is(#zz#zz#zz,section){grid-column:1;grid-row:2;align-self:stretch}
 html body .pfw.pfwide.pfall2>.pfcar:is(#zz#zz#zz,section){grid-column:2;grid-row:2;align-self:stretch;min-width:0}
@@ -10481,8 +10481,8 @@ html body .fldot::after{content:"";position:absolute;inset:0;border-radius:50%;b
 @media (prefers-reduced-motion:reduce){html body .fldot::after{animation:none;opacity:0}}
 /* (JD, Dec 22 "certain names have no image, but I see them when I click") Holdings table pictures: the picture box was taller than the
    44px frame (the drawing's own shape), so only its middle showed, often plain box art. It now fits the frame */
-html body .pftart>.hasdrw:is(#zz#zz#zz,div){width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important}
-html body .pftart>.hasdrw>img.rimg:is(#zz#zz#zz,img){inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
+html body :is(.pftart,.pfccph>span)>.hasdrw:is(#zz#zz#zz,div){width:100%!important;height:100%!important;max-width:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important}
+html body :is(.pftart,.pfccph>span)>.hasdrw>img.rimg:is(#zz#zz#zz,img){inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
 /* (JD, Dec 22) desktop home: the sample market in the header card's upper right (see viewWelcome) */
 @media(min-width:761px){
  html body #app .w.hero.hmhub.hmdesk:is(#zz#zz#zz#zz,div){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,470px)!important;justify-content:stretch!important;align-items:start!important;column-gap:44px!important;padding:44px 64px!important}
@@ -11111,6 +11111,14 @@ html body #app .pfall2 .pfth>:nth-child(7):is(#zz#zz,*){justify-self:center;text
 /* (JD, Dec 23 19:44) desktop: Join market a size up in the market's header */
 @media(min-width:761px){html body :where(.w.hero.mhx .mhl>.mjrow>.mjoin):where(.mjoin):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){height:44px!important;min-height:44px!important;padding:0 24px!important;gap:8px!important;border-radius:22px!important;font:600 15px Inter,sans-serif!important}
  html body :where(.w.hero.mhx .mhl>.mjrow>.mjoin svg):where(svg):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){width:14px!important;height:14px!important}}
+/* (JD, Dec 23 19:59) Markets page, desktop at any width: the group names stay on one line (they scroll sideways when the window is
+   narrow, centred when they fit), and each section of cards has room above its heading */
+@media(min-width:761px){html body #app .hubvw>.hubvt:is(#zz#zz#zz#zz#zz#zz,div){flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none}
+ html body #app .hubvw>.hubvt::-webkit-scrollbar{display:none}
+ html body #app .hubvw>.hubvt>:first-child:is(#zz#zz#zz#zz#zz#zz,*){margin-left:auto!important}
+ html body #app .hubvw>.hubvt>:last-child:is(#zz#zz#zz#zz#zz#zz,*){margin-right:auto!important}
+ html body #app .hubvw>.hubvt>*{flex:none!important}
+ html body #app .hubcard>.sec.cats-sec+.sec.cats-sec:is(#zz#zz#zz#zz#zz#zz,section){margin-top:34px!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
