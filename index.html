@@ -9794,7 +9794,7 @@ html body #app #bkmgr .bmmore{margin:8px 2px 0;font:500 12.5px Inter,sans-serif;
 html body #app #bkmgr .bmv:is(#zz,b){font:600 14.5px Inter,sans-serif!important;font-variant-numeric:tabular-nums}
 @media(max-width:1100px){html body #app .bkhubg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}html body #app .bkhc{grid-column:1/-1;order:-1;margin-bottom:10px}html body #app .bkll .bkrow3.bkmgrw:is(#zz#zz,div){grid-template-columns:300px minmax(0,1fr)!important}}
 /* (JD, Dec 20 eve) ALL MY STUFF, desktop: card + sub-collection carousel on top, Holdings as a table, Totals in a row, then Performance */
-html body .pfw.pfwide.pfall2:is(#zz#zz#zz,div){grid-template-columns:minmax(420px,2fr) minmax(0,3fr);grid-template-rows:none;column-gap:18px;row-gap:0}
+html body .pfw.pfwide.pfall2:is(#zz#zz#zz,div){grid-template-columns:minmax(440px,9fr) minmax(0,11fr);grid-template-rows:none;column-gap:18px;row-gap:0}
 html body .pfw.pfwide.pfall2>.crumb:is(#zz#zz#zz,p){grid-column:1/-1;grid-row:1}
 html body .pfw.pfwide.pfall2>.pfb:is(#zz#zz#zz,section){grid-column:1;grid-row:2;align-self:stretch}
 html body .pfw.pfwide.pfall2>.pfcar:is(#zz#zz#zz,section){grid-column:2;grid-row:2;align-self:stretch;min-width:0}
@@ -11119,6 +11119,15 @@ html body #app .pfall2 .pfth>:nth-child(7):is(#zz#zz,*){justify-self:center;text
  html body #app .hubvw>.hubvt>:last-child:is(#zz#zz#zz#zz#zz#zz,*){margin-right:auto!important}
  html body #app .hubvw>.hubvt>*{flex:none!important}
  html body #app .hubcard>.sec.cats-sec+.sec.cats-sec:is(#zz#zz#zz#zz#zz#zz,section){margin-top:34px!important}}
+/* (JD, Dec 23 20:06) phones: a tab's bar (1D…1Y, For sale…, the ruler) is laid over the card, so it hid the card's own border at the
+   sides; the border is drawn again over everything in the card */
+@media(max-width:760px){html body #app .hotb.mpb:is(#zz#zz#zz,div){position:relative}
+ html body #app .hotb.mpb:is(#zz#zz#zz,div)::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.16),rgba(255,255,255,.16));pointer-events:none;z-index:20}}
+/* (JD, Dec 23 20:07) the lots search: twice the room, and its field takes the bar's own colour */
+html body #app #bkmgr .bmbar:not(.cbar) .bmq:is(#zz#zz,label){flex:0 1 280px!important;max-width:280px!important;min-width:140px}
+html body #app .bmq input:is(#zz#zz,input){background:transparent!important;box-shadow:none!important}
+/* (JD, Dec 23 20:08) phones, dark: collection and basket item rows in the Trends rows' colour */
+@media(max-width:760px){html:not([data-theme=light]) body #app .pflist>.pfr:is(#zz#zz#zz#zz#zz,div){background-color:light-dark(#1D2A4B,#1D2A4B)!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -19093,7 +19102,7 @@ function bkMgrShell(A,ac,n,sp,up,chg,pct){const id=esc(A?A.id:'mystuff'),L=ac.li
    ${n?`<div class="bkhcb bka2b"><button type="button" class="bka2o" data-stperf="1">${I_PFST}Stats</button><button type="button" class="bka2o" data-stsell="1">${I_PFMG}Manage</button><button type="button" class="bka2o add" data-stadd="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button></div>`:`<div class="bkhcb bka2b"><button type="button" class="bka2s" data-stadd="1">＋ Add what you own</button></div>`}</div>
   <div class="bkwing r" data-wing="r"><p class="bkwh">Who wants it</p>${n?'<p class="bkwq">Working it out…</p>':'<p class="bkwq">Buyers, demand and recent sales for your things show here.</p>'}</div>
   <div class="bkhvs" data-wing="vs" hidden></div></div></section>
- <section class="bkll" aria-label="My Baskets and Listings"><div class="bkmh2 bkllh"><h2>My Baskets and Listings</h2><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New Sell Lot</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New Want Lot</button></span></div>
+ <section class="bkll" aria-label="My Baskets and Listings"><div class="bkmh2 bkllh"><h2>Manage My Baskets and Listings</h2><span class="bmnew"><button type="button" class="bknew2 bms" data-newcoll="1">＋ New Sell Lot</button><button type="button" class="bknew2 bmw" data-newwant="1">＋ New Want Lot</button></span></div>
  <div class="bkrow3 bkmgrw"><section class="bkcol bkc1"><div class="bmcards" role="tablist" aria-label="What to show"></div></section>
  <section class="bkcol bmright"><div class="bmbox" id="bkmgr"></div></section></div></section>`}
 /* the wings: the collection's own tiles (as on its page), three a side, and You vs your markets under them */
