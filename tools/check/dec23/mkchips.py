@@ -1,4 +1,4 @@
-# (JD, Dec 23 15:46) market chips: Add sheet with none / two markets ticked (kinds list follows them), ✕ takes one off; Search page chips.
+# (Dec 24 colour list: the keyboard Done button is the inverse fill, t1 with --n-on text) (JD, Dec 23 15:46) market chips: Add sheet with none / two markets ticked (kinds list follows them), ✕ takes one off; Search page chips.
 exec(open('/tmp/bk/bx.py').read().split('\ntag=')[0])
 from PIL import Image
 F=[];S=[]
@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         pg.focus('#mkq');pg.wait_for_timeout(900)
         kd=pg.evaluate("()=>{const b=document.getElementById('kbdone');if(!b||b.hidden)return null;const r=b.getBoundingClientRect(),c=getComputedStyle(b);return [Math.round(r.top),Math.round(r.right),innerHeight,innerWidth,c.backgroundColor,c.color,c.fontWeight]}")
         print(' done btn',kd)
-        if not kd or kd[0]<innerH*0.4 if False else (not kd or kd[0]<300 or kd[4]!='rgb(255, 255, 255)' or kd[5]!='rgb(0, 0, 0)'):F.append(('kbdone',kd))
+        if not kd or kd[0]<innerH*0.4 if False else (not kd or kd[0]<300 or kd[4]!=('rgb(14, 21, 36)' if light else 'rgb(231, 233, 238)') or kd[5]!=('rgb(255, 255, 255)' if light else 'rgb(14, 21, 36)')):F.append(('kbdone',kd))
         shot(pg,0,844)
         pg.evaluate("document.activeElement.blur()");pg.wait_for_timeout(300)
         g=pg.evaluate("()=>{const l=document.querySelector('.admkrow>label').getBoundingClientRect(),c=document.querySelector('.admkrow>[data-mkadd]').getBoundingClientRect();return [Math.round(c.left-l.right),Math.round(l.height),Math.round(c.height)]}")

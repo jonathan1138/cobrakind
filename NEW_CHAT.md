@@ -25,10 +25,10 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 | What | Where |
 |---|---|
-| The app | `index.html`, one file (~2.7 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
+| The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798120457-0334** (Dec 24 07:40, markets chat). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798134044-8801** (Dec 24 11:40, UI chat: colour revamp). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -41,9 +41,10 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
    `cd /home/claude/cobrakind && (pgrep -f "http.server 8765" >/dev/null || (nohup python3 -m http.server 8765 >/dev/null 2>&1 &))`
    If a check prints `ERR_CONNECTION_REFUSED` or a navigation timeout to localhost:8765, start it again and rerun.
 2. **Edit** with small Python scripts: replace an exact anchor and **assert the count is 1**. If an anchor finds 0, re-grep and re-anchor; never loosen the assertion.
-   - **New CSS goes just before the `/* ===== FONT GUARD (JD, Dec 20)` block.** The FONT GUARD must stay the last rules before `</style>`.
+   - **Colours: only the tokens** (`var(--n-*)` / `var(--x-*)`, list in `docs/COLOURS.md`). No hex, no `light-dark()` literals, no gradients on surfaces, no blur, no `html[data-theme=light]` colour rules: the tokens switch with the mode by themselves. Pictures/drawings are the only exception (and keep their own colours).
+   - **Page-part styles from approved mocks live in `tools/theme/standard.css`**; edit that file and run `python3 tools/theme/apply_standard.py` (writes it between the `/*CK-STANDARD*/` markers just before the FONT GUARD). Other new CSS also goes just before the `/* ===== FONT GUARD (JD, Dec 20)` block; the FONT GUARD stays the last rules before `</style>`.
    - Comment every block `/* (JD, Dec 20) why */`. Give the rightmost part of a selector an id, class or tag (CSS speed).
-   - **After any CSS edit run `python3 tools/theme/ld_compile.py index.html`** (wraps new colours as light-dark(); safe to re-run). Colours set from scripts as styles go through `LD(c)`.
+   - `ld_compile.py` is only for pictures/drawings now (art colours written in dark values). Colours set from scripts as styles go through `LD(c)`.
    - Don't put a multi-argument `:is(a,b)` as the only class/tag in a selector's last part (Chrome then tries it on every element): write `.x:is(#zz#zz,div)` with a real class, or one-argument `:where(.x)`. `tools/style/sel_bucket.py` did this for the whole sheet once (don't re-run it blindly; see HANDOFF Dec 22 night).
    - Grep before using a class or function name: many short names are taken (`.pftr`, `.pft2`, `.bkhub`, `.mrow`, `.lv`, `card`, `home`, `PH`…). Collisions have bitten several times.
 3. **Syntax check (all scripts):**
@@ -80,10 +81,13 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Fonts (JD, firm)**
 - **Titles and figures are Inter. Never Space Grotesk there** ("bad fonts", raised three times). The FONT GUARD forces Inter inside `.bkw2 / .pfw / .bkx` and the basket sheets (except cover art `.hasdrw`/svg and the hero banner `h1`); `dec20/fonts.py` fails if Space Grotesk appears on those pages. Any Space Grotesk stack left elsewhere must at least fall back to Inter (`'Space Grotesk',Inter,sans-serif`); ~140 older rules (hero banners) still use it, offered to convert, not asked for yet.
 
-**Colours and themes**
-- Navy page `--pg #0E1524`; risen cards `#18223a` dark / white light.
-- **Light mode (since Dec 22 night) has no page flip.** Every colour in the CSS is `light-dark(LIGHT, DARK)`: `tools/theme/ld_compile.py` makes LIGHT exactly what the old full-page invert + hue-rotate made of DARK. CSS is still written in dark values: **after any CSS edit run `python3 tools/theme/ld_compile.py index.html`** (it only wraps colours not yet wrapped). A light-only rule under `html[data-theme=light]` can be written the old way (a pre-flip value, compiled like the rest) or as `light-dark(TRUE,TRUE)` to give an exact colour. Colours set from scripts as styles go through `LD(c)`; script-set colour variables (`--mc --gt --ac --c --tc --s1 --s2 --g1 --g2 --bd --ec`) stay plain and CSS wraps them where used (JSRAW in the compiler).
-- Pictures, drawings and a few true-colour controls are `color-scheme:dark;filter:none` in light mode (they used to be turned back with `#ckinv`), so their colours are used as written. Hero art, the map canvas and map tiles keep the old flipped look with `filter:url(#ckinv)` (the filter itself is the flip; its region is box-relative, the old 10000px region failed on phones). CSS pictures with colours inside use `var(--lduN)` with a flipped copy for light mode. `brightness()` filters are `var(--ldinv,) brightness(k) var(--ldinv,)` (inverted in light mode). Checks: `tools/theme/lddiff.py light|dark` (screenshots against a reference build, REF=dir) and `tools/style/cssdiff.py REFDIR` (computed styles).
+**Colours and themes (Dec 24 revamp; JD: "minimal look", 60-30-10)**
+- One navy scale from the page navy `#0E1524` (bg, s1 cards, s2 raised, s3 pressed, line, t1/t2/t3 text) plus four accents only: want gold, sell cyan, up green, down red. Light and dark values are chosen pairs, not a flip. Full list and the build tools: `docs/COLOURS.md`.
+- Light mode = the same page with the tokens' light values (`html[data-theme=light]:root{color-scheme:light}`); there are no light-only rules any more. Pictures, drawings, hero art and the map keep their own colours (`color-scheme:dark` rules for them are kept).
+- One filled button per section (accent or t1 fill, `--n-on` text); everything else quiet outlines. Rows are true lists (hairline dividers). No gradients or glows on surfaces; the board's depth bars are the side's faint tint (`--x-want-t`/`--x-sell-t`). Eyebrows grey.
+- List prices: desktop B (price t1 semibold, the "5 wants" / "3 sells" label in its colour); phones C3 (price t1 14px semibold, grey label with a small dot). The board and the post ticket keep coloured prices. Trends/Recent/Top 100 (`.hrow`) and Watchlist do this.
+- Dialogs: scrim `--n-scrim`, solid sheet `--n-dlg` (white / one step above the page), no blur.
+- `brightness()` hover filters are `var(--ldinv,) brightness(k) var(--ldinv,)` (inverted in light mode).
 
 **Pictures (Dec 20, updated Dec 23)**
 - Every real picture (`.hasdrw.rok > img.rimg`) is object-fit contain, centred, never cropped.
@@ -109,19 +113,18 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **A LOT = one basket, one price, sells only whole.** "Piece it out" = each item its own listing in its own market. A lot has one main market.
 - Tags and sub-collections on All my stuff items.
 
-**Card colours (Dec 23 evening, JD picked each; don't change without asking)**
-- **All my stuff card** (its page `.pfw.isall>.pfb`, Baskets hub `.bkhubg>.bkhc`, phone `.bkall2`, home sample `.hmcmp2 .all`): Deep Teal `#0F5262 → #0A2731` with a teal glow at the right edge; light: pale teal `#EEF8F9 → #CCE5EA` with the same glow.
-- **Lot and want-list cards** (`.pfw:not(.isall) .pfb`, home `.hmcmp2 .r.lot`): dark blue `#123a63 → #0b1d36`; light sky `#EAF2FC → #CFE0F6` (⋯ / gear / range chips blue-tinted). Header: "Live · asking $X" (want lists "offering"), the name then "**N Item Lot**" / "N Item Want List" (cyan / gold); unposted baskets "N Items". Buttons Edit lot / Cancel lot (red words, no X) / Add, outlined, equal; Photos / Share live in the ⋯ next to the gear.
-- **Listing head card** (`.ppw .ppg .pphead.pphero`, want = `.want`): glow only in the **upper right**, gold for wants, cyan for sells. Dark: navy `#26375F → #0A0F20` at 200deg (option B), glow .42. Light: light grey `#F2F3F5 → #E3E5E9`, glow .40 (option C). Mocks: `tools/mock/dec23/postdark`, `postlight`.
-- Item rows inside lots use the Trends top-row colour (`#1D2A4B` dark / white light).
-- Bright green (`light-dark(#00873C,#4ADE80)`) for the ticket's Place want / Place sell button once it can go, and for the phone's bring-the-card-down arrow (`#ckshdn`).
-- Explore's All / Games / Hardware switch (`.xsw`): white selected pill in dark, near-black ink in light.
+**Superseded Dec 24:** the Dec 23 card colours (Deep Teal All my stuff, blue lots, listing glows, bright green arrow/buttons, white/ink Explore switch) were replaced by the colour list: All my stuff is s2 on an s1 card; lots/listing cards s1; `#ckshdn` neutral (s2, t1 chevron); Explore switch s2/s3. Mocks JD approved: `tools/mock/dec24/` (home, market, item, listing, baskets).
 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
 
-**Dec 24 (07:40): Explore by tag** (version 1798120457-0334)
+**Dec 24 (UI chat): colour revamp, whole app** (version 1798134044-8801)
+- Every page, route, dialog and menu on the colour list (tokens at the top of the `<style>`). Light-only rules removed (479 declarations: light mode is now the same page with the tokens' light values), 109 backdrop blurs, 89 shadows, 28 glows, 72 surface gradients gone; 286 dead rules (classes used nowhere) and 197 always-overridden declarations removed. CSS 1.31 MB → 1.19 MB (with the 68 KB standard block).
+- Item page (desktop ≥1024): Post a want / Post a sell to the right of the price bar (JD option A). Listing (phones): title and price above the photo, seller card below (option A). Spread pill hidden on phones (board and listing).
+- Rebuild from scratch: `tools/theme/revamp.sh <commit before the revamp>`; screenshots of every route in four modes: `tools/check/revamp/crawl.py`, `sheet.py`, `audit.py`.
+
+**Dec 24 (07:40): Explore by tag** (version 1798134044-8801)
 - `BYX` (just before the search section) lists, per market slug, the item tags that get a "By X" link in that market's Explore bar. One shared page `viewBy` (route `#by-<market slug>-<tag>`) lists the values with counts; a value opens search filtered to that market and value (`#by-<slug>-<tag>=<value>` jumps straight there; `#in-<slug>` = search inside a market). New tags in the search index: game, tset, rarity, year (Other TCGs); denom, cser, mint, strike, metal (coins); metal, country, year (bullion); fran, year (Funko); year (LEGO). With a market chosen, search's Refine chips show exactly the tags that market's items carry (`srKeys`).
 - Other TCGs' main page now has an Explore bar.
 

@@ -11,11 +11,12 @@ with sync_playwright() as pw:
         L=pg.evaluate("""()=>{const g=document.querySelector('.ghead>.gpost'),f=document.querySelector('.ghead>.figs'),a=document.querySelector('.ghead>.hasdrw'),r=e=>e.getBoundingClientRect();
           return {g:!!g,above:g&&r(g).bottom<=r(f).top+1,right:g&&r(g).left>=r(a).right-1,w:[...g.children].map(x=>Math.round(r(x).width)),dpact:!!document.querySelector('.dpb:not(.rvb)>.dpact'),map:!!document.querySelector('.dpb:not(.rvb)>.dph>.spine .mapcta')}}""")
         t='phone' if phone else 'desk'
-        ok(L['g'] and L['above'],t+' buttons sit above the price bar '+str(L))
+        if phone:ok(L['g'] and L['above'],t+' buttons sit above the price bar '+str(L))
         if not phone:
             ok(L['right'],'desk buttons in the right column')
-            tp=pg.evaluate("(()=>{const r=e=>e.getBoundingClientRect();return [Math.round(r(document.querySelector('.ghead>.gpost')).top),Math.round(r(document.querySelector('.ghead>.hasdrw')).top),Math.round(r(document.querySelector('.ghead>.gpost')).right),Math.round(r(document.querySelector('.ghead>.figs')).right)]})()")
-            ok(abs(tp[0]-tp[1])<=1 and abs(tp[2]-tp[3])<=2,'desk buttons in the upper right corner, level with the picture '+str(tp))
+            # (JD, Dec 24 option A) desktop: the buttons sit at the right end of the price bar's row
+            tp=pg.evaluate("(()=>{const r=e=>e.getBoundingClientRect();const g=r(document.querySelector('.ghead>.gpost')),f=r(document.querySelector('.ghead>.figs'));return [Math.round(g.left),Math.round(f.right),Math.round(g.top),Math.round(g.bottom),Math.round(f.top),Math.round(f.bottom)]})()")
+            ok(tp[0]>=tp[1] and tp[2]<tp[5] and tp[3]>tp[4],'desk buttons to the right of the price bar, on its row '+str(tp))
         ok(not L['dpact'] and L['map'],t+' board has no I want this row; Map beside Spread')
         ok(max(L['w'])<(200 if phone else 240),t+' buttons only as wide as their words '+str(L['w']))
         # crossing want
