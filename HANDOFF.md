@@ -4342,3 +4342,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 ## Dec 23 19:16-19:20 (artifact 1798075410-141c)
 - Desktop market tabs: bars 38px in 44px tracks (ruler ::before 44 / lens 38, .mptf, .mplseg/.mprvsw, .mpfil selects), Trends .hwk two lines, titles nowrap+ellipsis (.bkext .lott .mktx>b .mph2), items :active press. Items picked in a market panel slide in (navNext.mk -> routePush on desktop).
 - Desktop baskets All my stuff card: the picture grid (.bkhcph) removed cleanly (markup, CSS, ph/sl/strip vars).
+- 19:18-19:24 (artifact 1798075822-741d): Sell some New lot grey; manager lot rows as Trends-style cards; light manager panel #F5F5F7; Add sheet 12px under search row, Save green when enabled; desktop Public/Private plain switch.
