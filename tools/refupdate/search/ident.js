@@ -88,9 +88,12 @@ const COPY=/temu|aliexpress|alibaba|dhgate|wish\.com|shein|joom/i;
 /* old cartridges are copied a lot: an unknown shop far below the shops that check their stock is taken for a copy */
 const KNOWN=/gamestop|dk ?oldies|lukie|estarland|jj ?games|cave ?gamers|cap.?n games|retro games plus|game over|ebay/i;
 
+/* below this a listing is a part, a toy or a copy, whatever its title says (the Dec 24 test: a $16 "Indiana Jones pinball", $19 to $51 "Rivendell"s).
+   Counted from our own estimate, so it only applies where that is high enough to mean something */
+const FLOOR={pinball:x=>Math.max(250,x.val*.15),arcade:x=>Math.max(250,x.val*.3),lego:x=>x.val>=100?x.val*.2:0,phones:x=>x.val>=60?x.val*.25:0,hw:x=>x.f.k==='console'?x.val*.25:0,cars:x=>x.val*.15,sealed:x=>x.val>=100?x.val*.15:0,pokemon:x=>x.val>=100?x.val*.15:0,magic:x=>x.val>=100?x.val*.05:0,tcg:x=>x.val>=100?x.val*.05:0};
 /* listings of one item → {used,cib,new}: each {p,n,s} or missing, plus why others were dropped. opt.skip(store) leaves stores out */
 function price(rows,x,opt={}){const why={},keep=[],seen=new Set(),no=w=>{why[w]=(why[w]||0)+1};
- rows.forEach(l=>{if(!(l.p>0))return no('no price');if(same(l.s,OFF)||(opt.off||[]).some(o=>String(l.s).toLowerCase().includes(o)))return no('store left out');if(opt.skip&&opt.skip(l.s))return no('store left out');if(COPY.test(l.s))return no('likely copy');const w=matches(l.t,x,l.p);if(w)return no(w);const k=store(l.s)+'|'+N(l.t)+'|'+l.p;if(seen.has(k))return no('twice');seen.add(k);keep.push({...l,st:store(l.s),...cond(l,x)})});
+ rows.forEach(l=>{if(!(l.p>0))return no('no price');if(same(l.s,OFF)||(opt.off||[]).some(o=>String(l.s).toLowerCase().includes(o)))return no('store left out');if(opt.skip&&opt.skip(l.s))return no('store left out');if(COPY.test(l.s))return no('likely copy');const w=matches(l.t,x,l.p);if(w)return no(w);if(FLOOR[x.m]&&l.p<FLOOR[x.m](x))return no('part or copy price');const k=store(l.s)+'|'+N(l.t)+'|'+l.p;if(seen.has(k))return no('twice');seen.add(k);keep.push({...l,st:store(l.s),...cond(l,x)})});
  if(x.m==='games'){const T=keep.filter(l=>l.c==='used'&&KNOWN.test(l.s));if(T.length){const t=med(T.map(l=>l.p));for(let i=keep.length-1;i>=0;i--){const l=keep[i];if(l.c==='used'&&!KNOWN.test(l.s)&&l.p<t*.65){keep.splice(i,1);no('likely copy')}}}}
  const out={why,kept:keep};for(const c of ['used','cib','new']){let L=keep.filter(l=>l.c===c);if(L.length>=3){const m=med(L.map(l=>l.p));const K=L.filter(l=>l.p>=m*.5&&l.p<=m*2);if(K.length<L.length)why['far off']=(why['far off']||0)+L.length-K.length;L=K}/* two prices that far apart: no telling which is right */
   if(L.length===2&&Math.max(L[0].p,L[1].p)>3*Math.min(L[0].p,L[1].p)){why['do not agree']=2;L=[]}if(!L.length)continue;
