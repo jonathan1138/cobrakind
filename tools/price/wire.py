@@ -34,7 +34,7 @@ const refB=(page,cond,est)=>{const T=refTrades();if(!T.size)return est;const L=T
 /* CARDREF 'market': cards and sealed products still carry TCGplayer's price in the data files; 'estimate': tools/price/build.js --cards has put ours in */
 const CARDREF='market';
 /* the listing average behind an item page, if the monthly update has one: page → market and item key */
-const REFPG=[[/^g-(.+)$/,'games'],[/^hw-(.+)$/,'hw'],[/^pm-(\\d+)$/,'pinball'],[/^arc-(.+)$/,'arcade'],[/^hh-(.+)$/,'handheld'],[/^phone-(.+)$/,'phones'],[/^fk-(\\d+)$/,'funko'],[/^fxi-(\\d+)$/,'funko_more'],[/^pkmn-(.+)$/,'pokemon'],[/^lgs-(.+)$/,'lego'],[/^lgf-(.+)$/,'lego_figs'],[/^car-(.+)$/,'cars']];
+const REFPG=[[/^g-(.+)$/,'games'],[/^hw-(.+)$/,'hw'],[/^pm-(\\d+)$/,'pinball'],[/^arc-(.+)$/,'arcade'],[/^hh-(.+)$/,'handheld'],[/^aup-(.+)$/,'a1up'],[/^phone-(.+)$/,'phones'],[/^fk-(\\d+)$/,'funko'],[/^fxi-(\\d+)$/,'funko_more'],[/^pkmn-(.+)$/,'pokemon'],[/^lgs-(.+)$/,'lego'],[/^lgf-(.+)$/,'lego_figs'],[/^car-(.+)$/,'cars']];
 /* these two change monthly, so they skip the phone's saved copy of the catalog (CKDV) */
 const refFile=n=>fetch('data/ref/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const refLive=o=>{const h=dealKey(location.hash);for(const [re,m] of REFPG){const x=re.exec(h);if(x){const e=o.eds&&o.eds.length?o.eds[st.ed]:'';return m==='pinball'&&e&&REFP.live(m,x[1]+'~'+e)||REFP.live(m,m==='cars'?x[1]+':'+parseInt(e):x[1])}}return null};
@@ -86,6 +86,7 @@ cut("const ABASE=y=>", "function arcMarket(", """function arcFair(m,ei){const ke
 rep("const fair=arcFair(m,ei)*ACM[ci];", "const eds=arcEds(m),fair=refB('arc-'+m.k,(eds.length>1?eds[ei||0]+', ':'')+ACL[ci],arcFair(m,ei)*ACM[ci]);")
 # handhelds
 cut("const HBASE=m=>", "function hhMarket(", "const hhFair=m=>m._f||(m._f=REFP.est('handheld',{k:m.k,mf:m.mf,y:m.y,disp:m.disp,form:m.form,pr:m.pr},HFAME[m.k]||HFAME[m.par],m.k));\n")
+if 'async function auData()' in s: rep(",fair=auFair(m)*AUCM[ci];", ",fair=refB('aup-'+m.k,AUCL[ci],auFair(m)*AUCM[ci]);")
 rep("const fair=hhFair(m)*HCM[ci];", "const fair=refB('hh-'+m.k,HCL[ci],hhFair(m)*HCM[ci]);")
 # phones
 cut("const PNLAUNCH=m=>", "const pnSealed=m=>", """function pnFair(m,ei){const key=ei||0;m._f=m._f||[];if(m._f[key]!=null)return m._f[key];

@@ -22,6 +22,8 @@ publish the changed files in data/mtg, data/otcg and the two sealed files as wel
 Trial merge on Dec 23 with main at b367f7d: every script wired cleanly; err, err_light, swipeback, push, fonts, dealbtn clean.
 
 ## Arcade1Up market (JD asked Dec 24)
-Ready on this branch: `data/arcade1up.json` (162 machines in 16 lines; 137 confirmed from a source, 25 marked 0 still to confirm), its list and build script in `tools/arcade1up/`,
-a price formula (`F.a1up`), first estimates (`data/ref/a1up.json`) and its place in the `best` search run.
-Not made yet: the market's screens in the app (module and wiring script, like `tools/handheld/`) and pictures. Nothing touches `index.html`.
+`data/arcade1up.json` (162 machines in 16 lines; 137 confirmed from a source, 25 marked 0 still to confirm), its list, build script, screens (`arcade1up.js`), wiring and test in `tools/arcade1up/`,
+a price formula (`F.a1up`), first estimates (`data/ref/a1up.json`) and its place in the `best` search run. No photos yet: every machine has a drawn picture by type.
+Merge order: `tools/arcade1up/wire.py` ("wired 46 hooks") BEFORE `tools/price/wire.py`, then `tools/search/build_index.py` (its search list), then
+`CKROOT=$PWD python3 tools/arcade1up/tests/smoke.py` (FAILS 0). Publish `data/arcade1up.json`, `data/markets.json`, `data/search_idx.json`.
+Trial on Dec 24 with main at 5be6a78 (LEGO, coins, other TCGs and handheld already in, so only these two scripts are needed): both wire cleanly; err, err_light, swipeback, push clean.
