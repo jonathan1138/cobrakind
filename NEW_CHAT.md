@@ -1,4 +1,4 @@
-# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 14:30 CT)
+# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 16:45 CT)
 
 Paste this file into a new chat, or attach it. **Two chats work on this at once** (a UI chat and a markets chat): run `git pull origin main` before editing, and check `get_artifact`'s version right before every publish. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
@@ -15,7 +15,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **Reviews** mode: Good Stuff / Ugh, "Positive N" / "N Negative" (green / rose).
 - Members post wants and sells, message, offer, counter, trade, agree a deal, meet, pay, rate. **Cobrakind never takes or holds money.**
 
-**Live markets:** retro and modern video games (~64k) plus hardware; handheld electronic games (399); pinball (~6,300); arcade (4,985); cars; phones (9,808); Funko Pop (19,026 Pops, 14,412 photos) + 14 other Funko lines; Pokémon (20,776 cards, 177 sets, 2,992 sealed products, complete-set markets); Magic (1,008 sets, 3,858 sealed); **Other TCGs** (18 games, 198k cards); **LEGO** (18,468 sets, 17,435 minifigures); **US coins** (3,037 in 50 series); **Bullion** (18 programs); jobs; member markets (m/handle); **Baskets** (lots and want lists) and **collections** on profiles.
+**Live markets:** retro and modern video games (~64k) plus hardware; handheld electronic games (2,597); pinball (~6,300); arcade (4,985); cars; phones (9,808); Funko Pop (19,026 Pops, 14,412 photos) + 14 other Funko lines; Pokémon (20,776 cards, 177 sets, 2,992 sealed products, complete-set markets); Magic (1,008 sets, 3,858 sealed); **Other TCGs** (18 games, 198k cards); **LEGO** (18,468 sets, 17,435 minifigures); **US coins** (3,037 in 50 series); **Bullion** (18 programs); jobs; member markets (m/handle); **Baskets** (lots and want lists) and **collections** on profiles.
 
 **How it's built:** static, **no backend**. Prices, people, distances and history are sample data (sealed-product names/contents/prices come from TCGplayer via tcgcsv.com). Member data lives in localStorage; a few shared bits (views, image settings) use the artifact db.
 
@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798147600-8dd4** (Dec 24 15:26, UI chat: Set Ref Price). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798152020-8a9c** (Dec 24 16:40, UI chat: handheld2 merged). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -84,6 +84,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Colours and themes (Dec 24 revamp; JD: "minimal look", 60-30-10)**
 - One navy scale from the page navy `#0E1524` (bg, s1 cards, s2 raised, s3 pressed, line, t1/t2/t3 text) plus four accents only: want gold, sell cyan, up green, down red. Light and dark values are chosen pairs, not a flip. Full list and the build tools: `docs/COLOURS.md`.
 - Light mode = the same page with the tokens' light values (`html[data-theme=light]:root{color-scheme:light}`); there are no light-only rules any more. Pictures, drawings, hero art and the map keep their own colours (`color-scheme:dark` rules for them are kept).
+- **A chosen chip or switch is filled: `--n-t1` with `--n-on` words, both modes, everywhere you pick something** (JD Dec 24; one rule at the end of `standard.css`; `dec24/picked.py` measures it). Page rulers, tabs and This market / Reviews keep their quieter look. **Only the colour list, never other colours** (JD, again Dec 24).
 - One filled button per section (accent or t1 fill, `--n-on` text); everything else quiet outlines. Rows are true lists (hairline dividers). No gradients or glows on surfaces; the board's depth bars are the side's faint tint (`--x-want-t`/`--x-sell-t`). Eyebrows grey.
 - List prices: desktop B (price t1 semibold, the "5 wants" / "3 sells" label in its colour); phones C3 (price t1 14px semibold, grey label with a small dot). The board and the post ticket keep coloured prices. Trends/Recent/Top 100 (`.hrow`) and Watchlist do this.
 - Dialogs: scrim `--n-scrim`, solid sheet `--n-dlg` (white / one step above the page), no blur.
@@ -119,6 +120,17 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
 
+**Dec 24 16:40: handheld2 merged** (version 1798152020-8a9c): Handheld is 2,597 games from 249 makers (2,198 from the Handheld Museum, facts only, credited). New keys start with `hm`; facts gain Power and Original price, plus Other versions and a museum link. CKDV ck-data-10.
+
+**Dec 24 15:49-16:31 (UI chat)** (versions 1798148964-6afe, 1798150804-9b40, 1798151494-7c04; checks `dec24/{refprice,bkfold,picked,phonefix}.py`)
+- **Item pop-up in All my stuff**: a strip of actions, the same list as the swipe tray (`itActs`, `actB`, `itActOn`): Photo, Paid price, Ref price, Listing, Sell, Remove. The facts under it are plain text. The ref price sheet explains what it is for.
+- **Baskets (phone)**: For sale lots, Want list lots, Selling, Wants (`bkGrp`) and Explore fold from their labels and stay folded.
+- **No "or better"**; top coin grades read "MS-65 and up" / "PR-69 and up" (a grade range, not a want's wording). Chips in sheets start at the left.
+- **Selected chips and switches are filled** (section 4).
+- **Listing opened from the map scrolls**: the touch lock took the inert map picture kept for the swipe back for an open pop-up; it now skips `inert`.
+- **Messages to chat slide** drew the chat 157px high: iPhone Safari still measured from the old scroll. `ckPic` takes off whatever the sticky header's top reads. Waiting on JD's iPhone.
+- Board header on phones is three columns (Sellers at the right edge).
+
 **Dec 24 15:26 (UI chat)** (version 1798147600-8dd4; check `dec24/refprice.py`)
 - **Set Ref Price** in All my stuff: your own reference price per item (item field `refp`) in place of the market's fair value. Tap the value in a holding's row, the ⋯ menu, or "My ref price" in the item pop-up. Same sheet as the price paid (`openPaid` with `rp:1`, `setRefP`); "Use Market Price" clears it; rows show "My ref".
 - `bkCalc(c,I,1)` applies it, only for the owner's Baskets page and collection page (`x.fair` = yours, `x.mfair` = market's). Never pass 1 for listings, lots, profiles or search: they must show the market's value.
@@ -128,7 +140,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **Live sections first ("for now")**: groups holding a live market come first on every Markets tab, the Aggregator and the interests picker (`liveFirst` / `grpRank` in `tabDoms`). Collectibles: `GRP1` = Video games, Trading cards, Funko, Toys; then Coins, then the rest in `data/markets.json` order. Member markets don't count as live. A new live market moves its group up by itself.
 
 **Dec 24 14:29 (UI chat)** (version 1798144189-ece9; check `dec24/condfilt.py`)
-- **Condition line** on every board row, own rows too, any condition picked (`cd()` in `l2Depth`, `.dpcd`): desktop "Complete in box or better", phone "Complete in box+"; distance and stars under it.
+- **Condition line** on every board row, own rows too, any condition picked (`cd()` in `l2Depth`, `.dpcd`), exactly the condition the person set (no "or better" anywhere, JD 15:43); distance and stars under it.
 - **Holdings Filters**: Showing, Basket and Price paid each filter on their own and work together (`PFF` / `PFON`, `PT.sh`, `PT.lot`, `PT.pd`; the single `PT.f` is gone), Markets is a two-column checklist. The active-filter chips have their own row, so the pop-up no longer moves.
 - **Collection card time frame** (`bkRngH` / `bkRngOn`, `PFRL` labels): "past month" on the Baskets page card and beside the My Stuff heading (desktop, 14:42) is one drop-down, kept in step (week, month, 3 months, year, since 2023), shared with All my stuff's range (`st.pfRange`); the change, line, heading, side figures and You vs your markets follow.
 - Drop-downs whose words are drawn separately: wrap the select in `.srselw` (tap opens the app's list; `smallSelects` leaves it alone).
@@ -233,7 +245,7 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 ## 7. Gotchas
 
 - **Two chats publish.** Pull first; re-check `get_artifact` right before `publish_files`; if the version moved, pull again and re-test.
-- **CKDV** (currently `ck-data-9`) is the data cache key: bump it whenever any `data/*.json` changes, or phones keep old data.
+- **CKDV** (currently `ck-data-10`) is the data cache key: bump it whenever any `data/*.json` changes, or phones keep old data.
 - After changing any item's tags or titles, **rebuild search**: `python3 tools/search/build_index.py` (~5 min), then publish `data/search_idx.json` with index.html. Phones keep the old page until reloaded (JD saw "10,939 Pops" until a refresh).
 - Market code for Other TCGs / LEGO / coins / bullion / Funko / handheld was spliced in by `tools/<market>/wire.py` (already run): **edit index.html directly; don't re-run wire.py**.
 - Funko photos: `data/art/funko.json` values are 1 (photo under the Pop's own id) or another id (shared photo of a folded duplicate); `fkObj` reads both. Don't revert to `${m.i}` only.
@@ -268,7 +280,6 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 - Whether wide console photos may crop slightly to fill (offered), whether drawn thumbnails should stretch to fill like photos, whether the light-mode ruler blue should go darker.
 - Fair value: all sample formulas except Magic (Scryfall USD) and sealed (TCGplayer market price). JD asked where it comes from; PriceCharting (paid) was suggested for games/consoles. Nothing decided.
 - Ribbons (For sale / Wanted) on the listing's big photo: JD said they were missing; tags show on shelves and the listing card corner. Asked whether he wants one on the big seller photo.
-- iPhone Messages → chat slide draws the chat shifted up over the header (open, WebKit only).
 
 **Waiting on JD's iPhone (can't reproduce here)**
 0. Check the back swipe (no jump) and keyboard on every field on his iPhone.

@@ -4421,3 +4421,6 @@ JD: "swap funko with comic books. Toys after Funko (where music is). ie put live
 
 ### Dec 24 15:26 (UI chat) — Set Ref Price (artifact 1798147600-8dd4)
 JD: "In my collections, lets add a Set Ref Price function incase the ref price we have from the market is not what the user wants." See NEW_CHAT.md section 5. Checks: err, err_light, dec20/fonts, dec16/swipeback, dec24/condfilt, new dec24/refprice; a row swipe that starts on the value still opens the tray.
+
+### Dec 24 15:49-16:40 (UI chat) — action strip, folding, conditions, selected chips, three phone fixes, handheld2 merge (artifacts 1798148964-6afe, 1798150804-9b40, 1798151494-7c04, 1798152020-8a9c)
+What and why: NEW_CHAT.md section 5. Selected chips: measured first (almost every chosen control was about 1.1:1 against its neighbour), now t1/on like List / Preview; the older per-place grey rules in standard.css are gone. Phone fixes proved against 3ac8c93 with dec24/phonefix.py (old code fails all three). Merge: origin/handheld2 5024818, no conflicts, search list rebuilt (293,066 items, same file), func FAILS 0, smoke only pictures the sandbox can't load. Checks: err, err_light, dec20/fonts, dec16/swipeback, push, liveback, mptabs, dec19/exswipe, dec24/*. dec20/rowkeep fails the same on 3ac8c93 here.
