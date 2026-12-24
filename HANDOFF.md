@@ -4325,3 +4325,4 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 
 ## Dec 23 18:00 — mock: check the board first (crossing want)
 One sheet, only when a new want would cross: sellers at or under the price, "This one" sends a request at their price (want held, not posted), or "Post my want" with optional reasons ("passed on 3 lower"). Phone + desktop, dark + light: tools/mock/dec23/crosscheck/. Not built.
+- 18:14 JD wording: "3 sellers are already listed better than the price you asked for / Check them out:", "I checked... None of these are what I want because: (Optional)" chips, then "Your want:" row laid out like the sellers with "Just post my want".

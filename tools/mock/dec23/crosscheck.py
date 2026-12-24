@@ -10,15 +10,26 @@ const sv=document.querySelector('#app .drwov svg');const art=sv?sv.outerHTML.rep
 const S=[['Tom W.','37 mi','★3','Complete in box','Priced to sell, can deliver nearby',228,4],['Raj D.','40 mi','★4','Complete in box','Box has light shelf wear',260,6],['Sam T.','58 mi','★1','Complete in box','From my collection',245,2]].sort((a,b)=>a[5]-b[5]);
 const ov=document.createElement('div');ov.setAttribute('style',`position:fixed;inset:0;z-index:9999;background:${C.dim};backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;${phone?'align-items:flex-end':'align-items:center;justify-content:center'};font-family:Inter,sans-serif;color:${C.tx}`);
 const pill=(t,on)=>`<span style="display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:16px;font:500 13px Inter;background:${on?C.chipb:C.chip};box-shadow:inset 0 0 0 1px ${C.chipb}">${t}</span>`;
-const thumb=(n,sz)=>`<span style="position:relative;display:block;flex:none;width:${sz}px;min-width:${sz}px;height:${sz}px;border-radius:10px;overflow:hidden;background:#000">${art}<b style="position:absolute;right:3px;bottom:3px;font:600 10px Inter;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:1px 5px">${n}</b></span>`;
+const thumb=(n,sz)=>`<span style="position:relative;display:block;flex:none;width:${sz}px;min-width:${sz}px;height:${sz}px;border-radius:10px;overflow:hidden;background:#000">${art}${n?`<b style="position:absolute;right:3px;bottom:3px;font:600 10px Inter;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:1px 5px">${n}</b>`:''}</span>`;
 const pick=`display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:18px;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px ${C.buy};color:${C.buy};font:700 14px Inter;white-space:nowrap`;
-const head=`<div style="display:flex;align-items:center;gap:8px;font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:${C.mu}"><span style="width:8px;height:8px;border-radius:4px;background:${C.buy}"></span>Your want · $265 · Complete in box</div>
-<h2 style="margin:8px 0 6px;font:700 20px/1.25 Inter">3 sellers are already at or under $265</h2>
-<p style="margin:0 0 14px;font:400 13.5px/1.45 Inter;color:${C.mu}">Before your want goes on the board, take a look. Pick one to send a request at their price, or post your want as it is.</p>`;
-const foot=`<div style="margin-top:16px;padding-top:14px;border-top:1px solid ${C.ln}">
-<p style="margin:0 0 8px;font:600 13px Inter">None of these? <span style="font-weight:400;color:${C.mu}">Tell us why (optional)</span></p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">${pill('Condition')}${pill('Too far',true)}${pill('Photos')}${pill('The seller')}${pill('Other')}</div>
-<button style="width:100%;height:50px;border-radius:25px;border:0;background:${C.buy};color:${C.buyt};font:700 16px Inter">Post my want at $265</button>
+const head=`<h2 style="margin:4px 0 4px;font:700 20px/1.25 Inter;${phone?'':'padding-right:40px'}">3 sellers are already listed better than the price you asked for</h2>
+<p style="margin:0 0 12px;font:500 14px Inter;color:${C.mu}">Check them out:</p>`;
+const go=`display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:20px;border:0;background:${C.buy};color:${C.buyt};font:700 14px/1.1 Inter;text-align:center`;
+const mine=phone?`<div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:${C.row};box-shadow:inset 0 0 0 1.5px ${C.buy}">${thumb('',58)}
+ <div style="flex:1;min-width:0"><b style="font:700 17px Inter;color:${C.buy}">$265</b>
+ <div style="font:600 13.5px Inter;margin-top:2px">JD <span style="font-weight:400;color:${C.mu}">· you · Milwaukee</span></div>
+ <div style="font:400 12.5px Inter;color:${C.mu};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Complete in box · Cash, can meet</div></div>
+ <button style="${go};width:96px;height:46px;border-radius:23px">Just post my want</button></div>`
+:`<table style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0"><colgroup><col style="width:72px"><col style="width:100px"><col><col style="width:92px"><col style="width:178px"></colgroup><tr style="background:${C.row}">
+ <td style="padding:8px 10px;border-radius:12px 0 0 12px;width:60px;box-shadow:inset 1.5px 1.5px 0 0 ${C.buy},inset 0 -1.5px 0 0 ${C.buy}">${thumb('',52)}</td>
+ <td style="padding:8px 10px;box-shadow:inset 0 1.5px 0 0 ${C.buy},inset 0 -1.5px 0 0 ${C.buy}"><b style="font:600 14px Inter">JD</b><div style="font:400 12.5px Inter;color:${C.mu}">You</div></td>
+ <td style="padding:8px 10px;font:400 13px Inter;box-shadow:inset 0 1.5px 0 0 ${C.buy},inset 0 -1.5px 0 0 ${C.buy}"><div>Complete in box</div><div style="color:${C.mu};font-size:12.5px">Cash, can meet</div></td>
+ <td style="padding:8px 10px;white-space:nowrap;box-shadow:inset 0 1.5px 0 0 ${C.buy},inset 0 -1.5px 0 0 ${C.buy}"><b style="font:700 17px Inter;color:${C.buy}">$265</b><div style="font:500 12px Inter;color:${C.mu}">Your price</div></td>
+ <td style="padding:8px 10px;border-radius:0 12px 12px 0;text-align:right;width:150px;box-shadow:inset -1.5px 1.5px 0 0 ${C.buy},inset 0 -1.5px 0 0 ${C.buy}"><button style="${go};white-space:nowrap">Just post my want</button></td></tr></table>`;
+const foot=`<div style="margin-top:14px;padding-top:14px;border-top:1px solid ${C.ln}">
+<p style="margin:0 0 8px;font:600 13.5px Inter">I checked… None of these are what I want because: <span style="font-weight:400;color:${C.mu}">(Optional)</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">${pill('Condition isn’t right')}${pill('Too far',true)}${pill('Photos aren’t good')}${pill('The seller')}${pill('Other')}</div>
+<p style="margin:0 0 8px;font:600 13.5px Inter">Your want:</p>${mine}
 <p style="margin:9px 0 0;text-align:center;font:400 12px Inter;color:${C.mu}">It shows on the board as “passed on 3 lower”.</p></div>`;
 let body;
 if(phone){
@@ -29,7 +40,7 @@ if(phone){
  <button style="${pick}">This one</button></div>`).join('');
 }else{
  const th=t=>`<th style="text-align:left;font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:${C.mu};padding:0 10px 8px">${t}</th>`;
- body=`<table style="width:100%;border-collapse:separate;border-spacing:0 6px"><tr>${th('Copy')}${th('Seller')}${th('Condition')}${th('Price')}${th('')}</tr>`+S.map(s=>`<tr style="background:${C.row}">
+ body=`<table style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px"><colgroup><col style="width:72px"><col style="width:100px"><col><col style="width:92px"><col style="width:178px"></colgroup><tr>${th('Copy')}${th('Seller')}${th('Condition')}${th('Price')}${th('')}</tr>`+S.map(s=>`<tr style="background:${C.row}">
  <td style="padding:8px 10px;border-radius:12px 0 0 12px;width:60px">${thumb(s[6],52)}</td>
  <td style="padding:8px 10px"><b style="font:600 14px Inter">${s[0]}</b><div style="font:400 12.5px Inter;color:${C.mu}">${s[1]} · ${s[2]}</div></td>
  <td style="padding:8px 10px;font:400 13px Inter"><div>${s[3]}</div><div style="color:${C.mu};font-size:12.5px">${s[4]}</div></td>
@@ -46,7 +57,7 @@ if(state==='sent'){inner=`<div style="text-align:center;padding:6px 4px 2px">
 <button style="width:100%;height:44px;margin-top:8px;border-radius:22px;border:0;background:transparent;color:${C.mu};font:600 14px Inter">Done</button>`}
 const sh=document.createElement('div');
 sh.setAttribute('style',phone?`width:100%;box-sizing:border-box;background:${C.sh};border-radius:24px 24px 0 0;padding:10px 16px 26px;box-shadow:0 -10px 40px rgba(0,0,0,.35)`
- :`width:640px;box-sizing:border-box;background:${C.sh};border-radius:22px;padding:22px 24px 22px;box-shadow:0 0 0 1px ${C.ln},0 24px 70px rgba(0,0,0,.4);position:relative`);
+ :`width:680px;box-sizing:border-box;background:${C.sh};border-radius:22px;padding:22px 24px 22px;box-shadow:0 0 0 1px ${C.ln},0 24px 70px rgba(0,0,0,.4);position:relative`);
 sh.innerHTML=(phone?`<div style="width:40px;height:5px;border-radius:3px;background:${C.chipb};margin:0 auto 14px"></div>`:`<span style="position:absolute;right:16px;top:14px;width:32px;height:32px;border-radius:16px;display:grid;place-items:center;background:${C.chip};color:${C.mu};font:400 18px Inter">✕</span>`)+inner;
 ov.appendChild(sh);document.body.appendChild(ov)}"""
 def sheet(items,out,cols):
