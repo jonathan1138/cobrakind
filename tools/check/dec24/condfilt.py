@@ -8,7 +8,7 @@ with sync_playwright() as pw:
         for c in ('1','-1'):
             pg.evaluate("c=>document.querySelector(`.ghead [data-c=\"${c}\"]`).click()",c);pg.wait_for_timeout(1500)
             R=pg.evaluate("[...document.querySelectorAll('.dpb:not(.rvb) .dpc[data-dpk]')].map(r=>[r.classList.contains('a'),r.classList.contains('dpme'),(r.querySelector('.dpcd')||{}).textContent||''])")
-            if not R or any(not t for _,_,t in R) or any(a!=t.endswith('+' if ph else ' or better') for a,_,t in R):F.append(('cond',ph,c,R[:4]))
+            if not R or any(not t or 'or better' in t or t.endswith('+') for _,_,t in R):F.append(('cond',ph,c,R[:4]))
             if c=='1' and not any(m for _,m,_ in R):F.append(('no own row',ph))
         go(pg,'#baskets',2600);t=lambda:pg.evaluate("[document.querySelector('.bkdif').textContent,document.querySelector('.bkrng>span').textContent,location.hash]")
         a=t();f=pg.tap if ph else pg.click;f('.bkrng',position={'x':20,'y':8});pg.wait_for_timeout(400);f('.ckpick [data-v="1Y"]');pg.wait_for_timeout(900);b=t()
