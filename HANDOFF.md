@@ -4403,3 +4403,4 @@ JD: "We have enough now to just go and build in full - every page / route / dial
 - Swipe Remove tile (.pfx.rm) filled down red with on text. Toast placement now decided a frame later (rAF): a just-closed sheet still had the page locked, header scrolled away, so the toast landed mid-page. (13:28, artifact 1798140503-b1e4)
 - Item page upper card (.ghead) option D of tools/mock/dec24/upper: dark s2 (light white), inset 1px n-line edge + soft drop shadow; its .modesw.giseg track sinks to bg in dark, chosen .pill.on rises to s3. (13:38, artifact 1798141107-76a6)
 - Board rows under Any: the condition line (.dpst>.dpcd) gets min-width:0;max-width:100% so it ends in … instead of running over the avatar. (13:52, artifact 1798141929-3964)
+- Ticket cash/trade switch (.kindsw): the sliding pill is x-sell when selling (wside), x-want when buying, under either choice; chosen words n-on. It was s3 grey under white words in light. (13:57, artifact 1798142264-d562)
