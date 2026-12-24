@@ -4415,3 +4415,6 @@ JD: "Go to it on those" (the three approved Dec 23, not built).
 
 ### Dec 24 14:42 (UI chat) — My Stuff heading time frame (artifact 1798144925-326c)
 JD highlighted the plain "past month" beside My Stuff (Baskets, desktop): it is the same drop-down as the card's now, and changing either updates both. Checks: err, err_light, dec24/condfilt.
+
+### Dec 24 15:11 (UI chat) — live market sections first (artifact 1798146659-777f)
+JD: "swap funko with comic books. Toys after Funko (where music is). ie put live market sections first on the lists for now". Done at read time in tabDoms (liveFirst, GRP1), data/markets.json untouched so CKDV stays. Checks: err, err_light, new dec24/livefirst (all tabs, phone + desktop). dec22/hubswipe can't run (/tmp/bk/bx.py missing from the repo).
