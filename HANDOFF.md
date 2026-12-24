@@ -4364,3 +4364,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 21:50: light post cards (want + sell) = option C: light grey #F2F3F5 -> #E3E5E9, side glow .40 upper right only (no bottom-left glow in light).
 - 21:56: dark post cards (want + sell) = option C: glow .45 upper right only, base 200deg #1E2B52 -> #080C1A ink at lower left (gold wants, cyan sells).
 - 22:01: dark post cards switched to option B: base 200deg #26375F -> #0A0F20, glow .42 upper right.
+- 22:03: resize flashing: the phone/desktop redraw now starts on the 760px matchMedia change (was a 150ms debounced resize, which showed the new layout CSS on the old markup); one redraw at a time, again if it crossed back. Frame strip check: tools-free /tmp/mt/rz3.py.

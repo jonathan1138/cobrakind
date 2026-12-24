@@ -20378,7 +20378,13 @@ function pinCut(bk,hb){let last=null;for(let i=0;i<3;i++){const tD=bk.getBoundin
 /* (JD, Dec 17 pm) the desktop pull-up cards option is gone: desktop always uses its own layout, phones keep the pull-up sheets */
 function deskCards(){return false}
 /* (JD, Dec 19 late) a page laid out for phones keeps that layout if the window widens (and the other way); crossing 760px redraws it */
-{let ph0=matchMedia('(max-width:760px)').matches;addEventListener('resize',()=>{const n=matchMedia('(max-width:760px)').matches;if(n===ph0)return;ph0=n;clearTimeout(window.__bpT);window.__bpT=setTimeout(()=>{try{const y=scrollY,H=document.documentElement;/* (JD, Dec 22 "mean flashing when resizing") the redraw for the other layout runs with no entrance animations or fades */H.classList.add('ckbp');Promise.resolve(route()).then(()=>{scrollTo(0,y);setTimeout(()=>H.classList.remove('ckbp'),450)})}catch(e){}},150)})}
+/* (JD, Dec 23 22:03 "heavy flashing when sizing the window") the redraw for the other layout starts the moment the width crosses 760px (it waited
+   150ms, and those frames showed the new layout's styles on the old layout's page); one redraw at a time, and one more if the width
+   crossed back meanwhile. No entrance animations or fades during it */
+{const MQ=matchMedia('(max-width:760px)');let busy=false,again=false,tm=0;const H=document.documentElement;
+ const go=()=>{if(busy){again=true;return}busy=true;again=false;clearTimeout(tm);const y=scrollY;H.classList.add('ckbp');
+  Promise.resolve().then(()=>route()).catch(()=>{}).then(()=>{scrollTo(0,y);busy=false;if(again)go();else tm=setTimeout(()=>H.classList.remove('ckbp'),450)})};
+ MQ.addEventListener('change',go)}
 try{localStorage.removeItem('ck-deskcards')}catch(e){}
 /* (JD, Dec 18 speed) asked of a media query: reading innerWidth right after the page changed laid the whole page out each time */
 const SHMQ=matchMedia('(max-width:760px)');
