@@ -4322,3 +4322,6 @@ Result (headless Recent scroll, slow-frame ms): dark early 4400 to 2300, late 22
 - Desktop market boards (JD 17:19 "remove"): no Post a want / Place a sell. `dockDeal` on desktop now only hides the page's own bar (and puts the More button back); phones keep the Join row. The corner code and all `.bcorner` / `.hascorner` styles are gone. dec22/wheel_listeners.py clicks the page's own hidden button instead.
 - Next (JD 17:20): mock a better desktop way to post a want / post a sell on an item page (not I want this / Sell Mine) — several options. JD 17:24: the "past month" text should be a dropdown of time frames.
 - Artifact 1798068423-134b.
+
+## Dec 23 18:00 — mock: check the board first (crossing want)
+One sheet, only when a new want would cross: sellers at or under the price, "This one" sends a request at their price (want held, not posted), or "Post my want" with optional reasons ("passed on 3 lower"). Phone + desktop, dark + light: tools/mock/dec23/crosscheck/. Not built.
