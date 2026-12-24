@@ -18,8 +18,8 @@ with sync_playwright() as p:
         inp=pg.locator('#app input[type=search], #app input').first;inp.fill('1893-S morgan');pg.wait_for_timeout(3000)
         ok('1893-S Morgan dollar' in pg.inner_text('#app'),tag+' site search finds 1893-S Morgan')
         go(pg,'#coins',2500)
-        btn=pg.locator('#app button:has-text("Post a want"), #app a:has-text("Post a want")').first;btn.click();pg.wait_for_timeout(1500)
-        ok('Find the coin' in pg.inner_text('body'),tag+' Post a want opens the coin finder')
+        pg.evaluate("()=>document.querySelector('#app [data-deal=a]').click()");pg.wait_for_timeout(1500)  # (Dec 24) the market home has no Post buttons now; posting starts from the finder
+        ok('Find the coin' in pg.inner_text('body'),tag+' the want finder opens: coin finder')
         pg.locator('#fdq').fill('1909-s vdb');pg.wait_for_timeout(2000);ok('1909-S Lincoln Wheat cent' in pg.inner_text('#fdres'),tag+' finder finds 1909-S VDB')
         pg.keyboard.press('Escape');pg.wait_for_timeout(400)
         go(pg,'#cn-morgan-dollar-1893s',2500);tx=pg.inner_text('#app');ok('1893-S Morgan dollar' in tx and '100,000' in tx and 'San Francisco' in tx,tag+' coin page shows title, mintage, mint')

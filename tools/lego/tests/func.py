@@ -16,8 +16,8 @@ with sync_playwright() as p:
         inp=pg.locator('#app input[type=search], #app input').first;inp.fill('millennium falcon');pg.wait_for_timeout(3000)
         ok('LEGO' in pg.inner_text('#app'),tag+' site search finds LEGO sets')
         go(pg,'#lego',2500)
-        btn=pg.locator('#app button:has-text("Post a want"), #app a:has-text("Post a want")').first;btn.click();pg.wait_for_timeout(1500)
-        ok('Find the LEGO' in pg.inner_text('body'),tag+' Post a want opens the LEGO finder')
+        pg.evaluate("()=>document.querySelector('#app [data-deal=a]').click()");pg.wait_for_timeout(1500)  # (Dec 24) the market home has no Post buttons now; posting starts from the finder
+        ok('Find the LEGO' in pg.inner_text('body'),tag+' the want finder opens: LEGO finder')
         pg.locator('#fdq').fill('75192');pg.wait_for_timeout(2000);ok('Millennium Falcon' in pg.inner_text('#fdres'),tag+' finder finds 75192')
         pg.keyboard.press('Escape');pg.wait_for_timeout(400)
         go(pg,'#lgs-75192-1',2500);tx=pg.inner_text('#app');ok('Millennium Falcon' in tx and '7,541' in tx,tag+' set page shows name and pieces')

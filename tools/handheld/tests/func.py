@@ -17,8 +17,8 @@ with sync_playwright() as p:
         ok('Game & Watch: Zelda' in pg.inner_text('#app'),tag+' site search finds Game & Watch: Zelda')
         # finder from the market panel
         go(pg,'#handheld',2500)
-        btn=pg.locator('#app button:has-text("Post a want"), #app a:has-text("Post a want")').first;btn.click();pg.wait_for_timeout(1500)
-        t=pg.inner_text('body');ok('Find the handheld game' in t or 'handheld' in t.lower(),tag+' Post a want opens the handheld finder')
+        pg.evaluate("()=>document.querySelector('#app [data-deal=a]').click()");pg.wait_for_timeout(1500)  # (Dec 24) the market home has no Post buttons now; posting starts from the finder
+        t=pg.inner_text('body');ok('Find the handheld game' in t or 'handheld' in t.lower(),tag+' the want finder opens: handheld finder')
         pg.keyboard.press('Escape');pg.wait_for_timeout(400)
         # watchlist
         go(pg,'#hh-gnw_octopus',2500)

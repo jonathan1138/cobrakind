@@ -16,8 +16,8 @@ with sync_playwright() as p:
         inp=pg.locator('#app input[type=search], #app input').first;inp.fill('blue-eyes white dragon');pg.wait_for_timeout(3000)
         ok('Yu-Gi-Oh!' in pg.inner_text('#app'),tag+' site search finds Yu-Gi-Oh! cards')
         go(pg,'#otcg',2500)
-        btn=pg.locator('#app button:has-text("Post a want"), #app a:has-text("Post a want")').first;btn.click();pg.wait_for_timeout(1500)
-        t=pg.inner_text('body');ok('Find the card' in t,tag+' Post a want opens the card finder')
+        pg.evaluate("()=>document.querySelector('#app [data-deal=a]').click()");pg.wait_for_timeout(1500)  # (Dec 24) the market home has no Post buttons now; posting starts from the finder
+        t=pg.inner_text('body');ok('Find the card' in t,tag+' the want finder opens: card finder')
         q=pg.locator('#fdq');q.fill('dark magician');pg.wait_for_timeout(2500)
         ok('Dark Magician' in pg.inner_text('#fdres'),tag+' finder searches Yu-Gi-Oh! cards')
         pg.keyboard.press('Escape');pg.wait_for_timeout(400)
