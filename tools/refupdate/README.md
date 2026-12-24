@@ -11,6 +11,22 @@ Order of prices in the app: Cobra Kind sales (blended in), else the listing aver
 | `run.js` | `plan`, `score`, `run`, `approve`, `status`. Stops and carries on by itself |
 | `admin.js` | Admin console > Ref prices (wired in by tools/price/wire.py) |
 
+**Prices by web search: `search/`** (Dec 24, built, not yet run with a real login). Looks an item up through a search service instead of
+visiting each site. `node tools/refupdate/search/run.js` lists the commands; `search/tests/test.js` needs no network.
+
+| File | What it does |
+|---|---|
+| `search/ident.js` | What to search for each item, whether a title is that item (system, edition, longer names, parts, copies), used / with box / new, the average |
+| `search/services.js` | DataForSEO (Google Shopping, then ordinary results when under 3 prices came back) and Brave (own index). Keys stay in `~/.cobrakind/search.json` |
+| `search/run.js` | `setup`, `test` (200 items), `plan`, `run --budget`, `report`, `publish`, `clean`, `drop <store>`, `halt`, `resume` |
+
+- Google Shopping has no used/new field: it is read from the title, tags and store, else from the item's age. The report counts those guesses.
+- Kept per listing: title, price, condition, store, date. `publish` writes averages only and deletes the listings.
+- Never used: Pinside, TCGplayer, price guides. The report shows every market with and without eBay, and without all stores that want a yes first.
+- One store is one voice in the average. Under 3 prices is "weak" and is not published. Shipping is left out. These are asking prices.
+- DataForSEO's terms (June 12, 2026): derived numbers may be shown to users, raw results may not be passed on, section 7.2 makes us cover its
+  costs if our use breaks a search engine's terms. A lawyer should read that before a full run. A complaint comes in: `run.js halt`.
+
 **Which items.** Top 500 of a market every month, the next 2,500 once a quarter, the rest keep the formula. "Busiest" = `data/ref/activity.json`
 ({market:[ids]}) once the site has traffic; until then well-known items first, then dearest.
 

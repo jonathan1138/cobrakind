@@ -11,3 +11,5 @@
 - Name (JD): "Fair value" is now "Ref price" across the app, "reference price" in explaining sentences. The wiring script renames by pattern at merge, so new UI wording is caught too. Members' sample reviews and messages keep their own words. `tools/check/dec15p.py` accepts both.
 - Monthly update from outside listings: `tools/refupdate/` (README there). Site list, site scores, 3-5 sites per item, stamp, review of big moves, Admin > Ref prices. eBay is OFF: its API license bars price modelling and competing marketplaces. Permissions so far: docs/SITE_PERMISSIONS.md. Label: "Based on N listings".
 - First real stamps (hand-found Dec 23): Godzilla (Stern 2021) Pro $6,050 from 4 listings, Premium $8,930 from 8.
+
+Prices by web search (Dec 24): `tools/refupdate/search/`, see tools/refupdate/README.md. Built and tested against a stand-in; the 200-item test with a real DataForSEO login is JD's next step. Nothing from it is in `data/ref/live.json` yet, and the app does not show separate used and new ref prices yet (`publish` stores them as `u` and `nw`).
