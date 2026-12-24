@@ -4363,3 +4363,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 21:46: dark want card = between options 2 and 8: midnight navy #1C2850 -> #0F162C, honey-gold glow rgba(248,196,70,.42) top right, faint bottom-left. Dark sell card unchanged (JD likes it).
 - 21:50: light post cards (want + sell) = option C: light grey #F2F3F5 -> #E3E5E9, side glow .40 upper right only (no bottom-left glow in light).
 - 21:56: dark post cards (want + sell) = option C: glow .45 upper right only, base 200deg #1E2B52 -> #080C1A ink at lower left (gold wants, cyan sells).
+- 22:01: dark post cards switched to option B: base 200deg #26375F -> #0A0F20, glow .42 upper right.
