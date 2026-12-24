@@ -113,6 +113,12 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
 
+**Dec 24 (morning): new markets merged** (another chat; version 1798117040-44cc)
+- Live now: **Other TCGs** (`#otcg`, 18 games, 198k cards, refs `ot:`), **LEGO** (`#lego`, 18,468 sets and 17,435 minifigures, refs `lgs:`/`lgf:`), **US coins** (`#coins`, 3,037 coins in 50 series, refs `cn:`) and **Bullion** (`#bullion`, 18 programs, refs `bu:`). **Funko** grew to 19,187 Pops (series like "Metallica" now searchable) with 14,412 photos; handheld has 77 more photos with a credit line.
+- Code for each market lives in `tools/<market>/*.js` and is spliced in by `tools/<market>/wire.py` (already run; don't run again). Tests: `tools/{otcg,lego,coins,handheld}/tests/func.py` and `smoke.py`.
+- Market homes have no Post a want / Place a sell buttons now (UI chat change), so the tests open the finder through the hidden `[data-deal=a]` control.
+- Queue history and price caveats: `docs/QUEUE_markets2.md`. Prices in these markets are sample values until the reference-price layer lands.
+
 **Dec 23 (morning)**
 - Maker pages (`#maker-*`): Systems are a picture grid like a series list (`conItem`: console photo or drawing, name, "1972 · 28 games · About $385"); header figures in one row.
 - Item photos: full height beside the text; white soft-edge stage (option D). Row thumbnails: photos fill the box.

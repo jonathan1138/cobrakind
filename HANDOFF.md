@@ -16,7 +16,7 @@ JD (the owner) works phone-first, sends screenshots, and wants changes tested be
 
 - Live artifact: https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX
   - Artifact slug: `e8f5d546-b451-4ff9-9c31-1138eff5dc02`
-  - Latest version: 1797826995-8935
+  - Latest version: 1798117040-44cc
 - Everything is static. There is no backend yet. Member data (posts, deals, watchlist, collections, member markets, admin decisions) lives in the browser's localStorage.
 
 ## Design rules JD has settled on
@@ -4365,3 +4365,10 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 21:56: dark post cards (want + sell) = option C: glow .45 upper right only, base 200deg #1E2B52 -> #080C1A ink at lower left (gold wants, cyan sells).
 - 22:01: dark post cards switched to option B: base 200deg #26375F -> #0A0F20, glow .42 upper right.
 - 22:03: resize flashing: the phone/desktop redraw now starts on the 760px matchMedia change (was a 150ms debounced resize, which showed the new layout CSS on the old markup); one redraw at a time, again if it crossed back. Frame strip check: tools-free /tmp/mt/rz3.py.
+
+
+## 1798117040-44cc — Dec 24: Other TCGs, LEGO, US coins, Bullion; more Funko and handheld photos
+- Merged branch `markets2` into main and ran the wiring scripts in order: `tools/otcg/wire.py` (53 hooks), `tools/funko/wire_pics.py` (10), `tools/lego/wire.py` (52), `tools/handheld/wire_commons.py` (5), `tools/coins/wire.py` (50). CKDV now ck-data-7. Search list 291,029 items (5.0 MB gzipped).
+- Pictures on the CDN: `tcg/<pid>.webp` (197,208), `lego/<set or fig>.webp` (33,563), `funko/<id>.webp` (14,412), `handheld/<k>.webp` (95), `coins/<series key>.webp` (50, Wikimedia Commons, credits in `data/art/coins.json`).
+- Checks: err, err_light, swipeback, push, and the otcg, lego, coins and handheld func and smoke tests all pass.
+- Before launch: TCGplayer data needs a licence or must only tune a formula; coin and bullion prices use a sample spot table (`CNSPOT` in the coins code); see `docs/QUEUE_markets2.md`.
