@@ -4328,3 +4328,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 18:14 JD wording: "3 sellers are already listed better than the price you asked for / Check them out:", "I checked... None of these are what I want because: (Optional)" chips, then "Your want:" row laid out like the sellers with "Just post my want".
 - 18:22 JD: dropped "I checked", more space around reasons and Your want row, one-sentence header. Picked option C buttons (Post a want / Post a sell under the facts, only as wide as the words); mocked phone + desktop in tools/mock/dec23/postc/ (old I want this / Map / Sell Mine row hidden). Waiting on go to build both.
 - 18:28 JD: "This one" -> "Inquire". Phone buttons remocked smaller: A (small, with line) and B (slim pills, no line) in tools/mock/dec23/postc/phone.png.
+- 18:32 JD: phone B pills moved above the Last price bar (own grid row "post" in .ghead): tools/mock/dec23/postc/phone-above.png.
