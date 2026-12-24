@@ -9772,12 +9772,14 @@ html body .pfw.pfwide.pfall2:is(#zz#zz#zz,div){grid-template-columns:minmax(440p
 html body .pfw.pfwide.pfall2>.crumb:is(#zz#zz#zz,p){grid-column:1/-1;grid-row:1}
 html body .pfw.pfwide.pfall2>.pfb:is(#zz#zz#zz,section){grid-column:1;grid-row:2;align-self:stretch}
 html body .pfw.pfwide.pfall2>.pfcar:is(#zz#zz#zz,section){grid-column:2;grid-row:2;align-self:stretch;min-width:0}
-html body .pfw.pfwide.pfall2>.pfset:is(#zz#zz#zz,section){grid-column:1/-1;grid-row:3}
-html body .pfw.pfwide.pfall2>.pfh:is(#zz#zz#zz,section){grid-column:1/-1;grid-row:4;margin-top:22px!important}
-html body .pfw.pfwide.pfall2>aside.pfperf:is(#zz#zz#zz,aside){grid-column:1/-1!important;grid-row:5!important;position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;margin-top:28px}
+html body .pfw.pfwide.pfall2>.pfcarsel:is(#zz#zz#zz,div){grid-column:1/-1;grid-row:3;margin-top:14px;justify-content:center}
+html body .pfw.pfwide.pfall2>.pfcarsel>span:is(#zz#zz#zz,span){margin-right:8px}
+html body .pfw.pfwide.pfall2>.pfset:is(#zz#zz#zz,section){grid-column:1/-1;grid-row:4}
+html body .pfw.pfwide.pfall2>.pfh:is(#zz#zz#zz,section){grid-column:1/-1;grid-row:5;margin-top:22px!important}
+html body .pfw.pfwide.pfall2>aside.pfperf:is(#zz#zz#zz,aside){grid-column:1/-1!important;grid-row:6!important;position:static!important;top:auto!important;max-height:none!important;overflow:visible!important;margin-top:28px}
 html body .pfw.pfwide.pfall2>aside.pfperf .pfpst:is(#zz#zz#zz,div){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px}
 html body .pfw.pfwide.pfall2>aside.pfperf .pfpcol:is(#zz#zz,div){margin-top:12px}
-html body .pfw.pfwide.pfall2>.pfbelow.pfperf:is(#zz#zz#zz,section){grid-row:6!important}
+html body .pfw.pfwide.pfall2>.pfbelow.pfperf:is(#zz#zz#zz,section){grid-row:7!important}
 /* the carousel */
 html body .pfcar{display:flex;flex-direction:column;gap:10px;padding:14px 0 0;min-width:0}
 html body .pfcarh{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -19545,7 +19547,9 @@ async function viewColl(id){
    <span class="pfccv"><b>${money(v)}</b>${L.length?`<i class="${d>.0005?'up':d<-.0005?'dn':''}">${pct(d)}</i>`:'<i>Tag items to fill it</i>'}</span>${sp?`<span class="pfccsp ${d<-.0005?'dn':'up'}">${sp.svg}</span>`:''}</button>`};
  const PFCAR=PW2?`<section class="pfcar" aria-label="Sub-collections"><div class="pfcarh"><h2>Sub-collections <small>one for each tag</small></h2><span class="pfcarn"><button type="button" data-pfcarn="-1" aria-label="Back">‹</button><button type="button" data-pfcarn="1" aria-label="More">›</button></span></div>
   <div class="pfcart" role="tablist" aria-label="Show">${TGS.map(t=>carCard(t,t,cc.live.filter(x=>hasT(x,t)))).join('')||'<p class="pfcar0">Tag items with ＋ Tag on their row (Boxed, Atari, Grails…) and each tag gets a card here with its own totals.</p>'}</div>
-  ${TAG?`<div class="pfcarsel"><span>Showing <b>${esc(TAG)}</b> · ${trN(ccS.live.length,'item')} · ${money(ccS.fairLive)}</span><button type="button" class="go" data-pfsubgo="1">${SBS[TAG]?'Open this sub-collection ›':'Make it a sub-collection'}</button><button type="button" data-pfcar="">Show everything ×</button></div>`:''}</section>`:'';
+  </section>`:'';
+ /* (JD, Dec 23 21:22) the Showing bar is its own row under the card and the carousel, the full width, its contents centred (it made the card grow) */
+ const PFCARSEL=PW2&&TAG?`<div class="pfcarsel"><span>Showing <b>${esc(TAG)}</b> · ${trN(ccS.live.length,'item')} · ${money(ccS.fairLive)}</span><button type="button" class="go" data-pfsubgo="1">${SBS[TAG]?'Open this sub-collection ›':'Make it a sub-collection'}</button><button type="button" data-pfcar="">Show everything ×</button></div>`:'';
  const PT=st.pfT||(st.pfT={q:'',f:'all',mk:[],s:'val',d:-1,dd:''}),PSEL=st.pfSel||(st.pfSel=new Set());
  const lotOf=x=>myBaskets().find(b=>!b.all&&!bkWant(b)&&!bkEnd(b)&&b.refs.includes(x.r)),pubX=x=>!(x.mi&&x.mi.priv),mkX=x=>mktOf(x.href).n;
  let TL=PW2?HL.filter(o=>inTag(o.x)):[];const TL0=TL.length,MKC=new Map();TL.forEach(o=>{const m=mkX(o.x);MKC.set(m,(MKC.get(m)||0)+1)});PT.mk=(PT.mk||[]).filter(m=>MKC.has(m));
@@ -19593,7 +19597,7 @@ async function viewColl(id){
   ${sale&&saleH&&cc.done?`<div class="pfsale">${saleH}</div>`:''}
   <div class="pfacts${cc.live.length?'':' pfnone'}">${sale&&!cc.done&&!mineC.all?`<button type="button" class="pfa pfob pfedit" data-bkedit="1"><span>${I_PEN}</span>${W?'Edit list':'Edit lot'}</button>`:''}${PFCTA}<button type="button" class="pfa pfadd" data-additem="1"><span>${I_ADD}</span>${cc.live.length?'Add':W?'Add what you’re after':'Add items'}</button></div>
  </section>
- ${PFCAR}
+ ${PFCAR}${PFCARSEL}
  <section class="pfset" id="pfset" hidden><div class="pfseth"><h2>Basket settings</h2><button type="button" class="pfsetx" data-pfsetx="1" aria-label="Close basket settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button></div>
   ${mineC.all?'<p class="small pfnote">All my stuff always holds everything you own. It can’t be renamed, deleted or sold as one lot.</p>':`<div class="pfsrow"><span><b>Name</b><small>${esc(c.name)}</small></span><button type="button" class="pbtn sm" data-rename="1">Rename</button></div>`}
   
@@ -19683,7 +19687,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pftg]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();bkTagPop(b,mineC,+b.dataset.pftg,()=>re())});
   /* (JD, Dec 20 eve) the sub-collection carousel and the Holdings table (desktop, All my stuff) */
   if(PW2){const tq=()=>{const i=app.querySelector('[data-pftq]');if(i){i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}}};
-   app.querySelectorAll('[data-pfcar]').forEach(b=>b.onclick=()=>{const t=b.dataset.pfcar;st.pfTag=t;PSEL.clear();re().then(()=>{const on=app.querySelector('.pfcc.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})})});
+   app.querySelectorAll('[data-pfcar]').forEach(b=>b.onclick=()=>{const t=b.dataset.pfcar;st.pfTag=t;PSEL.clear();/* (JD, Dec 23 21:21) Collection is the whole list again: no tag, no search, no filters */if(!t){PT.q='';PT.f='all';PT.mk=[]}re().then(()=>{const on=app.querySelector('.pfcc.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})})});
    app.querySelectorAll('[data-pfcarn]').forEach(b=>b.onclick=()=>{const t=app.querySelector('.pfcart'),c1=t&&t.querySelector('.pfcc');if(t)t.scrollBy({left:(+b.dataset.pfcarn)*((c1?c1.offsetWidth:200)+12)*2,behavior:'smooth'})});
    {const t=app.querySelector('.pfcart'),sx=st.pfCarX||0;if(t){t.scrollLeft=sx;t.addEventListener('scroll',()=>{st.pfCarX=t.scrollLeft},{passive:true})}}
    app.querySelectorAll('[data-pfsubgo]').forEach(b=>b.onclick=()=>{const S=bkSubs();if(!S[TAG]){S[TAG]={pub:0,photos:[],desc:'',made:Date.now()};bkSubsSave()}openSubColl(TAG,()=>re(),cc.live.filter(inTag))});

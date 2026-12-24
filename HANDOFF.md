@@ -4358,3 +4358,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 21:13: lots/want lists light mode = light sky #EAF2FC -> #CFE0F6 (chips blue tint). Home (#welcome) sample basket: .all teal like All my stuff, Stats/Manage/Add outlined (old .pf/.sl colours removed), lot rows .r.lot on the blue lot card with "2 Item Lot" / "3 Items" by the name.
 - 21:18: want post card light = soft white #F7F7F8 -> #ECEDF0 under the gold glow (sell card light unchanged).
 - 21:20: home sample: SNES lot 12 Item Lot asking $1,240; Zelda want list 7 Items $460; All my stuff 24 items · 18 on your profile.
+- 21:21-21:22: All my stuff desktop: Collection / Show everything clears tag + search + Filters (PT.q/f/mk); Showing bar (.pfcarsel, PFCARSEL) moved out of the carousel into its own full-width grid row 3, centred (card no longer grows); pfset/pfh/pfperf/pfbelow rows shifted to 4/5/6/7.
