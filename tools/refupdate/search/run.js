@@ -104,7 +104,8 @@ const runName=t=>{const L=fs.existsSync(ST)?fs.readdirSync(ST).filter(d=>/^\d{4}
    games sold in the US on older systems 39 of 60 (Japan-only 5 of 30, current systems 7 of 30) · LEGO from 2010 20 of 29 (before 2 of 13) · Funko Pop 30 of 45
    · the other Funko lines 2 of 8, in because JD wants every Funko looked up
    phones from 2018 7 of 10 (before 6 of 25) · pinball from 1977 7 of 24 (before 0 of 21) */
-const BEST={games:x=>x.f.mk==='retro'&&(x.f.rc||[]).includes('NA')&&!x.f.unl,hw:()=>1,handheld:()=>1,pinball:x=>x.f.y>=1977&&/Stern|Williams|Bally|Gottlieb|Data East|Sega|Jersey|Chicago Gaming|Spooky|American|Midway|Barrels|Multimorphic|Capcom|Premier/.test(x.where),phones:x=>x.f.y>=2018&&/Apple|Samsung|Google|OnePlus|Motorola|Sony|LG|Nothing|Xiaomi|Asus|Huawei/i.test(x.where),lego:x=>x.f.y>=2010,funko:()=>1,funko_more:()=>1};
+const CABS=require('./cabs');
+const BEST={arcade:x=>CABS.has(x.id),games:x=>x.f.mk==='retro'&&(x.f.rc||[]).includes('NA')&&!x.f.unl,hw:()=>1,handheld:()=>1,pinball:x=>x.f.y>=1977&&/Stern|Williams|Bally|Gottlieb|Data East|Sega|Jersey|Chicago Gaming|Spooky|American|Midway|Barrels|Multimorphic|Capcom|Premier/.test(x.where),phones:x=>x.f.y>=2018&&/Apple|Samsung|Google|OnePlus|Motorola|Sony|LG|Nothing|Xiaomi|Asus|Huawei/i.test(x.where),lego:x=>x.f.y>=2010,funko:()=>1,funko_more:()=>1};
 const names=a=>a==='best'?Object.keys(BEST):a==='all'?MK:a==='nocards'?MK.filter(m=>!CARDS.includes(m)):a.split(',').filter(m=>MK.includes(m));
 function chosen(ms,top,best){let L=ms.flatMap(m=>ranked(m).all.filter(x=>!best||BEST[m](x)&&!ranked(m).ready(x).id_.vague).map(x=>({k:m+'|'+x.id,rank:x.rank,share:x.rank/ranked(m).all.length})));if(top)L=L.sort((a,b)=>a.rank-b.rank).slice(0,top);else L.sort((a,b)=>a.rank-b.rank);return L.map(x=>({k:x.k}))}
 module.exports={extend,BEST,SHARE2,runName,sample,open,create,work,list,master,report,publish,clean,plan,chosen,item,ranked,ST,HALT,OFFF,names,SHARE};

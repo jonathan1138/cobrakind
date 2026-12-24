@@ -27,6 +27,10 @@ visiting each site. `node tools/refupdate/search/run.js` lists the commands; `se
 - DataForSEO's terms (June 12, 2026): derived numbers may be shown to users, raw results may not be passed on, section 7.2 makes us cover its
   costs if our use breaks a search engine's terms. A lawyer should read that before a full run. A complaint comes in: `run.js halt`.
 
+**Arcade.** 398 cabinets people really trade are in the `best` run (`search/cabs.js`, with the names sellers use). Dec 24: asking prices for 166 of them were read by hand
+from six dealers; the raw list stays in `state/arcade/seen.txt` (git-ignored). Dealers ask about twice our estimates, and our estimates for cabinets from about 1994 on are far too low
+($90-$540 against $1,400-$6,000): correct the arcade formula when the search results are in. Next month's reading of dealer sites needs their terms checked first.
+
 **Cards: `cards/run.js`** (tested with a real key Dec 24: Magic 100%, Pokémon 99%, other games 79-100%, sealed products 80%. Full run waits for the subscription). Licensed prices from JustTCG: 15 of our
 20 card games and sealed products, 262,339 cards, about 2,750 requests, so three days on Starter ($19 a month). Not offered there: Weiss Schwarz, Vanguard, Final Fantasy, Star Wars Destiny, MetaZoo; they keep our estimate.
 - All but Pokémon go by TCGplayer number. Magic's are in `cards/mtg_ids.json` (105,306 of 111,114 cards; the rest are mostly art cards, helpers and tokens). When new sets are added,
