@@ -11516,6 +11516,9 @@ html body #app #srf>label.favsrch>input::-webkit-search-decoration{-webkit-appea
  html body #app .srbox #srbars>.srbar>.srsortw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){grid-column:3;grid-row:2;margin:0!important;justify-self:end}
  html body #app .srbox #srbars>:is(.srref,.srchips):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){grid-column:1/-1;margin:0!important;min-width:0}
 }
+/* (JD, Dec 24) a row's swipe Remove reads as a remove: filled in the down red, its words and bin on top */
+html body #app .pfx.rm:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){background:var(--x-dn)!important;color:var(--n-on)!important;opacity:1!important}
+html body #app .pfx.rm:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button) :is(svg,span){color:var(--n-on)!important;opacity:1!important}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -11586,14 +11589,18 @@ let P=[],PK={};
 
 function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
 function rng(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function toast(m){const t=$('#toast');/* (JD, Dec 23) the toast sits inside the Cobrakind header bar, so it never reaches over the phone's own status bar; if something covers the header it shows on top as before */
+function toast(m){const t=$('#toast');t.textContent=m;clearTimeout(toast.t);cancelAnimationFrame(toast.f);
+/* (JD, Dec 24 "toast broken") where it goes is decided a frame later: a sheet that has just closed (Save in What did you pay?) still has the
+   page locked at the moment it calls toast, with the header scrolled away, which sent the toast down the page */
+toast.f=requestAnimationFrame(()=>{
+/* (JD, Dec 23) the toast sits inside the Cobrakind header bar, so it never reaches over the phone's own status bar; if something covers the header it shows on top as before */
 try{const hd=document.querySelector('body>header'),r=hd&&hd.getBoundingClientRect(),x=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),inH=!!(r&&r.bottom>20&&x&&hd.contains(x));
 let w=hd&&hd.querySelector(':scope>.cktw');if(inH&&!w){w=document.createElement('div');w.className='cktw';hd.appendChild(w)}
 if(inH){if(t.parentNode!==w){w.appendChild(t);void t.offsetWidth}t.style.removeProperty('--tth');t.style.removeProperty('--ttt');t.classList.remove('ckabs')}else{if(t.parentNode!==document.body)document.body.appendChild(t);
  /* (JD, Dec 23 17:04 "still the iPhone title header is green") covered header (a docked sheet over it): the toast takes the header bar's
     place and size, and is placed on the page (absolute), not pinned to the screen: iPhone colours its status bar from things pinned
     at the top of the screen, which is what turned it green */
- t.classList.add('ckabs');t.style.setProperty('--ttt',Math.round(scrollY+(r&&r.bottom>20?Math.max(0,r.top):0))+'px');if(r&&r.bottom>20)t.style.setProperty('--tth',Math.round(r.height)+'px');else t.style.removeProperty('--tth')}}catch(e){}t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+ t.classList.add('ckabs');t.style.setProperty('--ttt',Math.round(scrollY+(r&&r.bottom>20?Math.max(0,r.top):0))+'px');if(r&&r.bottom>20)t.style.setProperty('--tth',Math.round(r.height)+'px');else t.style.removeProperty('--tth')}}catch(e){}t.classList.add('on');toast.t=setTimeout(()=>t.classList.remove('on'),2200)})}
 const REG={NA:'North America',PAL:'Europe',JP:'Japan',ASIA:'Asia',OTHER:'Other'};
 
 const TINT=['#ffffff 0%','#000 22%','#F5B82E 32%','#67E8F9 30%','#6FB4F2 30%','#88A8D2 30%','#ffffff 25%','#F2845C 28%'];
