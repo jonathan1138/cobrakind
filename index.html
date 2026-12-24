@@ -19542,7 +19542,7 @@ async function viewColl(id){
  const ccS=TAG?subCC(cc.live.filter(inTag)):cc,cS=TAG?{...c,id:c.id+'~'+TAG}:c;
  const slS=h=>String(svgU(h)||'').replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
  const carCard=(t,name,L)=>{const sp=L.length?pfSpark(L,rD,rN,160,34):null,d=sp&&sp.first?(sp.last-sp.first)/sp.first:0,on=TAG===t,v=L.reduce((s2,x)=>s2+(x.fair||0),0);
-  return `<button type="button" class="pfcc${on?' on':''}" role="tab" aria-selected="${on}" data-pfcar="${esc(t)}"><span class="pfccph n${Math.min(4,Math.max(1,L.length))}" aria-hidden="true">${L.length?L.slice(0,4).map(x=>`<span>${slS(x.art)}</span>`).join(''):'<span class="e">＃</span>'}</span>
+  return `<button type="button" class="pfcc${on?' on':''}" role="tab" aria-selected="${on}" data-pfcar="${on?'':esc(t)}"${on?' title="Show everything"':''}><span class="pfccph n${Math.min(4,Math.max(1,L.length))}" aria-hidden="true">${L.length?L.slice(0,4).map(x=>`<span>${slS(x.art)}</span>`).join(''):'<span class="e">＃</span>'}</span>
    <span class="pfccn"><b>${esc(name)}${SBS[t]?' <i class="sbm" title="Sub-collection">◆</i>':''}</b><small>Tag · ${trN(L.length,'item')}</small></span>
    <span class="pfccv"><b>${money(v)}</b>${L.length?`<i class="${d>.0005?'up':d<-.0005?'dn':''}">${pct(d)}</i>`:'<i>Tag items to fill it</i>'}</span>${sp?`<span class="pfccsp ${d<-.0005?'dn':'up'}">${sp.svg}</span>`:''}</button>`};
  const PFCAR=PW2?`<section class="pfcar" aria-label="Sub-collections"><div class="pfcarh"><h2>Sub-collections <small>one for each tag</small></h2><span class="pfcarn"><button type="button" data-pfcarn="-1" aria-label="Back">‹</button><button type="button" data-pfcarn="1" aria-label="More">›</button></span></div>

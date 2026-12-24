@@ -4359,3 +4359,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 21:18: want post card light = soft white #F7F7F8 -> #ECEDF0 under the gold glow (sell card light unchanged).
 - 21:20: home sample: SNES lot 12 Item Lot asking $1,240; Zelda want list 7 Items $460; All my stuff 24 items · 18 on your profile.
 - 21:21-21:22: All my stuff desktop: Collection / Show everything clears tag + search + Filters (PT.q/f/mk); Showing bar (.pfcarsel, PFCARSEL) moved out of the carousel into its own full-width grid row 3, centred (card no longer grows); pfset/pfh/pfperf/pfbelow rows shifted to 4/5/6/7.
+- 21:41: the chosen sub-collection card (.pfcc.on) carries data-pfcar="" so tapping it again shows everything (clears tag/search/filters).
