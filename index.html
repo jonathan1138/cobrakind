@@ -11528,6 +11528,12 @@ html body #app .ghead .pill.on:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#
    under either choice, with the chosen words in on-colour, so the picked one always reads; it was grey under white words in light mode */
 html body #intm .kindsw:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{background:var(--x-want)!important}
 html body #intm .kindsw.wside:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{background:var(--x-sell)!important}
+/* (JD, Dec 24 "do through all dialogs send as green") every Send in a dialog (trade offer, counter, request to buy / offer to sell, basket
+   offer, job reply, send for review) is the same solid green with on-colour words; when it can't be sent yet it fades, still green */
+html body :is(#intm,#app) .pgo.sendgo:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){background:var(--x-up)!important;background-image:none!important;color:var(--n-on)!important;border-color:transparent!important;box-shadow:none!important}
+html body :is(#intm,#app) .pgo.sendgo:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button) :is(svg,span,b,small){color:var(--n-on)!important}
+html body :is(#intm,#app) .pgo.sendgo:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button):not(:disabled):hover{background:var(--x-up)!important;filter:brightness(1.06)}
+html body :is(#intm,#app) .pgo.sendgo:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button):disabled{opacity:.45!important}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -15955,7 +15961,7 @@ function openJobContact(r,x,side,who,about){const box=$('#intm');const apply=sid
  <div class="pitem ptop">${jobArt(r)}<div><b>${esc(x.head)}</b><span class="small">${esc(apply?x.co:x.n)}, ${jobPay(x.pay,x.u)}, ${esc(x.sch.toLowerCase())}</span></div></div>
  <label class="pblk"><span class="plab">Your message</span><textarea class="pin" id="jcm" rows="4" maxlength="500">${esc(def)}</textarea></label>
  <p class="small">${apply?'They see your username, rating and this message. Share your phone or email only when you are ready.':'They see your username, rating and this message.'} Never send ID numbers or bank details.</p>
- <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${apply?'b':'a'}" id="jcgo">Send</button></div></div>`;
+ <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo sendgo ${apply?'b':'a'}" id="jcgo">Send</button></div></div>`;
  box.hidden=false;const close=()=>{box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);box.onclick=e=>{if(e.target===box)close()};
  $('#jcgo').onclick=()=>{const t=$('#jcm').value.trim();if(!t)return;if(langBlock(box,[['#jcm',t]],{verb:'send',allow:r.n+' '+who.n}))return;close();const th=startContact(about,who,apply?'japply':'jreach',t);NAV.h='messages-'+th.id};
 }
@@ -17132,7 +17138,7 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  <div class="trbal"><div class="trtot2"><span><small>You give</small><b>${money(V.give)}</b></span><span class="trx" aria-hidden="true">${TRADE_I}</span><span><small>You get</small><b>${money(V.get)}</b></span></div><div class="trbm" aria-hidden="true"><i style="width:${(V.give/Math.max(1,V.give+V.get)*100).toFixed(1)}%"></i></div><p class="small trbt">${ok?esc(trBalTxt(V,first)):D.give.length?'Add what you want in return.':'Add what you are offering.'}</p>${even}</div>
  <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="trm" rows="2" maxlength="400">${esc(D.msg)}</textarea></label>
  <p class="reqnote">This is an offer, not a swap. Nothing changes hands until you and ${esc(first)} both confirm the trade.</p>
- <div class="sheetft"><button type="button" class="fclear" data-trcancel="1" style="margin-right:auto">${D.edit?'Cancel':'Discard'}</button><button type="button" class="pgo trgo" data-trsend="1"${ok?'':' disabled'}>${D.edit?'Send changes':'Send trade offer'}</button></div></div>`;
+ <div class="sheetft"><button type="button" class="fclear" data-trcancel="1" style="margin-right:auto">${D.edit?'Cancel':'Discard'}</button><button type="button" class="pgo sendgo trgo" data-trsend="1"${ok?'':' disabled'}>${D.edit?'Send changes':'Send trade offer'}</button></div></div>`;
  box.hidden=false;const S=box.querySelector('.trsheet');S.scrollTop=y0;
  const re=()=>trBuilder(D);
  box.onclick=e=>{if(e.target===box)box.hidden=true};
@@ -17142,7 +17148,9 @@ async function trBuilder(D){const box=$('#intm'),{post:x,who}=D.o,want=x.side===
  box.querySelectorAll('[data-trrm]').forEach(b=>b.onclick=()=>{const [s,k]=b.dataset.trrm.split(':');D[s].splice(+k,1);re()});
  box.querySelectorAll('[data-trcs]').forEach(b=>b.onclick=()=>{const k=b.dataset.trcs,a=Math.abs(D.cash||0)||(V.gap>0&&k==='me'?trCashUp(V.gap):V.gap<0&&k==='them'?Math.floor(-V.gap/5)*5:0);D.cash=k==='me'?a:k==='them'?-a:0;re()});
  box.querySelectorAll('[data-trst]').forEach(b=>b.onclick=()=>{const a=Math.max(0,Math.abs(D.cash||0)+(+b.dataset.trst));D.cash=cs==='them'?-a:a;re()});
- {const c=box.querySelector('#trc');if(c)c.onchange=()=>{const a=Number(c.value.replace(/[^\d]/g,'').slice(0,7))||0;D.cash=cs==='them'?-a:a;re()}}
+ {const c=box.querySelector('#trc');if(c){const amt=()=>{const a=Number(c.value.replace(/[^\d]/g,'').slice(0,7))||0;D.cash=cs==='them'?-a:a};c.onchange=()=>{amt();re()};
+  /* (JD, Dec 24) Send wakes up as the amount is typed, not only once the field loses focus */
+  c.oninput=()=>{amt();const g=box.querySelector('[data-trsend]');if(g)g.disabled=!(D.give.length&&(D.get.length||D.cash<0))}}}
  {const e=box.querySelector('[data-treven]');if(e)e.onclick=()=>{D.cash=+e.dataset.treven;re()}}
  {const m=box.querySelector('#trm');m.oninput=()=>{D.msg=m.value}}
  box.querySelector('[data-trbk]').onclick=()=>trPickBaskets(D);
@@ -17233,7 +17241,7 @@ function trCounter(t){const box=$('#intm'),f=t.with.n.split(' ')[0],V=trVals(t),
   <p class="small trlead">Ask ${esc(f)} to add cash to their side. Right now you give ${money(V.give)} and get ${money(V.get)}.</p>
   <div class="pblk"><label class="plab" for="trca">${esc(f)} adds</label><div class="pprow"><button type="button" class="pstep" data-st="-5" aria-label="Lower by $5">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="trca" type="text" inputmode="numeric" value="${amt}"></div><button type="button" class="pstep" data-st="5" aria-label="Raise by $5">+</button></div><p class="small">${amt?`With it you would get ${money(V.get+amt)} for ${money(V.give)}.`:''}</p></div>
   <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="trcm" rows="2" maxlength="400">${esc(note)}</textarea></label>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo trgo" data-go="1">Send counter</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo sendgo trgo" data-go="1">Send counter</button></div></div>`;
   box.hidden=false;box.onclick=e=>{if(e.target===box)box.hidden=true};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelector('#trcm').oninput=e=>{note=e.target.value};
@@ -17354,7 +17362,7 @@ function openContact(x,who,mode,fromChat){
   <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="ctm" rows="3" maxlength="500"${x.gen?` placeholder="Write to ${esc(first)}"`:''}>${esc(f.msg)}</textarea></label>
   ${mode==='sell'||mode==='msg'?`<div class="pblk"><p class="plab">Photos ${mode==='sell'?'of yours':'(optional)'}</p><div class="pphotos p5">${ph.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}"><button type="button" data-ctrm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')}${Array.from({length:5-ph.length},(_,j)=>`<label class="pph add"><input type="file" accept="image/*" multiple class="ctfile"><span aria-hidden="true">+</span><small>${ph.length+j===0?'Add photos':'Photo '+(ph.length+j+1)}</small></label>`).join('')}</div>${mode==='sell'?`<p class="small">Show ${esc(first)} the one you have. Offers with photos get answered faster.</p>`:''}</div>`:''}
   ${priced?`<p class="reqnote">This is a request, not a purchase. Nothing is final until you and ${esc(first)} both confirm the deal.</p>`:''}<p class="small" style="margin-top:10px">Your exact address is never shared. ${esc(first)} sees your name, rating and distance.</p>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${want?'b':'a'}" data-send="1">${esc(sendTxt(p))}</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo sendgo ${want?'b':'a'}" data-send="1">${esc(sendTxt(p))}</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   {const k=box.querySelector('.kindsw [data-kind=trade]');if(k)k.onclick=()=>kindSwap(box,()=>openTrade({post:x,key:x.key,who,pm:mode,fc:fromChat}),'trade')}
   const m=box.querySelector('#ctm');m.oninput=()=>{f.msg=m.value;f.msgEd=1};
@@ -17501,7 +17509,7 @@ function openAddCatalog(kind,title,onSent){
   <div class="pexp n"><b>It will be reviewed before it goes live.</b><span>Our team checks every addition for duplicates and accuracy, usually within a day. You can still post it in the ${KN[kind][1]} category while you wait.</span></div>
   <div class="pf2grid">${CAT_FIELDS[kind].map(x=>catField(kind,f,x)).join('')}</div>
   <div class="pblk"><p class="plab">A photo of yours (optional)</p><div class="pphotos">${photo?`<span class="pph big"><img src="${photo}" alt="Your photo"><button type="button" data-rmph="1" aria-label="Remove photo">×</button></span>`:`<label class="pph add big"><input type="file" accept="image/*" id="acfile"><span aria-hidden="true">+</span><small>Add a photo</small></label>`}</div><p class="small">Only photos you took yourself. Photos are reviewed too.</p></div>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo n" data-go="1"${ok?'':' disabled'}>Send for review</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo sendgo n" data-go="1"${ok?'':' disabled'}>Send for review</button></div></div>`;
   box.querySelectorAll('[data-cf]').forEach(i=>{const ev=i.tagName==='SELECT'?'onchange':'oninput';i[ev]=()=>{f[i.dataset.cf]=i.value;const g=box.querySelector('[data-go]');g.disabled=!catOk(kind,f)}});
   const fi=box.querySelector('#acfile');if(fi)fi.onchange=async()=>{if(fi.files[0]){photo=await shrinkImage(fi.files[0]);keep()}};
   const rm=box.querySelector('[data-rmph]');if(rm)rm.onclick=()=>{photo='';keep()};
@@ -17524,7 +17532,7 @@ function openAddPhoto(it){
   <div class="pblk"><div class="pphotos">${photo?`<span class="pph big"><img src="${photo}" alt="Your photo"><button type="button" data-rmph="1" aria-label="Remove photo">×</button></span>`:`<label class="pph add big"><input type="file" accept="image/*" id="apfile"><span aria-hidden="true">+</span><small>Choose a photo</small></label>`}</div></div>
   <div class="pblk"><p class="plab">What does it show?</p><div class="pchips">${labels.map(l=>`<button type="button" class="pill${l===label?' on':''}" data-lb="${esc(l)}" aria-pressed="${l===label}">${esc(l)}</button>`).join('')}</div></div>
   <label class="pf tg pown"><span>I took this photo myself<small>Photos from stores, auctions or other sites cannot be used</small></span><input type="checkbox" role="switch" id="apown"${own?' checked':''}><i aria-hidden="true"></i></label>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo n" data-go="1"${photo&&own?'':' disabled'}>Send for review</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo sendgo n" data-go="1"${photo&&own?'':' disabled'}>Send for review</button></div></div>`;
   const fi=box.querySelector('#apfile');if(fi)fi.onchange=async()=>{if(fi.files[0]){photo=await shrinkImage(fi.files[0]);draw()}};
   const rm=box.querySelector('[data-rmph]');if(rm)rm.onclick=()=>{photo='';draw()};
   box.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{label=b.dataset.lb;draw()});
@@ -20985,7 +20993,7 @@ function openBkOffer(c,cc,who){const box=$('#intm');const W=bkWant(c);const firs
   <label class="pblk"><span class="plab">Message</span><textarea class="pin" id="bomsg" rows="3" maxlength="500">${esc(f.msg)}</textarea></label>
   ${W?`<div class="pblk"><p class="plab">Photos of yours</p><div class="pphotos p5">${f.ph.map((u,k)=>`<span class="pph"><img src="${u}" alt="Photo ${k+1}"><button type="button" data-borm="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')}${Array.from({length:5-f.ph.length},(_,j)=>`<label class="pph add"><input type="file" accept="image/*" multiple class="bofile"><span aria-hidden="true">+</span><small>${f.ph.length+j===0?'Add photos':'Photo '+(f.ph.length+j+1)}</small></label>`).join('')}</div><p class="small">Show ${esc(first)} what you have. Offers with photos get answered faster.</p></div>`:''}
   <p class="reqnote">This is a request, not a purchase. Nothing is final until you and ${esc(first)} both confirm the deal.</p><p class="small" style="margin-top:10px">Your exact address is never shared. ${esc(first)} sees your name, rating and distance.</p>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${W?'b':'a'}" data-send="1"${p>0&&(!W||f.all)?'':' disabled'}>${W&&!f.all?'Tick that you have all of them':p>0?`Send offer ${mx(p)}`:W?'Set your price to send':'Set your offer to send'}</button></div></div>`;
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo sendgo ${W?'b':'a'}" data-send="1"${p>0&&(!W||f.all)?'':' disabled'}>${W&&!f.all?'Tick that you have all of them':p>0?`Send offer ${mx(p)}`:W?'Set your price to send':'Set your offer to send'}</button></div></div>`;
   bind()};
  const keep=sel=>{const sh=box.querySelector('.sheet');const y=sh?sh.scrollTop:0;draw();const n=box.querySelector('.sheet');n.scrollTop=y;if(sel){const e=box.querySelector(sel);if(e){e.focus({preventScroll:true});if(e.setSelectionRange&&e.value!=null)try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}};
  const step=d=>{f.price=String(Math.max(0,(Number(f.price)||0)+d*INCS[f.inc]))};
