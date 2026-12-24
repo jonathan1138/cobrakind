@@ -4336,3 +4336,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - openPost: crossAll = the board's own rows (mergeMine when the condition on screen). If any cross and not an edit -> openCross({np,rows,art,post:fin}) instead of posting. "Just post my want" -> fin({n,why}) (NP.passed/why; no heads-up to those passed). Board row of yours says "passed on N lower" (phone "passed N").
 - Inquire -> startContact msg at their price, hold saved in ck-holds (np, rows left, art); sent sheet; chat shows .thhold (Post it now / See the other N / Cancel). 24h text after HOLDH.
 - Check: tools/check/dec23/crossing.py. Also passed: offerbtn afterbar tabswipe sheetdrag stuckpos toastdock draftsell l2live qty ticketkb err.
+- 19:04 JD: desktop post buttons moved to the upper right corner of the item card, level with the picture (share the info cell, title padded 390px) from 1024px; 761-1023px they sit under the facts. Artifact 1798074398-db7e.

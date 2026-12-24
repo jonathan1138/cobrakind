@@ -10981,7 +10981,12 @@ html body #app .ghead>.gpost>.gpb>i{display:grid;place-items:center;width:30px;h
 html body #app .ghead>.gpost>.gpb>span{display:flex;flex-direction:column;gap:1px;white-space:nowrap}
 html body #app .ghead>.gpost>.gpb>span>b{font:inherit;color:inherit}
 html body #app .ghead>.gpost>.gpb>span>small{font:500 12px Inter,sans-serif;opacity:.85;color:inherit}
-@media(min-width:761px){html body #app .ghead:has(>.gpost):is(#zz,div){grid-template-areas:"art info" "art post" "figs figs" "ctl ctl"!important;grid-template-rows:auto 1fr}
+/* (JD, Dec 23 19:04) desktop: the upper right corner of the item card, its top level with the picture's; it shares the info cell,
+   and the title stops short of it */
+@media(min-width:1024px){html body #app .ghead>.gpost{grid-area:info;justify-self:end;align-self:start;position:relative;z-index:2;flex-wrap:nowrap}
+ html body #app .ghead:has(>.gpost)>.gi>h1{padding-right:390px;box-sizing:border-box}}
+/* narrower desktops: no room beside the title, so they sit under the facts */
+@media(min-width:761px) and (max-width:1023px){html body #app .ghead:has(>.gpost):is(#zz,div){grid-template-areas:"art info" "art post" "figs figs" "ctl ctl" "gp gp"!important;grid-template-rows:auto 1fr}
  html body #app .ghead>.gpost{align-self:start;margin-top:-4px}}
 @media(max-width:760px){html body #app .ghead:has(>.gpost):is(#zz,div){grid-template-areas:"art info" "post post" "figs figs" "seg seg" "gp gp"!important}
  html body #app .ghead>.gpost{justify-content:center;flex-wrap:nowrap;margin:6px 0 -2px}
