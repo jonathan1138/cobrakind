@@ -27,9 +27,12 @@ visiting each site. `node tools/refupdate/search/run.js` lists the commands; `se
 - DataForSEO's terms (June 12, 2026): derived numbers may be shown to users, raw results may not be passed on, section 7.2 makes us cover its
   costs if our use breaks a search engine's terms. A lawyer should read that before a full run. A complaint comes in: `run.js halt`.
 
-**Cards: `cards/run.js`** (Dec 24, built, not yet run with a real key). Licensed prices from JustTCG: 15 of our 20 card games and sealed products, 269,024 cards,
-about 3,530 requests, so four days on Starter ($19 a month). Not offered there: Weiss Schwarz, Vanguard, Final Fantasy, Star Wars Destiny, MetaZoo; they keep our estimate.
-- Most games go by TCGplayer number. Magic and Pokémon go by set, card number and name; `report.json` lists set names that did not match (add them to `NAMES`).
+**Cards: `cards/run.js`** (first test with a real key Dec 24: 79-100% per game, sealed products 0%, cause fixed, second test due). Licensed prices from JustTCG: 15 of our
+20 card games and sealed products, 262,339 cards, about 2,750 requests, so three days on Starter ($19 a month). Not offered there: Weiss Schwarz, Vanguard, Final Fantasy, Star Wars Destiny, MetaZoo; they keep our estimate.
+- All but Pokémon go by TCGplayer number. Magic's are in `cards/mtg_ids.json` (105,306 of 111,114 cards; the rest are mostly art cards, helpers and tokens). When new sets are added,
+  rebuild it with `cards/mtg_ids.py` from Scryfall's free Default Cards file (ids only, no prices taken).
+- Pokémon goes by set, card number and name: 175 of 177 sets match. Names that differ are in `NAMES`; `report.json` lists what did not match.
+- In a batch request `condition` must be a list. As one string no sealed product comes back.
 - Paid plans may show and store the prices. The right to stored prices ends with the subscription: `run.js remove` takes every one of them out (they are marked `j:1`).
 - The free plan is private use only: `run` and `publish` refuse it.
 - `publish` writes `data/ref/cards.json`, which is git-ignored: this repo is public and their terms bar publishing the data as a dataset. The app must get
