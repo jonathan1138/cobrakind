@@ -4354,3 +4354,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 20:48: swapped: All my stuff card (page, .bkall2, hub .bkhc) Deep Teal with a teal glow at the right edge (light: white into soft teal); lots/want lists take the old blue (dark) / old default (light).
 - 20:53: post page head card (.pphead.pphero): navy ink with the side glow blended in, gold for wants, cyan for sells, like the board; light mode white-navy with the same glows.
 - 21:02: All my stuff card light: pale teal #EEF8F9 -> #CCE5EA (less white at left), right-edge teal glow kept. Want/sell post head card: JD disliked navy+glow; options2.png (A before .. F) sent, waiting on a letter.
+- 21:06: post head cards light mode kept (JD likes them): want glow more gold, base less white at upper left (#E8EDF6 -> #DAE2F1). Dark post cards still navy+glow; JD said "dont like it" (likely dark) and has options2.png to pick from.
