@@ -4418,3 +4418,6 @@ JD highlighted the plain "past month" beside My Stuff (Baskets, desktop): it is 
 
 ### Dec 24 15:11 (UI chat) — live market sections first (artifact 1798146659-777f)
 JD: "swap funko with comic books. Toys after Funko (where music is). ie put live market sections first on the lists for now". Done at read time in tabDoms (liveFirst, GRP1), data/markets.json untouched so CKDV stays. Checks: err, err_light, new dec24/livefirst (all tabs, phone + desktop). dec22/hubswipe can't run (/tmp/bk/bx.py missing from the repo).
+
+### Dec 24 15:26 (UI chat) — Set Ref Price (artifact 1798147600-8dd4)
+JD: "In my collections, lets add a Set Ref Price function incase the ref price we have from the market is not what the user wants." See NEW_CHAT.md section 5. Checks: err, err_light, dec20/fonts, dec16/swipeback, dec24/condfilt, new dec24/refprice; a row swipe that starts on the value still opens the tray.

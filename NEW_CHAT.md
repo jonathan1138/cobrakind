@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798146659-777f** (Dec 24 15:11, UI chat: live market sections first). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798147600-8dd4** (Dec 24 15:26, UI chat: Set Ref Price). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -118,6 +118,11 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 24 15:26 (UI chat)** (version 1798147600-8dd4; check `dec24/refprice.py`)
+- **Set Ref Price** in All my stuff: your own reference price per item (item field `refp`) in place of the market's fair value. Tap the value in a holding's row, the ⋯ menu, or "My ref price" in the item pop-up. Same sheet as the price paid (`openPaid` with `rp:1`, `setRefP`); "Use Market Price" clears it; rows show "My ref".
+- `bkCalc(c,I,1)` applies it, only for the owner's Baskets page and collection page (`x.fair` = yours, `x.mfair` = market's). Never pass 1 for listings, lots, profiles or search: they must show the market's value.
+- The price stays fixed until changed; the % beside it is still the market's movement.
 
 **Dec 24 15:11 (UI chat)** (version 1798146659-777f; check `dec24/livefirst.py`)
 - **Live sections first ("for now")**: groups holding a live market come first on every Markets tab, the Aggregator and the interests picker (`liveFirst` / `grpRank` in `tabDoms`). Collectibles: `GRP1` = Video games, Trading cards, Funko, Toys; then Coins, then the rest in `data/markets.json` order. Member markets don't count as live. A new live market moves its group up by itself.

@@ -11547,6 +11547,10 @@ html body #app .bkrng:focus-within>span{text-decoration:underline;text-underline
 html body #app .bkall2 .bka2v:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){position:relative}
 html body #app .bkall2 .bka2v>.bka2a:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,a){position:absolute;inset:0}
 html body #app .bkall2 .bka2v .bkrng{z-index:1}
+/* (JD, Dec 24) a holding's value is a button (Set Ref Price) that looks as it did; "My ref" marks a price you set yourself */
+html body #app :is(.pftv,.pfrvb):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){padding:0;border:0;background:transparent;color:inherit;font-family:Inter,sans-serif;line-height:inherit;cursor:pointer;text-align:right}
+html body #app .pftv:hover>b,html body #app .pfrvb:hover>b{text-decoration:underline;text-underline-offset:3px}
+html body #app .pfmr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){font:500 11px Inter,sans-serif;font-style:normal;color:var(--n-t2);margin-right:5px}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -12554,18 +12558,20 @@ function holdAct(th,a,redraw){const h=holdOf(th);if(!h)return;const drop=()=>{st
 const GPOST=`<div class="gpost" role="group" aria-label="Trade this item"><button type="button" class="gpb a" data-act="a"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Post a want</b><small>Name what you’d pay</small></span></button><button type="button" class="gpb b" data-act="b"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></i><span><b>Post a sell</b><small>Name your price</small></span></button></div>`;
 /* (JD, Dec 23 19:33) Reviews: the same two buttons in the same places, in the reviews' colours (they replace Good Stuff / Ugh on the board) */
 const GREV=neg=>`<div class="gpost grev" role="group" aria-label="Review this item"><button type="button" class="gpb a" data-act="a"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Good Stuff</b><small>Say what you like</small></span></button><button type="button" class="gpb b" data-act="b"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>${esc(neg)}</b><small>Say what bugs you</small></span></button></div>`;
-function openPaid({x,paid,ref,refL,fair,save}){const box=$('#intm');const prev=document.activeElement;
+/* rp: the same sheet sets your own reference price (JD, Dec 24); paid is then the price already set and fair the market's fair value */
+function openPaid({x,paid,ref,refL,fair,fairL='Fair value today',rp,save}){const box=$('#intm');const prev=document.activeElement;
  /* (JD, Dec 23 16:52) not set yet: the price box is blank (it used to show the reference price in grey, which read as a price) */
- box.innerHTML=`<div class="sheet post pdsheet" role="dialog" aria-modal="true" aria-labelledby="pd-h"><div class="sheethd"><h2 id="pd-h">What did you pay?</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
- <div class="pditem"><span class="pdart" aria-hidden="true">${x.art||''}</span><span><b>${esc(x.t)}</b><small>Fair value today ${money(fair)}</small></span></div>
+ box.innerHTML=`<div class="sheet post pdsheet" role="dialog" aria-modal="true" aria-labelledby="pd-h"><div class="sheethd"><h2 id="pd-h">${rp?'Set Ref Price':'What did you pay?'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+ <div class="pditem"><span class="pdart" aria-hidden="true">${x.art||''}</span><span><b>${esc(x.t)}</b><small>${fairL} ${money(fair)}</small></span></div>
  <div class="pprow pdrow"><button type="button" class="pstep" data-pdst="-1" aria-label="Lower">−</button><div class="pprice"><span aria-hidden="true">$</span><input id="pdin" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${paid?paid:''}" placeholder="" aria-labelledby="pd-h" aria-describedby="pdhint"></div><button type="button" class="pstep" data-pdst="1" aria-label="Raise">+</button></div>
- ${ref?`<button type="button" class="pdref" data-pduse="1"><span>${esc(refL)}</span><b>${money(ref)}</b><i>Use Reference Price</i></button>`:''}
+ ${ref&&!rp?`<button type="button" class="pdref" data-pduse="1"><span>${esc(refL)}</span><b>${money(ref)}</b><i>Use Reference Price</i></button>`:''}
  <p class="pdhint small" id="pdhint"></p>
- <div class="sheetft">${paid?'<button type="button" class="fclear" data-pdclr="1">Clear</button>':''}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Cancel</button><button type="button" class="pgo a" id="pdgo">Save</button></div></div>`;
+ <div class="sheetft">${paid?`<button type="button" class="fclear" data-pdclr="1">${rp?'Use Market Price':'Clear'}</button>`:''}<button type="button" class="fclear" data-close="1" style="margin-left:auto">Cancel</button><button type="button" class="pgo a" id="pdgo">Save</button></div></div>`;
  box.hidden=false;const inp=$('#pdin'),go=$('#pdgo'),hint=$('#pdhint');
  const val=()=>Math.round(Number(String(inp.value).replace(/[^\d.]/g,''))||0);
  const inc=v=>v<50?1:v<200?5:v<1000?10:v<5000?50:100;
- const upd=()=>{const v=val();go.disabled=!(v>0);if(v>0){const d=(fair||0)-v;hint.innerHTML=`Against today’s fair value: <b class="${d>0?'up':d<0?'dn':''}">${d>=0?'+':'−'}${money(Math.abs(d))}</b>${v?` <i>(${d>=0?'+':'−'}${Math.abs(Math.round(d/v*1000)/10)}%)</i>`:''}. Only you see this.`}else hint.innerHTML=`Only you see this. Set it once and every card shows your gain or loss.${ref?` Not sure? Start from the ${esc(refL.toLowerCase())}.`:''}`};
+ const upd=()=>{const v=val();go.disabled=!(v>0);if(rp){const d=v-(fair||0);hint.innerHTML=v>0?`Against the market’s fair value: <b class="${d>0?'up':d<0?'dn':''}">${d>=0?'+':'−'}${money(Math.abs(d))}</b>${fair?` <i>(${d>=0?'+':'−'}${Math.abs(Math.round(d/fair*1000)/10)}%)</i>`:''}. Only you see this.`:'Counts in your collection’s value and gains in place of the market’s price, until you change it. Only you see this.';return}
+  if(v>0){const d=(fair||0)-v;hint.innerHTML=`Against ${fairL==='Fair value today'?'today’s fair value':'your ref price'}: <b class="${d>0?'up':d<0?'dn':''}">${d>=0?'+':'−'}${money(Math.abs(d))}</b>${v?` <i>(${d>=0?'+':'−'}${Math.abs(Math.round(d/v*1000)/10)}%)</i>`:''}. Only you see this.`}else hint.innerHTML=`Only you see this. Set it once and every card shows your gain or loss.${ref?` Not sure? Start from the ${esc(refL.toLowerCase())}.`:''}`};
  inp.oninput=()=>{const c=inp.value.replace(/[^\d.,]/g,'');if(c!==inp.value)inp.value=c;upd()};
  box.querySelectorAll('[data-pdst]').forEach(b=>b.onclick=()=>{const v=val()||ref||0,d=+b.dataset.pdst;inp.value=String(Math.max(0,d>0?v+inc(v):v-inc(Math.max(1,v-1))));upd()});
  const u=box.querySelector('[data-pduse]');if(u)u.onclick=()=>{inp.value=String(ref);upd();inp.focus()};
@@ -19955,9 +19961,12 @@ const pfChg=(x,days)=>{const a=pfAt(x,days);return a?(x.fair-a)/a:0};
 function pfSpark(L,days,n,w=140,h=44){const v=[];for(let i=0;i<n;i++){const ago=Math.round(days*(1-i/(n-1)));v.push(L.reduce((s,x)=>s+pfAt(x,ago),0))}
  const lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,pts=v.map((y,i)=>`${(i/(n-1)*w).toFixed(1)},${(h-4-(y-lo)/sp*(h-8)).toFixed(1)}`);
  return {first:v[0],last:v[v.length-1],svg:`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="${pts.join(' ')}"/></svg>`}}
-function bkCalc(c,I){
+/* (JD, Dec 24) MY REF PRICE: in All my stuff you can set your own reference price for an item (item field refp) in place of the market's.
+   own=1 puts it to work: value, gain, totals, charts and sorting use it, x.mfair keeps the market's. Only your own Baskets page and collection
+   page ask for it; listings, lots, profiles and search always use the market's value, so nobody else sees it */
+function bkCalc(c,I,own){
  const stock=bkStock(c);const its=c.refs.map((r,k)=>{let x=I[r];if(!x)return null;const mi=c.items&&c.items[k]||{};if(!stock&&x.ph&&!itPhotos(mi).length)x={...x,ph:'',art:x.draw||x.art,stockOff:1};return {r,k,...itPh(x,mi),mi,sold:mi.sold||null}}).filter(Boolean);
- its.forEach(x=>{if(x.sold&&x.sold.seed)x.sold={...x.sold,p:roundP((x.fair||0)*.95)};x.ask=x.mi.ask||roundP(x.fair||0)});
+ its.forEach(x=>{if(x.sold&&x.sold.seed)x.sold={...x.sold,p:roundP((x.fair||0)*.95)};x.ask=x.mi.ask||roundP(x.fair||0);x.mfair=x.fair||0;if(own&&c.all&&!x.sold&&x.mi.refp>0)x.fair=x.mi.refp});
  const live=its.filter(x=>!x.sold),sold=its.filter(x=>x.sold);
  const fairLive=live.reduce((a,x)=>a+(x.fair||0),0),fairAll=its.reduce((a,x)=>a+(x.fair||0),0);
  let ask=null,hist=(c.sale&&c.sale.hist)||[];const done=!!(c.sale&&c.sale.done);
@@ -20041,7 +20050,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    Wide screens show it beside the basket; phones and narrow windows open it from a link under the value */
 const PFTK={'1W':'7d','1M':'30d','3M':'90d','1Y':'1y','All':'1y'};
 const pfRs=(a,N)=>[...Array(N)].map((_,i)=>{const t=i/(N-1)*(a.length-1),j=Math.floor(t),f=t-j;return a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*f});
-const pfMk=x=>x.mkt||{},pfBid=x=>{const w=pfMk(x).wants;return w&&w[0]?w[0].p:0},pfAsk=x=>{const o=pfMk(x).offers;return o&&o[0]?o[0].p:0},pfLast=x=>{const p=pfMk(x).prints;return p&&p[0]||null},pfRef=x=>{const l=pfLast(x);return l&&l.p?{p:Math.round(l.p),l:'Last market price'}:{p:Math.round(x.fair||0),l:'Fair value'}};
+const pfMk=x=>x.mkt||{},pfBid=x=>{const w=pfMk(x).wants;return w&&w[0]?w[0].p:0},pfAsk=x=>{const o=pfMk(x).offers;return o&&o[0]?o[0].p:0},pfLast=x=>{const p=pfMk(x).prints;return p&&p[0]||null},pfRef=x=>{const l=pfLast(x);return l&&l.p?{p:Math.round(l.p),l:'Last market price'}:{p:Math.round(x.mfair||x.fair||0),l:'Fair value'}};
 /* (JD, Dec 20) desktop basket page: Totals (the tiles and You vs your markets) beside the list, the rest under it as Performance, three across */
 function pfLay(as,pw,cc){if(!as||!pw)return;pw.querySelectorAll(':scope>.pfbelow').forEach(e=>e.remove());const cols=[...as.querySelectorAll(':scope>.pfpcol')];if(cols.length<2)return;
  const vs=cols[0].firstElementChild,rest=[...cols[0].children].slice(1).concat([...cols[1].children]);
@@ -20155,7 +20164,7 @@ const bkRngOn=(A,ac)=>app.querySelectorAll('.bkrng>select').forEach(e=>e.onchang
 async function viewCollections(){
  const mine=myBaskets(),A=mine.find(c=>c.all),act=mine.filter(c=>!c.all&&!bkEnd(c)),done=mine.filter(c=>!c.all&&bkEnd(c)),SL=act.filter(c=>!bkWant(c)),WL=act.filter(c=>bkWant(c));
  const fol=commBaskets().filter(c=>st.follows.includes(c.owner)&&c.vis!=='private');
- const I=await collInfo([...new Set([...mine.flatMap(c=>c.refs),...(st.posts||[]).map(p=>bkRefOf(p.href)).filter(Boolean)])]);const CC=new Map(mine.map(c=>[c.id,bkCalc(c,I)]));
+ const I=await collInfo([...new Set([...mine.flatMap(c=>c.refs),...(st.posts||[]).map(p=>bkRefOf(p.href)).filter(Boolean)])]);const CC=new Map(mine.map(c=>[c.id,bkCalc(c,I,1)]));
  const isLot=c=>bkMode(c)!=='pieces'||!bkOnMkt(c),LS=SL.filter(isLot),LW=WL.filter(isLot),{PS,PW}=bkLst(SL,WL,CC,I),nLots=LS.length+LW.length,nLst=PS.length+PW.length;
  const ac=A?CC.get(A.id):{live:[],fairLive:0},n=ac.live.length,sp=n?pfSpark(ac.live,...PFR[st.pfRange||'1M'],140,40):null,chg=sp?sp.last-sp.first:0,pct=sp&&sp.first?chg/sp.first:0,up=chg>=0;
  const AI=await aggIndex(),keys=Object.keys(MPCFG),kOf=s=>keys.find(k=>MPCFG[k].mk===s);
@@ -20303,7 +20312,7 @@ function bkMgrShell(A,ac,n,sp){const d=sp&&bkDiff(sp),id=esc(A?A.id:'mystuff'),L
  <section class="bkcol bmright"><div class="bmbox" id="bkmgr"></div></section></div></section>`}
 /* the wings: the collection's own tiles (as on its page), three a side, and You vs your markets under them */
 function bkHubFill(A,ac){const g=app.querySelector('.bkhubg');if(!g||!A||!ac.live.length)return;
- const rk=st.pfRange||'1M',ck='hub'+rk+A.id+ac.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),put=h=>{if(!g.isConnected||rk!==(st.pfRange||'1M'))return;const t=document.createElement('div');t.innerHTML=h;
+ const rk=st.pfRange||'1M',ck='hub'+rk+A.id+ac.live.map(x=>x.r+(x.mi&&x.mi.paid||'')+'/'+x.fair).join(),put=h=>{if(!g.isConnected||rk!==(st.pfRange||'1M'))return;const t=document.createElement('div');t.innerHTML=h;
   const T=[...t.querySelectorAll('.pfpst>.pfpt')],l=g.querySelector('[data-wing=l]'),r=g.querySelector('[data-wing=r]'),vs=g.querySelector('[data-wing=vs]');
   if(T.length>=6){l.innerHTML='<p class="bkwh">What it’s worth</p>';r.innerHTML='<p class="bkwh">Who wants it</p>';[T[0],T[2],T[1]].forEach(e=>l.appendChild(e));T.slice(3,6).forEach(e=>r.appendChild(e))}
   const V=[...t.querySelectorAll('.pfpc')].find(s=>/You vs your markets/.test((s.querySelector('h3')||{}).textContent||''));
@@ -20571,7 +20580,7 @@ async function viewColl(id){
  if(!mineC&&!S0){app.innerHTML=`<div class="w" style="padding-top:40px"><h1>That basket is gone</h1><p class="lede"><a href="#baskets">Back to Baskets</a></p></div>`;return}
  const c=mineC?myBaskets().find(x=>x.id===id):commBaskets().find(x=>x.id===id);const SET=c.set?SETS.find(x=>x.id===c.set):null;
  const SM=SET?await setMembers(SET):null;
- const I=await collInfo([...new Set([...c.refs,...(SM?SM.map(x=>x.ref):[])])]);const cc=bkCalc(c,I);
+ const I=await collInfo([...new Set([...c.refs,...(SM?SM.map(x=>x.ref):[])])]);const cc=bkCalc(c,I,!!c.mine);
  const PH=(mineC?mineC.photos:c.photos)||[];const o=mineC?collOwner(st.prof.name||'JD'):collOwner(c.owner);const liked=st.collLikes.has(id);
  const W=bkWant(c),sale=bkOnMkt(c),open=sale&&!cc.done,[sk,sl]=bkStatus(c,cc),LOTW=!mineC&&open&&!cc.pieces;
  const sc=(r,k)=>{const L=/^(g|hw):/.test(r)?['Complete in box','Game and box','Loose','Complete in box']:/^pm:/.test(r)?['Restored','Excellent','Working']:/^car:/.test(r)?['Excellent','Good','Restored']:['Mint in box','Box wear','Loose'];if(r.startsWith('hw:'))return ['Complete in box','Loose, tested','Loose, tested'][hash(r+k)%3];return L[hash(r+k)%L.length]};
@@ -20671,6 +20680,7 @@ async function viewColl(id){
  const ALLC=mineC&&mineC.all,pdOf=bkPaidOf;
  /* (JD, Dec 20 pm) tags on My collection's own page too: the item's tags, tap to change them */
  const pfTagB=x=>{const T=bkItTags(mineC,x.k);return `<button type="button" class="bmtgc pftg${T.length?'':' none'}" data-pftg="${x.k}" aria-label="Tags for ${esc(x.t)}${T.length?': '+esc(T.join(', ')):''}">${T.length?T.slice(0,2).map(t=>`<i>${esc(t)}</i>`).join('')+(T.length>2?`<em>+${T.length-2}</em>`:''):'<span>＋ Tag</span>'}</button>`};
+ const pfMr=x=>ALLC&&x.mi&&x.mi.refp>0&&!x.sold?'<i class="pfmr">My ref</i>':'',pfRfM=x=>mItem('paid',x.mi.refp>0?`My Ref Price: <b>(${money(x.mi.refp)})</b>`:'Set Ref Price','pdm',`data-pfref="${x.k}"`),pfRfA=x=>`type="button" data-pfref="${x.k}" aria-label="${esc(x.t)} is worth ${money(x.fair)}${x.mi.refp>0?', your ref price':''}. Set Ref Price"`;
  const pfPdB=(x,pd)=>{if(pd){const d=(x.fair||0)-pd;return `<button type="button" class="pfpdb set" data-pfpaid="${x.k}"><small>What I paid</small><b>${money(pd)}</b><i class="${d>0?'up':d<0?'dn':''}">${dol(d)}</i></button>`}
   const R=pfRef(x);return `<button type="button" class="pfpdb need" data-pfpaid="${x.k}"><small>What I paid</small><b>Please set</b><i>${R.l==='Last market price'?'Last sold':esc(R.l)} ${money(R.p)}</i></button>`};
  /* (JD, Dec 19) All my stuff: each item Public (on your profile's collection) or Private; Public unless you switch it */
@@ -20681,15 +20691,15 @@ async function viewColl(id){
  const pfRow=({x,ch})=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',a2=ALLC&&!W&&L?{k:'sell',l:'Unlist',i:I_SELL}:sw2(x),pd=pdOf(x),DK=ALLC&&!W&&!x.sold?lk(x):'';
   return `<div class="pfr${ALLC&&!x.sold?' pfr3':''}" data-k="${x.k}"><div class="pfra">${ALLC&&!W&&!x.sold?`<button type="button" class="pfx ph" data-pfph="${x.k}">${I_PH}<span>Photo</span></button><button type="button" class="pfx pd" data-pfpaid="${x.k}">${I_USD}<span>Price</span></button>`:''}${DK?`<button type="button" class="pfx dr" data-dredit="${DK}">${MIC.doc}<span>Listing</span></button>`:''}<button type="button" class="pfx sl" data-pf${a2.k}="${x.k}">${a2.i}<span>${a2.l}</span></button><button type="button" class="pfx rm" data-rmit="${x.k}">${I_DEL}<span>Remove</span></button></div>
   <div class="pfrf"><a href="${h}" class="pfart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${svgU(x.art)}</a>${ALLC&&!x.sold?'<div class="pftw">':''}<a href="${h}" class="pft2"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${L?' · <i class="bxlst">Listed</i>':''}${pfPosted(x)}</small>${pfPosted(x).replace('class="pfposted','class="pfposted ln')}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top want ${money(pfBid(x))}`}${pfLast(x)?` · sold ${money(pfLast(x).p)}${pfLast(x).w?' '+esc(pfLast(x).w):''}`:''}</small>`:''}</a>${ALLC&&!x.sold?`<div class="pftgl">${pfTagB(x)}</div></div>`:''}
-  <span class="pfrv"><span class="pfrvv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</small></span>${W||x.sold||!ALLC?'':pd?(g=>`<button type="button" class="pfpdv" data-pfpaid="${x.k}" title="What you paid. Tap to change it">Paid ${money(pd)} · <b class="${g>0?'up':g<0?'dn':''}">${dol(g)}</b></button>`)((x.fair||0)-pd):`<button type="button" class="pfpdq" data-pfpaid="${x.k}">${ALLC?'Price Paid':'Price I Paid'}</button>`}${pfPubB(x)}</span>
-  ${ALLC&&!x.sold?'':`<details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details>`}</div></div>`};
+  <span class="pfrv">${(ALLC&&!x.sold?(h=>`<button class="pfrvv pfrvb" ${pfRfA(x)}>${h}</button>`):(h=>`<span class="pfrvv">${h}</span>`))(`<b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pfMr(x)}${pct(ch)}</small>`)}${W||x.sold||!ALLC?'':pd?(g=>`<button type="button" class="pfpdv" data-pfpaid="${x.k}" title="What you paid. Tap to change it">Paid ${money(pd)} · <b class="${g>0?'up':g<0?'dn':''}">${dol(g)}</b></button>`)((x.fair||0)-pd):`<button type="button" class="pfpdq" data-pfpaid="${x.k}">${ALLC?'Price Paid':'Price I Paid'}</button>`}${pfPubB(x)}</span>
+  ${ALLC&&!x.sold?'':`<details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${W||x.sold||!ALLC?'':pfRfM(x)}${actsOf(x)}</div></details>`}</div></div>`};
  /* Holdings as a list with a scrolling preview (JD, Dec 15): the same split as someone else's basket, with your own actions */
  const pfView=(()=>{try{return localStorage.getItem('ck-pfview2')||'list'}catch(e){return 'list'}})()/* (JD, Dec 19) List is the default; a fresh key so earlier Preview picks don't carry over */;
  const pfPv=({x,ch},i)=>{const L=pubL(x),h=L?'#post-'+L:x.href||'#',pd=bkPaidOf(x);
   return `<div class="bxpvs"><article class="bxpv" id="bxpv${i}" data-bxpv="${i}"><a href="${h}" class="bxpva"${L?'':` data-itd="${x.k}"`} aria-label="${L?'Open the listing for':'Details for'} ${esc(x.t)}">${svgU(x.art)}${L?'<i class="bxflag">Listed</i>':''}</a>
   <div class="bxpvb"><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${pfPosted(x)}</small><span class="bxpvv">${W?'Would cost':'Worth'} <b>${money(x.fair)}</b> <i class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</i></span>${W||x.sold||!ALLC?'':pfPdB(x,pd)}${x.mkt&&(W?pfAsk(x):pfBid(x))?`<small class="pfmx">${W?`Lowest ask ${money(pfAsk(x))} · ${trN((pfMk(x).offers||[]).length,'seller')}`:`Top want ${money(pfBid(x))}`}</small>`:''}
   <div class="pfpvact">${pfPubB(x)}<a class="bxpvgo" href="${h}"${L?'':` data-itd="${x.k}"`}>${L?'See the listing':'Details'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div></div></article></div>`};
+  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${W||x.sold||!ALLC?'':mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${W||x.sold||!ALLC?'':pfRfM(x)}${actsOf(x)}</div></details></div></div></article></div>`};
  const pfLi=({x},i)=>`<button type="button" class="bxli${i?'':' on'}" data-bxi="${i}" aria-controls="bxpv${i}"><span class="bxlt">${svgU(x.art)}</span><span class="bxln"><b>${esc(x.t)}</b><small>${money(x.fair)} · ${esc(cond(x))}${pfPosted(x)}</small>${W||x.sold||(x.mi&&x.mi.paid>0)?'':'<i class="bxpdr">Set price paid</i>'}</span></button>`;
  const UPA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
  const pfSplit=L=>`<div class="bxsp pfsplit"><div class="bxsl" role="list">${L.map(pfLi).join('')}</div><div class="bxsvw"><button type="button" class="bxnav up" data-bxnav="-1" aria-label="Previous item" hidden>${UPA}</button><div class="bxsv" tabindex="0" aria-label="Item previews">${L.map(pfPv).join('')}</div><button type="button" class="bxnav dn" data-bxnav="1" aria-label="Next item"${L.length>1?'':' hidden'}>${UPA.replace('M6 15l6-6 6 6','M6 9l6 6 6-6')}</button></div></div>`;
@@ -20729,8 +20739,8 @@ async function viewColl(id){
   return `<div class="pftrow${on?' on':''}" data-k="${x.k}"><input type="checkbox" data-pftsel="${x.k}" aria-label="Pick ${esc(x.t)}"${on?' checked':''}><a href="${h}" class="pftart"${L?'':` data-itd="${x.k}"`} aria-label="Details for ${esc(x.t)}">${slS(x.art)}</a><a href="${h}" class="pftn"${L?'':` data-itd="${x.k}"`}><b>${esc(x.t)}</b><small>${esc(grpOf(x))} · ${esc(cond(x))}${pfPosted(x)}</small></a>
   <span class="pftm">${esc(mkX(x))}</span><span class="pftb">${lot?`<i class="pftlot">${esc(lot.name)}</i>`:'<i class="pftnb">No basket</i>'}</span><span class="pfttg">${pfTagB(x)}</span><span class="pftsh">${pfPubB(x)}</span>
   <button type="button" class="pftpd${pd?'':' need'}" data-pfpaid="${x.k}" aria-label="${pd?'Price you paid for '+esc(x.t)+': '+money(pd)+'. Change it':'Set the price you paid for '+esc(x.t)}">${pd?money(pd):'Set'}</button>
-  <span class="pftv"><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pct(ch)}</small></span>
-  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${actsOf(x)}</div></details></div>`};
+  <button class="pftv" ${pfRfA(x)}><b>${money(x.fair)}</b><small class="${ch>.0005?'up':ch<-.0005?'dn':''}">${pfMr(x)}${pct(ch)}</small></button>
+  <details class="bxm pfm"><summary aria-label="More for ${esc(x.t)}"><span aria-hidden="true">⋯</span></summary><div class="bxmenu">${mItem('paid',pd?`What you paid: <b>(${money(pd)})</b>`:'Price I Paid','pdm'+(pd?'':' need'),`data-pfpaid="${x.k}"`)}${W||x.sold||!ALLC?'':pfRfM(x)}${actsOf(x)}</div></details></div>`};
  const nAct=PFON.length+PT.mk.length,selK=[...PSEL].filter(k=>cc.live.some(x=>x.k===k));
  const PFTBAR=PW2?`<div class="pftbar"><label class="pftq"><span aria-hidden="true">⌕</span><input type="search" data-pftq value="${esc(PT.q||'')}" placeholder="Search your collection" aria-label="Search your collection"></label><button type="button" class="pftdd${nAct?' on':''}" data-pftdd="1" aria-expanded="${PT.dd==='f'}">Filters${nAct?` <em>${nAct}</em>`:''} <i aria-hidden="true">▾</i></button>
   ${PT.dd==='f'?`<div class="pftpop" role="dialog" aria-label="Filter Holdings"><div class="pftph"><b>Filter Holdings</b><small>${trN(TL0,'item')}</small></div>
@@ -20778,7 +20788,7 @@ async function viewColl(id){
  
  <p class="note">Your basket saves in this browser. Value history is simulated in this prototype.</p></div></section></div>`:'';
  if(PFPAGE){app.innerHTML=PFPAGE;if(!cc.done){const pw=app.querySelector('.pfw');
-  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Collections performance');const ck=cS.id+rk+ccS.live.map(x=>x.r+(x.mi&&x.mi.paid||'')).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(C0)pfLay(as,pw,ccS);else bkPerf(cS,ccS,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected){as.innerHTML=h;pfLay(as,pw,ccS)}})}
+  if(pw&&matchMedia('(min-width:761px)').matches){pw.classList.add('pfwide');const as=document.createElement('aside');as.className='pfperf';as.setAttribute('aria-label','Collections performance');const ck=cS.id+rk+ccS.live.map(x=>x.r+(x.mi&&x.mi.paid||'')+'/'+x.fair).join(),C0=st.pfpC&&st.pfpC.k===ck?st.pfpC.h:'';as.innerHTML=C0||'<p class="pfpsub">Working out performance…</p>';pw.appendChild(as);if(C0)pfLay(as,pw,ccS);else bkPerf(cS,ccS,rk,W).then(h=>{st.pfpC={k:ck,h};if(as.isConnected){as.innerHTML=h;pfLay(as,pw,ccS)}})}
   app.querySelectorAll('[data-pfperf]').forEach(b=>b.onclick=()=>openPfPerf(c,cc,rk,W))}}
  else app.innerHTML=`<div class="w bkx bkx-${MODE}${W?' isw':''}${mineC?'':' ppw'}"><p class="crumb"><a href="#baskets">Baskets</a> / ${esc(c.name)}</p>
  ${PHOTOS}${HEAD}
@@ -20815,9 +20825,9 @@ async function viewColl(id){
    const again=()=>{const e=app.querySelector(`[data-itd="${k}"]`);if(e)e.click()};
    openDetail({tone:W?'a':'b',title:x.t,tag:cond(x),sub:esc(x.sub),
     media:dtGal(S,x.t,own?(PH.length?`${I_PH}<span>${PH.length<ITMAXPH?'Add photos':'Photos'} · ${PH.length}/${ITMAXPH}</span>`:`${I_PH}<span>Add photos</span>`):''),
-    bind:box=>{dtGalBind(box,S,x.t);const ph=box.querySelector('[data-dtph]');if(ph)ph.onclick=()=>openItemPhotos(mineC,k,x.t,()=>{re();setTimeout(again,60)});box.querySelectorAll('[data-dtpd]').forEach(b=>b.onclick=()=>setPaid(k,again))},
+    bind:box=>{dtGalBind(box,S,x.t);const ph=box.querySelector('[data-dtph]');if(ph)ph.onclick=()=>openItemPhotos(mineC,k,x.t,()=>{re();setTimeout(again,60)});box.querySelectorAll('[data-dtpd]').forEach(b=>b.onclick=()=>setPaid(k,again));box.querySelectorAll('[data-dtrp]').forEach(b=>b.onclick=()=>setRefP(k,again))},
     quote:x.mi&&x.mi.note?x.mi.note:'',
-    rows:[...(own&&!ALLC?[['What I paid',pd?`${money(pd)} <small>· set in My collection</small>`:'<small>Set it in My collection</small>'],[R.l,money(R.p)]]:[]),...(own&&ALLC?[['What I paid',pd?`<button type="button" class="dtpd set" data-dtpd="1">${money(pd)} <i class="${x.fair-pd>0?'up':x.fair-pd<0?'dn':''}">${dol((x.fair||0)-pd)}</i><small>Change</small></button>`:`<button type="button" class="dtpd need" data-dtpd="1"><b>Please set</b><small>Tap to add it</small></button>`],[R.l,money(R.p)]]:[]),['Condition',esc(cond(x))],['Fair value',money(x.fair)],...(pc!=null?[[W?'Piece price':'Single piece',money(pc)]]:[]),...(x.sold?[[W?'Found':'Sold',x.sold.p?money(x.sold.p):'Yes']]:[]),...(x.status==='pending'?[['Status','Pending review']]:[])],
+    rows:[...(own&&!ALLC?[['What I paid',pd?`${money(pd)} <small>· set in My collection</small>`:'<small>Set it in My collection</small>'],[R.l,money(R.p)]]:[]),...(own&&ALLC?[['What I paid',pd?`<button type="button" class="dtpd set" data-dtpd="1">${money(pd)} <i class="${x.fair-pd>0?'up':x.fair-pd<0?'dn':''}">${dol((x.fair||0)-pd)}</i><small>Change</small></button>`:`<button type="button" class="dtpd need" data-dtpd="1"><b>Please set</b><small>Tap to add it</small></button>`],['My ref price',`<button type="button" class="dtpd set" data-dtrp="1">${x.mi.refp>0?money(x.mi.refp):'Same as market'}<small>${x.mi.refp>0?'Change':'Set Ref Price'}</small></button>`],[R.l,money(R.p)]]:[]),['Condition',esc(cond(x))],['Fair value',money(x.mfair)],...(pc!=null?[[W?'Piece price':'Single piece',money(pc)]]:[]),...(x.sold?[[W?'Found':'Sold',x.sold.p?money(x.sold.p):'Yes']]:[]),...(x.status==='pending'?[['Status','Pending review']]:[])],
     actions:[...(!mineC&&!x.sold&&((open&&cc.pieces)||(W&&c.vis==='show'))?[{label:W?'I have this one':'Ask about this piece',primary:true,run:()=>{const b=card.querySelector('[data-askpc]');if(b)b.click()}}]:[]),
      ...(mineC&&!x.sold&&(open||W)?[{label:W?'Found it':'Sold it',run:()=>{const b=card.querySelector('[data-sold]');if(b)b.click()}}]:[]),
      ...(x.href?[{label:'Open its market',href:x.href}]:[])]})};
@@ -20848,6 +20858,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pfsold]').forEach(b=>b.onclick=()=>openBkSold(mineC,cc,+b.dataset.pfsold,re));
   app.querySelectorAll('[data-pfsell]').forEach(b=>b.onclick=()=>{const x=cc.its.find(y=>y.k===+b.dataset.pfsell);const L2=x&&mineC.all&&lk(x);if(L2){bkIdxP().then(()=>{const e=POSTREG[L2];if(e&&e.bk)bkPubSheet(e.bk,re)});return}if(x)mpPostHere(x.href||'','b',()=>toast('This one can’t be listed from here yet'))});
   app.querySelectorAll('[data-pfpaid]').forEach(b=>b.onclick=()=>setPaid(+b.dataset.pfpaid));
+  app.querySelectorAll('[data-pfref]').forEach(b=>b.onclick=()=>setRefP(+b.dataset.pfref));
   /* (JD, Dec 21) swipe a holding: Photo adds photos to it, Price sets what you paid */
   app.querySelectorAll('[data-pfph]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pfph,x=cc.its.find(y=>y.k===k);openItemPhotos(mineC,k,x?x.t:'',()=>re())});
   app.querySelectorAll('[data-pftg]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();bkTagPop(b,mineC,+b.dataset.pftg,()=>re())});
@@ -20873,8 +20884,10 @@ async function viewColl(id){
     if(a==='add'){PSEL.clear();bkCopyMove(mineC,re,K);return}
     if(a==='one'){const k=K[0];PSEL.clear();bkIdxP().then(()=>bkPubSheet({id:mineC.id,k,key:bkPKey(mineC,k)},()=>re()))}})}
   }
+  function setRefP(k,after){const it=mineC&&mineC.items[k],x=cc.its.find(y=>y.k===k);if(!it||!x)return;
+   openPaid({x,rp:1,paid:it.refp||0,ref:Math.round(x.mfair),fair:x.mfair,save:n=>{if(n>0)it.refp=n;else delete it.refp;saveColls();toast(n>0?'Saved your ref price':'Back to the market price');re();if(after)setTimeout(after,60)}})}
   function setPaid(k,after){const it=mineC&&mineC.items[k],x=cc.its.find(y=>y.k===k);if(!it||!x)return;const R=pfRef(x);
-   openPaid({x,paid:it.paid||0,ref:R.p,refL:R.l,fair:x.fair,save:n=>{if(n>0)it.paid=n;else delete it.paid;
+   openPaid({x,paid:it.paid||0,ref:R.p,refL:R.l,fair:x.fair,...(it.refp>0?{fairL:'My ref price'}:{}),save:n=>{if(n>0)it.paid=n;else delete it.paid;
    if(!mineC.all){const S2=myStuff().items.find(i=>i.ref===it.ref&&!i.sold);if(S2){if(n>0)S2.paid=n;else delete S2.paid}}else(st.colls||[]).filter(c2=>!c2.all&&c2.side!=='want').forEach(c2=>c2.items.forEach(i=>{if(i.ref===it.ref&&!i.sold){if(n>0)i.paid=n;else delete i.paid}}));
    saveColls();toast(n>0?'Saved what you paid':'Cleared');re();if(after)setTimeout(after,60)}})}
   if(mineC){
