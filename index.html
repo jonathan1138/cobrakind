@@ -11631,7 +11631,7 @@ const BRC={};
 /* (JD, Dec 21 "the app drags everywhere") the catalog is ~20 MB of data files and was downloaded again every time the app opened:
    on a weak connection every page waited in line behind it. Each file is now kept on the phone (Cache Storage) after its first download
    and read from there next time. Bump CKDV whenever files under data/ change, so phones fetch the new ones */
-const CKDV='ck-data-9';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
+const CKDV='ck-data-10';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
 const ckCacheGet=u=>ckCO().then(c=>c?c.match(u):null).then(r=>r?r.json():undefined).catch(()=>undefined);
 const ckCachePut=(u,r)=>{ckCO().then(c=>c&&c.put(u,r)).catch(()=>{})};
 const load=u=>cache[u]||(cache[u]=ckCacheGet(u).then(j=>j!==undefined?j:(function get(n){return fetch(u,n?{cache:'reload'}:undefined).then(r=>{if(!r.ok)throw new Error(u);try{ckCachePut(u,r.clone())}catch(e){}return r.json()}).catch(e=>{if(n<2)return new Promise(ok=>setTimeout(ok,700*(n+1))).then(()=>get(n+1));throw e})})(0)).then(j=>{try{if(u==='data/pinball.json')BRC.pin=j.length;else if(u==='data/pinball_meta.json')BRC.pmk=(j.makers||[]).length;else if(u==='data/cars.json'){BRC.cars=j.length;BRC.cmk=new Set(j.map(e=>e.mk)).size}}catch(e){}return j}).catch(e=>{delete cache[u];throw e}));
@@ -14177,7 +14177,7 @@ function hhRatings(m){const R=rng('hhr'+m.k),fm=!!HFAME[m.k],like=fm?84+Math.flo
  return {like,n,likes:pickMore(HLIKES,P,R,TG.like).map((t,k)=>({p:Math.round(n*.2/(k+1)),t,...person(R,tags)})).sort((a,b)=>b.p-a.p),dis:pickMore(HDISLIKES,Q,R,TG.dis).map((t,k)=>({p:Math.round(n*.08/(k+1))+1,t,...person(R,tags)})).sort((a,b)=>b.p-a.p),good:40+Math.floor(R()*45)}}
 const hhSub=m=>[m.mf,m.y?String(m.ys||m.y):''].filter(Boolean).join(' ');
 async function hhData(){if(hhData.c)return hhData.c;const D=await load('data/handheld.json');
- const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',form:r[5],disp:r[6],g:D.g[r[7]],se:r[8]>=0?D.s[r[8]]:'',model:r[9],pr:r[10]&1,nw:r[10]&2?1:0,full:r[11],par:r[12],aka:r[13]}));
+ const R=D.r.map((r,i)=>({i,k:r[0],t:r[1],mf:D.m[r[2]],y:r[3],ys:r[4]||'',form:r[5],disp:r[6],g:D.g[r[7]],se:r[8]>=0?D.s[r[8]]:'',model:r[9],pr:r[10]&1,nw:r[10]&2?1:0,full:r[11],par:r[12],aka:r[13],hm:r[14]||'',pw:r[15]||'',op:r[16]||0,ak:r[17]||[]}));
  const MK=new Map();R.forEach(m=>{let x=MK.get(m.mf);if(!x)MK.set(m.mf,x={n:m.mf,c:0,y0:9999,y1:0,L:[]});x.c++;x.L.push(m);if(m.y){x.y0=Math.min(x.y0,m.y);x.y1=Math.max(x.y1,m.y)}});
  const makers=[...MK.values()].sort((a,b)=>b.c-a.c);makers.forEach(x=>{if(x.y0===9999)x.y0=0});
  const SE=new Map();R.forEach(m=>{if(!m.se)return;let x=SE.get(m.se);if(!x)SE.set(m.se,x={n:m.se,L:[]});x.L.push(m)});
@@ -14272,7 +14272,7 @@ async function viewHandheld(){
  <div id="band"></div>
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Grails</h2><p class="small">The handhelds people hunt for</p></div><div class="fkshelf arshelf">${grails.map(hhCard).join('')}</div></section>
- <p class="note">Game titles, makers, years, screen types and model numbers come from MAME's handheld driver list. Prices, people and distances are sample data.</p></div>`;
+ <p class="note">Game names, makers, years, screen types, model numbers and original prices come from MAME's handheld driver list and the <a href="https://handheldmuseum.com/" target="_blank" rel="noopener">Handheld Museum</a> (Rik Morgan), which has photos and history for each game. Prices, people and distances are sample data.</p></div>`;
  bindDeal('handheld');vwMarket('handheld-electronic-games');await mpMount('handheld');
 }
 async function viewHhAll(preset){
@@ -14348,12 +14348,14 @@ function hhCredit(m){const A=IMGART.handheld,a=A&&A[m.k];if(!a||a[0]!=='c'||/^(P
 async function viewHh(k){if(!IMGART.handheld)IMGART.handheld=await load('data/art/handheld.json').catch(()=>({}));
  const D=await hhData();const m=D.byK.get(k);if(!m)return notFound();const CL=HCL;if(st.cond>=CL.length)st.cond=HCW;
  const M=hhMarket(m,st.cond),uph=userPhoto('hh'+k);
- const facts=[['Maker',m.mf],['Year',m.ys||(m.y?String(m.y):'')],['Genre',m.g],['Type',HFORM[m.form]],['Screen',hhDisp(m)],['Series',m.se],['Model no.',m.model],['Era',hEra(m)],['Also sold as',m.aka],['Note',m.pr?'Prototype':'']].filter(x=>x[1]);
+ const facts=[['Maker',m.mf],['Year',m.ys||(m.y?String(m.y):'')],['Genre',m.g],['Type',HFORM[m.form]],['Screen',hhDisp(m)],['Series',m.se],['Model no.',m.model],['Power',m.pw],['Original price',m.op?'$'+(+m.op).toFixed(2):''],['Era',hEra(m)],['Also sold as',m.aka],['Note',m.pr?'Prototype':'']].filter(x=>x[1]);
+ /* (Dec 24) other versions of the game (Tandy Hold Up = Bandai Bank Gang): pages the Handheld Museum links to as the same game sold or released under another name */
+ const sib=m.ak.map(x=>D.byK.get(x)).filter(Boolean);
  itemPage({cat:'handheld-electronic-games',sub:hhSub(m),id:'hh'+k,crumb:`<a href="#handheld">Handheld electronic games</a> / <a href="#hhmk-${slug(m.mf)}">${esc(m.mf)}</a>`,art:uph?photoFig(uph,m.t,'Member photo'):hhObj(m,true),th:()=>hhObj(m),title:m.t,
   lede:`${esc(m.mf)}${m.y?', '+esc(m.ys||m.y):''}. ${esc(m.g)}, ${esc(HFORM[m.form].toLowerCase())}${m.disp?' with '+(m.disp==='LED'?'an LED display':'a'+(m.disp==='LCD'?'n':'')+' '+m.disp+' screen'):''}.${uph?'':hhCredit(m)}`,
-  facts,rels:`<div class="rels"><span><b>MAME</b> ${esc(m.k)}${m.full?' ('+esc(m.full)+')':''}</span>${uph?'':photoChip({id:'hh'+k,title:m.t,sub:hhSub(m),kind:'handheld',href:'#hh-'+k})}</div>`,
+  facts,rels:`<div class="rels">${sib.length?`<span><b>Other versions</b> ${sib.map(x=>`<a href="#hh-${x.k}">${esc(x.t)}</a> (${esc(x.mf)})`).join(', ')}</span>`:''}${/^hm/.test(m.k)?'':`<span><b>MAME</b> ${esc(m.k)}${m.full?' ('+esc(m.full)+')':''}</span>`}${m.hm?`<span><b>Handheld Museum</b> <a href="https://handheldmuseum.com/${encodeURI(m.hm)}" target="_blank" rel="noopener">Photos and history${CHEV}</a></span>`:''}${uph?'':photoChip({id:'hh'+k,title:m.t,sub:hhSub(m),kind:'handheld',href:'#hh-'+k})}</div>`,
   CL,condLabel:CL[st.cond],eds:null,edName:'',M,Rr:hhRatings(m),tc:hhColor(m),thumbKind:'hh',kindLabel:'Handheld electronic games',aboutLabel:'game',
-  note:'Title, maker, year, screen type and model number come from MAME’s handheld driver list. Prices, people, distances and comments are sample data.',rerender:()=>viewHh(k)});bindPhotoChip();
+  note:(/^hm/.test(m.k)?'Name, maker, year, screen, power, model number and original price come from the Handheld Museum (handheldmuseum.com, Rik Morgan). ':'Title, maker, year, screen type and model number come from MAME’s handheld driver list'+(m.hm?'; power and original price from the Handheld Museum (handheldmuseum.com). ':'. '))+'Prices, people, distances and comments are sample data.',rerender:()=>viewHh(k)});bindPhotoChip();
 }
 async function openHhFinder(side,then,opts){
  const box=$('#intm');const D=await hhData();const verb={want:'you want',sell:'you have',like:'you want to review',dislike:'you want to review',own:'you own'}[side];
@@ -14393,7 +14395,7 @@ async function viewAdminHandheld(){
  const draw=()=>{const L=pick();$('#admcount').textContent=`${fmt(L.length)} game${L.length===1?'':'s'}`;
   $('#admlist').innerHTML=L.length?L.slice(0,A.n).map(m=>{const a=ART[m.k];
    return `<div class="admrow"><div class="admpics"><figure><div class="admdrw">${hhDraw(m)}</div><figcaption>Drawn</figcaption></figure><figure>${admHhReal(m.k,a)}<figcaption>Real</figcaption></figure></div>
-   <div class="admtx"><a href="#hh-${m.k}"><b>${esc(m.t)}</b></a><span>${esc(hhSub(m))} · MAME ${esc(m.k)}</span><i class="admtag ${a?'ok':'none'}">${a?'Front scan':'No real picture'}</i></div></div>`}).join(''):'<p class="empty">No games match.</p>';
+   <div class="admtx"><a href="#hh-${m.k}"><b>${esc(m.t)}</b></a><span>${esc(hhSub(m))} · ${/^hm/.test(m.k)?'Museum':'MAME'} ${esc(m.k)}</span><i class="admtag ${a?'ok':'none'}">${a?'Front scan':'No real picture'}</i></div></div>`}).join(''):'<p class="empty">No games match.</p>';
   $('#admmore').innerHTML=L.length>A.n?`<button type="button" class="pbtn" id="admmorebtn">Show more (${fmt(L.length-A.n)} left)</button>`:'';
   const mb=$('#admmorebtn');if(mb)mb.onclick=()=>{A.n+=120;draw()}};
  const re=()=>{A.n=60;draw()};
