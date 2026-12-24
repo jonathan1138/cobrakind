@@ -10679,13 +10679,14 @@ html[data-theme=light] body .xsw:is(#zz#zz#zz#zz#zz#zz#zz,span) button.on{backgr
 /* (JD, Dec 23 "Watch list right side is a mess ... want, ask and last (remove spread). Where last was have fair value") phone watchlist rows:
    three even columns on the right, want / ask / last, each a number over a small label, right aligned so the numbers line up row to row;
    the last deal shows its change beside its label. The row's third line on the left is the fair value */
+@media(max-width:760px){
 html body #app .wlrow>.wsx.wsx3:is(#zz#zz#zz#zz,span){display:grid!important;grid-template-columns:repeat(3,56px)!important;column-gap:8px!important;margin-right:0!important;align-items:start!important}
 html body #app .wlrow>.wsx.wsx3>span:is(#zz#zz#zz#zz,span){display:flex!important;flex-direction:column!important;align-items:flex-end!important;text-align:right!important;min-width:0!important;line-height:1.15}
 html body #app .wlrow>.wsx.wsx3>span>b:is(#zz#zz#zz#zz,b){font:600 15px Inter,sans-serif!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 html body #app .wlrow>.wsx.wsx3>span>small:is(#zz#zz#zz#zz,small){font:500 11px Inter,sans-serif!important;margin-top:3px;white-space:nowrap;color:var(--mist)}
 html body #app .wlrow>.wsx.wsx3>.wsl>b:is(#zz#zz#zz#zz,b){color:var(--bone)}
 html body #app .wlrow>.wsx.wsx3>.none>b:is(#zz#zz#zz#zz,b){color:var(--smoke)}
-html body #app .wlrow>.wsx.wsx3>.wsl>small i:is(#zz#zz#zz#zz,i){font:600 11px Inter,sans-serif!important;font-style:normal}
+html body #app .wlrow>.wsx.wsx3>.wsl>small i:is(#zz#zz#zz#zz,i){font:600 11px Inter,sans-serif!important;font-style:normal}}
 /* (JD, Dec 23) the small pull-down arrow for a docked sheet (phones only, only while docked) */
 #ckshdn{display:none}
 @media(max-width:760px){html body.ckshdock:not(.ckback):not(.ckdraw) #ckshdn:is(#zz#zz,button){display:grid;place-items:center;position:fixed;right:14px;bottom:calc(var(--tbh,64px) + 12px);z-index:60;width:32px;height:32px;padding:0;border:0;border-radius:50%;
@@ -11081,6 +11082,35 @@ html body #app .pfall2 button.pfkind.ka.pick:is(#zz#zz,button){box-shadow:0 0 0 
 html body #app .pfcar .pfcar0{margin:0;align-self:center;max-width:360px;font:500 13px/1.45 Inter,sans-serif;color:var(--mist)}
 /* Tags sheet: what's on the item (top) in the cobra colour; your tags below stay neutral, the ones on it grey with a tick */
 html body #intm .tagsh .tgall .tgchip.on:is(#zz,button){box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.28),rgba(255,255,255,.32));background:light-dark(#E8EAEE,#2E3954)}
+/* (JD, Dec 23 19:34) desktop: the Baskets and Markets hero text starts on the same line as the section titles under it (My Stuff,
+   the market cards), not 26px further in */
+@media(min-width:761px){html body #app :is(.bkhero,.hubhd.hban):is(#zz#zz#zz#zz#zz#zz#zz#zz,div){padding-left:28px!important}}
+/* (JD, Dec 23 19:35) the All my stuff card's name stands out */
+html body #app .bkhc .bkhcn b:is(#zz#zz,b){font:700 22px/1.15 Inter,sans-serif;letter-spacing:-.01em}
+html body #app .bkhc .bkhcn small:is(#zz#zz,small){margin-top:4px;font-size:13px}
+/* Reviews: the two buttons in the reviews' colours */
+html body #app .ghead>.gpost.grev>button.gpb.a:is(#zz,button){background:light-dark(#006e10,#4ADE80)!important;color:light-dark(#FFFFFF,#04210F)!important}
+html body #app .ghead>.gpost.grev>button.gpb.b:is(#zz,button){background:light-dark(#C2364D,#FB7185)!important;color:light-dark(#FFFFFF,#2A0710)!important}
+/* Holdings search: the field takes the bar's own colour */
+html body #app .pftbar .pftq input:is(#zz#zz,input){background:transparent!important;box-shadow:none!important}
+/* (JD, Dec 23 19:36) Holdings (desktop table): each item a card in the Trends rows' colour */
+html body #app .pfall2 .pftrow:is(#zz#zz,div){margin:6px 0;padding:6px 10px 6px 12px;border:0!important;border-radius:10px;background:light-dark(#FFFFFF,#1D2A4B);box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.16),rgba(255,255,255,.08))}
+html body #app .pfall2 .pftrow.on:is(#zz#zz,div){background:color-mix(in srgb,var(--kind) 10%,light-dark(#FFFFFF,#1D2A4B))}
+html body #app .pfall2 .pfth:is(#zz#zz,div){padding:0 10px 0 12px}
+/* (JD, Dec 23 19:37) Price you paid: the price and the Set button share one centre line, under their heading */
+html body #app .pfall2 .pftrow>.pftpd:is(#zz#zz,button){justify-self:center}
+html body #app .pfall2 .pfth>:nth-child(7):is(#zz#zz,*){justify-self:center;text-align:center}
+/* desktop Trends ruler: one copy of the names; the lens slides to the chosen one */
+@media(min-width:761px){html body #app .mpvt.mprl1 .pill.cpx:is(#zz#zz#zz,button){display:none!important}
+ html body #app .mpvt.mprl1:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%)!important}
+ html body #app .mpvt.mprl1.atl:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),transparent 100%)!important}
+ html body #app .mpvt.mprl1.atr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 64px,#000 100%)!important}
+ html body #app .mpvt.mprl1.atl.atr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){-webkit-mask-image:none!important;mask-image:none!important}
+ html body #app .mpvw .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){transition:left .32s cubic-bezier(.25,.8,.25,1),width .32s cubic-bezier(.25,.8,.25,1)}
+ html body #app .mpvw .mplens.rlnow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){transition:none}}
+/* (JD, Dec 23 19:44) desktop: Join market a size up in the market's header */
+@media(min-width:761px){html body :where(.w.hero.mhx .mhl>.mjrow>.mjoin):where(.mjoin):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){height:44px!important;min-height:44px!important;padding:0 24px!important;gap:8px!important;border-radius:22px!important;font:600 15px Inter,sans-serif!important}
+ html body :where(.w.hero.mhx .mhl>.mjrow>.mjoin svg):where(svg):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){width:14px!important;height:14px!important}}
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
 html body #app .bkw2 *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .pfw *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp),html body #app .bkx *:not(svg|*):not(.hasdrw):not(.hasdrw *):not(.clhead h1):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp):not(#zzp){font-family:Inter,system-ui,-apple-system,sans-serif!important}
@@ -12076,6 +12106,8 @@ function holdAct(th,a,redraw){const h=holdOf(th);if(!h)return;const drop=()=>{st
 /* (JD, Dec 23 18:00-18:35) Post a want / Post a sell sit with the item's facts (phones: slim pills above the price bar; desktop:
    under the facts, as wide as their words). They replace the board's own I want this / Sell Mine; Map moves beside Spread */
 const GPOST=`<div class="gpost" role="group" aria-label="Trade this item"><button type="button" class="gpb a" data-act="a"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Post a want</b><small>Name what you’d pay</small></span></button><button type="button" class="gpb b" data-act="b"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></i><span><b>Post a sell</b><small>Name your price</small></span></button></div>`;
+/* (JD, Dec 23 19:33) Reviews: the same two buttons in the same places, in the reviews' colours (they replace Good Stuff / Ugh on the board) */
+const GREV=neg=>`<div class="gpost grev" role="group" aria-label="Review this item"><button type="button" class="gpb a" data-act="a"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Good Stuff</b><small>Say what you like</small></span></button><button type="button" class="gpb b" data-act="b"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i><span><b>${esc(neg)}</b><small>Say what bugs you</small></span></button></div>`;
 function openPaid({x,paid,ref,refL,fair,save}){const box=$('#intm');const prev=document.activeElement;
  /* (JD, Dec 23 16:52) not set yet: the price box is blank (it used to show the reference price in grey, which read as a price) */
  box.innerHTML=`<div class="sheet post pdsheet" role="dialog" aria-modal="true" aria-labelledby="pd-h"><div class="sheethd"><h2 id="pd-h">What did you pay?</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -12200,7 +12232,7 @@ const la=[],lb=[];
  app.innerHTML=`<div class="w ${rt?'rt':''}"><p class="crumb">${o.crumb}</p>
  <div class="ghead">${svgU(o.art)}<div class="gi"><h1 class="clip" title="${esc(o.title)}">${esc(o.title)}</h1><p class="vwc${VW.n[o.id]?' on':''}" data-vw="${esc(o.id)}" aria-live="polite">${vwText(o.id)}</p><p class="lede">${o.lede}</p>${(()=>{const ref=hrefRef(location.hash);const inC=st.colls.filter(c=>c.items.some(x=>x.ref===ref));const wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return ref?`<div class="gcoll"><button type="button" class="addcoll addsh" data-share="1"><span aria-hidden="true">↗</span><em>Share</em></button><button type="button" class="addwl${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}">${wOn?'<span aria-hidden="true">✓</span> On watchlist':'<span aria-hidden="true">＋</span> Watchlist'}</button><button type="button" class="addcoll" data-addcoll="1"><span aria-hidden="true">＋</span><em class="acl">Add to a basket</em><em class="acs">Basket</em></button>${inC.length?`<a class="incoll" href="#basket-${inC[0].id}">✓ In ${esc(inC[0].name)}${inC.length>1?` and ${inC.length-1} more`:''}</a>`:''}</div>`:''})()}${(()=>{const ref=hrefRef(location.hash);if(!ref)return '<div class="gsegrow noref">';const inC=st.colls.some(c=>c.items.some(x=>x.ref===ref)),wE=o.eds&&o.eds.length>1?st.ed:0,wOn=wlFind(ref,st.cond,wE)>=0;return `<div class="gicons"><button type="button" class="icob${inC?' on':''}" data-addcoll="1" aria-label="Add to a basket"><span class="icoc">${ICO_COLL(inC)}</span></button><button type="button" class="icob wlico${wOn?' on':''}" data-wl="1" aria-pressed="${wOn}" aria-label="${wOn?'On your watchlist':'Add to watchlist'}"><span class="icoc">${ICO_STAR}</span></button><button type="button" class="icob" data-share="1" aria-label="Share"><span class="icoc">${ICON_SHARE}</span></button></div><div class="gsegrow">`})()}${MSW(' giseg')}</div>
  <div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</div>
- ${rt?'':GPOST}<div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
+ ${rt?GREV(negWord(o.cat)):GPOST}<div class="figs f4${rt?' rv':''}">${figs.map(f=>`<div><p>${f[0]}</p><div class="v"><span class="d ${f[3]}">${f[1]}</span>${rt?`<p>${f[2]}</p>`:f[2]}</div></div>`).join('')}</div>
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  ${L2HB||!rt/* (JD, Dec 19) no Join bar on an item: the board's I want this / Sell Mine do it */?'':`<button type="button" class="joinrow${rt?' rt':''}" data-join="item" data-jt="${esc(o.title)}"><span class="jt"><b>${rt?'Add your review':'Join this market'}</b><small>${rt?'Say what you think':'Post a <em class="jbid">bid</em> or <em class="joff">offer</em>'}</small></span><i aria-hidden="true">＋</i></button>`}<div class="book${n>L2MIN?' l2on':''}${L2HB?'':' bkdon'}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>${L2HB?'':`<button type="button" class="bkd a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>`}
@@ -19142,7 +19174,7 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
    if(a==='clear'){SEL.clear();draw();return}
    if(a==='sell'){SEL.clear();bkCopyMove(MS(),()=>rer(),K);return}
    if(a==='one'){const k=K[0],mc=MS();SEL.clear();bkIdxP().then(()=>bkPubSheet({id:mc.id,k,key:bkPKey(mc,k)},()=>rer()));return}
-   const mc=MS();K.forEach(k=>{const it=mc.items[k];if(!it)return;if(a==='priv')it.priv=1;else delete it.priv});saveColls();SEL.clear();toast(a==='priv'?'Marked Private. Now it doesn’t show to the community':'Marked Public. It shows to the community');rer()});
+   const mc=MS();K.forEach(k=>{const it=mc.items[k];if(!it)return;if(a==='priv')it.priv=1;else delete it.priv});saveColls();SEL.clear();rer()});
   box.querySelectorAll('[data-bmdd]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.dd=M.dd===b.dataset.bmdd?null:b.dataset.bmdd;draw()});
   box.querySelectorAll('[data-bmddok]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.dd=null;M.mkq='';draw()});
   box.querySelectorAll('[data-bmfx]').forEach(b=>b.onclick=()=>{M.f='all';draw()});
@@ -19153,7 +19185,7 @@ function bkMgr(o){const {A,ac,SL,WL,done,CC,I,rer,MS}=o;const M=st.bkM||(st.bkM=
   {const mq=box.querySelector('[data-bmmkq]');if(mq)mq.oninput=()=>{M.mkq=mq.value;const p=mq.selectionStart;draw();const n2=box.querySelector('[data-bmmkq]');if(n2){n2.focus();try{n2.setSelectionRange(p,p)}catch(e){}}}}
   {const pop=box.querySelector('.bmmkpop');if(pop){pop.onclick=e=>e.stopPropagation();setTimeout(()=>{const off=e=>{if(!document.body.contains(pop)){document.removeEventListener('click',off,true);return}if(pop.contains(e.target)||e.target.closest('[data-bmdd]')||e.target.closest('#intm'))return;document.removeEventListener('click',off,true);M.dd=null;draw()};document.addEventListener('click',off,true)},0)}}
   box.querySelectorAll('[data-bmtag]').forEach(b=>b.onclick=e=>{e.stopPropagation();M.tag=M.tag===b.dataset.bmtag?'':b.dataset.bmtag;draw()});
-  box.querySelectorAll('[data-bmpub]').forEach(b=>b.onclick=()=>{const it=MS().items[+b.dataset.bmpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();toast(it.priv?'Marked Private. Now it doesn’t show to the community':'Marked Public. It shows to the community');rer()});
+  box.querySelectorAll('[data-bmpub]').forEach(b=>b.onclick=()=>{const it=MS().items[+b.dataset.bmpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();rer()});
   box.querySelectorAll('[data-bmpaid]').forEach(b=>b.onclick=()=>{const k=+b.dataset.bmpaid,it=MS().items[k],x=items.find(y=>y.k===k);if(!it||!x)return;
    openPaid({x,paid:it.paid||0,ref:x.fair||0,refL:'Fair value',fair:x.fair||0,save:n=>{if(n>0)it.paid=n;else delete it.paid;(st.colls||[]).filter(c2=>!c2.all&&c2.side!=='want').forEach(c2=>c2.items.forEach(i=>{if(i.ref===it.ref&&!i.sold){if(n>0)i.paid=n;else delete i.paid}}));saveColls();toast(n>0?'Saved the price you paid':'Cleared');rer()}})});
   box.querySelectorAll('[data-bmtagnew]').forEach(b=>b.onclick=async()=>{const t=await bkAskTag();if(!t)return;bkTagAdd(t);M.tag=t;draw();toast(`Tag ${t} made. Tag items with ＋ tag on their row`)});
@@ -19580,7 +19612,7 @@ async function viewColl(id){
   app.querySelectorAll('[data-pfview]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('ck-pfview2',b.dataset.pfview)}catch(e){}re()});
   /* (JD, Dec 19) your own basket's Preview: tapping a row brings its card into view, scrolling the cards moves the row highlight */
   if(pfView==='preview')bxSplitBind();
-  app.querySelectorAll('[data-pfpub]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const it=mineC.items[+b.dataset.pfpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();toast(it.priv?'Marked Private. Now it doesn’t show to the community':'Marked Public. It shows to the community');const on=!it.priv;app.querySelectorAll(`[data-pfpub="${b.dataset.pfpub}"]`).forEach(y=>{y.classList.toggle('on',on);y.setAttribute('aria-pressed',on);y.textContent=on?'Public':'Private'})});
+  app.querySelectorAll('[data-pfpub]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const it=mineC.items[+b.dataset.pfpub];if(!it)return;if(it.priv)delete it.priv;else it.priv=1;saveColls();const on=!it.priv;app.querySelectorAll(`[data-pfpub="${b.dataset.pfpub}"]`).forEach(y=>{y.classList.toggle('on',on);y.setAttribute('aria-pressed',on);y.textContent=on?'Public':'Private'})});
   {const pb=app.querySelector('[data-pfbd]');if(pb)pb.onclick=()=>{const b2=$('#cboard');if(b2){cbOpen(c,true);b2.scrollIntoView({behavior:'smooth',block:'start'})}}}
   {const ph=app.querySelector('[data-pfph]');if(ph)ph.onclick=()=>{const ps=$('#pfset'),g=app.querySelector('[data-pfset]');if(ps&&ps.hidden&&g)g.click();const f2=$('#clphin');if(f2)f2.click()}}
   {const g=app.querySelector('[data-bkgo]');if(g)g.onclick=()=>openGoLive(mineC,c,cc,re)}
@@ -20731,6 +20763,24 @@ function mpTop(key,D,E,S){const C=MPCFG[key];
 function mpRuler(v,S,re){const B=[...v.querySelectorAll('[data-mpv]')],L=v.parentElement.querySelector('.mplens'),n=B.length/3;if(!n)return;
  const mark=()=>B.forEach((b,i)=>{const on=i>=n&&i<2*n&&b.dataset.mpv===S.v;b.classList.toggle('on',on);if(i>=n&&i<2*n)b.setAttribute('aria-selected',on)});
  if(v._rl){mark();return}
+ /* (JD, Dec 23 19:43) desktop: the names are laid out once, first to last (no wrapping round), and the lens moves to the chosen name.
+    A click glides the row so that name comes into view (centred where the row can scroll that far) while the lens slides onto it */
+ if(matchMedia('(min-width:761px)').matches){const M=B.slice(n,2*n);B.forEach((b,i)=>{if(i<n||i>=2*n)b.classList.add('cpx')});v.classList.add('mprl1');
+  v.style.setProperty('padding-left','18px','important');v.style.setProperty('padding-right','18px','important');v.style.scrollSnapType='none';
+  const sel=()=>M.find(b=>b.dataset.mpv===S.v)||M[0];let gl=false,anim=0;
+  const to=b=>Math.max(0,Math.min(v.scrollWidth-v.clientWidth,b.offsetLeft+b.offsetWidth/2-v.clientWidth/2));
+  const put=(b,x0)=>{if(!L||!b)return;L.style.left=(b.offsetLeft+b.offsetWidth/2-(x0==null?v.scrollLeft:x0)+v.offsetLeft)+'px';L.style.width=(b.offsetWidth+6)+'px';M.forEach(x=>x.classList.toggle('cen',x===b))};
+  const still=f=>{if(L)L.classList.add('rlnow');f();if(L){void L.offsetWidth;L.classList.remove('rlnow')}};
+  const go=b=>{if(!b)return;cancelAnimationFrame(anim);const fr=v.scrollLeft,tg=to(b),t0=performance.now(),D=320;gl=true;put(b,tg);
+   const st=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);v.scrollLeft=fr+(tg-fr)*e;if(k<1&&v.isConnected){anim=requestAnimationFrame(st);return}gl=false;
+    if(b.dataset.mpv!==S.v){S.v=b.dataset.mpv;S.vshown=25;S._soft=1;mark();re()}};anim=requestAnimationFrame(st)};
+  still(()=>{v.scrollLeft=to(sel());put(sel())});
+  const ends=()=>{const mx=v.scrollWidth-v.clientWidth;v.classList.toggle('atl',v.scrollLeft<=1);v.classList.toggle('atr',v.scrollLeft>=mx-1)};ends();
+  v.addEventListener('scroll',()=>{ends();if(!gl)still(()=>put(sel()))},{passive:true});
+  try{new ResizeObserver(()=>{if(v.isConnected&&!gl)still(()=>put(sel()))}).observe(v)}catch(e){}
+  try{document.fonts&&document.fonts.ready.then(()=>{if(v.isConnected&&!gl)still(()=>{v.scrollLeft=to(sel());put(sel())})})}catch(e){}
+  M.forEach(b=>b.onclick=()=>go(b));
+  v._rl={desk:1};return}
  /* (JD, Dec 21 pm) the names wrap round: the row holds three copies and always rests on the middle one, so the chosen name starts in the
     middle with names on both sides, and going past the last name brings the first one in */
  v.style.setProperty('padding-left','0px','important');v.style.setProperty('padding-right','0px','important');
@@ -21001,14 +21051,12 @@ function l2Reviews(o){const bk=app.querySelector('.book.gbk');if(!L2DEPTH||!bk||
  const ag=x=>x.own?`<b class="rvn" title="Your review">▲ ${x.n}</b>`:`<button type="button" class="rvn${x.on?' on':''}" data-rvag="${x.k}" aria-pressed="${x.on}" aria-label="Agree, ${x.n} ${x.n===1?'person':'people'} agree">▲ ${x.n}</button>`;
  const cell=(x,s,k)=>!x?`<div class="hmc ${s} e"></div>`:`<div class="hmc ${s} dpc rvc" style="--w:${Math.round(12+88*x.n/mx)}%" data-rvk="${x.k}" role="button" tabindex="0" aria-label="Read the review by ${nm(x)}"><span class="rvw"><span class="rvtop">${s==='a'?`<small>${av(x)}<b class="rvnm">${nm(x)}</b></small>${ag(x)}`:`${ag(x)}<small><b class="rvnm">${nm(x)}</b>${av(x)}</small>`}</span><span class="rvq">${esc(x.txt)}</span></span></div>`;
  const rows=[...Array(N)].map((_,k)=>`<div class="hmr dpr${k===0?' top':''}${k>=CAP?' dpx':''}" style="--d:${Math.min(k,8)}">${cell(L[k],'a',k)}${cell(R[k],'b',k)}</div>`).join('');
- const la=((bk.querySelector('.bkd.a b')||{}).textContent||'Good Stuff').trim(),lb=((bk.querySelector('.bkd.b b')||{}).textContent||'Ugh').trim();
  let seen=[];try{seen=JSON.parse(localStorage.getItem('ck-l2seen')||'[]')}catch(e){}const id=String(o.id||location.hash)+':rv',still=seen.includes(id);
  if(!still)try{localStorage.setItem('ck-l2seen',JSON.stringify([...seen,id].slice(-300)))}catch(e){}
  const card=document.createElement('div');card.className='hmbook dpb rvb'+(still?' still':'');
- card.innerHTML=`<div class="dpact"></div><div class="hmobh dph"><span class="a">Positive <small>${L.length}</small></span><span class="hmsp">Recommend <b>${Math.round(100*L.length/Math.max(1,L.length+R.length))}%</b></span><span class="b"><small>${R.length}</small> Negative</span></div>
+ card.innerHTML=`<div class="hmobh dph"><span class="a">Positive <small>${L.length}</small></span><span class="hmsp">Recommend <b>${Math.round(100*L.length/Math.max(1,L.length+R.length))}%</b></span><span class="b"><small>${R.length}</small> Negative</span></div>
   <div class="hmob dpob">${rows}</div>${N>CAP?`<button type="button" class="dpall" data-dpall="1">Show all ${trN(L.length+R.length,'review')}</button>`:''}
   <p class="dpkey">Bars show how many people agree with each review. Most agreed first.</p>`;
- const act=card.querySelector('.dpact');['.bkd.a','.bkd.b'].forEach(s=>{const e=bk.querySelector(':scope>.bkh '+s)||bk.querySelector(s);if(e)act.appendChild(e)});
  queueMicrotask(()=>dphFit(card.querySelector('.dph')));
  bk.classList.add('dpon');bk.appendChild(card);
  const row=k=>bk.querySelector(`.lvl>[data-rv="${k}"]`);
@@ -21753,7 +21801,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(t.closest('#app .crumb a[href^="#"]')){navNext={k:'up',ts:now};return}
  const ctl=t.closest('a,button,[role=link],[role=tab],[data-dpk],label,input');
  /* tabs inside a page: phones swap at once (like a native segmented control); desktop cross-fades */
- if(ctl&&t.closest('#app')&&t.closest(TABSEL)){if(t.closest('.hubvt'))return;/* the Markets ruler swaps its card in place */if(!PHONE_L())tabXfade();navNext={k:'tab',ts:now};return}
+ if(ctl&&t.closest('#app')&&t.closest(TABSEL)){if(t.closest('.hubvt,.mpvt'))return;/* the Markets ruler swaps its card in place */if(!PHONE_L())tabXfade();navNext={k:'tab',ts:now};return}
  /* (JD, Dec 23 19:06) desktop: an item picked in a market's tabs (a Trends row, a Recent card, a lot, a review, a Top 100 entry)
     slides its page in from the right, the way phones go forward */
  if(ctl&&t.closest('#app,#intm,.dsbg'))navNext={k:'fwd',ts:now,mk:!!t.closest('#app .hotb.mpb>.mppanel')&&!!t.closest('a[href^="#"],[data-dpk]')}},true);
