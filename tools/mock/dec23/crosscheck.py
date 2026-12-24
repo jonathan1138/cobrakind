@@ -36,7 +36,7 @@ if(phone){
  <div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:700 17px Inter;color:${C.sell}">$${s[5]}</b><span style="font:600 12px Inter;color:${C.ok}">Save $${265-s[5]}</span></div>
  <div style="font:600 13.5px Inter;margin-top:2px">${s[0]} <span style="font-weight:400;color:${C.mu}">· ${s[1]} · ${s[2]}</span></div>
  <div style="font:400 12.5px Inter;color:${C.mu};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s[3]} · ${s[4]}</div></div>
- <button style="${pick}">This one</button></div>`).join('');
+ <button style="${pick}">Inquire</button></div>`).join('');
 }else{
  const th=t=>`<th style="text-align:left;font:600 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:${C.mu};padding:0 10px 8px">${t}</th>`;
  body=`<table style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px"><colgroup><col style="width:72px"><col style="width:100px"><col><col style="width:92px"><col style="width:178px"></colgroup><tr>${th('Copy')}${th('Seller')}${th('Condition')}${th('Price')}${th('')}</tr>`+S.map(s=>`<tr style="background:${C.row}">
@@ -44,7 +44,7 @@ if(phone){
  <td style="padding:8px 10px"><b style="font:600 14px Inter">${s[0]}</b><div style="font:400 12.5px Inter;color:${C.mu}">${s[1]} · ${s[2]}</div></td>
  <td style="padding:8px 10px;font:400 13px Inter"><div>${s[3]}</div><div style="color:${C.mu};font-size:12.5px">${s[4]}</div></td>
  <td style="padding:8px 10px;white-space:nowrap"><b style="font:700 17px Inter;color:${C.sell}">$${s[5]}</b><div style="font:600 12px Inter;color:${C.ok}">Save $${265-s[5]}</div></td>
- <td style="padding:8px 10px;border-radius:0 12px 12px 0;text-align:right"><button style="${pick}">This one</button></td></tr>`).join('')+`</table>`;
+ <td style="padding:8px 10px;border-radius:0 12px 12px 0;text-align:right"><button style="${pick}">Inquire</button></td></tr>`).join('')+`</table>`;
 }
 let inner=head+body+foot;
 if(state==='sent'){inner=`<div style="text-align:center;padding:6px 4px 2px">
