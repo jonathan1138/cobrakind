@@ -11499,6 +11499,8 @@ html body #app .mapcta:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz
 /* (JD, Dec 24, option 4) the card's own controls take its honey in light: round buttons and the chosen range filled, outlines in a honey line. Dark keeps s3 */
 html body #app :is(section.bkall2,.bkhubg>div.bkhc,.bmcards>.bmc,.pfw>section.pfb,.bxsh2.bxhero) :is(.pfmore>summary,.pfgear,.pfrg>button.on):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,summary,button){background:light-dark(rgba(130,85,0,.12),var(--n-s3))!important}
 html body #app :is(section.bkall2,.bkhubg>div.bkhc,.bmcards>.bmc,.pfw>section.pfb,.bxsh2.bxhero) :is(.pfacts>.pfa,.bka2o):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){border-color:light-dark(rgba(130,85,0,.26),var(--n-s3))!important}
+/* (JD, Dec 24) the All my stuff card clears the sub-collection when clicked, so it shows it can be clicked */
+html body #app .pfw.isall>section.pfb.pfclr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section){cursor:pointer}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -20784,6 +20786,8 @@ async function viewColl(id){
   /* (JD, Dec 20 eve) the sub-collection carousel and the Holdings table (desktop, All my stuff) */
   if(PW2){const tq=()=>{const i=app.querySelector('[data-pftq]');if(i){i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}}};
    app.querySelectorAll('[data-pfcar]').forEach(b=>b.onclick=()=>{const t=b.dataset.pfcar;st.pfTag=t;PSEL.clear();/* (JD, Dec 23 21:21) Collection is the whole list again: no tag, no search, no filters */if(!t){PT.q='';PT.f='all';PT.mk=[]}re().then(()=>{const on=app.querySelector('.pfcc.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})})});
+   /* (JD, Dec 24) in a sub-collection, a click anywhere on the All my stuff card (not on its buttons, links or chart) shows everything again */
+   {const pb=app.querySelector('.pfw.isall>section.pfb'),clr=pb&&st.pfTag&&pb.querySelector('.pftr [data-pfcar=""]');if(clr){pb.classList.add('pfclr');pb.onclick=e=>{if(!e.target.closest('button,a,input,select,summary,details,label,svg'))clr.click()}}}
    app.querySelectorAll('[data-pfcarn]').forEach(b=>b.onclick=()=>{const t=app.querySelector('.pfcart'),c1=t&&t.querySelector('.pfcc');if(t)t.scrollBy({left:(+b.dataset.pfcarn)*((c1?c1.offsetWidth:200)+12)*2,behavior:'smooth'})});
    {const t=app.querySelector('.pfcart'),sx=st.pfCarX||0;if(t){t.scrollLeft=sx;t.addEventListener('scroll',()=>{st.pfCarX=t.scrollLeft},{passive:true})}}
    app.querySelectorAll('[data-pfsubgo]').forEach(b=>b.onclick=()=>{const S=bkSubs();if(!S[TAG]){S[TAG]={pub:0,photos:[],desc:'',made:Date.now()};bkSubsSave()}openSubColl(TAG,()=>re(),cc.live.filter(inTag))});
