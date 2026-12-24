@@ -31,7 +31,7 @@ Each accent may also appear as a faint tint (about 6–8% alpha) behind its own 
 ## Rules
 
 - One loud (filled) button per section: t1 fill with bg text. Everything else is a quiet outline (line) with t1 text.
-- Lists (Trends, Recent, Top 100, Search, Watchlist): desktop = option B (prices t1 semibold, "5 wants" in want, "3 sells" in sell); phone = option C2 (prices t1 16px regular, labels t2 with a small want/sell dot).
+- Lists (Trends, Recent, Top 100, Search, Watchlist): desktop = option B (prices t1 semibold, "5 wants" in want, "3 sells" in sell); phone = option C3 (prices t1 14px semibold, labels t2 with a small want/sell dot).
 - The board and the post ticket keep coloured prices (the two sides are the content there).
 - Rows are true lists: hairline dividers (line), hover s2, no card per row.
 - No gradients or glows on surfaces. Kept: the board's depth bars (softened) and pictures / drawings / hero art (content, not UI colour).
