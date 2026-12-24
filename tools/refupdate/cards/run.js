@@ -26,10 +26,9 @@ function api({fetch:F=fetch,key=SV.keys().justtcg,pause=wait}={}){if(!key)throw 
    const m=j._metadata||{};u.n++;u.plan=m.apiPlan||u.plan;u.left=m.apiRequestsRemaining??u.left;u.day=m.apiDailyRequestsRemaining??u.day;u.rate=m.apiRateLimit||u.rate;await pause(60500/u.rate);return j}}
  return {u,games:async()=>(await call('/games')).data,
   async sets(game){const L=[];for(let o=0;;){const j=await call('/sets?'+new URLSearchParams({game,...(o?{offset:o}:{})}));L.push(...j.data);o+=j.data.length;if(!(j.meta||{}).hasMore||!j.data.length)return L}},
-  boxPage:game=>call('/cards?'+new URLSearchParams({game,limit:20,condition:'S'})),
   page:(game,set,offset,limit)=>call('/cards?'+new URLSearchParams({game,set,limit,offset,condition:'NM',include_null_prices:'true',include_price_history:'false'})),
-  /* condition must be a list here: sent as 'NM,S' no sealed product came back (first test) */
-  batch:async(L,all)=>(await call('/cards',L.map(tcgplayerId=>({tcgplayerId:String(tcgplayerId),...(all?{}:{condition:['NM','S']}),include_price_history:false})))).data}}
+  /* no condition filter: with one, no sealed product comes back (two tests, Dec 24). slim() keeps near mint and sealed */
+  batch:async L=>(await call('/cards',L.map(tcgplayerId=>({tcgplayerId:String(tcgplayerId),include_price_history:false})))).data}}
 const free=u=>/free/i.test(u.plan||'free'),size=u=>free(u)?20:100;
 
 /* one card from them → what we keep: {i:number at TCGplayer, n:name, c:card number, v:{printing:price}, x:1 when the price is the last known one} */
@@ -64,10 +63,9 @@ async function start(r,A){const L=await A.games();if(!r.games)r.log({e:'games',L
 const idOf=(r,g)=>{const x=r.games.find(y=>GAME[g]&&GAME[g].test(N(y.name)));return x&&x.id};
 const needSets=async(r,A,g)=>{if(!r.sets[g])r.log({e:'sets',g,L:(await A.sets(idOf(r,g))).map(s=>({id:s.id,name:s.name,release_date:s.release_date,count:s.count}))})};
 async function pull(r,A,g,sid,max=1e9){const q=(r.pages[g]||{})[sid]||{at:0,end:0};let {at,end}=q,n=0;while(!end&&n++<max){const j=await A.page(idOf(r,g),sid,at,size(A.u)),L=j.data||[];at+=L.length;end=!L.length||!(j.meta||{}).hasMore?1:0;r.log({e:'page',g,s:sid,at,end,L:L.map(slim)})}}
-async function batches(r,A,L,say=()=>{}){L=L.filter(i=>!r.asked.has(String(i)));const s=size(A.u);for(let i=0;i<L.length;i+=s){const ask=L.slice(i,i+s);r.log({e:'ids',ask,L:(await A.batch(ask,r.meta.all)).map(slim)});if(i/s%25===0)say(`    ${Math.min(L.length,i+s)} of ${L.length}`)}}
-/* 20 cards of each game, 60 Magic cards, 40 sealed products, Pokémon's set list and one page of ten of its sets. If sealed products still do not come, two other ways of asking are tried and noted */
-async function test(r,A,say=console.log){await start(r,A);for(const g of IDS){if(!idOf(r,g)){say('  not offered: '+g);continue}await batches(r,A,some(idsOf(g),g==='magic'?60:20))}const S=some(idsOf('sealed'),40),got=()=>S.filter(i=>r.ids.has(i)).length;await batches(r,A,S);
- if(!r.meta.probe){const p={list:got()};if(p.list<10){const L=await A.batch(S.slice(0,20),1);p.bare=L.length;p.raw=L.slice(0,2);if(L.length>=5){r.log({e:'meta',m:{all:1}});r.log({e:'ids',ask:S.slice(0,20),L:L.map(slim)})}const j=await A.boxPage(idOf(r,'pokemon'));p.page=(j.data||[]).length;p.first=(j.data||[]).slice(0,3)}r.log({e:'meta',m:{probe:p}})}
+async function batches(r,A,L,say=()=>{}){L=L.filter(i=>!r.asked.has(String(i)));const s=size(A.u);for(let i=0;i<L.length;i+=s){const ask=L.slice(i,i+s);r.log({e:'ids',ask,L:(await A.batch(ask)).map(slim)});if(i/s%25===0)say(`    ${Math.min(L.length,i+s)} of ${L.length}`)}}
+/* 20 cards of each game, 60 Magic cards, 40 sealed products, Pokémon's set list and one page of ten of its sets. */
+async function test(r,A,say=console.log){await start(r,A);for(const g of IDS){if(!idOf(r,g)){say('  not offered: '+g);continue}await batches(r,A,some(idsOf(g),g==='magic'?60:20))}await batches(r,A,some(idsOf('sealed'),40));
  await needSets(r,A,'pokemon');const M=mapSets(r.sets.pokemon).M;for(const s of ['151','SWSH Black Star Promos',...some(ours().filter(s=>M[s.k]&&s.c>=60).map(s=>s.k),8)])if(M[s])await pull(r,A,'pokemon',M[s],1);r.log({e:'meta',m:{plan:A.u.plan}})}
 async function run(r,A,G,say=console.log){await start(r,A);if(free(A.u))throw stop('This is the free plan: 1,000 requests a month, private use only. A full run needs Starter ($19 a month) or up');
  for(const g of G){say('  '+g);if(g==='pokemon'){await needSets(r,A,g);const L=[...new Set(Object.values(mapSets(r.sets[g]).M))];let i=0;for(const s of L){await pull(r,A,g,s);if(++i%50===0)say(`    ${i} of ${L.length} sets`)}}else if(g==='sealed'||idOf(r,g))await batches(r,A,idsOf(g),say);else say('    not offered')}r.log({e:'meta',m:{plan:A.u.plan,finished:today()}})}
@@ -83,7 +81,7 @@ function match(r){const O=[],why={};const no=(g,w,x)=>{const y=why[g]=why[g]||{}
 function report(r,say=console.log){const {O,why}=match(r),G={};O.forEach(o=>(G[o.g]=G[o.g]||[]).push(o));const med=L=>{const s=[...L].sort((a,b)=>a-b);return s[s.length>>1]};
  const T=[...new Set([...Object.keys(G),...Object.keys(why)])].map(g=>{const L=G[g]||[],miss=Object.entries(why[g]||{}),n=L.length+miss.reduce((a,[,v])=>a+v.n,0);return {game:g,checked:n,priced:L.length,share:Math.round(100*L.length/n)+'%',missed:miss.map(([k,v])=>v.n+' '+k).join(', ')}});
  const S={};if(r.sets.pokemon){const m=mapSets(r.sets.pokemon),nm=new Map(r.sets.pokemon.map(y=>[y.id,y.name]));S.pokemon={matched:Object.keys(m.M).length,ours_left:m.ours,theirs_left:m.theirs,map:Object.fromEntries(Object.entries(m.M).map(([k,t])=>[k,nm.get(t)]))}}
- wr(path.join(r.D,'report.json'),{plan:r.meta.plan,probe:r.meta.probe,requests:r.n,games:r.games,table:T,why,sets:S,sample:Object.fromEntries(Object.entries(G).map(([g,L])=>[g,L.slice(0,15).map(o=>[o.id,o.t,o.p])]))});
+ wr(path.join(r.D,'report.json'),{plan:r.meta.plan,requests:r.n,games:r.games,table:T,why,sets:S,sample:Object.fromEntries(Object.entries(G).map(([g,L])=>[g,L.slice(0,15).map(o=>[o.id,o.t,o.p])]))});
  say(`plan ${r.meta.plan||'?'}`);return {T,S,O,file:path.join(r.D,'report.json')}}
 
 /* ---- a file of their own, same shape as live.json, marked j:1. Their terms bar publishing the data as a set, so it is never committed: the server hands out
@@ -97,7 +95,7 @@ module.exports={api,open,test,run,report,match,publish,remove,plan,mapSets,slim,
 if(require.main===module)(async()=>{const [cmd,...a]=process.argv.slice(2),ALL=['sealed',...IDS,'pokemon'];
  if(cmd==='setup'){const rl=require('readline').createInterface({input:process.stdin,output:process.stdout,terminal:true});const k=await new Promise(r=>{rl.question('JustTCG API key (not shown): ',v=>{rl.close();console.log();r(v.trim())});rl._writeToOutput=()=>{}});SV.saveKeys({justtcg:k});const A=api();const g=await A.games();return console.log(`Saved on this computer: ${SV.KF}\nKey works. Plan: ${A.u.plan||'?'}, ${g.length} games, ${A.u.day??'?'} requests left today`)}
  if(cmd==='plan')return console.table(plan());if(cmd==='remove')return console.log(remove()+' prices taken out');
- const name=cmd==='test'?'test2':today().slice(0,7);const last=()=>{const L=fs.existsSync(ST())?fs.readdirSync(ST()).filter(x=>/^\d{4}-\d\d$/.test(x)).sort():[],l=L[L.length-1];return l&&!open(l).meta.finished?l:name};
- if(cmd==='test'||cmd==='run'){const r=open(cmd==='test'?'test2':last()),A=api();const G=a.length?a.flatMap(x=>x.split(',')).filter(x=>ALL.includes(x)):ALL;let e=null;console.log(cmd==='test'?'About 35 requests. The free plan allows 10 a minute, so give it 5 minutes':'Working');try{cmd==='test'?await test(r,A):await run(r,A,G)}catch(x){if(!x.stop)throw x;e=x}const o=report(r);console.table(o.T);console.log(`${A.u.n} requests, ${A.u.day??'?'} left today\n${o.file}`);if(e)throw e;return}
- if(cmd==='report'||cmd==='publish'){const L=fs.existsSync(ST())?fs.readdirSync(ST()).sort():[];const r=open(a[0]||L.filter(x=>!/^test/.test(x)).pop()||'test2');if(cmd==='publish')return console.log(publish(r)+' prices written');const o=report(r);console.table(o.T);return console.log(o.file)}
+ const name=cmd==='test'?'test3':today().slice(0,7);const last=()=>{const L=fs.existsSync(ST())?fs.readdirSync(ST()).filter(x=>/^\d{4}-\d\d$/.test(x)).sort():[],l=L[L.length-1];return l&&!open(l).meta.finished?l:name};
+ if(cmd==='test'||cmd==='run'){const r=open(cmd==='test'?'test3':last()),A=api();const G=a.length?a.flatMap(x=>x.split(',')).filter(x=>ALL.includes(x)):ALL;let e=null;console.log(cmd==='test'?'About 35 requests. The free plan allows 10 a minute, so give it 5 minutes':'Working');try{cmd==='test'?await test(r,A):await run(r,A,G)}catch(x){if(!x.stop)throw x;e=x}const o=report(r);console.table(o.T);console.log(`${A.u.n} requests, ${A.u.day??'?'} left today\n${o.file}`);if(e)throw e;return}
+ if(cmd==='report'||cmd==='publish'){const L=fs.existsSync(ST())?fs.readdirSync(ST()).sort():[];const r=open(a[0]||L.filter(x=>!/^test/.test(x)).pop()||'test3');if(cmd==='publish')return console.log(publish(r)+' prices written');const o=report(r);console.table(o.T);return console.log(o.file)}
  console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,8).map(l=>l.slice(3)).join('\n'))})().catch(e=>{console.error(e.stop?e.message:e);process.exit(1)});
