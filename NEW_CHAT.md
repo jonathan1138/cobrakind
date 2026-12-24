@@ -1,6 +1,6 @@
-# Cobrakind Classifieds: start here (new chat handoff, updated Dec 23 2026, 08:05)
+# Cobrakind Classifieds: start here (new chat handoff, updated Dec 24 2026, 07:45 CT)
 
-Paste this file into a new chat, or attach it. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
+Paste this file into a new chat, or attach it. **Two chats work on this at once** (a UI chat and a markets chat): run `git pull origin main` before editing, and check `get_artifact`'s version right before every publish. It covers where everything lives, how to work on it safely, the rules JD has settled on, and what is still open.
 
 - `IMAGES.md` lists every picture we have: sources, licences, counts, where the files are, how they are hosted.
 - `HANDOFF.md` is the full history: about 3,600 lines, one note per change, newest at the bottom (Dec 20 notes run (1)–(41)). Look there for *why* something is the way it is. Some older notes were later superseded; **where it conflicts with this file, this file wins.**
@@ -15,7 +15,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **Reviews** mode: Good Stuff / Ugh, "Positive N" / "N Negative" (green / rose).
 - Members post wants and sells, message, offer, counter, trade, agree a deal, meet, pay, rate. **Cobrakind never takes or holds money.**
 
-**Live markets:** retro and modern video games (~64k) plus hardware; pinball (~6,300); arcade (4,985); cars; phones (9,808); Funko Pop + 14 other Funko lines; Pokémon (20,776 cards, 177 sets, 2,992 sealed products, complete-set markets); Magic (1,008 sets, 3,858 sealed); jobs; member markets (m/handle); **Baskets** (lots and want lists) and **collections** on profiles.
+**Live markets:** retro and modern video games (~64k) plus hardware; handheld electronic games (399); pinball (~6,300); arcade (4,985); cars; phones (9,808); Funko Pop (19,026 Pops, 14,412 photos) + 14 other Funko lines; Pokémon (20,776 cards, 177 sets, 2,992 sealed products, complete-set markets); Magic (1,008 sets, 3,858 sealed); **Other TCGs** (18 games, 198k cards); **LEGO** (18,468 sets, 17,435 minifigures); **US coins** (3,037 in 50 series); **Bullion** (18 programs); jobs; member markets (m/handle); **Baskets** (lots and want lists) and **collections** on profiles.
 
 **How it's built:** static, **no backend**. Prices, people, distances and history are sample data (sealed-product names/contents/prices come from TCGplayer via tcgcsv.com). Member data lives in localStorage; a few shared bits (views, image settings) use the artifact db.
 
@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~2.7 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798085381-90cc**. Always confirm with `get_artifact` before publishing |
+| Latest version | **1798119543-ce95** (Dec 24 07:40, markets chat). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -109,6 +109,14 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 - **A LOT = one basket, one price, sells only whole.** "Piece it out" = each item its own listing in its own market. A lot has one main market.
 - Tags and sub-collections on All my stuff items.
 
+**Card colours (Dec 23 evening, JD picked each; don't change without asking)**
+- **All my stuff card** (its page `.pfw.isall>.pfb`, Baskets hub `.bkhubg>.bkhc`, phone `.bkall2`, home sample `.hmcmp2 .all`): Deep Teal `#0F5262 → #0A2731` with a teal glow at the right edge; light: pale teal `#EEF8F9 → #CCE5EA` with the same glow.
+- **Lot and want-list cards** (`.pfw:not(.isall) .pfb`, home `.hmcmp2 .r.lot`): dark blue `#123a63 → #0b1d36`; light sky `#EAF2FC → #CFE0F6` (⋯ / gear / range chips blue-tinted). Header: "Live · asking $X" (want lists "offering"), the name then "**N Item Lot**" / "N Item Want List" (cyan / gold); unposted baskets "N Items". Buttons Edit lot / Cancel lot (red words, no X) / Add, outlined, equal; Photos / Share live in the ⋯ next to the gear.
+- **Listing head card** (`.ppw .ppg .pphead.pphero`, want = `.want`): glow only in the **upper right**, gold for wants, cyan for sells. Dark: navy `#26375F → #0A0F20` at 200deg (option B), glow .42. Light: light grey `#F2F3F5 → #E3E5E9`, glow .40 (option C). Mocks: `tools/mock/dec23/postdark`, `postlight`.
+- Item rows inside lots use the Trends top-row colour (`#1D2A4B` dark / white light).
+- Bright green (`light-dark(#00873C,#4ADE80)`) for the ticket's Place want / Place sell button once it can go, and for the phone's bring-the-card-down arrow (`#ckshdn`).
+- Explore's All / Games / Hardware switch (`.xsw`): white selected pill in dark, near-black ink in light.
+
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
@@ -116,6 +124,16 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Dec 24 (07:40): Explore by tag** (version 1798119543-ce95)
 - `BYX` (just before the search section) lists, per market slug, the item tags that get a "By X" link in that market's Explore bar. One shared page `viewBy` (route `#by-<market slug>-<tag>`) lists the values with counts; a value opens search filtered to that market and value (`#by-<slug>-<tag>=<value>` jumps straight there; `#in-<slug>` = search inside a market). New tags in the search index: game, tset, rarity, year (Other TCGs); denom, cser, mint, strike, metal (coins); metal, country, year (bullion); fran, year (Funko); year (LEGO). With a market chosen, search's Refine chips show exactly the tags that market's items carry (`srKeys`).
 - Other TCGs' main page now has an Explore bar.
+
+**Dec 23 (evening, UI chat)** (details: HANDOFF.md "Dec 23 18:00" onwards, the dated lines 20:03–22:03)
+- **Post a want / Post a sell** pills on every item header (`.ghead>.gpost`; phone above the price bar, desktop upper right of the card from 1024px). The board's I want this / Sell Mine row is gone. Reviews mode has Good Stuff / negWord buttons in the same place.
+- **Inquire card** (`openCross`): a new want at or above a seller's price (or a sell at or under a want), *or an edit of an existing post's price that now meets the other side*, shows sellers/wants it crosses: Inquire (sends a request at their price, holds your post off the board, `ck-holds`, hold bar in the chat) or "Just post my want". Crossing uses `mergeMine` for the post's condition from any page. Check: `dec23/crossing.py`.
+- Desktop market tab bars 38px in 44px tracks; titles don't wrap; picked items slide in. Desktop Trends ruler: one copy, the lens slides.
+- All my stuff (desktop): card 9fr / 11fr beside Sub-collections; no All / New tag cards, zero-item tags get none; **Collection button, Show everything, or tapping the chosen card again clears tag + search + Filters**; the Showing bar (`PFCARSEL`) is its own full-width row 3 under both (grid rows: pfset 4, pfh 5, pfperf 6, pfbelow 7). Holdings rows are cards; Public/Private a plain switch with no toasts.
+- Lot / want-list cards restyled (see Card colours); desktop icon row `.pfico` removed with its handler and CSS. "Manage My Baskets and Listings". Basket piece listings use the item's picture (`x.art` before `x.draw`; caption "Catalog picture. No seller photo yet").
+- Home (`#welcome`, desktop only) sample basket in the new look: SNES lot 12 Item Lot $1,240, Zelda want list 7 Items $460, All my stuff 24 items.
+- Sheets: no sideways play (`.sheet{overflow-x:hidden}`; the post sheet's footer was 4px wider). Item page: the line under the title sits 18px below the post buttons.
+- **Resize flashing fixed:** crossing 760px redraws at once on the matchMedia change (was a 150ms debounce that showed the new layout's CSS on the old page).
 
 **Dec 24 (morning): new markets merged** (another chat; version 1798117040-44cc)
 - Live now: **Other TCGs** (`#otcg`, 18 games, 198k cards, refs `ot:`), **LEGO** (`#lego`, 18,468 sets and 17,435 minifigures, refs `lgs:`/`lgf:`), **US coins** (`#coins`, 3,037 coins in 50 series, refs `cn:`) and **Bullion** (`#bullion`, 18 programs, refs `bu:`). **Funko** grew to 19,187 Pops (series like "Metallica" now searchable) with 14,412 photos; handheld has 77 more photos with a credit line.
@@ -183,6 +201,14 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 
 ## 7. Gotchas
 
+- **Two chats publish.** Pull first; re-check `get_artifact` right before `publish_files`; if the version moved, pull again and re-test.
+- **CKDV** (currently `ck-data-9`) is the data cache key: bump it whenever any `data/*.json` changes, or phones keep old data.
+- After changing any item's tags or titles, **rebuild search**: `python3 tools/search/build_index.py` (~5 min), then publish `data/search_idx.json` with index.html. Phones keep the old page until reloaded (JD saw "10,939 Pops" until a refresh).
+- Market code for Other TCGs / LEGO / coins / bullion / Funko / handheld was spliced in by `tools/<market>/wire.py` (already run): **edit index.html directly; don't re-run wire.py**.
+- Funko photos: `data/art/funko.json` values are 1 (photo under the Pop's own id) or another id (shared photo of a folded duplicate); `fkObj` reads both. Don't revert to `${m.i}` only.
+- Market panel rows: drawn Funko/LEGO boxes with no photo need the holder-width rule after `.mppanel.mp-st .hrow>.rth .rthi{zoom:.37!important}`; if you restyle those rows check `#fk-10856` (Freddy Funko #08) still shows its drawing.
+- Market homes have no Post a want / Place a sell buttons; the market tests open the finder through the hidden `[data-deal=a]` control. If `dealBar()` is ever removed, tell the markets chat.
+- Coin and bullion prices use a sample spot table (`CNSPOT`); TCG prices are TCGplayer-derived and need a licence before launch (`docs/QUEUE_markets2.md`).
 - Never put `</script>` in a JS comment. Code at the very end of the main script is outside the block: there `app` isn't the page and `st` isn't reachable (use `document.getElementById('app')`).
 - CSS is layered with high-specificity overrides: check the computed style, and win with ids in `:is(#zz#zz…,tag)` when needed. Old rules can silently override new pictures (e.g. `.ppart > :not(.pm) img{width:auto!important}`).
 - Clones of the page: never map elements between the page and a clone by index after `ckBake` (it removes nodes). Mark elements with a data attribute before `cloneNode`, then find by mark.
@@ -194,6 +220,18 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 - JS string offsets are UTF-16: cut large functions with node, not Python offsets.
 
 ## 8. Outstanding items
+
+**Approved by JD, not built yet (UI chat, Dec 23 20:06 "yes to your changes")**
+- **Condition stands out on the L2 board** (style A, `tools/mock/dec23/cond`): its own bold line. Desktop `who()`: name/title, then the bold condition, then "dist · ★". Phone `stack()`: price, bold condition ("or better" → "+"), name · dist. Own rows need it too (emit `.l2c`).
+- **Any condition = a view filter only**: an Any pill first in the condition pills (`data-c="-1"`) and the phone picker; on Any the board merges every condition's `mergeMine(o)`, tags rows with their condition and shows it per row; figures and fair value from the merged data. Tickets: opened from Any, the condition starts unset and must be picked (button reads "Pick a condition"); no Any chip on item tickets; opened from a condition, it defaults to that one and can change. Crossing check uses that condition's rows.
+- **Holdings Filters popover** cleanup (`tools/mock/dec23/hfilt`): Showing All/Public/Private, Basket All/In a basket/Not in one, Price paid All/Set/Not set (independent filters, replacing the single `PT.f`), Markets two-column checklist with counts, footer Clear all + "Show N items". Code near `PFB` (All my stuff) and `FB` (manager).
+- JD 17:24: the "past month" text on the collection card should be a dropdown of time frames.
+
+**Open from the markets chat**
+- Group "By rarity" for Other TCGs by game (~250 rarities in one list).
+- Sneakers market: waiting on JD (open version vs licensed data). Next markets: vinyl/CDs, learning toys, digital pets.
+
+**Known check failures (not caused by recent work):** `dec23/ownacts.py` and `dec16/more.py` (FAILS 2) fail the same way on older commits.
 
 **JD is in the middle of (Dec 20 night)**
 1. **Uploading the small copies.** thumbs.py made 137,325 copies in `~/cobrakind-thumbs` (mtg, pokemon, pinball). `aws` couldn't install (Homebrew wants Xcode Command Line Tools on Ventura), so the script now uploads itself: `pip3 install boto3` then `python3 ~/Downloads/thumbs.py --zips ~/Downloads --upload` (asks for the Spaces key + secret; skips what's already uploaded; marker last per folder). Afterwards: reload the app; if cards don't switch within an hour, purge the CDN cache for `thumbs` only (bucket → Settings → CDN → Edit → Change → Purge CDN Cache → tick `thumbs`). Then confirm the Magic market stops resetting on his iPhone.
@@ -227,9 +265,10 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 
 ## 9. Checks worth knowing (`tools/check/`, each prints `FAILS 0` or `ERR []`)
 
-- **Core:** `err.py`, `err_light.py` (need the 8765 server); `jump.py` (slow); `hero_sweep.py [light]`.
+- **Core:** `err.py`, `err_light.py` (need the 8765 server); markets: `tools/{otcg,lego,coins,handheld}/tests/func.py` and `smoke.py`; `jump.py` (slow); `hero_sweep.py [light]`.
 - **Keyboard / swipe start (Dec 20 night):** `dec20/kbkeep.py [routes]` (env KBOFF, LIMIT, AUTOLINK), `dec20/ticketkb.py`, `dec20/kbmsg.py`, `dec20/swipestart.py` (env CPU). Harness needs `/home/claude/files.json` (list_files output, `[]` works). `testimg/` is gitignored: recreate stand-ins if missing.
 - **Pictures (Dec 20):** `dec20/thumbs.py` (small copies, full on big places, fallback), `dec20/ahead.py` (rows preload), `dec20/lightbox.py` (zoom viewer, swipe down, swipe back), `dec20/rowkeep.py` (row scroll in slide/back pictures).
+- **Dec 23:** `dec23/crossing.py` (Inquire card, incl. price edits), `collnew`, `tabswipe`, `sheetdrag`, `stuckpos`, `afterbar`, `draftsell`, `l2live`, `qty`, `ticketkb`, `offerbtn`, `mkchips`, `mkpick`, `rowrm`.
 - **Baskets / All my stuff (Dec 20):** `dec20/fonts.py` (no Space Grotesk), `dec20/mgr.py` (hub + manager, 504px list), `dec20/tags.py` (carousel + table), `dec20/chips.py`, `dec20/addstay.py`, `dec20/chatmenu.py`, `dec20/kbclose.py`.
 - **Transitions:** `dec16/swipeback`, `push`, `liveback`, `rmo`, `fades`, `holdedge`, `pinswipe`, `dockback`, `tuck`, `sheetup`; `dec19/exswipe`, `xsback`, `recback`.
 - **Boards, posts, deals:** `dec16/mptabs`, `l2live`, `panel_dark`, `wantart`, `rvsheet`, `deal`, `dealbtn`, `mybtns`; `dec19/mineshow`, `ribbon`, `editstay`, `lapsed`, `rvone`, `cancelstay`.
