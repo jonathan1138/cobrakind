@@ -4393,5 +4393,5 @@ JD: "We have enough now to just go and build in full - every page / route / dial
 - Sticky market toolbars solid (s1/s2). Home sample corner glow toned down. Light logo eyes filled (light-only `--lg*`/`--ldu*` kept by tokens.py). `hmcta` margin 22px.
 - Messages group headers: no bell; "N need(s) you" in red words (`.thact`). Row bells kept.
 - Chat deal box smaller (title 12, strip names 13, price 14).
-- **Basket cards** (bkall2, desktop bkhc, every `.pfw>.pfb` head, basket listing `.bxhero`): dark = earlier teal-blue with right-edge glow; light = earlier marigold #E0D4CC.
+- **Basket cards** (bkall2, desktop bkhc, `.bmcards>.bmc` tiles, every `.pfw>.pfb` head, basket listing `.bxhero`): dark = the earlier lot blue #123A63 → #0B1D36 (160deg); light = earlier marigold #E0D4CC. (12:28, artifact 1798136885-d3c8; teal tried first and dropped.)
 - **Map button** option B (tools/mock/dec24/map): raised s3, 1.5px t3 ring, bold, inverse count.
