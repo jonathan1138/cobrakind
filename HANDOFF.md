@@ -4401,3 +4401,4 @@ JD: "We have enough now to just go and build in full - every page / route / dial
 - Light basket cards changed to sky B1: #EEF5FD → #CFE1F6, controls rgba(20,70,140,.10) fill / .22 line (replaces cornflower B3). (12:58, artifact 1798138666-0992)
 - Phone search: input inside the field is see-through (iOS drew a second box); field on its own line, Choose Market + sort on the second, chosen markets their own sliding line (.srbox grid, #srf/#srbars contents). (13:21)
 - Swipe Remove tile (.pfx.rm) filled down red with on text. Toast placement now decided a frame later (rAF): a just-closed sheet still had the page locked, header scrolled away, so the toast landed mid-page. (13:28, artifact 1798140503-b1e4)
+- Item page upper card (.ghead) option D of tools/mock/dec24/upper: dark s2 (light white), inset 1px n-line edge + soft drop shadow; its .modesw.giseg track sinks to bg in dark, chosen .pill.on rises to s3. (13:38, artifact 1798141107-76a6)
