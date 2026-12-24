@@ -4412,3 +4412,6 @@ JD: "Go to it on those" (the three approved Dec 23, not built).
 - Holdings Filters (tools/mock/dec23/hfilt): Showing / Basket / Price paid are separate and combine; Markets checklist; Clear all + Show N items (t1 fill). Active chips on their own row (they used to squeeze the search and move the open pop-up sideways).
 - "past month" on the Baskets page collection card is a drop-down (JD Dec 23 17:24); updates in place, no page redraw. Phone card is now a div with a stretched link (.bka2a) under the drop-down.
 - Checks: err, err_light, dec20/fonts, dec16/swipeback, dec16/l2live, new dec24/condfilt all pass. dec20/mgr (2), dec20/tags (4), dec19/mineshow (3) fail the same on 3ac8c93. dec23/crossing could not run (/tmp/bk/bx.py missing).
+
+### Dec 24 14:42 (UI chat) — My Stuff heading time frame (artifact 1798144925-326c)
+JD highlighted the plain "past month" beside My Stuff (Baskets, desktop): it is the same drop-down as the card's now, and changing either updates both. Checks: err, err_light, dec24/condfilt.

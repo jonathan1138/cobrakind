@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798144189-ece9** (Dec 24 14:29, UI chat: condition line, Holdings filters, time frames). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798144925-326c** (Dec 24 14:42, UI chat: My Stuff time frame drop-down). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -122,7 +122,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Dec 24 14:29 (UI chat)** (version 1798144189-ece9; check `dec24/condfilt.py`)
 - **Condition line** on every board row, own rows too, any condition picked (`cd()` in `l2Depth`, `.dpcd`): desktop "Complete in box or better", phone "Complete in box+"; distance and stars under it.
 - **Holdings Filters**: Showing, Basket and Price paid each filter on their own and work together (`PFF` / `PFON`, `PT.sh`, `PT.lot`, `PT.pd`; the single `PT.f` is gone), Markets is a two-column checklist. The active-filter chips have their own row, so the pop-up no longer moves.
-- **Collection card time frame** (`bkRngH` / `bkRngOn`, `PFRL` labels): "past month" on the Baskets page card is a drop-down (week, month, 3 months, year, since 2023), shared with All my stuff's range (`st.pfRange`); the change, line, heading, side figures and You vs your markets follow.
+- **Collection card time frame** (`bkRngH` / `bkRngOn`, `PFRL` labels): "past month" on the Baskets page card and beside the My Stuff heading (desktop, 14:42) is one drop-down, kept in step (week, month, 3 months, year, since 2023), shared with All my stuff's range (`st.pfRange`); the change, line, heading, side figures and You vs your markets follow.
 - Drop-downs whose words are drawn separately: wrap the select in `.srselw` (tap opens the app's list; `smallSelects` leaves it alone).
 
 **Dec 24 afternoon (UI chat), after the colour revamp** (versions 1798136448-766f … 1798142736-4cf3; HANDOFF.md "Dec 24 afternoon")

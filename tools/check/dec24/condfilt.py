@@ -13,6 +13,10 @@ with sync_playwright() as pw:
         go(pg,'#baskets',2600);t=lambda:pg.evaluate("[document.querySelector('.bkdif').textContent,document.querySelector('.bkrng>span').textContent,location.hash]")
         a=t();f=pg.tap if ph else pg.click;f('.bkrng',position={'x':20,'y':8});pg.wait_for_timeout(400);f('.ckpick [data-v="1Y"]');pg.wait_for_timeout(900);b=t()
         if not(a[1]=='past month' and b[1]=='past year' and a[0]!=b[0] and b[2]=='#baskets'):F.append(('range',ph,a,b))
+        if not ph:
+            T=lambda:pg.evaluate("[...document.querySelectorAll('.bkrng')].map(l=>l.querySelector('span').textContent+l.querySelector('select').value)")
+            pg.click('.bkhubh .bkrng');pg.wait_for_timeout(400);pg.screenshot(path='/tmp/ck_mystuff.png');pg.click('.ckpick [data-v="3M"]');pg.wait_for_timeout(900)
+            if T()!=['past 3 months3M']*2 or t()[0]==b[0]:F.append(('heading range',T(),t()))
         if ph:
             pg.tap('.bka2v',position={'x':30,'y':12});pg.wait_for_timeout(1500)
             if t and pg.evaluate("location.hash")!='#basket-mystuff':F.append('card tap')

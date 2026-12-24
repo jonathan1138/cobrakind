@@ -20141,13 +20141,13 @@ function puSheet(o){if(!sheetsOn()||!o||!o.parent||!o.body||!o.body.length)retur
  try{lfRe()}catch(e){}return sec}
 /* the summary tiles over a sheet: a label, a number, a line under it */
 const puTile=(l,v,sub,cls,href)=>`<${href?`a href="${href}"`:'div'} class="pust${cls?' '+cls:''}"><small>${l}</small><b>${v}</b>${sub?`<i>${sub}</i>`:''}</${href?'a':'div'}>`;
-/* (JD, Dec 23 17:24) the collection card's "past month" is a drop-down of time frames, the same one All my stuff uses. The words sit
+/* (JD, Dec 23 17:24) the collection card's "past month", and the one beside My Stuff, are one drop-down of time frames, the same one All my stuff uses. The words sit
    over a real select (.srselw: a tap opens the app's own list); the change, the line, the heading and the side figures follow without redrawing the page */
 const bkDiff=sp=>{const d=sp.last-sp.first,p=sp.first?d/sp.first:0,up=d>=0;return {c:up?'up':'dn',t:`${up?'+':'−'}${money(Math.abs(Math.round(d)))} (${up?'+':'−'}${Math.abs(p*100).toFixed(1)}%)`}};
 const bkRngH=()=>{const rk=st.pfRange||'1M';return `<label class="bkrng srselw"><span>${PFRL[rk]}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select aria-label="Time frame">${Object.keys(PFR).map(k=>`<option value="${k}"${k===rk?' selected':''}>${PFRL[k][0].toUpperCase()+PFRL[k].slice(1)}</option>`).join('')}</select></label>`};
-const bkRngOn=(A,ac)=>app.querySelectorAll('.bkrng>select').forEach(e=>e.onchange=()=>{st.pfRange=e.value;const sp=pfSpark(ac.live,...PFR[e.value],140,40),d=bkDiff(sp),B=e.closest('.bkall2,.bkhc');
- e.parentNode.querySelector('span').textContent=PFRL[e.value];const n=B.querySelector('.bkdif');n.textContent=d.t;n.parentNode.className=d.c;
- const g=B.querySelector('.bka2sp,.bkhcsp');g.classList.remove('up','dn');g.classList.add(d.c);g.innerHTML=sp.svg;const h=app.querySelector('.bkhubh h2>small');if(h)h.textContent=PFRL[e.value];bkHubFill(A,ac)});
+const bkRngOn=(A,ac)=>app.querySelectorAll('.bkrng>select').forEach(e=>e.onchange=()=>{st.pfRange=e.value;const sp=pfSpark(ac.live,...PFR[e.value],140,40),d=bkDiff(sp),B=app.querySelector('.bkall2,.bkhc');
+ app.querySelectorAll('.bkrng').forEach(l=>{l.querySelector('span').textContent=PFRL[e.value];l.querySelector('select').value=e.value});const n=B.querySelector('.bkdif');n.textContent=d.t;n.parentNode.className=d.c;
+ const g=B.querySelector('.bka2sp,.bkhcsp');g.classList.remove('up','dn');g.classList.add(d.c);g.innerHTML=sp.svg;bkHubFill(A,ac)});
 async function viewCollections(){
  const mine=myBaskets(),A=mine.find(c=>c.all),act=mine.filter(c=>!c.all&&!bkEnd(c)),done=mine.filter(c=>!c.all&&bkEnd(c)),SL=act.filter(c=>!bkWant(c)),WL=act.filter(c=>bkWant(c));
  const fol=commBaskets().filter(c=>st.follows.includes(c.owner)&&c.vis!=='private');
@@ -20286,7 +20286,7 @@ function openSubColl(tag,redraw,its){const box=$('#intm'),S=bkSubs(),sc=S[tag];i
    You vs your markets under them; the card opens the full collection page), then Your Baskets (Lots) and Listings: the four cards
    on the left, the manager on the right. The manager is for lots and listings only. Phones keep the pull-up sheet */
 function bkMgrShell(A,ac,n,sp){const d=sp&&bkDiff(sp),id=esc(A?A.id:'mystuff'),L=ac.live||[],MK=new Set(L.map(x=>mktOf(x.href).n)).size;
- return `<section class="bkmys" aria-label="My Stuff"><div class="bkmh2 bkhubh"><h2>My Stuff <small>${PFRL[st.pfRange||'1M']}</small></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
+ return `<section class="bkmys" aria-label="My Stuff"><div class="bkmh2 bkhubh"><h2>My Stuff <small>${n?bkRngH():PFRL[st.pfRange||'1M']}</small></h2><button type="button" class="bknew2" data-stadd="1">＋ Add to collection</button></div>
  <div class="bkhubg"><div class="bkwing l" data-wing="l"><p class="bkwh">What it’s worth</p>${n?'<p class="bkwq">Working it out…</p>':'<p class="bkwq">Add what you own and what it’s worth shows here.</p>'}</div>
   <div class="bkhc" data-hcgo="${id}" role="link" tabindex="0" aria-label="Open All my stuff">
    <div class="bkhct"><span class="bkhcn"><b>All my stuff</b><small>${trN(n,'item')}${MK?` · ${trN(MK,'market')}`:''}</small></span><a class="bkhco" href="#basket-${id}">Open collection ›</a></div>
