@@ -4352,3 +4352,4 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - 20:44: lot/want-list card light mode = option 5, white into #D6EEF1 (dark stays Deep Teal).
 - 20:45-20:46: basket piece listings use the item picture (x.art before x.draw; caption "Catalog picture. No seller photo yet" when it is one); card count reads "N Item Lot" / "N Item Want List" (posted lots), else "N Items".
 - 20:48: swapped: All my stuff card (page, .bkall2, hub .bkhc) Deep Teal with a teal glow at the right edge (light: white into soft teal); lots/want lists take the old blue (dark) / old default (light).
+- 20:53: post page head card (.pphead.pphero): navy ink with the side glow blended in, gold for wants, cyan for sells, like the board; light mode white-navy with the same glows.
