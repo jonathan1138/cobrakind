@@ -27,4 +27,6 @@ rep("No real box photos yet: the places that have them (hobbyDB, the Funko fando
 mm = re.search(r"const CKDV='ck-data-(\d+)'", s)
 if not mm: sys.exit('ANCHOR CKDV not found')
 s = s.replace(mm.group(0), "const CKDV='ck-data-%d'" % (int(mm.group(1)) + 1)); done.append('CKDV')
+# Pops added from the wiki (w:1) credit the wiki, like the Star Wars ones
+rep("note:m.l==='Star Wars'?", "note:m.l==='Star Wars'||m.w?")
 open(P, 'w', encoding='utf-8').write(s); print('wired', len(done), 'hooks')
