@@ -52,6 +52,7 @@ const FUNKO=['ebay','mercari','whatnot','stockx','toynk','entearth','hobbydb','p
 const M={games:GAMES,hw:GAMES,
  pinball:['ebay','pinside','mrpinball','coinopetc','vintagehall','goldenwest','billiardsuper','retroarcadeus','gorilla','liveauc','heritage','maxsold','pinprices'],
  arcade:['ebay','klov','coinopetc','vintagehall','goldenwest','retroarcadeus','gorilla','liveauc','heritage','maxsold','invaluable'],
+ a1up:['ebay','mercari','heritage'],
  handheld:['ebay','mercari','lukie','estar','heritage','liveauc','invaluable','pricecharting'],
  phones:['ebay','swappa','backmarket','gazelle','reebelo','amazonrn','mercari'],
  cars:['marketcheck','autodev','ebay','bat','classic','hemmings','carsbids','classiccars','autotrader','cargurus'],
@@ -61,7 +62,7 @@ const M={games:GAMES,hw:GAMES,
  tcg:['ebay','trolltoad','coolstuff','cardmarket','mercari','heritage','pwcc','pricecharting','tcgplayer'],
  lego:['ebay','bricklink','brickowl','lego','mercari','heritage','pricecharting'],lego_figs:['ebay','bricklink','brickowl','mercari'],
  coins:['ebay','apmex','jmbullion','sdbullion','littleton','greatcoll','heritage','stacks','pcgs','ngc']};
-const NAMES={games:'Video games',hw:'Consoles and hardware',pinball:'Pinball',arcade:'Arcade',handheld:'Handheld games',phones:'Phones',cars:'Cars',funko:'Funko Pop',funko_more:'Other Funko lines',pokemon:'Pokémon cards',sealed:'Pokémon and Magic sealed',magic:'Magic cards',tcg:'Other card games',lego:'LEGO sets',lego_figs:'LEGO minifigures',coins:'Coins'};
+const NAMES={games:'Video games',hw:'Consoles and hardware',pinball:'Pinball',arcade:'Arcade',a1up:'Arcade1Up',handheld:'Handheld games',phones:'Phones',cars:'Cars',funko:'Funko Pop',funko_more:'Other Funko lines',pokemon:'Pokémon cards',sealed:'Pokémon and Magic sealed',magic:'Magic cards',tcg:'Other card games',lego:'LEGO sets',lego_figs:'LEGO minifigures',coins:'Coins'};
 /* a site's prices may be averaged in: it shows real asks or sales, and its rules allow it */
 const usable=s=>s.price!=='guide'&&(s.access==='api'||s.access==='page'||s.access==='ask'&&!!s.approved);
 module.exports={S,M,NAMES,usable};

@@ -15,6 +15,7 @@ const M={
  arcade(){const D=J('data/arcade.json'),F=grab('AFAME'),K=grab('AKIT');return D.r.map(r=>{const brd=r[14],kit=!!K[brd],fm=kit?(F[r[0]]<1000?F[r[0]]:0):F[r[0]]||F[r[15]];
   return {id:r[0],t:r[1],where:D.m[r[2]],fame:fm,f:{y:r[3],b:r[10],pl:r[8],g:D.g[r[6]],pr:r[11]&1,ttl:r[11]&4?1:0,mvs:brd==='Neo Geo MVS'?1:0,kit:kit?1:0}}})},
  handheld(){const D=J('data/handheld.json'),F=grab('HFAME');return D.r.map(r=>({id:r[0],t:r[1],where:D.m[r[2]],fame:F[r[0]]||F[r[12]],f:{k:r[0],mf:D.m[r[2]],y:r[3],form:r[5],disp:r[6],pr:r[10]&1}}))},
+ a1up(){const D=J('data/arcade1up.json');return D.r.map(r=>({id:r[0],t:r[1],where:D.lines[r[2]],f:{n:r[1],l:D.lines[r[2]],y:r[3],lp:r[5]}}))},
  phones(){const D=J('data/phones.json'),F=grab('PNFAME');return D.r.map(r=>({id:r[0],t:r[1],where:D.b[r[2]],fame:F[r[0]],f:{b:D.b[r[2]],n:r[1],y:r[3],os:r[6],f:r[4]}}))},
  cars(){const T=grab('CTIER'),B=grab('CBASE'),O=['Coupe','Convertible','Sedan','Hatchback','Wagon','SUV','Pickup','Van/Minivan'],out=[];
   J('data/cars.json').forEach(e=>{const S=new Set();e.y.forEach(([a,b])=>{for(let y=a;y<=b;y++)S.add(Math.floor(y/10)*10)});const body=e.col&&e.bs.includes('Coupe')?'Coupe':O.find(b=>e.bs.includes(b))||'Sedan',tier=B[e.mk]||(T.luxe.includes(e.mk)?250000:T.prem.includes(e.mk)?62000:34000);

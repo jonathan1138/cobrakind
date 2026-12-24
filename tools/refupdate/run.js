@@ -12,9 +12,9 @@ const rd=(f,d)=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){retur
 const today=()=>process.env.REF_DATE||new Date().toISOString().slice(0,10),month=()=>today().slice(0,7);
 const SF=m=>path.join(ST,m+'.json'),load=m=>rd(SF(m),{scores:{},done:{},month:'',review:{},used:{}});
 /* the words a site is searched with, and the words a listing must carry */
-const tail={games:x=>x.f.key,pinball:x=>x.where+' pinball machine',arcade:()=>'arcade machine',handheld:()=>'handheld game',phones:()=>'',cars:()=>'',funko:()=>'funko pop',lego:()=>'lego',pokemon:x=>x.where+' '+x.id.split('-').pop()+' pokemon',magic:x=>x.where+' mtg'};
+const tail={games:x=>x.f.key,pinball:x=>x.where+' pinball machine',arcade:()=>'arcade machine',a1up:()=>'arcade1up',handheld:()=>'handheld game',phones:()=>'',cars:()=>'',funko:()=>'funko pop',lego:()=>'lego',pokemon:x=>x.where+' '+x.id.split('-').pop()+' pokemon',magic:x=>x.where+' mtg'};
 /* eBay's own condition groups nearest each market's base condition */
-const COND={games:'USED',hw:'USED',pinball:'USED',arcade:'USED',handheld:'USED',phones:'USED',sealed:'NEW',lego:'NEW',lego_figs:'NEW'};
+const COND={games:'USED',hw:'USED',pinball:'USED',arcade:'USED',a1up:'USED',handheld:'USED',phones:'USED',sealed:'NEW',lego:'NEW',lego_figs:'NEW'};
 const PN=C.J('data/platforms.json').reduce((a,p)=>(a[p.key]=p.short||p.name,a),{});
 const query=(m,x)=>m==='games'?`${x.t} ${PN[x.where]}`:m==='hw'?`${PN[x.where]} ${x.t}`:m==='lego'?`lego ${String(x.id).replace(/-1$/,'')} ${x.t}`:`${x.t} ${(tail[m]||(()=>''))(x)}`.trim();
 const nameOf=(m,x)=>m==='lego'?String(x.id).replace(/-1$/,''):m==='pinball'?`${x.t} ${x.ed||''}`:x.t;

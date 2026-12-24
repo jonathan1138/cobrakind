@@ -20,3 +20,8 @@ publish the changed files in data/mtg, data/otcg and the two sealed files as wel
 
 `data/ref/` is for the server and the checks; the app does not load it, so it need not go to the artifact, except `data/ref/live.json` and `data/ref/status.json`, which the app does load.
 Trial merge on Dec 23 with main at b367f7d: every script wired cleanly; err, err_light, swipeback, push, fonts, dealbtn clean.
+
+## Arcade1Up market (JD asked Dec 24)
+Ready on this branch: `data/arcade1up.json` (162 machines in 16 lines; 137 confirmed from a source, 25 marked 0 still to confirm), its list and build script in `tools/arcade1up/`,
+a price formula (`F.a1up`), first estimates (`data/ref/a1up.json`) and its place in the `best` search run.
+Not made yet: the market's screens in the app (module and wiring script, like `tools/handheld/`) and pictures. Nothing touches `index.html`.

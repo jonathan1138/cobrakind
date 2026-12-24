@@ -78,6 +78,10 @@ F.handheld=f=>{let v=f.disp==='VFD'?(f.form===1?92:70):f.disp==='LED'?(f.y&&f.y<
  if(f.form===1&&f.disp!=='VFD')v*=1.25;if(f.pr)v*=2;return Math.max(6,v)};
 C.handheld=f=>['display:'+(f.disp||'other'),'maker:'+f.mf];
 
+/* ---- Arcade1Up: used, working, put together. {n:name,l:line,y,lp:launch price}. Licensed fighters and four-player machines that are no longer made hold their price ---- */
+F.a1up=f=>{let v=f.lp*(NOW-f.y<=1?.75:f.l==='Countercade'||f.l==='Partycade'?.55:.6);if(f.y<=NOW-2)v*=pick([[/marvel super heroes$|killer instinct|simpsons|x-men$|marvel vs|tron$|star wars$|turtles|dragon's lair/i,1.45],[/big blue|terminator|nba jam|seated/i,1.2]],f.n,1);return Math.max(15,v)};
+C.a1up=f=>['line:'+f.l];
+
 /* ---- phones: good, first storage size. {b:brand,n:name,y,os,f:shape} ---- */
 F.phones=f=>{const n=f.n,a=age(f.y||2010);let v={Apple:849,Samsung:699,Google:699,Sony:849,OnePlus:649,Huawei:599,Xiaomi:399,Nothing:449,Motorola:399,LG:499,HTC:499,BlackBerry:499,Nokia:299,Palm:399}[f.b]||229;
  if(f.os===0)v=Math.min(v,180);if(/ultra|pro max|pro xl|note/i.test(n))v*=1.35;else if(/\bpro\b|\+|plus|edge\b/i.test(n))v*=1.15;if(/mini|\ba\d|\d+e$|lite|\bfe\b|\bgo\b|neo|play|\bc\d/i.test(n))v*=.66;
