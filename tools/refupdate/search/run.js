@@ -1,6 +1,6 @@
 // Prices by web search: search each item, keep price, condition, store, title and date, average them, build the master list.
 //   node tools/refupdate/search/run.js setup                          type in the service's login (stays on this computer)
-//   node tools/refupdate/search/run.js test [--with brave]            200 items across every market, about $0.35 at most
+//   node tools/refupdate/search/run.js test [--with brave]            200 items across every market, about $0.45 at most
 //   node tools/refupdate/search/run.js plan                           items, time and cost per market
 //   node tools/refupdate/search/run.js run <markets|nocards|all> --budget 50 [--top 10000] [--rate 5]
 //   node tools/refupdate/search/run.js report <run>                   rebuild the report and the master list
@@ -27,7 +27,8 @@ function sample(share=SHARE){const L=[];Object.entries(share).forEach(([m,n])=>{
 
 /* ---- the log of a run: one line per event, so a stop at any point loses nothing ---- */
 function open(name){const D=path.join(ST,name),LF=path.join(D,'log.jsonl'),r={name,D,items:rd(path.join(D,'items.json'),null),meta:rd(path.join(D,'meta.json'),{}),jobs:new Map(),open:new Map(),rows:new Map(),spent:0};
- const apply=e=>{const j=e.i+':'+e.kind;if(e.e==='sent'||e.e==='lost'){const v=e.e==='sent'?{id:e.id,at:e.at}:{at:e.at,lost:1};r.jobs.set(j,v);r.open.set(j,v);r.spent+=e.cost||0;return}r.open.delete(j);if(e.e==='got'){r.jobs.set(j,{done:1});if(e.cost)r.spent+=e.cost;const a=r.rows.get(e.i)||[];e.rows.forEach(x=>a.push(x));r.rows.set(e.i,a)}else if(e.e==='bad'){r.jobs.set(j,{done:1,bad:e.m})}};
+ /* "not verified" was never an answer: those are asked or collected again */
+ const apply=e=>{if(e.e==='bad'&&/^40104/.test(e.m))return;const j=e.i+':'+e.kind;if(e.e==='sent'||e.e==='lost'){const v=e.e==='sent'?{id:e.id,at:e.at}:{at:e.at,lost:1};r.jobs.set(j,v);r.open.set(j,v);r.spent+=e.cost||0;return}r.open.delete(j);if(e.e==='got'){r.jobs.set(j,{done:1});if(e.cost)r.spent+=e.cost;const a=r.rows.get(e.i)||[];e.rows.forEach(x=>a.push(x));r.rows.set(e.i,a)}else if(e.e==='bad'){r.jobs.set(j,{done:1,bad:e.m})}};
  const one=l=>{if(!l)return;let e;try{e=JSON.parse(l)}catch(x){return}apply(e)};
  /* in pieces: a full run's log is too long for one string */
  if(fs.existsSync(LF)){const f=fs.openSync(LF,'r'),b=Buffer.alloc(1<<24),dec=new (require('string_decoder').StringDecoder)('utf8');let left='',c;while((c=fs.readSync(f,b,0,b.length,null))){const P=(left+dec.write(b.subarray(0,c))).split('\n');left=P.pop();P.forEach(one)}one(left);fs.closeSync(f)}
@@ -89,7 +90,7 @@ function publish(r){const L=list(r).filter(o=>o.state==='ok'),live=rd(path.join(
 /* the raw listings go once the averages exist. The log keeps only what was searched */
 function clean(r){report(r);const f=path.join(r.D,'log.jsonl');fs.rmSync(f,{force:true});wr(path.join(r.D,'cleaned.json'),{d:today()});return true}
 
-function plan(rate=5){const T=MK.map(m=>({market:NM[m]||m,items:R.count?R.count(m):ranked(m).all.length,m})),row=(n,c)=>({group:n,items:c.toLocaleString('en-US'),'least $':Math.round(c*.001),'most $ (every item needs both searches)':Math.round(c*.0016),'hours at 1 a second':+(c/3600).toFixed(1),['hours at '+rate+' a second']:+(c/3600/rate).toFixed(1)});const s=f=>T.filter(f).reduce((a,x)=>a+x.items,0);return [...T.map(x=>row(x.market,x.items)),row('Everything but cards',s(x=>!CARDS.includes(x.m))),row('Everything',s(()=>1))]}
+function plan(rate=5){const T=MK.map(m=>({market:NM[m]||m,items:R.count?R.count(m):ranked(m).all.length,m})),row=(n,c)=>({group:n,items:c.toLocaleString('en-US'),'least $':Math.round(c*.001),'most $ (every item needs both searches)':Math.round(c*.0022),'hours at 1 a second':+(c/3600).toFixed(1),['hours at '+rate+' a second']:+(c/3600/rate).toFixed(1)});const s=f=>T.filter(f).reduce((a,x)=>a+x.items,0);return [...T.map(x=>row(x.market,x.items)),row('Everything but cards',s(x=>!CARDS.includes(x.m))),row('Everything',s(()=>1))]}
 /* a run that is not finished goes on under its own name, also into the next month */
 const runName=t=>{const L=fs.existsSync(ST)?fs.readdirSync(ST).filter(d=>/^\d{4}-\d\d-/.test(d)&&d.slice(8)===t).sort():[],last=L[L.length-1],m=last&&rd(path.join(ST,last,'meta.json'),{});return last&&!m.finished&&Date.parse(today())-Date.parse(m.made)<60*864e5?last:today().slice(0,7)+'-'+t};
 const names=a=>a==='all'?MK:a==='nocards'?MK.filter(m=>!CARDS.includes(m)):a.split(',').filter(m=>MK.includes(m));
@@ -105,7 +106,7 @@ if(require.main===module)(async()=>{const [cmd,a,...z]=process.argv.slice(2),all
  if(cmd==='drop'){if(!a)return console.error('which store?');const L=rd(OFFF,[]);if(!L.includes(a.toLowerCase()))L.push(a.toLowerCase());wr(OFFF,L);return console.log('Left out from now on: '+L.join(', ')+'. Run `report` again to take it out of earlier averages.')}
  if(['report','publish','clean'].includes(cmd)){const r=open(a||'');if(!a||!r.items)return console.error('runs: '+(fs.existsSync(ST)?fs.readdirSync(ST).filter(x=>fs.existsSync(path.join(ST,x,'items.json'))).join(' '):'none'));if(fs.existsSync(path.join(r.D,'cleaned.json')))return console.error('Its raw listings are deleted; report.html and master.csv are final.');if(cmd==='report'){const o=report(r);console.table(o.T);return console.log(o.file+'\n'+o.csv)}if(cmd==='publish')console.log(publish(r));clean(r);return console.log('Raw listings deleted, averages kept.')}
  if(cmd!=='test'&&cmd!=='run')return console.log(fs.readFileSync(__filename,'utf8').split('\n').slice(1,11).map(l=>l.slice(3)).join('\n'));
- const which=opt('with','dfs');if(!SV.by[which])return console.error('--with dfs or brave');const sv=SV.by[which]({sandbox:has('sandbox')});let r,budget=+opt('budget',cmd==='test'?(which==='brave'?1.05:.35):0);
+ const which=opt('with','dfs');if(!SV.by[which])return console.error('--with dfs or brave');const sv=SV.by[which]({sandbox:has('sandbox')});let r,budget=+opt('budget',cmd==='test'?(which==='brave'?1.05:.5):0);
  if(cmd==='test')r=create(`test-${which}${has('sandbox')?'-sandbox':''}`,sample(),{with:which,all:1});
  else{const ms=names(a||'');if(!ms.length)return console.error('markets: '+MK.join(' ')+' | nocards | all');if(!(budget>0))return console.error('Say the most it may spend, for example --budget 50');r=create(runName(`${which}-${a.replace(/,/g,'_')}${opt('top')?'-top'+opt('top'):''}`),chosen(ms,+opt('top',0)),{with:which})}
  if(fs.existsSync(path.join(r.D,'cleaned.json')))return console.error(`${r.name} is finished.`);
