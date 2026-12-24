@@ -32,6 +32,16 @@ with sync_playwright() as pw:
         pg.click('.gpost .gpb.a');pg.wait_for_timeout(600);pg.fill('#pprice','120');pg.click('[data-go]');pg.wait_for_timeout(1200)
         ok(not pg.evaluate("!!document.querySelector('#intm .xsheet')") and pg.evaluate("JSON.parse(localStorage.getItem('ck-posts')||'[]')[0].price")==120,t+' a want under the sellers posts straight away')
         pg.evaluate("document.getElementById('celeb')&&document.getElementById('celeb').remove()")
+        # (Dec 23 20:20) raising that want's price to meet the sellers shows the Inquire card too; Inquire takes the old one off the board
+        pid=pg.evaluate("JSON.parse(localStorage.getItem('ck-posts')||'[]')[0].id")
+        pg.click('.dpb .dpme[aria-label^="Want at $120"]');pg.wait_for_timeout(2500)
+        pg.evaluate("(()=>{const m=document.querySelector('[data-pa=more]');m&&m.click()})()");pg.wait_for_timeout(300)
+        pg.click('[data-pa=edit]');pg.wait_for_timeout(1500)
+        pg.fill('#pprice','266');pg.click('[data-go]');pg.wait_for_timeout(800)
+        ok(pg.evaluate("document.querySelectorAll('#intm .xsheet .xslist .xsr').length")>=2,t+' an edited want that meets sellers shows the Inquire card')
+        pg.click('[data-xsinq="0"]');pg.wait_for_timeout(600)
+        ok(not pg.evaluate("id=>JSON.parse(localStorage.getItem('ck-posts')||'[]').some(p=>p.id===id)",pid) and pg.evaluate("id=>JSON.parse(localStorage.getItem('ck-holds')||'[]').some(h=>h.np.id===id&&h.np.price===266)",pid),t+' Inquire holds the edited want, off the board')
+        pg.evaluate("localStorage.setItem('ck-holds','[]');document.querySelector('#intm').hidden=true");pg.goto(BASE+'#g-n64-413');pg.wait_for_timeout(2500)
         # inquire holds the want
         if phone:
             k0=pg.evaluate("JSON.parse(localStorage.getItem('ck-posts')||'[]').length")
