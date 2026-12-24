@@ -11574,6 +11574,9 @@ html body .sheet .pchips:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#
 html body :is(.mapsd,.mapmi)>button:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button){border-radius:999px!important}
 /* (JD, Dec 24) phones have no spread pill on the board, so its header is three columns: Wants at the left edge, Map in the middle, Sellers at the right edge */
 @media(max-width:760px){html body #app .hmbook.dpb:not(.rvb)>.dph:has(>.spine):not(#zz){grid-template-columns:1fr auto 1fr}}
+/* (JD, Dec 24) the card condition picker: its later rows sit under the first with the same gap */
+html body .sheet .grp .grs{margin-top:12px}html body .sheet .grp label.grs{display:block}html body .sheet .grp .grd{margin:8px 0 0;color:var(--n-t2)}
+html body .sheet .grp .grs .ssw{max-width:none}html body .sheet .grp .grs select{width:100%!important;max-width:none!important;background-color:transparent!important}html body .sheet .grp .grs .ssw::after{border-color:var(--n-t2)}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -11631,6 +11634,11 @@ const BRC={};
 /* (JD, Dec 21 "the app drags everywhere") the catalog is ~20 MB of data files and was downloaded again every time the app opened:
    on a weak connection every page waited in line behind it. Each file is now kept on the phone (Cache Storage) after its first download
    and read from there next time. Bump CKDV whenever files under data/ change, so phones fetch the new ones */
+/* (JD, Dec 24) card conditions went from 7 steps to 10 (TCL): move what is already saved on this device over, once */
+try{if(!localStorage.getItem('ck-tcg10')){const N=[0,2,3,5,6,7,9],O=['Graded 10','Graded 9','Graded 8','Near mint','Lightly played','Played','Damaged'],nm=c=>c==='Played'?'Moderately played':c,ed=(k,f)=>{const v=JSON.parse(localStorage.getItem(k)||'null');if(Array.isArray(v)){f(v);localStorage.setItem(k,JSON.stringify(v))}},
+ post=p=>{if(p&&/^#(pkmn|mtgc|ot)-/.test(p.href||'')&&O[p.cond]===p.condName){p.cond=N[p.cond];p.condName=nm(p.condName)}};
+ ed('ck-posts',v=>v.forEach(post));ed('ck-holds',v=>v.forEach(h=>post(h&&h.np)));ed('ck-watch',v=>v.forEach(x=>{if(/^(pkmn|mtg|ot):/.test(x.ref||'')&&N[x.c]!=null)x.c=N[x.c]}));
+ ed('ck-colls',v=>v.forEach(c=>(c.items||[]).forEach(i=>{if(/^(pkmn|mtg|ot):/.test(i.ref||''))i.cond=nm(i.cond)})));localStorage.setItem('ck-tcg10','1')}}catch(e){}
 const CKDV='ck-data-10';let ckCP=null;const ckCO=()=>ckCP||(ckCP=(async()=>{try{if(!self.caches)return null;const c=await caches.open(CKDV);caches.keys().then(K=>K.forEach(k=>{if(k.startsWith('ck-data-')&&k!==CKDV)caches.delete(k)})).catch(()=>{});return c}catch(e){return null}})());
 const ckCacheGet=u=>ckCO().then(c=>c?c.match(u):null).then(r=>r?r.json():undefined).catch(()=>undefined);
 const ckCachePut=(u,r)=>{ckCO().then(c=>c&&c.put(u,r)).catch(()=>{})};
@@ -12542,7 +12550,7 @@ function openCross({np,rows,art,post,held}){const box=$('#intm'),bid=np.side==='
  const pic=()=>`<span class="xsart" aria-hidden="true">${art||''}</span>`;
  const first=o=>String(o.n||'').split(' ')[0];
  const cond=np.cond>=0&&np.condName?np.condName:'';
- const row=(o,k)=>{const d=Math.abs(P-Math.round(o.p));return `<div class="xsr"><span class="xspic">${pic()}</span><span class="xstx"><span class="xsl1"><b class="xspx ${bid?'b':'a'}">${money(o.p)}</b>${d?`<em>${bid?'Save':'Get'} ${money(d)}${bid?'':' more'}</em>`:''}</span><span class="xsl2"><b>${esc(o.n)}</b> · ${o.d?o.d+' mi · ':''}★${o.st||3}</span><span class="xsl3">${esc([cond,o.dl?(bid?'Can deliver':'Can pick up'):''].filter(Boolean).join(' · '))}</span></span><button type="button" class="xsinq" data-xsinq="${k}" aria-label="Inquire with ${esc(o.n)} at ${money(o.p)}">Inquire</button></div>`};
+ const row=(o,k)=>{const d=Math.abs(P-Math.round(o.p));return `<div class="xsr"><span class="xspic">${pic()}</span><span class="xstx"><span class="xsl1"><b class="xspx ${bid?'b':'a'}">${money(o.p)}</b>${d?`<em>${bid?'Save':'Get'} ${money(d)}${bid?'':' more'}</em>`:''}</span><span class="xsl2"><b>${esc(o.n)}</b> · ${o.d?o.d+' mi · ':''}★${o.st||3}</span><span class="xsl3">${esc([o.gl||cond,o.dl?(bid?'Can deliver':'Can pick up'):''].filter(Boolean).join(' · '))}</span></span><button type="button" class="xsinq" data-xsinq="${k}" aria-label="Inquire with ${esc(o.n)} at ${money(o.p)}">Inquire</button></div>`};
  const head=`${N} ${bid?(N===1?'seller is':'sellers are'):(N===1?'buyer is':'buyers are')} already ${bid?'listed':'posted'} ${strict?'better than':'at or better than'} the price you asked for, check ${N===1?'it':'them'} out:`;
  const R=['Condition isn’t right','Too far','Photos aren’t good',bid?'The seller':'The buyer','Other'];
  const draw=()=>{box.innerHTML=`<div class="sheet post xsheet" role="dialog" aria-modal="true" aria-labelledby="xs-h"><div class="sheethd"><h2 id="xs-h">${head}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
@@ -12700,7 +12708,7 @@ function itemPage(o){
  const l2ph=(x,side,k)=>{const sell=side==='r';let a='';if(x.photo)a=`<img class="l2img" src="${x.photo}" alt="">`;
   const h=hash((x.self?'me':x.n||'')+side+k+o.id),S=L2SURF[h%L2SURF.length];
   return `<span class="l2ph ${sell?'o':'w'} k-${o.thumbKind||'game'}${x.photo?' up':''}" style="--s1:${S[0]};--s2:${S[1]};--rot:${sell?((h>>>4)%9)-4:0}deg;--sc:${sell?(.86+((h>>>8)%9)/100).toFixed(2):.9};--lx:${20+(h>>>12)%60}%" aria-hidden="true"><span class="l2pi"${a?'':' data-l2a="1"'}>${a}</span></span>`};
- const l2card=(x,side,k)=>{const want=side==='l',rk=o.rowT?o.rowT(x):o.title,cond=(x.cl??CL[st.cond])||'';
+ const l2card=(x,side,k)=>{const want=side==='l',rk=o.rowT?o.rowT(x):o.title,cond=(x.gl||(x.cl??CL[st.cond]))||'';
   const mp=x.self?st.posts.find(q=>q.item===o.id&&q.side===(want?'bid':'sell')&&(x.open?q.open:q.price===Math.round(x.p))):null;
   const t=x.self?esc((mp&&mp.ltitle)||rk):esc(postDesc(rk,want,cond,`${x.n}|${rk}|${want?'w':'o'}|${x.open?0:Math.round(x.p)}`));
   const me={ini:myIni(),ac:'#9C7A2E'};
@@ -12779,7 +12787,7 @@ ${L2HB?'':`<div class="dock jdock"><button class="btn a" data-act="a"><b>${rt?'G
   if(x.bk&&x.bk.key&&POSTREG[x.bk.key]){NAV.h='post-'+x.bk.key;return}
   const mp=x.self?st.posts.find(p=>p.item===o.id&&p.side===(want?'bid':'sell')&&(x.open?p.open:p.price===Math.round(x.p))):null;
   const e={open:x.open?1:0,t:o.rowT?o.rowT(x):o.title,plat:o.sub||'',price:x.open?0:Math.round(x.p),pt:x.open?OT(!want):money(x.p),d:x.self?0:x.d,age:x.self?0:1+(hash(o.id+s+k)%60),n:1,stars:x.st||3,dl:x.dl?1:0,href:location.hash||'#home',tags:[o.cat],mine:x.self?1:0,vs:0,np:x.open?1:0};
-  const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:(x.cl??CL[st.cond])||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||'',bk:x.bk||null});NAV.h='post-'+key};
+  const key=regPost(want?'wants':'offers',e);Object.assign(POSTREG[key],{label:want?'Wanted':'For sale',nm:x.self?'':x.n,ini:x.ini,ac:x.ac,shop:x.shop?1:0,cond:(x.gl||(x.cl??CL[st.cond]))||'',miles:o.rowMi?o.rowMi(x):0,ed:o.eds&&o.eds.length>1?o.eds[st.ed]:'',art:(m=>m?`<img src="${m[1]}" alt="${esc(o.title)}">`:o.art)(/<img[^>]+src="([^"]+)"/.exec(o.art)),ltitle:mp&&mp.ltitle||'',note:mp&&mp.note||'',photo:x.photo||'',bk:x.bk||null});NAV.h='post-'+key};
  placeL2Map();requestAnimationFrame(placeL2Map);setTimeout(placeL2Map,300);
  app.querySelectorAll('[data-lk]').forEach(el=>{el.onclick=e=>{if(e.target.closest('button,a'))return;openLk(el)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLk(el)}}});
  app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>openShare({title:o.title,text:`${o.title}${o.sub?' ('+o.sub+')':''} on Cobra Kind`,url:location.href.replace(/-(market|ratings|reviews)$/,'')}));
@@ -14625,7 +14633,46 @@ async function elecBand(){const o=rowsFrom(ROWS.electronics,'electronics'),p=awa
    Refs (baskets, watchlist): pkmn:<card id>. Item id: 'pkmn'+<card id>. Variants are editions (st.ed), conditions are TCL. */
 LIVE['pokemon-tcg']='pokemon';
 const TCTYPE={Grass:'#4E9A4A',Fire:'#D9553A',Water:'#3A86CF',Lightning:'#E2B526',Psychic:'#D0577E',Fighting:'#B4643A',Darkness:'#3B4352',Metal:'#7F8C98',Fairy:'#D77FAE',Dragon:'#A88A2A',Colorless:'#B9B4A6'};
-const TCL=['Graded 10','Graded 9','Graded 8','Near mint','Lightly played','Played','Damaged'],TCNM=3,TCGF=[30,20,15];
+/* CARD GRADING (JD, Dec 24: "match other serious markets, we need to be precise"). Checked against eBay (graded = company + exact grade, certification
+   number recommended), TCGplayer (the five ungraded steps) and the companies' own scales: PSA and TAG give no 9.5, Beckett has two kinds of 10,
+   CGC, SGC and TAG split 10 into Pristine and Gem Mint. A post carries the company and exact grade; TCL is only which board it trades on.
+   A graded condition is one label everywhere ("PSA 8.5", "BGS 10 Black Label"); a want for any company reads "Graded 9" */
+const TCL=['Graded 10','Graded 9.5','Graded 9','Graded 8 to 8.5','Graded 7.5 and under','Near mint','Lightly played','Moderately played','Heavily played','Damaged'],TCNM=5,TCGF=[30,24,20,15,12];
+const TCRAW=['Looks fresh from the pack. At most a tiny flaw.','Light wear: small marks on edges, corners or surface.','Clear wear: whitening, scratches or a light mark you can feel.','Heavy wear all over, still in one piece.','Tears, bends, water, ink or other damage.'];
+const TCHALF=['8.5','8','7.5','7','6.5','6','5.5','5','4.5','4','3.5','3','2.5','2','1.5','1'];
+const TCCO={PSA:['10','9',...TCHALF,'A'],BGS:['10B','10P','9.5','9',...TCHALF,'A'],CGC:['10P','10','9.5','9',...TCHALF,'A'],SGC:['10P','10','9.5','9',...TCHALF,'A'],TAG:['10P','10','9',...TCHALF],Other:['10','9.5','9',...TCHALF,'A'],'':['10','9.5','9',...TCHALF]};
+const tcG=g=>g==='10B'?'10 Black Label':g==='10P'?'10 Pristine':g==='A'?'Authentic':g,tcGN=(co,g)=>tcG(g)+(g==='10'&&co!==''?' Gem Mint':g==='9.5'&&co!==''&&co!=='Other'?(co==='BGS'?' Gem Mint':' Mint+'):g==='9'?' Mint':g==='A'?', no number grade':'');
+const tcOf=g=>g==='A'?4:(n=>n>=10?0:n===9.5?1:n===9?2:n>=8?3:4)(parseFloat(g));
+/* a picked condition: k 'raw' (ci = its step), 'gr' (co company, on its name when Other, g grade, cert), 'any', or '' for nothing yet */
+const grOf=(ci,want)=>ci==null?{k:'',co:'',on:'',g:'',cert:''}:ci<0?{...grOf(null),k:want?'any':''}:ci>=TCNM?{...grOf(null),k:'raw',ci}:{...grOf(null),k:'gr',g:['10','9.5','9'][ci]||'',tier:ci};
+const grIdx=v=>v.k==='any'?-1:v.k==='raw'?v.ci:v.k==='gr'?(v.g?tcOf(v.g):v.tier??null):null;
+const grLab=v=>v.k==='any'?'Any condition':v.k==='raw'?TCL[v.ci]:v.k==='gr'&&v.g?((v.co==='Other'?(v.on||'').trim()||'Other company':v.co)||'Graded')+' '+tcG(v.g):'';
+const grMiss=(v,want)=>!v.k?'Pick a condition':v.k!=='gr'?'':!want&&!v.co?'Pick the grading company':v.co==='Other'&&!(v.on||'').trim()?'Name the grading company':!v.g?'Pick the grade':'';
+/* a saved label back into its parts, and which step it belongs to (-1 when it isn't a card condition) */
+function grParse(t){t=String(t||'');const i=TCL.indexOf(t);if(i>=TCNM)return grOf(i);if(t==='Any condition')return grOf(-1,1);const m=/^(.+?) (10 Black Label|10 Pristine|10|[1-9](?:\.5)?|Authentic)$/.exec(t);if(!m)return grOf(i<0?null:i);
+ const co=m[1]==='Graded'?'':TCCO[m[1]]&&m[1]!=='Other'?m[1]:'Other';return {k:'gr',co,on:co==='Other'?m[1]:'',g:m[2]==='10 Black Label'?'10B':m[2]==='10 Pristine'?'10P':m[2]==='Authentic'?'A':m[2],cert:''}}
+const tcTier=t=>{const v=grIdx(grParse(t));return v==null?-1:v};
+/* does a seller's card answer this want: the same company and grade, or the same number when any company will do */
+const grFit=(w,o)=>!!w&&!!o&&(w.co?w.co===o.co&&w.g===o.g&&(w.co!=='Other'||(w.on||'').trim().toLowerCase()===(o.on||'').trim().toLowerCase()):parseFloat(w.g)===parseFloat(o.g));
+/* the picker, the same in the post ticket, the draft listing and the add sheets */
+const grHTML=(v,want,lab,cert)=>{const B=(on,a,l)=>`<button type="button" class="pill${on?' on':''}" ${a} aria-pressed="${on}">${esc(l)}</button>`;
+ return `<div class="pblk grp"><p class="plab">${lab}</p><div class="pchips">${want?B(v.k==='any','data-grk="any"','Any'):''}${B(v.k==='raw','data-grk="raw"','Not graded')}${B(v.k==='gr','data-grk="gr"','Graded')}</div>
+ ${v.k==='raw'?`<div class="pchips grs">${TCL.slice(TCNM).map((c,i)=>B(v.ci===TCNM+i,`data-grc="${TCNM+i}"`,c)).join('')}</div><p class="small grd">${TCRAW[v.ci-TCNM]}</p>`:''}
+ ${v.k==='gr'?`<p class="plab grs">Grading company</p><div class="pchips">${want?B(!v.co,'data-gro=""','Any company'):''}${Object.keys(TCCO).filter(Boolean).map(c=>B(v.co===c,`data-gro="${c}"`,c)).join('')}</div>${v.co==='Other'?`<input type="text" class="pin grs" data-grn="1" maxlength="20" autocomplete="off" placeholder="Company name" aria-label="Grading company name" value="${esc(v.on||'')}">`:''}
+  ${want||v.co?`<label class="grs"><span class="plab">Grade</span><select class="pin" data-grg="1" aria-label="Grade"><option value="">Pick the grade</option>${TCCO[v.co].map(g=>`<option value="${g}"${v.g===g?' selected':''}>${esc(tcGN(v.co,g))}</option>`).join('')}</select></label>`:''}
+  ${cert?`<label class="grs"><span class="plab">Certification number <span class="popt">recommended</span></span><input type="text" class="pin" data-grx="1" maxlength="30" autocomplete="off" autocapitalize="characters" placeholder="On the label" value="${esc(v.cert||'')}"></label>`:''}`:''}</div>`};
+/* redraw(sel): draws the sheet again and puts the cursor back in sel */
+function grBind(box,v,redraw){const on=(a,f)=>box.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{f(b.dataset[a]);redraw()});
+ on('grk',k=>{v.k=k;if(k==='raw'&&!(v.ci>=TCNM))v.ci=TCNM});on('grc',c=>{v.ci=+c});on('gro',c=>{v.co=c;if(!TCCO[c].includes(v.g))v.g=''});
+ const q=a=>box.querySelector(`[data-${a}]`),g=q('grg'),n=q('grn'),x=q('grx');if(g)g.onchange=()=>{v.g=g.value;v.tier=null;redraw()};
+ if(n)n.oninput=()=>{v.on=n.value.replace(/\s+/g,' ').replace(/^ /,'');redraw('[data-grn]')};if(x)x.oninput=()=>{const c=x.value.replace(/[^A-Za-z0-9-]/g,'');if(c!==x.value)x.value=c;v.cert=c}}
+/* sample posts: each graded row gets a company and an exact grade that company gives; on the two boards that hold several grades, more money is the better grade */
+function tcRows(o,L,want){if(st.cond>=TCNM)return L;const n=L.length,ci=st.cond,P=L.map((x,i)=>i).sort((a,b)=>(L[a].p??0)-(L[b].p??0));
+ return L.map((x,i)=>{const R=rng('gr'+o.id+ci+(want?'w':'o')+x.n+Math.round(x.p||0)),q=n>1?P.indexOf(i)/(n-1):1,a=R(),b=R(),low=['1.5','2','3','4','5','5.5','6','6.5','7','7.5'];
+  const co=want&&a<.4?'':ci===1?(b<.4?'BGS':b<.8?'CGC':'SGC'):b<.56?'PSA':b<.72?'CGC':b<.86?'BGS':b<.95?'SGC':'TAG';
+  const g=ci===0?(co==='BGS'?(R()<.1?'10B':'10P'):co==='CGC'||co==='SGC'||co==='TAG'?(R()<.12?'10P':'10'):'10'):ci===1?'9.5':ci===2?'9':ci===3?(q>.62?'8.5':'8'):low[Math.min(9,Math.floor(q*9.99))];
+  const gr={k:'gr',co,on:'',g};return {...x,gr,gl:grLab(gr)}})}
+const tcMul=(G,ci)=>ci<TCNM?[G[0],Math.sqrt(G[0]*G[1]),G[1],G[2],G[2]*.75][ci]:[1,.72,.52,.36,.22][ci-TCNM],tcSeed=ci=>[0,'9h',1,2,'7u',3,4,5,'hp',6][ci];
 const PK1ST=new Set(['base1','base2','base3','base5','gym1','gym2','neo1','neo2','neo3','neo4']);
 const PKRH_SER=new Set(['E-Card','EX','Diamond & Pearl','Platinum','HeartGold & SoulSilver','Black & White','XY','Sun & Moon','Sword & Shield','Scarlet & Violet','Mega Evolution']);
 const PKRH_R=new Set(['Common','Uncommon','Rare','Rare Holo','']);
@@ -14654,8 +14701,8 @@ function pkmnFair(c,ei){const key=ei||0;c._f=c._f||[];if(c._f[key]!=null)return 
  const eds=pkmnEds(c),e=eds?eds[key]||'':'';
  if(e==='1st Edition')v*=c.s.id==='base1'?(hol?12:4):(hol?3.5:2);else if(e==='Shadowless')v*=hol?2.4:1.5;else if(e==='Reverse Holo')v=v*1.5+.6;
  return c._f[key]=Math.max(1,v)}
-function pkmnCM(c,ci){const y=c.s.y,G=y<=2003?[14,3.2,1.8]:y<=2012?[6,2,1.4]:[2.8,1.45,1.15];return ci<3?G[ci]:[1,.72,.48,.26][ci-3]}
-function pkmnMarket(c,ci,ei){ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('pkm'+c.id+'-'+ci+'-'+(ei||0));const b=pkmnFair(c,ei),fair=ci<3?Math.max(TCGF[ci],b*pkmnCM(c,ci)):Math.max(1,b*pkmnCM(c,ci));
+function pkmnCM(c,ci){const y=c.s.y,G=y<=2003?[14,3.2,1.8]:y<=2012?[6,2,1.4]:[2.8,1.45,1.15];return tcMul(G,ci)}
+function pkmnMarket(c,ci,ei){ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('pkm'+c.id+'-'+tcSeed(ci)+'-'+(ei||0));const b=pkmnFair(c,ei),fair=ci<TCNM?Math.max(TCGF[ci],b*pkmnCM(c,ci)):Math.max(1,b*pkmnCM(c,ci));
  const tags=['collector','binder collector','set builder','player','new member','grader'];
  const nw=2+Math.floor(R()*4),nk=1+Math.floor(R()*4);
  const wants=[...Array(nw)].map(()=>({p:fair*(.6+R()*.3),d:2+Math.floor(R()*60),dl:R()<.6?1:0,...person(R,tags,'buy list')})).sort((a,b)=>b.p-a.p);
@@ -14790,7 +14837,7 @@ async function tcSealed(key){const C=TCGS[key];if(C.c)return C.c;const [SD,X]=aw
 const tcseSub=x=>x.cs?`${x.s.n}, all ${fmt(x.s.cards.length)} cards`:`${x.s?x.s.n:x.line}, ${x.k.toLowerCase()}`;
 const tcseTitle=x=>x.cs?`${x.s.n} complete set`:x.n;
 function tcseFair(x){if(x._f!=null)return x._f;let v;
- if(x.cs)v=x.s.cards.reduce((t,c)=>t+pkmnFair(c)*pkmnCM(c,3),0)*.72;
+ if(x.cs)v=x.s.cards.reduce((t,c)=>t+pkmnFair(c)*pkmnCM(c,TCNM),0)*.72;
  else if(x.p)v=x.p;else{const R=rng('psf'+x.m.key+x.id);v=(TCSKIND[x.k]||22)*(.8+R()*.5);const age=2026-(x.y||2026);if(age>3)v*=1+Math.min(age,25)*(/Booster box|Booster pack|Collector/.test(x.k)?.55:.18)}
  return x._f=Math.max(3,v)}
 function tcseMarket(x,ci){const CL=x.cs?PKCSCL:PKSCL,CM=x.cs?PKCSCM:PKSCM;ci=Math.min(Math.max(0,ci),CL.length-1);const R=rng(x.m.p+x.id+'-'+ci),fair=tcseFair(x)*CM[ci];
@@ -14960,8 +15007,8 @@ function mtgFair(c,ei){const key=ei||0;c._f=c._f||[];if(c._f[key]!=null)return c
  if(!v&&c.e){const P=c.e.p.filter(p=>p.u>0).map(p=>p.u).sort((a,b)=>a-b);if(P.length){v=P[Math.floor(P.length/2)];if(c.s.y<=1994)v=Math.max(v,P[P.length-1])*(c.s.code==='lea'?3:c.s.code==='leb'?2:1.2)}}
  if(!v){v=(MTGRB[c.r]||1)*(.7+R()*.7);const y=c.s.y;v*=y<=1996?4:y<=2003?1.8:y<=2012?1.2:1;if(f!=='n')v*=1.8}
  return c._f[key]=Math.max(1,v)}
-function mtgCM(c,ci){const y=c.s.y,G=y<=1996?[10,3,1.8]:y<=2010?[5,2,1.4]:[2.6,1.45,1.15];return ci<3?G[ci]:[1,.72,.48,.26][ci-3]}
-function mtgMarket(c,ci,ei){ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('mtm'+c.s.code+c.key+'-'+ci+'-'+(ei||0));const b=mtgFair(c,ei),fair=ci<3?Math.max(TCGF[ci],b*mtgCM(c,ci)):Math.max(1,b*mtgCM(c,ci));
+function mtgCM(c,ci){const y=c.s.y,G=y<=1996?[10,3,1.8]:y<=2010?[5,2,1.4]:[2.6,1.45,1.15];return tcMul(G,ci)}
+function mtgMarket(c,ci,ei){ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('mtm'+c.s.code+c.key+'-'+tcSeed(ci)+'-'+(ei||0));const b=mtgFair(c,ei),fair=ci<TCNM?Math.max(TCGF[ci],b*mtgCM(c,ci)):Math.max(1,b*mtgCM(c,ci));
  const tags=['collector','player','cube builder','commander player','new member','grader'];
  const nw=2+Math.floor(R()*4),nk=1+Math.floor(R()*4);
  const wants=[...Array(nw)].map(()=>({p:fair*(.6+R()*.3),d:2+Math.floor(R()*60),dl:R()<.6?1:0,...person(R,tags,'buy list')})).sort((a,b)=>b.p-a.p);
@@ -15194,8 +15241,8 @@ function otFair(x,ei){const k=ei||0;x._f=x._f||[];if(x._f[k]!=null)return x._f[k
   /* no sales for this printing: from another printing of the same card (a 1st Edition goes for about three times an Unlimited), else from its rarity */
   if(o)v=o*(/1st/i.test(e)?3:/limited|unlimited/i.test(e)?.6:1);else{const R=rng('otf'+x.id+'-'+k);v=OTRB(x.r)*(.7+R()*.7)*(x.s.y&&x.s.y<2008?2.2:1)}}
  return x._f[k]=Math.max(.1,v)}
-const OTCM=[3.4,1.9,1.4,1,.8,.6,.35];
-function otMarket(x,ci,ei){if(x.kd==='p')return otsMarket(x,ci);ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('otm'+x.id+'-'+ci+'-'+(ei||0));const b=otFair(x,ei),fair=ci<3?Math.max(TCGF[ci],b*OTCM[ci]):Math.max(1,b*OTCM[ci]);
+const OTCM=TCL.map((_,ci)=>tcMul([3.4,1.9,1.4],ci));
+function otMarket(x,ci,ei){if(x.kd==='p')return otsMarket(x,ci);ci=Math.min(Math.max(0,ci),TCL.length-1);const R=rng('otm'+x.id+'-'+tcSeed(ci)+'-'+(ei||0));const b=otFair(x,ei),fair=ci<TCNM?Math.max(TCGF[ci],b*OTCM[ci]):Math.max(1,b*OTCM[ci]);
  const tags=['collector','player','binder collector','set builder','grader','new member'];
  const nw=2+Math.floor(R()*4),nk=1+Math.floor(R()*4);
  const wants=[...Array(nw)].map(()=>({p:fair*(.6+R()*.3),d:2+Math.floor(R()*60),dl:R()<.6?1:0,...person(R,tags,'buy list')})).sort((a,b)=>b.p-a.p);
@@ -16514,7 +16561,7 @@ const SPARSE={'#g-ps5-1728':[2,1]};
 const L2BAR='<button type="button" class="l2pull" aria-label="Pull the board up"><i></i></button>';
 const L2MIN=Infinity;   /* JD, Dec 8: the pull-up bar is removed from the item board and the market board. Set back to 4 (a board gets the bar when one side has more than this many posts) to bring it back */
 function mergeMine(o){
- const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);const R=mergeMine2({...o,M:M0});
+ const S=openSamples(o);const D=deepen(o);const M0=emptyM({...D,wants:[...D.wants,...S.w],offers:[...D.offers,...S.o]},o.href||location.hash);if(o.CL===TCL){M0.wants=tcRows(o,M0.wants,1);M0.offers=tcRows(o,M0.offers)}const R=mergeMine2({...o,M:M0});
  const sp=SPARSE[o.href||location.hash];if(!sp)return R;const cut=(L,n)=>{let k=0;return L.filter(x=>x.self||k++<n)};return {...R,wants:cut(R.wants,sp[0]),offers:cut(R.offers,sp[1])};
 }
 /* BASKET LISTINGS (Dec 8): every basket for sale holding an item it hasn't sold is a listing on that item's board, from
@@ -16534,9 +16581,9 @@ const hrefCat=h=>{const g=/^#(?:g|hw)-([a-z0-9_]+)-/.exec(h||'');if(g)return gmC
 const bkPiecePrice=(c,cc,x)=>!bkOnMkt(c)?x.ask:!cc.pieces?(cc.ask?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):null):bkWant(c)&&bkMode(c)!=='pieces'?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask;
 function bkPostEntry(c,cc,x){const W=bkWant(c),key=bkPKey(c,x.k),o=c.mine?null:collOwner(c.owner),op=!!(cc.open&&cc.pieces),p=op?null:bkPiecePrice(c,cc,x),cat=hrefCat(x.href);
  const mkt=bkOnMkt(c),priv=!mkt&&!(x.mi&&x.mi.pub);
- const bk={id:c.id,name:c.name,owner:c.mine?'You':c.owner,mine:!!c.mine,whole:mkt&&!cc.pieces,ask:p,open:op?1:0,total:mkt&&!cc.open?cc.ask:null,worth:cc.fairLive,n:cc.live.length,want:W,key,k:x.k,vis:c.vis,priv,staged:!mkt};
+ const bk={id:c.id,name:c.name,owner:c.mine?'You':c.owner,mine:!!c.mine,whole:mkt&&!cc.pieces,ask:p,open:op?1:0,total:mkt&&!cc.open?cc.ask:null,worth:cc.fairLive,n:cc.live.length,want:W,key,k:x.k,vis:c.vis,priv,staged:!mkt,cond:(x.mi&&x.mi.cond)||'',cert:(x.mi&&x.mi.cert)||''};
  return POSTREG[key]={key,side:W?'want':'offer',kind:W?'wants':'offers',label:priv?'Draft listing':W?'Wanted':'For sale',priv,t:x.t,plat:x.sub||'',price:p||0,pt:op?OPEN_TXT:p==null?(W?'Wanted with the basket':'Sold with the basket'):money(p),open:p==null?1:0,np:p==null&&!op?1:0,
-  href:x.href||'',tags:cat?[cat]:[],mine:c.mine?1:0,nm:c.mine?'':c.owner,ini:o&&o.ini,ac:o&&o.ac,stars:c.mine?4:memberStats(c.owner).st,cond:(x.mi&&x.mi.cond)||'',note:(x.mi&&x.mi.note)||'',ltitle:(x.mi&&x.mi.ltitle)||'',
+  href:x.href||'',tags:cat?[cat]:[],mine:c.mine?1:0,nm:c.mine?'':c.owner,ini:o&&o.ini,ac:o&&o.ac,stars:c.mine?4:memberStats(c.owner).st,cond:(x.mi&&x.mi.cond)||'',cert:(x.mi&&x.mi.cert)||'',note:(x.mi&&x.mi.note)||'',ltitle:(x.mi&&x.mi.ltitle)||'',
   fair:x.fair||0,art:x.art||x.draw||'',artk:x.art&&x.draw&&x.art!==x.draw?'pic':'',photo:(x.phs||[])[0]||'',d:c.mine?0:2+hash(c.id)%40,age:1+((c.days||hash(c.id)%20)),n:1,dl:0,vs:0,bk}}
 /* PRIVATE LISTINGS (JD, Dec 12): the things in your own private baskets and showcases are listings too, kept private: staged for
    later. Only you see them (your listing page, My listings, trades). Make one public at any time and it goes on its item's board
@@ -16580,19 +16627,21 @@ document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.clos
    (mi.drOk), and an item only goes on the market from a reviewed draft */
 async function openDraftEdit(key,next){await bkIdxP();const e=POSTREG[key];if(!e||!e.bk)return;const c=st.colls.find(x=>String(x.id)===String(e.bk.id)),k=e.bk.k,mi=c&&c.items[k];if(!mi)return;
  let conds=null;try{const x=await mpCtx(e.href);conds=x&&x.conds}catch(_){}if(!conds||!conds.length)conds=['Like new','Excellent','Good','Fair','Poor'];if(mi.cond&&!conds.includes(mi.cond))conds=[mi.cond,...conds];
- const box=$('#intm'),f={cond:mi.cond||'',tt:'',nt:''}/* (JD, Dec 22) listings carry no title or description */,dflt=((document.querySelector('#app .ppltitle p')||{}).textContent||'').trim();
+ const tc=conds.includes('Graded 9.5'),box=$('#intm'),f={cond:mi.cond||'',tt:'',nt:'',gr:tc?{...grParse(mi.cond),cert:mi.cert||''}:null}/* (JD, Dec 22) listings carry no title or description */,dflt=((document.querySelector('#app .ppltitle p')||{}).textContent||'').trim();
  const keep=()=>{const a=$('#dret'),b=$('#dren');if(a)f.tt=a.value;if(b)f.nt=b.value};
  const draw=()=>{const np=itPhotos(mi).length;box.innerHTML=`<div class="sheet post drsheet" role="dialog" aria-modal="true" aria-labelledby="dre-h"><div class="sheethd"><h2 id="dre-h">${next?'Review your listing':e.bk.priv?'Edit draft listing':'Edit listing'}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop"><div><b>${esc(e.t)}</b><span class="small">${esc(e.plat||'')}</span></div></div>
   ${next?'<p class="drnote">Check it before it goes on the market: this is what buyers see. Next you set your price.</p>':e.bk.priv?'<p class="drnote">Only you can see this draft. It’s what goes on the market when you sell it.</p>':''}
-  <div class="pblk"><p class="plab">Condition</p><div class="pchips">${conds.map(v=>`<button type="button" class="pill${f.cond===v?' on':''}" data-drc="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>
+  ${tc?grHTML(f.gr,0,'Condition',1):`<div class="pblk"><p class="plab">Condition</p><div class="pchips">${conds.map(v=>`<button type="button" class="pill${f.cond===v?' on':''}" data-drc="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`}
   <div class="pblk"><button type="button" class="pbtn drph" data-drph="1">${np?'Photos ('+np+')':'＋ Add photos'}</button></div>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" data-drgo="1">${next?'Save and continue':'Save'}</button></div></div>`;
   box.hidden=false;box.onclick=ev=>{if(ev.target===box)box.hidden=true};
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  if(tc)grBind(box,f.gr,sel=>{keep();draw();const n=sel&&box.querySelector(sel);if(n){n.focus({preventScroll:true});n.setSelectionRange(n.value.length,n.value.length)}});
   box.querySelectorAll('[data-drc]').forEach(b=>b.onclick=()=>{keep();f.cond=f.cond===b.dataset.drc?'':b.dataset.drc;draw()});
   box.querySelector('[data-drph]').onclick=()=>{keep();openItemPhotos(c,k,e.t,()=>draw())};
-  box.querySelector('[data-drgo]').onclick=()=>{keep();if(langBlock(box,[['#dret'],['#dren']],{verb:'save',allow:e.t||''}))return;
+  box.querySelector('[data-drgo]').onclick=()=>{keep();if(langBlock(box,[['#dret'],['#dren'],...(tc&&f.gr.co==='Other'?[['[data-grn]',f.gr.on]]:[])],{verb:'save',allow:e.t||''}))return;
+   if(tc){const m=f.gr.k?grMiss(f.gr,0):'';if(m){toast(m);return}f.cond=grLab(f.gr);if(f.gr.k==='gr'&&f.gr.cert)mi.cert=f.gr.cert;else delete mi.cert}
    mi.cond=f.cond;const tt=f.tt.trim();if(tt)mi.ltitle=tt;else delete mi.ltitle;mi.note=f.nt.trim();mi.drOk=1;saveColls();
    if(next){next();return}box.hidden=true;toast('Listing saved');
    const y=scrollY;bkIdxP().then(()=>route()).then(()=>scrollTo(0,y))}};
@@ -16607,21 +16656,23 @@ function bkListings(ref,want){if(!ref)return [];
  if(want)return [];const out=[];
  [...myBaskets(),...commBaskets()].forEach(c=>{if(c.vis!=='sale'||bkWant(c)||(c.sale&&c.sale.done))return;
   const k=c.refs.findIndex((r,j)=>r===ref&&!((c.items||[])[j]||{}).sold);if(k<0)return;const mi=(c.items||[])[k]||{};
-  out.push({id:c.id,name:c.name,owner:c.mine?'You':c.owner,mine:!!c.mine,whole:!(c.sale&&c.sale.pieces),ask:mi.ask||null,key:bkPKey(c,k)})});return out}
+  out.push({id:c.id,name:c.name,owner:c.mine?'You':c.owner,mine:!!c.mine,whole:!(c.sale&&c.sale.pieces),ask:mi.ask||null,key:bkPKey(c,k),cond:mi.cond||'',cert:mi.cert||''})});return out}
 function bkTag(b,sm){return `<a class="bktag${sm?' sm':''}" href="#basket-${esc(b.id)}" aria-label="Part of basket: ${esc(b.name)}${b.whole?(b.want?', wanted as a whole':', sold as a whole'):''}. See the basket">${BKICO(sm?12:14)}<span class="bkl">Part of basket: <b>${esc(b.name)}</b>${b.whole?(b.want?' (wanted as a whole)':' (sold as a whole)'):''}</span>${sm?'<span class="bks">Part of a basket</span>':''}</a>`}
 function mergeMine2(o){
  const M=o.M,mine=st.posts.filter(x=>x.item===o.id&&(x.cond===st.cond||x.cond===-1)&&(!o.eds||o.eds.length<2||x.ed===st.ed));
- const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),...(Array.isArray(x.photos)&&x.photos[0]?{photo:x.photos[0]}:{}),...(x.qty>1?{n:'You ×'+x.qty}:{}),year:x.year,miles:x.miles,p:x.open?null:x.price,open:x.open?1:0,side:s,dl:x.deliver&&/deliver|ship/i.test(x.deliver)?1:0}));
+ const r=s=>mine.filter(x=>x.side===s).map(x=>({...meRow(),...(Array.isArray(x.photos)&&x.photos[0]?{photo:x.photos[0]}:{}),...(x.qty>1?{n:'You ×'+x.qty}:{}),...(x.grade?{gr:x.grade,gl:x.condName}:{}),year:x.year,miles:x.miles,p:x.open?null:x.price,open:x.open?1:0,side:s,dl:x.deliver&&/deliver|ship/i.test(x.deliver)?1:0}));
  const ord=(L,dir)=>[...L.filter(x=>!x.open).sort((a,b)=>dir*(a.p-b.p)),...L.filter(x=>x.open)];
  let offers=[...M.offers,...r('sell')];
- const B=bkListings(hrefRef(o.href||location.hash));
+ /* a card piece whose condition is known sits only on that condition's board, under its own grade */
+ const bkC=L=>o.CL!==TCL?L:L.filter(b=>{const t=tcTier(b.cond);return t<0||t===st.cond}),bkG=b=>o.CL===TCL&&tcTier(b.cond)>=0?{gl:b.cond}:{};
+ const B=bkC(bkListings(hrefRef(o.href||location.hash)));
  if(B.length){const ps=offers.filter(x=>!x.open&&x.p!=null).map(x=>x.p).sort((a,b)=>a-b),mid=ps.length?ps[ps.length>>1]:null;
   B.forEach(b=>{const hit=offers.find(x=>!x.bk&&!x.open&&(b.mine?x.self:x.n===b.owner));
    if(hit){hit.bk=b;return}
    const p=b.whole||b.open?null:(b.ask||mid),op=p==null?1:0;   /* sold only with the basket, or nothing to price it from: no single price */
-   offers.push(b.mine?{...meRow(),p,open:op,bk:b}:{n:b.owner,ini:b.owner.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2),ac:'#77726A',st:4,d:2+hash(b.id)%22,dl:0,p,open:op,bk:b})})}
+   offers.push(b.mine?{...meRow(),p,open:op,bk:b,...bkG(b)}:{...bkG(b),n:b.owner,ini:b.owner.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2),ac:'#77726A',st:4,d:2+hash(b.id)%22,dl:0,p,open:op,bk:b})})}
  let wants=[...M.wants,...r('bid')];
- bkListings(hrefRef(o.href||location.hash),1).forEach(b=>{const p=b.ask,op=p==null?1:0;wants.push(b.mine?{...meRow(),p,open:op,bk:b}:{n:b.owner,ini:b.owner.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2),ac:'#77726A',st:4,d:2+hash(b.id)%22,dl:0,p,open:op,bk:b})});
+ bkC(bkListings(hrefRef(o.href||location.hash),1)).forEach(b=>{const p=b.ask,op=p==null?1:0;wants.push(b.mine?{...meRow(),p,open:op,bk:b,...bkG(b)}:{...bkG(b),n:b.owner,ini:b.owner.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2),ac:'#77726A',st:4,d:2+hash(b.id)%22,dl:0,p,open:op,bk:b})});
  return {...M,wants:ord(wants,-1),offers:ord(offers,1)};
 }
 function mergeRates(o){
@@ -16659,6 +16710,8 @@ async function openPost(ctx){
  const I=await aggIndex();await catsFlat();const box=$('#intm');
  const CARCATS=['cars-and-trucks','classic-and-collector-cars'];const isCar=()=>!!ctx.years||(!ctx.item&&CARCATS.includes(f.cat));
  const f={year:'',miles:'',side:ctx.side||'bid',cat:ctx.cat||'',title:ctx.title||'',cond:ctx.cond??(ctx.item&&!ctx.finder?(st.condAny?null:st.cond):Math.min(1,(ctx.conds||GEN_CONDS).length-1)),ed:ctx.ed??st.ed,price:'',note:'',deliver:'Any',days:'30 days',photos:[],inc:0,open:false,ptitle:'',ptEdited:false,qty:1};
+ /* cards: the condition is picked as a grade (grHTML); f.gr holds it and f.cond follows */
+ const isTc=()=>ctx.item?ctx.conds===TCL:['pokemon-tcg','magic-the-gathering','other-tcgs'].includes(f.cat);
  const E=ctx.edit||(st.editPost&&st.posts.find(p=>p.id===st.editPost&&(!ctx.item||p.item===ctx.item)))||null;st.editPost=null;
  if(E)Object.assign(f,{side:E.side,cond:E.cond,ed:E.ed??f.ed,price:E.open?'':String(E.price||''),note:E.note||'',deliver:E.deliver||'Any',days:E.days||'30 days',open:!!E.open,ptitle:E.ltitle||'',ptEdited:false,title:ctx.item?f.title:(E.title||''),cat:E.cat||f.cat,year:E.year?String(E.year):'',miles:E.miles?String(E.miles):'',qty:E.qty||1,photos:Array.isArray(E.photos)?E.photos.slice(0,5):[]});
  if(ctx.carry&&!E)Object.assign(f,ctx.carry);
@@ -16684,10 +16737,12 @@ async function openPost(ctx){
  {const t=tickOf({href:(ctx.item&&(ctx.item.href||ctx.item.k))||ctx.href,cat:f.cat||ctx.cat,price:ctx.price||(ctx.item&&(ctx.item.price||ctx.item.ask))});f.inc=Math.max(0,INCS.reduce((a,v,i)=>v<=t?i:a,0))}
  let conds=ctx.conds||GEN_CONDS;
  const draw=()=>{
-  if(!ctx.conds){conds=f.cat?catConds(f.cat):GEN_CONDS;if(f.cond>=conds.length)f.cond=Math.min(1,conds.length-1)}
+  if(!ctx.conds){conds=isTc()?TCL:f.cat?catConds(f.cat):GEN_CONDS;if(f.cond>=conds.length)f.cond=Math.min(1,conds.length-1)}
   if(ctx.years&&f.year){const old=+f.year<1990;conds=old?CCLASSIC:CMILES;const di=ctx.eds.indexOf(Math.floor(f.year/10)*10+'s');if(di>=0)f.ed=di;if(f.cond>=conds.length)f.cond=1}
   const carMode=isCar(),milesBand=carMode&&!(ctx.years&&f.year&&+f.year<1990);if(carMode&&f.side==='sell'&&milesBand&&Number(f.miles)>0){const m=Number(f.miles);f.cond=m<30000?0:m<60000?1:m<100000?2:3;conds=CMILES}
   const anyOK=ctx.conds?true:!f.cat||catScale(f.cat).any;if(f.cond<0&&!anyOK)f.cond=0;
+  const tc=isTc();if(tc){if(!f.gr)f.gr=E?{...grParse(E.condName),...(E.grade?{cert:E.grade.cert||''}:{})}:grOf(ctx.item?f.cond:TCNM,f.side==='bid');if(f.side==='sell'&&f.gr.k==='any')f.gr.k='';f.cond=grIdx(f.gr)}else f.gr=null;
+  const grM=tc?grMiss(f.gr,f.side==='bid'):'',condT=tc?grLab(f.gr)||grM:f.cond<0?'Any condition':conds[f.cond]||'';
   if(ctx.item&&!f.ptEdited)f.ptitle=autoTitle();if(!DLS(f.side==='bid').includes(f.deliver))f.deliver='Any';
   const bid=f.side==='bid',p=Number(f.price)||0,M=emptyM(ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M,ctx.item?location.hash:'#none'),R0=v=>Number(money(v).replace(/[^\d]/g,''))||Math.round(v);const TW=M&&M.wants[0]?M.wants[0].p:null,LA=M&&M.offers[0]?M.offers[0].p:null;const stp=M&&(LA!=null?LA:M.fair)<200?1:10;
   let status='';
@@ -16697,7 +16752,7 @@ async function openPost(ctx){
   const yearOK=!carMode||(ctx.years?!!f.year&&(!f.ptEdited||f.ptitle.includes(String(f.year))):YRX.test(f.title));
   const milesOK=!carMode||f.side!=='sell'||Number(f.miles)>0;
   const carMsg=!carMode?'':ctx.years&&!f.year?'Pick the model year.':ctx.years&&!yearOK?`Keep the year ${f.year} in the listing title.`:!ctx.years&&!yearOK?'Put the model year in the title, like 2002 Honda Civic.':!milesOK?'Enter the mileage.':'';
-  const ready=(f.open||p>0)&&(ctx.item||(f.cat&&f.title.trim()))&&yearOK&&milesOK&&f.cond!=null;
+  const ready=(f.open||p>0)&&(ctx.item||(f.cat&&f.title.trim()))&&yearOK&&milesOK&&(tc?!grM:f.cond!=null);
   const PH=()=>`<div class="pblk"><p class="plab">${bid?'Photos (optional)':'Photos'}</p><div class="pphotos p5${bid?' sm':''}">${f.photos.map((u,k)=>`<span class="pph"><img src="${u}" alt="Your photo ${k+1}">${k===0?'<i class="pmain">Main</i>':''}<button type="button" data-rmph="${k}" aria-label="Remove photo ${k+1}">×</button></span>`).join('')}${Array.from({length:Math.max(0,5-f.photos.length)},(_,j)=>{const n=f.photos.length+j;return `<label class="pph add"><input type="file" accept="image/*" multiple class="pfile"><span aria-hidden="true">+</span><small>${n===0?'Main photo':'Photo '+(n+1)}</small></label>`}).join('')}</div><p class="small">${bid?'Show what you are looking for, like the version or a reference picture. Up to 5.':'Add up to 5. The first is the main photo. Photos stay on this device in the prototype.'}</p></div>`;
   box.innerHTML=`<div class="sheet post ${bid?'isbid':'issell'}" role="dialog" aria-modal="true" aria-labelledby="po-h"><div class="sheethd"><h2 id="po-h">${E?(bid?'Edit your want':'Edit your sell'):bid?'Post a want':'Place a sell'} <span class="ptag ${bid?'a':'b'}">${bid?'Want':'Sell'}</span></h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${ctx.item?`<div class="pitem ptop">${ctx.thumb||''}<div><b>${esc(ctx.title)}</b><span class="small">${esc(ctx.sub||'')}</span></div>${ctx.finder?'<button type="button" class="fclear pchg" data-refind="1">Change</button>':''}</div>`:''}
@@ -16716,13 +16771,13 @@ async function openPost(ctx){
    <p class="pstat small" id="pstat" aria-live="polite">${status}</p></div>`}
   ${bid?'':PH()}
   ${ctx.eds&&ctx.eds.length>1&&!ctx.years?`<div class="pblk"><p class="plab">${esc(ctx.edName||'Edition')}</p><div class="pchips">${ctx.eds.map((e,k)=>`<button type="button" class="pill${k===f.ed?' on':''}" data-ed="${k}" aria-pressed="${k===f.ed}">${esc(e)}</button>`).join('')}</div></div>`:''}
-  ${conds.length&&!(carMode&&!bid&&milesBand)?`<div class="pblk"><p class="plab">${carMode&&milesBand?'Mileage you will accept':'Condition'}${bid&&!(carMode&&milesBand)?' you will accept':''}</p><div class="pchips">${bid&&anyOK?`<button type="button" class="pill${f.cond===-1?' on':''}" data-cond="-1" aria-pressed="${f.cond===-1}">Any</button>`:''}${conds.map((c,k)=>`<button type="button" class="pill${k===f.cond?' on':''}" data-cond="${k}" aria-pressed="${k===f.cond}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  ${tc?grHTML(f.gr,bid,bid?'Condition you will accept':'Condition',!bid):conds.length&&!(carMode&&!bid&&milesBand)?`<div class="pblk"><p class="plab">${carMode&&milesBand?'Mileage you will accept':'Condition'}${bid&&!(carMode&&milesBand)?' you will accept':''}</p><div class="pchips">${bid&&anyOK?`<button type="button" class="pill${f.cond===-1?' on':''}" data-cond="-1" aria-pressed="${f.cond===-1}">Any</button>`:''}${conds.map((c,k)=>`<button type="button" class="pill${k===f.cond?' on':''}" data-cond="${k}" aria-pressed="${k===f.cond}">${esc(c)}</button>`).join('')}</div></div>`:''}
   <div class="pgrid pstack"><div class="pblk"><p class="plab">${bid?'Pickup or delivery':'Delivery'}</p><div class="pchips">${DLS(bid).map(d=>`<button type="button" class="pill${f.deliver===d?' on':''}" data-dl="${d}" aria-pressed="${f.deliver===d}">${d}</button>`).join('')}</div></div>
   <div class="pblk pqty"><p class="plab">Quantity</p><div class="qstep" role="group" aria-label="Quantity"><button type="button" data-qty="-1" aria-label="One fewer"${f.qty<=1?' disabled':''}>&minus;</button><output aria-live="polite">${f.qty}</output><button type="button" data-qty="1" aria-label="One more"${f.qty>=99?' disabled':''}>+</button></div><p class="small qhint">${f.side==='bid'?'How many you want at this price':'How many you have at this price'}</p></div>
   <div class="pblk"><p class="plab">Keep it up for</p><div class="pchips">${['7 days','30 days','Until I cancel'].map(d=>`<button type="button" class="pill${f.days===d?' on':''}" data-days="${d}" aria-pressed="${f.days===d}">${d}</button>`).join('')}</div></div></div>
   ${bid?PH():''}
-  <div class="ppre"><p class="plab">On the board it shows as</p><div class="prow ${bid?'a':'b'}"><span><b>${esc(ctx.item?(f.ptitle||ctx.title):(f.title||(bid?'What you want':'What you are selling')))}</b><small>${bid?'Your want':'Your listing'}, ${esc(f.cond<0?'Any condition':conds[f.cond]||'')}${ctx.item?'':f.cat?', '+esc(I.names[f.cat]):''}, ${esc(st.prof.zip?homeName()+' area':'near you')}</small></span><b class="pv">${f.open?OT(!bid):p?money(p):'$0'}</b></div></div>
-  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${bid?'a':'b'}" data-go="1"${ready?'':' disabled'}>${ready||E?`${E?'Save changes':bid?'Post want':'Place sell'}${f.open?', open to price':p?' '+money(p):''}`:f.cond==null?'Pick a condition':!ctx.item&&!f.cat?'Pick a category':!ctx.item&&!f.title.trim()?(bid?'Say what you want':'Say what you are selling'):!(f.open||p>0)?'Set your price to post':!yearOK?'Pick the model year':'Add the mileage'}</button></div></div>`;
+  <div class="ppre"><p class="plab">On the board it shows as</p><div class="prow ${bid?'a':'b'}"><span><b>${esc(ctx.item?(f.ptitle||ctx.title):(f.title||(bid?'What you want':'What you are selling')))}</b><small>${bid?'Your want':'Your listing'}, ${esc(condT)}${ctx.item?'':f.cat?', '+esc(I.names[f.cat]):''}, ${esc(st.prof.zip?homeName()+' area':'near you')}</small></span><b class="pv">${f.open?OT(!bid):p?money(p):'$0'}</b></div></div>
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo ${bid?'a':'b'}" data-go="1"${ready?'':' disabled'}>${ready||E?`${E?'Save changes':bid?'Post want':'Place sell'}${f.open?', open to price':p?' '+money(p):''}`:grM||f.cond==null?grM||'Pick a condition':!ctx.item&&!f.cat?'Pick a category':!ctx.item&&!f.title.trim()?(bid?'Say what you want':'Say what you are selling'):!(f.open||p>0)?'Set your price to post':!yearOK?'Pick the model year':'Add the mileage'}</button></div></div>`;
   bind();
  };
  const keep=(sel)=>{const sh=box.querySelector('.sheet'),y=sh?sh.scrollTop:0;draw();box.querySelector('.sheet').scrollTop=y;if(sel){const n=box.querySelector(sel);if(n){n.focus({preventScroll:true});const L=n.value.length;try{n.setSelectionRange(L,L)}catch(e){}}}};
@@ -16730,6 +16785,7 @@ async function openPost(ctx){
   const rf=box.querySelector('[data-refind]');if(rf)rf.onclick=()=>openFinder(ctx.finder,f.side==='bid'?'want':'sell',c=>openPost({...c,side:f.side}));
   box.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{f.side=b.dataset.side;if(f.side==='sell'&&f.cond<0)f.cond=ctx.item&&st.cond>=0?st.cond:2;keep()});
   {const px=box.querySelector('[data-pxtra]');if(px)px.onclick=()=>{f.more=1;keep('[data-f="ptitle"]')}}
+  if(f.gr)grBind(box,f.gr,keep);
   box.querySelectorAll('[data-cond]').forEach(b=>b.onclick=()=>{f.cond=+b.dataset.cond;keep()});
   box.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{f.open=b.dataset.open==='1';keep(f.open?null:'#pprice')});
   box.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{f.ed=+b.dataset.ed;keep()});
@@ -16752,19 +16808,19 @@ async function openPost(ctx){
   box.querySelectorAll('[data-rmph]').forEach(b=>b.onclick=()=>{f.photos.splice(+b.dataset.rmph,1);keep()});
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
   const go=box.querySelector('[data-go]');go.onclick=()=>{if(go.disabled)return;
-   if(langBlock(box,[['[data-f="ptitle"]',f.ptitle],['[data-f="title"]',ctx.item?'':f.title],['[data-f="note"]',f.note]],{allow:ctx.title||''}))return;{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
+   if(langBlock(box,[['[data-f="ptitle"]',f.ptitle],['[data-f="title"]',ctx.item?'':f.title],['[data-f="note"]',f.note],['[data-grn]',f.gr&&f.gr.co==='Other'?f.gr.on:'']],{allow:ctx.title||''}))return;{const cm=box.querySelector('.carmsg');if(cm){toast(cm.textContent);return}}if(!f.open&&!(Number(f.price)>0))return;
    /* a crossed market (my bid at or above an ask, or my ask at or below a bid): the post still goes up, and the people on the other side become match candidates */
    let crossAll=[];{const M0=ctx.mk?ctx.mk(Math.max(0,f.cond),f.ed||0):ctx.M;const p=Number(f.price);
     /* the same people the board shows (its deeper rows, basket listings) */
     /* (JD, Dec 23 20:20) for whichever condition the post is in, and from any page (an edit from the Blotter or a board's ⋯ too) */
-    let M=M0;if(M0&&ctx.item){const c0=st.cond,e0=st.ed;st.cond=Math.max(0,f.cond);st.ed=f.ed||0;try{M=mergeMine({id:ctx.item,M:M0,eds:ctx.eds,href:ctx.href})||M0}catch(e){M=M0}finally{st.cond=c0;st.ed=e0}}
-    if(M&&!f.open){const bid=f.side==='bid';crossAll=(bid?M.offers:M.wants).filter(o=>!o.self&&!o.open&&(bid?p>=o.p:p<=o.p)).sort((a,b)=>bid?a.p-b.p:b.p-a.p)}}
+    let M=M0;if(M0&&ctx.item){const c0=st.cond,e0=st.ed;st.cond=Math.max(0,f.cond);st.ed=f.ed||0;try{M=mergeMine({id:ctx.item,M:M0,eds:ctx.eds,href:ctx.href,CL:ctx.conds})||M0}catch(e){M=M0}finally{st.cond=c0;st.ed=e0}}
+    if(M&&!f.open){const bid=f.side==='bid';crossAll=(bid?M.offers:M.wants).filter(o=>!o.self&&!o.open&&(bid?p>=o.p:p<=o.p)&&(!f.gr||f.gr.k!=='gr'||(bid?grFit(f.gr,o.gr):grFit(o.gr,f.gr)))).sort((a,b)=>bid?a.p-b.p:b.p-a.p)}}
    const cross=crossAll.slice(0,3);
    const href=ctx.href||(ctx.item?'#'+location.hash.slice(1).replace(/-(reviews|ratings|market)$/,''):'');
-   const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ltClean(ctx.item?autoTitle():f.title.trim()),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.cond<0?'Any condition':conds[f.cond],ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:'',deliver:f.deliver,days:f.days,photos:f.photos.slice(0,5),year:f.year?+f.year:null,miles:f.miles?+f.miles:null,qty:Math.max(1,f.qty||1),ts:E?E.ts:Date.now()};
+   const NP={id:E?E.id:Date.now(),side:f.side,item:ctx.item||null,href,title:ctx.item?ctx.title:f.title.trim(),ltitle:ltClean(ctx.item?autoTitle():f.title.trim()),sub:ctx.sub||'',cat:ctx.item?ctx.cat:f.cat,cond:f.cond,condName:f.gr?grLab(f.gr):f.cond<0?'Any condition':conds[f.cond],...(f.gr&&f.gr.k==='gr'?{grade:{k:'gr',co:f.gr.co,on:f.gr.co==='Other'?f.gr.on.trim():'',g:f.gr.g,cert:f.side==='sell'?f.gr.cert||'':''}}:{}),ed:f.ed,edName:ctx.eds?ctx.eds[f.ed]:'',price:f.open?0:Number(f.price),open:f.open?1:0,note:'',deliver:f.deliver,days:f.days,photos:f.photos.slice(0,5),year:f.year?+f.year:null,miles:f.miles?+f.miles:null,qty:f.gr&&f.gr.k==='gr'&&f.side==='sell'&&f.gr.cert?1/* one certification number is one card */:Math.max(1,f.qty||1),ts:E?E.ts:Date.now()};
    /* (JD, Dec 16) one post per price: a second want or sell of yours for the same thing, condition and price is not a new
       post; it adds to the quantity of the one you have */
-   const same=p=>p.id!==NP.id&&p.side===NP.side&&(p.href||'')===(NP.href||'')&&(NP.href||p.title===NP.title)&&p.cond===NP.cond&&(p.ed??null)===(NP.ed??null)&&(!!p.open===!!NP.open)&&(NP.open||+p.price===+NP.price);
+   const same=p=>p.id!==NP.id&&p.side===NP.side&&(p.href||'')===(NP.href||'')&&(NP.href||p.title===NP.title)&&p.cond===NP.cond&&(p.condName||'')===(NP.condName||'')&&((p.grade||{}).cert||'')===((NP.grade||{}).cert||'')&&(p.ed??null)===(NP.ed??null)&&(!!p.open===!!NP.open)&&(NP.open||+p.price===+NP.price);
    /* (JD, Dec 23 17:53-18:35) a new want at or above sellers (or a sell at or below wants) is not posted straight away: the
       people already on the other side come first, each with Inquire, and the post goes up only on "Just post my want" */
    const fin=passed=>{if(passed){NP.passed=passed.n;NP.why=passed.why}
@@ -16948,10 +17004,10 @@ function openZoom(SL,start,onClose){
  paint();el.querySelector('.zx').focus();
 }
 /* a post's own short description: the same text on the board row and on the post page */
-function postNotes(t,want,cond,seed){const R=rng('pn'+seed),c=cond?cond.toLowerCase():'',rad=(st.prof&&st.prof.radius)||50;
+function postNotes(t,want,cond,seed){const R=rng('pn'+seed),c=!cond?'':/\d/.test(cond)?cond:cond.toLowerCase(),rad=(st.prof&&st.prof.radius)||50;
  return want?[`Looking for ${t}${c?', '+c:''}. I can pick up within ${rad} miles and pay on the spot.`,`Hunting for ${t} for my collection. Clean and working matters more than perfect. Happy to meet somewhere public.`][Math.floor(R()*2)]
   :[`${t}${c?' in '+c+' condition':''}. Kept in a smoke-free home. Happy to show it working before you pay.`,`Selling my ${t}. ${cond?cond+' condition, ':''}no surprises. Ask for more photos and I will send them.`][Math.floor(R()*2)]}
-function postDesc(t,want,cond,seed){const R=rng('pd'+seed),c=cond?cond.toLowerCase():'',rad=(st.prof&&st.prof.radius)||50;
+function postDesc(t,want,cond,seed){const R=rng('pd'+seed),c=!cond?'':/\d/.test(cond)?cond:cond.toLowerCase(),rad=(st.prof&&st.prof.radius)||50;
  const W=[`Paying cash${c?' for '+c:''}. Can pick up within ${rad} miles.`,`Want a clean copy${c?', '+c:''}. Happy to meet somewhere public.`,`Collector here. ${c?c.charAt(0).toUpperCase()+c.slice(1)+' preferred':'Condition matters'}, photos please.`,`Quick deal, can meet this week${c?'. '+cond:''}.`,`Buying for my collection${c?'. Looking for '+c:''}. Will pay fair value.`,`Ready to buy today${c?', '+c:''}. Message me with photos.`];
  const O=[`${cond?cond+'. ':''}Smoke-free home, tested and working.`,`${cond?cond+', ':''}clean and well kept. Can ship or meet.`,`${cond?cond+'. ':''}No surprises, ask for more photos.`,`From my collection${cond?', '+c:''}. Happy to show it before you pay.`,`${cond?cond+'. ':''}Priced to sell, can deliver nearby.`,`Well looked after${cond?', '+c:''}. Pickup or shipping.`];
  const L=want?W:O;return L[Math.floor(R()*L.length)]}
@@ -17002,7 +17058,7 @@ async function viewPost(key){
  const cat=x.tags.find(t=>I.catTab[t])||(/^#pm-/.test(x.href)?'pinball-machines':/^#g-/.test(x.href)?gmCat((x.href.match(/^#g-([a-z0-9_]+)-/)||[])[1]):'');const tab=cat?I.catTab[cat]:'items';const T=TABS.find(t=>t[0]===tab);
  const want=x.side==='want',itemLink=/^#(g-|pm-|arc-|phone-|car-|fk-|pkmn-|mtgc-)/.test(x.href)?x.href:'';
  const generalTab=['jobs','services','community'].includes(tab);
- const me=x.mine;const myPost=me?st.posts.find(p=>p.title===x.t&&p.price===x.price&&((p.side==='bid')===want)):null;
+ const me=x.mine;const myPost=me?(L=>L.find(p=>p.condName===x.cond)||L[0]||null)(st.posts.filter(p=>p.title===x.t&&p.price===x.price&&((p.side==='bid')===want))):null;
  const who=me?{n:st.prof.name||'You',ini:myIni(),ac:'#9C7A2E',st:4}:x.nm?{n:x.nm,ini:x.ini||x.nm.slice(0,2),ac:x.ac||'#77726A',st:x.stars||3}:(()=>{const n=PEOPLE[Math.floor(R()*PEOPLE.length)];return {n,ini:n.replace('.','').split(' ').map(c=>c[0]).join(''),ac:AVC[Math.floor(R()*AVC.length)],st:x.stars||1+Math.floor(R()*4)}})();
  const MS=memberStats(who.n);if(!me)who.st=MS.st;const deals=me?38:MS.deals,since=me?2024:MS.since,reply=MS.reply;
  const conds=tab==='items'?['Like new','Excellent','Good','Fair']:['Like new','Good','Fair'];
@@ -17013,7 +17069,8 @@ async function viewPost(key){
  const desc=myPost?(myPost.note||''):x.note?x.note:generalTab?(want?`Looking for ${x.t.toLowerCase()}. Send me a message with details and when you are free.`:`${x.t}. Message me with any questions and a good time to talk.`)
   :postNotes(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const ltitle=myPost&&myPost.ltitle?myPost.ltitle:x.ltitle?x.ltitle:generalTab?x.t:postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
- const facts=[['Category',cat?I.names[cat]:T[1]],myPost&&myPost.qty>1&&['Quantity',myPost.qty+(want?' wanted at this price':' for sale at this price')],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',cond],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
+ const cert=(myPost?(myPost.grade||{}).cert:x.cert||(x.bk&&x.bk.cert))||'';
+ const facts=[['Category',cat?I.names[cat]:T[1]],myPost&&myPost.qty>1&&['Quantity',myPost.qty+(want?' wanted at this price':' for sale at this price')],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',cond],cert&&['Certification no.',cert],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
  const saved=st.saved.has(key);
  const tint=GTINT[hash(cat||tab)%GTINT.length];
  const shots=want?[]:[0,1,2,3];
@@ -19860,16 +19917,16 @@ async function collInfo(refs){
  const [PB,...GD]=await Promise.all([refs.some(r=>r.startsWith('pm:'))?load('data/pinball.json'):null,...gk.map(k=>load('data/p/'+k+'.json'))]);
  const G={};gk.forEach((k,j)=>G[k]=GD[j]);
  refs.forEach(r=>{const a=r.split(':');let M=null;
-  if(a[0]==='mtg'){const c=MTD.get(a[1]+':'+a[2]);if(!c)return;out[r]={t:c.t,sub:mtgSub(c),grp:c.s.n,href:'#mtgc-'+a[1]+'-'+a[2],kind:'Magic cards',art:`<div class="clfk">${mtgObj(c)}</div>`,fair:(M=mtgMarket(c,TCNM,0)).fair,mkt:M};return}
+  if(a[0]==='mtg'){const c=MTD.get(a[1]+':'+a[2]);if(!c)return;out[r]={t:c.t,sub:mtgSub(c),grp:c.s.n,href:'#mtgc-'+a[1]+'-'+a[2],kind:'Magic cards',art:`<div class="clfk">${mtgObj(c)}</div>`,fair:(M=mtgMarket(c,TCNM,0)).fair,mkt:M,byCond:t=>mtgMarket(c,t,0)};return}
   if(a[0]==='phn'){const m=PND&&PND.byId.get(a[1]);if(!m)return;out[r]={t:m.n,sub:pnSub(m),grp:m.b,href:'#phone-'+m.id,kind:'Phones',art:`<div class="clfk">${phnObj(m)}</div>`,fair:(M=pnMarket(m,PNW,0)).fair,mkt:M};return}
   if(a[0]==='cn'||a[0]==='bu'){const x=cnSync(r);if(!x)return;const bu=x.kd==='b';out[r]={t:bu?buTitle(x):cnTitle(x),sub:bu?buSub(x):cnSub(x),grp:bu?x.p.metal:x.s.fam,href:cnHref(x),kind:bu?'Bullion':'Coins',art:`<div class="clfk">${cnObj(x)}</div>`,fair:(M=cnMarket(x,bu?0:x.pf?1:CNNM,0)).fair,mkt:M};return}
   if(a[0]==='lgs'||a[0]==='lgf'){const x=lgSync(r);if(!x)return;out[r]={t:x.t,sub:lgSub(x),grp:x.kd==='f'?'Minifigures':x.th.root.n,href:lgHref(x),kind:'LEGO',art:`<div class="clfk">${lgObj(x)}</div>`,fair:(M=lgMarket(x,0)).fair,mkt:M};return}
-  if(a[0]==='ot'){const x=otSync(a[1]);if(!x)return;out[r]={t:x.t,sub:otSub(x),grp:x.g.n,href:otHref(x),kind:'Card games',art:`<div class="clfk">${otPic(x)}</div>`,fair:(M=x.kd==='p'?otsMarket(x,0):otMarket(x,TCNM,0)).fair,mkt:M};return}
+  if(a[0]==='ot'){const x=otSync(a[1]);if(!x)return;out[r]={t:x.t,sub:otSub(x),grp:x.g.n,href:otHref(x),kind:'Card games',art:`<div class="clfk">${otPic(x)}</div>`,fair:(M=x.kd==='p'?otsMarket(x,0):otMarket(x,TCNM,0)).fair,mkt:M,...(x.kd==='p'?{}:{byCond:t=>otMarket(x,t,0)})};return}
   if(a[0]==='hh'){const m=HHD&&HHD.byK.get(a[1]);if(!m)return;out[r]={t:m.t,sub:hhSub(m),grp:m.mf,href:'#hh-'+m.k,kind:'Handheld games',art:`<div class="clfk">${hhObj(m)}</div>`,fair:(M=hhMarket(m,HCW)).fair,mkt:M};return}
   if(a[0]==='arc'){const m=ARD&&ARD.byK.get(a[1]);if(!m)return;out[r]={t:m.t,sub:arcSub(m),grp:m.mf,href:'#arc-'+m.k,kind:'Arcade machines',art:`<div class="clfk">${arcObj(m)}</div>`,fair:(M=arcMarket(m,ACW,0)).fair,mkt:M};return}
   if(a[0]==='mtse'){const x=MSD&&MSD.byId.get(a[1]);if(!x)return;out[r]={t:tcseTitle(x),sub:tcseSub(x),grp:x.s?x.s.n:x.line,href:'#mtse-'+x.id,kind:'Magic sealed',art:`<div class="clfk">${tcBox(x)}</div>`,fair:(M=tcseMarket(x,0)).fair,mkt:M};return}
   if(a[0]==='pkse'){const x=PSD&&PSD.byId.get(a[1]);if(!x)return;out[r]={t:pkseTitle(x),sub:pkseSub(x),grp:x.s?x.s.n:x.line,href:'#pkse-'+x.id,kind:'Pokémon sealed',art:`<div class="clfk">${pkBox(x)}</div>`,fair:(M=pkseMarket(x,0)).fair,mkt:M};return}
-  if(a[0]==='pkmn'){const c=PKD&&PKD.byId.get(a[1]);if(!c)return;out[r]={t:c.t,sub:pkmnSub(c),grp:c.s.n,href:'#pkmn-'+c.id,kind:'Pokémon cards',art:`<div class="clfk">${tcObj(c)}</div>`,fair:(M=pkmnMarket(c,TCNM,0)).fair,mkt:M};return}
+  if(a[0]==='pkmn'){const c=PKD&&PKD.byId.get(a[1]);if(!c)return;out[r]={t:c.t,sub:pkmnSub(c),grp:c.s.n,href:'#pkmn-'+c.id,kind:'Pokémon cards',art:`<div class="clfk">${tcObj(c)}</div>`,fair:(M=pkmnMarket(c,TCNM,0)).fair,mkt:M,byCond:t=>pkmnMarket(c,t,0)};return}
   if(a[0]==='fx'){const m=FXD&&FXD.find(x=>x.i===+a[1]);if(!m)return;out[r]={t:m.t,sub:fxSub(m),grp:FXT[m.k].n,fxs:FXT[m.k].s,href:'#fxi-'+m.i,kind:FXT[m.k].n,art:`<div class="clfk">${fxObj(m)}</div>`,fair:(M=fxMarket(m,0)).fair,mkt:M};return}
   if(a[0]==='cb'){boardsInit();const b=bFind(a[1]),it=b&&b.items.find(x=>x.id===+a[2]);if(!it)return;out[r]={t:it.t,sub:bItSub(b,it),grp:b.name,href:`#c-${b.h}-i${it.id}`,kind:b.name,art:`<div class="clpend live" style="--mc:${bColor(b)}"><b>${esc(it.t)}</b><small>m/${esc(b.h)}</small></div>`,fair:(M=bM(b,it,1)).fair,mkt:M};return}
   if(a[0]==='fk'){const m=FK&&FK.find(x=>x.i===+a[1]);if(!m)return;out[r]={t:m.t,sub:fkSub(m),grp:m.s,href:'#fk-'+m.i,kind:'Funko Pop',art:`<div class="clfk">${fkObj(m)}</div>`,fair:(M=fkMarket(m,1)).fair,mkt:M};return}
@@ -19994,6 +20051,8 @@ function pfSpark(L,days,n,w=140,h=44){const v=[];for(let i=0;i<n;i++){const ago=
    page ask for it; listings, lots, profiles and search always use the market's value, so nobody else sees it */
 function bkCalc(c,I,own){
  const stock=bkStock(c);const its=c.refs.map((r,k)=>{let x=I[r];if(!x)return null;const mi=c.items&&c.items[k]||{};if(!stock&&x.ph&&!itPhotos(mi).length)x={...x,ph:'',art:x.draw||x.art,stockOff:1};return {r,k,...itPh(x,mi),mi,sold:mi.sold||null}}).filter(Boolean);
+ /* (JD, Dec 24) a card is worth what its own condition goes for, not always Near mint */
+ its.forEach(x=>{const t=x.byCond&&x.mi.cond?tcTier(x.mi.cond):-1;if(t>=0){const M=x.byCond(t);x.fair=M.fair;x.mkt=M}});
  its.forEach(x=>{if(x.sold&&x.sold.seed)x.sold={...x.sold,p:roundP((x.fair||0)*.95)};x.ask=x.mi.ask||roundP(x.fair||0);x.mfair=x.fair||0;if(own&&c.all&&!x.sold&&x.mi.refp>0)x.fair=x.mi.refp});
  const live=its.filter(x=>!x.sold),sold=its.filter(x=>x.sold);
  const fairLive=live.reduce((a,x)=>a+(x.fair||0),0),fairAll=its.reduce((a,x)=>a+(x.fair||0),0);
@@ -20613,7 +20672,7 @@ async function viewColl(id){
  const I=await collInfo([...new Set([...c.refs,...(SM?SM.map(x=>x.ref):[])])]);const cc=bkCalc(c,I,!!c.mine);
  const PH=(mineC?mineC.photos:c.photos)||[];const o=mineC?collOwner(st.prof.name||'JD'):collOwner(c.owner);const liked=st.collLikes.has(id);
  const W=bkWant(c),sale=bkOnMkt(c),open=sale&&!cc.done,[sk,sl]=bkStatus(c,cc),LOTW=!mineC&&open&&!cc.pieces;
- const sc=(r,k)=>{const L=/^(g|hw):/.test(r)?['Complete in box','Game and box','Loose','Complete in box']:/^pm:/.test(r)?['Restored','Excellent','Working']:/^car:/.test(r)?['Excellent','Good','Restored']:['Mint in box','Box wear','Loose'];if(r.startsWith('hw:'))return ['Complete in box','Loose, tested','Loose, tested'][hash(r+k)%3];return L[hash(r+k)%L.length]};
+ const sc=(r,k)=>{const L=/^(pkmn|mtg):/.test(r)?['Near mint','PSA 9','Lightly played','CGC 9.5','Near mint']:/^(g|hw):/.test(r)?['Complete in box','Game and box','Loose','Complete in box']:/^pm:/.test(r)?['Restored','Excellent','Working']:/^car:/.test(r)?['Excellent','Good','Restored']:['Mint in box','Box wear','Loose'];if(r.startsWith('hw:'))return ['Complete in box','Loose, tested','Loose, tested'][hash(r+k)%3];return L[hash(r+k)%L.length]};
  const cond=x=>x.mi&&x.mi.cond?x.mi.cond:mineC?(W?'Any condition':'Condition not set'):sc(x.r,x.k);
  const sugg=roundP(cc.fairLive*BKDISC);
  /* a piece of a basket on the market is a listing: its picture and title open that listing */
@@ -21120,20 +21179,21 @@ function mkScore(c,T,H,boost){let s=0;T.forEach(t=>{let b=0;c.words.forEach(w=>{
 /* adding to one basket: pick, set condition, note and photos, Add, then a list of what is ready with Add another and Save basket */
 function bkSess(coll){if(!st.bkSess||st.bkSess.id!==coll.id)st.bkSess={id:coll.id,items:[]};return st.bkSess}
 function openAddStage(it,coll,done){const box=$('#intm'),W=bkWant(coll),S=bkSess(coll);
- const f={cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',photos:[]};
+ const tc=it.conds===TCL,f={cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',photos:[],gr:tc?grOf(TCNM):null};
  const keep=()=>{const t=$('#asnote');if(t)f.note=t.value};
  const draw=()=>{box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="as-h"><div class="sheethd"><button type="button" class="mkback" data-asback="1" aria-label="Back to markets">${ICHEV(-1)}</button><h2 id="as-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
-  ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  ${tc?grHTML(f.gr,W,W?'Condition you want':'Condition of yours'):it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
   ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="asph">${phSlots(f.photos,ITMAXPH,'asf')}</div><p class="small">Up to ${ITMAXPH}. ${coll.onAdd?'They show with your trade offer, so the other person sees yours.':'They show as a slideshow on this item in your basket.'}</p></div>`}
   <label class="pblk"><span class="plab">${W?'Note':'Description'}</span><input type="text" class="pin" id="asnote" maxlength="120" placeholder="Optional" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-asback="1">Back</button><button type="button" class="pgo a" id="asgo">Add</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-asback]').forEach(b=>b.onclick=()=>openCollAddItem(coll,done,1,st.addRet));
+  if(tc)grBind(box,f.gr,sel=>{keep();draw();const n=sel&&box.querySelector(sel);if(n){n.focus({preventScroll:true});n.setSelectionRange(n.value.length,n.value.length)}});
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keep();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#asph'),f.photos,ITMAXPH,'asf',()=>{keep();draw()});
-  $('#asgo').onclick=async()=>{keep();if(langBlock(box,[['#asnote',f.note]],{verb:'save',allow:it.title||''}))return;const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
-   S.items.push({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});
+  $('#asgo').onclick=async()=>{keep();if(tc&&grMiss(f.gr,W)){toast(grMiss(f.gr,W));return}if(langBlock(box,[['#asnote',f.note],...(tc&&f.gr.co==='Other'?[['[data-grn]',f.gr.on]]:[])],{verb:'save',allow:it.title||''}))return;const dup=coll.items.some(x=>x.ref===it.ref&&!x.sold)||S.items.some(x=>x.ref===it.ref);if(dup&&!(await ckAsk({title:`${coll.name} already has ${it.title}.`,body:'Add another one?',ok:'Add another'})))return;
+   S.items.push({ref:it.ref,cond:tc?grLab(f.gr).replace('Any condition',''):f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:W?[]:f.photos.slice(0,ITMAXPH),added:Date.now(),t:it.title,sub:it.sub||'',thumb:it.thumb||''});
    if(coll.onAdd){const a=S.items.pop();st.bkSess=null;coll.onAdd(a);return}openCollAddItem(coll,done,1);toast(`${it.title} added. Add more, or save`)}};
  box.onclick=e=>{if(e.target===box)box.hidden=true};draw();box.hidden=false}
 function bkSessSave(coll,done){const S=bkSess(coll),n=S.items.length,box=$('#intm');if(!n)return;{bkCommit(coll);if(!coll.all&&!coll.onAdd&&!coll.goMkt)st.glAsk=coll.id;S.items.forEach(x=>coll.items.unshift({ref:x.ref,cond:x.cond,note:x.note,photos:x.photos,added:x.added}));
@@ -21316,25 +21376,26 @@ async function stuffPick(target,done){const box=$('#intm'),S=myStuff(),L=S.items
    openNewColl(id=>{NAV.h='coll-'+id},'',{side:'have',items:picked})}};
  draw()}
 function openAddColl(it){
- const box=$('#intm');const f={sel:it.coll||myStuff().id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]};
+ const box=$('#intm');const f={sel:it.coll||myStuff().id||'new',name:'',side:'have',cond:it.conds?Math.min(st.cond||0,it.conds.length-1):-1,note:'',vis:'show',photos:[]},tc=it.conds===TCL;f.gr=tc?grOf(TCNM):null;
  const draw=()=>{const has=st.colls.filter(c=>c.items.some(x=>x.ref===it.ref)).map(c=>c.id);const selC=f.sel==='new'?null:st.colls.find(c=>c.id===f.sel),W=selC?bkWant(selC):f.side==='want';
   box.innerHTML=`<div class="sheet post" role="dialog" aria-modal="true" aria-labelledby="ac-h"><div class="sheethd"><h2 id="ac-h">Add to a basket</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   <div class="pitem ptop">${it.thumb||''}<div><b>${esc(it.title)}</b><span class="small">${esc(it.sub||'')}</span></div></div>
   <div class="pblk"><p class="plab">Basket</p><div class="clpick" role="radiogroup" aria-label="Basket">${st.colls.filter(c=>c.all||!bkEnd(c)).sort((x,y)=>(y.all?1:0)-(x.all?1:0))/* (JD, Dec 20) All my stuff first */.map(c=>{const v=bkVis(c);return `<button type="button" role="radio" data-sel="${c.id}" aria-checked="${f.sel===c.id}" class="${f.sel===c.id?'on':''}"><b>${esc(c.name)}</b><small>${(n=>`${n} item${n===1?'':'s'}`)(c.items.filter(x=>!x.sold).length)}, ${c.all?'your collection':bkWant(c)?'want list':'lot for sale'}${!c.all&&bkOnMkt(c)?', live':''}${has.includes(c.id)?', already has this':''}</small></button>`}).join('')}<button type="button" role="radio" data-sel="new" aria-checked="${f.sel==='new'}" class="${f.sel==='new'?'on':''}"><b>＋ New lot or want list</b><small>Start one with this item</small></button></div>
   ${f.sel==='new'?`<div class="bkside sm" role="radiogroup" aria-label="It holds" style="margin-top:8px">${[['want','Items I want'],['have','Items I have']].map(([k,l])=>`<button type="button" role="radio" data-as="${k}" class="${k}${f.side===k?' on':''}" aria-checked="${f.side===k}"><b>${l}</b></button>`).join('')}</div><input type="text" class="pin" id="acn" maxlength="60" autocomplete="off" autocorrect="off" name="ck-basket-name" placeholder="Name it, like: ${esc(W?(it.kind==='Pinball'?'Next machines for the garage':'Games I am still missing'):it.kind==='Pinball'?'Garage machines':'Super Nintendo and games')}" value="${esc(f.name)}" style="margin-top:8px">`:''}</div>
-  ${it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  ${tc?grHTML(f.gr,W,W?'Condition you want':'Condition of yours'):it.conds?`<div class="pblk"><p class="plab">${W?'Condition you want':'Condition of yours'}</p><div class="pchips">${it.conds.map((c,k)=>`<button type="button" class="pill${f.cond===k?' on':''}" data-cd="${k}">${esc(c)}</button>`).join('')}</div></div>`:''}
   ${W?'':`<div class="pblk"><p class="plab">Photos of yours <span class="popt">optional</span></p><div class="pphotos p6" id="acph">${phSlots(f.photos,ITMAXPH,'acf')}</div><p class="small">Up to ${ITMAXPH}. They show as a slideshow on this item in your basket.</p></div>`}
   <label class="pblk"><span class="plab">Note</span><input type="text" class="pin" id="acnote" maxlength="120" placeholder="Optional" value="${esc(f.note)}"></label>
   <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" id="acgo">Add to basket</button></div></div>`;
   box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
   box.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{keepF();f.sel=b.dataset.sel;draw();const n=$('#acn');if(n)n.focus()});
   box.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{keepF();f.side=b.dataset.as;f.vis=f.side==='want'?'private':'show';draw()});
+  if(tc)grBind(box,f.gr,sel=>{keepF();draw();const n=sel&&box.querySelector(sel);if(n){n.focus({preventScroll:true});n.setSelectionRange(n.value.length,n.value.length)}});
   box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{keepF();f.cond=+b.dataset.cd;draw()});
   bindPhSlots($('#acph'),f.photos,ITMAXPH,'acf',()=>{keepF();draw()});
-  $('#acgo').onclick=async()=>{keepF();if(langBlock(box,[['#acn',f.sel==='new'?f.name:''],['#acnote',f.note]],{verb:'save',allow:it.title||''}))return;let c;
+  $('#acgo').onclick=async()=>{keepF();{const sc=f.sel==='new'?null:st.colls.find(c=>c.id===f.sel),m=tc?grMiss(f.gr,sc?bkWant(sc):f.side==='want'):'';if(m){toast(m);return}}if(langBlock(box,[['#acn',f.sel==='new'?f.name:''],['#acnote',f.note],...(tc&&f.gr.co==='Other'?[['[data-grn]',f.gr.on]]:[])],{verb:'save',allow:it.title||''}))return;let c;
    if(f.sel==='new'){if(!f.name.trim()){const n=$('#acn');n.focus();n.classList.add('bad');return}c={id:'m'+Date.now().toString(36),side:f.side,name:f.name.trim(),desc:'',vis:'private',sale:{},created:Date.now(),items:[],photos:[],fresh:1,goMkt:1};st.colls.unshift(c)}else c=st.colls.find(x=>x.id===f.sel);
    if(c.items.some(x=>x.ref===it.ref&&!x.sold)&&!(await ckAsk({title:`${c.name} already has this.`,body:'Add another one?',ok:'Add another'})))return;
-   c.items.unshift({ref:it.ref,cond:f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:bkWant(c)?[]:f.photos.slice(0,ITMAXPH),added:Date.now()});
+   c.items.unshift({ref:it.ref,cond:tc?grLab(f.gr).replace('Any condition',''):f.cond>=0&&it.conds?it.conds[f.cond]:'',note:f.note.trim(),photos:bkWant(c)?[]:f.photos.slice(0,ITMAXPH),added:Date.now()});
    if(!c.all&&!bkWant(c)&&!stuffLive().some(i=>i.ref===it.ref))stuffAdd(it.ref,{t:it.title,cond:c.items[0].cond,photos:c.items[0].photos,from:'basket'});saveColls();box.hidden=true;{const v=bkVis(c);toast(bkWant(c)?`Added to ${c.name}`:v==='sale'?`Added to ${c.name}. It's for sale, so it's listed in this item's market.`:v==='show'?`Added to ${c.name}. It's a showcase: members see it in the market's Baskets, not for sale.`:`Added to ${c.name}.`)}
    /* (JD, Dec 19) a lot or want list lives on the market: its Sell / Post sheet opens next */
    if(!c.all){if(!c.goMkt)st.glAsk=c.id;NAV.h='basket-'+c.id;return}it.after&&it.after()};
@@ -22405,7 +22466,7 @@ function wlApply(h){const g=st.wlGo;if(!g)return;st.wlGo=null;if(h.replace(/-(ma
    the other side, the spread, and this post's place in its own side. Same numbers as the Watchlist and the item board */
 async function ppSpread(key){let x=POSTREG[key]||st.savedPosts[key];if(!x){try{const c=JSON.parse(localStorage.getItem('ck-lastpost')||'null');if(c&&c.key===key)x=c}catch(e){}}if(!x||x.bk||x.open||!(+x.price>0))return;
  const ref=hrefRef(x.href||'');if(!ref)return;const h=location.hash,want=x.side==='want',p=+x.price;
- let r=null;for(let c=0;c<6&&!r;c++){const R=(await wlData([{ref,c,e:0}]))[0];if(!R)break;if(!x.cond||String(R.cl).startsWith(x.cond)||c===5)r=R;if(c===0&&!x.cond)break}
+ let r=null;const tc=/^(pkmn|mtg|ot):/.test(ref)?tcTier(x.cond):-1;if(tc>=0)r=(await wlData([{ref,c:tc,e:0}]))[0]||null;for(let c=0;c<6&&!r;c++){const R=(await wlData([{ref,c,e:0}]))[0];if(!R)break;if(!x.cond||String(R.cl).startsWith(x.cond)||c===5)r=R;if(c===0&&!x.cond)break}
  if(!r)r=(await wlData([{ref,c:0,e:0}]))[0];if(!r||location.hash!==h)return;
  const pp=app.querySelector('.ppprice');if(!pp||app.querySelector('.lpsx'))return;
  const mine=(want?r.bids:r.asks).map(Math.round),n=Math.max(mine.length,(want?r.nW:r.nO)||0),k=mine.filter(v=>want?v>p:v<p).length+1,o0=want?r.ask:r.bid,other=o0==null?null:Math.round(o0);
