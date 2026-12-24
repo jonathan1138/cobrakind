@@ -27,6 +27,14 @@ visiting each site. `node tools/refupdate/search/run.js` lists the commands; `se
 - DataForSEO's terms (June 12, 2026): derived numbers may be shown to users, raw results may not be passed on, section 7.2 makes us cover its
   costs if our use breaks a search engine's terms. A lawyer should read that before a full run. A complaint comes in: `run.js halt`.
 
+**Cards: `cards/run.js`** (Dec 24, built, not yet run with a real key). Licensed prices from JustTCG: 15 of our 20 card games and sealed products, 269,024 cards,
+about 3,530 requests, so four days on Starter ($19 a month). Not offered there: Weiss Schwarz, Vanguard, Final Fantasy, Star Wars Destiny, MetaZoo; they keep our estimate.
+- Most games go by TCGplayer number. Magic and Pokémon go by set, card number and name; `report.json` lists set names that did not match (add them to `NAMES`).
+- Paid plans may show and store the prices. The right to stored prices ends with the subscription: `run.js remove` takes every one of them out (they are marked `j:1`).
+- The free plan is private use only: `run` and `publish` refuse it.
+- `publish` writes `data/ref/cards.json`, which is git-ignored: this repo is public and their terms bar publishing the data as a dataset. The app must get
+  one card's price at a time from the server, not download the file. That part is not built.
+
 **Which items.** Top 500 of a market every month, the next 2,500 once a quarter, the rest keep the formula. "Busiest" = `data/ref/activity.json`
 ({market:[ids]}) once the site has traffic; until then well-known items first, then dearest.
 

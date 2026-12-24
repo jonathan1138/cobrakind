@@ -3,7 +3,7 @@
 //   brave  Brave Search: ordinary results from its own index. Answers at once
 // Keys: environment (DFS_LOGIN, DFS_PASSWORD, BRAVE_KEY) or ~/.cobrakind/search.json, written by `run.js setup`. Never in the repo.
 const fs=require('fs'),os=require('os'),path=require('path'),KF=process.env.REF_KEYS||path.join(os.homedir(),'.cobrakind','search.json');
-const keys=()=>{let k={};try{k=JSON.parse(fs.readFileSync(KF,'utf8'))}catch(e){}const E=process.env;return {login:E.DFS_LOGIN||k.login,password:E.DFS_PASSWORD||k.password,brave:E.BRAVE_KEY||k.brave}};
+const keys=()=>{let k={};try{k=JSON.parse(fs.readFileSync(KF,'utf8'))}catch(e){}const E=process.env;return {login:E.DFS_LOGIN||k.login,password:E.DFS_PASSWORD||k.password,brave:E.BRAVE_KEY||k.brave,justtcg:E.JUSTTCG_API_KEY||k.justtcg}};
 const saveKeys=o=>{fs.mkdirSync(path.dirname(KF),{recursive:true,mode:0o700});let k={};try{k=JSON.parse(fs.readFileSync(KF,'utf8'))}catch(e){}fs.writeFileSync(KF,JSON.stringify({...k,...o}),{mode:0o600});fs.chmodSync(KF,0o600);return KF};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),stop=m=>Object.assign(Error(m),{stop:1});
 const num=p=>typeof p==='number'?p:p&&typeof p==='object'&&!p.is_price_range&&typeof p.current==='number'?p.current:0;
