@@ -235,7 +235,9 @@ def grad_stops(g):
     return cols
 def is_shape(g):
     inner=g[g.index('(')+1:mp(g,g.index('('))];pos=[]
-    for p in topsplit(inner):
+    parts=topsplit(inner)
+    if parts and not COLFN.search(parts[0]):parts=parts[1:]   # the size / position / angle part is not a colour stop
+    for p in parts:
         ps=re.findall(r'(-?[\d.]+)(px|%)',re.sub(r'\([^()]*(\([^()]*\))*[^()]*\)','',p))
         if len(ps)>=2:return True
         if ps:pos.append(ps[0])
@@ -348,16 +350,25 @@ def colour_decl(p,v):
         return bool(re.search(r'#[0-9a-fA-F]{3}|\brgba?\(|\bhsla?\(|light-dark\(|color-mix\(|gradient\(|(?<![\w-])transparent(?![\w-])|var\(--',v))
     return bool(COLOR_PROP.match(p)) or p=='color-scheme'
 def build_env(tree):
+    """dark values of custom properties: the page's own (:root/html) value, or the only value it is ever given. A property set to
+    different values by different parts and never on the page (--kc, each Recent card's side colour) is contextual: it stays a
+    var() and each of its definitions is mapped on its own"""
+    defs=collections.defaultdict(set);root={}
     for r,ctx in T.walk(tree):
-        if is_light_only(r['sel']) or ctx:continue
+        if is_light_only(r['sel']):continue
+        isroot=not ctx and re.fullmatch(r'\s*(:root|html)\s*',r['sel']) is not None
         for d in T.split_decls(r['body']):
             k=d.find(':')
             if k<0:continue
             p=d[:k].strip()
-            if p.startswith('--') and p[2:] not in ENV and p[2:] not in CONTENT_VARS:
+            if p.startswith('--') and p[2:] not in CONTENT_VARS:
                 v=re.sub(r'!\s*important','',d[k+1:]).strip()
-                if not GRAD.search(v):ENV[p[2:]]=v
-    # check which resolve
+                if not GRAD.search(v):
+                    defs[p[2:]].add(v)
+                    if isroot and p[2:] not in root:root[p[2:]]=v
+    for n,vs in defs.items():
+        if n in root:ENV[n]=root[n]          # a palette colour of the page (its other values are per-part overrides)
+        elif len(vs)==1:ENV[n]=next(iter(vs))
     for n in list(ENV):
         try:ev(ENV[n])
         except Exception:del ENV[n]
@@ -392,6 +403,7 @@ def process(tree,report):
                         p=d[:k].strip().lower();v=d[k+1:]
                         if p=='color-scheme' and not re.search(r'\s',sel.strip()):new.append(d);continue
                         if p.startswith('--') and not colour_decl(p,v) and not re.search(r'\s',sel.strip()):new.append(d);continue
+                        if re.match(r'--(lg|ldu)',p):new.append(d);continue   # the logo's and CSS pictures' own light colours (art)
                     if d.strip():removed_light+=1
                 x['body']=';'.join(new)
                 if x['body'].strip(' ;\n\t'):out.append(x)

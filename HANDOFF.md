@@ -4373,15 +4373,25 @@ One sheet, only when a new want would cross: sellers at or under the price, "Thi
 - Checks: err, err_light, swipeback, push, and the otcg, lego, coins and handheld func and smoke tests all pass.
 - Before launch: TCGplayer data needs a licence or must only tune a formula; coin and bullion prices use a sample spot table (`CNSPOT` in the coins code); see `docs/QUEUE_markets2.md`.
 
-## Dec 24 07:47 (UI chat) — search Market column; search dark middle layer; basket tiles blue (artifact 1798134044-8801)
+## Dec 24 07:47 (UI chat) — search Market column; search dark middle layer; basket tiles blue (artifact 1798136448-766f)
 - Search rows (`row` in the search view) carry `.agmk` = I.names[it.mks[0]]. Desktop columns: name, platform/set, Market, year, icons; each cell nowrap + ellipsis (the set names ran over the year and icons). Phones: name line 1, platform/set line 2, icons right (long set names had pushed the name out); Market hidden.
 - Dark: .srres/.srlist on #18223a (middle layer) instead of the rows blue #1d2a4b.
 - Baskets page dark: the .bmcards>.bmc tiles (For sale lots, Want list lots, Selling, Wants) take the lot blue #123a63 -> #0b1d36.
 - Checks: err, err_light, dec16/swipeback.
 
-### Dec 24 (UI chat) — colour revamp, whole app (version 1798134044-8801)
+### Dec 24 (UI chat) — colour revamp, whole app (version 1798136448-766f)
 JD: "We have enough now to just go and build in full - every page / route / dialog / side menu / all the app… remove unused rules… no stutters."
 - Built from the approved mocks (tools/mock/dec24: home, market, item, listing, baskets) and docs/COLOURS.md. Pipeline in tools/theme/, rebuild with `revamp.sh` (from 6ceff5d): deadcss.py (286 rules for classes used nowhere), overridden.py (197 declarations a later same-selector rule always beats), tokens.py (every UI colour → token by job; light-only rules removed, 479 declarations; 109 backdrop blurs, 89 shadows, 28 glows, 72 surface gradients gone; art untouched; control drawings with hard stops kept), winpatch.py + fixes/t1.py (Chrome DevTools: rewrite the declaration that actually wins; used for .back and the post-button icon circle), revamp_edits.py (dialog scrim + solid sheet, item post buttons beside the price bar on desktop ≥1024, listing title + price above the photo on phones, map dots, two script-set colours, theme-color), cleanup.py, apply_standard.py (standard.css → before the FONT GUARD).
 - standard.css: the mocks' page parts, list prices B/C3 (.hrow lists, Watchlist), board depth bars = side tint, holdings as a true list, deal-bar go button up green, want listing's sell-to-them button sell cyan.
 - Tokens: --n-bg s1 s2 s3 line t1 t2 t3 on tint veil dlg scrim shc, --x-want sell up dn (+ -t tints).
 - Checks: every route ×4 modes via tools/check/revamp/crawl.py (+ sheet.py, audit.py: accent pixels mostly 6–46% → 0.2–5%), dialogs.py (ask, paid, map, zoom, join, share, filters, sort). dec23/* and dec16 swipeback/more: same as before the change (ownacts still fails as it did); crossing / mkchips / paidsheet updated to the new placement and colours. err ERR [], err_light ERR []. bench.py at 4× CPU: style/layout time within run-to-run noise of before; no backdrop blur left to composite.
+
+## Dec 24 afternoon (artifact 1798136448-766f)
+- **Any condition** on every item board (desktop + phone): `Any` pill first; merges each condition's board via `anyCollect` (re-renders the viewer once per condition into `ANYC.ms`), rows carry their condition (`x.cl`); ticket from Any starts with no condition ("Pick a condition"). Phone: condition chips are one sideways-scroll row (`.gpcond`, skipped by wrapChips).
+- **Bid → Want** in every visible word (tags, ticket, baskets, deals, settings). Internal `side:'bid'` keys unchanged.
+- Phone listing crumb one line (`.crx` hidden on phone). Reviews board: positive/negative in up/down (`.w.rt` remap). Recent cards: `--kc` stays contextual (tokens.py build_env fix).
+- Sticky market toolbars solid (s1/s2). Home sample corner glow toned down. Light logo eyes filled (light-only `--lg*`/`--ldu*` kept by tokens.py). `hmcta` margin 22px.
+- Messages group headers: no bell; "N need(s) you" in red words (`.thact`). Row bells kept.
+- Chat deal box smaller (title 12, strip names 13, price 14).
+- **Basket cards** (bkall2, desktop bkhc, every `.pfw>.pfb` head, basket listing `.bxhero`): dark = earlier teal-blue with right-edge glow; light = earlier marigold #E0D4CC.
+- **Map button** option B (tools/mock/dec24/map): raised s3, 1.5px t3 ring, bold, inverse count.

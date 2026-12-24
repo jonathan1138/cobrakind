@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798134044-8801** (Dec 24 11:40, UI chat: colour revamp). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798136448-766f** (Dec 24 11:40, UI chat: colour revamp). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,12 +119,12 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–23 (newest first; details at the bottom of HANDOFF.md)
 
-**Dec 24 (UI chat): colour revamp, whole app** (version 1798134044-8801)
+**Dec 24 (UI chat): colour revamp, whole app** (version 1798136448-766f)
 - Every page, route, dialog and menu on the colour list (tokens at the top of the `<style>`). Light-only rules removed (479 declarations: light mode is now the same page with the tokens' light values), 109 backdrop blurs, 89 shadows, 28 glows, 72 surface gradients gone; 286 dead rules (classes used nowhere) and 197 always-overridden declarations removed. CSS 1.31 MB → 1.19 MB (with the 68 KB standard block).
 - Item page (desktop ≥1024): Post a want / Post a sell to the right of the price bar (JD option A). Listing (phones): title and price above the photo, seller card below (option A). Spread pill hidden on phones (board and listing).
 - Rebuild from scratch: `tools/theme/revamp.sh <commit before the revamp>`; screenshots of every route in four modes: `tools/check/revamp/crawl.py`, `sheet.py`, `audit.py`.
 
-**Dec 24 (07:40): Explore by tag** (version 1798134044-8801)
+**Dec 24 (07:40): Explore by tag** (version 1798136448-766f)
 - `BYX` (just before the search section) lists, per market slug, the item tags that get a "By X" link in that market's Explore bar. One shared page `viewBy` (route `#by-<market slug>-<tag>`) lists the values with counts; a value opens search filtered to that market and value (`#by-<slug>-<tag>=<value>` jumps straight there; `#in-<slug>` = search inside a market). New tags in the search index: game, tset, rarity, year (Other TCGs); denom, cser, mint, strike, metal (coins); metal, country, year (bullion); fran, year (Funko); year (LEGO). With a market chosen, search's Refine chips show exactly the tags that market's items carry (`srKeys`).
 - Other TCGs' main page now has an Explore bar.
 
