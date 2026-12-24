@@ -4,7 +4,7 @@
    #bullion, #bullion-all, #bulp-<program#>, #bu-<key>. Refs: cn:<key>, bu:<key>. Item ids 'cn'+key, 'bu'+key.
    Coins: grades CNCL (MS-65 to Good), fair value = the larger of a sample collector value (series, age, mintage) and melt value.
    Bullion: sizes are the variants (eds); fair value = sample spot x metal weight x premium. CNSPOT is a SAMPLE spot table
-   (USD per troy oz, Dec 2026), to be replaced by a live feed. Pictures: drawn coins; a photo per series/program can come later. */
+   (USD per troy oz, Dec 2026), to be replaced by a live feed. Pictures: a Commons photo per series and US Mint bullion coin (data/art/coins.json), else a drawing. */
 LIVE['coins']='coins';LIVE['bullion']='bullion';
 const CNSPOT={Gold:4150,Silver:60.6,Platinum:1650,Palladium:1330},CNSPOTD='Dec 23, 2026';
 const CNCL=['MS-65 or better','MS-63','About Uncirculated','Extremely Fine','Very Fine','Fine','Good'],CNCM=[6,3,1.8,1.3,1,.72,.45],CNNM=4;
@@ -78,7 +78,13 @@ function cnDraw(x){const bu=x.kd==='b',col=cnCol(x),dk=gbMix(col,'#14161C',.45),
  <text x="50" y="44" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${t1.length>9?6:8}" fill="${dk}">${esc(t1)}</text>
  <text x="50" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="10" fill="${dk}">${esc(t2)}</text>
  ${t3?`<text x="50" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="6" fill="${dk}">${esc(t3)}</text>`:''}${!bu&&x.pf?`<text x="50" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="4.6" fill="${dk}">PROOF</text>`:''}</svg>`}
-const cnObj=(x,big)=>`<div class="arob cnob${big?' big':''}" style="aspect-ratio:1" role="img" aria-label="${esc(x.kd==='b'?buTitle(x):cnTitle(x))}">${cnDraw(x)}</div>`;
+/* photos (Dec 23): one public-domain or CC photo per series and per US Mint bullion coin, from Wikimedia Commons, at <base>/coins/<key>.webp;
+   data/art/coins.json {key: [author, licence, file page]}. Coins with no free photo keep the drawing. */
+const cnPk=x=>x.kd==='b'?'bullion--'+slug(x.p.n):slug(x.s.n)+'--'+slug(x.s.metal);
+const cnGen=(x,big)=>`<div class="arob cnob${big?' big':''}" style="aspect-ratio:1;--mc:${cnCol(x)}" role="img" aria-label="${esc(x.kd==='b'?buTitle(x):cnTitle(x))}"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#121317"/><circle cx="50" cy="50" r="42" fill="${cnCol(x)}" opacity=".35"/></svg></div>`;
+function cnObj(x,big){const f=artReady('coins'),A=IMGART.coins,k=cnPk(x),a=A&&A[k];return artTag(imgShow(cnGen(x,big),'coins',()=>cnDraw(x),a&&imgBase()?`${imgBase()}/coins/${k}.webp`:null,a?'wikimedia':null),f,()=>cnObj(x,big))}
+/* the photo's credit, for the item page (only where the photo shows) */
+function cnCredit(x){const a=IMGART.coins&&IMGART.coins[cnPk(x)];if(!a||imgMode('coins')!=='real'||imgOff('coins','wikimedia'))return '';return (a[0]?a[0]+', ':'')+a[1]+(x.kd==='b'?'':' (series photo)')}
 const cnCard=x=>`<a class="fkcard" href="${cnHref(x)}" aria-label="${esc(x.kd==='b'?buTitle(x):cnTitle(x))}">${cnObj(x)}<small>${esc(x.kd==='b'?buTitle(x):cnTitle(x))}, ${money(cnMarket(x,x.kd==='b'?0:x.pf?1:CNNM,0).fair)}</small></a>`;
 function cnCtx(x){const bu=x.kd==='b';return {finder:bu?'bullion':'coins',item:cnIid(x),href:cnHref(x),title:bu?buTitle(x):cnTitle(x),sub:bu?buSub(x):cnSub(x),cat:bu?'bullion':'coins',conds:bu?BUCL:x.pf?CNPCL:CNCL,cond:bu?0:x.pf?1:CNNM,eds:bu&&x.sz.length>1?x.sz.map(buOz):null,edName:'Size',thumb:thumb(cnCol(x),'hh'),mk:(ci,e)=>cnMarket(x,ci,e||0)}}
 function cnRows(x){const bu=x.kd==='b',k=cnMarket(x,bu?0:x.pf?1:CNNM,0),R=rng('bandc'+x.k),w=k.wants[0],o=k.offers[0],gapAbs=o.p-w.p,base={t:bu?buTitle(x):cnTitle(x),plat:bu?buSub(x):cnSub(x),href:cnHref(x)+'-market',gap:gapAbs/k.fair,gapAbs,tags:[bu?x.p.metal:x.s.fam],th:()=>cnObj(x)};
@@ -102,7 +108,7 @@ async function viewCoins(){
  <div class="w">${dealBar()}
  <section class="sec"><div class="sechd"><h2>Key dates</h2><p class="small">The coins every collector hunts</p></div><div class="fkshelf">${keys.map(cnCard).join('')}</div></section>
  ${D.fams.map(f=>`<section class="sec"><div class="sechd"><h2>${esc(f)}</h2></div><div class="tiles">${D.S.filter(s=>s.fam===f).map(s=>`<a href="#coinser-${s.i}" style="--mc:${CNMET[s.metal]||'#B9B6AE'}"><b>${esc(s.n)}</b><span>${s.y0}${s.y1>s.y0?' to '+s.y1:''}, ${esc(s.metal.toLowerCase())}, ${fmt(s.c.length)} coins</span></a>`).join('')}</div></section>`).join('')}
- <p class="note">Series, dates, mint marks, varieties and mintages are from Wikipedia's mintage tables (CC BY-SA), which come from US Mint records. Not yet listed: dimes before 1946, Seated Liberty, Trade and Susan B. Anthony dollars, and most gold before 1907. Prices are sample values: a collector value from series, age and mintage, never below melt value at a sample spot price (${CNSPOTD}). People and distances are sample data.</p></div>`;
+ <p class="note">Series, dates, mint marks, varieties and mintages are from Wikipedia's mintage tables (CC BY-SA), which come from US Mint records. Photos show each series' design (Wikimedia Commons; credits on each coin's page). Not yet listed: dimes before 1946, Seated Liberty, Trade and Susan B. Anthony dollars, and most gold before 1907. Prices are sample values: a collector value from series, age and mintage, never below melt value at a sample spot price (${CNSPOTD}). People and distances are sample data.</p></div>`;
  bindDeal('coins');vwMarket('coins');await mpMount('coins');
 }
 async function viewCoinsAll(preset){
@@ -129,12 +135,12 @@ async function viewCoinSeries(i){const D=await cnData();const s=D.S[+i];if(!s)re
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#coins">Coins</a> / ${esc(s.fam)} / ${esc(s.n)}</p>${CNQUICK('')}${BHEAD('coins',esc(s.n),`${esc(s.den)}, ${esc(s.metal.toLowerCase())}, ${s.y0}${s.y1>s.y0?' to '+s.y1:''}. ${fmt(L.length)} dates, mints and varieties.`,'')}
  <section class="sec"><div class="sechd"><h2>Key dates</h2><p class="small">The scarcest in the series</p></div><div class="fkshelf">${keys.map(cnCard).join('')}</div></section>
  ${[...Y.entries()].map(([d,C])=>`<section class="sec"><div class="sechd"><h2>${d}s</h2><p class="small">${C.length}</p></div><div class="aglist">${C.map(c=>`<a href="${cnHref(c)}" style="--mc:${cnCol(c)}"><b>${esc(cnTitle(c).replace(' '+s.n,''))}</b><span class="agc">${c.q?fmt(c.q)+' minted':'Mintage not listed'}</span><span class="agy">${money(cnMarket(c,c.pf?1:CNNM).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></section>`).join('')}</div>`}
-async function viewCn(k){const D=await cnData();const c=D.byK.get(k);if(!c)return notFound();const CL=c.pf?CNPCL:CNCL;if(st.cond>=CL.length)st.cond=c.pf?1:CNNM;
+async function viewCn(k){const D=await cnData();if(imgLive('coins')||imgMode('coins')==='real'){artReady('coins');await (ARTP.coins||Promise.resolve())}const c=D.byK.get(k);if(!c)return notFound();const CL=c.pf?CNPCL:CNCL;if(st.cond>=CL.length)st.cond=c.pf?1:CNNM;
  const M=cnMarket(c,st.cond),iid=cnIid(c),uph=userPhoto(iid),melt=cnMelt(c);
  itemPage({cat:'coins',sub:cnSub(c),id:iid,crumb:`<a href="#coins">Coins</a> / <a href="#coinser-${c.s.i}">${esc(c.s.n)}</a>`,
   art:uph?photoFig(uph,cnTitle(c),'Member photo'):cnObj(c,true),th:()=>cnObj(c),title:cnTitle(c),
   lede:`${esc(c.s.den)}, ${esc(c.s.metal.toLowerCase())}, struck at ${esc(CNMINT[c.m])} in ${c.y}${c.pf?' as a proof':''}.${c.q?' '+fmt(c.q)+' minted.':''}`,
-  facts:[['Series',c.s.n],['Year',String(c.y)],['Mint',cnMintTxt(c)],['Variety',c.v],['Strike',c.pf?'Proof':'Business strike'],['Mintage',c.q?fmt(c.q):''],['Metal',c.s.metal],['Melt value',melt?money(melt)+' at sample spot':'']].filter(f=>f[1]),
+  facts:[['Series',c.s.n],['Year',String(c.y)],['Mint',cnMintTxt(c)],['Variety',c.v],['Strike',c.pf?'Proof':'Business strike'],['Mintage',c.q?fmt(c.q):''],['Metal',c.s.metal],['Melt value',melt?money(melt)+' at sample spot':''],['Photo',cnCredit(c)]].filter(f=>f[1]),
   rels:`<div class="rels"><span><b>Series</b> <a href="#coinser-${c.s.i}">${esc(c.s.n)}</a></span>${uph?'':photoChip({id:iid,title:cnTitle(c),sub:cnSub(c),kind:'coins',href:cnHref(c)})}</div>`,
   CL,condLabel:CL[st.cond],eds:null,edName:'',M,Rr:cnRatings(c),tc:cnCol(c),thumbKind:'hh',kindLabel:'Coins',aboutLabel:'coin',
   note:'Series, date, mint, variety and mintage are from Wikipedia\'s mintage tables (CC BY-SA), from US Mint records. Prices are sample values (a collector value from series, age and mintage, never below melt). People, distances and comments are sample data.',rerender:()=>viewCn(k)});bindPhotoChip()}
@@ -161,12 +167,12 @@ async function viewBullionAll(){const D=await buData();const f=st.bua=Object.ass
 async function viewBullionProgram(i){const D=await buData();const p=D.P[+i];if(!p)return notFound();
  app.innerHTML=`<div class="w"><p class="crumb"><a href="#bullion">Bullion</a> / ${esc(p.fam)} / ${esc(p.n)}</p>${CNQUICK('',1)}${BHEAD('bullion',esc(p.n),`${esc(p.metal)}, ${esc(p.mint)} (${esc(p.country)}), ${p.y0} to ${p.y1||'today'}. Sizes: ${p.sizes.map(([oz,y])=>buOz(oz)+(y>p.y0?' (from '+y+')':'')).join(', ')}.`,'')}
  <div class="aglist">${[...p.b].reverse().map(b=>`<a href="${cnHref(b)}" style="--mc:${cnCol(b)}"><b>${esc(buTitle(b))}</b><span class="agc">${esc(b.sz.map(buOz).join(', '))}${b.q?', '+fmt(b.q)+' minted':''}</span><span class="agy">${money(cnMarket(b,0,0).fair)}</span><span class="aggo">Market${CHEV}</span></a>`).join('')}</div></div>`}
-async function viewBu(k){const D=await buData();const b=D.byK.get(k);if(!b)return notFound();if(st.cond>=BUCL.length)st.cond=0;if(st.ed>=b.sz.length)st.ed=0;
+async function viewBu(k){const D=await buData();if(imgLive('coins')||imgMode('coins')==='real'){artReady('coins');await (ARTP.coins||Promise.resolve())}const b=D.byK.get(k);if(!b)return notFound();if(st.cond>=BUCL.length)st.cond=0;if(st.ed>=b.sz.length)st.ed=0;
  const M=cnMarket(b,st.cond,st.ed),iid=cnIid(b),uph=userPhoto(iid),oz=b.sz[st.ed],eds=b.sz.length>1?b.sz.map(buOz):[];
  itemPage({cat:'bullion',sub:buSub(b),id:iid,crumb:`<a href="#bullion">Bullion</a> / <a href="#bulp-${b.p.i}">${esc(b.p.n)}</a>`,
   art:uph?photoFig(uph,buTitle(b),'Member photo'):cnObj(b,true),th:()=>cnObj(b),title:buTitle(b),
   lede:`${esc(b.p.metal)} bullion coin from the ${esc(b.p.mint)} (${esc(b.p.country)}), ${b.y}.${b.q?' '+fmt(b.q)+' minted.':''}`,
-  facts:[['Program',b.p.n],['Year',String(b.y)],['Metal',b.p.metal],['Sizes',b.sz.map(buOz).join(', ')],['Mint',b.p.mint],['Mintage',b.q?fmt(b.q):''],['Metal value',money(oz*CNSPOT[b.p.metal])+' for '+buOz(oz)+' at sample spot']].filter(f=>f[1]),
+  facts:[['Program',b.p.n],['Year',String(b.y)],['Metal',b.p.metal],['Sizes',b.sz.map(buOz).join(', ')],['Mint',b.p.mint],['Mintage',b.q?fmt(b.q):''],['Metal value',money(oz*CNSPOT[b.p.metal])+' for '+buOz(oz)+' at sample spot'],['Photo',cnCredit(b)]].filter(f=>f[1]),
   rels:`<div class="rels"><span><b>Program</b> <a href="#bulp-${b.p.i}">${esc(b.p.n)}</a></span>${uph?'':photoChip({id:iid,title:buTitle(b),sub:buSub(b),kind:'bullion',href:cnHref(b)})}</div>`,
   CL:BUCL,condLabel:(eds.length?eds[st.ed]+', ':'')+BUCL[st.cond],eds,edName:'Size',M,Rr:cnRatings(b),tc:cnCol(b),thumbKind:'hh',kindLabel:'Bullion',aboutLabel:'coin',
   note:'Program, sizes and years follow the mint\'s specifications; mintage from Wikipedia where listed. Prices are sample values from a sample spot price, not live. People, distances and comments are sample data.',rerender:()=>viewBu(k)});bindPhotoChip()}
@@ -186,11 +192,11 @@ async function openCnFinder(side,then,opts,bu){
  box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});box.onclick=ev=>{if(ev.target===box)box.hidden=true};
  box.querySelector('[data-gen]').onclick=()=>{const cat=bu?'bullion':'coins';if(side==='like'||side==='dislike')openRate({side,cat});else openPost({side:side==='want'?'bid':'sell',cat})};
 }
-async function viewAdminCoins(){const [D,B]=await Promise.all([cnData(),buData()]);
+async function viewAdminCoins(){const [D,B,A]=await Promise.all([cnData(),buData(),load('data/art/coins.json').catch(()=>({}))]);const base=imgBase();
  app.innerHTML=`<div class="w adm"><p class="crumb"><a href="#me">Profile</a> / <a href="#admin" data-goadm="catalog">Admin console</a> / <a href="#admin-images">Market images</a> / Coins and bullion</p>${admNav('images')}
- <h1>Images: Coins and bullion</h1><p class="lede">Every coin uses a drawn picture in its metal's colour for now. US coin designs are public domain, so a photo per series can be added later.</p>
- <div class="admstats"><div><b>${fmt(D.C.length)}</b><span>US coins in ${D.S.length} series</span></div><div><b>${fmt(B.B.length)}</b><span>bullion coins in ${B.P.length} programs</span></div><div><b>0</b><span>with a real picture</span></div></div>
- <div class="admlist">${[...D.S.map(s=>s.c[0]),...B.P.map(p=>p.b[0])].map(x=>`<div class="admrow"><div class="admpics"><figure><div class="admdrw">${cnDraw(x)}</div><figcaption>Drawn</figcaption></figure><figure><div class="admnone"><span>No real image</span></div><figcaption>Real</figcaption></figure></div><div class="admtx"><b>${esc(x.kd==='b'?x.p.n:x.s.n)}</b><span>${esc(x.kd==='b'?x.p.metal:x.s.den)}</span></div></div>`).join('')}</div></div>`}
+ <h1>Images: Coins and bullion</h1><p class="lede">One photo per coin series and per US Mint bullion coin, from Wikimedia Commons (public domain or Creative Commons, credited on each coin's page). Every coin in a series shows its series photo. The other mints' bullion designs are copyrighted, so those coins, and series with no free photo, keep a drawing in their metal's colour.</p>
+ <div class="admstats"><div><b>${fmt(D.C.length)}</b><span>US coins in ${D.S.length} series</span></div><div><b>${fmt(B.B.length)}</b><span>bullion coins in ${B.P.length} programs</span></div><div><b>${fmt(D.C.filter(c=>A[cnPk(c)]).length+B.B.filter(x=>A[cnPk(x)]).length)}</b><span>coins with a series photo</span></div></div>
+ <div class="admlist">${[...D.S.map(s=>s.c[0]),...B.P.map(p=>p.b[0])].map(x=>`<div class="admrow"><div class="admpics"><figure><div class="admdrw">${cnDraw(x)}</div><figcaption>Drawn</figcaption></figure>${A[cnPk(x)]&&base?`<figure><img class="admimg" src="${base}/coins/${cnPk(x)}.webp" alt="" loading="lazy"><figcaption>Real</figcaption></figure>`:'<figure><div class="admnone"><span>No real image</span></div><figcaption>Real</figcaption></figure>'}</div><div class="admtx"><b>${esc(x.kd==='b'?x.p.n:x.s.n+(D.S.filter(y=>y.n===x.s.n).length>1?' ('+x.s.metal.toLowerCase()+')':''))}</b><span>${esc(A[cnPk(x)]?(A[cnPk(x)][0]?A[cnPk(x)][0]+', ':'')+A[cnPk(x)][1]:'No free photo')}</span></div></div>`).join('')}</div></div>`}
 /* refs: an item already loaded */
 const cnSync=r=>{const k=r.slice(3);if(r.startsWith('cn:'))return cnData.c&&cnData.c.byK.get(k)||null;if(r.startsWith('bu:'))return buData.c&&buData.c.byK.get(k)||null;return null};
 async function cnLoadRefs(refs){if(refs.some(r=>String(r).startsWith('cn:')))await cnData();if(refs.some(r=>String(r).startsWith('bu:')))await buData()}

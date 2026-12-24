@@ -18,8 +18,16 @@ def rep(a, b):
 
 rep("/* ---------- markets: chooser, market pages, jobs, filters, tab settings ---------- */", MOD + "/* ---------- markets: chooser, market pages, jobs, filters, tab settings ---------- */")
 # admin (drawn pictures only for now)
-rep(" {k:'lego',n:'LEGO sets and minifigures',page:'#admin-lego',", " {k:'coins',n:'Coins and bullion',page:'#admin-coins',kind:'Drawn coins',src:'None yet (US designs are public domain)',next:'A photo per series and program.'},\n {k:'lego',n:'LEGO sets and minifigures',page:'#admin-lego',")
-rep("lego:[LGD0.s.length+LGF0.f.length,", "coins:[2798+607,0],lego:[LGD0.s.length+LGF0.f.length,")
+rep(" {k:'lego',n:'LEGO sets and minifigures',page:'#admin-lego',", " {k:'coins',n:'Coins and bullion',page:'#admin-coins',kind:'Series photos',src:'Wikimedia Commons (public domain and CC, credited)',next:'Photos for the 6 series with no free one; per-coin photos for Presidential dollars and American Women quarters.'},\n {k:'lego',n:'LEGO sets and minifigures',page:'#admin-lego',")
+import json as _j
+_sl = lambda x: re.sub(r'[^a-z0-9]+', '-', x.lower()).strip('-')
+_C = _j.load(open(os.path.join(ROOT, 'data', 'coins.json'))); _B = _j.load(open(os.path.join(ROOT, 'data', 'bullion.json'))); _A = _j.load(open(os.path.join(ROOT, 'data', 'art', 'coins.json')))
+_tot = len(_C['c']) + len(_B['b'])
+_pic = sum(1 for c in _C['c'] if _sl(_C['s'][c[0]][0]) + '--' + _sl(_C['s'][c[0]][3]) in _A) + sum(1 for b in _B['b'] if 'bullion--' + _sl(_B['p'][b[0]][0]) in _A)
+rep("lego:[LGD0.s.length+LGF0.f.length,", f"coins:[{_tot},{_pic}],lego:[LGD0.s.length+LGF0.f.length,")
+# photos: coins take real pictures from the CDN, credited to Wikimedia Commons
+rep("const IMGREAL=new Set(['funko',", "const IMGREAL=new Set(['coins','funko',")
+rep(" funko:[['fandom','Funko fandom wiki: box and figure photos']],", " funko:[['fandom','Funko fandom wiki: box and figure photos']],\n coins:[['wikimedia','Wikimedia Commons: public-domain and CC coin photos']],")
 rep("  else if(h==='admin-lego')await viewAdminLego();", "  else if(h==='admin-lego')await viewAdminLego();\n  else if(h==='admin-coins')await viewAdminCoins();")
 # review chips
 rep(" 'lego-sets-and-minifigures':{like:[", """ 'coins':{like:['Key date','Original toning','Sharp strike','Great eye appeal','Fills a hole in my set','Fair price for the grade'],dis:['Cleaned','Weak strike','Overgraded','Counterfeits around','Pricey for the grade','Rim dings'],pl:['Finally filled the hole in my album','Bought raw and it came back MS-64']},
