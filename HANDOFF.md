@@ -4398,3 +4398,4 @@ JD: "We have enough now to just go and build in full - every page / route / dial
 - Choose Market now sits left of its search field (search page #srf and the Add sheet's .admkrow); markup order swapped, gap layout unchanged. (12:40, artifact 1798137594-d43c)
 - Desktop All my stuff: in a sub-collection, clicking anywhere on the left card (not its buttons, links, inputs or chart svg) clears the tag, same as Collection / Show everything; card gets .pfclr (pointer cursor). (12:43, artifact 1798137771-b167)
 - Light basket cards now cornflower #EAF1FE → #C3D6F7 (160deg, B3 of tools/mock/dec24/bklight/mock_blue.py), controls rgba(30,70,170,.11) fill / .24 line; replaces cream to honey. (12:55, artifact 1798138498-dbb9)
+- Light basket cards changed to sky B1: #EEF5FD → #CFE1F6, controls rgba(20,70,140,.10) fill / .22 line (replaces cornflower B3). (12:58, artifact 1798138666-0992)
