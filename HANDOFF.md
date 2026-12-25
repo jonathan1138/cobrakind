@@ -4436,3 +4436,6 @@ JD: "mock up, using our colors, brighter bars on the cards", then "Build 2 times
 
 ### Dec 25 08:32 (UI chat) — the board lettered like Trends (artifact 1798209110-595c)
 JD: "too much bold font ... feels like a different experience", 12 ideas mocked, then "11 for sure as Long as any maintains conditions. Make sure photos are the listing photo and not the items stock photo." See NEW_CHAT.md section 5. Sample sellers have no listing photos, so they show initials. Checks: new dec25/board11, dec24 grades (updated for the condition rule) and setcond, err, err_light, dec16 swipeback and l2live.
+
+### Dec 25 08:41 (UI chat) — board price 16px to 15px on phones (artifact 1798209670-b078)
+JD: "Decrease price font slightly smaller. Wondering if we should try semi bold". It was semibold (600) already; sent him 600 next to medium (500). One place: the `.dppl>.dppx` rule in standard.css.
