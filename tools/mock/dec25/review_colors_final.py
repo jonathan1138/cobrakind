@@ -5,7 +5,7 @@ P={'t1':('#0E1524','#E7E9EE'),'t2':('#4E576B','#9199AC'),'want':('#8A5A00','#F5B
 mx=lambda a,b,p:'#'+''.join('%02X'%round(int(a[i:i+2],16)*p+int(b[i:i+2],16)*(1-p)) for i in(1,3,5))
 P['up2']=(mx('#00873C','#0E1524',.55),mx('#4ADE80','#9199AC',.45));P['dn2']=(mx('#C2364D','#0E1524',.6),mx('#FB7185','#9199AC',.5))
 # (JD, 11:26 "that green with rust and show the light mode") the final pair, both modes
-N=[('Light mode','Deep green and deep red',P['up2'][0],P['dn2'][0],None),('Dark mode','The same green as before, with rust',P['up2'][1],'#CF7E57',None)]
+N=[('Light mode','Deep green and deep red',P['up2'][0],P['dn2'][0],None),('Dark mode','Same green, with the red you picked',P['up2'][1],'#CE835F',(P['up2'][1],'#83452E'))]
 Z=':is('+'#zz'*95+',div)'
 if __name__=='__main__':
     with sync_playwright() as pw:
