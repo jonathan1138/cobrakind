@@ -4445,3 +4445,6 @@ JD: "Light mode price text let's try a different shade of black ... stand out le
 
 ### Dec 25 10:51 (UI chat) — buy message; review colours mocked (artifact 1798217455-87ad)
 JD: "message when suggesting a buy or sell - keep the price part, drop the meet part" (built) and "The green and red on reviews in both dark and light mode needs to change. Come up with many mock ups" (11 ideas, not built). See NEW_CHAT.md section 5.
+
+### Dec 25 10:57 (UI chat) — the ruler band matches the card (artifact 1798217861-4ea0)
+JD: "Fix the header tab on the slide ruler - it's blue should be same as background". The pinned ruler on Recent, Stats, Lots and Reviews painted a hard-coded #dbe4f8 (light) / #131C30 (dark) behind itself; both are now `--n-s1`. The Trends ruler's grey band (`.mpvt`) too. Checks: all six tabs in both modes, dec16 swipeback and mptabs.
