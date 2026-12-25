@@ -4,13 +4,14 @@ exec(open('/home/claude/cobrakind/tools/audit/buttons.py').read().split('out={}'
 P={'t1':('#0E1524','#E7E9EE'),'t2':('#4E576B','#9199AC'),'want':('#8A5A00','#F5B82E'),'sell':('#0D6E89','#67E8F9'),'up':('#00873C','#4ADE80'),'dn':('#C2364D','#FB7185')}
 mx=lambda a,b,p:'#'+''.join('%02X'%round(int(a[i:i+2],16)*p+int(b[i:i+2],16)*(1-p)) for i in(1,3,5))
 P['up2']=(mx('#00873C','#0E1524',.55),mx('#4ADE80','#9199AC',.45));P['dn2']=(mx('#C2364D','#0E1524',.6),mx('#FB7185','#9199AC',.5))
-# (JD, 11:20 "8 add more brown to the darker mode") dark only: name, note, good, bad, good button, bad button (None: same as the words)
-N=[('8 as it was','Cool, a little pink',P['up2'][1],P['dn2'][1],None),
-('8A. A touch of brown','Soft sage and clay','#93B184','#CF8C7B',None),
-('8B. More brown','Olive and terracotta','#A3A968','#CE835F',None),
-('8C. Most brown','Deep olive and rust','#979A55','#C4744D',None),
-('8D. 8B with deep buttons','Dark olive and rust fills, light words','#A3A968','#CE835F',('#525B30','#83452E')),
-('8E. 8C with deep buttons','The darkest, brownest set','#979A55','#C4744D',('#4A4F26','#74391F'))]
+# (JD, 11:20 "8 add more brown to the darker mode", 11:23 "keep the green ... just the sell side red") dark only: name, note, good, bad, (good button, bad button)
+GR=P['up2'][1]
+N=[('8 as it was','Red side is a little pink',GR,P['dn2'][1],None),
+('8A. Clay','A touch of brown',GR,'#D0907F',None),
+('8B. Terracotta','More brown, still reads as red',GR,'#CE8768',None),
+('8C. Rust','Stronger and warmer',GR,'#CF7E57',None),
+('8D. Saddle brown','Mostly brown, least red',GR,'#C08E66',None),
+('8E. Terracotta, deep button','8B with a dark rust Ugh button',GR,'#CE8768',(GR,'#83452E'))]
 Z=':is('+'#zz'*95+',div)'
 if __name__=='__main__':
     with sync_playwright() as pw:
@@ -28,7 +29,7 @@ if __name__=='__main__':
                   if(mode){const btn=p=='background-color';if(btn){if(e.matches('.gpb')){e.style.setProperty('background','transparent','important');e.style.setProperty('box-shadow','inset 0 0 0 1px var(--n-line)','important');e.style.setProperty('color',t1,'important');continue}v=t1}
                    else{const arrow=e.matches('.rvn');v=s?t2:t1;if(arrow&&mode=='dots'){const n=e.textContent.replace('▲','').trim();e.innerHTML='<i style="font-style:normal;color:'+(s?R:G)+'!important">▲</i> '+n;}if(arrow)v=t1}}
                   e.style.setProperty(p,v,'important')}}""",[G,R,base[0],base[1],mode,P['t1'][k],P['t2'][k],k])
-                btn and pg.evaluate("a=>document.querySelectorAll('#app .gpb.a,#app .gpb.b').forEach(e=>{e.style.setProperty('background',a[e.classList.contains('a')?0:1],'important');e.style.setProperty('color','#E7E9EE','important')})",btn);pc=14;n=P['t2'][k];bg=(n,n) if mode=='dots' else (G,R);S='html body #app .dpb .hmr'
+                btn and pg.evaluate("a=>document.querySelectorAll('#app .gpb.a,#app .gpb.b').forEach(e=>{e.style.setProperty('background',a[e.classList.contains('a')?0:1],'important');if(e.classList.contains('b'))e.style.setProperty('color','#E7E9EE','important')})",btn);pc=14;n=P['t2'][k];bg=(n,n) if mode=='dots' else (G,R);S='html body #app .dpb .hmr'
                 css=''.join(f"{S} .hmc.{c}{Z}::before{{background:color-mix(in srgb,{x} {pc}%,transparent)!important}}{S}.top .hmc.{c}{Z}{{box-shadow:inset 0 0 0 1px color-mix(in srgb,{x} 40%,transparent)!important}}" for c,x in zip('ab',bg))
                 pg.evaluate("c=>{let s=document.getElementById('mk');if(!s){s=document.createElement('style');s.id='mk'}s.textContent=c;document.body.appendChild(s)}",css);W(350);pg.screenshot(path=f'/tmp/rc{i}{m}.png',clip={'x':14,'y':280,'width':362,'height':506})
             ctx.close()
@@ -37,4 +38,4 @@ if __name__=='__main__':
 def lum(h):
     f=lambda v:(v/12.92 if v<=.03928 else ((v+.055)/1.055)**2.4);r=[f(int(h[i:i+2],16)/255) for i in(1,3,5)];return .2126*r[0]+.7152*r[1]+.0722*r[2]
 ct=lambda a,b:round((max(lum(a),lum(b))+.05)/(min(lum(a),lum(b))+.05),1)
-for n in N:print(n[0],[ct(c,mx(c,'#1C2538',.14)) for c in n[2:4]],[ct('#E7E9EE',c) for c in n[4]] if n[4] else [ct('#0E1524',c) for c in n[2:4]])
+for n in N:print(n[0],[ct(c,mx(c,'#151D2E',.14)) for c in n[2:4]],ct('#E7E9EE',n[4][1]) if n[4] else [ct('#0E1524',c) for c in n[2:4]])
