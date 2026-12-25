@@ -4427,3 +4427,6 @@ What and why: NEW_CHAT.md section 5. Selected chips: measured first (almost ever
 
 ### Dec 24 17:07 (UI chat) — card grading (artifact 1798153632-bba0)
 JD: "What about Card grading system we have?" then "Yes, match other serious markets, we need to be precise here". See NEW_CHAT.md section 5. Sources: eBay trading card condition descriptors, TCGplayer card conditions, PSA / Beckett / CGC / SGC / TAG scales. Price multipliers for the new steps are sample values. Not done: Sports cards (not live), looking up a certification number with the company. Checks: new dec24/grades (phone + desktop), err, err_light, dec16/swipeback, dec16/l2live, dec24 condfilt, refprice, bkfold, phonefix, otcg func.
+
+### Dec 24 20:05 (UI chat) — set the condition from the item and the listing (artifact 1798164299-83d0)
+JD, with a picture of the sell ticket's condition picker: "But there is no way to set that condition on a listing". The only setter was hidden under Listing, and pieces in lots and want lists had none. See NEW_CHAT.md section 5. Checks: new dec24/setcond, refprice, grades, err, err_light, dec16/swipeback.

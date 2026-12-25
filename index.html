@@ -11577,6 +11577,12 @@ html body :is(.mapsd,.mapmi)>button:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#z
 /* (JD, Dec 24) the card condition picker: its later rows sit under the first with the same gap */
 html body .sheet .grp .grs{margin-top:12px}html body .sheet .grp label.grs{display:block}html body .sheet .grp .grd{margin:8px 0 0;color:var(--n-t2)}
 html body .sheet .grp .grs .ssw{max-width:none}html body .sheet .grp .grs select{width:100%!important;max-width:none!important;background-color:transparent!important}html body .sheet .grp .grs .ssw::after{border-color:var(--n-t2)}
+/* (JD, Dec 24) a condition you can set or change where it shows: the item's pop-up and your own listing */
+html body .cdset,html body .dtsheet .rtag.dtt>button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+html body .cdset::after,html body .dtsheet .rtag.dtt>button::after{content:'';position:absolute;inset:-12px -10px}
+html body .dtsheet .rtag.dtt>button svg{margin-left:5px;vertical-align:-1px}
+html body .cdset u{margin-left:4px;font-size:12px;font-weight:600;color:var(--x-sell);text-decoration:none}html body .cdset.need u{margin-left:0;font-size:inherit}
+html body .cdset:focus-visible,html body .dtsheet .rtag.dtt>button:focus-visible{outline:2px solid var(--x-sell);outline-offset:3px;border-radius:6px}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -12466,7 +12472,7 @@ const L2HB=false;
    optional facts, who it is from, and actions. tone: lk (green), dk (pink), a (marigold), b (cyan) or '' (neutral) */
 function openDetail(d){const box=$('#intm');
  const draw=()=>{const D=typeof d==='function'?d():d;
-  box.innerHTML=`<div class="sheet post rvsheet dtsheet t-${D.tone||'n'}" role="dialog" aria-modal="true" aria-labelledby="dt-h"><div class="sheethd"><h2 id="dt-h">${esc(D.title)}${D.tag?` <span class="rtag dtt">${esc(D.tag)}</span>`:''}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  box.innerHTML=`<div class="sheet post rvsheet dtsheet t-${D.tone||'n'}" role="dialog" aria-modal="true" aria-labelledby="dt-h"><div class="sheethd"><h2 id="dt-h">${esc(D.title)}${D.tag?` <span class="rtag dtt">${D.tagH||esc(D.tag)}</span>`:''}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${D.sub?`<p class="rvitem small">${D.sub}</p>`:''}
   ${D.media||''}
   ${D.strip?`<div class="dtacts" role="group" aria-label="Actions">${D.strip}</div>`:''}
@@ -16622,6 +16628,24 @@ async function bkPubSheet(bk,done){const c=st.colls.find(x=>x.id===bk.id),mi=c&&
  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>set(p+(+b.dataset.st)));
  go.onclick=()=>{if(!p){toast('Set a price first');inp.focus();return}mi.ask=p;mi.pub=true;saveColls();box.hidden=true;toast(`Listed on the ${e.t||'item'} board`);done&&done()}}
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-dredit]');if(!b)return;ev.preventDefault();openDraftEdit(b.dataset.dredit)});
+/* (JD, Dec 24) set or change the condition of a piece in any of your baskets, straight from where its condition shows: the pill in the item's
+   pop-up and your own listing (cdBtn); done() redraws the page behind */
+const cdBtn=(v,set)=>`<button type="button" class="cdset${set?'':' need'}" data-setcond="1">${set?`${esc(v)} <u>Change</u>`:'<u>Set condition</u>'}</button>`;
+async function openCond(c,k,t,sub,href,done){const mi=c&&c.items[k];if(!mi)return;const W=bkWant(c),box=$('#intm');
+ let conds=null;try{const x=await mpCtx(href);conds=x&&x.conds}catch(_){}if(!conds||!conds.length)conds=['Like new','Excellent','Good','Fair','Poor'];if(mi.cond&&conds!==TCL&&!conds.includes(mi.cond))conds=[mi.cond,...conds];
+ const tc=conds===TCL,f={cond:mi.cond||'',gr:tc?{...(mi.cond?grParse(mi.cond):grOf(null,W)),cert:mi.cert||''}:null},lab=W?'Condition you want':'Condition of yours';if(tc&&!mi.cond&&W)f.gr.k='any';
+ const miss=()=>tc?grMiss(f.gr,W):!f.cond&&!W?'Pick a condition':'';
+ const draw=sel=>{const m=miss();box.innerHTML=`<div class="sheet post cdsheet" role="dialog" aria-modal="true" aria-labelledby="cds-h"><div class="sheethd"><h2 id="cds-h">Condition</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
+  <div class="pitem ptop"><div><b>${esc(t)}</b><span class="small">${esc(sub||'')}</span></div></div>
+  ${tc?grHTML(f.gr,W,lab,!W):`<div class="pblk"><p class="plab">${lab}</p><div class="pchips">${W?`<button type="button" class="pill${f.cond?'':' on'}" data-cdv="">Any</button>`:''}${conds.map(v=>`<button type="button" class="pill${f.cond===v?' on':''}" data-cdv="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>`}
+  <div class="sheetft"><button type="button" class="fclear" data-close="1" style="margin-right:auto">Cancel</button><button type="button" class="pgo a" data-cdgo="1"${m?' disabled':''}>${esc(m||'Save')}</button></div></div>`;
+  box.hidden=false;box.onclick=ev=>{if(ev.target===box)box.hidden=true};box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{box.hidden=true});
+  if(tc)grBind(box,f.gr,draw);box.querySelectorAll('[data-cdv]').forEach(b=>b.onclick=()=>{f.cond=b.dataset.cdv;draw()});
+  const n=sel&&box.querySelector(sel);if(n){n.focus({preventScroll:true});n.setSelectionRange(n.value.length,n.value.length)}
+  box.querySelector('[data-cdgo]').onclick=()=>{if(miss()||(tc&&f.gr.co==='Other'&&langBlock(box,[['[data-grn]',f.gr.on]],{verb:'save',allow:t})))return;
+   if(tc){f.cond=grLab(f.gr).replace('Any condition','');if(f.gr.k==='gr'&&f.gr.cert)mi.cert=f.gr.cert;else delete mi.cert}
+   mi.cond=f.cond;saveColls();box.hidden=true;toast('Condition saved');bkIdxP().then(done)}};
+ draw()}
 /* (JD, Dec 19) edit a draft listing (or the live one): condition, title, description, photos */
 /* (JD, Dec 23 16:57) next(): when it's opened on the way to selling, Save goes on to the Sell sheet. Saving marks the draft reviewed
    (mi.drOk), and an item only goes on the market from a reviewed draft */
@@ -17070,7 +17094,9 @@ async function viewPost(key){
   :postNotes(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const ltitle=myPost&&myPost.ltitle?myPost.ltitle:x.ltitle?x.ltitle:generalTab?x.t:postDesc(x.t,want,cond,`${x.nm||''}|${x.t}|${want?'w':'o'}|${x.price||0}`);
  const cert=(myPost?(myPost.grade||{}).cert:x.cert||(x.bk&&x.bk.cert))||'';
- const facts=[['Category',cat?I.names[cat]:T[1]],myPost&&myPost.qty>1&&['Quantity',myPost.qty+(want?' wanted at this price':' for sale at this price')],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],cond&&['Condition',cond],cert&&['Certification no.',cert],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
+ /* your own listing: its condition can be set or changed right there */
+ const cdC=me&&x.bk?st.colls.find(c=>String(c.id)===String(x.bk.id)):null,cdE=me&&!!(cdC||(myPost&&cond)),cdSet=!cdC||!!((cdC.items[x.bk.k]||{}).cond);
+ const facts=[['Category',cat?I.names[cat]:T[1]],myPost&&myPost.qty>1&&['Quantity',myPost.qty+(want?' wanted at this price':' for sale at this price')],(x.miles||(myPost&&myPost.miles))&&['Mileage',fmt(x.miles||myPost.miles)+' miles'],x.ed&&[/^#car-/.test(x.href)?'Model years':/^#pkmn-/.test(x.href)?'Variant':/^#arc-/.test(x.href)?'Format':/^#phone-/.test(x.href)?'Storage':/^#mtgc-/.test(x.href)?'Finish':'Edition',x.ed],(cond||cdE)&&['Condition',cdSet?cond:'Condition not set'],cert&&['Certification no.',cert],['Distance',me?'Your post':`${x.d} miles away`],['Posted',me?'Just now':ago(x.age||1+Math.floor(R()*90))],(!generalTab&&tab!=='real-estate')&&[want?'Pickup or delivery':'Delivery',deliver],x.plat&&!me&&['Listed as',x.plat]].filter(Boolean);
  const saved=st.saved.has(key);
  const tint=GTINT[hash(cat||tab)%GTINT.length];
  const shots=want?[]:[0,1,2,3];
@@ -17109,7 +17135,7 @@ async function viewPost(key){
     <div class="ppacts">${primary}</div>
     ${me&&!BK?'':`<div class="ppmini">${me?'':`<button type="button" data-pa="save" aria-pressed="${saved}" class="${saved?'on':''}">${ICON_SAVE}${saved?'Saved':'Save'}</button>`}<button type="button" data-pa="share">${ICON_SHARE}Share</button>${me?'':'<button type="button" data-pa="report">Report</button>'}</div>`}
    </div>
-   <dl class="ppfacts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+   <dl class="ppfacts">${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${k==='Condition'&&cdE?cdBtn(v,cdSet):esc(v)}</dd></div>`).join('')}</dl>
   </div>
   <div class="ppR">
    <div class="ppcarw">
@@ -17148,6 +17174,7 @@ async function viewPost(key){
  app.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(cur()+ +b.dataset.nav));
  app.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>go(+b.dataset.shot));
  app.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>openZoom(SL.map((x,k)=>zoomReal(x,app.querySelector(`[data-zoom="${k}"]`))),+b.dataset.zoom,i=>{tr.scrollTo({left:i*tr.clientWidth});mark()}));
+ app.querySelectorAll('.ppfacts [data-setcond]').forEach(b=>b.onclick=()=>{if(!cdC){editPost(myPost.id);return}openCond(cdC,x.bk.k,x.t,x.plat,x.href,()=>{const y=scrollY;return Promise.resolve(route()).then(()=>scrollTo(0,y))})});
  app.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const a=b.dataset.pa;
   {const mm=b.closest('.pamenu');if(mm){mm.hidden=true;const mb=mm.previousElementSibling;if(mb)mb.setAttribute('aria-expanded','false')}}
   /* (JD, Dec 19) your own post: the ⋯ menu, placed under its button on the screen (the card clips) */
@@ -20916,9 +20943,10 @@ async function viewColl(id){
    const pc=open&&cc.pieces&&!x.sold?(W&&bkMode(c)!=='pieces'?roundP((x.fair||0)/(cc.fairLive||1)*cc.ask):x.ask):null;const card=el.closest('.clit,.bxr,.bxtile,.pfr');const ab=card&&card.querySelector('[data-askpc],[data-sold],[data-itph]');
    const own=mineC&&!W&&!x.sold,PH=x.phs||[],S=[...PH.map(u=>({src:u})),...(x.art?[{html:x.art}]:[])],pd=bkPaidOf(x),R=pfRef(x);
    const again=()=>{const e=app.querySelector(`[data-itd="${k}"]`);if(e)e.click()};
-   openDetail({tone:W?'a':'b',title:x.t,tag:cond(x),sub:esc(x.sub),
+   const cdE=mineC&&!x.sold,cdS=x.mi&&x.mi.cond;
+   openDetail({tone:W?'a':'b',title:x.t,tag:cond(x),tagH:cdE?`<button type="button" data-setcond="1" aria-label="${cdS||W?'Condition: '+esc(cond(x))+'. Change it':'Set condition'}">${cdS||W?esc(cond(x)):'Set condition'}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 L5 15.5 L16 4.5 L19.5 8 L8.5 19 Z"/></svg></button>`:'',sub:esc(x.sub),
     media:dtGal(S,x.t,own?(PH.length?`${I_PH}<span>${PH.length<ITMAXPH?'Add photos':'Photos'} · ${PH.length}/${ITMAXPH}</span>`:`${I_PH}<span>Add photos</span>`):''),
-    bind:box=>{dtGalBind(box,S,x.t);const ph=box.querySelector('[data-dtph]');if(ph)ph.onclick=()=>openItemPhotos(mineC,k,x.t,()=>{re();setTimeout(again,60)});const as=box.querySelector('.dtacts');if(as)itActOn(as,again)},
+    bind:box=>{dtGalBind(box,S,x.t);const ph=box.querySelector('[data-dtph]');if(ph)ph.onclick=()=>openItemPhotos(mineC,k,x.t,()=>{re();setTimeout(again,60)});const as=box.querySelector('.dtacts');if(as)itActOn(as,again);box.querySelectorAll('[data-setcond]').forEach(b=>b.onclick=()=>openCond(mineC,k,x.t,x.sub,x.href,async()=>{await re();again()}))},
     strip:own&&ALLC?itActs(x).map(actB('dtact')).join(''):'',quote:x.mi&&x.mi.note?x.mi.note:'',
     rows:[...(own&&!ALLC?[['What I paid',pd?`${money(pd)} <small>· set in My collection</small>`:'<small>Set it in My collection</small>'],[R.l,money(R.p)]]:[]),...(own&&ALLC?[['What I paid',pd?`${money(pd)} <i class="${x.fair-pd>0?'up':x.fair-pd<0?'dn':''}">${dol((x.fair||0)-pd)}</i>`:'Not set'],['My ref price',x.mi.refp>0?money(x.mi.refp):'Same as market'],[R.l,money(R.p)]]:[]),['Condition',esc(cond(x))],['Fair value',money(x.mfair)],...(pc!=null?[[W?'Piece price':'Single piece',money(pc)]]:[]),...(x.sold?[[W?'Found':'Sold',x.sold.p?money(x.sold.p):'Yes']]:[]),...(x.status==='pending'?[['Status','Pending review']]:[])],
     actions:[...(!mineC&&!x.sold&&((open&&cc.pieces)||(W&&c.vis==='show'))?[{label:W?'I have this one':'Ask about this piece',primary:true,run:()=>{const b=card.querySelector('[data-askpc]');if(b)b.click()}}]:[]),

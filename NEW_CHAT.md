@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798153632-bba0** (Dec 24 17:07, UI chat: card grading). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798164299-83d0** (Dec 24 20:05, UI chat: set the condition from the item and the listing). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,6 +119,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 24 20:05: set the condition anywhere it shows** (version 1798164299-83d0): `openCond` is one small sheet for any piece in any of your baskets. It opens from the condition pill beside the title in the item's pop-up (pencil; "Set condition" when there is none) and from Condition on your own listing (`cdBtn`; a post of your own opens Edit post). The pop-up's details box stays plain text: JD had its Change links removed. Check: `tools/check/dec24/setcond.py`.
 
 **Dec 24 17:07: card grading** (version 1798153632-bba0), Pokémon, Magic and Other TCGs. `TCL` is ten boards: Graded 10, 9.5, 9, 8 to 8.5, 7.5 and under, then TCGplayer's five ungraded steps (`TCNM`=5). Every graded post also carries company + exact grade + optional certification number (`post.grade`, `condName` = the label, e.g. "PSA 8.5"); `TCCO` lists the grades each company really gives (PSA and TAG have no 9.5). One picker everywhere: `grHTML`/`grBind`; label to parts: `grParse`; label to board: `tcTier`. Wants may say any company ("Graded 9"); crossing uses `grFit`. A basket piece sits only on its own condition's board, and a card in a collection is worth its own condition (`byCond` in collInfo). Old saves convert once (`ck-tcg10`). Sample companies and grades come from `tcRows`; sample posts have no certification numbers. Check: `tools/check/dec24/grades.py`.
 
