@@ -19,6 +19,7 @@ with sync_playwright() as pw:
         rows=lambda:pg.evaluate("[...document.querySelectorAll('.dpb:not(.rvb) .dpc[data-dpk]')].map(r=>[r.classList.contains('a')?'w':'o',(r.querySelector('.dpcd')||{}).textContent])")
         for c,rx in (('0',r'^(PSA 10|BGS 10 (Pristine|Black Label)|(CGC|SGC|TAG) 10( Pristine)?)$'),('1',r'^(BGS|CGC|SGC) 9\.5$'),('2',r'^(PSA|BGS|CGC|SGC|TAG) 9$'),('3',r'^(PSA|BGS|CGC|SGC|TAG) 8(\.5)?$'),('4',r'^(PSA|BGS|CGC|SGC|TAG) [1-7](\.5)?$'),('5','^Near mint$')):
             pg.evaluate("c=>document.querySelector(`.ghead [data-c=\"${c}\"]`).click()",c);pg.wait_for_timeout(900);R=rows()
+            if c=='5':R=[[s,t or 'Near mint'] if not t else [s,'repeated'] for s,t in R]# Dec 25: the picked ungraded condition isn't said again on its rows
             if not R or any(not re.match(rx,t or '') for s,t in R if s=='o') or any(not re.match(rx,(t or '').replace('Graded','PSA')) and not(c=='1' and t=='Graded 9.5') for s,t in R if s=='w'):F.append(('rows',ph,c,R[:8]))
             if c=='2':pg.evaluate("document.querySelector('.dpb .dph').scrollIntoView();scrollBy(0,-170)");pg.wait_for_timeout(400);pg.screenshot(path=f'/tmp/gr{int(ph)}_board.png');best=pg.evaluate("[...document.querySelectorAll('.dpb:not(.rvb) .dpc.b[data-dpk]')].map(r=>[+r.querySelector('.dppx').textContent.replace(/[^\\d]/g,''),r.querySelector('.dpcd').textContent])")
         # sell ticket from the Graded 9 board

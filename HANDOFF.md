@@ -4433,3 +4433,6 @@ JD, with a picture of the sell ticket's condition picker: "But there is no way t
 
 ### Dec 24 23:37 (UI chat) — board bars twice as strong (artifact 1798177058-1d5c)
 JD: "mock up, using our colors, brighter bars on the cards", then "Build 2 times we can always modify". The two older rules that faded the bars to 55% are gone; the strength is now only in the "Board depth bars" rules (10% light, 11-12% dark). Checks: bar colour measured on Pokémon, games and reviews boards, phone + desktop, light + dark; dec16/swipeback.
+
+### Dec 25 08:32 (UI chat) — the board lettered like Trends (artifact 1798209110-595c)
+JD: "too much bold font ... feels like a different experience", 12 ideas mocked, then "11 for sure as Long as any maintains conditions. Make sure photos are the listing photo and not the items stock photo." See NEW_CHAT.md section 5. Sample sellers have no listing photos, so they show initials. Checks: new dec25/board11, dec24 grades (updated for the condition rule) and setcond, err, err_light, dec16 swipeback and l2live.
