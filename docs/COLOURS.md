@@ -12,6 +12,7 @@ Every colour on every page comes from this list. Nothing else. Light and dark va
 | s3 | #E3E8EF | #2A354B | pressed, strong selected |
 | line | #DDE2EA | #2A354B | dividers; outlines only where nothing else separates |
 | t1 | #0E1524 | #E7E9EE | headings, figures, prices in lists, primary button fill |
+| px | #384052 | #E7E9EE | prices on the market board only (token --n-px; JD, Dec 25, option B) |
 | t2 | #4E576B | #9199AC | secondary text, labels, quiet figures (spread, this week) |
 | t3 | #6B7487 | #65718B | disabled, placeholders, ranks, arrows |
 

@@ -4439,3 +4439,6 @@ JD: "too much bold font ... feels like a different experience", 12 ideas mocked,
 
 ### Dec 25 08:41 (UI chat) — board price 16px to 15px on phones (artifact 1798209670-b078)
 JD: "Decrease price font slightly smaller. Wondering if we should try semi bold". It was semibold (600) already; sent him 600 next to medium (500). One place: the `.dppl>.dppx` rule in standard.css.
+
+### Dec 25 08:53 (UI chat) — softer board prices in light mode (artifact 1798210392-1637)
+JD: "Light mode price text let's try a different shade of black ... stand out less", five shades mocked, "B". New colour token `--n-px` (light #384052, two thirds from t1 to t2; dark unchanged), only for prices on the market board, phone and desktop. In docs/COLOURS.md and tools/theme/tokens.py.
