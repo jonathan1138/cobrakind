@@ -25,7 +25,10 @@ Dialogs: scrim light rgba(16,20,28,.38) / dark rgba(0,0,0,.62), no blur; sheet l
 | want | #8A5A00 | #F5B82E | wants: labels in lists, prices on the board and ticket, Post a want |
 | sell | #0D6E89 | #67E8F9 | sells: same places, Post a sell |
 | up | #00873C | #4ADE80 | rises, gains, success, the go button of a ticket |
-| down | #C2364D | #FB7185 | falls, negative reviews, Cancel / destructive |
+| down | #C2364D | #FB7185 | falls, Cancel / destructive |
+| good | #065431 | #71B898 | reviews only: Good Stuff, positive (token --x-good; JD, Dec 25) |
+| bad | #6E3B2A | #CE835F | reviews only: Ugh, negative words, numbers and bars (--x-bad) |
+| bad fill | #6E3B2A | #83452E | reviews only: the Ugh button, words on it #FFFFFF / #E7E9EE (--x-badf, --x-badon) |
 
 Each accent may also appear as a faint tint (about 6–8% alpha) behind its own side on the board, and nowhere else.
 

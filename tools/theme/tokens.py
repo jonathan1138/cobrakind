@@ -12,7 +12,7 @@ import re,sys,math,colorsys,collections
 sys.path.insert(0,'tools/theme');import csstree as T
 
 TOK_ROOT=(":root{--n-bg:light-dark(#F4F6F9,#0E1524);--n-s1:light-dark(#FFFFFF,#151D2E);--n-s2:light-dark(#EDF0F5,#1C2538);"
- "--n-s3:light-dark(#E3E8EF,#2A354B);--n-line:light-dark(#DDE2EA,#2A354B);--n-t1:light-dark(#0E1524,#E7E9EE);--n-px:light-dark(#384052,#E7E9EE);"
+ "--n-s3:light-dark(#E3E8EF,#2A354B);--n-line:light-dark(#DDE2EA,#2A354B);--n-t1:light-dark(#0E1524,#E7E9EE);--n-px:light-dark(#384052,#E7E9EE);--x-good:light-dark(#065431,#71B898);--x-bad:light-dark(#6E3B2A,#CE835F);--x-badf:light-dark(#6E3B2A,#83452E);--x-badon:light-dark(#FFFFFF,#E7E9EE);"
  "--n-t2:light-dark(#4E576B,#9199AC);--n-t3:light-dark(#6B7487,#65718B);--n-on:light-dark(#FFFFFF,#0E1524);"
  "--x-want:light-dark(#8A5A00,#F5B82E);--x-sell:light-dark(#0D6E89,#67E8F9);--x-up:light-dark(#00873C,#4ADE80);--x-dn:light-dark(#C2364D,#FB7185);"
  "--x-want-t:light-dark(rgb(138 90 0/.09),rgb(245 184 46/.11));--x-sell-t:light-dark(rgb(13 110 137/.09),rgb(103 232 249/.10));"
