@@ -4430,3 +4430,6 @@ JD: "What about Card grading system we have?" then "Yes, match other serious mar
 
 ### Dec 24 20:05 (UI chat) — set the condition from the item and the listing (artifact 1798164299-83d0)
 JD, with a picture of the sell ticket's condition picker: "But there is no way to set that condition on a listing". The only setter was hidden under Listing, and pieces in lots and want lists had none. See NEW_CHAT.md section 5. Checks: new dec24/setcond, refprice, grades, err, err_light, dec16/swipeback.
+
+### Dec 24 23:37 (UI chat) — board bars twice as strong (artifact 1798177058-1d5c)
+JD: "mock up, using our colors, brighter bars on the cards", then "Build 2 times we can always modify". The two older rules that faded the bars to 55% are gone; the strength is now only in the "Board depth bars" rules (10% light, 11-12% dark). Checks: bar colour measured on Pokémon, games and reviews boards, phone + desktop, light + dark; dec16/swipeback.

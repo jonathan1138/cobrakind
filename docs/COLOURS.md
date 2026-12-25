@@ -34,7 +34,7 @@ Each accent may also appear as a faint tint (about 6–8% alpha) behind its own 
 - Lists (Trends, Recent, Top 100, Search, Watchlist): desktop = option B (prices t1 semibold, "5 wants" in want, "3 sells" in sell); phone = option C3 (prices t1 14px semibold, labels t2 with a small want/sell dot).
 - The board and the post ticket keep coloured prices (the two sides are the content there).
 - Rows are true lists: hairline dividers (line), hover s2, no card per row.
-- No gradients or glows on surfaces. Kept: the board's depth bars (softened) and pictures / drawings / hero art (content, not UI colour).
+- No gradients or glows on surfaces. Kept: the board's depth bars (want / sell at 10% light, 11–12% dark; set in one place in `standard.css`) and pictures / drawings / hero art (content, not UI colour).
 - Eyebrow labels are t2, not gold.
 - Controls that used ad-hoc colours become neutral: e.g. the phone bring-the-card-down arrow (#ckshdn) = s2 fill, t1 chevron (JD Dec 24 09:06; was green).
 - Contrast: every text colour on its surface ≥ 4.5:1 in both modes (checked: want 7.9 / 5.9, sell 9.8 / 5.8, t2 6.4 dark).
@@ -53,7 +53,7 @@ The list above is now the app's only palette. In `index.html` it is the first ru
 | --n-scrim | rgb(16 20 28/.38) | rgb(0 0 0/.62) | the page behind a dialog; no blur anywhere |
 | --n-shc | navy 14% | black 50% | the one shadow colour, only on things that float (menus, sheets, toasts) |
 | --x-want --x-sell --x-up --x-dn | as above | as above | |
-| --x-want-t --x-sell-t --x-up-t --x-dn-t | 9% | 10–11% | the board's depth bars and side tints only |
+| --x-want-t --x-sell-t --x-up-t --x-dn-t | 9% | 10–11% | the board's side tints only |
 
 How it was done (all under `tools/theme/`, rebuild with `revamp.sh <commit before the revamp>`):
 1. `deadcss.py` / `overridden.py`: rules that can never match (classes used nowhere) and declarations always overridden by a later
