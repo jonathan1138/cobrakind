@@ -4442,3 +4442,6 @@ JD: "Decrease price font slightly smaller. Wondering if we should try semi bold"
 
 ### Dec 25 08:53 (UI chat) — softer board prices in light mode (artifact 1798210392-1637)
 JD: "Light mode price text let's try a different shade of black ... stand out less", five shades mocked, "B". New colour token `--n-px` (light #384052, two thirds from t1 to t2; dark unchanged), only for prices on the market board, phone and desktop. In docs/COLOURS.md and tools/theme/tokens.py.
+
+### Dec 25 10:51 (UI chat) — buy message; review colours mocked (artifact 1798217455-87ad)
+JD: "message when suggesting a buy or sell - keep the price part, drop the meet part" (built) and "The green and red on reviews in both dark and light mode needs to change. Come up with many mock ups" (11 ideas, not built). See NEW_CHAT.md section 5.
