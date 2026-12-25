@@ -4451,3 +4451,6 @@ JD: "Fix the header tab on the slide ruler - it's blue should be same as backgro
 
 ### Dec 25 11:41 (UI chat) — review colours (artifact 1798220478-55f0)
 JD: "The green and red on reviews in both dark and light mode needs to change", then idea 8, "keep the green ... just the sell side red", a crop of the dark rust red, "4" (chestnut) for light, "Yes". See NEW_CHAT.md section 5 and docs/COLOURS.md. Checks: new dec25/revcolors (every review screen, phone + desktop, both modes), err, err_light, dec16/swipeback, dec25/board11.
+
+### Dec 25 15:45 (UI chat) — phone board text one step smaller (artifact 1798235134-07ef)
+JD: "One step lower on mobile l2 font all light and dark". Phone market board only: price 15 to 14, name / miles / condition 12 to 11, headings 13 to 12, Map 12.5 to 11.5, footer figures 20 to 19. Initials stay 10. Reviews board and desktop unchanged. Check: dec25/board11.
