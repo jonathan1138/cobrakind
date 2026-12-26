@@ -4463,3 +4463,6 @@ JD: "Build 1". See NEW_CHAT.md section 5. Found on the way: tapping a tile marke
 
 ### Dec 25 20:08 (UI chat) — softer picked border (artifact 1798250924-4aa7)
 JD: "Tone down the border select to one of the matching greys", then "Yes" to idea 2 in light, 1 in dark. See NEW_CHAT.md section 5. Checks: dec25/switch, dec25/explore, dec16/swipeback.
+
+### Dec 25 20:46 (UI chat) — rating stars and Rate button (artifact 1798253153-231e)
+JD: "Fix the unrated stars to stand out in light and dark modes. Also, fix the rate data button". See NEW_CHAT.md section 5. Checks: new dec25/rate, dec16/dealbtn, dec16/swipeback.
