@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798316286-9edc** (Dec 26 14:18, UI chat: speed audit and code cleanup). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798318250-a5c4** (Dec 26 14:50, UI chat: Baskets opens at once). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,6 +119,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 26 14:50, Baskets opens at once** (version 1798318250-a5c4; JD: "Load to baskets page is a long time"). The page waited for every catalog its items come from, one after another (11 s with items in every market, slow phone, empty cache). Now `viewCollections` draws straight away from `bkEarly` (name, value and market of each item as last shown, kept in `ck-bkseen`; unknown ones are blanks, `.bkwait`), then `drawBaskets` again when the catalogs are in, keeping the sheet, its scroll and Explore. `collInfo` fetches all catalogs at the same time. Check: `tools/check/dec26_baskets.py`; timing: `tools/perf/baskets.py`.
 
 **Dec 26 14:18, speed audit and code cleanup** (version 1798316286-9edc). Nothing should look different except Search's first second. Measured at 4x slower CPU over 150+ pages: median page opens in 0.37 s (was 0.98), again 0.23 s (0.46), longest freeze 0.23 s (0.57).
 - **Search:** the page opens at once and can be typed in; rows are placeholders (`SRWAIT`) until the list arrives. The list is now `data/search_idx/0..7.json` (`srRead`, unpacked in slices with `breath()`), `srBuild` makes it from the catalogs (and is the fallback). `topOf` orders only the rows shown. "By X" pages read counts from `data/by_tags.json`.

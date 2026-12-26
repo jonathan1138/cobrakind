@@ -4499,3 +4499,6 @@ See NEW_CHAT.md section 5. Checks: dec26_done, dec26_trade.
 
 ### Dec 26 14:18 (UI chat): speed audit and code cleanup (artifact 1798316286-9edc)
 See NEW_CHAT.md section 5. Checks: guard, all dec26_*, dec25 board11, fields, ring, revcolors, dec16 swipeback, push (failed once, passed on rerun), mine, l2live, sheetup, kbdone, err, err_light, samepix (same as before), search results the same as the old Search for 12 cases, verify_index exact on 293,066 items.
+
+### Dec 26 14:50 (UI chat): Baskets opens at once (artifact 1798318250-a5c4)
+See NEW_CHAT.md section 5. Checks: guard, dec26_baskets, dec26_thumbs, dec26_search, dec16 swipeback, push, mine, sheetup, err.
