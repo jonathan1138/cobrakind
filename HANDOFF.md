@@ -4475,3 +4475,6 @@ JD: "hard to tell we are there. Mock up a way to have visual focus there", then 
 
 ### Dec 25 23:30 (UI chat) — the field in use, every price box and dialog text field (artifact 1798263042-1540)
 See NEW_CHAT.md section 5. Checks: new dec25/fields, dec25/pricefocus, rate, buymsg, dec20/ticketkb, dec24/setcond, refprice, dec16/swipeback, push, err, err_light. Not opened: a live basket's own Lot price box (#bkask), sold for / paid boxes (pxCtl), profile and tag pop-up fields.
+
+### Dec 25 23:35 (UI chat) — basket sale buttons green (artifact 1798263358-c9c1)
+JD: "Yes" to making Use price / Post listings green. See NEW_CHAT.md section 5. Checks: dec25/fields, colors read on phone and computer in both modes.
