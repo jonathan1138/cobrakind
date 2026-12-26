@@ -4460,3 +4460,6 @@ JD: "Yes" (reviews board one step smaller), "we show if reviews is selected but 
 
 ### Dec 25 19:46 (UI chat) — Market / Explore show what's picked (artifact 1798249572-0728)
 JD: "Build 1". See NEW_CHAT.md section 5. Found on the way: tapping a tile marked it but left Market marked until the page loaded; invisible before, fixed. Checks: new dec25/explore, dec25/switch, dec16 swipeback and push, dec19/exswipe, err, err_light.
+
+### Dec 25 20:08 (UI chat) — softer picked border (artifact 1798250924-4aa7)
+JD: "Tone down the border select to one of the matching greys", then "Yes" to idea 2 in light, 1 in dark. See NEW_CHAT.md section 5. Checks: dec25/switch, dec25/explore, dec16/swipeback.
