@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798307106-9744** (Dec 26 11:45, UI chat: soft sweep loading, Done placement, item pictures, market and reviews line up). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798316286-9edc** (Dec 26 14:18, UI chat: speed audit and code cleanup). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -120,7 +120,15 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
 
-**Dec 26 11:58, OPEN: Done is still not above the keyboard on JD's phone.** The "subtracted twice" explanation below is wrong. His 11:48 screenshot (app's top bar showing, message field in the offer dialog) puts Done about 204 px above its spot; the 11:16 one about 389. Most likely the phone slides the page up to show the field and doesn't report it (`visualViewport.offsetTop` 0), so anything fixed rides up. Don't guess again: the "Keyboard test" artifact (3d1bee89-efc2-4ba6-b8ed-7ad2ff4f8faa, source `tools/kbtest/index.html`) prints the real numbers with a ruler; waiting on JD's screenshots of its four fields. Also waiting: his pick for You get / You give (`tools/mock/dec26/trade_sides.py`, nothing built).
+**Dec 26 14:18, speed audit and code cleanup** (version 1798316286-9edc). Nothing should look different except Search's first second. Measured at 4x slower CPU over 150+ pages: median page opens in 0.37 s (was 0.98), again 0.23 s (0.46), longest freeze 0.23 s (0.57).
+- **Search:** the page opens at once and can be typed in; rows are placeholders (`SRWAIT`) until the list arrives. The list is now `data/search_idx/0..7.json` (`srRead`, unpacked in slices with `breath()`), `srBuild` makes it from the catalogs (and is the fallback). `topOf` orders only the rows shown. "By X" pages read counts from `data/by_tags.json`.
+- **Lists:** `exSortLabel` rewrote its label every frame; now only when it changes. Broad `:has()` rules became classes (`.bkw`, `.swsheet`, `.bkmap`, `.haseds`, `.hcup`).
+- **Pictures:** an item with a photo no longer carries its drawing (~280 elements); `drwShow` draws it if the photo fails or is zoomed. `__ckErr` handles every photo error. `artAhead` loads a market's picture list before drawing.
+- **Code:** shared `item()`, `noAcc()`, `loadFail()`, `BRMID`, `I_SRCH`; unused functions and overridden CSS removed.
+- **Rules from now on:** run `python3 tools/check/guard.py` before each update. Never write `X:has(Y) > *` (guard fails on it). In `standard.css` write weights as `Z66`, not `#zz` repeated; `apply_standard.py` expands them.
+- **Still the heaviest** (4x slower CPU): Magic and Pokémon first open ~2.2 s, modern games ~1.9 s, a condition tap ~0.55 s.
+
+**Dec 26 12:04** (version 1798308252-08b2): Done sits just above the keyboard. The page is in a frame that reports nothing about the keyboard, and the phone slides the page to centre the field, so `#kblay`/`MID` work the spot out from the field's place at the tap (measured from JD's four Keyboard test screenshots). JD hasn't confirmed it on his phone. Also You get / You give tinted headings (`section.trside.get/.give`).
 
 **Dec 26 11:45** (versions 1798305435-5a4b and 1798307106-9744):
 - Loading pictures, JD picked 1 "Soft sweep": A PICTURE LOADING in `standard.css`. `.hasdrw.rld` takes the same box rules as `.rok` (`:is(.rok,.rld)`), `.rin` fades the tile off, `__ckNo` puts the drawing back when a photo fails or hangs 15 s. Reduce Motion: the light glows in place. Use `overflow:clip` there, not hidden (hidden changes the box height). Check `dec26_loading.py`.
@@ -307,8 +315,8 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 ## 7. Gotchas
 
 - **Two chats publish.** Pull first; re-check `get_artifact` right before `publish_files`; if the version moved, pull again and re-test.
-- **CKDV** (currently `ck-data-10`) is the data cache key: bump it whenever any `data/*.json` changes, or phones keep old data.
-- After changing any item's tags or titles, **rebuild search**: `python3 tools/search/build_index.py` (~5 min), then publish `data/search_idx.json` with index.html. Phones keep the old page until reloaded (JD saw "10,939 Pops" until a refresh).
+- **CKDV** (currently `ck-data-11`) is the data cache key: bump it whenever any `data/*.json` changes, or phones keep old data.
+- After changing any item's tags or titles, **rebuild search**: `python3 tools/search/build_index.py` (~10 s), then `tools/search/verify_index.py`, then publish `data/search_idx/*.json` and `data/by_tags.json` with index.html. Phones keep the old page until reloaded (JD saw "10,939 Pops" until a refresh).
 - Market code for Other TCGs / LEGO / coins / bullion / Funko / handheld was spliced in by `tools/<market>/wire.py` (already run): **edit index.html directly; don't re-run wire.py**.
 - Funko photos: `data/art/funko.json` values are 1 (photo under the Pop's own id) or another id (shared photo of a folded duplicate); `fkObj` reads both. Don't revert to `${m.i}` only.
 - Market panel rows: drawn Funko/LEGO boxes with no photo need the holder-width rule after `.mppanel.mp-st .hrow>.rth .rthi{zoom:.37!important}`; if you restyle those rows check `#fk-10856` (Freddy Funko #08) still shows its drawing.
@@ -377,3 +385,5 @@ Result (headless): Recent scroll slow-frame time roughly halved, light mode now 
 - **Sealed / Top 100:** `sealed/func.py`, `func2.py`, `top100_func.py`.
 - **Speed:** `l2sheet/scroll_perf.py` (frames while scrolling a market panel and an L2 board at 4× CPU; a few long tasks are normal noise), `tools/bench/bench.py`.
 - Screenshot helper: `dec19b/shot.py` (`out hash "js@@js"`, env D=phone, L, W, H, PRE).
+
+**Speed and safety tools:** `tools/check/guard.py` (2 s, before every update), `tools/check/samepix.py OLD.html [routes]` (old and new builds pixel by pixel), `tools/perf/pages.py OUT.json [routes]` (every kind of page; ~25 min for all), `tools/perf/taps.py` (common taps), `tools/perf/prof.py ROUTE open|idle|scroll` (what a page spends its time on), `tools/perf/deadcss.py`, `tools/perf/deadjs.py`.

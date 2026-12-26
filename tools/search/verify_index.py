@@ -1,13 +1,13 @@
-# Checks data/search_idx.json against a fresh full build: every item, every field, same order (JD, Dec 22)
+# Checks data/search_idx/ against a fresh full build: every item, every field, same order (JD, Dec 22)
 import json,sys
 sys.path.insert(0,'/home/claude/cobrakind/tools/check/l2sheet')
 from harness import *
 from playwright.sync_api import sync_playwright
 ROOT='/home/claude/cobrakind'
 s=open(f'{ROOT}/index.html').read()
-anchor="return st.srIdx={items:out,DA};\n}"
+anchor="async function srBuild(){"
 assert s.count(anchor)==1
-PAGE=s.replace(anchor,anchor+"\ntry{window.__sr=f=>{st.srIdx=null;return srIndex(f)}}catch(e){}",1)
+PAGE=s.replace(anchor,"window.__sr=full=>full?srBuild():srRead();\n"+anchor,1)
 CMP=r"""async()=>{const A=(await __sr(true)).items,B=(await __sr(false)).items;if(A===B)return 'same object?';
  const bad=[];if(A.length!==B.length)bad.push('length '+A.length+' vs '+B.length);
  const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);

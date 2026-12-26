@@ -1,4 +1,4 @@
-# Dec 17: drop selectors that need a class or id (outside any :not()/:is()/:has()) that the page and script never produce.
+# Dec 17: drop selectors that need a class or id (outside any :not()) that the page and script never produce.
 # A selector list keeps its live members; a rule with no live selector goes. Usage: deadcss.py [--apply]
 import re,sys
 sys.path.insert(0,'/home/claude/cobrakind/tools/perf')
@@ -21,11 +21,16 @@ def live(tok):
     if tok not in cache:cache[tok]=produced(tok)
     return cache[tok]
 def needs(sel):
-    """class/id tokens required at depth 0"""
+    """class/id tokens it needs: its own, and one from a :has()/:is()/:where() when every choice there is dead"""
     out=[];i=0
     while i<len(sel):
         c=sel[i]
-        if c in '([':i=scan_close(sel,i)+1;continue
+        if c in '([':
+            j=scan_close(sel,i);k=re.search(r':(has|is|where)$',sel[:i])
+            if k:
+                alt=[needs(x) for x in split_top(sel[i+1:j])]
+                if all(any(not live(t) for t in L) for L in alt):out.append(next(t for t in alt[0] if not live(t)))
+            i=j+1;continue
         if c in '"\'':
             q=c;i+=1
             while sel[i]!=q:i+=1

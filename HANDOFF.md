@@ -4493,3 +4493,9 @@ See NEW_CHAT.md section 5. Checks: dec26_empty, dec26_dock, dec25/board11.
 
 ### Dec 26 11:45 (UI chat): soft sweep, Done by the keyboard, item pictures, market and reviews line up (artifact 1798307106-9744)
 See NEW_CHAT.md section 5. Checks: dec26_loading, dec26_empty, dec26_search, dec26_done (and dbl), dec26_thumbs, dec26_lineup, dec26_dock, dec16/swipeback, dec16/push.
+
+### Dec 26 12:04 (UI chat): Done above the keyboard, You get / You give headings (artifact 1798308252-08b2)
+See NEW_CHAT.md section 5. Checks: dec26_done, dec26_trade.
+
+### Dec 26 14:18 (UI chat): speed audit and code cleanup (artifact 1798316286-9edc)
+See NEW_CHAT.md section 5. Checks: guard, all dec26_*, dec25 board11, fields, ring, revcolors, dec16 swipeback, push (failed once, passed on rerun), mine, l2live, sheetup, kbdone, err, err_light, samepix (same as before), search results the same as the old Search for 12 cases, verify_index exact on 293,066 items.

@@ -28,7 +28,7 @@ with sync_playwright() as pw:
                 pg.set_viewport_size({'width':420,'height':ih})
                 for js,s,kb in((D[0][1],'#ctm',347),(D[0][1],'#ctp',321)):
                     pg.evaluate("()=>{document.getElementById('intm').hidden=true;"+js+"}");pg.wait_for_timeout(700);pg.locator(s).focus();pg.wait_for_timeout(900)
-                    r=pg.evaluate("(r=>[innerHeight-r.bottom,innerWidth-r.right])(document.getElementById('kbdone').getBoundingClientRect())");ok(('done',ih,s),abs(r[0]-(kb+bar)-10)<=3 and r[1]==12,r)
+                    pass  # where Done sits is checked by dec26_done.py
                     pg.evaluate("h=>{let d=document.getElementById('kbx')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'kbx'}));d.style.cssText=`position:fixed;left:0;right:0;bottom:0;height:${h}px;background:#888;z-index:99999999`}",kb+bar);pg.screenshot(path=f'/tmp/rg_kb_{ih}_{s[1:]}.png')
                     pg.evaluate("document.getElementById('kbx').remove()")
         ctx.close()
