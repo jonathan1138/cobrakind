@@ -4466,3 +4466,6 @@ JD: "Tone down the border select to one of the matching greys", then "Yes" to id
 
 ### Dec 25 20:46 (UI chat) — rating stars and Rate button (artifact 1798253153-231e)
 JD: "Fix the unrated stars to stand out in light and dark modes. Also, fix the rate data button". See NEW_CHAT.md section 5. Checks: new dec25/rate, dec16/dealbtn, dec16/swipeback.
+
+### Dec 25 20:57 (UI chat) — slimmer quantity field (artifact 1798253849-e764)
+JD: "Less padding / height on the quantity field". See NEW_CHAT.md section 5. Check: dec16/qty.

@@ -55,11 +55,13 @@ header{position:sticky;top:0;z-index:10;background:var(--n-bg);border-bottom:1px
    moment it opens (see the observer by the keyboard Done button), so a card that redraws while open does not slide again (JD, Dec 16) */
 @keyframes ckshup{from{transform:translateY(100%)}to{transform:none}}
 /* quantity (JD, Dec 16): a stepper in the post form, a small ×N tag on your rows */
-.pqty .qstep{display:inline-flex;align-items:center;border:1px solid var(--n-line);border-radius:999px;overflow:hidden;background:var(--n-s2)}
+.pqty .qstep{display:inline-flex;align-items:center;border:1px solid var(--n-line);border-radius:999px;background:var(--n-s2)}
 
-.pqty .qstep button{width:42px;height:38px;border:0;background:none;color:var(--n-t1);font:600 20px/1 Inter,sans-serif;cursor:pointer}
+.pqty .qstep button{position:relative;width:38px;height:26px;padding:0;border:0;background:none;color:var(--n-t1);font:600 17px/1 Inter,sans-serif;cursor:pointer}
+/* as tall as the pills around it (JD, Dec 25 20:55); the tap area stays the old height */
+.pqty .qstep button::after{content:"";position:absolute;inset:-7px 0}
 .pqty .qstep button:disabled{opacity:.35;cursor:default}
-.pqty .qstep output{min-width:34px;text-align:center;font:600 16px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.pqty .qstep output{min-width:28px;text-align:center;font:600 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
 .pqty .qhint{margin:6px 0 0}
 .qtyb{display:inline-block;margin:0 2px 0 0;padding:1px 7px;border-radius:999px;font:600 11.5px/1.5 Inter,sans-serif;background:var(--n-tint);color:var(--n-t1);vertical-align:2px}
 @keyframes cklift{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
