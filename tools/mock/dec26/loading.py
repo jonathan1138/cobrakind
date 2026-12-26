@@ -42,3 +42,27 @@ with sync_playwright() as pw:
     q=br.new_page(viewport={'width':390,'height':844});q.goto('file:///tmp/Picture loading ideas.html');q.wait_for_timeout(500);q.screenshot(path='/tmp/vid/ph.png');print(q.evaluate("document.documentElement.scrollWidth"))
 a=[Image.open(f'/tmp/vid/{n}_{m}.png').convert('RGB') for n,m in(('l','light'),('l','dark'))]
 o=Image.new('RGB',(a[0].width,a[0].height*2));[o.paste(i,(0,j*i.height)) for j,i in enumerate(a)];o.save('/tmp/Picture loading ideas.png')
+# the same as a video (JD 10:43: "there's no animation it just flips"; a phone with Reduce Motion on stops the page's own animations)
+import subprocess,shutil,os
+FCSS='''.ph.a .ld,.ph.b .ld,.ph.c .ld,.ph.d .ld{animation:none!important}.top .sw{display:none}body{padding:22px;width:720px}.wrap{grid-template-columns:repeat(2,1fr)!important}.cd p{min-height:0;height:52px;margin-bottom:8px}.cd h2{font-size:17px}.cd p{font-size:14px}.hd{gap:12px}
+.ph.a .ld::after{animation:none!important}.sp{animation:none!important}.ph .re,.ld{transition:none!important}#st{font-size:15px;font-weight:600;color:var(--t2)}.bar{height:4px;border-radius:2px;background:var(--s3);margin:0 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--t2)}
+:root{--base:#E3E8EF;--hi:#FFFFFF;--lo:#EDF0F5;--dk:#DDE2EA}:root[data-m=dark]{--base:#1C2538;--hi:#2A354B;--lo:#1C2538;--dk:#2A354B}'''
+JS='''window.F=(t,L,H)=>{const f=Math.max(0,Math.min(1,(t-L)/.35)),load=t<L;document.getElementById('st').textContent=load?'Loading…':'Photo in';document.querySelector('.bar i').style.width=Math.min(100,t/L*100)+'%';
+document.querySelectorAll('.cd').forEach(c=>{const now=c.classList.contains('now');c.classList.toggle('on',!load);c.querySelectorAll('.re').forEach(e=>e.style.opacity=now?(load?0:1):f);c.querySelectorAll('.ld').forEach(e=>e.style.opacity=1-f)});
+const p=(1-Math.cos(t/1.5*2*Math.PI))/2,mix=`color-mix(in srgb,var(--dk) ${(p*100).toFixed(1)}%,var(--lo))`;document.querySelectorAll('.ph.b .ld,.ph.c .ld').forEach(e=>e.style.background=mix);
+const x=(t/1.5%1)*220-110;document.querySelectorAll('.ph.a .ld').forEach(e=>{e.style.background=`linear-gradient(100deg,transparent ${x+15}%,var(--hi) ${x+50}%,transparent ${x+85}%),var(--base)`});
+document.querySelectorAll('.sp').forEach(e=>e.style.transform=`rotate(${t/.9*360}deg)`);
+document.querySelectorAll('.ph.e .ld img').forEach(e=>{e.style.filter=`blur(${20-14*f}px)`})}'''
+def film(out='/tmp/Picture loading ideas.mp4',fps=30,L=4.2,H=2.0):
+    pr=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(fps),'-c:v','mjpeg','-i','-','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    with sync_playwright() as pw:
+        br=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);p=br.new_page(viewport={'width':720,'height':1200},device_scale_factor=1.5);p.goto('file:///tmp/Picture loading ideas.html');p.evaluate("clearTimeout(T)");p.add_style_tag(content=FCSS)
+        p.evaluate("()=>{document.querySelector('.top').insertAdjacentHTML('beforeend','<span id=st></span>');document.querySelector('.top').insertAdjacentHTML('afterend','<div class=bar><i></i></div>')}");p.evaluate(JS)
+        h=p.evaluate("document.querySelector('.wrap').getBoundingClientRect().bottom+22");p.set_viewport_size({'width':720,'height':int(h)});n=0
+        for m in('light','dark'):
+            p.evaluate("m=>{document.documentElement.dataset.m=m}",m)
+            for k in range(int((L+H)*fps)):
+                p.evaluate(f"F({k/fps},{L},{H})");b=p.screenshot(type='jpeg',quality=90);pr.stdin.write(b)
+                if k in(20,45,int(L*fps)+4,int(L*fps)+30):open(f'/tmp/vid/f_{m}_{k}.jpg','wb').write(b)
+    pr.stdin.close();pr.wait()
+film()
