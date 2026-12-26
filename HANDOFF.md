@@ -4490,3 +4490,6 @@ See NEW_CHAT.md section 5. Checks: dec26_own, dec26_lines, dec26_dock, dec26_top
 
 ### Dec 26 10:48 (UI chat) — empty board white (artifact 1798303702-09f2)
 See NEW_CHAT.md section 5. Checks: dec26_empty, dec26_dock, dec25/board11.
+
+### Dec 26 11:45 (UI chat): soft sweep, Done by the keyboard, item pictures, market and reviews line up (artifact 1798307106-9744)
+See NEW_CHAT.md section 5. Checks: dec26_loading, dec26_empty, dec26_search, dec26_done (and dbl), dec26_thumbs, dec26_lineup, dec26_dock, dec16/swipeback, dec16/push.

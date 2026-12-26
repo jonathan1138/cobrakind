@@ -8,7 +8,9 @@ def ok(n,v,x=''):
     if not v:F+=1;print('FAIL',n,x)
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);S=[]
-    ctx,pg,errs=page(br,True,True,"Object.defineProperty(screen,'height',{get:()=>912})");pg.set_viewport_size({'width':420,'height':844});pg.goto(BASE+'#g-n64-420');pg.wait_for_timeout(5000)
+    DBL="Object.defineProperty(visualViewport,'height',{get:()=>innerHeight<600?innerHeight-389:innerHeight})"
+    dbl=len(sys.argv)>1  # 'dbl': the phone takes the keyboard off its measure twice (JD's iPhone Air, Dec 26 11:16)
+    ctx,pg,errs=page(br,True,True,"Object.defineProperty(screen,'height',{get:()=>912});"+(DBL if dbl else ''));pg.set_viewport_size({'width':420,'height':844});pg.goto(BASE+'#g-n64-420');pg.wait_for_timeout(5000)
     for k,(n,js,L) in enumerate(D+[('post',"[...document.querySelectorAll('#app [data-act=b]')].find(e=>!e.closest('[inert]')).click()",['#pprice','[data-f=note]'])]):
         if n=='ask':continue
         pg.evaluate("()=>{for(const i of['intm','ckask'])document.getElementById(i).hidden=true;"+js+"}");pg.wait_for_timeout(900)

@@ -15,7 +15,10 @@ var __ckQ=[],__ckQon=0;/* (JD, Dec 23 "flashing still going on in images in the 
    in memory and draws them in the same frame */
 function __ckKeep(u,rp){if(!u)return;var K=window.__ckK||(window.__ckK=new Map()),x=K.get(u);if(x){K.delete(u);K.set(u,x);return}x=new Image();if(rp)x.referrerPolicy=rp;x.src=u;K.set(u,x);if(K.size>160)K.delete(K.keys().next().value)}
 function __ckOK(im){(window.__ckok||(window.__ckok=new Set())).add(im.getAttribute('src'));__ckKeep(im.getAttribute('src'),im.getAttribute('referrerpolicy'));if(im.parentNode)__ckQ.push(im.parentNode);if(!__ckQon){__ckQon=1;requestAnimationFrame(__ckQF)}}
-function __ckQF(){var n=0;while(__ckQ.length&&n<6){var p=__ckQ.shift();if(p&&p.isConnected){p.classList.remove('rld');p.classList.add('rok');n++}}if(__ckQ.length)requestAnimationFrame(__ckQF);else __ckQon=0}
+/* the loading tile fades off a picture that has just arrived, and goes when a picture fails (its drawing shows) */
+function __ckIn(p){p.classList.add('rin');setTimeout(function(){p.classList.remove('rin')},300)}
+function __ckNo(im){var p=im.parentNode;if(p)p.classList.remove('rld');im.remove()}
+function __ckQF(){var n=0;while(__ckQ.length&&n<6){var p=__ckQ.shift();if(p&&p.isConnected){if(p.classList.contains('rld'))__ckIn(p);p.classList.remove('rld');p.classList.add('rok');n++}}if(__ckQ.length)requestAnimationFrame(__ckQF);else __ckQon=0}
 /* (JD, Dec 22 night) while the page itself is being scrolled with a mouse wheel or trackpad, the page doesn't react to the pointer:
    otherwise every step checked what was now under the pointer and redrew hover looks as cards slid under it. Only the page's own
    scrolling, and only for wheels (never touch), so inner lists, the map and phone gestures are untouched */
@@ -7849,6 +7852,8 @@ html body .dtgadd svg{width:16px;height:16px}
 #ckzoom .zi{position:absolute;inset:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;will-change:transform}
 #ckzoom .zi img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 #ckzoom .zi.art .zart{height:min(80vh,120vw);display:flex;align-items:center;justify-content:center}
+#ckzoom .zi.art .zart>:is(.hasdrw:is(.rok,.rld),:has(>.hasdrw:is(.rok,.rld))):is(#zz#zz#zz#zz#zz#zz,div,span){display:block!important;width:94vw!important;background:transparent!important;box-shadow:none!important}
+#ckzoom .zi.art .zart>*>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz#zz,div,span){width:100%!important;height:100%!important;max-width:none!important;transform:none!important;background:transparent!important;box-shadow:none!important}
 #ckzoom .zi.art .zart>*{height:100%!important;width:auto!important;max-width:94vw;max-height:none!important}
 #ckzoom .ztop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 18px;background:transparent;pointer-events:none}
 
@@ -9902,9 +9907,9 @@ html body #intm .tagsh .tgq input:is(#zz#zz#zz,input){background:transparent!imp
 html body #intm .tagsh .tgq:is(#zz#zz,label){background:var(--n-bg);padding:10px 16px!important;cursor:text}
 /* (JD, Dec 20 eve) a real picture shows on its own: no dark fill round it, and the drawing under it hides once it has loaded */
 html body .hasdrw>img.rimg:is(#zz#zz,img){background:transparent!important}
-html body .hasdrw.rok:is(#zz#zz,div){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
-html body .hasdrw.rok::before,html body .hasdrw.rok::after{display:none!important}
-html body .hasdrw.rok>:not(img.rimg){visibility:hidden!important}
+html body .hasdrw:is(.rok,.rld):is(#zz#zz,div){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body .hasdrw:is(.rok,.rld)::before,html body .hasdrw.rok::after{display:none!important}
+html body .hasdrw:is(.rok,.rld)>:not(img.rimg){visibility:hidden!important}
 /* the item viewer: small stand-ins (phones, Pops, cards, cabinets) grow to fill the stage instead of their list-row size */
 html body .dtgs.art .dtgart>.clfk:is(#zz#zz,div){height:100%!important;width:auto!important;display:flex;align-items:center;justify-content:center}
 html body .dtgs.art .dtgart > .clfk > :where(div):not(#zzp):not(#zzp):not(#zzp){max-width:none!important;height:100%!important;width:auto!important;margin:0!important}
@@ -9913,21 +9918,21 @@ html body .dtgart .hasdrw>img.rimg:is(#zz#zz#zz,img){object-position:50% 50%}
 /* (JD, Dec 20 eve) ONE PICTURE STAGE for every market: whatever its shape (tall box, wide SNES box, backglass, card), a real picture
    is fitted inside the same frame and centred both ways, on a soft neutral stage. Item page: a 300px square, top level with the title */
 html body .hasdrw>img.rimg:is(#zz#zz#zz,img){object-fit:contain!important;object-position:50% 50%!important}
-html body .hasdrw.rok:is(#zz#zz#zz,div){background:color-mix(in srgb,var(--bone) 7%,var(--pg))!important}
-html[data-theme=light] body .hasdrw.rok:is(#zz#zz#zz#zz,div){background:light-dark(#0e1014,#EDEFF3)!important}
-html body .dtgart .hasdrw.rok:is(#zz#zz#zz#zz#zz,div){background:transparent!important}
+html body .hasdrw:is(.rok,.rld):is(#zz#zz#zz,div){background:color-mix(in srgb,var(--bone) 7%,var(--pg))!important}
+html[data-theme=light] body .hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz,div){background:light-dark(#0e1014,#EDEFF3)!important}
+html body .dtgart .hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div){background:transparent!important}
 @media(min-width:761px){html body #app .ghead:is(#zz#zz,div){grid-template-columns:300px minmax(0,1fr)}}
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz,div){width:100%!important;max-width:300px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;border-radius:18px!important;overflow:hidden}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz,img){inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;border-radius:6px;filter:drop-shadow(0 6px 14px light-dark(rgb(255 255 255/.22),rgba(0,0,0,.22)))}
+html body #app .ghead>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz,div){width:100%!important;max-width:300px!important;height:auto!important;aspect-ratio:1/1!important;margin:0 auto!important;border-radius:18px!important;overflow:hidden}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz,img){inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;border-radius:6px;filter:drop-shadow(0 6px 14px light-dark(rgb(255 255 255/.22),rgba(0,0,0,.22)))}
 /* (JD, Dec 20 eve) phones: the item picture takes about half the card at its own shape (like the set page's Chase cards), text on the right */
 @media(max-width:760px){
-html body #app .ghead:has(>.hasdrw.rok):is(#zz#zz#zz,div){grid-template-columns:47% minmax(0,1fr)!important;column-gap:14px!important}
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz#zz,div){max-width:none!important;width:100%!important;aspect-ratio:auto!important;height:auto!important;border-radius:14px!important;display:block!important;padding:8px!important;box-sizing:border-box;margin:0!important}
-html body #app .ghead:has(>.hasdrw.rok) .gicons:is(#zz#zz#zz,div){flex-wrap:wrap!important;gap:8px!important;row-gap:10px!important}
-html body #app .ghead>.hasdrw.rok>:not(img.rimg){display:none!important}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz,img){position:static!important;display:block;width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important;border-radius:6px;filter:none}
+html body #app .ghead:has(>.hasdrw:is(.rok,.rld)):is(#zz#zz#zz,div){grid-template-columns:47% minmax(0,1fr)!important;column-gap:14px!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div){max-width:none!important;width:100%!important;aspect-ratio:auto!important;height:auto!important;border-radius:14px!important;display:block!important;padding:8px!important;box-sizing:border-box;margin:0!important}
+html body #app .ghead:has(>.hasdrw:is(.rok,.rld)) .gicons:is(#zz#zz#zz,div){flex-wrap:wrap!important;gap:8px!important;row-gap:10px!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>:not(img.rimg){display:none!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz#zz,img){position:static!important;display:block;width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important;border-radius:6px;filter:none}
 }
-/* (JD, Dec 20 eve) a new real picture fades in on the stage; one already seen shows at once */
+/* (JD, Dec 20 eve) a new real picture fades in on the stage; one already seen shows at once. While it loads it has a photo's box and the grey tile with the soft sweep (A PICTURE LOADING, standard.css) */
 html body .hasdrw.rld>img.rimg:is(#zz#zz#zz,img){opacity:0}
 /* (JD, Dec 20 eve) no tap flash: iPhone's grey highlight on tapped links, cards and buttons is off everywhere */
 html,html body,html body a,html body button,html body [role=button],html body label{-webkit-tap-highlight-color:transparent!important}
@@ -9945,8 +9950,8 @@ html[data-theme=light] .zin .zraw>svg{color-scheme:dark;filter:none}
 /* (JD, Dec 20) listing and basket slides: a real picture fills its frame, centred (a listing-photo rule had held it at its own pixel
    size in the top left corner), on the slide itself with no grey stage behind it */
 html body .ppart .hasdrw>img.rimg:is(#zz#zz#zz#zz,img){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:50% 50%!important}
-html body .ppart .hasdrw.rok:is(#zz#zz#zz,div){background:transparent!important;box-shadow:none!important;width:100%!important;max-width:none!important;height:100%!important;transform:none!important;flex:none!important}
-html body .cv .ppart:has(>.hasdrw.rok):is(#zz#zz#zz,div){padding:26px 26px 104px!important}
+html body .ppart .hasdrw:is(.rok,.rld):is(#zz#zz#zz,div){background:transparent!important;box-shadow:none!important;width:100%!important;max-width:none!important;height:100%!important;transform:none!important;flex:none!important}
+html body .cv .ppart:has(>.hasdrw:is(.rok,.rld)):is(#zz#zz#zz,div){padding:26px 26px 104px!important}
 /* (JD, Dec 20 night) KEYBOARD KEEPER: while you type in a pop-up on a phone it is fitted into what you can see above the keyboard
    (.ckkb, inline top/height = the visible area); its card may be no taller than that, and scrolls inside */
 @media (max-width:760px){html body :is(.modal,.dsbg).ckkb > .sheet:is(#zz#zz#zz#zz#zz#zz#zz,div),html body :is(.modal,.dsbg).ckkb > .dsheet:is(#zz#zz#zz#zz#zz#zz#zz,div),html body :is(.modal,.dsbg).ckkb > :where(div):is(#zz#zz#zz#zz#zz#zz#zz,div):not(.zzp){max-height:calc(var(--kbvh,100vh) - 10px)!important;min-height:0!important}}
@@ -10003,9 +10008,9 @@ html body #app .blpg details.pcard .mypost:is(#zz#zz#zz,div,a){margin:0!importan
 html body #app .blpg details.pcard .mkgh+.mypost:is(#zz#zz#zz,div,a),html body #app .blpg details.pcard .pcb>.mypost:first-child:is(#zz#zz#zz,div,a){border-top:0!important}
 /* (JD, Dec 21 "the images are not using the space given to them") a picture fills the box it is given:
    trade pages: the item's picture (or its stand-in) takes the whole picture box, no grey frame around a real picture */
-html body #app .trbig > .hasdrw.rok:is(#zz#zz#zz#zz#zz,div),html body #app .trbig > .pphoto:is(#zz#zz#zz#zz#zz,div):not(.zzp),html body #app .trbig > .clph:is(#zz#zz#zz#zz#zz,div):not(.zzp){zoom:1!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important}
-html body #app .trbig .hasdrw.rok:is(#zz#zz#zz#zz#zz,div){background:transparent!important}html body #app .trbig>.hasdrw.rok:is(#zz#zz#zz#zz#zz,div){border-radius:0!important}
-html body #app .trbig>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz,img){inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;border-radius:6px}
+html body #app .trbig > .hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div),html body #app .trbig > .pphoto:is(#zz#zz#zz#zz#zz,div):not(.zzp),html body #app .trbig > .clph:is(#zz#zz#zz#zz#zz,div):not(.zzp){zoom:1!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important}
+html body #app .trbig .hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div){background:transparent!important}html body #app .trbig>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz,div){border-radius:0!important}
+html body #app .trbig>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz,img){inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;border-radius:6px}
 html body #app .trbig>.clfk:is(#zz#zz#zz,div){zoom:1!important;height:100%!important;width:100%!important;display:flex!important;align-items:center;justify-content:center;padding:8px;box-sizing:border-box}
 html body #app .trbig > .clfk > :where(div):not(#zzp):not(#zzp):not(#zzp),html body #app .trbig > .clfk > :where(span):not(#zzp):not(#zzp):not(#zzp){max-width:100%!important;height:100%!important;width:auto!important;margin:0!important;flex:none}
 /* listing cards whose picture arrives as you scroll (.mpartf wrapper) size it like the ones drawn at once */
@@ -10200,7 +10205,7 @@ html body .mppanel.mp-st .hrow:is(#zz#zz#zz#zz#zz#zz#zz,a){grid-template-columns
 html body .mppanel.mp-st .hrow>.rth:is(#zz#zz#zz#zz#zz#zz#zz,span){display:grid!important;grid-area:th!important;width:74px!important;height:82px!important;border-radius:7px!important;overflow:hidden;place-items:center;background:var(--n-veil)}
 html body .mppanel.mp-st .hrow>.rth .rthi{zoom:.37!important}
 /* (Dec 24) a drawn Funko or LEGO box sizes itself from its holder, which is shrink-wrapped here, so it drew at 0 x 0: give the holder a box's width */
-html body .mppanel.mp-st .hrow>.rth .rthi:has(>.fkob:not(.rok)){width:165px;height:220px;display:flex;align-items:center;justify-content:center}
+html body .mppanel.mp-st .hrow>.rth .rthi:has(>.fkob:not(.rok,.rld)){width:165px;height:220px;display:flex;align-items:center;justify-content:center}
 html body .mppanel.mp-st .hrow>.hsd{justify-self:end;text-align:right}
 html body .mppanel.mp-st .hrow>.hrk:is(#zz#zz#zz#zz#zz#zz#zz,span){position:absolute;left:4px;top:4px;z-index:2;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--n-bg);color:var(--n-t1);font:600 10.5px/18px Inter,sans-serif!important;text-align:center;box-shadow:0 0 0 1px var(--n-line)}
 }
@@ -10594,8 +10599,8 @@ html:not([data-ckx]) body :is(.mpvt,.hubvt) .pill.cen:is(#zz#zz#zz#zz#zz#zz#zz#z
 html:not([data-ckx]) body :is(.mpvw,.hubvw) .mplens:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,i){background:var(--n-s3)!important;box-shadow:inset 0 0 0 1px var(--n-line)!important;border-color:var(--n-line)!important}
 /* (JD, Dec 23) item pages, every market: the picture keeps the left side and the text the right, and the picture's box runs the full
    height of the title, icons and buttons beside it (a little taller if the text is short). A real photo is scaled to fit that box whole */
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz#zz#zz#zz,div){align-self:stretch!important;position:relative!important;height:auto!important;min-height:clamp(120px,32vw,240px)!important;aspect-ratio:auto!important;padding:0!important}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz,img){position:absolute!important;inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz#zz#zz,div){align-self:stretch!important;position:relative!important;height:auto!important;min-height:clamp(120px,32vw,240px)!important;aspect-ratio:auto!important;padding:0!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz,img){position:absolute!important;inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
 /* (JD, Dec 23) maker page: systems as tiles (conItem), with one quiet line under each name; the header's figures sit in one tidy row */
 html body #app .shelf.mksysg .conit .m:is(#zz#zz#zz,span){display:block!important}
 html body #app .shelf.mksysg .conit .m>span:is(#zz#zz#zz,span){display:inline!important;white-space:nowrap}
@@ -10605,13 +10610,13 @@ html body #app .mkhero .mkstats b:is(#zz#zz#zz,b){font:700 clamp(20px,5vw,28px)/
 @media(max-width:760px){html body #app .mkhero .mkstats:is(#zz#zz#zz,div){grid-template-columns:repeat(4,max-content)!important;column-gap:22px!important}html body #app .mkhero .mkstats span:is(#zz#zz#zz,span){font-size:12px!important}}
 /* (JD, Dec 23) row thumbnails everywhere (boards, Trends, cards): a real picture fills the thumbnail box whatever its own pixel size, whole and
    centred; drawings keep their scaled layout */
-html body .rth>.rthi:has(>.hasdrw.rok):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,span){zoom:1!important;width:100%!important;height:100%!important;display:block!important;position:relative!important}
-html body .rth>.rthi>.hasdrw.rok:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,div,span){position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;transform:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
-html body .rth>.rthi>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,img){position:absolute!important;inset:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+html body .rth>.rthi:has(>.hasdrw:is(.rok,.rld)):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,span){zoom:1!important;width:100%!important;height:100%!important;display:block!important;position:relative!important}
+html body .rth>.rthi>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,div,span){position:absolute!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;transform:none!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+html body .rth>.rthi>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz,img){position:absolute!important;inset:3px!important;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
 /* (JD, Dec 23) item page photo stage, option D: photos are shot on white, so the box behind them is white too, fading softly into the
    card at its edges (same in light and dark mode) instead of the grey / navy stage */
-html body #app .ghead>.hasdrw.rok:is(#zz#zz#zz#zz#zz#zz#zz#zz,div){background:radial-gradient(120% 90% at 50% 50%,light-dark(#fff,#fff) 62%,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.7)) 100%)!important;box-shadow:none!important;border:0!important}
-html body #app .ghead>.hasdrw.rok>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz#zz,img){filter:none!important;border-radius:0!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld):is(#zz#zz#zz#zz#zz#zz#zz#zz,div){background:radial-gradient(120% 90% at 50% 50%,light-dark(#fff,#fff) 62%,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.7)) 100%)!important;box-shadow:none!important;border:0!important}
+html body #app .ghead>.hasdrw:is(.rok,.rld)>img.rimg:is(#zz#zz#zz#zz#zz#zz#zz#zz,img){filter:none!important;border-radius:0!important}
 /* (JD, Dec 23 "on home page and main markets page mobile, the header and text is not padded to edges like the content below")
    phone header lines up with the page content's 16px edges: the menu icon's left edge and the account circle's right edge sit 16px in, the same as the sheet, the buttons and the text below. Same header on every page, so it does not jump on a slide */
 @media(max-width:760px){html body header .hd:is(#zz#zz#zz#zz,div){padding-left:6px!important;padding-right:16px!important}}
@@ -11661,8 +11666,35 @@ html body #app .pchips:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz
 @media(max-width:760px){html body #app .bhd:has(.bsr)+.pchips:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){margin-top:14px!important}}
 /* a console page's Consoles and Lots tabs are never shorter than the screen, so changing tabs doesn't pull the page down (JD, Dec 26 10:13) */
 html body #app :is(.lotsw,.hwwrap):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){min-height:100vh}
-/* AN EMPTY BOARD is white like any other (JD, Dec 26 10:43): the card, the dotted first-post boxes and Help grow this market */
-html body #app .book.gbk:not(.dpon):has(.bkfirst):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div),html body #app .book.gbk:not(.dpon):has(.bkfirst) .bkh:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before,html body #app .bkfirst:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button),html body #app .bkgrow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background:var(--n-s1)!important}
+/* AN EMPTY BOARD (JD, Dec 26 10:53): the dotted first-post boxes and Help grow this market are white inside; the card round them keeps its grey */
+html body #app .bkfirst:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,button),html body #app .bkgrow:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){background:var(--n-s1)!important}
+/* A PICTURE LOADING (JD, Dec 26 10:51, "Soft sweep"): a grey tile in the picture's own box with a slow light passing across; it fades off the photo when that arrives. The light runs only on pictures being fetched (ten at a time at most). With Reduce Motion on, the light glows in place instead of travelling */
+html body .hasdrw.rld:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){overflow:clip!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important;filter:none!important}
+html body .hasdrw.rld:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before,html body .hasdrw.rin:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{all:unset;content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:5;border-radius:inherit;pointer-events:none;color-scheme:dark;background:var(--n-s3)!important}
+html body .hasdrw.rld:has(>img.rimg[src]):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::after{all:unset;content:"";display:block!important;position:absolute!important;inset:0!important;z-index:6;pointer-events:none;color-scheme:dark;background:linear-gradient(100deg,transparent 25%,light-dark(var(--n-s1),color-mix(in srgb,var(--n-t3) 45%,transparent)) 50%,transparent 75%)!important;animation:ldsweep 1.5s ease-in-out infinite}
+html body .hasdrw.rin:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before{animation:ldoff .28s ease forwards}
+/* the art is drawn in dark colors in both modes, so the tile is told the page's own */
+html[data-theme=light] body .hasdrw:is(.rld,.rin):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::before,html[data-theme=light] body .hasdrw.rld:has(>img.rimg):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::after{color-scheme:light}
+@keyframes ldsweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes ldglow{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes ldoff{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){html body .hasdrw.rld:has(>img.rimg[src]):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div)::after{animation-name:ldglow;animation-duration:2s}}
+/* SEARCH FIELDS (JD, Dec 26 11:13): smaller type in every search field. On a phone the words you type stay 16px, or iPhone zooms the page in when the field is tapped; the hint is 14px */
+html body input[type=search]:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,input)::placeholder{font-size:14px!important}
+@media(min-width:761px) and (hover:hover) and (pointer:fine){html body input[type=search]:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,input){font-size:14px!important}}
+/* a photo of the member's own in a form's small picture box (JD, Dec 26 11:16) */
+html body #intm .bkth>img:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,img){zoom:1!important;width:100%!important;height:100%!important;object-fit:cover}
+/* THIS MARKET AND REVIEWS LINE UP (JD, Dec 26 11:24 and 11:27): switching between them, the figures, the board's heading and its first line stay where they are. This market's sizes are the ones used */
+html body #app .ghead>.figs.f4.rv:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){align-content:start!important;align-items:start!important;padding:18.2px 0 0!important}
+html body #app .figs.f4.rv>div>p:first-child:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,p),html body #app .figs.f4.rv>div>.v:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){margin:0!important}
+@media(min-width:761px){html body #app .ghead>.figs.f4.rv:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){padding-top:13.5px!important;height:62px!important;min-height:0!important;box-sizing:border-box}html body #app .figs.f4.rv>div>p:first-child:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,p){margin:0 0 2px!important}}
+html body #app .dpb.rvb>.dph:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){min-height:30px;align-items:center!important}
+@media(max-width:760px){html body #app .dpb.rvb>.dph>.b:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,span){grid-column:3}
+html body #app .dpb.rvb>.dpob:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){margin-inline:-14px!important;padding:0!important}html body #app .dpb.rvb>.dpob>.hmr:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){padding-inline:14px!important}html body #app .dpb.rvb>.dpob>.hmr.top:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){padding-top:4px!important}}
+/* and a board with no posts yet has the same heading: its height, its type and where its words sit */
+@media(max-width:760px){html body .w .book.gbk:not(.dpon):has(.bkfirst)>.bkh:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){height:53px!important;align-content:center!important;align-items:center!important;padding:0 15px 6px!important}
+html body #app .book.gbk:not(.dpon):has(.bkfirst)>.bkh>:is(.ka,.kb):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){font-size:12px!important;letter-spacing:0!important}
+html body #app .book.gbk:not(.dpon):has(.bkfirst) .lvcol:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){padding-top:52px!important}}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -11783,7 +11815,7 @@ const imgHost=mk=>IMHOST.includes(mk)&&IMGP.host[mk]==='vendor'?'vendor':'ours';
 const imgLive=mk=>imgMode(mk)==='real'&&(imgBase()||imgHost(mk)==='vendor');
 let PKTD=null;const SFB={},SFP={};
 function sfGet(set,cn){const b=d2b(set,32),d=SFB[b];if(d)return d[set+'/'+cn]||'';if(!SFP[b])SFP[b]=load('data/art/sf/'+b+'.json').then(x=>{SFB[b]=x||{}},()=>{SFB[b]={}}).then(()=>sfFill(b));return null}
-function sfFill(b){document.querySelectorAll('img.rimg[data-sf^="'+b+'|"]').forEach(im=>{const k=im.getAttribute('data-sf').slice(String(b).length+1),i=k.indexOf('/'),id=SFB[b][k];if(id){im.setAttribute('data-src',sfUrl(id,im.dataset.big==='1'));if(window.CKLZ)CKLZ.watch(im);else im.src=im.getAttribute('data-src')}else im.remove()})}
+function sfFill(b){document.querySelectorAll('img.rimg[data-sf^="'+b+'|"]').forEach(im=>{const k=im.getAttribute('data-sf').slice(String(b).length+1),i=k.indexOf('/'),id=SFB[b][k];if(id){im.setAttribute('data-src',sfUrl(id,im.dataset.big==='1'));if(window.CKLZ)CKLZ.watch(im);else im.src=im.getAttribute('data-src')}else __ckNo(im)})}
 const sfUrl=(id,big)=>{const u=id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/,'$1-$2-$3-$4-$5');return `https://cards.scryfall.io/${big?'normal':'small'}/front/${u[0]}/${u[1]}/${u}.jpg`};
 function pkVendor(c,a,big){const t=PKTD&&PKTD[c.s.id];if(!t||!a||!a[0])return null;const lid=String(a[0]).slice(t[1].length+1);return `https://assets.tcgdex.net/en/${t[0]}/${t[1]}/${encodeURIComponent(lid)}/${big?'high':'low'}.webp`}
 function mtgVendor(c,big){const id=sfGet(c.s.code,c.cn);if(id==='')return null;if(id)return sfUrl(id,big);return 'sf:'+d2b(c.s.code,32)+'|'+c.s.code+'/'+c.cn+(big?'|1':'')}
@@ -11807,7 +11839,10 @@ function artReady(mk,g){if(!(imgMode(mk)==='drawn'||imgLive(mk)))return '';const
  if(!ARTP[f])ARTP[f]=load('data/art/'+f+'.json').then(d=>{d=d||{};if(mk==='retro'||mk==='modern')(IMGART[mk]||(IMGART[mk]={}))[g]=d;else if(mk==='pinball'||mk==='cars'||mk==='arcade'||mk==='phones'||mk==='handheld'||mk==='hw')IMGART[mk]=d;else Object.assign(IMGART[mk]||(IMGART[mk]={}),d)},()=>{}).then(()=>{ARTL[f]=1;artRedraw(f)});
  return f}
 function artTag(h,f,fn){if(!f)return h;if(ARTR.size>6000)ARTR.delete(ARTR.keys().next().value);const k=f+'|'+(++ARTI);ARTR.set(k,fn);return h.replace(/^<([a-z0-9]+)/i,'<$1 data-art="'+k+'"')}
-function artRedraw(f){if(f==='hardware')document.querySelectorAll('[data-hwcr]').forEach(el=>{const [k,j]=el.getAttribute('data-hwcr').split(':');const p=window.PK&&PK[k]||(typeof PK!=='undefined'?PK[k]:null);if(!p){el.remove();return}const h=hwCredit(p,+j);if(h)el.outerHTML=h.trim();else el.remove()});document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);ARTR.delete(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
+function artRedraw(f){if(f==='hardware')document.querySelectorAll('[data-hwcr]').forEach(el=>{const [k,j]=el.getAttribute('data-hwcr').split(':');const p=window.PK&&PK[k]||(typeof PK!=='undefined'?PK[k]:null);if(!p){el.remove();return}const h=hwCredit(p,+j);if(h)el.outerHTML=h.trim();else el.remove()});document.querySelectorAll('[data-art^="'+f+'|"]').forEach(el=>{const k=el.getAttribute('data-art'),fn=ARTR.get(k);if(!fn)return;let h;try{h=fn()}catch(e){return}el.outerHTML=h})}
+/* (JD, Dec 26 11:16: a photo in the list, none in its details or full screen) a picture built before its market's photo list arrived, and put
+   on the page after, is drawn again with its photo as it goes on */
+function artFresh(n){const L=n.matches('[data-art]')?[n]:n.querySelectorAll('[data-art]');for(const el of L){const k=el.getAttribute('data-art'),f=k.slice(0,k.indexOf('|')),fn=ARTL[f]&&ARTR.get(k);if(!fn)continue;let h;try{h=fn()}catch(e){continue}if(h.indexOf('data-art=')<0)el.outerHTML=h}}
 async function imgPrep(){
  if(imgLive('pokemon')&&imgHost('pokemon')==='vendor'&&!PKTD){try{PKTD=await load('data/art/pk_tcgdex.json')}catch(e){PKTD={}}}}
 const imgFile=x=>String(x).replace(/[^A-Za-z0-9._-]/g,'_');
@@ -11820,11 +11855,11 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
  d=svgU(d);gen=svgU(gen);
  let h=gen.replace(/^<div class="/,'<div class="hasdrw ').replace(/<\/div>\s*$/,`<span class="drwov" aria-hidden="true">${d.replace('class="gbox"','class="drw"')}</span></div>`);
  if(m==='real'&&url&&!(src&&imgOff(mk,src))){const sf=url.startsWith('sf:')?url.slice(3).split('|'):null;
-  /* (JD, Dec 20 eve) no flash: a picture already seen draws at once with no drawing under it; a new one loads hidden over its drawing and swaps in when it arrives; one that failed is not asked for again, so its drawing just shows */
+  /* (JD, Dec 20 eve) no flash: a picture already seen draws at once with no drawing under it; a new one shows the loading tile until it arrives; one that failed is not asked for again, so its drawing just shows */
   const fu=url;if(!sf){url=thumbUrl(url);/* (JD, Dec 23 flash) a picture with no small copy on the CDN is asked for full size straight away the next time it is drawn, so it is ready at once (it showed its drawing again on the item page and on swipe back) */if(url!==fu&&window.__ckfb&&window.__ckfb.has(url))url=fu}
   if(!sf&&window.__ckbad&&window.__ckbad.has(url))return h;
-  if(!sf){const ok=(window.__ckok||(window.__ckok=new Set())).has(url);h=h.replace('class="hasdrw ',`class="hasdrw ${ok?'rok':'rld'} `)}
-  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" decoding="async" referrerpolicy="no-referrer" onload="this.parentNode.classList.add('rok')" onerror="this.remove()"></div>`:`<img class="rimg" ${(window.__ckok&&window.__ckok.has(url))?'src':'data-src'}="${esc(url)}"${fu!==url?` data-full="${esc(fu)}"`:''} alt=""${(window.__ckok&&window.__ckok.has(url))?' decoding="sync"':' decoding="async"'}${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="__ckOK(this)" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'',F=this.dataset.full;if(F&&s!==F&&s.indexOf('/thumbs/')>0){(window.__ckfb||(window.__ckfb=new Set())).add(s);this.src=F;return}if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);var p=this.parentNode;if(p)p.classList.remove('rld');this.remove()"></div>`)}
+  {const ok=!sf&&(window.__ckok||(window.__ckok=new Set())).has(url);h=h.replace('class="hasdrw ',`class="hasdrw ${ok?'rok':'rld'} `)}
+  h=h.replace(/<\/div>\s*$/,sf?`<img class="rimg" data-sf="${esc(sf[0]+'|'+sf[1])}"${sf[2]?' data-big="1"':''} alt="" decoding="async" referrerpolicy="no-referrer" onload="__ckOK(this)" onerror="__ckNo(this)"></div>`:`<img class="rimg" ${(window.__ckok&&window.__ckok.has(url))?'src':'data-src'}="${esc(url)}"${fu!==url?` data-full="${esc(fu)}"`:''} alt=""${(window.__ckok&&window.__ckok.has(url))?' decoding="sync"':' decoding="async"'}${/^https:\/\/(assets\.tcgdex|cards\.scryfall)/.test(url)?' referrerpolicy="no-referrer"':''} onload="__ckOK(this)" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'',F=this.dataset.full;if(F&&s!==F&&s.indexOf('/thumbs/')>0){(window.__ckfb||(window.__ckfb=new Set())).add(s);this.src=F;return}if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);__ckNo(this)"></div>`)}
  return h}
 /* (JD, Dec 20 eve) no flash on re-render: a real picture inserted again (cached HTML, back navigation) is marked ready before the screen
    paints if the browser already has it, so its drawing never shows for a frame */
@@ -11837,7 +11872,7 @@ function imgShow(gen,mk,draw,url,src){const m=imgMode(mk);if(m==='generic'||!dra
 window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
  const vis=r=>r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
  const start=i=>{const s=i.getAttribute('data-src');if(!s)return;i.removeAttribute('data-src');busy++;const tk={d:0};const fin=()=>{if(tk.d)return;tk.d=1;busy--;F.delete(i);pump()};
-  i.__lztk=tk;F.add(i);i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true});setTimeout(fin,15000);i.src=s};
+  i.__lztk=tk;F.add(i);i.addEventListener('load',fin,{once:true});i.addEventListener('error',fin,{once:true});setTimeout(()=>{if(!tk.d&&i.parentNode)i.parentNode.classList.remove('rld');fin()},15000);i.src=s};
  /* (JD, Dec 22 "still an image load problem") a picture taken off the page while it was still loading (a list redrawn for another
     trend, a page left) gave up its place only when it finished: on a slow connection the new rows waited behind the old list's
     pictures and came in blank. Such a picture now stops loading and frees its place at once */
@@ -11877,7 +11912,7 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
     starts being drawn, its waiting pictures are queued directly */
  document.addEventListener('contentvisibilityautostatechange',e=>{if(e.skipped||!e.target||!e.target.querySelectorAll)return;e.target.querySelectorAll('img.rimg[data-src]').forEach(i=>{if(!i.__lzw)watch(i);want(i,false)})},true);
  return {watch,scan,recheck,stats:()=>({queued:Q.length,busy})}})();
-{const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart,.trbig',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
+{const ok=()=>window.__ckok||(window.__ckok=new Set()),BIG='.ghead>.hasdrw,.ppart,.dtgart,.zart,.trbig',full=i=>{const F=i.getAttribute('data-full');if(!F||i.getAttribute('src')===F||!i.closest(BIG))return;
   if(ok().has(F)){i.setAttribute('decoding','sync');i.src=F;return}const P=new Image(),sw=()=>{ok().add(F);if(i.isConnected&&i.getAttribute('src')!==F){i.setAttribute('decoding','sync');i.src=F}};P.src=F;
   /* (JD, Dec 23 flash on the item page) the full-size picture replaces the small one only once it is decoded, off the main thread, so the swap never paints a blank frame */
   if(P.decode)P.decode().then(sw,()=>{if(P.naturalWidth)sw()});else P.onload=sw},
@@ -11905,7 +11940,7 @@ window.CKLZ=(()=>{const MAX=10,Q=[],F=new Set();let busy=0;
   for(const at of [...o.attributes])if(!n.hasAttribute(at.name))o.removeAttribute(at.name);for(const at of n.attributes)if(o.getAttribute(at.name)!==at.value)o.setAttribute(at.name,at.value);
   n.__ckx=1;o.__ckre=1;n.replaceWith(o);return o};
  new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes){if(n.nodeType!==1)continue;if(n.matches&&n.matches('img.rimg'))park(n);else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(park)}
-  for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.isConnected)continue;if(n.matches&&n.matches('img.rimg'))up(reuse(n));else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(i=>up(reuse(i)))}}).observe(document.documentElement,{subtree:true,childList:true})}
+  for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!n.isConnected)continue;artFresh(n);if(!n.isConnected)continue;if(n.matches&&n.matches('img.rimg'))up(reuse(n));else if(n.querySelectorAll)n.querySelectorAll('img.rimg').forEach(i=>up(reuse(i)))}}).observe(document.documentElement,{subtree:true,childList:true})}
 const gameSrc=a=>String(a[5]).startsWith('tgdb:')?'tgdb':'libretro';
 const imgPal=a=>Array.isArray(a)&&typeof a[1]==='string'&&a[1][0]==='#'?a:null;
 function obj(g,p,big,i){const mk=gmOf(p),f=i!=null?artReady(mk,p.key):'',A=IMGART[mk],a=i!=null&&A&&A[p.key]&&A[p.key][i];return artTag(imgShow(objD(g,p,big,i),mk,()=>gbox(g,p,i??0,a||null),a&&imgBase()?`${imgBase()}/games/${p.key}/${i}.webp`:null,a?gameSrc(a):null),f,()=>obj(g,p,big,i))}
@@ -12827,7 +12862,7 @@ const la=[],lb=[];
  <div class="ctlrow"><div class="gc">${MSW('')}</div>
  <div class="gp pills" role="group" aria-label="${rt?'Who is reviewing':'Edition and condition'}">${pills}</div></div></div>
  ${L2HB||!rt/* (JD, Dec 19) no Join bar on an item: the board's I want this / Sell Mine do it */?'':`<button type="button" class="joinrow${rt?' rt':''}" data-join="item" data-jt="${esc(o.title)}"><span class="jt"><b>${rt?'Add your review':'Join this market'}</b><small>${rt?'Say what you think':'Post a <em class="jbid">want</em> or <em class="joff">sell</em>'}</small></span><i aria-hidden="true">＋</i></button>`}<div class="book${n>L2MIN?' l2on':''}${L2HB?'':' bkdon'}" style="--mka:${MK[0]};--mkb:${MK[1]}"><div class="bkh${L2HB?' hb':''}">${L2HB?`<button type="button" class="bkb a" data-act="a">${rt?'Good Stuff':'I want this'}</button>`:''}<div class="ka">${rt?'Good Stuff':'Wants'}<small>${rt?`${PN} review${PN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Highest first'}</small></div>${L2HB?'':`<button type="button" class="bkd a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>`}
- ${rt?`<div class="spine"><small>Split</small><b>${PN+' / '+NN}</b></div>`:(()=>{const n=st.mapCtx?(st.mapCtx.wants||[]).length+(st.mapCtx.offers||[]).length:0;return `<div class="spine smap"><button type="button" class="mapcta" data-mapit="1" aria-label="Map ${n} want${n===1?'':'s'} and sellers">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span> ${n?`<i>${n}</i>`:''}</button></div>`})()}
+ ${rt?`<div class="spine"><small>Split</small><b>${PN+' / '+NN}</b></div>`:(()=>{const n=st.mapCtx?(st.mapCtx.wants||[]).length+(st.mapCtx.offers||[]).length:0;/* (JD, Dec 26) nothing posted, nothing to map: no Map button */if(!n)return '<div class="spine smap"></div>';return `<div class="spine smap"><button type="button" class="mapcta" data-mapit="1" aria-label="Map ${n} want${n===1?'':'s'} and sellers">${MAPIC.replace('width="14" height="14"','width="16" height="16"')}<span>Map</span> <i>${n}</i></button></div>`})()}
  ${L2HB?'':`<button type="button" class="bkd b" data-act="b"><b>${rt?negWord(o.cat):'Sell Mine'}</b><span>${rt?'Something bug you? Say so':'Place a sell'}</span></button>`}<div class="r kb">${rt?negWord(o.cat):'Sellers'}<small>${rt?`${NN} review${NN===1?'':'s'}<span class="hint">. Most agreed first</span>`:'Lowest first'}</small></div>${L2HB?`<button type="button" class="bkb b" data-act="b">${rt?negWord(o.cat):'Post an Offer'}</button>`:''}${n>L2MIN?L2BAR:''}</div><div class="lvls two"><div class="lvcol ca" tabindex="0" aria-label="${rt?'Reviews that recommend it':'Wants'}, scroll for more">${la.join('')}</div><div class="lvcol cb" tabindex="0" aria-label="${rt?'Reviews that don\'t recommend it':'Sellers'}, scroll for more">${lb.join('')}</div></div><div class="lvgrab" aria-hidden="true"><i></i></div><p class="lvmore">${rt?`${L.length} recommend, ${Rt.length} don't`:`${L.length} want${L.length===1?'':'s'}, ${Rt.length} offer${Rt.length===1?'':'s'}`}</p></div>
  <details class="mdet"><summary>About this ${o.aboutLabel||(o.thumbKind==='pin'?'machine':o.thumbKind==='car'?'model':o.thumbKind==='fk'?'Pop':'game')}</summary><div class="facts">${o.facts.map(([k,v])=>`<div><p>${k}</p><b>${esc(v)}</b></div>`).join('')}</div>${o.rels||''}</details>
 ${L2HB?'':`<div class="deal"><button class="a" data-act="a"><b>${rt?'Good Stuff':'I want this'}</b><span>${rt?'Like something? Say so':'Post a want'}</span></button>
@@ -14950,7 +14985,7 @@ const tcseCol=x=>{const h=hash((x.s&&x.m.sid(x.s))||x.line||x.id)%360;return [h,
 const tcPhoto=x=>{if(x.cs)return '';const mk=x.m.key==='mtg'?'mtsealed':'pksealed',b=imgBase();if(imgMode(mk)!=='real'||!b)return '';return `${b}/${x.m.key==='mtg'?'mtg':'pokemon'}-sealed/${encodeURIComponent(x.id)}.webp`};
 function tcBox(x,big){const [h1,h2]=tcseCol(x),sh=PKSHAPE[x.k]||'col',code=x.s?x.m.code(x.s):'',lbl=sh==='case'?'CASE':esc(code.slice(0,5));
  let u=tcPhoto(x),cl='';if(u&&window.__ckbad&&window.__ckbad.has(u))u='';const ok=!!(u&&window.__ckok&&window.__ckok.has(u));if(u)cl=' hasdrw pkphoto '+(ok?'rok':'rld');
- const im=!u?'':`<img class="rimg" ${ok?'src':'data-src'}="${esc(u)}" alt="" decoding="${ok?'sync':'async'}" onload="__ckOK(this)" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'';if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);var p=this.parentNode;if(p)p.classList.remove('rld');this.remove()">`;
+ const im=!u?'':`<img class="rimg" ${ok?'src':'data-src'}="${esc(u)}" alt="" decoding="${ok?'sync':'async'}" onload="__ckOK(this)" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'';if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);__ckNo(this)">`;
  return `<div class="pkbxw${big?' big':''}${cl}" role="img" aria-label="${esc(tcseTitle(x))}, ${esc(x.k.toLowerCase())}"><i class="pkbx s-${sh}" style="--g1:hsl(${h1} 52% 60%);--g2:hsl(${h2} 48% 40%)"><b>${lbl}</b>${sh==='upc'?'<s></s>':''}${sh==='cset'?'<u></u><u></u>':''}</i>${big?`<em>${x.cs?'SET':'SEALED'}</em>`:''}${im}</div>`}
 const tcseHref=x=>'#'+x.m.p+'-'+x.id;
 const tcseCard=x=>`<a class="fkcard pksecard" href="${tcseHref(x)}" aria-label="${esc(tcseTitle(x))}">${tcBox(x)}<small><b>${esc(x.cs?'Complete set':x.n)}</b>${money(tcseMarket(x,0).fair)}</small></a>`;
@@ -15372,7 +15407,7 @@ function otObj(c,big,ei){return imgShow(otObjD(c,big,ei),'otcg',()=>otDraw(c),ot
 const otsCol=x=>{const h=hash(x.g.s+x.s.id)%360;return [h,(h+38)%360]};
 function otBox(x,big){const [h1,h2]=otsCol(x),sh=OTSK[x.k]||'col',lbl=sh==='case'?'CASE':esc((x.s.code||x.g.n).slice(0,5).toUpperCase());
  let u=imgMode('otcg')==='real'?otUrl(x):null,cl='';if(u&&window.__ckbad&&window.__ckbad.has(u))u='';const ok=!!(u&&window.__ckok&&window.__ckok.has(u));if(u)cl=' hasdrw pkphoto '+(ok?'rok':'rld');
- const im=!u?'':`<img class="rimg" ${ok?'src':'data-src'}="${esc(u)}" alt="" decoding="${ok?'sync':'async'}" onload="__ckOK(this)" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'';if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);var p=this.parentNode;if(p)p.classList.remove('rld');this.remove()">`;
+ const im=!u?'':`<img class="rimg" ${ok?'src':'data-src'}="${esc(u)}" alt="" decoding="${ok?'sync':'async'}" onload="__ckOK(this)" onerror="var C=window.CK_IMG||{},s=this.getAttribute('src')||'';if(C.alt&&C.b0&&s.indexOf(C.b0)===0&&!this.dataset.alt){this.dataset.alt=1;C.base=C.alt;this.src=C.alt+s.slice(C.b0.length);return}(window.__ckbad||(window.__ckbad=new Set())).add(s);__ckNo(this)">`;
  return `<div class="pkbxw${big?' big':''}${cl}" role="img" aria-label="${esc(x.t)}, ${esc(x.k.toLowerCase())}"><i class="pkbx s-${sh}" style="--g1:hsl(${h1} 52% 60%);--g2:hsl(${h2} 48% 40%)"><b>${lbl}</b></i>${big?'<em>SEALED</em>':''}${im}</div>`}
 const otPic=(x,big,ei)=>x.kd==='p'?otBox(x,big):otObj(x,big,ei);
 const otCardL=c=>`<a class="fkcard tccardl" href="${otHref(c)}" aria-label="${esc(c.t)}, ${esc(otSub(c))}">${otObj(c)}<small>${esc(c.s.n)}, ${money(otMarket(c,TCNM,0).fair)}</small></a>`;
@@ -16944,7 +16979,7 @@ async function openPost(ctx){
    if(ctx.item&&!ctx.finder&&f.cond>=0&&f.cond!==st.cond)st.cond=f.cond;if(ctx.item&&!ctx.finder&&ctx.eds)st.ed=f.ed;
    box.hidden=true;if(E)toast('Changes saved');const y=scrollY;route().then(()=>{scrollTo(0,y);if(!E)celebratePost(NP,passed?[]:cross)})};
    /* (JD, Dec 23 20:20) a price change that meets the other side gets the same Inquire card; Inquire takes the old post off the board while it's held */
-   if(crossAll.length){openCross({np:NP,rows:crossAll,art:ctx.art||ctx.thumb||'',post:fin,held:E?()=>{const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0){st.posts.splice(ix,1);savePosts();if(BAND)BAND.mcache=null}}:null});return}
+   if(crossAll.length){openCross({np:NP,rows:crossAll,art:ctx.art||itTh(ctx.href||location.hash,ctx.thumb),post:fin,held:E?()=>{const ix=st.posts.findIndex(p=>p.id===E.id);if(ix>=0){st.posts.splice(ix,1);savePosts();if(BAND)BAND.mcache=null}}:null});return}
    fin()};
  };
  const close=()=>{box.hidden=true};
@@ -18293,12 +18328,13 @@ function pcN(v){return ` style="--n:${String(v||'').length||1}"`}
   for(;e!==S;e=e.parentElement)for(const x of e.parentElement.children)if(x!==e&&x!==own&&!x.matches('.sheethd,.sheetft,.gltot')&&!(own&&x.contains(own)))x.classList.add('ffade')};
  document.addEventListener('focusin',e=>{count();fade(e.target);ring(e.target)});document.addEventListener('focusout',clear);
  for(const k of['input','click'])document.addEventListener(k,()=>requestAnimationFrame(count),true)})();
-/* THE ITEM'S OWN PICTURE at the top of the forms (JD, Dec 26): post, review, add to collection, add to a basket. The plain chip shows until it
+/* THE ITEM'S OWN PICTURE at the top of the forms (JD, Dec 26): post, review, add to collection, add to a basket, what is waiting in the basket, the price check. The plain chip shows until it
    arrives and stays when there is none. The filled box itself is kept and put back when a form redraws, so the picture never blinks */
-let ITN=null;
+const ITK=new Map();
 function itTh(h,chip){let ref='';try{ref=/^#/.test(h||'')?hrefRef(h)||'':h||''}catch(e){}return ref?`<span class="bkth ith" data-ith="${esc(ref)}">${chip||''}</span>`:chip||''}
-new MutationObserver(()=>{const el=document.querySelector('#intm .ith');if(!el)return;const ref=el.dataset.ith;if(ITN===el)return;if(ITN&&ITN.dataset.ith===ref){el.replaceWith(ITN);return}
- trInfo([{ref}]).then(I=>{const a=I[ref]&&I[ref].art,now=document.querySelector('#intm .ith');if(!a||!now||now.dataset.ith!==ref)return;now.innerHTML=svgU(a);now.classList.add('got');ITN=now})}).observe(document.getElementById('intm'),{childList:true});
+new MutationObserver(()=>{const E=[...document.querySelectorAll('#intm .ith:not(.got)')],need=[];
+ E.forEach(e=>{const k=ITK.get(e.dataset.ith);if(!k)need.push({ref:e.dataset.ith});else e.replaceWith(k.isConnected?k.cloneNode(true):k)});if(!need.length)return;
+ trInfo(need).then(I=>document.querySelectorAll('#intm .ith:not(.got)').forEach(e=>{const ref=e.dataset.ith,a=I[ref]&&I[ref].art;if(!a)return;e.innerHTML=svgU(a);e.classList.add('got');ITK.delete(ref);ITK.set(ref,e);if(ITK.size>40)ITK.delete(ITK.keys().next().value)}))}).observe(document.getElementById('intm'),{childList:true});
 function flowHTML(F,th){if(!F)return '';const S=FLSTEPS(F.trade),k=Math.min(F.idx,4);
  const btn=a=>a.href?`<a class="fb ${a.c}" href="${a.href}">${esc(a.l)}</a>`:`<button type="button" class="fb ${a.c}" ${a.d}>${esc(a.l)}</button>`;
  const ih=th.about&&!th.about.gen&&th.about.itemHref||'',mk=ih&&!/^#(u|post)-/.test(ih)?`<a class="fb sec flmk" href="${ih}">Go to this market</a>`:'';
@@ -18399,7 +18435,7 @@ ${th&&!DK?'':msw}${false/* (JD, Dec 20) Done Deals is the same list, filtered: n
    document.addEventListener('focusout',e=>{if(!ph()||!app.querySelector('.w.inroom'))return;if(!/TEXTAREA|INPUT/.test(e.target.tagName))return;setTimeout(()=>{if(!document.activeElement||!/TEXTAREA|INPUT/.test(document.activeElement.tagName))scrollTo(0,0)},60)});
    if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(ph()&&app.querySelector('.w.inroom')&&visualViewport.height>innerHeight*.85&&scrollY)scrollTo(0,0)});
    /* (JD, Dec 20 eve) tapping the message field on a phone: once the keyboard is up, bring the field (and the latest messages) into view */
-   const showField=()=>{const c=$('#compose'),v=window.visualViewport;if(!c||!ph()||!app.querySelector('.w.inroom'))return;const r=c.getBoundingClientRect(),vb=v?v.offsetTop+v.height:innerHeight,vt=v?v.offsetTop:0;
+   const showField=()=>{const c=$('#compose'),{top:vt,bot:vb}=ckVis();if(!c||!ph()||!app.querySelector('.w.inroom'))return;const r=c.getBoundingClientRect();
     if(r.bottom>vb-4)scrollBy(0,Math.round(r.bottom-vb+8));else if(r.top<vt)scrollBy(0,Math.round(r.top-vt-8));const mb=$('#msgs');if(mb)mb.scrollTop=mb.scrollHeight};
    document.addEventListener('focusin',e=>{if(!ph()||!e.target||e.target.id!=='cmsg')return;[120,320,600].forEach(t=>setTimeout(showField,t))});
    if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(document.activeElement&&document.activeElement.id==='cmsg')requestAnimationFrame(showField)})}}}
@@ -19484,6 +19520,11 @@ const INNER='#band .mppanel,.book .lvcol,.pfh>.pfscroll';
   if(!(typing()&&cur&&h<cur&&w===lastW)&&h>200)R.setProperty('--ckvh',h+'px');lastW=w;const hd=document.querySelector('body>header');if(hd&&hd.offsetHeight)R.setProperty('--ckhd',hd.offsetHeight+'px')};
  set();addEventListener('resize',set);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{set();kick()});addEventListener('pageshow',set);setTimeout(set,400);
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())set()},350),true)})();
+/* WHAT THE KEYBOARD LEAVES IN VIEW (JD, Dec 26 11:16): one answer for everything that needs it. At times the Claude app shortens the whole page
+   to end at the keyboard, and iPhone then takes the keyboard off its own measure a second time (455 tall page, 66 reported): the
+   page's own edge is right then (cut). Otherwise the visible area is what the phone reports */
+window.ckVis=(()=>{let W=innerWidth,F=innerHeight;const full=()=>{if(innerWidth!==W){W=innerWidth;F=0}return F=Math.max(F,innerHeight)};addEventListener('resize',full);
+ return ()=>{const v=window.visualViewport,cut=full()-innerHeight>120;return cut||!v?{top:0,bot:innerHeight,cut}:{top:v.offsetTop,bot:v.offsetTop+v.height,cut}}})();
 /* (JD, Dec 18: covers flickered on a page change) a picture of the page is a copy of it, and the cover drawings inside name their
    own shading and clip shapes; two copies with the same names borrow each other's parts until one goes. Each picture gets its own names */
 let ckPicN=0;
@@ -21397,10 +21438,10 @@ async function openCollAddItem(coll,done,fromSess,back){
   return `<div class="mkph"><button type="button" class="mkback" data-back="1" aria-label="Back to all markets">${ICHEV(-1)}</button><span>${esc(K[1])}</span></div><div class="mklist">${f.view==='hw'?'':`<button type="button" class="mkrow all" data-kind-all="${f.view}"><span><b>Search all ${esc(K[1].toLowerCase())}</b><small>${esc(K[2])}</small></span>${CHEV}</button>`}${groups.map(([g,cs])=>`<p class="mkgl">${esc(g)}</p>${cs.map(c=>row(c)).join('')}`).join('')}</div>`};
  const SS=bkSess(coll),TWO=!coll.onAdd,PH=matchMedia('(max-width:760px)').matches;
  const tray=()=>{const n=SS.items.length;return `<aside class="adbr" aria-label="Added to ${esc(coll.name)}"><div class="adbrh"><b>${n?`${n} ${n===1?'Item':'Items'} Added to Basket`:'Nothing added yet'}</b>${n&&PH?`<button type="button" class="adbtg" data-adbtg="1" aria-expanded="${!st.adbShut}">${st.adbShut?'Show':'Hide'}</button>`:''}</div>
-  ${n&&PH&&st.adbShut?'':`<div class="adbrl">${n?SS.items.map((x,k)=>`<div class="bksr"><span class="bksth">${x.thumb||''}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond,(x.photos||[]).length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Take ${esc(x.t)} off">×</button></div>`).join(''):`<p class="small adbe">Search ${PH?'above':'on the left'}, pick an item, set it and tap Add. It lands here.</p>`}</div>`}</aside>`};
+  ${n&&PH&&st.adbShut?'':`<div class="adbrl">${n?SS.items.map((x,k)=>`<div class="bksr"><span class="bksth">${(x.photos||[]).length?`<span class="bkth"><img src="${x.photos[0]}" alt=""></span>`:itTh(x.ref,x.thumb)}</span><span class="bkst2"><b>${esc(x.t)}</b><small>${esc([x.sub,x.cond,(x.photos||[]).length?x.photos.length+' photo'+(x.photos.length===1?'':'s'):'',x.note].filter(Boolean).join(', '))}</small></span><button type="button" class="mpi x" data-srm="${k}" aria-label="Take ${esc(x.t)} off">×</button></div>`).join(''):`<p class="small adbe">Search ${PH?'above':'on the left'}, pick an item, set it and tap Add. It lands here.</p>`}</div>`}</aside>`};
  const draw=()=>{addBackWatch();st.addBack=()=>openCollAddItem(coll,done,1);const n=SS.items.length,SAVE=coll.all?'Save':W?'Save and post wants':'Save and set the price';box.innerHTML=`<div class="sheet post mkpick${TWO?' adb':''}${W?' wbk':''}" role="dialog" aria-modal="true" aria-labelledby="ai-h"><div class="sheethd"><h2 id="ai-h">Add to ${esc(coll.name)}</h2><button type="button" class="x" data-close="1" aria-label="Close">×</button></div>
   ${TWO?'<div class="adbg"><div class="adbl">':''}
-  <div class="admkrow">${mkAddH(st.addMk)}${BSRCH('mkq','Search items or markets',f.q,'Search items or markets')}</div>
+  <div class="admkrow">${mkAddH(st.addMk)}${BSRCH('mkq','Search items',f.q,'Search items')}</div>
   ${st.addMk.size?`<div class="admkbar">${mkChipsH(st.addMk,AG)}</div>`:''}
   ${!coll.all&&!W&&!coll.onAdd&&stuffLive().some(i=>!(coll.items||[]).some(j=>j.ref===i.ref&&!j.sold))?`<button type="button" class="mkrow stfrom" data-stfrom="1"><span><b>From All my stuff</b><small>Pick items you already listed as yours</small></span>${CHEV}</button>`:''}
   <div class="mkcols one"><section class="mkpane" id="mkright">${right()}</section>${sugg.length?`<details class="mkpane sg mksg"><summary class="mkph"><span>Suggested for this basket <small>${sugg.length}</small></span>${ICHEV(1)}</summary><div class="mklist">${sugg.map(c=>row(c,new Set(sugg.map(x=>x.k)).size>1?KL[c.k]:'')).join('')}</div><p class="small mkwhy">${coll.all?'From what you collect':'From the name '+esc(coll.name)}${inB.size?' and what is already in it':''}.</p></details>`:''}</div>
@@ -21416,7 +21457,7 @@ async function openCollAddItem(coll,done,fromSess,back){
   r.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{f.view='kinds';r.innerHTML=right();bindRight();keepV()});
   r.querySelectorAll('[data-mk],[data-kind-all]').forEach(b=>b.addEventListener('click',keepV,true));
   r.querySelectorAll('[data-kind-all]').forEach(b=>b.onclick=()=>go(b.dataset.kindAll,''));
-  r.querySelectorAll('[data-fi]').forEach(b=>b.onclick=async()=>{const it=FI[+b.dataset.fi];if(!it)return;st.addRet=null;keepV();let c=null;try{c=await mpCtx(it.href)}catch(e){}
+  r.querySelectorAll('[data-fi]').forEach(b=>b.onclick=async()=>{const it=FI[+b.dataset.fi];if(!it)return;/* a Magic card found by name covers all its printings: pick which one (JD, Dec 26) */if(!hrefRef(it.href)&&it.k==='j'){keepV();go('mtg',it.t);return}st.addRet=null;keepV();let c=null;try{c=await mpCtx(it.href)}catch(e){}
    openAddStage({ref:hrefRef(it.href),title:c?c.title:it.t,sub:c?c.sub:it.sub,conds:c?c.conds:null,thumb:c?c.thumb:''},coll,done)});
   r.querySelectorAll('[data-fimore]').forEach(b=>b.onclick=()=>{const y=r.scrollTop;f.lim+=30;r.innerHTML=right();bindRight();r.scrollTop=y});
   bindRows(r)};
@@ -23493,14 +23534,13 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
     (top = its offset + height) instead of from the layout bottom, which is hidden under the keyboard (JD, Dec 16) */
  /* (JD, Dec 18) some web views (the Claude app's viewer) never shrink the visible area for the keyboard: then the button sits
     just above the field being typed in, at the right edge, where it is always on screen */
- let FW=innerWidth,FH=innerHeight;
  const place=()=>{const v=window.visualViewport;const h=b.offsetHeight||40,a=document.activeElement;b.style.bottom='auto';
   /* (JD, Dec 20 night) a field that was closed with its pop-up can stay "focused" on iPhone: no Done pill for it */
   if(!isT(a)||!a.isConnected||!a.getClientRects().length){b.hidden=true;return}
   /* (JD, Dec 26 09:15 "between the native keyboard checkbox and the green done button always") at times the Claude app shortens the whole page
      to end at the keyboard: then Done goes at the page's bottom edge, midway between the dialog's own buttons and the keyboard, and .kbfit
      (standard.css) keeps enough room under those buttons for it */
-  const w=innerWidth;if(w!==FW){FW=w;FH=0}FH=Math.max(FH,innerHeight);const cut=FH-innerHeight>120&&(!v||v.height>=innerHeight*.86);
+  const {cut}=ckVis();
   document.documentElement.classList.toggle('kbfit',cut);
   if(cut){const S=a.closest('.sheet,.dsheet'),ft=S&&S.querySelector('.sheetft'),B=ft?Math.max(...[...ft.querySelectorAll('button,a')].map(x=>x.getBoundingClientRect().bottom),0):0,gap=innerHeight-B;
    b.style.top=Math.max(8,Math.round(B>0&&gap>=h&&gap<h*3?B+(gap-h)/2:innerHeight-h-10))+'px';return}
@@ -23519,7 +23559,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
  setInterval(()=>{if(!b.hidden)place()},600);
  addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true});document.addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true,capture:true});
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isT(document.activeElement)){b.hidden=true;document.documentElement.classList.remove('kbfit')}},80));
- addEventListener('resize',()=>{if(b.hidden){if(innerWidth!==FW){FW=innerWidth;FH=0}FH=Math.max(FH,innerHeight)}else place()});
+ addEventListener('resize',()=>{if(!b.hidden)place()});
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(!b.hidden)place()});visualViewport.addEventListener('scroll',place)}
  b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('mousedown',e=>e.preventDefault());
  b.onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();b.hidden=true}})();
@@ -23560,7 +23600,7 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
     chase (iOS panned again, the pop-up moved again) that left it above the screen. Nor is a keyboard assumed when the web view
     does not report one. Only the pop-up's own scrolling list (and, on pages, the page) is moved, and only when the keyboard is
     reported and the field is really hidden */
- const band=()=>{if(!V)return null;const top=V.offsetTop,h=V.height;if(full()-h<120)return null;return {top,bot:top+h}};
+ const band=()=>{if(!V)return null;const {top,bot}=ckVis();return full()-(bot-top)<120?null:{top,bot}};
  const fit=ov=>{};
  const unfit=()=>{const o=fitted;fitted=null;if(!o)return;o.classList.remove('ckkb');['top','bottom','height','--kbvh'].forEach(k=>o.style.removeProperty(k))};
  const fixedIn=el=>{for(let e=el.parentElement;e&&e!==document.body;e=e.parentElement)if(getComputedStyle(e).position==='fixed')return true;return false};
