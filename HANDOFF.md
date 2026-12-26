@@ -4454,3 +4454,6 @@ JD: "The green and red on reviews in both dark and light mode needs to change", 
 
 ### Dec 25 15:45 (UI chat) — phone board text one step smaller (artifact 1798235134-07ef)
 JD: "One step lower on mobile l2 font all light and dark". Phone market board only: price 15 to 14, name / miles / condition 12 to 11, headings 13 to 12, Map 12.5 to 11.5, footer figures 20 to 19. Initials stay 10. Reviews board and desktop unchanged. Check: dec25/board11.
+
+### Dec 25 19:22 (UI chat) — picked look for This market / Reviews; smaller reviews text (artifact 1798248125-29af)
+JD: "Yes" (reviews board one step smaller), "we show if reviews is selected but don't show if markets is selected. Fix that" and "a way to show that the items in explore section is selected such as a border (also if market is selected) - mock up". The first two are built, the last is mocked. See NEW_CHAT.md section 5. Checks: new dec25/switch, dec25/revcolors, dec16/swipeback.
