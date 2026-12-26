@@ -4484,3 +4484,6 @@ See NEW_CHAT.md section 5. Checks: dec25 titledesc, ring, faint, fields, pricefo
 
 ### Dec 26 09:28 (UI chat) — item picture in forms, picked tile, Done, $ in Set Ref Price (artifact 1798298928-809f)
 See NEW_CHAT.md section 5. Checks: dec26_top, dec26_done, dec25 explore, switch, fields, ring, titledesc, pricefocus; dec24/refprice; dec16 kbdone, push, swipeback. Not seen on JD's phone: Done and the autocorrect fix.
+
+### Dec 26 10:37 (UI chat) — own posts, Expand all, console switch, L2 dock, picked tile (artifact 1798303063-dd85)
+See NEW_CHAT.md section 5. Checks: dec26_own, dec26_lines, dec26_dock, dec26_top, dec25 board11 and explore, dec16 mine, qty, l2live, sheetup, push, swipeback, dec19/cancelstay. Loading pictures: mockup only.

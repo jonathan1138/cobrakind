@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798298928-809f** (Dec 26 09:28, UI chat: item picture in forms, picked tile, Done between the buttons and the keyboard). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798303063-dd85** (Dec 26 10:37, UI chat: own posts marked, Expand all line, console switch, L2 dock, softer picked tile). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,6 +119,14 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 26 10:37** (version 1798303063-dd85).
+- **Your own posts on the board** (JD "5", `tools/mock/dec26/own_posts.py`): `.dpyou` filled tag, filled initials, ring on a photo (`--mine`); phone and computer. The Dec 19 frame rules and `dec19/mineshow.py` are gone. Check `dec26_own.py`.
+- **Expand all** shares one line with the A to Z switch or the search box above it (`cgEnhance` moves that control into `.cgbar`). Pages with neither (modern Genres, phone Eras / Types) keep it alone.
+- **Console page:** the Games / Consoles / Lots switch sits right under the breakdown, above Featured lots; the Consoles and Lots tabs are at least a screen tall. More room under Most items / A to Z, and above the sealed pages' chips (phones). Check `dec26_lines.py`.
+- **L2 card docks on the header's line** (was 2px below since Dec 17). Check `dec26_dock.py`.
+- **Picked Market / Explore tile:** 1px `--n-edge` (new token, #9199AC / #65718B). 
+- **OPEN: loading pictures.** JD's 10:20 video: the drawing shows, flips to the photo, and the item header jumps (`.ghead>.hasdrw.rok` has a different box from the drawing's). Mockup sent: `tools/mock/dec26/loading.py`, five looks; wait for his pick. Plan: style `.hasdrw.rld` (every picture through `imgShow`, and `.pkphoto`) with the pick, give `.rld` the same box as `.rok`, show the drawing only when there is no photo or it fails; then go through all picture places.
 
 **Dec 26 09:28** (version 1798298928-809f).
 - **Item picture at the top of the forms** (post, review, add to collection, add to a basket): `itTh(ref or href, chip)` near `pcN`; filled through `trInfo`, the plain chip stays as fallback, and the filled node is put back on each redraw.

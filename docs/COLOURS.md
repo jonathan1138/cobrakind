@@ -13,6 +13,7 @@ Every colour on every page comes from this list. Nothing else. Light and dark va
 | line | #DDE2EA | #2A354B | dividers; outlines only where nothing else separates |
 | t1 | #0E1524 | #E7E9EE | headings, figures, prices in lists, primary button fill |
 | px | #384052 | #E7E9EE | prices on the market board only (token --n-px; JD, Dec 25, option B) |
+| edge | #9199AC | #65718B | border of the picked Market / Explore tile only (token --n-edge; both greys were already here, as dark t2 and dark t3; JD, Dec 26) |
 | t2 | #4E576B | #9199AC | secondary text, labels, quiet figures (spread, this week) |
 | t3 | #6B7487 | #65718B | disabled, placeholders, ranks, arrows |
 

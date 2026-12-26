@@ -5,7 +5,7 @@ F=0
 def ok(n,v,x=''):
     global F
     if not v:F+=1;print('FAIL',n,x)
-T="(s=>{const p=document.createElement('i');p.style.color='var(--n-t2)';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return [...document.querySelectorAll(s)].filter(e=>!e.closest('[inert]')&&e.offsetWidth).map(e=>[e.textContent.trim().slice(0,20),e.classList.contains('on'),getComputedStyle(e).boxShadow.includes(c)])})('.brbar a.brbrowse,.brbar .brquick a')"
+T="(s=>{const p=document.createElement('i');p.style.color='var(--n-edge)';document.body.append(p);const c=getComputedStyle(p).color;p.remove();return [...document.querySelectorAll(s)].filter(e=>!e.closest('[inert]')&&e.offsetWidth).map(e=>[e.textContent.trim().slice(0,20),e.classList.contains('on'),getComputedStyle(e).boxShadow.includes(c)])})('.brbar a.brbrowse,.brbar .brquick a')"
 SM="m=>{document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m}"
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
