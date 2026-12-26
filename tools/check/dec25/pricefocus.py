@@ -4,7 +4,7 @@ F=0
 def ok(n,v,x=''):
     global F
     if not v:F+=1;print('FAIL',n,x)
-OP="[...document.querySelectorAll('.sheet.post>*,.sheet.post .pmq,.sheet.post .pmqh')].map(e=>[e.className,getComputedStyle(e).opacity])"
+OP="[...document.querySelectorAll('.sheet.post>*,.sheet.post .pmq,.sheet.post .pmqh')].map(e=>[e.className.replace(' ffade',''),getComputedStyle(e).opacity])"
 GEO="""()=>{const i=document.querySelector('#pprice'),b=i.parentElement,d=b.querySelector('span').getBoundingClientRect(),r=b.getBoundingClientRect(),c=getComputedStyle(i),k=document.createElement('canvas').getContext('2d');k.font=c.font;const t=i.value||'0',w=t.length*k.measureText('0').width,e=!i.value,x=e?r.left+parseFloat(c.paddingLeft):r.left+(r.width+12)/2-w/2;return {gap:+(x-d.right).toFixed(1),mid:+(((d.left+x+w)/2)-(r.left+r.width/2)).toFixed(1),h:r.height,y:r.y,frame:getComputedStyle(b).boxShadow,fs:c.fontSize,foc:document.activeElement===i}}"""
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])

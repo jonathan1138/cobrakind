@@ -4472,3 +4472,6 @@ JD: "Less padding / height on the quantity field". See NEW_CHAT.md section 5. Ch
 
 ### Dec 25 23:08 (UI chat) — price field spotlight (artifact 1798261699-d2ac)
 JD: "hard to tell we are there. Mock up a way to have visual focus there", then "Try 4". See NEW_CHAT.md section 5. Checks: new dec25/pricefocus, dec20/ticketkb, dec24/setcond, dec16/qty, dec16/swipeback. Not checked on a real iPhone: the drawn cursor and the hand-over to the phone's own cursor after the first digit.
+
+### Dec 25 23:30 (UI chat) — the field in use, every price box and dialog text field (artifact 1798263042-1540)
+See NEW_CHAT.md section 5. Checks: new dec25/fields, dec25/pricefocus, rate, buymsg, dec20/ticketkb, dec24/setcond, refprice, dec16/swipeback, push, err, err_light. Not opened: a live basket's own Lot price box (#bkask), sold for / paid boxes (pxCtl), profile and tag pop-up fields.
