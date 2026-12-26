@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>Keyboard test</title>
+<style>*{box-sizing:border-box}html,body{margin:0}body{font:15px/1.4 system-ui,-apple-system,sans-serif;background:#F4F6F9;color:#0E1524;min-height:1400px;padding:16px}
+#sh{position:fixed;inset:60px 0 0;background:#fff;border-radius:20px 20px 0 0;padding:14px 16px 0 56px;overflow:auto;border:1px solid #DDE2EA}
+h1{font-size:17px;margin:0 0 4px}p{margin:0 0 8px;color:#4E576B;font-size:13px}label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,textarea{font:16px system-ui;width:100%;padding:10px;border:1px solid #9199AC;border-radius:10px;background:#fff;color:#0E1524}
+pre{font:600 11px/1.45 ui-monospace,Menlo,monospace;background:#EDF0F5;border-radius:8px;padding:8px;margin:8px 0;white-space:pre-wrap;color:#0E1524}
+#ru{position:fixed;left:0;top:0;width:48px;height:0;z-index:5}#ru i{position:absolute;left:0;width:48px;border-top:1px solid #0E1524;font:600 11px/1 ui-monospace,Menlo,monospace;font-style:normal;padding:2px 0 0 3px}
+#pr{position:fixed;inset:0;pointer-events:none;visibility:visible}.sp{height:90px}
+#cd,#ce,#cf{position:fixed;right:8px;width:26px;height:26px;border-radius:50%;z-index:9;color:#fff;font:700 13px/26px system-ui;text-align:center;pointer-events:none}#cd{background:#8A5A00}#ce{background:#0F6E8C;right:40px}#cf{background:#0E1524;right:72px}</style></head><body>
+<div id="ru"></div><div id="pr"></div><div id="sh"><h1>Keyboard test</h1><p>Tap field 1 and take a screenshot. Close the keyboard, then the same for 2, 3 and 4.</p>
+<label>1. Letters, high up</label><input id="a"><pre class="o"></pre>
+<label>2. Message, middle</label><textarea id="b" rows="3">Hello</textarea><pre class="o"></pre>
+<label>3. Numbers, low</label><input id="c" inputmode="decimal"><pre class="o"></pre>
+<label>4. Low, no slide</label><textarea id="d" rows="2">Hello</textarea><pre class="o"></pre><div class="sp"></div></div>
+<div id="cd">A</div><div id="ce">B</div><div id="cf">C</div>
+<script>
+const R=document.getElementById('ru');for(let y=0;y<=950;y+=25){const i=document.createElement('i');i.style.top=y+'px';i.textContent=y;if(y%50)i.style.width='14px',i.textContent='';R.append(i)}
+let io='-',tt='-',n=0,F=innerHeight;const pr=document.getElementById('pr'),V=window.visualViewport,r=v=>Math.round(v*10)/10;
+const mk=()=>{const o=new IntersectionObserver(e=>{const x=e[0].intersectionRect;io=r(x.top)+'..'+r(x.bottom)+(e[0].rootBounds?' root '+r(e[0].rootBounds.top)+'..'+r(e[0].rootBounds.bottom):' no root');o.disconnect()},{threshold:[0,.5,1]});o.observe(pr)};
+addEventListener('touchend',e=>{const t=e.changedTouches[0];tt=r(t.clientY)+' screen '+r(t.screenY)},{passive:true,capture:true});
+const sf=(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;height:env(safe-area-inset-bottom);width:0';document.body.append(d);return()=>d.offsetHeight})(),dv=(()=>{const d=document.createElement('div');d.style.cssText='position:fixed;height:100dvh;width:0';document.body.append(d);return()=>d.offsetHeight})();
+let f0='-';document.addEventListener('focusin',e=>{const b=e.target.getBoundingClientRect();f0=r(b.top)+'..'+r(b.bottom)});
+document.getElementById('d').addEventListener('focus',e=>{e.target.style.opacity=0;setTimeout(()=>e.target.style.opacity='',60)});
+const up=()=>{F=Math.max(F,innerHeight);mk();const a=document.activeElement,b=a&&a.getBoundingClientRect?a.getBoundingClientRect():{top:0,bottom:0},s=document.getElementById('sh').getBoundingClientRect();
+ const t=`page ${innerHeight} was ${F} screen ${screen.height} dvh ${dv()} safe ${sf()}\nvisible ${r(V.height)} off ${r(V.offsetTop)} pageTop ${r(V.pageTop)}\nscroll ${r(scrollY)} body ${r(document.body.getBoundingClientRect().top)} client ${document.documentElement.clientHeight}\nsheet ${r(s.top)}..${r(s.bottom)} inner ${r(document.getElementById('sh').scrollTop)}\nfield now ${r(b.top)}..${r(b.bottom)} at tap ${f0}\nseen ${io}\ntouch ${tt}\nframe ${window!==top?'yes':'no'} saf ${/Safari\//.test(navigator.userAgent)?'yes':'no'}`;
+ document.querySelectorAll('.o').forEach(o=>o.textContent=t);
+ document.getElementById('cd').style.top=V.offsetTop+V.height-36+'px';document.getElementById('ce').style.top=innerHeight-36+'px';document.getElementById('cf').style.top=innerHeight-347-36+'px'};
+setInterval(up,250);up();</script></body></html>

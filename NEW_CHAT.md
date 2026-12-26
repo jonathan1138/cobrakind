@@ -120,6 +120,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
 
+**Dec 26 11:58, OPEN: Done is still not above the keyboard on JD's phone.** The "subtracted twice" explanation below is wrong. His 11:48 screenshot (app's top bar showing, message field in the offer dialog) puts Done about 204 px above its spot; the 11:16 one about 389. Most likely the phone slides the page up to show the field and doesn't report it (`visualViewport.offsetTop` 0), so anything fixed rides up. Don't guess again: the "Keyboard test" artifact (3d1bee89-efc2-4ba6-b8ed-7ad2ff4f8faa, source `tools/kbtest/index.html`) prints the real numbers with a ruler; waiting on JD's screenshots of its four fields. Also waiting: his pick for You get / You give (`tools/mock/dec26/trade_sides.py`, nothing built).
+
 **Dec 26 11:45** (versions 1798305435-5a4b and 1798307106-9744):
 - Loading pictures, JD picked 1 "Soft sweep": A PICTURE LOADING in `standard.css`. `.hasdrw.rld` takes the same box rules as `.rok` (`:is(.rok,.rld)`), `.rin` fades the tile off, `__ckNo` puts the drawing back when a photo fails or hangs 15 s. Reduce Motion: the light glows in place. Use `overflow:clip` there, not hidden (hidden changes the box height). Check `dec26_loading.py`.
 - Empty board: dotted boxes and Help grow white inside, grey outside; no Map button when nothing is posted (`dec26_empty.py`).
