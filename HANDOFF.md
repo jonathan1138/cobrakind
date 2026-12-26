@@ -4457,3 +4457,6 @@ JD: "One step lower on mobile l2 font all light and dark". Phone market board on
 
 ### Dec 25 19:22 (UI chat) — picked look for This market / Reviews; smaller reviews text (artifact 1798248125-29af)
 JD: "Yes" (reviews board one step smaller), "we show if reviews is selected but don't show if markets is selected. Fix that" and "a way to show that the items in explore section is selected such as a border (also if market is selected) - mock up". The first two are built, the last is mocked. See NEW_CHAT.md section 5. Checks: new dec25/switch, dec25/revcolors, dec16/swipeback.
+
+### Dec 25 19:46 (UI chat) — Market / Explore show what's picked (artifact 1798249572-0728)
+JD: "Build 1". See NEW_CHAT.md section 5. Found on the way: tapping a tile marked it but left Market marked until the page loaded; invisible before, fixed. Checks: new dec25/explore, dec25/switch, dec16 swipeback and push, dec19/exswipe, err, err_light.

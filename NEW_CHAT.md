@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798248125-29af** (Dec 25 19:22, UI chat: This market / Reviews look the same when picked). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798249572-0728** (Dec 25 19:46, UI chat: Market / Explore show what's picked). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -120,7 +120,9 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
 
-**Dec 25 19:22: the picked side of This market / Reviews** (version 1798248125-29af) has one look, `--n-s3` with a 1px `--n-t2` ring, in both modes. The phone reviews board is one step smaller, like the market board. Check: `tools/check/dec25/switch.py`. **Open:** how the picked Market / Explore tile shows (`a.brbrowse.on`, `.brquick a.on` are already set, with no look of their own); five ideas sent, `tools/mock/dec25/explore_selected.py`, waiting on JD's pick.
+**Dec 25 19:46: Market / Explore show what's picked** (version 1798249572-0728), idea 1 of `tools/mock/dec25/explore_selected.py`: the same look as This market / Reviews, one PICKED rule in `standard.css`. A tap moves the mark at once across the whole row (Market included), and the swipe back picture gets its own page's mark. Pages with no Market / Explore row on them, as before: the slow-loading "By genre / rarity / type / mint / color" kind (`viewBy`) and several Magic and Funko pages; JD was told. Check: `tools/check/dec25/explore.py`.
+
+**Dec 25 19:22: the picked side of This market / Reviews** (version 1798248125-29af) has one look, `--n-s3` with a 1px `--n-t2` ring, in both modes. The phone reviews board is one step smaller, like the market board. Check: `tools/check/dec25/switch.py`.
 
 **Dec 25 11:41: review colours** (version 1798220478-55f0; mock `tools/mock/dec25/review_colors_final.py`). Reviews have their own tokens: `--x-good` (#065431 / #71B898), `--x-bad` (#6E3B2A / #CE835F), `--x-badf` the Ugh button's fill (#6E3B2A / #83452E), `--x-badon` words on it. Used on the item's reviews, the market's Reviews tab, an open review, the review form and basket votes. `--x-up` / `--x-dn` are for prices, go buttons and Cancel only. Also: first row outlined in its side's colour, lower rows not faded, the verdict fits its column on phones. Check: `tools/check/dec25/revcolors.py`.
 
