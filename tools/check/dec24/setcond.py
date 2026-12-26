@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         go(pg,'#pkmn-base1-2',2800);pg.evaluate("document.querySelector('.dpc.dpme').click()");W(2500);a=pg.evaluate("(document.querySelector('.ppfacts .cdset')||{}).textContent");ph and pg.screenshot(path='/tmp/s4.png');pg.evaluate("document.querySelector('.ppfacts .cdset').click()");W(900);ck('[data-grk=raw]');ck('[data-grc="6"]');ck('[data-cdgo]');W(3000)
         b=pg.evaluate("(document.querySelector('.ppfacts .cdset')||{}).textContent")
         if a!='Set condition' or b!='Lightly played Change' or items(1)[0]['cond']!='Lightly played':F.append(('lot listing',ph,a,b,items(1),pg.evaluate("location.hash")))
-        go(pg,'#pkmn-base1-4',2800);pg.evaluate("document.querySelector('#app [data-act=b]').click()");W(900);pg.fill('#pprice','90000');ck('[data-go]');W(900);pg.evaluate("[...document.querySelectorAll('button,a')].filter(b=>/See your listing/.test(b.textContent)).pop().click()");W(3000)
+        go(pg,'#pkmn-base1-4',2800);pg.evaluate("document.querySelector('#app [data-act=b]').click()");W(900);pg.fill('#pprice','90000');pg.fill('[data-f=note]','Clean copy');ck('[data-go]');W(900);pg.evaluate("[...document.querySelectorAll('button,a')].filter(b=>/See your listing/.test(b.textContent)).pop().click()");W(3000)
         pg.evaluate("document.querySelector('.ppfacts .cdset').click()");W(1500);ck('[data-grk=raw]');ck('[data-grc="8"]');ck('[data-go]');W(1500);p=pg.evaluate("JSON.parse(localStorage.getItem('ck-posts'))")
         if [q['condName'] for q in p]!=['Heavily played']:F.append(('post',ph,p))
         go(pg,'#home',1500);print(ph);F+=[e for e in errs if 'PAGEERR' in e];ctx.close()

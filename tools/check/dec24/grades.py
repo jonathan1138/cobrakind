@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         pg.evaluate("document.querySelector('.ghead [data-c=\"2\"]').click()");pg.wait_for_timeout(900);pg.evaluate("document.querySelector('#app [data-act=b]').click()");pg.wait_for_timeout(900)
         go_=lambda:pg.evaluate("(b=>[b.textContent.trim(),b.disabled])(document.querySelector('#intm [data-go]'))")
         click=lambda s:(pg.evaluate("s=>document.querySelector('#intm '+s).click()",s),pg.wait_for_timeout(250))
-        pg.fill('#pprice','90000');pg.wait_for_timeout(200)
+        pg.fill('#pprice','90000');pg.fill('[data-f=note]','Clean copy');pg.wait_for_timeout(200)
         if go_()!=['Pick the grading company',True]:F.append(('needs company',go_()))
         opts=lambda:pg.evaluate("[...document.querySelectorAll('#intm [data-grg] option')].map(o=>o.textContent)")
         click('[data-gro=PSA]');o1=opts()

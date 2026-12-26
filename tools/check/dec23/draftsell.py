@@ -14,6 +14,7 @@ with sync_playwright() as pw:
         pg.evaluate("document.querySelector('#app .pfr [data-pfsell]').click()");pg.wait_for_timeout(1500)
         h=pg.evaluate("[(document.querySelector('#intm h2')||{}).textContent,(document.querySelector('#intm [data-drgo]')||{}).textContent]");print(' first sell',h)
         chk(h==['Review your listing','Save and continue'],('review',h))
+        pg.fill('#dren','Clean copy')
         pg.evaluate("document.querySelector('#intm [data-drgo]').click()");pg.wait_for_timeout(1200)
         h2=pg.evaluate("[(document.querySelector('#intm .sheet.issell h2')||{}).textContent,!!document.querySelector('#intm [data-bkpedit]')]");print(' then',h2)
         chk(h2[0] and h2[0].startswith('Sell') and h2[1],('sell sheet',h2))

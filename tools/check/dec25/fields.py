@@ -11,7 +11,7 @@ D=[('offer',f"openContact({X},{W0},'buy')",['#ctp','#ctm']),('counter',f"trCount
 ('tag',"bkAskTag()",['#tnv']),('ask',"ckAsk({title:'Rename this basket',input:'My basket'})",['#cka-i']),('job',"openJobPost({side:'hire',role:'plumber'})",['#jphead','#jppay']),
 ('addcoll',"openAddColl({ref:'g:n64:420',title:'Superman',sub:'N64',conds:null,kind:'Game'})",['#acnote'])]
 Q="""s=>{const i=document.querySelector(s),b=i.closest('.pprice,.jobpayin')||i,S=i.closest('.sheet'),c=getComputedStyle(i),pc=(()=>{const p=document.createElement('i');p.style.color='var(--pc)';S.append(p);const v=getComputedStyle(p).color;p.remove();return v})();
-const r={foc:document.activeElement===i,frame:getComputedStyle(b).boxShadow.includes(pc),fade:S.querySelectorAll('.ffade').length,dim:!!S.querySelector('.ffade')&&getComputedStyle(S.querySelector('.ffade')).opacity,self:(()=>{let e=i,o=1;while(e&&e!==S){o*=+getComputedStyle(e).opacity;e=e.parentElement}return o})()};
+const r={foc:document.activeElement===i,frame:b.matches('.pprice')?getComputedStyle(b).boxShadow.includes(pc):(e=>!!e&&getComputedStyle(e).outlineColor===pc)(i.closest('.ffr')),fade:S.querySelectorAll('.ffade').length,dim:!!S.querySelector('.ffade')&&getComputedStyle(S.querySelector('.ffade')).opacity,self:(()=>{let e=i,o=1;while(e&&e!==S){o*=+getComputedStyle(e).opacity;e=e.parentElement}return o})()};
 if(b.matches('.pprice')){const d=b.querySelector('span').getBoundingClientRect(),B=b.getBoundingClientRect(),k=document.createElement('canvas').getContext('2d');k.font=c.font;const w=i.value.length*k.measureText('0').width;r.gap=i.value?B.left+(B.width+12)/2-w/2-d.right:2;r.st=[...b.parentElement.querySelectorAll('.pstep')].map(e=>Math.sign(e.getBoundingClientRect().left-B.left))}return r}"""
 def test(pg,ph,n,sel):
     q=pg.locator(sel).first
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
             if not pg.locator('#gllp').count():pg.locator('[data-gllot]').first.click();pg.wait_for_timeout(600)
             test(pg,ph,'golive','#gllp');pg.evaluate("document.getElementById('intm').hidden=true");g.click();pg.wait_for_timeout(900)
             pg.locator('[data-glm]:not([data-glm=lot])').first.click();pg.wait_for_timeout(600);i=pg.locator('.glpin input').first
-            if i.count():i.focus();pg.wait_for_timeout(200);ok((ph,'piece price'),pg.evaluate("getComputedStyle(document.querySelector('.glpin:focus-within')).boxShadow.includes('2px inset')&&getComputedStyle(document.activeElement).boxShadow==='none'&&!document.activeElement.closest('.ffade')&&!document.activeElement.closest('.glr').querySelector('.ffade')"))
+            if i.count():i.focus();pg.wait_for_timeout(200);ok((ph,'piece price'),pg.evaluate("document.querySelector('.glpin:focus-within').matches('.ffr')&&getComputedStyle(document.activeElement).boxShadow==='none'&&!document.activeElement.closest('.ffade')&&!document.activeElement.closest('.glr').querySelector('.ffade')"))
             else:ok((ph,'piece price'),0,'missing')
             pg.screenshot(path=f'/tmp/gl_{int(ph)}_1.png')
         else:ok((ph,'go live sheet'),0)

@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798263358-c9c1** (Dec 25 23:35, UI chat: basket sale buttons green). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798265103-8a84** (Dec 26 00:05, UI chat: title and description on posts, highlight, Done, sell blue). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,6 +119,13 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 26 00:05: four things** (version 1798265103-8a84).
+- **Title and description are back on posts** (JD 23:36; this undoes his Dec 22 removal): right under the price, required on a sell (title starts as the item's name), optional on a want. `f.ptitle` / `f.note` in `openPost`; also in the basket item's listing editor (`openDraftEdit`, required when it goes on the market) and shown on the listing page (Title, Description). Saved notes are no longer wiped on load. General posts keep "What are you selling?" at the top as their title. Posting a whole basket's pieces at once does not ask for a description per piece. Tests that post a sell must fill `[data-f=note]`. Check `dec25/titledesc.py`.
+- **The highlight sits on the box you see** (JD 23:39): `.ffr`, set by the script by `pcN` on the field or on the box around it; never style a dialog field's `:focus` by hand. Check `dec25/ring.py`.
+- **Done**, where the keyboard isn't reported (Claude app): height from the screen, .3805 letters, .352 numbers, +58 when the app's top bar is hidden (page taller than .895 of the screen), 10px above, 12px from the right.
+- **Sell buttons are the sell blue**: Sell These, offer to sell, listing dock; trade buttons got readable words. `dec25/faint.py` scans 13 pages for faint filled buttons.
+Known old test failures, not from this: `dec19b/draft`, `dec23/draftsell` (swipe names), `baskets/private`.
 
 **Dec 25 23:35: basket sale buttons green** (version 1798263358-c9c1): `.glgo` (Use $320, Post 3 listings / wants) joins the solid green rule of `.pgo.sendgo` in `standard.css`; its `sl` / `wt` classes are gone. Asked JD: the basket page's "Sell These" (`.pflb.gs`) has the same faint grey look, not changed.
 

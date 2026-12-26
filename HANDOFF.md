@@ -4478,3 +4478,6 @@ See NEW_CHAT.md section 5. Checks: new dec25/fields, dec25/pricefocus, rate, buy
 
 ### Dec 25 23:35 (UI chat) — basket sale buttons green (artifact 1798263358-c9c1)
 JD: "Yes" to making Use price / Post listings green. See NEW_CHAT.md section 5. Checks: dec25/fields, colors read on phone and computer in both modes.
+
+### Dec 26 00:05 (UI chat) — title and description on posts, highlight, Done, sell blue (artifact 1798265103-8a84)
+See NEW_CHAT.md section 5. Checks: dec25 titledesc, ring, faint, fields, pricefocus; dec24 grades, setcond; dec20/ticketkb; dec16 qty, kbdone, swipeback, push; err, err_light. Done's spot is from JD's screenshots, not yet seen on his phone.
