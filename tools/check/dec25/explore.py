@@ -2,7 +2,7 @@
 # The phone keeps the page before behind (inert) for swipe back; that copy keeps its own mark
 exec(open('/home/claude/cobrakind/tools/audit/buttons.py').read().split('out={}')[0])
 F=[]
-P="()=>[...document.querySelectorAll('#app a.brbrowse,#app .brquick a')].filter(e=>e.offsetParent&&!e.closest('[inert],[aria-hidden=true]')&&/1px inset/.test(getComputedStyle(e).boxShadow)).map(e=>(e.querySelector('b')||e).textContent.trim().slice(0,22))"
+P="()=>[...document.querySelectorAll('#app a.brbrowse,#app .brquick a')].filter(e=>e.offsetParent&&!e.closest('[inert],[aria-hidden=true]')&&/1(\\.5)?px inset/.test(getComputedStyle(e).boxShadow)).map(e=>(e.querySelector('b')||e).textContent.trim().slice(0,22))"
 N="()=>[...document.querySelectorAll('#app .brquick a')].filter(e=>e.offsetParent&&!e.closest('[inert],[aria-hidden=true]')).length"
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])

@@ -4481,3 +4481,6 @@ JD: "Yes" to making Use price / Post listings green. See NEW_CHAT.md section 5. 
 
 ### Dec 26 00:05 (UI chat) — title and description on posts, highlight, Done, sell blue (artifact 1798265103-8a84)
 See NEW_CHAT.md section 5. Checks: dec25 titledesc, ring, faint, fields, pricefocus; dec24 grades, setcond; dec20/ticketkb; dec16 qty, kbdone, swipeback, push; err, err_light. Done's spot is from JD's screenshots, not yet seen on his phone.
+
+### Dec 26 09:28 (UI chat) — item picture in forms, picked tile, Done, $ in Set Ref Price (artifact 1798298928-809f)
+See NEW_CHAT.md section 5. Checks: dec26_top, dec26_done, dec25 explore, switch, fields, ring, titledesc, pricefocus; dec24/refprice; dec16 kbdone, push, swipeback. Not seen on JD's phone: Done and the autocorrect fix.

@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798265103-8a84** (Dec 26 00:05, UI chat: title and description on posts, highlight, Done, sell blue). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798298928-809f** (Dec 26 09:28, UI chat: item picture in forms, picked tile, Done between the buttons and the keyboard). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,6 +119,13 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 26 09:28** (version 1798298928-809f).
+- **Item picture at the top of the forms** (post, review, add to collection, add to a basket): `itTh(ref or href, chip)` near `pcN`; filled through `trInfo`, the plain chip stays as fallback, and the filled node is put back on each redraw.
+- **Picked Market / Explore tile** has the dark edge again (`--n-t2`, 1.5px); the soft `--n-line` edge stays on This market / Reviews only.
+- **Done**: when the Claude app shortens the page to end at the keyboard (`innerHeight` drops 120+), `.kbfit` leaves 57px under the dialog's buttons and Done sits in it. When it doesn't, the Dec 26 00:05 estimate is used.
+- The title field no longer redraws the form per letter (likely cause of JD's "This ithi"). Set Ref Price's old left-align rule is gone ($ was after the number).
+- Checks: `tools/check/dec26_top.py`, `dec26_done.py`.
 
 **Dec 26 00:05: four things** (version 1798265103-8a84).
 - **Title and description are back on posts** (JD 23:36; this undoes his Dec 22 removal): right under the price, required on a sell (title starts as the item's name), optional on a want. `f.ptitle` / `f.note` in `openPost`; also in the basket item's listing editor (`openDraftEdit`, required when it goes on the market) and shown on the listing page (Title, Description). Saved notes are no longer wiped on load. General posts keep "What are you selling?" at the top as their title. Posting a whole basket's pieces at once does not ask for a description per piece. Tests that post a sell must fill `[data-f=note]`. Check `dec25/titledesc.py`.
