@@ -28,7 +28,7 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 | The app | `index.html`, one file (~3.1 MB). Line 7 is a tiny `<script>` setting `window.CK_IMG`. All CSS in one `<style>`, the app in one big `<script>` whose code sits inside a block scope `{` right after `<script>`. Hash routing via `route()`. Phone breakpoint ≤760px (`SHMQ`, `sheetsOn()`) |
 | GitHub | `jonathan1138/cobrakind`, branch `main`. In a new chat add the repo with **push** access and clone to `/home/claude/cobrakind` (tests assume that path) |
 | Live artifact | https://claude.ai/artifact/VmUx6XrrUCBQYFwruAe5wX, title **Cobrakind Classifieds**, slug `e8f5d546-b451-4ff9-9c31-1138eff5dc02` (read mode `owner`; declares db, downloads, user) |
-| Latest version | **1798253849-e764** (Dec 25 20:57, UI chat: slimmer quantity field). Always confirm with `get_artifact` before publishing: both chats publish |
+| Latest version | **1798261699-d2ac** (Dec 25 23:08, UI chat: price field spotlight). Always confirm with `get_artifact` before publishing: both chats publish |
 | JD's site | JD pushes index.html to his own hosting himself (GitHub Pages copy at jonathan1138.github.io); real pictures only show there |
 | Pictures | DigitalOcean Spaces bucket `cobrakind-img` (nyc3) + CDN, served at **https://img.cobrakind.com** (CNAME; the raw CDN `https://cobrakind-img.nyc3.cdn.digitaloceanspaces.com` also works). Folders `games/ pinball/ pokemon/ mtg/ arcade/` and (being uploaded) `thumbs/` |
 | Data | `data/*.json` (markets, platforms + `data/p/<console>.json`, pinball, arcade, cars, phones, funko, pokemon, pokemon_sealed, `mtg/`, mtg_sealed, search, `data/art/*` picture lists and drawn colours, `data/geo/`) |
@@ -119,6 +119,8 @@ Cobrakind Classifieds ("Cobra Kind" / `cobrakind` in code and the repo) is JD's 
 **Other settled bits:** Top 100 is ratings only. A complete set or sealed box is an item with its own market, not a basket. Sealed products use drawn stand-ins (no logos). The Blotter tab exists (sixth on phones). Toolbar: phone Search, Markets, Baskets, Watchlist, Messages, Blotter; desktop Home first.
 
 ## 5. What changed Dec 21–24 (newest first; details at the bottom of HANDOFF.md)
+
+**Dec 25 23:08: price field spotlight** (version 1798261699-d2ac), idea 4 of `tools/mock/dec25/price_focus.py`, JD "Try 4": on the post form, the price field in use has a frame in its side's color (want gold, sell blue) and a drawn cursor while empty; on phones the rest of the form fades to .3 (title, message under the price and bottom buttons stay bright). The $ sits beside the number (`--n` = digit count, set in the template). THE PRICE FIELD block in `standard.css`; `#pprice` only, not the offer / counter / paid price boxes. No transition on purpose: the form redraws on every key. Check: `tools/check/dec25/pricefocus.py`.
 
 **Dec 25 20:57: slimmer quantity field** (version 1798253849-e764): the post form's quantity stepper is 28px tall like the pills around it (was 40); the - and + keep a 40px tap area through `::after`.
 

@@ -4469,3 +4469,6 @@ JD: "Fix the unrated stars to stand out in light and dark modes. Also, fix the r
 
 ### Dec 25 20:57 (UI chat) — slimmer quantity field (artifact 1798253849-e764)
 JD: "Less padding / height on the quantity field". See NEW_CHAT.md section 5. Check: dec16/qty.
+
+### Dec 25 23:08 (UI chat) — price field spotlight (artifact 1798261699-d2ac)
+JD: "hard to tell we are there. Mock up a way to have visual focus there", then "Try 4". See NEW_CHAT.md section 5. Checks: new dec25/pricefocus, dec20/ticketkb, dec24/setcond, dec16/qty, dec16/swipeback. Not checked on a real iPhone: the drawn cursor and the hand-over to the phone's own cursor after the first digit.
