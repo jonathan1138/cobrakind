@@ -7915,7 +7915,8 @@ html body .bkcm .cmsell{flex:none;padding:8px 14px;border-radius:999px;border:0;
 html body .bkcm .cmhint{margin:2px 0 8px;color:var(--n-t1)}
 
 /* the keyboard Done button */
-#kbdone{position:fixed;right:12px;bottom:10px;z-index:2147483100;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--n-line);background:var(--n-bg);color:var(--n-t1);font:600 15px Inter,system-ui,sans-serif;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#kblay{position:fixed;inset:0;z-index:2147483100;pointer-events:none}#kblay:has(>[hidden]){display:none}
+#kbdone{position:absolute;pointer-events:auto;right:12px;bottom:10px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--n-line);background:var(--n-bg);color:var(--n-t1);font:600 15px Inter,system-ui,sans-serif;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #kbdone[hidden]{display:none}
 
 /* a thin line between your baskets and Explore, centred in the gap (JD, Dec 15) */
@@ -11695,6 +11696,9 @@ html body #app .dpb.rvb>.dpob:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#z
 @media(max-width:760px){html body .w .book.gbk:not(.dpon):has(.bkfirst)>.bkh:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){height:53px!important;align-content:center!important;align-items:center!important;padding:0 15px 6px!important}
 html body #app .book.gbk:not(.dpon):has(.bkfirst)>.bkh>:is(.ka,.kb):is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){font-size:12px!important;letter-spacing:0!important}
 html body #app .book.gbk:not(.dpon):has(.bkfirst) .lvcol:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,div){padding-top:52px!important}}
+/* YOU GET / YOU GIVE in the trade dialog (JD, Dec 26 11:56, idea 2 of tools/mock/dec26/trade_sides.py): the title sits on a soft band of its side's color, gold for what you get, blue for what you give; the items stay on plain */
+html body #intm .trside.get:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section){--tc:var(--x-want)}html body #intm .trside.give:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section){--tc:var(--x-sell)}
+html body #intm .trside:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section){overflow:hidden}html body #intm .trside:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section)>.trsh{margin:-10px -12px 8px;padding:9px 12px;background:color-mix(in srgb,var(--tc) 10%,transparent)}html body #intm .trside:is(#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz#zz,section)>.trsh>b{color:var(--tc)}
 /*/CK-STANDARD*/
 /* ===== FONT GUARD (JD, Dec 20): no Space Grotesk anywhere on Baskets, All my stuff or any basket page. Inter only.
    The cover art (.hasdrw) and the page's hero banner keep their own type. This rule must stay the LAST rule in the file. ===== */
@@ -19521,8 +19525,8 @@ const INNER='#band .mppanel,.book .lvcol,.pfh>.pfscroll';
  set();addEventListener('resize',set);if(window.visualViewport)visualViewport.addEventListener('resize',()=>{set();kick()});addEventListener('pageshow',set);setTimeout(set,400);
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())set()},350),true)})();
 /* WHAT THE KEYBOARD LEAVES IN VIEW (JD, Dec 26 11:16): one answer for everything that needs it. At times the Claude app shortens the whole page
-   to end at the keyboard, and iPhone then takes the keyboard off its own measure a second time (455 tall page, 66 reported): the
-   page's own edge is right then (cut). Otherwise the visible area is what the phone reports */
+   to end at the keyboard: the page's own edge is right then (cut). Otherwise the visible area is what the phone reports (inside the
+   Claude app it reports nothing: the page is in a frame) */
 window.ckVis=(()=>{let W=innerWidth,F=innerHeight;const full=()=>{if(innerWidth!==W){W=innerWidth;F=0}return F=Math.max(F,innerHeight)};addEventListener('resize',full);
  return ()=>{const v=window.visualViewport,cut=full()-innerHeight>120;return cut||!v?{top:0,bot:innerHeight,cut}:{top:v.offsetTop,bot:v.offsetTop+v.height,cut}}})();
 /* (JD, Dec 18: covers flickered on a page change) a picture of the page is a copy of it, and the cover drawings inside name their
@@ -23522,7 +23526,8 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
 (()=>{if(!matchMedia('(pointer:coarse)').matches)return;
  const b=document.createElement('button');b.type='button';b.id='kbdone';b.hidden=true;b.setAttribute('aria-label','Close the keyboard');
  b.innerHTML='Done<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M7 8h.01M11 8h.01M15 8h.01M8 11.5h8M9 19l3 2.5 3-2.5"/></svg>';
- document.body.appendChild(b);
+ /* it lives in a full-screen layer like the dialogs' own, so it moves with the page exactly as they do */
+ const lay=document.createElement('div');lay.id='kblay';lay.appendChild(b);document.body.appendChild(lay);
  /* (JD, Dec 20) the keyboard also closes on its own Search / Go / Done key, and when you scroll the results with a finger */
  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t&&t.tagName==='INPUT'&&t.type!=='password'){const ok=t.type==='search'||/^(search|go|done)$/i.test(t.getAttribute('enterkeyhint')||'')||t.matches('#intm input');if(ok)setTimeout(()=>{try{t.blur()}catch(_){}},0)}},true);
  {let y0=null,x0=null;document.addEventListener('touchstart',e=>{const a=document.activeElement;if(!isT(a)||(e.target&&a.contains(e.target))||e.target===a){y0=null;return}const p=e.touches[0];y0=p.clientY;x0=p.clientX},{passive:true,capture:true});
@@ -23534,6 +23539,8 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
     (top = its offset + height) instead of from the layout bottom, which is hidden under the keyboard (JD, Dec 16) */
  /* (JD, Dec 18) some web views (the Claude app's viewer) never shrink the visible area for the keyboard: then the button sits
     just above the field being typed in, at the right edge, where it is always on screen */
+ /* where the field was when it was tapped: the phone's slide is worked out from there */
+ let MID=null,MT=0;
  const place=()=>{const v=window.visualViewport;const h=b.offsetHeight||40,a=document.activeElement;b.style.bottom='auto';
   /* (JD, Dec 20 night) a field that was closed with its pop-up can stay "focused" on iPhone: no Done pill for it */
   if(!isT(a)||!a.isConnected||!a.getClientRects().length){b.hidden=true;return}
@@ -23546,16 +23553,18 @@ load('data/platforms.json').then(async d=>{P=d;P.forEach(p=>PK[p.key]=p);try{awa
    b.style.top=Math.max(8,Math.round(B>0&&gap>=h&&gap<h*3?B+(gap-h)/2:innerHeight-h-10))+'px';return}
   const kb=v&&v.height<innerHeight*.86;
   if(kb){b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';return}
-  /* (JD, Dec 23 15:56, Dec 25 23:37 "to the right side and slightly padded above keyboard always") the Claude app doesn't report its keyboard, but
-     the page always reaches the bottom of the screen, so the height comes from the screen (plus how far the phone slid the page to show a low field): measured on JD's iPhone Air (912 tall) as 347 with
-     letters and 321 with numbers, plus the 58 tall arrows-and-tick bar, which is there only when the app's own top bar is hidden */
-  if(innerHeight>innerWidth){const H=screen.height,num=/numeric|decimal/.test(a.getAttribute('inputmode')||''),kh=Math.round(H*(num?.352:.3805))+(innerHeight>H*.895?58:0);
-   b.style.top=Math.max(8,Math.round((v?v.offsetTop:0)+innerHeight-kh-h-10))+'px';return}
+  /* (JD, Dec 23 to Dec 26 11:58 "above keyboard with some padding always") the Claude app doesn't report its keyboard, so its height comes from
+     the screen: on JD's iPhone Air (912 tall) 347 with letters and 321 with numbers, plus the 58 tall arrows-and-tick bar, which is there only
+     when the app's own top bar is hidden. The phone also slides the page up, unreported, so that the field sits in the middle of what is
+     left above the keyboard (measured with tools/kbtest: 0, 109, 83 and 283 on four fields). Done goes that much lower to end up in place */
+  if(innerHeight>innerWidth){const H=screen.height,num=/numeric|decimal/.test(a.getAttribute('inputmode')||''),kh=Math.round(H*(num?.352:.3805))+(innerHeight>H*.895?58:0),vis=innerHeight-kh;
+   if(MID==null||performance.now()-MT<400){const r=a.getBoundingClientRect();MID=(r.top+r.bottom)/2}
+   b.style.top=Math.max(8,Math.round(Math.max(0,Math.min(kh,MID-vis/2))+vis-h-10))+'px';return}
   if(v)b.style.top=Math.max(8,Math.round(v.offsetTop+v.height-h-10))+'px';else{b.style.top='auto';b.style.bottom='10px'}};
  const settle=()=>{place();[60,180,350,600].forEach(t=>setTimeout(place,t))};
  /* (JD, Dec 20) not in Messages: the chat box has its own send button and the phone's keyboard bar already closes it */
  const noDone=e=>e.id==='cmsg'||!!(e.closest&&e.closest('.cbar'));
- document.addEventListener('focusin',e=>{if(isT(e.target)){if(noDone(e.target)){b.hidden=true;return}b.hidden=false;settle()}});
+ document.addEventListener('focusin',e=>{if(isT(e.target)){if(noDone(e.target)){b.hidden=true;return}b.hidden=false;MID=null;MT=performance.now();settle()}});
  setInterval(()=>{if(!b.hidden)place()},600);
  addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true});document.addEventListener('scroll',()=>{if(!b.hidden)place()},{passive:true,capture:true});
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!isT(document.activeElement)){b.hidden=true;document.documentElement.classList.remove('kbfit')}},80));
